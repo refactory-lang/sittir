@@ -38,6 +38,18 @@ describe.each(Object.entries(engines))('a qualified super reads as a member acce
 	it.each(['return A.super;', 'return foo().super;', 'x = A.super;'])('%s does not parse: a qualified super stands only before a member', (statement) => {
 		expect(engine.parse(`class C { Object f() { ${statement} } }`).$errors.length).toBeGreaterThan(0);
 	});
+
+	it.each([
+		['at the root', (member: object) => member, ['expression', 'member']],
+		['in a slot that seats no qualified super', (member: object) => ({ $path: 'expression.parenthesized', expression: member }), ['expression', 'parenthesized']]
+	] as const)('refuses a qualified super %s, in both builders, naming the holder slot it builds in', async (_, structureOf, [scope, name]) => {
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, portableBuild) as unknown as Record<string, Record<string, (input: unknown) => unknown>>;
+		const structure = structureOf({ $path: 'expression.member', object: 'A', property: 'super' });
+		const refusal = `portable build: expression.member's property "super" builds only in its holder's object slot`;
+		expect(() => runtime.build(structure as never)).toThrow(refusal);
+		expect(() => generated[scope]![name]!(structure)).toThrow(refusal);
+	});
 });
 
 describe.each(Object.entries(engines))("a call reads its callee as its function, a member call's as a member access, in %s storage", (_, engine) => {

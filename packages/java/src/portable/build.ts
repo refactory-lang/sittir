@@ -334,6 +334,10 @@ const expression_assignment_compound_add$174_left = (value: expression_assignmen
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -737,6 +741,10 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.add.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -847,6 +855,10 @@ const expression_assignment_compound_bitwise_and$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -1252,6 +1264,10 @@ const expression_assignment_compound_bitwise_and$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -1362,6 +1378,10 @@ const expression_assignment_compound_bitwise_or$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -1767,6 +1787,10 @@ const expression_assignment_compound_bitwise_or$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -1877,6 +1901,10 @@ const expression_assignment_compound_bitwise_xor$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -2282,6 +2310,10 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -2387,6 +2419,10 @@ const expression_assignment_compound_divide$174_left = (value: expression_assign
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -2792,6 +2828,10 @@ const expression_assignment_compound_divide$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.divide.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -2897,6 +2937,10 @@ const expression_assignment_compound_modulo$174_left = (value: expression_assign
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -3302,6 +3346,10 @@ const expression_assignment_compound_modulo$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -3412,6 +3460,10 @@ const expression_assignment_compound_multiply$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -3817,6 +3869,10 @@ const expression_assignment_compound_multiply$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -3927,6 +3983,10 @@ const expression_assignment_compound_shift_left$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -4332,6 +4392,10 @@ const expression_assignment_compound_shift_left$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -4442,6 +4506,10 @@ const expression_assignment_compound_shift_right$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -4847,6 +4915,10 @@ const expression_assignment_compound_shift_right$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -4957,6 +5029,10 @@ const expression_assignment_compound_shift_right_unsigned$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -5362,6 +5438,10 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -5472,6 +5552,10 @@ const expression_assignment_compound_subtract$174_left = (
 	switch (value.$path) {
 		case 'member':
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -5877,6 +5961,10 @@ const expression_assignment_compound_subtract$174_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -6350,6 +6438,10 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -6823,6 +6915,10 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -7296,6 +7392,10 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -7769,6 +7869,10 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -8242,6 +8346,10 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -8715,6 +8823,10 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -9188,6 +9300,10 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -9663,6 +9779,10 @@ const expression_binary_arithmetic_multiply$175_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -10136,6 +10256,10 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -10611,6 +10735,10 @@ const expression_binary_arithmetic_subtract$175_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -11084,6 +11212,10 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 		case 'expression.lambda':
 			return unbuilt('expression.binary.bitwise.and.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -11557,6 +11689,10 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 		case 'expression.lambda':
 			return unbuilt('expression.binary.bitwise.and.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -12030,6 +12166,10 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 		case 'expression.lambda':
 			return unbuilt('expression.binary.bitwise.or.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -12503,6 +12643,10 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 		case 'expression.lambda':
 			return unbuilt('expression.binary.bitwise.or.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -12976,6 +13120,10 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 		case 'expression.lambda':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -13449,6 +13597,10 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 		case 'expression.lambda':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -13922,6 +14074,10 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.equal.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -14395,6 +14551,10 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.equal.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -14868,6 +15028,10 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.greater.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -15341,6 +15505,10 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.greater.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -15816,6 +15984,10 @@ const expression_binary_comparison_greater_equal$175_left = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -16291,6 +16463,10 @@ const expression_binary_comparison_greater_equal$175_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -16764,6 +16940,10 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.less.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -17237,6 +17417,10 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.less.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -17712,6 +17896,10 @@ const expression_binary_comparison_less_equal$175_left = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -18187,6 +18375,10 @@ const expression_binary_comparison_less_equal$175_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -18662,6 +18854,10 @@ const expression_binary_comparison_not_equal$175_left = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -19137,6 +19333,10 @@ const expression_binary_comparison_not_equal$175_right = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -19610,6 +19810,10 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 		case 'expression.lambda':
 			return unbuilt('expression.binary.logical.and.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -20083,6 +20287,10 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 		case 'expression.lambda':
 			return unbuilt('expression.binary.logical.and.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -20556,6 +20764,10 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 		case 'expression.lambda':
 			return unbuilt('expression.binary.logical.or.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -21029,6 +21241,10 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 		case 'expression.lambda':
 			return unbuilt('expression.binary.logical.or.right', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -21504,6 +21720,10 @@ const expression_binary_membership_instanceof$176_left = (
 		case 'expression.lambda':
 			return unbuilt('expression.binary.membership.instanceof.left', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -22079,6 +22299,10 @@ const expression_call$192_arguments = (value: expression_call$192_arguments$Item
 		case 'expression.lambda':
 			return unbuilt('expression.call.arguments', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return b.argumentList(expression_member$189(value));
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -22552,6 +22776,10 @@ const expression_call$192_arguments$item = (value: expression_call$192_arguments
 		case 'expression.lambda':
 			return unbuilt('expression.call.arguments', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -23056,6 +23284,10 @@ const expression_call_member$192_arguments = (value: expression_call_member$192_
 		case 'expression.lambda':
 			return unbuilt('expression.call.member.arguments', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return b.argumentList(expression_member$189(value));
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -23529,6 +23761,10 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 		case 'expression.lambda':
 			return unbuilt('expression.call.member.arguments', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -23623,6 +23859,8 @@ const expression_call_member$192_function = (value: expression_call_member$192_f
 		if (seated(value, [319])) return value;
 		return unseated('expression.call.member.function', value);
 	}
+	if (value.property === 'super')
+		throw new Error('portable build: expression.member\'s property "super" builds only in its holder\'s object slot');
 	return unbuilt('expression.call.member.function', value);
 };
 type expression_call_member$192_typeArguments$item$Item =
@@ -24097,6 +24335,10 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 		case 'expression.lambda':
 			return unbuilt('expression.conditional.alternative', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -24570,6 +24812,10 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 		case 'expression.lambda':
 			return unbuilt('expression.conditional.condition', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -25043,6 +25289,10 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 		case 'expression.lambda':
 			return unbuilt('expression.conditional.consequence', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -25516,6 +25766,10 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 		case 'expression.lambda':
 			return unbuilt('expression.interpolation.expression', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -26271,6 +26525,10 @@ const expression_member$326_object = (value: expression_member$326_object$Item) 
 		case 'expression.collection.list':
 			return unbuilt('expression.member.object', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -27059,6 +27317,10 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 		case 'expression.lambda':
 			return unbuilt('expression.parenthesized.expression', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -27855,6 +28117,10 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 		case 'expression.lambda':
 			return unbuilt('statement.block.statements', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return b.expressionStatement(expression_member$189(value));
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -28454,6 +28720,10 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 		case 'expression.lambda':
 			return unbuilt('statement.return.expression', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -28927,6 +29197,10 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 		case 'expression.lambda':
 			return unbuilt('statement.throw.expression', value);
 		case 'expression.member':
+			if (value.property === 'super')
+				throw new Error(
+					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
+				);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -29930,6 +30204,8 @@ const expression_interpolation = (input: PathInput<JavaMap, 'expression.interpol
 	return expression_interpolation$169(input);
 };
 const expression_member = (input: PathInput<JavaMap, 'expression.member'>) => {
+	if (input.property === 'super')
+		throw new Error('portable build: expression.member\'s property "super" builds only in its holder\'s object slot');
 	return expression_member$189(input);
 };
 const expression_member_reference = (input: PathInput<JavaMap, 'expression.member_reference'>) => {

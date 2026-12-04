@@ -342,4 +342,11 @@ describe.each(['arena', 'object'] as const)('a receiver seat builds a parameter 
 		expect(() => built({ $path: 'declaration.parameter', type: 'T' })).toThrow();
 		expect(built({ $path: 'declaration.parameter.receiver', type: 'T' })).toBe(source);
 	});
+
+	it('refuses a parameter named this in the parameter list, naming the receiver slot it builds in', async () => {
+		const runtime = await portableRuntime(await createEngine(typescript, { api: 'strict', verifyStructure: 'runtime', nodeStorage }));
+		const fn = (runtime.read(runtime.engine.parse('function f(x: number) {}\n')) as { readonly statements: readonly Read[] }).statements[0]!;
+		const parameters = [...(fn.parameters as readonly Read[]), { $path: 'declaration.parameter', name: 'this', type: 'T' }];
+		expect(() => runtime.build({ ...fn, parameters } as never)).toThrow(`portable build: declaration.parameter's name "this" builds only in its holder's receiver slot`);
+	});
 });

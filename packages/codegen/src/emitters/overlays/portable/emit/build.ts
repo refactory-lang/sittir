@@ -683,11 +683,23 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		];
 	};
 
+	const holderSlotsOf = (claimed: PortableBuildArm): string =>
+		[...new Set(Object.values(table.paths).flatMap((row) => row.arms.flatMap((holder) => holder.slots.filter((slot) => seatsFor(claimed, slot.seats).length > 0).map((slot) => slot.name))))]
+			.sort()
+			.join(' or ');
+	const claimGuards = (path: string, taking: readonly PortableBuildArm[], value: Primary): Statement[] =>
+		(rowOf(path)?.arms ?? []).flatMap((arm) => {
+			const spelled = arm.when.filter((test): test is Extract<PortablePickTest, { readonly spelled: string }> => 'spelled' in test);
+			if (spelled.length === 0 || taking.includes(arm)) return [];
+			const named = spelled.map((test) => `${test.spelled} ${JSON.stringify(test.value)}`).join(' and ');
+			return [when(and(spelled.map((test) => testOf(test, path, arm, value)!))!, raise(str(`portable build: ${path}'s ${named} builds only in its holder's ${holderSlotsOf(arm)} slot`)))];
+		});
 	const armChoice = (path: string, slot: PortableSlotRoute, value: Primary, built: (fit: Fitting) => Statement | undefined, refused: () => Statement): Statement[] => {
 		const fitting = fittingOf(path, slot.seats);
+		const guards = claimGuards(path, fitting.map(({ arm }) => arm), value);
 		const scalar = scalarChoice(path, fitting.map(({ arm }) => arm), value, (arm) => built(fitting.find((fit) => fit.arm === arm)!) ?? refused(), refused());
-		if (scalar !== undefined) return scalar;
-		const statements: Statement[] = [];
+		if (scalar !== undefined) return [...guards, ...scalar];
+		const statements: Statement[] = [...guards];
 		for (const [i, fit] of fitting.entries()) {
 			const placed = built(fit);
 			if (placed === undefined) return [...statements, refused()];
@@ -1389,6 +1401,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			try {
 				tracked(identifierOf(path), () => {
 					type = pathInputType(path);
+					statements.push(...claimGuards(path, arms, value));
 					if (row.builds !== undefined) {
 						const built = (arm: PortableBuildArm): Statement => {
 							const name = armName(path, arm);

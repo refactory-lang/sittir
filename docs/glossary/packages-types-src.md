@@ -1258,7 +1258,7 @@ The arm applies to a variant.
 
 ### `packages/types/src/portable-build.ts::PortablePickTest::value`
 
-The arm applies to the given value.
+The arm applies to the given value. In a `spelled` test the value is the arm's own: no other arm of the path builds a structure whose `spelled` slot holds it (java's qualified super claims `property: "super"`).
 
 ### `packages/types/src/portable-build.ts::PortablePickTest::default`
 

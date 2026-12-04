@@ -7230,21 +7230,37 @@ const declaration_member_constructor$468_parameters$item = (
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter$328(value);
 			return declaration_parameter$327(value);
 		case 'private':
 		case 'declaration.parameter.private':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_private$328(value);
 			return declaration_parameter_private$327(value);
 		case 'protected':
 		case 'declaration.parameter.protected':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_protected$328(value);
 			return declaration_parameter_protected$327(value);
 		case 'public':
 		case 'declaration.parameter.public':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_public$328(value);
 			return declaration_parameter_public$327(value);
@@ -8213,21 +8229,37 @@ const declaration_member_constructor_private$468_parameters$item = (
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter$328(value);
 			return declaration_parameter$327(value);
 		case 'private':
 		case 'declaration.parameter.private':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_private$328(value);
 			return declaration_parameter_private$327(value);
 		case 'protected':
 		case 'declaration.parameter.protected':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_protected$328(value);
 			return declaration_parameter_protected$327(value);
 		case 'public':
 		case 'declaration.parameter.public':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_public$328(value);
 			return declaration_parameter_public$327(value);
@@ -9196,21 +9228,37 @@ const declaration_member_constructor_protected$468_parameters$item = (
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter$328(value);
 			return declaration_parameter$327(value);
 		case 'private':
 		case 'declaration.parameter.private':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_private$328(value);
 			return declaration_parameter_private$327(value);
 		case 'protected':
 		case 'declaration.parameter.protected':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_protected$328(value);
 			return declaration_parameter_protected$327(value);
 		case 'public':
 		case 'declaration.parameter.public':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_public$328(value);
 			return declaration_parameter_public$327(value);
@@ -10179,21 +10227,37 @@ const declaration_member_constructor_public$468_parameters$item = (
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter$328(value);
 			return declaration_parameter$327(value);
 		case 'private':
 		case 'declaration.parameter.private':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_private$328(value);
 			return declaration_parameter_private$327(value);
 		case 'protected':
 		case 'declaration.parameter.protected':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_protected$328(value);
 			return declaration_parameter_protected$327(value);
 		case 'public':
 		case 'declaration.parameter.public':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_public$328(value);
 			return declaration_parameter_public$327(value);
@@ -13111,21 +13175,37 @@ const declaration_member_signature_construct$375_parameters$item = (
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter$328(value);
 			return declaration_parameter$327(value);
 		case 'private':
 		case 'declaration.parameter.private':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_private$328(value);
 			return declaration_parameter_private$327(value);
 		case 'protected':
 		case 'declaration.parameter.protected':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_protected$328(value);
 			return declaration_parameter_protected$327(value);
 		case 'public':
 		case 'declaration.parameter.public':
+			if (value.name === 'this')
+				throw new Error(
+					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
+				);
 			if ((value.$flags ?? []).includes('optional') && value.name !== undefined)
 				return declaration_parameter_public$328(value);
 			return declaration_parameter_public$327(value);

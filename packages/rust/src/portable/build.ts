@@ -63624,6 +63624,10 @@ const expression_lambda$370_parameters = (value: expression_lambda$370_parameter
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
+			if (value.name === 'self')
+				throw new Error(
+					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
+				);
 			return unbuilt('expression.lambda.parameters', value);
 		case 'receiver':
 		case 'declaration.parameter.receiver':
@@ -63655,6 +63659,10 @@ const expression_lambda$370_parameters$item = (value: expression_lambda$370_para
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
+			if (value.name === 'self')
+				throw new Error(
+					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
+				);
 			return unbuilt('expression.lambda.parameters', value);
 		case 'receiver':
 		case 'declaration.parameter.receiver':
@@ -66315,6 +66323,10 @@ const expression_lambda$371_parameters = (value: expression_lambda$371_parameter
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
+			if (value.name === 'self')
+				throw new Error(
+					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
+				);
 			return unbuilt('expression.lambda.parameters', value);
 		case 'receiver':
 		case 'declaration.parameter.receiver':
@@ -66346,6 +66358,10 @@ const expression_lambda$371_parameters$item = (value: expression_lambda$371_para
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
+			if (value.name === 'self')
+				throw new Error(
+					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
+				);
 			return unbuilt('expression.lambda.parameters', value);
 		case 'receiver':
 		case 'declaration.parameter.receiver':

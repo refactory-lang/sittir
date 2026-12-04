@@ -352,13 +352,23 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const owned = seat === undefined ? undefined : ownedBy(seat);
 			return owned === undefined || owned.size === 0 ? structure : (Object.fromEntries(Object.entries(structure).filter(([key]) => !owned.has(key))) as PortableStructure);
 		};
+		const spelledTests = (arm: PortableBuildArm): readonly Extract<PortablePickTest, { readonly spelled: string }>[] =>
+			arm.when.filter((test): test is Extract<PortablePickTest, { readonly spelled: string }> => 'spelled' in test);
+		const claimsOf = (structure: PortableStructure, arms: readonly PortableBuildArm[]): readonly PortableBuildArm[] =>
+			arms.filter((arm) => spelledTests(arm).length > 0 && spelledTests(arm).every((test) => passes(test, arm, structure, arms)));
+		const holderSlotsOf = (claimed: PortableBuildArm): string =>
+			[...new Set(Object.values(table.paths).flatMap((row) => row.arms.flatMap((holder) => holder.slots.filter((slot) => seatOf(claimed, slot.seats) !== undefined).map((slot) => slot.name))))]
+				.sort()
+				.join(' or ');
 		const pick = (structure: PortableStructure, seats: readonly PortableSeat[] | undefined): Picked | undefined => {
 			const memo = picks.get(structure) ?? picks.set(structure, new Map()).get(structure)!;
 			if (memo.has(seats)) return memo.get(seats);
 			memo.set(seats, undefined);
 			const path = pathOf(structure);
 			const arms = path?.arms ?? [];
+			const claimed = claimsOf(structure, arms);
 			const open = arms.flatMap((arm): Picked[] => {
+				if (claimed.length > 0 && !claimed.includes(arm)) return [];
 				const seat = seats === undefined ? undefined : seatOf(arm, seats, structure);
 				return (seats === undefined ? arm.holders !== undefined : seat === undefined) ? [] : [{ arm, seat }];
 			});
@@ -379,6 +389,11 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			if (seats === undefined && !path.root) {
 				const holders = [...new Set(path.arms.flatMap((arm) => (arm.holders ?? []).map(([holder]) => nameOf(holder))))].sort();
 				throw new Error(`portable build: ${structure.$path} has no root build in ${language}; it builds in a holder slot of ${holders.join(', ')}`);
+			}
+			const claimed = claimsOf(structure, path.arms);
+			if (claimed.length > 0 && !claimed.some((arm) => (seats === undefined ? arm.holders === undefined : seatOf(arm, seats) !== undefined))) {
+				const spelled = spelledTests(claimed[0]!).map((test) => `${test.spelled} ${JSON.stringify(test.value)}`);
+				throw new Error(`portable build: ${structure.$path}'s ${spelled.join(' and ')} builds only in its holder's ${holderSlotsOf(claimed[0]!)} slot`);
 			}
 			if (seats !== undefined && !path.arms.some((arm) => seatOf(arm, seats) !== undefined))
 				throw new Error(`portable build: no ${language} form of ${structure.$path} sits in ${slotsOf(seats)}`);
