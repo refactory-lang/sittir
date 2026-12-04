@@ -36,20 +36,25 @@ export async function setup() {
 	// index.d.ts nondeterminism bug; that root cause is fixed at
 	// `rust/crates/sittir-core/build.rs` — see its doc comment.)
 	// Local dev runs are unaffected and keep rebuilding here as before.
-	if (!process.env.CI) {
+	if (!process.env.CI && process.env.SITTIR_SKIP_TS_BUILD) {
+		console.warn('[vitest-setup] SITTIR_SKIP_TS_BUILD set — not rebuilding packages/** dist');
+	} else if (!process.env.CI) {
+		const t0 = Date.now();
 		try {
-			const t0 = Date.now();
 			execFileSync('pnpm', ['--filter', './packages/**', '-r', 'run', 'build'], {
 				cwd: import.meta.dirname,
 				stdio: 'pipe'
 			});
-			console.log(`[vitest-setup] pnpm --filter ./packages/** -r run build (${Date.now() - t0}ms)`);
-		} catch {
-			// The dist artifacts are already present from the last successful build.
-			// Warn but continue — tests resolve via tsconfig paths (tsx runtime),
-			// not from dist.
-			console.warn('[vitest-setup] pnpm -r run build failed — continuing with cached dist');
+		} catch (err) {
+			const output = err instanceof Error && 'stdout' in err && 'stderr' in err ? `${err.stdout}${err.stderr}` : String(err);
+			throw new Error(
+				'[vitest-setup] pnpm --filter ./packages/** -r run build failed; tests would run against stale dist. ' +
+					'Fix the build, or set SITTIR_SKIP_TS_BUILD=1 to run without rebuilding.\n' +
+					output,
+				{ cause: err }
+			);
 		}
+		console.log(`[vitest-setup] pnpm --filter ./packages/** -r run build (${Date.now() - t0}ms)`);
 	} else {
 		console.log('[vitest-setup] CI detected — skipping redundant pnpm -r run build (workflow already built)');
 	}
