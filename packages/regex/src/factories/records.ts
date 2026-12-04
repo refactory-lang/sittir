@@ -44,7 +44,6 @@ import {
 	patchList,
 	handleOf,
 	leafText,
-	RELEASE_COUNT,
 	leafLeading,
 	leafTrailing,
 	handleRender,
@@ -490,8 +489,7 @@ function leafPatternCharacter(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.PatternCharacter as const,
@@ -499,7 +497,6 @@ function leafPatternCharacter(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -735,8 +732,7 @@ function leafPosixClassName(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.PosixClassName as const,
@@ -744,7 +740,6 @@ function leafPosixClassName(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -862,8 +857,7 @@ function leafClassCharacter(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.ClassCharacter as const,
@@ -871,7 +865,6 @@ function leafClassCharacter(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1203,8 +1196,7 @@ function leafFlags(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.Flags as const,
@@ -1212,7 +1204,6 @@ function leafFlags(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1602,8 +1593,7 @@ function leafDecimalEscape(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.DecimalEscape as const,
@@ -1611,7 +1601,6 @@ function leafDecimalEscape(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1689,8 +1678,7 @@ function leafUnicodeCharacterEscape(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.UnicodeCharacterEscape as const,
@@ -1698,7 +1686,6 @@ function leafUnicodeCharacterEscape(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1864,8 +1851,7 @@ function leafUnicodePropertyValue(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.UnicodePropertyValue as const,
@@ -1873,7 +1859,6 @@ function leafUnicodePropertyValue(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1900,8 +1885,7 @@ function leafControlEscape(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.ControlEscape as const,
@@ -1909,7 +1893,6 @@ function leafControlEscape(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -1938,8 +1921,7 @@ function leafControlLetterEscape(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.ControlLetterEscape as const,
@@ -1947,7 +1929,6 @@ function leafControlLetterEscape(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -2034,8 +2015,7 @@ function leafGroupName(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.GroupName as const,
@@ -2043,7 +2023,6 @@ function leafGroupName(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -2074,8 +2053,7 @@ function leafDecimalDigits(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.DecimalDigits as const,
@@ -2083,7 +2061,6 @@ function leafDecimalDigits(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -2541,8 +2518,7 @@ function leafCharacterClassEscapeText1(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.CharacterClassEscapeText1 as const,
@@ -2550,7 +2526,6 @@ function leafCharacterClassEscapeText1(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -2580,8 +2555,7 @@ function leafCharacterClassEscapeText2(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.CharacterClassEscapeText2 as const,
@@ -2589,7 +2563,6 @@ function leafCharacterClassEscapeText2(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -3007,8 +2980,7 @@ function leafUnicodePropertyName(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
+	words: ChunkWords | undefined
 ): object {
 	const node = {
 		$type: TSKindId.UnicodePropertyName as const,
@@ -3016,7 +2988,6 @@ function leafUnicodePropertyName(
 		$entry: entry,
 		$site: site,
 		$words: words,
-		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
