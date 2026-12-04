@@ -1064,7 +1064,8 @@ function slotsOf(
 		const kept = keptKinds(input.model, slot, capturesOf(slot));
 		const own = slotNameOf(slotNames, slot.name, slot.propertyName);
 		const dropped = new Set(input.bindings.slots.flatMap((m) => (m.route === 'dropped' && owns(m) && slotFor(input.model, slots, m) === slot ? droppedForms(input.model, m, slot) : [])));
-		const taken = (k: string): boolean => dropped.has(k) || via.has(k) || entered.has(`${slot.name} ${k}`);
+		const whole = new Set(capturesOf(slot).flatMap((m) => (m.flag !== true && m.kind !== null ? [m.kind] : [])));
+		const taken = (k: string): boolean => dropped.has(k) || (!whole.has(k) && (via.has(k) || entered.has(`${slot.name} ${k}`)));
 		const form = (k: string): boolean => dropped.has(k) || entered.get(`${slot.name} ${k}`)?.has(own) === true;
 		const below = concreteKinds(input.model, slot.kinds).some((k) => form(k) && !slot.kinds.includes(k));
 		const keptBelow = new Set(concreteKinds(input.model, [...kept]));

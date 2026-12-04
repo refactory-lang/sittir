@@ -4029,6 +4029,31 @@
               "slot": "arguments"
             }
           ]
+        },
+        {
+          "name": "typeArguments",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "method_invocation_arm",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "method_invocation_arm",
+          "slot": "type_arguments",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "method_invocation",
+              "slot": "content"
+            },
+            {
+              "owner": "method_invocation_arm",
+              "slot": "type_arguments"
+            }
+          ]
         }
       ]
     },
@@ -4052,17 +4077,6 @@
             {
               "owner": "method_invocation_arm",
               "slot": "object"
-            }
-          ]
-        },
-        {
-          "name": "typeArguments",
-          "route": "slot",
-          "slot": "type_arguments",
-          "path": [
-            {
-              "owner": "method_invocation_arm",
-              "slot": "type_arguments"
             }
           ]
         },

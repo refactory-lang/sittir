@@ -1102,6 +1102,66 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		];
 	};
 
+	interface Merging {
+		readonly whole: PortableSlotRoute;
+		readonly through: readonly PortableSlotRoute[];
+		readonly path: string;
+		readonly arm: PortableBuildArm;
+	}
+
+	const mergingOf = (holder: PortableBuildArm): Merging | undefined => {
+		const through = holder.slots.filter((route) => route.steps.length > 1 && route.steps[0]!.mounted?.call === 'merge');
+		const [first] = through;
+		if (first === undefined) return undefined;
+		const { key, builder } = first.steps[0]!;
+		if (through.some((route) => route.steps[0]!.key !== key || route.steps[0]!.builder !== builder)) return undefined;
+		const wholes = holder.slots.filter((route) => route.steps.length === 1 && route.steps[0]!.key === key);
+		const mounted = Object.entries(table.paths).flatMap(([path, row]) =>
+			row.arms.flatMap((arm) => (arm.builder === builder && arm.mounted?.call === 'merge' && arm.mounted.holder === holder.kind && arm.mounted.key === key ? [{ path, arm }] : []))
+		);
+		const [whole] = wholes;
+		const [only] = mounted;
+		if (whole === undefined || wholes.length > 1 || only === undefined || mounted.length > 1) return undefined;
+		return { whole, through, ...only };
+	};
+
+	const mergedBody = (path: string, arm: PortableBuildArm, { whole, through, path: inner, arm: mounted }: Merging, input: () => Built<B['identifier']>): Statement[] => {
+		if (arm.owners !== undefined || arm.presets.length > 0 || Object.keys(arm.flags).length > 0) return fail(`arm ${arm.kind} merges into ${mounted.builder} beside other forms, presets or flags`);
+		if (mounted.presets.length > 0 || Object.keys(mounted.flags).length > 0 || mounted.content !== undefined || mounted.scalar !== undefined || mounted.template !== undefined)
+			return fail(`${inner}'s arm ${mounted.kind} takes more than its slots`);
+		const own = arm.slots.filter((route) => route !== whole && !through.includes(route));
+		const name = `${whole.name}$given`;
+		const given = (): Built<B['identifier']> => id(name);
+		const refused = (): Statement => unbuilt(`${path}.${whole.name}`, given());
+		const merged = (): Statement[] => {
+			const entries = [
+				...slotEntries(path, arm, own, input),
+				...slotEntries(inner, mounted, mounted.slots, given),
+				...slotEntries(
+					path,
+					arm,
+					through.map((route) => ({ ...insideFirstStep(route), requires: undefined })),
+					input
+				)
+			];
+			if (new Set(entries.map(([key]) => key)).size !== entries.length) return fail(`arm ${arm.kind} fills one slot twice`);
+			return [block(...unroutedGuards(inner, mounted, given()), ret(builtWith(mounted.builder!, entries)))];
+		};
+		const alone = and(through.map((route) => absent(route, input())));
+		const structure = or([binary(given(), '===', id('undefined')), binary(t.unaryExpression({ operator: 'typeof', argument: given() }), '!==', str('object')), call(id(uses('isNode')), given())])!;
+		return [
+			constant(name, dot(input(), whole.name)),
+			when(
+				structure,
+				block(
+					...(alone === undefined ? [] : [when(not(paren(alone)), raise(str(`${path}: no form of arm ${arm.kind} takes the slots it states together`)))]),
+					ret(formBuilt(path, arm, arm.builder!, [whole, ...own], input))
+				)
+			),
+			...structureCases(exactSlotOf(path, arm, whole), given(), (at) => (at === inner ? merged() : [refused()]), () => [refused()], refused, () => fail(`${whole.name} takes no structure`))
+		];
+	};
+
 	const armBody = (path: string, arm: PortableBuildArm, input: () => Built<B['identifier']>): Statement[] => {
 		if (arm.literal !== undefined) {
 			if (arm.slots.length > 0 || arm.presets.length > 0 || Object.keys(arm.flags).length > 0 || arm.content !== undefined) return fail(`literal arm ${arm.kind} takes slots`);
@@ -1135,6 +1195,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const shape = shapeOf(arm.builder);
 		if (shape === 'text' && textValues.has(path) && arm.slots.length === 0 && arm.presets.length === 0 && Object.keys(arm.flags).length === 0) return [ret(call(builderRef(arm.builder), givenText(path, input())))];
 		if (shape === 'text' || shape === 'placed') return fail(`arm ${arm.kind}'s builder takes its text`);
+		const merging = mergingOf(arm);
+		if (merging !== undefined) return mergedBody(path, arm, merging, input);
 		if (arm.owners === undefined) return [ret(formBuilt(path, arm, arm.builder, arm.slots, input))];
 		const onlyItem = (i: number): boolean => buildsOnlyItem(arm, arm.slots[i]!);
 		const routes = new Map<string, number>();
@@ -1262,21 +1324,21 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return ternary(binary(paren(bits), '===', num(0)), call(callee, ...items), call(callee, obj([['delimiter', paren(bits)]]), ...items));
 	};
 
-	const unroutedGuards = (path: string, arm: PortableBuildArm): Statement[] => {
+	const unroutedGuards = (path: string, arm: PortableBuildArm, value: Primary = id(uses('input'))): Statement[] => {
 		const routed = new Set([...arm.slots.map((slot) => slot.name), ...arm.when.flatMap((test) => ('empty' in test ? test.empty : 'spelled' in test ? [test.spelled] : [])), ...ownedNames(path, arm)]);
 		const placed = new Set([...Object.keys(arm.flags), ...arm.when.flatMap((test) => ('flag' in test && test.set ? [test.flag] : [])), ...(arm.facts ?? []).flatMap((fact) => fact.flag ?? [])]);
 		return [
-			constant('unroutedSlot', call(id(uses('unroutedIn')), id(uses('input')), t.array(...[...routed].sort().map(str)))),
+			constant('unroutedSlot', call(id(uses('unroutedIn')), value, t.array(...[...routed].sort().map(str)))),
 			when(binary(id('unroutedSlot'), '!==', id('undefined')), ret(call(id(uses('unrouted')), str(path), id('unroutedSlot')))),
 			...[...(input.flags[path] ?? [])]
 				.filter((flag) => !placed.has(flag))
 				.sort()
-				.map((flag) => when(flagged(id(uses('input')), flag), ret(call(id(uses('unflagged')), str(path), str(flag))))),
+				.map((flag) => when(flagged(value, flag), ret(call(id(uses('unflagged')), str(path), str(flag))))),
 			...[...(input.facts[path] ?? [])].sort().flatMap((name) => {
 				const fact = (arm.facts ?? []).find((candidate) => candidate.name === name);
 				if (fact !== undefined && fact.flag === undefined) return [];
-				const stated = binary(atOf(id(uses('input')), name), '!==', id('undefined'));
-				return [when(fact === undefined ? stated : and([stated, not(flagged(id(uses('input')), fact.flag!))])!, ret(call(id(uses('unset')), str(path), str(name))))];
+				const stated = binary(atOf(value, name), '!==', id('undefined'));
+				return [when(fact === undefined ? stated : and([stated, not(flagged(value, fact.flag!))])!, ret(call(id(uses('unset')), str(path), str(name))))];
 			})
 		];
 	};

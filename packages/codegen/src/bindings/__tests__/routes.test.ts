@@ -2304,6 +2304,29 @@ describe("a kind a deep slot's path enters stays in the holder's other grammar s
 	});
 });
 
+describe('a slot keeps an arm a capture on it names whole, while a deeper route enters that arm', () => {
+	const model = new Map(
+		[node('call', [slot('callee', ['identifier', 'member'])]), node('member', [slot('object', ['identifier']), slot('arguments', ['type_arguments'])]), node('identifier'), node('type_arguments')].map((n) => [n.kind, n])
+	);
+	const routesOf = async (bindings: string) =>
+		resolveRoutes({ grammar: 'g', bindings: await readBindings(bindings), model, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY }).slots.get('call') ?? [];
+	const claims = ['(call) @expression.call', '(call (identifier) @function)', '(call (member) @function)', '(call (member arguments: (_) @typeArguments))'];
+
+	it('reads the arm in the slot it is captured from and the deeper member through it', async () => {
+		const slots = await routesOf(claims.join('\n'));
+		expect(slots.find((m) => m.name === 'function')).toEqual({ route: 'slot', name: 'function', slot: slot('callee', ['identifier', 'member']), path: [{ owner: 'call', slot: 'callee' }] });
+		expect(slots.find((m) => m.name === 'typeArguments')?.path).toEqual([
+			{ owner: 'call', slot: 'callee' },
+			{ owner: 'member', slot: 'arguments' }
+		]);
+	});
+
+	it('takes the arm out of the slot when no capture on it names the arm', async () => {
+		const slots = await routesOf(claims.filter((claim) => !claim.includes('(member) @function')).join('\n'));
+		expect(slots.find((m) => m.name === 'function')).toEqual(expect.objectContaining({ slot: slot('callee', ['identifier']), except: ['member'] }));
+	});
+});
+
 describe('vocabularyDiagnostics', () => {
 	const model = new Map([node('call', [slot('function', ['identifier'])]), node('identifier')].map((n) => [n.kind, n]));
 	const declared = (path: string, ...slots: readonly string[]) =>

@@ -97,10 +97,12 @@
 (method_invocation (identifier) @function)
 (method_invocation (method_invocation_arm object: (_))) @expression.call.member
 (method_invocation (method_invocation_arm) @function)
+(method_invocation (method_invocation_arm type_arguments: (_) @typeArguments))
 (field_access) @expression.member
 (field_access field: (_) @property)
 (method_invocation_arm) @expression.member
 (method_invocation_arm name: (_) @property)
+((method_invocation_arm type_arguments: (_) @dropped) (#set! reason "a call's type arguments read on the call, as javac places them"))
 (qualified_super) @expression.member
 (qualified_super field: (super) @property)
 (array_access) @expression.subscript

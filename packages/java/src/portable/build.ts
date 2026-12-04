@@ -23385,6 +23385,85 @@ const expression_call_member$192_function = (value: expression_call_member$192_f
 	}
 	return unbuilt('expression.call.member.function', value);
 };
+type expression_call_member$192_typeArguments$item$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'type.array'>
+	| TailInput<JavaMap, 'type.array', 'array'>
+	| JavaMap['nodes']['type.array']
+	| BuildInput<JavaMap, 'type.generic'>
+	| TailInput<JavaMap, 'type.generic', 'generic'>
+	| JavaMap['nodes']['type.generic']
+	| Unmapped<'java:annotated_type'>
+	| Unmapped<'java:wildcard'>;
+const expression_call_member$192_typeArguments$item = (value: expression_call_member$192_typeArguments$item$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.call.member.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295, 372]))
+			return value;
+		return unseated('expression.call.member.typeArguments', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return unbuilt('expression.call.member.typeArguments', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('expression.call.member.typeArguments', value);
+		case 'array':
+		case 'type.array':
+			return unbuilt('expression.call.member.typeArguments', value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('expression.call.member.typeArguments', value);
+		default:
+			return unbuilt('expression.call.member.typeArguments', value);
+	}
+};
 type expression_conditional$179_alternative$Item =
 	| 'boolean'
 	| 'byte'
@@ -25501,6 +25580,254 @@ const expression_member$189_property = (value: expression_member$189_property$It
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 115])) return value;
+		return unseated('expression.member.property', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('expression.member.property', value);
+	}
+};
+type expression_member$319$192_object$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| 'super'
+	| 'this'
+	| 'void'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'identifier.super'>
+	| Text<JavaMap, 'literal.number.integer'>
+	| Text<JavaMap, 'literal.number.integer.hex'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| Text<JavaMap, 'type.primitive.void'>
+	| number
+	| BuildInput<JavaMap, 'expression.call'>
+	| TailInput<JavaMap, 'expression.call', 'call'>
+	| JavaMap['nodes']['expression.call']
+	| BuildInput<JavaMap, 'expression.call.construct'>
+	| TailInput<JavaMap, 'expression.call.construct', 'construct'>
+	| JavaMap['nodes']['expression.call.construct']
+	| BuildInput<JavaMap, 'expression.call.member'>
+	| TailInput<JavaMap, 'expression.call.member', 'call.member'>
+	| JavaMap['nodes']['expression.call.member']
+	| BuildInput<JavaMap, 'expression.call.template'>
+	| TailInput<JavaMap, 'expression.call.template', 'template'>
+	| JavaMap['nodes']['expression.call.template']
+	| BuildInput<JavaMap, 'expression.collection.list'>
+	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| JavaMap['nodes']['expression.collection.list']
+	| BuildInput<JavaMap, 'expression.member'>
+	| JavaMap['nodes']['expression.member']
+	| BuildInput<JavaMap, 'expression.parenthesized'>
+	| TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>
+	| JavaMap['nodes']['expression.parenthesized']
+	| BuildInput<JavaMap, 'expression.subscript'>
+	| TailInput<JavaMap, 'expression.subscript', 'subscript'>
+	| JavaMap['nodes']['expression.subscript']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'literal.boolean.false'>
+	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
+	| JavaMap['nodes']['literal.boolean.false']
+	| BuildInput<JavaMap, 'literal.boolean.true'>
+	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
+	| JavaMap['nodes']['literal.boolean.true']
+	| BuildInput<JavaMap, 'literal.character'>
+	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.null'>
+	| TailInput<JavaMap, 'literal.null', 'null'>
+	| JavaMap['nodes']['literal.null']
+	| BuildInput<JavaMap, 'literal.number.float'>
+	| TailInput<JavaMap, 'literal.number.float', 'float'>
+	| JavaMap['nodes']['literal.number.float']
+	| BuildInput<JavaMap, 'literal.number.integer'>
+	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
+	| JavaMap['nodes']['literal.number.integer']
+	| BuildInput<JavaMap, 'literal.number.integer.binary'>
+	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
+	| JavaMap['nodes']['literal.number.integer.binary']
+	| BuildInput<JavaMap, 'literal.number.integer.hex'>
+	| TailInput<JavaMap, 'literal.number.integer.hex', 'hex'>
+	| JavaMap['nodes']['literal.number.integer.hex']
+	| BuildInput<JavaMap, 'literal.number.integer.octal'>
+	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
+	| JavaMap['nodes']['literal.number.integer.octal']
+	| BuildInput<JavaMap, 'literal.string'>
+	| TailInput<JavaMap, 'literal.string', 'string'>
+	| JavaMap['nodes']['literal.string']
+	| BuildInput<JavaMap, 'literal.string.multiline'>
+	| TailInput<JavaMap, 'literal.string.multiline', 'multiline'>
+	| JavaMap['nodes']['literal.string.multiline']
+	| BuildInput<JavaMap, 'type.array'>
+	| TailInput<JavaMap, 'type.array', 'array'>
+	| JavaMap['nodes']['type.array']
+	| BuildInput<JavaMap, 'type.generic'>
+	| TailInput<JavaMap, 'type.generic', 'generic'>
+	| JavaMap['nodes']['type.generic']
+	| Unmapped<'java:method_reference'>;
+const expression_member$319$192_object = (value: expression_member$319$192_object$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'super':
+				return 116;
+			case 'this':
+				return 115;
+			case 'boolean':
+				return b.classLiteral(109);
+			case 'byte':
+				return b.classLiteral(102);
+			case 'char':
+				return b.classLiteral(106);
+			case 'double':
+				return b.classLiteral(108);
+			case 'float':
+				return b.classLiteral(107);
+			case 'int':
+				return b.classLiteral(104);
+			case 'long':
+				return b.classLiteral(105);
+			case 'short':
+				return b.classLiteral(103);
+			case 'void':
+				return b.classLiteral(110);
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.classLiteral(b.identifier(value));
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.member.object', 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 161, 162, 163, 164, 165, 182, 183, 185, 187, 189, 190, 191, 192,
+					194, 326, 329, 330
+				]
+			)
+		)
+			return value;
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
+			return b.classLiteral(value);
+		return unseated('expression.member.object', value);
+	}
+	switch (value.$path) {
+		case 'call':
+		case 'expression.call':
+			return expression_call$192(value);
+		case 'construct':
+		case 'expression.call.construct':
+			return unbuilt('expression.member.object', value);
+		case 'call.member':
+		case 'expression.call.member':
+			return expression_call_member$192(value);
+		case 'template':
+		case 'expression.call.template':
+			return unbuilt('expression.member.object', value);
+		case 'list':
+		case 'expression.collection.list':
+			return unbuilt('expression.member.object', value);
+		case 'expression.member':
+			if (value.property === 'super' && value.object !== undefined) return expression_member$326(value);
+			return expression_member$189(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$185(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return unbuilt('expression.member.object', value);
+		case 'identifier':
+			return unbuilt('expression.member.object', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('expression.member.object', value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$6(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$5(value);
+		case 'literal.character':
+			return literal_character$7(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$16(value);
+		case 'float':
+		case 'literal.number.float':
+			return unbuilt('expression.member.object', value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$121(value);
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$4(value);
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$2(value);
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$3(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+				return literal_string$329(value);
+			return literal_string$330(value);
+		case 'multiline':
+		case 'literal.string.multiline':
+			return literal_string_multiline$330(value);
+		case 'array':
+		case 'type.array':
+			return unbuilt('expression.member.object', value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('expression.member.object', value);
+		default:
+			return unbuilt('expression.member.object', value);
+	}
+};
+type expression_member$319$192_property$Item =
+	| 'super'
+	| 'this'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'identifier.super'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier'];
+const expression_member$319$192_property = (value: expression_member$319$192_property$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.member.property', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
 		return unseated('expression.member.property', value);
 	}
 	switch (value.$path) {
@@ -28539,21 +28866,46 @@ const expression_call$192 = (
 const expression_call_member$192 = (
 	input: PathInput<JavaMap, 'expression.call.member', 'call.member'>
 ): ReturnType<typeof b.methodInvocation> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'function']);
+	const unroutedSlot = unroutedIn(input, ['arguments', 'function', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call.member', unroutedSlot);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
-	return b.methodInvocation({
-		content: expression_call_member$192_function(input.function),
-		arguments: listed(input.arguments)
-			? arguments$first === undefined
-				? b.argumentList()
-				: b.argumentList(
-						expression_call_member$192_arguments$item(arguments$first),
-						...arguments$rest.map(expression_call_member$192_arguments$item)
-					)
-			: expression_call_member$192_arguments(input.arguments)
-	});
+	const function$given = input.function;
+	if (function$given === undefined || typeof function$given !== 'object' || isNode(function$given)) {
+		if (!(input.typeArguments === undefined))
+			throw new Error('expression.call.member: no form of arm 192 takes the slots it states together');
+		return b.methodInvocation({
+			content: expression_call_member$192_function(input.function),
+			arguments: listed(input.arguments)
+				? arguments$first === undefined
+					? b.argumentList()
+					: b.argumentList(
+							expression_call_member$192_arguments$item(arguments$first),
+							...arguments$rest.map(expression_call_member$192_arguments$item)
+						)
+				: expression_call_member$192_arguments(input.arguments)
+		});
+	}
+	{
+		const unroutedSlot = unroutedIn(function$given, ['object', 'property']);
+		if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
+		return b.methodInvocation.arm({
+			arguments: listed(input.arguments)
+				? arguments$first === undefined
+					? b.argumentList()
+					: b.argumentList(
+							expression_call_member$192_arguments$item(arguments$first),
+							...arguments$rest.map(expression_call_member$192_arguments$item)
+						)
+				: expression_call_member$192_arguments(input.arguments),
+			object: expression_member$319$192_object(function$given.object),
+			property: expression_member$319$192_property(function$given.property),
+			typeArguments:
+				input.typeArguments === undefined
+					? undefined
+					: b.typeArguments(...(input.typeArguments ?? []).map(expression_call_member$192_typeArguments$item))
+		});
+	}
 };
 const expression_conditional$179 = (
 	input: PathInput<JavaMap, 'expression.conditional', 'conditional'>

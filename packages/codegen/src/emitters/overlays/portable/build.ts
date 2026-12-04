@@ -131,6 +131,7 @@ interface RoutedFill {
 	readonly name: string;
 	readonly site: { readonly path: readonly SlotStep[] };
 	readonly seats: readonly { readonly kinds: ReadonlySet<string> }[];
+	readonly slot: Pick<PortableSlotRoute, 'steps'>;
 }
 
 interface Arm {
@@ -155,12 +156,30 @@ const portableTemplate = (template: TemplateFact): PortableTemplate => ({ slot: 
 const sameSlotStep = (a: PortableSlotStep, b: PortableSlotStep): boolean =>
 	a.key === b.key && a.builder === b.builder && a.mounted?.key === b.mounted?.key && a.mounted?.call === b.mounted?.call;
 
+const buildsThrough = (whole: PortableSlotRoute, last: PortableSlotStep, deeper: PortableSlotStep): boolean =>
+	last.builder === undefined &&
+	deeper.mounted?.call === 'merge' &&
+	deeper.kinds !== undefined &&
+	whole.seats.length > 0 &&
+	whole.seats.every(
+		(seat) =>
+			seat.kinds.length > 0 &&
+			seat.kinds.every((kind) => deeper.kinds!.includes(kind)) &&
+			seat.leaf === undefined &&
+			seat.text !== true &&
+			seat.tokens === undefined &&
+			(seat.within ?? []).length === 0
+	);
+
 function conflicts(a: PortableSlotRoute, b: PortableSlotRoute): boolean {
 	const x = builtSteps(a.steps);
 	const y = builtSteps(b.steps);
 	for (const [i, step] of x.slice(0, y.length).entries()) {
 		if (step.key !== y[i]!.key) return false;
-		if (!sameSlotStep(step, y[i]!)) return true;
+		if (sameSlotStep(step, y[i]!)) continue;
+		if (i === x.length - 1 && i < y.length - 1) return !buildsThrough(a, step, y[i]!);
+		if (i === y.length - 1 && i < x.length - 1) return !buildsThrough(b, y[i]!, step);
+		return true;
 	}
 	return x.length !== y.length;
 }
@@ -721,6 +740,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	interface Filler {
 		readonly name: string;
 		readonly site: Site;
+		readonly slot?: PortableSlotRoute;
 	}
 	const placedValue = (path: readonly SlotStep[], kind: string): Placed | undefined => {
 		const preset = valuePreset(path, kind);
@@ -763,6 +783,13 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		return node.slots.flatMap((slot) => (slot.registeredOption !== undefined || slotFilledWhenOmitted(slot, nodeMap) ? [] : [slot.name]));
 	};
 	const sameStep = (a: SlotStep, b: SlotStep): boolean => storageName(a.owner) === storageName(b.owner) && a.slot === b.slot;
+	const samePath = (a: readonly SlotStep[], b: readonly SlotStep[]): boolean => a.length === b.length && a.every((step, i) => sameStep(step, b[i]!));
+	const fillsWhole = (filler: Filler, frame: Frame): boolean =>
+		filler.slot !== undefined &&
+		!filler.slot.multiple &&
+		filler.slot.seats.every((seat) => seat.many !== true) &&
+		samePath(filler.site.path, frame.prefix) &&
+		(filler.slot.reads === undefined || filler.slot.reads.includes(typeOf(frame.owner) ?? -1));
 	const throughDefaultForm = (path: readonly SlotStep[], other: readonly SlotStep[]): boolean => {
 		const at = path.findIndex((step, i) => other[i] === undefined || !sameStep(step, other[i]!));
 		if (at <= 0 || other[at] === undefined || storageName(path[at]!.owner) === storageName(other[at]!.owner)) return false;
@@ -816,7 +843,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			if (names.length === 0) gaps.push(slot);
 			else groups.push(names);
 		}
-		return { groups, gaps };
+		const whole = gaps.length === 0 ? [] : [...new Set(fillers.flatMap((filler) => (fillsWhole(filler, frame) ? [filler.name] : [])))].sort();
+		return whole.length === 0 ? { groups, gaps } : { groups: [...groups, whole], gaps: [] };
 	};
 	const fillersOf = (frame: Frame, fillers: readonly Filler[], presets: readonly Site[]): readonly (readonly string[])[] | undefined => {
 		const { groups, gaps } = slotFillersOf(frame, fillers, presets);
@@ -932,7 +960,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const fillingSlot = (guaranteed: Guaranteed, routed: readonly RoutedFill[], path: readonly SlotStep[]): string | undefined => {
 		const tested = guaranteed.present(path);
 		if (tested === undefined) return undefined;
-		const reaching = formRoutes(routed, path, tested);
+		const reaching = formRoutes(routed, path, tested).filter(({ site, slot }) => site.path.length === path.length || slot.steps[path.length - 1]?.mounted?.call !== 'merge');
 		const [only] = reaching;
 		if (only === undefined || reaching.some(({ name }) => name !== only.name)) return undefined;
 		const fills = ({ site, seats }: RoutedFill): boolean =>
@@ -1125,7 +1153,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			const placed = [...claimed, ...combo.flatMap(({ slot, choice }) => (choice === null ? [] : (placedValue([{ owner: kind, slot }], choice) ?? [])))];
 			const fills = routed.filter(({ site }) => keeps(site));
 			const replaced = (site: Site): boolean =>
-				fills.some((fill) => fill.site.path.length === site.path.length && fill.site.path.every((step, i) => sameStep(step, site.path[i]!)));
+				fills.some((fill) => samePath(fill.site.path, site.path));
 			const flags = flagged.filter(keeps);
 			const flagFillers = flags.map(({ name, path, enters }): Filler => ({ name, site: { path, ...(enters === undefined ? {} : { enters }) } }));
 			const groupsOf = (frames: readonly Frame[], fillers: readonly Filler[]): readonly (readonly string[])[] | undefined =>

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableRuntime, scopeBuilders } from '@sittir/common/engine';
 import { sharedEngine } from '@sittir/common/testing';
 import language from '../src/index.ts';
+import { portableBuild } from '../src/portable/build.ts';
 
 const withoutSpace = (text: string): string => text.replace(/\s+/g, '');
 
@@ -47,7 +48,8 @@ describe.each(Object.entries(engines))("a call reads its callee as its function,
 		['a.b.m()', { $path: 'expression.call.member', function: member(member('a', 'b'), 'm'), arguments: [] }],
 		['super.m()', { $path: 'expression.call.member', function: member('super', 'm'), arguments: [] }],
 		['A.super.m()', { $path: 'expression.call.member', function: member(member('A', 'super'), 'm'), arguments: [] }],
-		['B.super.m(1)', { $path: 'expression.call.member', function: member(member('B', 'super'), 'm'), arguments: [{ $path: 'literal.number.integer', $value: 1 }] }]
+		['B.super.m(1)', { $path: 'expression.call.member', function: member(member('B', 'super'), 'm'), arguments: [{ $path: 'literal.number.integer', $value: 1 }] }],
+		['this.<T>m()', { $path: 'expression.call.member', function: member('this', 'm'), typeArguments: ['T'], arguments: [] }]
 	])('%s reads and builds back', async (call, expected) => {
 		const runtime = await portableRuntime(engine);
 		const parsed = engine.parse(`class C { void f() { ${call}; } }`);
@@ -56,6 +58,18 @@ describe.each(Object.entries(engines))("a call reads its callee as its function,
 		const read = runtime.read(node as never) as Record<string, unknown>;
 		expect(read).toEqual(expected);
 		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(call));
+	});
+});
+
+describe.each(Object.entries(engines))("the generated build of a member call builds its callee's member through the call, as the interpreter does, in %s storage", (_, engine) => {
+	it.each(['this.<T>m()', 'a.b.m(1)', 'super.m()'])('%s builds from its read', async (call) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(`class C { void f() { ${call}; } }`);
+		const read = runtime.read([...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).MethodInvocation as never)][0] as never);
+		const generated = scopeBuilders(engine, portableBuild) as unknown as { readonly expression: { readonly call: { readonly member: (input: unknown) => unknown } } };
+		const built = withoutSpace(String(engine.render(generated.expression.call.member(read) as never)));
+		expect(built).toBe(withoutSpace(call));
+		expect(built).toBe(withoutSpace(String(engine.render(runtime.build(read as never) as never))));
 	});
 });
 
