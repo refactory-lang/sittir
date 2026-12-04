@@ -71,6 +71,34 @@ describe.each(Object.entries(engines))("the generated build of a member call bui
 		expect(built).toBe(withoutSpace(call));
 		expect(built).toBe(withoutSpace(String(engine.render(runtime.build(read as never) as never))));
 	});
+
+	it.each(['A::m', 'A.super::m', 'A::<T>m', 'A::new'])('the generated build of the member reference %s builds from its read', async (reference) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(`class C { void f() { x = ${reference}; } }`);
+		const read = runtime.read([...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).MethodReference as never)][0] as never);
+		const generated = scopeBuilders(engine, portableBuild) as unknown as { readonly expression: { readonly member_reference: (input: unknown) => unknown } };
+		const built = withoutSpace(String(engine.render(generated.expression.member_reference(read) as never)));
+		expect(built).toBe(withoutSpace(reference));
+		expect(built).toBe(withoutSpace(String(engine.render(runtime.build(read as never) as never))));
+	});
+});
+
+describe.each(Object.entries(engines))('a method reference reads as a member reference: its qualifier as object, its member as name, in %s storage', (_, engine) => {
+	const member = (object: unknown, property: string) => ({ $path: 'expression.member', object, property });
+	it.each([
+		['A::m', { $path: 'expression.member_reference', object: 'A', name: 'm' }],
+		['A.super::m', { $path: 'expression.member_reference', object: member('A', 'super'), name: 'm' }],
+		['A::<T>m', { $path: 'expression.member_reference', object: 'A', typeArguments: ['T'], name: 'm' }],
+		['A::new', { $path: 'expression.member_reference', object: 'A', name: 'new' }]
+	])('%s reads and builds back', async (reference, expected) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(`class C { void f() { x = ${reference}; } }`);
+		expect(parsed.$errors).toHaveLength(0);
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).MethodReference as never)][0];
+		const read = runtime.read(node as never) as Record<string, unknown>;
+		expect(read).toEqual(expected);
+		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(reference));
+	});
 });
 
 describe.each(Object.entries(engines))('a final field reads with the readonly flag, in %s storage', (_, engine) => {

@@ -118,6 +118,7 @@ export type { MappingPatterns } from './match-expressions/mapping-patterns/index
 export type { MatchExpressions } from './match-expressions/index.ts';
 export type { MemberDecorators } from './decorators/member-decorators/index.ts';
 export type { MemberOverrides } from './methods/classes/explicit-overrides/member-overrides/index.ts';
+export type { MemberReferences } from './methods/member-references/index.ts';
 export type { MethodSignatures } from './methods/method-signatures/index.ts';
 export type { Methods } from './methods/index.ts';
 export type { ModuleDeclarations } from './modules/module-declarations/index.ts';

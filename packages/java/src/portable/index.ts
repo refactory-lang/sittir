@@ -159,6 +159,7 @@ export interface PortableIds {
 		| TSKindId.LambdaExpression
 		| TSKindId.MethodInvocation
 		| TSKindId.MethodInvocationArm
+		| TSKindId.MethodReference
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
 		| TSKindId.ObjectCreationExpression
@@ -274,6 +275,7 @@ export interface PortableIds {
 		| TSKindId.ForStatement
 		| TSKindId.WhileStatement;
 	'expression.member': TSKindId.FieldAccess | TSKindId.MethodInvocationArm | TSKindId.QualifiedSuper;
+	'expression.member_reference': TSKindId.MethodReference;
 	'expression.parenthesized': TSKindId.ParenthesizedExpression;
 	'expression.return': TSKindId.ReturnStatement;
 	'expression.subscript': TSKindId.ArrayAccess;
@@ -477,6 +479,7 @@ export interface PortableIds {
 		| TSKindId.MethodDeclaration
 		| TSKindId.MethodInvocation
 		| TSKindId.MethodInvocationArm
+		| TSKindId.MethodReference
 		| TSKindId.ModuleDeclaration
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
@@ -578,6 +581,7 @@ export interface PortableIds {
 		| TSKindId.LambdaExpression
 		| TSKindId.MethodInvocation
 		| TSKindId.MethodInvocationArm
+		| TSKindId.MethodReference
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
 		| TSKindId.ObjectCreationExpression
@@ -661,6 +665,7 @@ export interface PortableIds {
 		| TSKindId.LongKeyword
 		| TSKindId.MethodInvocation
 		| TSKindId.MethodInvocationArm
+		| TSKindId.MethodReference
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
 		| TSKindId.ObjectCreationExpression
@@ -721,6 +726,7 @@ export interface PortableIds {
 		| TSKindId.LambdaExpression
 		| TSKindId.MethodInvocation
 		| TSKindId.MethodInvocationArm
+		| TSKindId.MethodReference
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
 		| TSKindId.ObjectCreationExpression
@@ -895,6 +901,7 @@ export interface PortableTexts {
 	'expression.literal': never;
 	'expression.loop': never;
 	'expression.member': never;
+	'expression.member_reference': never;
 	'expression.parenthesized': never;
 	'expression.return': never;
 	'expression.subscript': never;
@@ -1125,6 +1132,7 @@ export interface PortableKindsAt {
 		readonly literal: PortableKindsAt['expression.literal'];
 		readonly loop: PortableKindsAt['expression.loop'];
 		readonly member: PortableKindsAt['expression.member'];
+		readonly member_reference: PortableKindsAt['expression.member_reference'];
 		readonly parenthesized: PortableKindsAt['expression.parenthesized'];
 		readonly return: PortableKindsAt['expression.return'];
 		readonly subscript: PortableKindsAt['expression.subscript'];
@@ -1255,6 +1263,7 @@ export interface PortableKindsAt {
 	'expression.literal': { readonly $namespace: 'expression.literal' };
 	'expression.loop': { readonly $namespace: 'expression.loop' };
 	'expression.member': { readonly $path: 'expression.member' };
+	'expression.member_reference': { readonly $path: 'expression.member_reference' };
 	'expression.parenthesized': { readonly $path: 'expression.parenthesized' };
 	'expression.return': { readonly $namespace: 'expression.return' };
 	'expression.subscript': { readonly $path: 'expression.subscript' };
@@ -1791,6 +1800,7 @@ export interface PortableIsAt {
 		readonly literal: PortableIsAt['expression.literal'];
 		readonly loop: PortableIsAt['expression.loop'];
 		readonly member: PortableIsAt['expression.member'];
+		readonly member_reference: PortableIsAt['expression.member_reference'];
 		readonly parenthesized: PortableIsAt['expression.parenthesized'];
 		readonly return: PortableIsAt['expression.return'];
 		readonly subscript: PortableIsAt['expression.subscript'];
@@ -2186,6 +2196,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['expression.member']
+	> & {};
+	'expression.member_reference': PortableGuard<
+		PortableIds['expression.member_reference'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['expression.member_reference']
 	> & {};
 	'expression.parenthesized': PortableGuard<
 		PortableIds['expression.parenthesized'],
@@ -2906,6 +2922,7 @@ const table: PortableTable = {
 				TSKindId.LambdaExpression,
 				TSKindId.MethodInvocation,
 				TSKindId.MethodInvocationArm,
+				TSKindId.MethodReference,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
 				TSKindId.ObjectCreationExpression,
@@ -3054,6 +3071,7 @@ const table: PortableTable = {
 			ids: [TSKindId.FieldAccess, TSKindId.MethodInvocationArm, TSKindId.QualifiedSuper],
 			exact: true
 		},
+		'expression.member_reference': { ids: [TSKindId.MethodReference], exact: true },
 		'expression.parenthesized': { ids: [TSKindId.ParenthesizedExpression], exact: true },
 		'expression.return': { ids: [TSKindId.ReturnStatement], exact: true, targets: ['statement.return'] },
 		'expression.subscript': { ids: [TSKindId.ArrayAccess], exact: true },
@@ -3310,6 +3328,7 @@ const table: PortableTable = {
 				TSKindId.MethodDeclaration,
 				TSKindId.MethodInvocation,
 				TSKindId.MethodInvocationArm,
+				TSKindId.MethodReference,
 				TSKindId.ModuleDeclaration,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
@@ -3438,6 +3457,7 @@ const table: PortableTable = {
 				TSKindId.LambdaExpression,
 				TSKindId.MethodInvocation,
 				TSKindId.MethodInvocationArm,
+				TSKindId.MethodReference,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
 				TSKindId.ObjectCreationExpression,
@@ -3535,6 +3555,7 @@ const table: PortableTable = {
 				TSKindId.LongKeyword,
 				TSKindId.MethodInvocation,
 				TSKindId.MethodInvocationArm,
+				TSKindId.MethodReference,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
 				TSKindId.ObjectCreationExpression,
@@ -3610,6 +3631,7 @@ const table: PortableTable = {
 				TSKindId.LambdaExpression,
 				TSKindId.MethodInvocation,
 				TSKindId.MethodInvocationArm,
+				TSKindId.MethodReference,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
 				TSKindId.ObjectCreationExpression,
@@ -4084,6 +4106,7 @@ const table: PortableTable = {
 			{ path: 'expression.call', within: [], test: [] }
 		],
 		[TSKindId.MethodInvocationArm]: [{ path: 'expression.member', within: [], test: [] }],
+		[TSKindId.MethodReference]: [{ path: 'expression.member_reference', within: [], test: [] }],
 		[TSKindId.Modifiers]: [{ path: 'modifier', within: [], test: [] }],
 		[TSKindId.ModuleDeclaration]: [{ path: 'declaration.module', within: [], test: [] }],
 		[TSKindId.MultilineStringFragment]: [{ path: 'literal.string.text', within: [], test: [] }],

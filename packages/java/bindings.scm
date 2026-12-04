@@ -105,6 +105,8 @@
 ((method_invocation_arm type_arguments: (_) @dropped) (#set! reason "a call's type arguments read on the call, as javac places them"))
 (qualified_super) @expression.member
 (qualified_super field: (super) @property)
+(method_reference) @expression.member_reference
+(method_reference . (_) @object)
 (array_access) @expression.subscript
 (parenthesized_expression) @expression.parenthesized
 (lambda_expression) @expression.lambda

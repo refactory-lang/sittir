@@ -2491,3 +2491,15 @@ The open-modules declaration feature.
 ### `packages/types/src/vocabulary/features/modules/module-declarations/open-modules/declaration.ts::Declaration::Module`
 
 A module declaration that may open all of its packages to reflection: its `reflective` flag says so (Java's `open module m {}`).
+
+### `packages/types/src/vocabulary/features/methods/member-references/index.ts::MemberReferences`
+
+The member-references feature: a method or a constructor named as a value, without calling it. It gates the path `expression.member_reference`.
+
+### `packages/types/src/vocabulary/features/methods/member-references/expression.ts::Expression`
+
+The member-references expression feature.
+
+### `packages/types/src/vocabulary/features/methods/member-references/expression.ts::Expression::MemberReference`
+
+A reference to a member, named as a value without calling it (Java's `A::m`, `A.super::m`, `A::<T>m`, `A::new`): its qualifier, an expression or a type, in `object`; its type arguments in `typeArguments`; and the member in `name`, the word `new` for a constructor. It follows javac's member reference: the qualifier, its type arguments and the member's name.

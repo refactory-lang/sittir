@@ -111,6 +111,7 @@ import type * as mappingPatterns from './features/match-expressions/mapping-patt
 import type * as matchExpressions from './features/match-expressions/index.ts';
 import type * as memberDecorators from './features/decorators/member-decorators/index.ts';
 import type * as memberOverrides from './features/methods/classes/explicit-overrides/member-overrides/index.ts';
+import type * as memberReferences from './features/methods/member-references/index.ts';
 import type * as methodSignatures from './features/methods/method-signatures/index.ts';
 import type * as methods from './features/methods/index.ts';
 import type * as moduleDeclarations from './features/modules/module-declarations/index.ts';
@@ -3775,6 +3776,10 @@ declare module './expression.ts' {
 			>;
 			readonly privateName?: gate.In<G, features.Encapsulation, encapsulation.Expression.Member<G, K>['privateName']>;
 		}
+		interface MemberReference<
+			G extends GrammarMap,
+			K extends gate.Under<'expression.member_reference'> = 'expression.member_reference'
+		> extends memberReferences.Expression.MemberReference<G, K> {}
 		interface Meta<
 			G extends GrammarMap,
 			K extends gate.Under<'expression.meta'> = 'expression.meta'
@@ -4008,6 +4013,7 @@ declare module './expression.ts' {
 			| V.Expression.Loop<G>
 			| V.Expression.Match<G>
 			| V.Expression.Member<G>
+			| V.Expression.MemberReference<G>
 			| V.Expression.Meta<G>
 			| V.Expression.Parenthesized<G>
 			| V.Expression.Propagate<G>
@@ -6519,6 +6525,7 @@ declare module './map.ts' {
 		>;
 		readonly 'expression.lambda': V.Expression.Lambda<G>;
 		readonly 'expression.member': V.Expression.Member<G>;
+		readonly 'expression.member_reference': gate.In<G, features.MemberReferences, V.Expression.MemberReference<G>>;
 		readonly 'expression.meta': gate.In<G, features.JavaScriptExpressions, V.Expression.Meta<G>>;
 		readonly 'expression.parenthesized': V.Expression.Parenthesized<G>;
 		readonly 'expression.propagate': gate.In<G, features.ErrorPropagation, V.Expression.Propagate<G>>;

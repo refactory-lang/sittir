@@ -4093,6 +4093,53 @@
         }
       ]
     },
+    "method_reference": {
+      "vocab": "expression.member_reference",
+      "read": [
+        {
+          "vocab": "expression.member_reference",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "object",
+          "route": "slot",
+          "slot": "content",
+          "path": [
+            {
+              "owner": "method_reference",
+              "slot": "content"
+            }
+          ]
+        },
+        {
+          "name": "typeArguments",
+          "route": "slot",
+          "slot": "type_arguments",
+          "path": [
+            {
+              "owner": "method_reference",
+              "slot": "type_arguments"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "method_reference",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
+    },
     "modifiers": {
       "vocab": "modifier",
       "read": [
@@ -6122,8 +6169,8 @@
       },
       {
         "depth": 2,
-        "paths": 55,
-        "kinds": 53,
+        "paths": 56,
+        "kinds": 54,
         "refinements": 5
       },
       {

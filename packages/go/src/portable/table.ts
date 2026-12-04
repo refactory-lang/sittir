@@ -114666,6 +114666,7 @@ export const build: PortableBuildTable = {
 		'MatchExpressions',
 		'MemberDecorators',
 		'MemberOverrides',
+		'MemberReferences',
 		'MethodSignatures',
 		'Methods',
 		'ModuleDeclarations',

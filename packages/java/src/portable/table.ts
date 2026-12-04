@@ -72,6 +72,7 @@ export const build: PortableBuildTable = {
 		methodDeclaration: 'config',
 		methodInvocation: 'config',
 		'methodInvocation.arm': 'config',
+		methodReference: 'config',
 		modifiers: 'spread',
 		moduleBody: 'spread',
 		moduleDeclaration: 'config',
@@ -12251,6 +12252,164 @@ export const build: PortableBuildTable = {
 			],
 			flags: ['privateName', 'optionalChain']
 		},
+		'expression.member_reference': {
+			root: true,
+			arms: [
+				{
+					kind: 194,
+					builder: 'methodReference',
+					slots: [
+						{
+							name: 'object',
+							steps: [
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [194, 'content'],
+									kinds: [
+										1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 115, 116, 120, 121, 161, 162, 163,
+										164, 165, 182, 183, 185, 187, 189, 190, 191, 192, 194, 288, 289, 290, 291, 292, 293, 294, 295, 326,
+										329, 330, 372
+									],
+									leaf: 'identifier',
+									texts: [1, 372],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										super: 116,
+										this: 115
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								},
+								{
+									at: [186, 'content'],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372],
+									leaf: 'identifier',
+									texts: [1, 372],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'classLiteral',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
+						},
+						{
+							name: 'typeArguments',
+							steps: [
+								{
+									key: 'typeArguments',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							list: true,
+							seats: [
+								{
+									at: [194, 'typeArguments'],
+									kinds: []
+								},
+								{
+									at: [195, 'elements'],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295, 372],
+									leaf: 'identifier',
+									texts: [1, 372],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'elements',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [194, 'name'],
+									kinds: [1, 57],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										new: 57
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'object']
+						}
+					]
+				}
+			]
+		},
 		'expression.parenthesized': {
 			root: true,
 			arms: [
@@ -17519,6 +17678,7 @@ export const build: PortableBuildTable = {
 		'MatchExpressions',
 		'MemberDecorators',
 		'MemberOverrides',
+		'MemberReferences',
 		'MethodSignatures',
 		'Methods',
 		'ModuleDeclarations',

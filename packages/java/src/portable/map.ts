@@ -68,6 +68,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -129,7 +130,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'this'
 				| 'void'
 				| V.Unmapped<'java:annotation_type_declaration'>
-				| V.Unmapped<'java:method_reference'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
 				| T.ArrayAccess.Parsed
@@ -147,6 +147,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.ReturnStatement.Parsed
@@ -773,6 +774,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -817,7 +819,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -830,6 +831,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -890,6 +892,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -934,7 +937,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -947,6 +949,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -1007,6 +1010,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -1051,7 +1055,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1064,6 +1067,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -1124,6 +1128,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -1168,7 +1173,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1181,6 +1185,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -1241,6 +1246,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -1285,7 +1291,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1298,6 +1303,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -1358,6 +1364,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -1402,7 +1409,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1415,6 +1421,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -1475,6 +1482,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -1519,7 +1527,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1532,6 +1539,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -1592,6 +1600,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -1636,7 +1645,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1649,6 +1657,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -1709,6 +1718,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -1753,7 +1763,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1766,6 +1775,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -1826,6 +1836,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -1870,7 +1881,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1883,6 +1893,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -1943,6 +1954,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -1987,7 +1999,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2000,6 +2011,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -2060,6 +2072,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -2104,7 +2117,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2117,6 +2129,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -2171,6 +2184,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -2215,7 +2229,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2228,6 +2241,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -2279,6 +2293,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -2323,7 +2338,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2336,6 +2350,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -2389,6 +2404,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -2433,7 +2449,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2446,6 +2461,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -2497,6 +2513,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -2541,7 +2558,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2554,6 +2570,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -2608,6 +2625,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -2652,7 +2670,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2665,6 +2682,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -2716,6 +2734,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -2760,7 +2779,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2773,6 +2791,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -2827,6 +2846,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -2871,7 +2891,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2884,6 +2903,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -2935,6 +2955,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -2979,7 +3000,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2992,6 +3012,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -3046,6 +3067,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -3090,7 +3112,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3103,6 +3124,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -3154,6 +3176,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -3198,7 +3221,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3211,6 +3233,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -3265,6 +3288,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -3309,7 +3333,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3322,6 +3345,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -3373,6 +3397,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -3417,7 +3442,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3430,6 +3454,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -3484,6 +3509,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -3528,7 +3554,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3541,6 +3566,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -3592,6 +3618,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -3636,7 +3663,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3649,6 +3675,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -3703,6 +3730,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -3747,7 +3775,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3760,6 +3787,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -3811,6 +3839,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -3855,7 +3884,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3868,6 +3896,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -3922,6 +3951,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -3966,7 +3996,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3979,6 +4008,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -4030,6 +4060,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -4074,7 +4105,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4087,6 +4117,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -4141,6 +4172,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -4185,7 +4217,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4198,6 +4229,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -4249,6 +4281,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -4293,7 +4326,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4306,6 +4338,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -4360,6 +4393,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -4404,7 +4438,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4417,6 +4450,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -4468,6 +4502,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -4512,7 +4547,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4525,6 +4559,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -4579,6 +4614,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -4623,7 +4659,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4636,6 +4671,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -4687,6 +4723,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -4731,7 +4768,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4744,6 +4780,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -4798,6 +4835,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -4842,7 +4880,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4855,6 +4892,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -4906,6 +4944,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -4950,7 +4989,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4963,6 +5001,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -5017,6 +5056,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -5061,7 +5101,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5074,6 +5113,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -5125,6 +5165,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -5169,7 +5210,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5182,6 +5222,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -5236,6 +5277,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -5280,7 +5322,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5293,6 +5334,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -5344,6 +5386,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -5388,7 +5431,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5401,6 +5443,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -5455,6 +5498,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -5499,7 +5543,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5512,6 +5555,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -5563,6 +5607,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -5607,7 +5652,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5620,6 +5664,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -5674,6 +5719,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -5718,7 +5764,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5731,6 +5776,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -5782,6 +5828,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -5826,7 +5873,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5839,6 +5885,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -5893,6 +5940,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -5937,7 +5985,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5950,6 +5997,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -6038,6 +6086,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -6082,7 +6131,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6095,6 +6143,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -6176,6 +6225,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -6220,7 +6270,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6233,6 +6282,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -6313,6 +6363,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -6357,7 +6408,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6370,6 +6420,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -6459,6 +6510,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -6503,7 +6555,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6516,6 +6567,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -6567,6 +6619,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -6611,7 +6664,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6624,6 +6676,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -6675,6 +6728,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -6719,7 +6773,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6732,6 +6785,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -6786,6 +6840,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -6830,7 +6885,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6843,6 +6897,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -6897,6 +6952,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -6942,7 +6998,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6955,6 +7010,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -6978,6 +7034,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.collection.list'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'identifier'>
@@ -7017,7 +7074,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'super'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.BinaryIntegerLiteral.Parsed
 				| T.DecimalFloatingPointLiteral.Parsed
@@ -7025,6 +7081,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.FieldAccess.Parsed
 				| T.HexFloatingPointLiteral.Parsed
 				| T.HexIntegerLiteral.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.QualifiedSuper.Parsed
@@ -7038,6 +7095,95 @@ export interface JavaMap extends V.GrammarMap {
 				| 'super'
 				| 'this';
 			readonly $forms: V.Form<'object', never, { readonly property: 'super' }> | V.Form<'object' | 'property'>;
+		};
+		readonly 'expression.member_reference': {
+			readonly name: V.Read<JavaMap, 'identifier'> | 'new';
+			readonly object:
+				| V.Read<JavaMap, 'expression.call'>
+				| V.Read<JavaMap, 'expression.call.construct'>
+				| V.Read<JavaMap, 'expression.call.member'>
+				| V.Read<JavaMap, 'expression.call.template'>
+				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
+				| V.Read<JavaMap, 'expression.subscript'>
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Text<JavaMap, 'identifier.super'>
+				| V.Read<JavaMap, 'literal.boolean.false'>
+				| V.Read<JavaMap, 'literal.boolean.true'>
+				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.null'>
+				| V.Read<JavaMap, 'literal.number.float'>
+				| V.Read<JavaMap, 'literal.number.integer'>
+				| V.Read<JavaMap, 'literal.number.integer.binary'>
+				| V.Read<JavaMap, 'literal.number.integer.hex'>
+				| V.Read<JavaMap, 'literal.number.integer.octal'>
+				| V.Read<JavaMap, 'literal.string'>
+				| V.Read<JavaMap, 'literal.string.multiline'>
+				| V.Read<JavaMap, 'type.array'>
+				| V.Read<JavaMap, 'type.generic'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'super'
+				| 'this'
+				| 'void'
+				| V.Unmapped<'java:annotated_type'>
+				| T.ArrayAccess.Parsed
+				| T.BinaryIntegerLiteral.Parsed
+				| T.DecimalFloatingPointLiteral.Parsed
+				| T.DecimalIntegerLiteralArm2.Parsed
+				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteral.Parsed
+				| T.HexIntegerLiteral.Parsed
+				| T.MethodReference.Parsed
+				| T.OctalIntegerLiteral.Parsed
+				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedSuper.Parsed
+				| T.StringLiteralLine.Parsed
+				| T.StringLiteralTextBlock.Parsed
+				| T.TemplateExpression.Parsed;
+			readonly typeArguments:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.array'>
+				| V.Read<JavaMap, 'type.generic'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| V.Unmapped<'java:annotated_type'>
+				| V.Unmapped<'java:wildcard'>;
+			readonly $forms: V.Form<'name' | 'object'>;
 		};
 		readonly 'expression.parenthesized': {
 			readonly expression:
@@ -7082,6 +7228,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -7126,7 +7273,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -7139,6 +7285,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -7193,6 +7340,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -7237,7 +7385,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -7250,6 +7397,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -7410,6 +7558,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -7471,7 +7620,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'this'
 				| 'void'
 				| V.Unmapped<'java:annotation_type_declaration'>
-				| V.Unmapped<'java:method_reference'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
 				| T.ArrayAccess.Parsed
@@ -7489,6 +7637,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.ReturnStatement.Parsed
@@ -7559,6 +7708,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -7620,7 +7770,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'this'
 				| 'void'
 				| V.Unmapped<'java:annotation_type_declaration'>
-				| V.Unmapped<'java:method_reference'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
 				| T.ArrayAccess.Parsed
@@ -7638,6 +7787,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.ReturnStatement.Parsed
@@ -7706,6 +7856,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -7750,7 +7901,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -7763,6 +7913,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -7831,6 +7982,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -7875,7 +8027,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -7888,6 +8039,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -7944,6 +8096,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
 				| V.Read<JavaMap, 'expression.parenthesized'>
 				| V.Read<JavaMap, 'expression.subscript'>
 				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
@@ -7988,7 +8141,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'this'
 				| 'void'
-				| V.Unmapped<'java:method_reference'>
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -8001,6 +8153,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.InstanceofExpression.Parsed
 				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
 				| T.StringLiteralLine.Parsed
@@ -8196,6 +8349,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'expression.interpolation': TSKindId.StringInterpolation;
 			readonly 'expression.lambda': TSKindId.LambdaExpression;
 			readonly 'expression.member': TSKindId.FieldAccess | TSKindId.MethodInvocationArm | TSKindId.QualifiedSuper;
+			readonly 'expression.member_reference': TSKindId.MethodReference;
 			readonly 'expression.parenthesized': TSKindId.ParenthesizedExpression;
 			readonly 'expression.subscript': TSKindId.ArrayAccess;
 			readonly 'expression.unary.bitwise_not': TSKindId.UnaryExpression;
@@ -8352,6 +8506,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'expression.interpolation': never;
 		readonly 'expression.lambda': never;
 		readonly 'expression.member': never;
+		readonly 'expression.member_reference': never;
 		readonly 'expression.parenthesized': never;
 		readonly 'expression.subscript': never;
 		readonly 'expression.unary': never;
@@ -8525,6 +8680,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -8881,6 +9037,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -8958,6 +9115,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -9035,6 +9193,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -9112,6 +9271,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -9189,6 +9349,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -9266,6 +9427,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -9343,6 +9505,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -9420,6 +9583,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -9497,6 +9661,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -9574,6 +9739,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -9651,6 +9817,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -9728,6 +9895,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -9804,6 +9972,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -9878,6 +10047,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -9954,6 +10124,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -10028,6 +10199,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -10104,6 +10276,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -10178,6 +10351,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -10254,6 +10428,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -10328,6 +10503,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -10404,6 +10580,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -10478,6 +10655,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -10554,6 +10732,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -10628,6 +10807,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -10704,6 +10884,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -10778,6 +10959,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -10854,6 +11036,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -10928,6 +11111,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11004,6 +11188,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11078,6 +11263,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11154,6 +11340,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11228,6 +11415,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11304,6 +11492,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11378,6 +11567,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11454,6 +11644,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11528,6 +11719,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11604,6 +11796,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11678,6 +11871,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11754,6 +11948,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11828,6 +12023,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11904,6 +12100,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -11978,6 +12175,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -12054,6 +12252,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -12128,6 +12327,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -12204,6 +12404,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -12278,6 +12479,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -12354,6 +12556,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -12446,6 +12649,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -12536,6 +12740,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -12625,6 +12830,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -12714,6 +12920,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -12788,6 +12995,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -12862,6 +13070,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -12938,6 +13147,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -13014,6 +13224,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -13057,6 +13268,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.call.member': 'call.member';
 				readonly 'expression.call.template': 'template';
 				readonly 'expression.collection.list': 'list';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'identifier.qualified': 'qualified';
@@ -13085,6 +13297,55 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 			};
 			readonly property: { readonly 'identifier.receiver': 'receiver'; readonly 'identifier.super': 'super' };
+		};
+		readonly 'expression.member_reference': {
+			readonly object: {
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.member_reference': 'member_reference';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'identifier.super': 'super';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.multiline': 'multiline';
+				readonly 'type.array': 'array';
+				readonly 'type.generic': 'generic';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.character': 'primitive.character';
+				readonly 'type.primitive.floating.float32': 'float32';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.integral.int16': 'int16';
+				readonly 'type.primitive.integral.int32': 'int32';
+				readonly 'type.primitive.integral.int64': 'int64';
+				readonly 'type.primitive.integral.int8': 'int8';
+				readonly 'type.primitive.void': 'void';
+			};
+			readonly typeArguments: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.array': 'array';
+				readonly 'type.generic': 'generic';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.character': 'character';
+				readonly 'type.primitive.floating.float32': 'float32';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.integral.int16': 'int16';
+				readonly 'type.primitive.integral.int32': 'int32';
+				readonly 'type.primitive.integral.int64': 'int64';
+				readonly 'type.primitive.integral.int8': 'int8';
+			};
 		};
 		readonly 'expression.parenthesized': {
 			readonly expression: {
@@ -13128,6 +13389,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -13204,6 +13466,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -13305,6 +13568,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -13404,6 +13668,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -13501,6 +13766,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -13577,6 +13843,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -13653,6 +13920,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.conditional': 'conditional';
 				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
@@ -13725,7 +13993,6 @@ declare module '@sittir/types/vocabulary' {
 		readonly 'java:annotated_type': T.AnnotatedType.Parsed;
 		readonly 'java:annotation_type_declaration': T.AnnotationTypeDeclaration.Parsed;
 		readonly 'java:formal_parameters_list': T.FormalParametersList.Parsed;
-		readonly 'java:method_reference': T.MethodReference.Parsed;
 		readonly 'java:package_declaration': T.PackageDeclaration.Parsed;
 		readonly 'java:synchronized_statement': T.SynchronizedStatement.Parsed;
 		readonly 'java:variable_declarator': T.VariableDeclarator.Parsed;
