@@ -166,7 +166,7 @@ export function storageNodeOf<T extends StorageNode>(node: T | AssembledAlias<T>
 }
 
 // on AssembledNodeBase, inherited by every node class:
-static [Symbol.hasInstance]<V>(value: unknown extends V ? V : AssembledAlias extends V ? never : V): boolean {
+static [Symbol.hasInstance]<V>(value: unknown extends V ? V : [Extract<V, { modelType: 'alias' }>] extends [never] ? V : never): boolean {
 	return Function.prototype[Symbol.hasInstance].call(this, value);
 }
 
