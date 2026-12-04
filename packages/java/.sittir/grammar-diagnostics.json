@@ -362,48 +362,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "java",
-    "message": "conflict between primary_expression, _unannotated_type, scoped_type_identifier on '.' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "primary_expression",
-          "_unannotated_type",
-          "scoped_type_identifier"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "primary_expression"
-        ],
-        [
-          "_unannotated_type"
-        ],
-        [
-          "scoped_type_identifier"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "identifier"
-        ],
-        "lookahead": "'.'",
-        "interpretations": [
-          "primary_expression",
-          "_unannotated_type",
-          "scoped_type_identifier",
-          "scoped_type_identifier"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "java",
     "message": "conflict between primary_expression, _unannotated_type on '[' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -476,6 +434,151 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "java",
+    "message": "conflict between primary_expression, scoped_identifier, _unannotated_type, scoped_type_identifier, qualified_super, qualified_this on '.' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "scoped_identifier",
+          "_unannotated_type",
+          "scoped_type_identifier",
+          "qualified_super",
+          "qualified_this"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "scoped_identifier"
+        ],
+        [
+          "_unannotated_type"
+        ],
+        [
+          "scoped_type_identifier"
+        ],
+        [
+          "qualified_super",
+          "method_reference"
+        ],
+        [
+          "qualified_this",
+          "primary_expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "identifier"
+        ],
+        "lookahead": "'.'",
+        "interpretations": [
+          "primary_expression",
+          "scoped_identifier",
+          "_unannotated_type",
+          "scoped_type_identifier",
+          "scoped_type_identifier",
+          "qualified_super",
+          "qualified_this"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "java",
+    "message": "conflict between primary_expression, scoped_identifier, qualified_super, qualified_this on '.' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "scoped_identifier",
+          "qualified_super",
+          "qualified_this"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "scoped_identifier"
+        ],
+        [
+          "qualified_super",
+          "method_reference"
+        ],
+        [
+          "qualified_this",
+          "primary_expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "_reserved_identifier"
+        ],
+        "lookahead": "'.'",
+        "interpretations": [
+          "primary_expression",
+          "scoped_identifier",
+          "qualified_super",
+          "qualified_this"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "java",
+    "message": "conflict between scoped_identifier, scoped_type_identifier on '.' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "scoped_identifier",
+          "scoped_type_identifier"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "scoped_identifier"
+        ],
+        [
+          "scoped_type_identifier"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "identifier",
+          "'.'",
+          "identifier"
+        ],
+        "lookahead": "'.'",
+        "interpretations": [
+          "scoped_identifier",
+          "scoped_type_identifier"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "java",
     "message": "conflict between yield_statement, _reserved_identifier on '(' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -509,6 +612,21 @@
   },
   {
     "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "java",
+    "message": "upstream declares the conflict _unannotated_type, primary_expression, scoped_type_identifier, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "_unannotated_type",
+        "primary_expression",
+        "scoped_type_identifier"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
     "code": "conflict-dynamic-precedence-authored",
     "severity": "info",
     "grammar": "java",
@@ -523,6 +641,25 @@
       ],
       "landedIn": [
         "qualified_super"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "java",
+    "ownerKind": "primary_expression",
+    "message": "the authored 'primary_expression' changes its dynamic precedence from [] upstream to [1]",
+    "canProceed": true,
+    "details": {
+      "rule": "primary_expression",
+      "upstream": [],
+      "landed": [
+        1
+      ],
+      "landedIn": [
+        "qualified_this"
       ]
     }
   },
@@ -1960,6 +2097,36 @@
     "code": "portable-pick-undecided",
     "severity": "warning",
     "canProceed": true,
+    "ownerKind": "field_access",
+    "slotName": "object",
+    "message": "expression.member: nothing picks among qualified_super, qualified_this in field_access's slot object"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "method_reference",
+    "slotName": "content",
+    "message": "expression.member: nothing picks among qualified_super, qualified_this in method_reference's slot content"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "method_invocation_arm",
+    "slotName": "object",
+    "message": "expression.member: nothing picks among qualified_super, qualified_this in method_invocation_arm's slot object"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
     "ownerKind": "string_interpolation",
     "slotName": "expression",
     "message": "literal.number.float: nothing picks among decimal_floating_point_literal, hex_floating_point_literal in string_interpolation's slot expression"
@@ -2390,16 +2557,6 @@
     "code": "portable-pick-undecided",
     "severity": "warning",
     "canProceed": true,
-    "ownerKind": "qualified_super",
-    "slotName": "object",
-    "message": "literal.number.float: nothing picks among decimal_floating_point_literal, hex_floating_point_literal in qualified_super's slot object"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
     "ownerKind": "update_expression_postfix",
     "slotName": "expression",
     "message": "literal.number.float: nothing picks among decimal_floating_point_literal, hex_floating_point_literal in update_expression_postfix's slot expression"
@@ -2741,6 +2898,358 @@
     "severity": "warning",
     "canProceed": true,
     "message": "expression.call.function: expression.member has no arm that fits function's seats"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.call is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.call.construct is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.call.member is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.call.template is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.collection.list is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.member is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.member_reference is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.parenthesized is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.subscript is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.boolean.false is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.boolean.true is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.character is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.class is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.null is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.number.float is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.number.integer is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.number.integer.binary is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.number.integer.hex is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.number.integer.octal is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.string is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.string.multiline is a path the slot's type admits that arm 327's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.call is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.call.construct is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.call.member is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.call.template is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.collection.list is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.member is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.member_reference is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.parenthesized is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: expression.subscript is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.boolean.false is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.boolean.true is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.character is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.class is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.null is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.number.float is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.number.integer is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.number.integer.binary is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.number.integer.hex is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.number.integer.octal is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.string is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: literal.string.multiline is a path the slot's type admits that arm 326's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: identifier.qualified is a path the slot's type admits that arm 319's seats don't place, though another arm of expression.member does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "expression.member.object: identifier.qualified is a path the slot's type admits that arm 189's seats don't place, though another arm of expression.member does"
   },
   {
     "scope": "grammar",

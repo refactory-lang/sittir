@@ -1737,7 +1737,7 @@ export function wrapFieldAccess(data: T.FieldAccess, tree: TreeHandle): T.FieldA
 			return hydrateSlot<T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, '_object', tree);
 		},
 		property() {
-			return hydrateSlot<T.Identifier | TSKindId.This>(this, '_property', tree);
+			return hydrateSlot<T.Identifier>(this, '_property', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -12628,7 +12628,7 @@ export function wrapQualifiedSuper(data: T.QualifiedSuper, tree: TreeHandle): T.
 		...data,
 		$type: TSKindId.QualifiedSuper as const,
 		object() {
-			return hydrateSlot<T.PrimaryExpression>(this, '_object', tree);
+			return hydrateSlot<T.Identifier | T.ScopedIdentifier>(this, '_object', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -12669,6 +12669,52 @@ function wrapQualifiedSuper$with(node: Held, setter: string, args: readonly unkn
 }
 function wrapQualifiedSuper$with$object(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapQualifiedSuper$with(receiverOf(this, '$with.object'), 'object', args);
+}
+
+export function wrapQualifiedThis(data: T.QualifiedThis, tree: TreeHandle): T.QualifiedThis.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.QualifiedThis as const,
+		object() {
+			return hydrateSlot<T.Identifier | T.ScopedIdentifier>(this, '_object', tree);
+		},
+		$with: undefined as unknown as object,
+		$render: () => renderText(handle, node),
+		toString: () => node.$render(),
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
+		$engine: handle && (() => handle.current),
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[READ_TREE]: tree,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { object: wrapQualifiedThis$with$object, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.QualifiedThis.Parsed;
+}
+function wrapQualifiedThis$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.QualifiedThis;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'object':
+			return applySetter(args, (v: NonNullable<T.QualifiedThis['_object']>) =>
+				rebuilt(node, handle, () =>
+					wrapQualifiedThis({ ...$edited(data), _object: admitSlot(handle, TSKindId.QualifiedThis, 'object', v) }, tree)
+				)
+			);
+	}
+	throw new Error(`qualified_this has no $with.${setter}`);
+}
+function wrapQualifiedThis$with$object(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapQualifiedThis$with(receiverOf(this, '$with.object'), 'object', args);
 }
 
 export function wrapFormalParametersReceiver(
@@ -14172,7 +14218,7 @@ function viewFieldAccess$object(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2, 4, 3, 2);
 }
 function viewFieldAccess$property(this: RecordHandle) {
-	return viewSlot<T.Identifier | TSKindId.This>(this, 6, 4, 3, 3);
+	return viewSlot<T.Identifier>(this, 6, 3, 1, 3);
 }
 function viewFieldAccess(data: RecordPosition, tree: TreeHandle): T.FieldAccess.Parsed {
 	const node = {
@@ -19397,7 +19443,7 @@ function viewForStatementArm(data: RecordPosition, tree: TreeHandle): T.ForState
 }
 
 function viewQualifiedSuper$object(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression>(this, 2, 4, 3, 2);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 3, 1, 2);
 }
 function viewQualifiedSuper(data: RecordPosition, tree: TreeHandle): T.QualifiedSuper.Parsed {
 	const node = {
@@ -19422,6 +19468,34 @@ function viewQualifiedSuper(data: RecordPosition, tree: TreeHandle): T.Qualified
 	node.$with = { object: $with$object, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.QualifiedSuper.Parsed;
+}
+
+function viewQualifiedThis$object(this: RecordHandle) {
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 3, 1, 2);
+}
+function viewQualifiedThis(data: RecordPosition, tree: TreeHandle): T.QualifiedThis.Parsed {
+	const node = {
+		$type: TSKindId.QualifiedThis as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		object: viewQualifiedThis$object,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { object: $with$object, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.QualifiedThis.Parsed;
 }
 
 function viewFormalParametersReceiver$receiverParameter(this: RecordHandle) {
@@ -20262,6 +20336,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ResourceArm]: (d, t) => wrapResourceArm(d as unknown as T.ResourceArm, t),
 	[TSKindId.ForStatementArm]: (d, t) => wrapForStatementArm(d as unknown as T.ForStatementArm, t),
 	[TSKindId.QualifiedSuper]: (d, t) => wrapQualifiedSuper(d as unknown as T.QualifiedSuper, t),
+	[TSKindId.QualifiedThis]: (d, t) => wrapQualifiedThis(d as unknown as T.QualifiedThis, t),
 	[TSKindId.FormalParametersReceiver]: (d, t) =>
 		wrapFormalParametersReceiver(d as unknown as T.FormalParametersReceiver, t),
 	[TSKindId.FormalParametersList]: (d, t) => wrapFormalParametersList(d as unknown as T.FormalParametersList, t),
@@ -20439,6 +20514,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ResourceArm]: viewResourceArm,
 	[TSKindId.ForStatementArm]: viewForStatementArm,
 	[TSKindId.QualifiedSuper]: viewQualifiedSuper,
+	[TSKindId.QualifiedThis]: viewQualifiedThis,
 	[TSKindId.FormalParametersReceiver]: viewFormalParametersReceiver,
 	[TSKindId.FormalParametersList]: viewFormalParametersList,
 	[TSKindId.StringLiteralLine]: viewStringLiteralLine,

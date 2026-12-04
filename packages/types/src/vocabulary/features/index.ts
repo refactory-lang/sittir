@@ -31,6 +31,7 @@ export type { CFamilyUnaryOperators } from './c-family-unary-operators/index.ts'
 export type { CLike } from './c-like/index.ts';
 export type { CStrings } from './c-strings/index.ts';
 export type { Characters } from './characters/index.ts';
+export type { ClassLiterals } from './methods/classes/class-literals/index.ts';
 export type { ClassVisibility } from './visibility/class-visibility/index.ts';
 export type { Classes } from './methods/classes/index.ts';
 export type { CoerciveEquality } from './coercive-equality/index.ts';

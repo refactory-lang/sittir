@@ -190,6 +190,7 @@ export const buildAssertStatementArm = dispatched(() => backend().buildAssertSta
 export const buildResourceArm = dispatched(() => backend().buildResourceArm);
 export const buildForStatementArm = dispatched(() => backend().buildForStatementArm);
 export const buildQualifiedSuper = dispatched(() => backend().buildQualifiedSuper);
+export const buildQualifiedThis = dispatched(() => backend().buildQualifiedThis);
 export const buildTextBlockWhiteSpace = dispatched(() => backend().buildTextBlockWhiteSpace);
 export const buildFormalParametersReceiver = dispatched(() => backend().buildFormalParametersReceiver);
 export const buildFormalParametersList = dispatched(() => backend().buildFormalParametersList);
@@ -379,6 +380,7 @@ export const _factoryMap = {
 	resource_arm: buildResourceArm,
 	for_statement_arm: buildForStatementArm,
 	qualified_super: buildQualifiedSuper,
+	qualified_this: buildQualifiedThis,
 	text_block_white_space: buildTextBlockWhiteSpace,
 	formal_parameters_receiver: buildFormalParametersReceiver,
 	formal_parameters_list: buildFormalParametersList,

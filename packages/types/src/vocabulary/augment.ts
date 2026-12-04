@@ -31,6 +31,7 @@ import type * as byteStrings from './features/byte-strings/index.ts';
 import type * as cFamilyUnaryOperators from './features/c-family-unary-operators/index.ts';
 import type * as cStrings from './features/c-strings/index.ts';
 import type * as characters from './features/characters/index.ts';
+import type * as classLiterals from './features/methods/classes/class-literals/index.ts';
 import type * as classVisibility from './features/visibility/class-visibility/index.ts';
 import type * as classes from './features/methods/classes/index.ts';
 import type * as coerciveEquality from './features/coercive-equality/index.ts';
@@ -4091,6 +4092,8 @@ declare module './literal.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'literal.character'> = 'literal.character'
 		> extends characters.Literal.Character<G, K> {}
+		interface Class<G extends GrammarMap, K extends gate.Under<'literal.class'> = 'literal.class'> extends classLiterals
+			.Literal.Class<G, K> {}
 		interface Ellipsis<
 			G extends GrammarMap,
 			K extends gate.Under<'literal.ellipsis'> = 'literal.ellipsis'
@@ -4397,6 +4400,7 @@ declare module './literal.ts' {
 			| V.Literal.Boolean.False<G>
 			| V.Literal.Boolean.True<G>
 			| V.Literal.Character<G>
+			| V.Literal.Class<G>
 			| V.Literal.Ellipsis<G>
 			| V.Literal.Null<G>
 			| V.Literal.Null.Undefined<G>
@@ -6573,6 +6577,7 @@ declare module './map.ts' {
 		readonly 'literal.boolean.false': V.Literal.Boolean.False<G>;
 		readonly 'literal.boolean.true': V.Literal.Boolean.True<G>;
 		readonly 'literal.character': gate.In<G, features.Characters, V.Literal.Character<G>>;
+		readonly 'literal.class': gate.In<G, features.ClassLiterals, V.Literal.Class<G>>;
 		readonly 'literal.ellipsis': gate.In<G, features.EllipsisLiteral, V.Literal.Ellipsis<G>>;
 		readonly 'literal.null': gate.In<G, features.LiteralFacets, V.Literal.Null<G>>;
 		readonly 'literal.null.undefined': gate.In<G, features.UndefinedValue, V.Literal.Null.Undefined<G>>;

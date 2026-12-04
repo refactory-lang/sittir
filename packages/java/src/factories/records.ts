@@ -67,6 +67,9 @@ import {
 import type { BuiltText, BuiltViews, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
 
 import {
+	_reservedWordList_buildIdentifier,
+	type _ReservedWord_buildIdentifier,
+	_reservedWords_buildIdentifier,
 	_leafRe_buildHexIntegerLiteral,
 	_leafRe_buildStringFragment,
 	_leafRe_buildMultilineStringFragment,
@@ -2370,12 +2373,7 @@ export function buildFieldAccess<
 export function buildFieldAccess(config: T.FieldAccess.Config): T.FieldAccess.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldAccess, [config]);
 	const _object = kindIdStorage<NonNullable<T.FieldAccess['_object']>>(config.object);
-	const _property = rejectKeywordText(
-		kindIdStorage<NonNullable<T.FieldAccess['_property']>>(config.property),
-		'FieldAccess.property',
-		TSKindId.Identifier,
-		['this']
-	);
+	const _property = config.property;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_access', { object: _object, property: _property });
 	const arena = engineArenaOf(handle);
@@ -2392,12 +2390,7 @@ export function buildFieldAccess(config: T.FieldAccess.Config): T.FieldAccess.Bo
 function buildFieldAccess$patch(source: object, config: T.FieldAccess.Config): T.FieldAccess.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldAccess, [config]);
 	const _object = kindIdStorage<NonNullable<T.FieldAccess['_object']>>(config.object);
-	const _property = rejectKeywordText(
-		kindIdStorage<NonNullable<T.FieldAccess['_property']>>(config.property),
-		'FieldAccess.property',
-		TSKindId.Identifier,
-		['this']
-	);
+	const _property = config.property;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_access', { object: _object, property: _property });
 	const arena = engineArenaOf(handle);
@@ -2437,12 +2430,7 @@ function buildFieldAccess$set(
 		}
 		case 'property': {
 			const config = input;
-			const _property = rejectKeywordText(
-				kindIdStorage<NonNullable<T.FieldAccess['_property']>>(config.property),
-				'FieldAccess.property',
-				TSKindId.Identifier,
-				['this']
-			);
+			const _property = config.property;
 			return setSlot(
 				source,
 				TSKindId.FieldAccess as const,
@@ -2462,7 +2450,7 @@ function withFieldAccess(node: object, setter: string, args: readonly unknown[])
 				rebuilt(node, handle, () => buildFieldAccess$set(node, 'object', { object: value }))
 			);
 		case 'property':
-			return applySetter(args, (value: Admit<NonNullable<T.FieldAccess.Config>['property']>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildFieldAccess$set(node, 'property', { property: value }))
 			);
 	}
@@ -14079,11 +14067,14 @@ export const buildThis: TSKindId.This = TSKindId.This;
 
 export const buildSuper: TSKindId.Super = TSKindId.Super;
 
-export function buildIdentifier(text: string): T.Identifier.Bound {
+export function buildIdentifier<const W extends string>(
+	text: W extends _ReservedWord_buildIdentifier ? never : W
+): T.Identifier.Bound {
 	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
+	if (_reservedWords_buildIdentifier.has(text)) throw new Error(`identifier: '${text}' is a reserved word`);
 	const handle = currentHandle();
 	return engineArenaOf(handle).leaf(leafIdentifier, text) as unknown as T.Identifier.Bound;
 }
@@ -17784,11 +17775,11 @@ function withForStatementArm(node: object, setter: string, args: readonly unknow
 	throw new Error(`for_statement_arm has no $with.${setter}`);
 }
 
-export function buildQualifiedSuper<V extends Admit<T.PrimaryExpression>>(
+export function buildQualifiedSuper<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
 	value: V & RefuseUndeclared<V>
 ): T.QualifiedSuper.Bound;
-export function buildQualifiedSuper(value: Admit<T.PrimaryExpression>): T.QualifiedSuper.Bound {
-	const _object = kindIdStorage<NonNullable<T.QualifiedSuper['_object']>>(value);
+export function buildQualifiedSuper(value: Admit<T.Identifier | T.ScopedIdentifier>): T.QualifiedSuper.Bound {
+	const _object = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'qualified_super', { object: _object });
 	const arena = engineArenaOf(handle);
@@ -17801,8 +17792,11 @@ export function buildQualifiedSuper(value: Admit<T.PrimaryExpression>): T.Qualif
 	});
 }
 
-function buildQualifiedSuper$patch(source: object, value: Admit<T.PrimaryExpression>): T.QualifiedSuper.Bound {
-	const _object = kindIdStorage<NonNullable<T.QualifiedSuper['_object']>>(value);
+function buildQualifiedSuper$patch(
+	source: object,
+	value: Admit<T.Identifier | T.ScopedIdentifier>
+): T.QualifiedSuper.Bound {
+	const _object = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'qualified_super', { object: _object });
 	const arena = engineArenaOf(handle);
@@ -17818,11 +17812,55 @@ function withQualifiedSuper(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'object':
-			return applySetter(args, (value: Admit<NonNullable<T.PrimaryExpression>>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
 				rebuilt(node, handle, () => buildQualifiedSuper$patch(node, value))
 			);
 	}
 	throw new Error(`qualified_super has no $with.${setter}`);
+}
+
+export function buildQualifiedThis<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
+	value: V & RefuseUndeclared<V>
+): T.QualifiedThis.Bound;
+export function buildQualifiedThis(value: Admit<T.Identifier | T.ScopedIdentifier>): T.QualifiedThis.Bound {
+	const _object = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'qualified_this', { object: _object });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.QualifiedThis as const, { _object });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.QualifiedThis as const);
+		storeCell(arena, record, 2, 2, _object);
+		const node = arena.view(record);
+		return node as unknown as T.QualifiedThis.Bound;
+	});
+}
+
+function buildQualifiedThis$patch(
+	source: object,
+	value: Admit<T.Identifier | T.ScopedIdentifier>
+): T.QualifiedThis.Bound {
+	const _object = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'qualified_this', { object: _object });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.QualifiedThis as const, { _object });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.QualifiedThis as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'object', _object));
+		const node = arena.view(record);
+		return node as unknown as T.QualifiedThis.Bound;
+	});
+}
+function withQualifiedThis(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'object':
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
+				rebuilt(node, handle, () => buildQualifiedThis$patch(node, value))
+			);
+	}
+	throw new Error(`qualified_this has no $with.${setter}`);
 }
 
 export function buildTextBlockWhiteSpace(text: string): T.TextBlockWhiteSpace.Bound {
@@ -18983,6 +19021,7 @@ export type FluentKindMap = {
 	resource_arm: T.ResourceArm.Bound;
 	for_statement_arm: T.ForStatementArm.Bound;
 	qualified_super: T.QualifiedSuper.Bound;
+	qualified_this: T.QualifiedThis.Bound;
 	text_block_white_space: T.TextBlockWhiteSpace;
 	formal_parameters_receiver: T.FormalParametersReceiver.Bound;
 	formal_parameters_list: T.FormalParametersList.Bound;
@@ -19173,6 +19212,7 @@ export const _factoryMap = {
 	resource_arm: buildResourceArm,
 	for_statement_arm: buildForStatementArm,
 	qualified_super: buildQualifiedSuper,
+	qualified_this: buildQualifiedThis,
 	text_block_white_space: buildTextBlockWhiteSpace,
 	formal_parameters_receiver: buildFormalParametersReceiver,
 	formal_parameters_list: buildFormalParametersList,
@@ -19348,15 +19388,16 @@ export const builtViews: BuiltViews = Object.freeze({
 		324: withResourceArm,
 		325: withForStatementArm,
 		326: withQualifiedSuper,
-		327: withFormalParametersReceiver,
-		328: withFormalParametersList,
-		329: withStringLiteralLine,
-		330: withStringLiteralTextBlock,
-		331: withTryStatementCatches,
-		332: withTryStatementFinally,
-		333: withUpdateExpressionPostfix,
-		334: withUpdateExpressionPrefix,
-		372: withTypeIdentifier
+		327: withQualifiedThis,
+		328: withFormalParametersReceiver,
+		329: withFormalParametersList,
+		330: withStringLiteralLine,
+		331: withStringLiteralTextBlock,
+		332: withTryStatementCatches,
+		333: withTryStatementFinally,
+		334: withUpdateExpressionPostfix,
+		335: withUpdateExpressionPrefix,
+		373: withTypeIdentifier
 	}),
 	words: Object.freeze({
 		3: 6,
@@ -19512,14 +19553,15 @@ export const builtViews: BuiltViews = Object.freeze({
 		325: 3,
 		326: 3,
 		327: 3,
-		328: 4,
-		329: 3,
-		330: 4,
+		328: 3,
+		329: 4,
+		330: 3,
 		331: 4,
-		332: 5,
-		333: 4,
+		332: 4,
+		333: 5,
 		334: 4,
-		372: 3
+		335: 4,
+		373: 3
 	}),
 	cells: Object.freeze({
 		3: 2,
@@ -19682,7 +19724,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		332: 2,
 		333: 2,
 		334: 2,
-		372: 2
+		335: 2,
+		373: 2
 	}),
 	places: Object.freeze({
 		3: [
@@ -19783,7 +19826,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		189: [
 			[2, 2, 4, 3, 0, '_object'],
-			[6, 3, 4, 3, 0, '_property']
+			[6, 3, 3, 1, 0, '_property']
 		],
 		190: [
 			[2, 2, 4, 3, 0, '_template_processor'],
@@ -20174,35 +20217,36 @@ export const builtViews: BuiltViews = Object.freeze({
 			[16, 6, 4, 3, 0, '_value']
 		],
 		325: [[2, 2, 1, 3, 4, '_init']],
-		326: [[2, 2, 4, 3, 0, '_object']],
-		327: [[2, 2, 3, 1, 0, '_receiver_parameter']],
-		328: [
+		326: [[2, 2, 3, 1, 0, '_object']],
+		327: [[2, 2, 3, 1, 0, '_object']],
+		328: [[2, 2, 3, 1, 0, '_receiver_parameter']],
+		329: [
 			[2, 2, 3, 1, 0, '_receiver_parameter'],
 			[5, 3, 1, 1, 3, '_element']
 		],
-		329: [[2, 2, 1, 1, 3, '_elements']],
-		330: [
+		330: [[2, 2, 1, 1, 3, '_elements']],
+		331: [
 			[2, 2, 3, 1, 0, '_white_space'],
 			[5, 3, 1, 1, 3, '_elements']
 		],
-		331: [
+		332: [
 			[2, 2, 3, 1, 0, '_body'],
 			[5, 3, 1, 1, 3, '_catch_clause']
 		],
-		332: [
+		333: [
 			[2, 2, 3, 1, 0, '_body'],
 			[5, 3, 1, 1, 3, '_catch_clause'],
 			[6, 4, 3, 1, 0, '_finally_clause']
 		],
-		333: [
+		334: [
 			[2, 2, 4, 3, 0, '_expression'],
 			[6, 3, 1, 2, 0, '_operator']
 		],
-		334: [
+		335: [
 			[2, 2, 1, 2, 0, '_operator'],
 			[3, 3, 4, 3, 0, '_expression']
 		],
-		372: [[2, 2, 3, 1, 0, '_content']]
+		373: [[2, 2, 3, 1, 0, '_content']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,

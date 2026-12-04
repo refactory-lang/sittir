@@ -52,6 +52,99 @@ describe.each(Object.entries(engines))('a qualified super reads as a member acce
 	});
 });
 
+describe.each(Object.entries(engines))('a qualified super or this is qualified by a type name, in %s storage', (_, engine) => {
+	const member = (object: unknown, property: string) => ({ $path: 'expression.member', object, property });
+	const typeName = { $path: 'identifier.qualified', scope: 'A', name: 'B' };
+
+	it.each(['r = foo().super::m;', 'r = (A).super::m;', 'r = foo().super.x;', 'foo().super.m();', 'r = foo().this;'])('%s does not parse: only a type name qualifies super or this', (statement) => {
+		expect(engine.parse(`class C { void f() { ${statement} } }`).$errors.length).toBeGreaterThan(0);
+	});
+
+	it.each([
+		['A.B.super::m', { $path: 'expression.member_reference', object: member(typeName, 'super'), name: 'm' }],
+		['A.B.super.m()', { $path: 'expression.call.member', function: member(member(typeName, 'super'), 'm'), arguments: [] }],
+		['A.B.this.x', member(member(typeName, 'this'), 'x')],
+		['A.this.m()', { $path: 'expression.call.member', function: member(member('A', 'this'), 'm'), arguments: [] }],
+		['this.x', member('this', 'x')],
+		['this.m()', { $path: 'expression.call.member', function: member('this', 'm'), arguments: [] }]
+	])('%s reads its qualifier as a type name and builds back', async (expression, expected) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(`class C { void f() { x = ${expression}; } }`);
+		expect(parsed.$errors).toHaveLength(0);
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).AssignmentExpression as never)][0];
+		const read = (runtime.read(node as never) as { readonly right: unknown }).right;
+		expect(read).toEqual(expected);
+		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(expression);
+	});
+
+	it('a qualified this stands as a primary of its own, and both builders build it where a primary goes', async () => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse('class C { Object f() { return A.this; } }');
+		expect(parsed.$errors).toHaveLength(0);
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).ReturnStatement as never)][0];
+		const read = runtime.read(node as never) as { readonly $path: string };
+		expect(read).toEqual({ $path: 'statement.return', expression: member('A', 'this') });
+		const generated = scopeBuilders(engine, portableBuild) as unknown as { readonly statement: { readonly return: (input: unknown) => unknown } };
+		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe('returnA.this;');
+		expect(withoutSpace(String(engine.render(generated.statement.return(read) as never)))).toBe('returnA.this;');
+	});
+});
+
+describe.each(Object.entries(engines))('a reserved word never reads as an identifier, in %s storage', (_, engine) => {
+	it.each([
+		'int f(Object o) { return switch (o) { case final void s -> 1; default -> 0; }; }',
+		'int f(Object o) { return switch (o) { case @A void s -> 1; default -> 0; }; }',
+		'boolean f(Object x) { return x instanceof void; }',
+		'List<void> l;'
+	])('%s does not parse', (member) => {
+		expect(engine.parse(`class C { ${member} }`).$errors.length).toBeGreaterThan(0);
+	});
+
+	it.each(['void m() {}', 'Object m() { return void.class; }', 'int f(Object o) { return switch (o) { case Point(int x, int _) -> 1; default -> 0; }; }'])('%s parses', (member) => {
+		expect(engine.parse(`class C { ${member} }`).$errors).toHaveLength(0);
+	});
+});
+
+describe.each(Object.entries(engines))('a class literal reads as literal.class holding its type, in %s storage', (_, engine) => {
+	const readOf = async (expression: string) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(`class C { void f() { x = ${expression}; } }`);
+		expect(parsed.$errors).toHaveLength(0);
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).AssignmentExpression as never)][0];
+		const read = (runtime.read(node as never) as { readonly right: Record<string, unknown> }).right;
+		const generated = scopeBuilders(engine, portableBuild) as unknown as Record<string, Record<string, (input: unknown) => unknown>>;
+		const built = (value: unknown) => withoutSpace(String(engine.render(runtime.build(value as never) as never)));
+		const generatedOf = (value: { readonly $path: string }) => {
+			const [scope, ...rest] = value.$path.split('.');
+			return withoutSpace(String(engine.render(generated[scope!]![rest.join('_')]!(value) as never)));
+		};
+		return { read, built, generatedOf };
+	};
+	const literal = (type: unknown) => ({ $path: 'literal.class', type });
+
+	it.each([
+		['void.class', literal('void')],
+		['int.class', literal('int')],
+		['String.class', literal('String')],
+		['String.class::getName', { $path: 'expression.member_reference', object: literal('String'), name: 'getName' }]
+	])('%s reads and builds back in both builders', async (expression, expected) => {
+		const { read, built, generatedOf } = await readOf(expression);
+		expect(read).toEqual(expected);
+		expect(built(read)).toBe(expression);
+		expect(generatedOf(read as { $path: string })).toBe(expression);
+	});
+
+	it('String[].class.getName() reads the array type as the literal\'s type, and builds back', async () => {
+		const { read, built } = await readOf('String[].class.getName()');
+		expect(read).toEqual({
+			$path: 'expression.call.member',
+			function: { $path: 'expression.member', object: literal({ $path: 'type.array', element: 'String', dimensions: [] }), property: 'getName' },
+			arguments: []
+		});
+		expect(built(read)).toBe('String[].class.getName()');
+	});
+});
+
 describe.each(Object.entries(engines))("a call reads its callee as its function, a member call's as a member access, in %s storage", (_, engine) => {
 	const member = (object: unknown, property: string) => ({ $path: 'expression.member', object, property });
 	it.each([

@@ -115,10 +115,10 @@ export const records = {
 		class_body: { word: 13, width: 3, forms: 1, built: 6 }
 	},
 	FieldAccessNode: {
-		words: 10,
+		words: 9,
 		builtWords: 4,
 		object: { word: 2, width: 4, forms: 3, built: 2 },
-		property: { word: 6, width: 4, forms: 3, built: 3 }
+		property: { word: 6, width: 3, forms: 1, built: 3 }
 	},
 	TemplateExpressionNode: {
 		words: 9,
@@ -728,7 +728,8 @@ export const records = {
 		value: { word: 16, width: 4, forms: 3, built: 6 }
 	},
 	ForStatementArmNode: { words: 3, builtWords: 3, init: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
-	QualifiedSuperNode: { words: 6, builtWords: 3, object: { word: 2, width: 4, forms: 3, built: 2 } },
+	QualifiedSuperNode: { words: 5, builtWords: 3, object: { word: 2, width: 3, forms: 1, built: 2 } },
+	QualifiedThisNode: { words: 5, builtWords: 3, object: { word: 2, width: 3, forms: 1, built: 2 } },
 	TextBlockWhiteSpaceNode: { words: 2, builtWords: 2 },
 	FormalParametersReceiverNode: {
 		words: 5,

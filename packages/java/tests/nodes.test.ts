@@ -689,6 +689,15 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.This);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
+		it('qualifiedThis builds the parent', () => {
+			const node = ir.methodReference.qualifiedThis({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				content: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.MethodReference);
+			expect((node as any).content()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
 		it('identifier builds the parent', () => {
 			const node = ir.methodReference.identifier({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
@@ -793,7 +802,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('qualifiedSuper builds the parent', () => {
 			const node = ir.methodReference.qualifiedSuper({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				content: TSKindId.This as never
+				content: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.MethodReference);
 			expect((node as any).content()).toBeDefined();
@@ -3159,15 +3168,29 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('qualified_super', () => {
 		it('factory produces correct type', () => {
-			const node = ir.qualifiedSuper(TSKindId.This as never);
+			const node = ir.qualifiedSuper({ $type: TSKindId.Identifier, text: 'test' } as never);
 			expect(node.$type).toBe(TSKindId.QualifiedSuper);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.qualifiedSuper(TSKindId.This as never);
+			const node = ir.qualifiedSuper({ $type: TSKindId.Identifier, text: 'test' } as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('this');
+			expect(rendered).toContain('test');
+		});
+	});
+
+	describe('qualified_this', () => {
+		it('factory produces correct type', () => {
+			const node = ir.qualifiedThis({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.QualifiedThis);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.qualifiedThis({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
 		});
 	});
 

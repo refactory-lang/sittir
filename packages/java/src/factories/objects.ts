@@ -68,6 +68,61 @@ import {
 	unaffixed
 } from '@sittir/common/utils';
 
+export const _reservedWordList_buildIdentifier = [
+	'abstract',
+	'assert',
+	'boolean',
+	'break',
+	'byte',
+	'case',
+	'catch',
+	'char',
+	'class',
+	'continue',
+	'default',
+	'do',
+	'double',
+	'else',
+	'enum',
+	'extends',
+	'final',
+	'finally',
+	'float',
+	'for',
+	'if',
+	'implements',
+	'import',
+	'instanceof',
+	'int',
+	'interface',
+	'long',
+	'native',
+	'new',
+	'package',
+	'private',
+	'protected',
+	'public',
+	'return',
+	'short',
+	'static',
+	'strictfp',
+	'super',
+	'switch',
+	'synchronized',
+	'this',
+	'throw',
+	'throws',
+	'transient',
+	'try',
+	'void',
+	'volatile',
+	'while',
+	'true',
+	'false',
+	'null'
+] as const;
+export type _ReservedWord_buildIdentifier = (typeof _reservedWordList_buildIdentifier)[number];
+export const _reservedWords_buildIdentifier: ReadonlySet<string> = new Set(_reservedWordList_buildIdentifier);
 export const _leafRe_buildHexIntegerLiteral = /^(?:(?:0x|0X)(?:(?:[A-Fa-f0-9]+))+(?:(?:l|L))?)$/u;
 export const _leafRe_buildStringFragment = /^(?:(?:[^"\\]+))$/u;
 export const _leafRe_buildMultilineStringFragment = /^(?:(?:(?:[^"\\]+)|(?:"([^"\\]|\\")*)))$/u;
@@ -1718,12 +1773,7 @@ export function buildFieldAccess<
 export function buildFieldAccess(config: T.FieldAccess.Config): T.FieldAccess.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldAccess, [config]);
 	const _object = kindIdStorage<NonNullable<T.FieldAccess['_object']>>(config.object);
-	const _property = rejectKeywordText(
-		kindIdStorage<NonNullable<T.FieldAccess['_property']>>(config.property),
-		'FieldAccess.property',
-		TSKindId.Identifier,
-		['this']
-	);
+	const _property = config.property;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_access', { object: _object, property: _property });
 	const node = {
@@ -1759,7 +1809,7 @@ function buildFieldAccess$with(node: Held, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildFieldAccess({ ...config, object: value }))
 			);
 		case 'property':
-			return applySetter(args, (value: Admit<NonNullable<T.FieldAccess.Config>['property']>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildFieldAccess({ ...config, property: value }))
 			);
 	}
@@ -9920,11 +9970,14 @@ export const buildThis: TSKindId.This = TSKindId.This;
 
 export const buildSuper: TSKindId.Super = TSKindId.Super;
 
-export function buildIdentifier(text: string): T.Identifier.Bound {
+export function buildIdentifier<const W extends string>(
+	text: W extends _ReservedWord_buildIdentifier ? never : W
+): T.Identifier.Bound {
 	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
+	if (_reservedWords_buildIdentifier.has(text)) throw new Error(`identifier: '${text}' is a reserved word`);
 	const handle = currentHandle();
 	const node = {
 		$type: TSKindId.Identifier as const,
@@ -12416,11 +12469,11 @@ function buildForStatementArm$with$inits(this: Received<Held>, ...args: unknown[
 	return buildForStatementArm$with(receiverOf(this, '$with.inits'), 'inits', args);
 }
 
-export function buildQualifiedSuper<V extends Admit<T.PrimaryExpression>>(
+export function buildQualifiedSuper<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
 	value: V & RefuseUndeclared<V>
 ): T.QualifiedSuper.Bound;
-export function buildQualifiedSuper(value: Admit<T.PrimaryExpression>): T.QualifiedSuper.Bound {
-	const _object = kindIdStorage<NonNullable<T.QualifiedSuper['_object']>>(value);
+export function buildQualifiedSuper(value: Admit<T.Identifier | T.ScopedIdentifier>): T.QualifiedSuper.Bound {
+	const _object = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'qualified_super', { object: _object });
 	const node = {
@@ -12448,7 +12501,7 @@ function buildQualifiedSuper$with(node: Held, setter: string, args: readonly unk
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'object':
-			return applySetter(args, (value: Admit<NonNullable<T.PrimaryExpression>>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
 				rebuilt(node, handle, () => buildQualifiedSuper(value))
 			);
 	}
@@ -12456,6 +12509,48 @@ function buildQualifiedSuper$with(node: Held, setter: string, args: readonly unk
 }
 function buildQualifiedSuper$with$object(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildQualifiedSuper$with(receiverOf(this, '$with.object'), 'object', args);
+}
+
+export function buildQualifiedThis<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
+	value: V & RefuseUndeclared<V>
+): T.QualifiedThis.Bound;
+export function buildQualifiedThis(value: Admit<T.Identifier | T.ScopedIdentifier>): T.QualifiedThis.Bound {
+	const _object = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'qualified_this', { object: _object });
+	const node = {
+		$type: TSKindId.QualifiedThis as const,
+		_object,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		object: () => hydrateStoredSlot(node, '_object'),
+		$render: () => renderText(handle, node),
+		toString: () => node.$render(),
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && (() => handle.current),
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { object: buildQualifiedThis$with$object, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.QualifiedThis.Bound;
+}
+
+function buildQualifiedThis$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'object':
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
+				rebuilt(node, handle, () => buildQualifiedThis(value))
+			);
+	}
+	throw new Error(`qualified_this has no $with.${setter}`);
+}
+function buildQualifiedThis$with$object(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildQualifiedThis$with(receiverOf(this, '$with.object'), 'object', args);
 }
 
 export function buildTextBlockWhiteSpace(text: string): T.TextBlockWhiteSpace.Bound {
@@ -13340,6 +13435,7 @@ export type FluentKindMap = {
 	resource_arm: T.ResourceArm.Bound;
 	for_statement_arm: T.ForStatementArm.Bound;
 	qualified_super: T.QualifiedSuper.Bound;
+	qualified_this: T.QualifiedThis.Bound;
 	text_block_white_space: T.TextBlockWhiteSpace;
 	formal_parameters_receiver: T.FormalParametersReceiver.Bound;
 	formal_parameters_list: T.FormalParametersList.Bound;
@@ -13530,6 +13626,7 @@ export const _factoryMap = {
 	resource_arm: buildResourceArm,
 	for_statement_arm: buildForStatementArm,
 	qualified_super: buildQualifiedSuper,
+	qualified_this: buildQualifiedThis,
 	text_block_white_space: buildTextBlockWhiteSpace,
 	formal_parameters_receiver: buildFormalParametersReceiver,
 	formal_parameters_list: buildFormalParametersList,

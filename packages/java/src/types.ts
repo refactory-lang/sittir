@@ -372,7 +372,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[186, 'class_literal'],
 	[187, 'object_creation_expression'],
 	[188, '_unqualified_object_creation_expression'],
-	[373, '_unqualified_object_creation_expression'],
+	[374, '_unqualified_object_creation_expression'],
 	[189, 'field_access'],
 	[190, 'template_expression'],
 	[191, 'array_access'],
@@ -511,52 +511,53 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[324, 'resource_arm'],
 	[325, 'for_statement_arm'],
 	[326, 'qualified_super'],
-	[327, 'formal_parameters_receiver'],
-	[328, 'formal_parameters_list'],
-	[329, 'string_literal_line'],
-	[330, 'string_literal_text_block'],
-	[331, 'try_statement_catches'],
-	[332, 'try_statement_finally'],
-	[333, 'update_expression_postfix'],
-	[334, 'update_expression_prefix'],
-	[335, 'program_repeat1'],
-	[336, '_string_literal_repeat1'],
-	[337, '_multiline_string_literal_repeat1'],
-	[338, 'cast_expression_repeat1'],
-	[339, 'inferred_parameters_repeat1'],
-	[340, 'array_creation_expression_repeat1'],
-	[341, 'dimensions_repeat1'],
-	[342, 'switch_block_repeat1'],
-	[343, 'switch_block_repeat2'],
-	[344, 'switch_block_statement_group_repeat1'],
-	[345, 'switch_block_statement_group_repeat2'],
-	[346, 'catch_type_repeat1'],
-	[347, 'try_with_resources_statement_repeat1'],
-	[348, 'module_body_repeat1'],
-	[349, 'requires_module_directive_repeat1'],
-	[350, 'provides_module_directive_repeat1'],
-	[351, 'enum_body_declarations_repeat1'],
-	[352, 'modifiers_repeat1'],
-	[353, 'type_parameters_repeat1'],
-	[354, 'type_list_repeat1'],
-	[355, 'annotation_type_body_repeat1'],
-	[356, 'interface_body_repeat1'],
-	[357, '_variable_declarator_list_repeat1'],
-	[358, 'receiver_parameter_repeat1'],
-	[359, 'array_creation_expression_arm1_repeat1'],
-	[360, '_argument_list_optional1_repeat1'],
-	[361, '_type_arguments_optional1_repeat1'],
-	[362, '_record_pattern_body_optional1_repeat1'],
-	[363, 'resources_repeat1'],
-	[364, '_for_statement_optional1_repeat1'],
-	[365, '_for_statement_optional2_repeat1'],
-	[366, '_annotation_argument_list_optional1_repeat1'],
-	[367, 'element_values_repeat1'],
-	[368, '_exports_module_directive_optional1_repeat1'],
-	[369, 'enum_constants_repeat1'],
-	[370, 'variable_initializers_repeat1'],
-	[371, '_formal_parameters_optional2_repeat1'],
-	[372, 'type_identifier'],
+	[327, 'qualified_this'],
+	[328, 'formal_parameters_receiver'],
+	[329, 'formal_parameters_list'],
+	[330, 'string_literal_line'],
+	[331, 'string_literal_text_block'],
+	[332, 'try_statement_catches'],
+	[333, 'try_statement_finally'],
+	[334, 'update_expression_postfix'],
+	[335, 'update_expression_prefix'],
+	[336, 'program_repeat1'],
+	[337, '_string_literal_repeat1'],
+	[338, '_multiline_string_literal_repeat1'],
+	[339, 'cast_expression_repeat1'],
+	[340, 'inferred_parameters_repeat1'],
+	[341, 'array_creation_expression_repeat1'],
+	[342, 'dimensions_repeat1'],
+	[343, 'switch_block_repeat1'],
+	[344, 'switch_block_repeat2'],
+	[345, 'switch_block_statement_group_repeat1'],
+	[346, 'switch_block_statement_group_repeat2'],
+	[347, 'catch_type_repeat1'],
+	[348, 'try_with_resources_statement_repeat1'],
+	[349, 'module_body_repeat1'],
+	[350, 'requires_module_directive_repeat1'],
+	[351, 'provides_module_directive_repeat1'],
+	[352, 'enum_body_declarations_repeat1'],
+	[353, 'modifiers_repeat1'],
+	[354, 'type_parameters_repeat1'],
+	[355, 'type_list_repeat1'],
+	[356, 'annotation_type_body_repeat1'],
+	[357, 'interface_body_repeat1'],
+	[358, '_variable_declarator_list_repeat1'],
+	[359, 'receiver_parameter_repeat1'],
+	[360, 'array_creation_expression_arm1_repeat1'],
+	[361, '_argument_list_optional1_repeat1'],
+	[362, '_type_arguments_optional1_repeat1'],
+	[363, '_record_pattern_body_optional1_repeat1'],
+	[364, 'resources_repeat1'],
+	[365, '_for_statement_optional1_repeat1'],
+	[366, '_for_statement_optional2_repeat1'],
+	[367, '_annotation_argument_list_optional1_repeat1'],
+	[368, 'element_values_repeat1'],
+	[369, '_exports_module_directive_optional1_repeat1'],
+	[370, 'enum_constants_repeat1'],
+	[371, 'variable_initializers_repeat1'],
+	[372, '_formal_parameters_optional2_repeat1'],
+	[373, 'type_identifier'],
 	[65535, 'ERROR']
 ]);
 
@@ -750,7 +751,7 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[186, 'class_literal'],
 	[187, 'object_creation_expression'],
 	[188, '_unqualified_object_creation_expression'],
-	[373, 'unqualified_object_creation_expression'],
+	[374, 'unqualified_object_creation_expression'],
 	[189, 'field_access'],
 	[190, 'template_expression'],
 	[191, 'array_access'],
@@ -889,52 +890,53 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[324, 'resource_arm'],
 	[325, 'for_statement_arm'],
 	[326, 'qualified_super'],
-	[327, 'formal_parameters_receiver'],
-	[328, 'formal_parameters_list'],
-	[329, 'string_literal_line'],
-	[330, 'string_literal_text_block'],
-	[331, 'try_statement_catches'],
-	[332, 'try_statement_finally'],
-	[333, 'update_expression_postfix'],
-	[334, 'update_expression_prefix'],
-	[335, 'program_repeat1'],
-	[336, '_string_literal_repeat1'],
-	[337, '_multiline_string_literal_repeat1'],
-	[338, 'cast_expression_repeat1'],
-	[339, 'inferred_parameters_repeat1'],
-	[340, 'array_creation_expression_repeat1'],
-	[341, 'dimensions_repeat1'],
-	[342, 'switch_block_repeat1'],
-	[343, 'switch_block_repeat2'],
-	[344, 'switch_block_statement_group_repeat1'],
-	[345, 'switch_block_statement_group_repeat2'],
-	[346, 'catch_type_repeat1'],
-	[347, 'try_with_resources_statement_repeat1'],
-	[348, 'module_body_repeat1'],
-	[349, 'requires_module_directive_repeat1'],
-	[350, 'provides_module_directive_repeat1'],
-	[351, 'enum_body_declarations_repeat1'],
-	[352, 'modifiers_repeat1'],
-	[353, 'type_parameters_repeat1'],
-	[354, 'type_list_repeat1'],
-	[355, 'annotation_type_body_repeat1'],
-	[356, 'interface_body_repeat1'],
-	[357, '_variable_declarator_list_repeat1'],
-	[358, 'receiver_parameter_repeat1'],
-	[359, 'array_creation_expression_arm1_repeat1'],
-	[360, '_argument_list_optional1_repeat1'],
-	[361, '_type_arguments_optional1_repeat1'],
-	[362, '_record_pattern_body_optional1_repeat1'],
-	[363, 'resources_repeat1'],
-	[364, '_for_statement_optional1_repeat1'],
-	[365, '_for_statement_optional2_repeat1'],
-	[366, '_annotation_argument_list_optional1_repeat1'],
-	[367, 'element_values_repeat1'],
-	[368, '_exports_module_directive_optional1_repeat1'],
-	[369, 'enum_constants_repeat1'],
-	[370, 'variable_initializers_repeat1'],
-	[371, '_formal_parameters_optional2_repeat1'],
-	[372, 'type_identifier'],
+	[327, 'qualified_this'],
+	[328, 'formal_parameters_receiver'],
+	[329, 'formal_parameters_list'],
+	[330, 'string_literal_line'],
+	[331, 'string_literal_text_block'],
+	[332, 'try_statement_catches'],
+	[333, 'try_statement_finally'],
+	[334, 'update_expression_postfix'],
+	[335, 'update_expression_prefix'],
+	[336, 'program_repeat1'],
+	[337, '_string_literal_repeat1'],
+	[338, '_multiline_string_literal_repeat1'],
+	[339, 'cast_expression_repeat1'],
+	[340, 'inferred_parameters_repeat1'],
+	[341, 'array_creation_expression_repeat1'],
+	[342, 'dimensions_repeat1'],
+	[343, 'switch_block_repeat1'],
+	[344, 'switch_block_repeat2'],
+	[345, 'switch_block_statement_group_repeat1'],
+	[346, 'switch_block_statement_group_repeat2'],
+	[347, 'catch_type_repeat1'],
+	[348, 'try_with_resources_statement_repeat1'],
+	[349, 'module_body_repeat1'],
+	[350, 'requires_module_directive_repeat1'],
+	[351, 'provides_module_directive_repeat1'],
+	[352, 'enum_body_declarations_repeat1'],
+	[353, 'modifiers_repeat1'],
+	[354, 'type_parameters_repeat1'],
+	[355, 'type_list_repeat1'],
+	[356, 'annotation_type_body_repeat1'],
+	[357, 'interface_body_repeat1'],
+	[358, '_variable_declarator_list_repeat1'],
+	[359, 'receiver_parameter_repeat1'],
+	[360, 'array_creation_expression_arm1_repeat1'],
+	[361, '_argument_list_optional1_repeat1'],
+	[362, '_type_arguments_optional1_repeat1'],
+	[363, '_record_pattern_body_optional1_repeat1'],
+	[364, 'resources_repeat1'],
+	[365, '_for_statement_optional1_repeat1'],
+	[366, '_for_statement_optional2_repeat1'],
+	[367, '_annotation_argument_list_optional1_repeat1'],
+	[368, 'element_values_repeat1'],
+	[369, '_exports_module_directive_optional1_repeat1'],
+	[370, 'enum_constants_repeat1'],
+	[371, 'variable_initializers_repeat1'],
+	[372, '_formal_parameters_optional2_repeat1'],
+	[373, 'type_identifier'],
 	[65535, 'ERROR']
 ]);
 
@@ -1595,6 +1597,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.ForStatementArm;
 		case 'qualified_super':
 			return TSKindId.QualifiedSuper;
+		case 'qualified_this':
+			return TSKindId.QualifiedThis;
 		case 'formal_parameters_receiver':
 			return TSKindId.FormalParametersReceiver;
 		case 'formal_parameters_list':
@@ -2001,6 +2005,7 @@ export enum PrimaryExpressionKind {
 	Literal = '_literal',
 	ClassLiteral = 'class_literal',
 	This = 'this',
+	QualifiedThis = 'qualified_this',
 	Identifier = 'identifier',
 	ParenthesizedExpression = 'parenthesized_expression',
 	ObjectCreationExpression = 'object_creation_expression',
@@ -2827,7 +2832,7 @@ export interface UnqualifiedObjectCreationExpression {
 export interface FieldAccess {
 	readonly $type: TSKindId.FieldAccess;
 	readonly _object: PrimaryExpression | TSKindId.Super | QualifiedSuper;
-	readonly _property: Identifier | TSKindId.This;
+	readonly _property: Identifier;
 	readonly __slotNames__?: {
 		readonly _object: 'object';
 		readonly _property: 'property';
@@ -2840,14 +2845,13 @@ export interface FieldAccess {
 			  >
 			| PrimaryExpression
 			| QualifiedSuper;
-		readonly property: KindEnum<'this', TSKindId.This> | Identifier;
 	};
 	readonly __slotHints__?: {
 		readonly object: SlotHint<NonNullable<T.FieldAccess.Config>['object']>;
-		readonly property: SlotHint<NonNullable<T.FieldAccess.Config>['property']>;
+		readonly property: SlotHint<T.Identifier>;
 	};
 	readonly object: () => PrimaryExpression | TSKindId.Super | QualifiedSuper;
-	readonly property: () => Identifier | TSKindId.This;
+	readonly property: () => Identifier;
 }
 
 export interface TemplateExpression {
@@ -6818,22 +6822,26 @@ export interface ForStatementArm {
 
 export interface QualifiedSuper {
 	readonly $type: TSKindId.QualifiedSuper;
-	readonly _object: PrimaryExpression;
+	readonly _object: Identifier | ScopedIdentifier;
 	readonly __slotNames__?: {
 		readonly _object: 'object';
 	};
-	readonly __inputHints__?: {
-		readonly object:
-			| KindEnum<
-					'true' | 'false' | 'null' | 'this',
-					TSKindId.True | TSKindId.False | TSKindId.NullLiteral | TSKindId.This
-			  >
-			| PrimaryExpression;
+	readonly __slotHints__?: {
+		readonly object: SlotHint<T.Identifier | T.ScopedIdentifier>;
+	};
+	readonly object: () => Identifier | ScopedIdentifier;
+}
+
+export interface QualifiedThis {
+	readonly $type: TSKindId.QualifiedThis;
+	readonly _object: Identifier | ScopedIdentifier;
+	readonly __slotNames__?: {
+		readonly _object: 'object';
 	};
 	readonly __slotHints__?: {
-		readonly object: SlotHint<NonNullable<T.PrimaryExpression>>;
+		readonly object: SlotHint<T.Identifier | T.ScopedIdentifier>;
 	};
-	readonly object: () => PrimaryExpression;
+	readonly object: () => Identifier | ScopedIdentifier;
 }
 
 export interface FormalParametersReceiver {
@@ -7095,6 +7103,7 @@ export type PrimaryExpression =
 	| Literal
 	| ClassLiteral
 	| This
+	| QualifiedThis
 	| Identifier
 	| ParenthesizedExpression
 	| ObjectCreationExpression
@@ -7417,6 +7426,7 @@ export interface OptionsHintMap {
 	resourceArm: ResourceArm.Hints;
 	forStatementArm: ForStatementArm.Hints;
 	qualifiedSuper: QualifiedSuper.Hints;
+	qualifiedThis: QualifiedThis.Hints;
 	formalParametersReceiver: FormalParametersReceiver.Hints;
 	formalParametersList: FormalParametersList.Hints;
 	stringLiteralLine: StringLiteralLine.Hints;
@@ -7470,6 +7480,7 @@ export namespace Program {
 				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
 				readonly packageDeclaration?: { readonly after?: LayoutKindId };
 				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
+				readonly qualifiedThis?: { readonly after?: LayoutKindId };
 				readonly recordDeclaration?: { readonly after?: LayoutKindId };
 				readonly returnStatement?: { readonly after?: LayoutKindId };
 				readonly separator?: WhitespaceKindId;
@@ -7736,6 +7747,7 @@ export namespace ArgumentList {
 				readonly nullLiteral?: { readonly after?: LayoutKindId };
 				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
 				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
+				readonly qualifiedThis?: { readonly after?: LayoutKindId };
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
@@ -7898,6 +7910,7 @@ export namespace SwitchBlockStatementGroup {
 				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
 				readonly packageDeclaration?: { readonly after?: LayoutKindId };
 				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
+				readonly qualifiedThis?: { readonly after?: LayoutKindId };
 				readonly recordDeclaration?: { readonly after?: LayoutKindId };
 				readonly returnStatement?: { readonly after?: LayoutKindId };
 				readonly separator?: WhitespaceKindId;
@@ -8027,6 +8040,7 @@ export namespace Block {
 				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
 				readonly packageDeclaration?: { readonly after?: LayoutKindId };
 				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
+				readonly qualifiedThis?: { readonly after?: LayoutKindId };
 				readonly recordDeclaration?: { readonly after?: LayoutKindId };
 				readonly returnStatement?: { readonly after?: LayoutKindId };
 				readonly separator?: WhitespaceKindId;
@@ -8281,6 +8295,7 @@ export namespace ForStatement {
 				readonly nullLiteral?: { readonly after?: LayoutKindId };
 				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
 				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
+				readonly qualifiedThis?: { readonly after?: LayoutKindId };
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
@@ -8359,6 +8374,7 @@ export namespace AnnotationArgumentList {
 				readonly nullLiteral?: { readonly after?: LayoutKindId };
 				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
 				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
+				readonly qualifiedThis?: { readonly after?: LayoutKindId };
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
@@ -8840,6 +8856,7 @@ export namespace ConstructorBody {
 				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
 				readonly packageDeclaration?: { readonly after?: LayoutKindId };
 				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
+				readonly qualifiedThis?: { readonly after?: LayoutKindId };
 				readonly recordDeclaration?: { readonly after?: LayoutKindId };
 				readonly returnStatement?: { readonly after?: LayoutKindId };
 				readonly separator?: WhitespaceKindId;
@@ -9259,6 +9276,7 @@ export namespace ElementValues {
 				readonly nullLiteral?: { readonly after?: LayoutKindId };
 				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
 				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
+				readonly qualifiedThis?: { readonly after?: LayoutKindId };
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
@@ -9337,6 +9355,7 @@ export namespace VariableInitializers {
 				readonly nullLiteral?: { readonly after?: LayoutKindId };
 				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
 				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
+				readonly qualifiedThis?: { readonly after?: LayoutKindId };
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
@@ -9422,6 +9441,7 @@ export namespace SwitchLabelArm {
 				readonly nullLiteral?: { readonly after?: LayoutKindId };
 				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
 				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
+				readonly qualifiedThis?: { readonly after?: LayoutKindId };
 				readonly recordPattern?: { readonly after?: LayoutKindId };
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
@@ -9493,6 +9513,7 @@ export namespace ForStatementArm {
 				readonly nullLiteral?: { readonly after?: LayoutKindId };
 				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
 				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
+				readonly qualifiedThis?: { readonly after?: LayoutKindId };
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
@@ -9515,6 +9536,17 @@ export namespace ForStatementArm {
 }
 
 export namespace QualifiedSuper {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly field?: { readonly before?: LayoutKindId };
+		};
+	}
+}
+
+export namespace QualifiedThis {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -11778,6 +11810,21 @@ export interface QualifiedSuperNs extends NodeNs<
 	readonly BuildArgs: QualifiedSuper.BuildArgs;
 	readonly LooseArgs: QualifiedSuper.LooseArgs;
 }
+export interface QualifiedThisNs extends NodeNs<
+	QualifiedThis,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	QualifiedThis.Bound,
+	'object',
+	TSKindId.QualifiedThis,
+	QualifiedThis.Parsed,
+	never,
+	never
+> {
+	readonly BuildArgs: QualifiedThis.BuildArgs;
+	readonly LooseArgs: QualifiedThis.LooseArgs;
+}
 export interface FormalParametersReceiverNs extends NodeNs<
 	FormalParametersReceiver,
 	LeafScalarMap,
@@ -12129,6 +12176,7 @@ export interface NamespaceMap {
 	[TSKindId.ResourceArm]: ResourceArmNs;
 	[TSKindId.ForStatementArm]: ForStatementArmNs;
 	[TSKindId.QualifiedSuper]: QualifiedSuperNs;
+	[TSKindId.QualifiedThis]: QualifiedThisNs;
 	[TSKindId.FormalParametersReceiver]: FormalParametersReceiverNs;
 	[TSKindId.FormalParametersList]: FormalParametersListNs;
 	[TSKindId.StringLiteralLine]: StringLiteralLineNs;
@@ -12319,6 +12367,7 @@ export interface BoundByKindId {
 	[TSKindId.ResourceArm]: ResourceArm.Bound;
 	[TSKindId.ForStatementArm]: ForStatementArm.Bound;
 	[TSKindId.QualifiedSuper]: QualifiedSuper.Bound;
+	[TSKindId.QualifiedThis]: QualifiedThis.Bound;
 	[TSKindId.FormalParametersReceiver]: FormalParametersReceiver.Bound;
 	[TSKindId.FormalParametersList]: FormalParametersList.Bound;
 	[TSKindId.StringLiteralLine]: StringLiteralLine.Bound;
@@ -12493,6 +12542,7 @@ export interface ParsedByKindId {
 	[TSKindId.ResourceArm]: ResourceArm.Parsed;
 	[TSKindId.ForStatementArm]: ForStatementArm.Parsed;
 	[TSKindId.QualifiedSuper]: QualifiedSuper.Parsed;
+	[TSKindId.QualifiedThis]: QualifiedThis.Parsed;
 	[TSKindId.FormalParametersReceiver]: FormalParametersReceiver.Parsed;
 	[TSKindId.FormalParametersList]: FormalParametersList.Parsed;
 	[TSKindId.StringLiteralLine]: StringLiteralLine.Parsed;
@@ -12798,6 +12848,7 @@ export interface TypeKeyOf {
 	[TSKindId.ResourceArm]: 'resourceArm';
 	[TSKindId.ForStatementArm]: 'forStatementArm';
 	[TSKindId.QualifiedSuper]: 'qualifiedSuper';
+	[TSKindId.QualifiedThis]: 'qualifiedThis';
 	[TSKindId.FormalParametersReceiver]: 'formalParametersReceiver';
 	[TSKindId.FormalParametersList]: 'formalParametersList';
 	[TSKindId.StringLiteralLine]: 'stringLiteralLine';
@@ -17327,9 +17378,33 @@ export namespace QualifiedSuper {
 	}
 	export type Loose = LooseFor<TSKindId.QualifiedSuper>;
 	export type LooseConfig = LooseConfigFor<TSKindId.QualifiedSuper>;
-	export type BuildArgs = [value: Admit<T.PrimaryExpression>];
+	export type BuildArgs = [value: Admit<T.Identifier | T.ScopedIdentifier>];
 	export type LooseArgs = [value: T.QualifiedSuper.Loose];
 	export type Kind = TSKindId.QualifiedSuper;
+}
+export namespace QualifiedThis {
+	export type Config = ConfigFor<TSKindId.QualifiedThis>;
+	export interface Bound extends BoundOf<T.QualifiedThis, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.QualifiedThis['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.QualifiedThis, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.QualifiedThis['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.QualifiedThis['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.QualifiedThis>;
+	export type LooseConfig = LooseConfigFor<TSKindId.QualifiedThis>;
+	export type BuildArgs = [value: Admit<T.Identifier | T.ScopedIdentifier>];
+	export type LooseArgs = [value: T.QualifiedThis.Loose];
+	export type Kind = TSKindId.QualifiedThis;
 }
 export namespace FormalParametersReceiver {
 	export type Config = ConfigFor<TSKindId.FormalParametersReceiver>;

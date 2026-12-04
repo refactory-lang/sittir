@@ -114580,6 +114580,7 @@ export const build: PortableBuildTable = {
 		'CLike',
 		'CStrings',
 		'Characters',
+		'ClassLiterals',
 		'ClassVisibility',
 		'Classes',
 		'CoerciveEquality',

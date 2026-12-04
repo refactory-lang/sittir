@@ -175,6 +175,7 @@ export {
 	coerceToResourceArm as buildResourceArm,
 	coerceToForStatementArm as buildForStatementArm,
 	coerceToQualifiedSuper as buildQualifiedSuper,
+	coerceToQualifiedThis as buildQualifiedThis,
 	coerceToTextBlockWhiteSpace as buildTextBlockWhiteSpace,
 	coerceToFormalParametersReceiver as buildFormalParametersReceiver,
 	coerceToFormalParametersList as buildFormalParametersList,

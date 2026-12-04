@@ -25,12 +25,21 @@ const TEXT_BLOCK_WITNESSES = [
 const QUALIFIED_SUPER_MEANING =
 	'JLS 15.11.2 and 15.12.1: `TypeName.super` names the enclosing instance for TypeName viewed as its superclass (or TypeName\'s own superinterface), and the member is accessed through it, as `TypeName.this.x` accesses x through `TypeName.this`; upstream puts `super` in a group beside the object instead of nesting `TypeName.super` as the object.';
 
-const QUALIFIED_SUPER_FIELD_WITNESSES = [
+const QUALIFIED_THIS_MEANING =
+	'JLS 15.8.4: `TypeName.this` names the enclosing instance of TypeName, a primary of its own qualified by a type name, as `TypeName.super` is; upstream reads it as a field access whose field is `this`, which also admits `foo().this`.';
+
+const QUALIFIED_FIELD_WITNESSES = [
 	{
 		text: 'class C { void f() { x = A.super.y; } }\n',
 		form: [{ symbol: 'primary_expression' }, '.', { symbol: 'super' }, '.', { symbol: 'identifier' }],
 		kind: 'field_access',
 		meaning: QUALIFIED_SUPER_MEANING
+	},
+	{
+		text: 'class C { Object f() { return A.this; } }\n',
+		form: [{ symbol: 'primary_expression' }, '.', { symbol: 'this' }],
+		kind: 'field_access',
+		meaning: QUALIFIED_THIS_MEANING
 	}
 ] as const;
 
@@ -124,8 +133,16 @@ const TYPE_PATTERN_WITNESSES = [
 	}
 ] as const;
 
+const RESERVED_WORDS = [
+	'abstract', 'assert', 'boolean', 'break', 'byte', 'case', 'catch', 'char', 'class', 'continue', 'default', 'do', 'double', 'else', 'enum', 'extends',
+	'final', 'finally', 'float', 'for', 'if', 'implements', 'import', 'instanceof', 'int', 'interface', 'long', 'native', 'new', 'package', 'private',
+	'protected', 'public', 'return', 'short', 'static', 'strictfp', 'super', 'switch', 'synchronized', 'this', 'throw', 'throws', 'transient', 'try',
+	'void', 'volatile', 'while', 'true', 'false', 'null'
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
+	reserved: { global: () => [...RESERVED_WORDS] },
 	options: { indent: preference('    ') },
 	expectDiagnostics: {
 		'token-interior-unstructurable': ['hex_floating_point_literal_arm1'],
@@ -142,6 +159,7 @@ export default grammar(enrich(base), wire({
 		_method_header: { '1/0': orVoid },
 		assert_statement: { '0/1': field('condition'), '1/1': field('condition'), '1/3': field('message') },
 		class_literal: { 0: ($) => orVoid($, $._unannotated_type) },
+		primary_expression: { 2: ($, original) => choice(original, $.qualified_this) },
 		formal_parameters: { '1/0': variant('receiver'), '1/1': variant('list') },
 		method_invocation_arm: { '0/0': orQualifiedSuper, 2: blank() },
 		method_reference: { 0: orQualifiedSuper, 3: field('name') },
@@ -174,11 +192,13 @@ export default grammar(enrich(base), wire({
 			const [, name] = original.members;
 			return seq(optional(field('final', 'final')), field('type', $._type), field('name', name));
 		}),
-		field_access: reauthored('semantic-gap', QUALIFIED_SUPER_FIELD_WITNESSES, ($, original) => {
+		field_access: reauthored('semantic-gap', QUALIFIED_FIELD_WITNESSES, ($, original) => {
 			const [object, , dot, member] = original.members;
-			return seq(field('object', orQualifiedSuper($, object.content)), dot, member);
+			const fields = (member.content as ChoiceRule).members.filter((arm) => !(arm.type === 'SYMBOL' && arm.name === 'this'));
+			return seq(field('object', orQualifiedSuper($, object.content)), dot, field(member.name, choice(...fields)));
 		}),
-		qualified_super: vocabulary(($) => prec.dynamic(1, seq(field('object', $.primary_expression), '.', field('field', $.super)))),
+		qualified_super: vocabulary(($) => prec.dynamic(1, seq(field('object', $._name), '.', field('field', $.super)))),
+		qualified_this: vocabulary(($) => prec.dynamic(1, seq(field('object', $._name), '.', field('field', $.this)))),
 		_simple_type: reauthored('accepts-invalid-syntax', VOID_TYPE_WITNESSES, ($, original) => {
 			const [, ...types] = original.members;
 			return choice(...types);

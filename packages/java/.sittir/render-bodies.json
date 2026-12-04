@@ -3997,6 +3997,40 @@
 			"field": "qualified_super_after"
 		}
 	],
+	"qualified_this": [
+		{
+			"kind": "seam",
+			"field": "qualified_this_before"
+		},
+		{
+			"kind": "slot",
+			"name": "object"
+		},
+		{
+			"kind": "seam",
+			"field": "dot_before"
+		},
+		{
+			"kind": "text",
+			"text": "."
+		},
+		{
+			"kind": "seam",
+			"field": "dot_after"
+		},
+		{
+			"kind": "seam",
+			"field": "field_before"
+		},
+		{
+			"kind": "text",
+			"text": "this"
+		},
+		{
+			"kind": "seam",
+			"field": "qualified_this_after"
+		}
+	],
 	"receiver_parameter": [
 		{
 			"kind": "seam",

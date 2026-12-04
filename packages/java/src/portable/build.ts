@@ -188,7 +188,7 @@ const declaration_variable$205_type = (value: declaration_variable$205_type$Item
 		return unnumbered('declaration.variable.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 373]))
 			return value;
 		return unseated('declaration.variable.type', value);
 	}
@@ -289,7 +289,7 @@ const declaration_variable_constant$205_type = (value: declaration_variable_cons
 		return unnumbered('declaration.variable.constant.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 373]))
 			return value;
 		return unseated('declaration.variable.constant.type', value);
 	}
@@ -338,6 +338,10 @@ const expression_assignment_compound_add$174_left = (value: expression_assignmen
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this')
+				throw new Error(
+					'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -349,29 +353,11 @@ const expression_assignment_compound_add$174_left = (value: expression_assignmen
 	}
 };
 type expression_assignment_compound_add$174_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -524,9 +510,6 @@ type expression_assignment_compound_add$174_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -534,7 +517,11 @@ type expression_assignment_compound_add$174_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -561,40 +548,14 @@ type expression_assignment_compound_add$174_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_assignment_compound_add$174_right = (value: expression_assignment_compound_add$174_right$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -610,13 +571,11 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.add.right', value);
 	}
 	switch (value.$path) {
@@ -745,6 +704,7 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -774,18 +734,19 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.add.right', value);
 		case 'identifier':
-			return unbuilt('expression.assignment.compound.add.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -807,19 +768,13 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.assignment.compound.add.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.assignment.compound.add.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.assignment.compound.add.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.add.right', value);
@@ -859,6 +814,10 @@ const expression_assignment_compound_bitwise_and$174_left = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this')
+				throw new Error(
+					'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -870,29 +829,11 @@ const expression_assignment_compound_bitwise_and$174_left = (
 	}
 };
 type expression_assignment_compound_bitwise_and$174_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -1045,9 +986,6 @@ type expression_assignment_compound_bitwise_and$174_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -1055,7 +993,11 @@ type expression_assignment_compound_bitwise_and$174_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -1082,13 +1024,7 @@ type expression_assignment_compound_bitwise_and$174_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_assignment_compound_bitwise_and$174_right = (
 	value: expression_assignment_compound_bitwise_and$174_right$Item
 ) => {
@@ -1096,28 +1032,8 @@ const expression_assignment_compound_bitwise_and$174_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -1133,13 +1049,11 @@ const expression_assignment_compound_bitwise_and$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.bitwise_and.right', value);
 	}
 	switch (value.$path) {
@@ -1268,6 +1182,7 @@ const expression_assignment_compound_bitwise_and$174_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -1297,18 +1212,19 @@ const expression_assignment_compound_bitwise_and$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		case 'identifier':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -1330,19 +1246,13 @@ const expression_assignment_compound_bitwise_and$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
@@ -1382,6 +1292,10 @@ const expression_assignment_compound_bitwise_or$174_left = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this')
+				throw new Error(
+					'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -1393,29 +1307,11 @@ const expression_assignment_compound_bitwise_or$174_left = (
 	}
 };
 type expression_assignment_compound_bitwise_or$174_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -1568,9 +1464,6 @@ type expression_assignment_compound_bitwise_or$174_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -1578,7 +1471,11 @@ type expression_assignment_compound_bitwise_or$174_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -1605,13 +1502,7 @@ type expression_assignment_compound_bitwise_or$174_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_assignment_compound_bitwise_or$174_right = (
 	value: expression_assignment_compound_bitwise_or$174_right$Item
 ) => {
@@ -1619,28 +1510,8 @@ const expression_assignment_compound_bitwise_or$174_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -1656,13 +1527,11 @@ const expression_assignment_compound_bitwise_or$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.bitwise_or.right', value);
 	}
 	switch (value.$path) {
@@ -1791,6 +1660,7 @@ const expression_assignment_compound_bitwise_or$174_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -1820,18 +1690,19 @@ const expression_assignment_compound_bitwise_or$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		case 'identifier':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -1853,19 +1724,13 @@ const expression_assignment_compound_bitwise_or$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
@@ -1905,6 +1770,10 @@ const expression_assignment_compound_bitwise_xor$174_left = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this')
+				throw new Error(
+					'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -1916,29 +1785,11 @@ const expression_assignment_compound_bitwise_xor$174_left = (
 	}
 };
 type expression_assignment_compound_bitwise_xor$174_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -2091,9 +1942,6 @@ type expression_assignment_compound_bitwise_xor$174_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -2101,7 +1949,11 @@ type expression_assignment_compound_bitwise_xor$174_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -2128,13 +1980,7 @@ type expression_assignment_compound_bitwise_xor$174_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_assignment_compound_bitwise_xor$174_right = (
 	value: expression_assignment_compound_bitwise_xor$174_right$Item
 ) => {
@@ -2142,28 +1988,8 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -2179,13 +2005,11 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.bitwise_xor.right', value);
 	}
 	switch (value.$path) {
@@ -2314,6 +2138,7 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -2343,18 +2168,19 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		case 'identifier':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -2376,19 +2202,13 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
@@ -2423,6 +2243,10 @@ const expression_assignment_compound_divide$174_left = (value: expression_assign
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this')
+				throw new Error(
+					'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -2434,29 +2258,11 @@ const expression_assignment_compound_divide$174_left = (value: expression_assign
 	}
 };
 type expression_assignment_compound_divide$174_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -2609,9 +2415,6 @@ type expression_assignment_compound_divide$174_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -2619,7 +2422,11 @@ type expression_assignment_compound_divide$174_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -2646,13 +2453,7 @@ type expression_assignment_compound_divide$174_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_assignment_compound_divide$174_right = (
 	value: expression_assignment_compound_divide$174_right$Item
 ) => {
@@ -2660,28 +2461,8 @@ const expression_assignment_compound_divide$174_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -2697,13 +2478,11 @@ const expression_assignment_compound_divide$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.divide.right', value);
 	}
 	switch (value.$path) {
@@ -2832,6 +2611,7 @@ const expression_assignment_compound_divide$174_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -2861,18 +2641,19 @@ const expression_assignment_compound_divide$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.divide.right', value);
 		case 'identifier':
-			return unbuilt('expression.assignment.compound.divide.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -2894,19 +2675,13 @@ const expression_assignment_compound_divide$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.assignment.compound.divide.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.assignment.compound.divide.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.assignment.compound.divide.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.divide.right', value);
@@ -2941,6 +2716,10 @@ const expression_assignment_compound_modulo$174_left = (value: expression_assign
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this')
+				throw new Error(
+					'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -2952,29 +2731,11 @@ const expression_assignment_compound_modulo$174_left = (value: expression_assign
 	}
 };
 type expression_assignment_compound_modulo$174_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -3127,9 +2888,6 @@ type expression_assignment_compound_modulo$174_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -3137,7 +2895,11 @@ type expression_assignment_compound_modulo$174_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -3164,13 +2926,7 @@ type expression_assignment_compound_modulo$174_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_assignment_compound_modulo$174_right = (
 	value: expression_assignment_compound_modulo$174_right$Item
 ) => {
@@ -3178,28 +2934,8 @@ const expression_assignment_compound_modulo$174_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -3215,13 +2951,11 @@ const expression_assignment_compound_modulo$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.modulo.right', value);
 	}
 	switch (value.$path) {
@@ -3350,6 +3084,7 @@ const expression_assignment_compound_modulo$174_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -3379,18 +3114,19 @@ const expression_assignment_compound_modulo$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 		case 'identifier':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -3412,19 +3148,13 @@ const expression_assignment_compound_modulo$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.modulo.right', value);
@@ -3464,6 +3194,10 @@ const expression_assignment_compound_multiply$174_left = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this')
+				throw new Error(
+					'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -3475,29 +3209,11 @@ const expression_assignment_compound_multiply$174_left = (
 	}
 };
 type expression_assignment_compound_multiply$174_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -3650,9 +3366,6 @@ type expression_assignment_compound_multiply$174_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -3660,7 +3373,11 @@ type expression_assignment_compound_multiply$174_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -3687,13 +3404,7 @@ type expression_assignment_compound_multiply$174_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_assignment_compound_multiply$174_right = (
 	value: expression_assignment_compound_multiply$174_right$Item
 ) => {
@@ -3701,28 +3412,8 @@ const expression_assignment_compound_multiply$174_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -3738,13 +3429,11 @@ const expression_assignment_compound_multiply$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.multiply.right', value);
 	}
 	switch (value.$path) {
@@ -3873,6 +3562,7 @@ const expression_assignment_compound_multiply$174_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -3902,18 +3592,19 @@ const expression_assignment_compound_multiply$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 		case 'identifier':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -3935,19 +3626,13 @@ const expression_assignment_compound_multiply$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.multiply.right', value);
@@ -3987,6 +3672,10 @@ const expression_assignment_compound_shift_left$174_left = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this')
+				throw new Error(
+					'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -3998,29 +3687,11 @@ const expression_assignment_compound_shift_left$174_left = (
 	}
 };
 type expression_assignment_compound_shift_left$174_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -4173,9 +3844,6 @@ type expression_assignment_compound_shift_left$174_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -4183,7 +3851,11 @@ type expression_assignment_compound_shift_left$174_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -4210,13 +3882,7 @@ type expression_assignment_compound_shift_left$174_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_assignment_compound_shift_left$174_right = (
 	value: expression_assignment_compound_shift_left$174_right$Item
 ) => {
@@ -4224,28 +3890,8 @@ const expression_assignment_compound_shift_left$174_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -4261,13 +3907,11 @@ const expression_assignment_compound_shift_left$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.shift_left.right', value);
 	}
 	switch (value.$path) {
@@ -4396,6 +4040,7 @@ const expression_assignment_compound_shift_left$174_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -4425,18 +4070,19 @@ const expression_assignment_compound_shift_left$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		case 'identifier':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -4458,19 +4104,13 @@ const expression_assignment_compound_shift_left$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
@@ -4510,6 +4150,10 @@ const expression_assignment_compound_shift_right$174_left = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this')
+				throw new Error(
+					'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -4521,29 +4165,11 @@ const expression_assignment_compound_shift_right$174_left = (
 	}
 };
 type expression_assignment_compound_shift_right$174_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -4696,9 +4322,6 @@ type expression_assignment_compound_shift_right$174_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -4706,7 +4329,11 @@ type expression_assignment_compound_shift_right$174_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -4733,13 +4360,7 @@ type expression_assignment_compound_shift_right$174_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_assignment_compound_shift_right$174_right = (
 	value: expression_assignment_compound_shift_right$174_right$Item
 ) => {
@@ -4747,28 +4368,8 @@ const expression_assignment_compound_shift_right$174_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -4784,13 +4385,11 @@ const expression_assignment_compound_shift_right$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.shift_right.right', value);
 	}
 	switch (value.$path) {
@@ -4919,6 +4518,7 @@ const expression_assignment_compound_shift_right$174_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -4948,18 +4548,19 @@ const expression_assignment_compound_shift_right$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		case 'identifier':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -4981,19 +4582,13 @@ const expression_assignment_compound_shift_right$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
@@ -5033,6 +4628,10 @@ const expression_assignment_compound_shift_right_unsigned$174_left = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this')
+				throw new Error(
+					'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -5044,29 +4643,11 @@ const expression_assignment_compound_shift_right_unsigned$174_left = (
 	}
 };
 type expression_assignment_compound_shift_right_unsigned$174_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -5219,9 +4800,6 @@ type expression_assignment_compound_shift_right_unsigned$174_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -5229,7 +4807,11 @@ type expression_assignment_compound_shift_right_unsigned$174_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -5256,13 +4838,7 @@ type expression_assignment_compound_shift_right_unsigned$174_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_assignment_compound_shift_right_unsigned$174_right = (
 	value: expression_assignment_compound_shift_right_unsigned$174_right$Item
 ) => {
@@ -5270,28 +4846,8 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -5307,13 +4863,11 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.shift_right_unsigned.right', value);
 	}
 	switch (value.$path) {
@@ -5442,6 +4996,7 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -5471,18 +5026,19 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
 		case 'identifier':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -5504,19 +5060,13 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
@@ -5556,6 +5106,10 @@ const expression_assignment_compound_subtract$174_left = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this')
+				throw new Error(
+					'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+				);
 			return expression_member$189(value);
 		case 'subscript':
 		case 'expression.subscript':
@@ -5567,29 +5121,11 @@ const expression_assignment_compound_subtract$174_left = (
 	}
 };
 type expression_assignment_compound_subtract$174_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -5742,9 +5278,6 @@ type expression_assignment_compound_subtract$174_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -5752,7 +5285,11 @@ type expression_assignment_compound_subtract$174_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -5779,13 +5316,7 @@ type expression_assignment_compound_subtract$174_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_assignment_compound_subtract$174_right = (
 	value: expression_assignment_compound_subtract$174_right$Item
 ) => {
@@ -5793,28 +5324,8 @@ const expression_assignment_compound_subtract$174_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -5830,13 +5341,11 @@ const expression_assignment_compound_subtract$174_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.assignment.compound.subtract.right', value);
 	}
 	switch (value.$path) {
@@ -5965,6 +5474,7 @@ const expression_assignment_compound_subtract$174_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -5994,18 +5504,19 @@ const expression_assignment_compound_subtract$174_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 		case 'identifier':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -6027,48 +5538,24 @@ const expression_assignment_compound_subtract$174_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 		default:
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 	}
 };
 type expression_binary_arithmetic_add$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -6221,9 +5708,6 @@ type expression_binary_arithmetic_add$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -6231,7 +5715,11 @@ type expression_binary_arithmetic_add$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -6258,40 +5746,14 @@ type expression_binary_arithmetic_add$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_arithmetic_add$175_left = (value: expression_binary_arithmetic_add$175_left$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -6307,13 +5769,11 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.add.left', value);
 	}
 	switch (value.$path) {
@@ -6442,6 +5902,7 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -6471,18 +5932,19 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -6504,48 +5966,24 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 		default:
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 	}
 };
 type expression_binary_arithmetic_add$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -6698,9 +6136,6 @@ type expression_binary_arithmetic_add$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -6708,7 +6143,11 @@ type expression_binary_arithmetic_add$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -6735,40 +6174,14 @@ type expression_binary_arithmetic_add$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_arithmetic_add$175_right = (value: expression_binary_arithmetic_add$175_right$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -6784,13 +6197,11 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.add.right', value);
 	}
 	switch (value.$path) {
@@ -6919,6 +6330,7 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -6948,18 +6360,19 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -6981,48 +6394,24 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 		default:
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 	}
 };
 type expression_binary_arithmetic_divide$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -7175,9 +6564,6 @@ type expression_binary_arithmetic_divide$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -7185,7 +6571,11 @@ type expression_binary_arithmetic_divide$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -7212,40 +6602,14 @@ type expression_binary_arithmetic_divide$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_arithmetic_divide$175_left = (value: expression_binary_arithmetic_divide$175_left$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -7261,13 +6625,11 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.divide.left', value);
 	}
 	switch (value.$path) {
@@ -7396,6 +6758,7 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -7425,18 +6788,19 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -7458,48 +6822,24 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 		default:
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 	}
 };
 type expression_binary_arithmetic_divide$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -7652,9 +6992,6 @@ type expression_binary_arithmetic_divide$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -7662,7 +6999,11 @@ type expression_binary_arithmetic_divide$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -7689,40 +7030,14 @@ type expression_binary_arithmetic_divide$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_arithmetic_divide$175_right = (value: expression_binary_arithmetic_divide$175_right$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -7738,13 +7053,11 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.divide.right', value);
 	}
 	switch (value.$path) {
@@ -7873,6 +7186,7 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -7902,18 +7216,19 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -7935,48 +7250,24 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 		default:
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 	}
 };
 type expression_binary_arithmetic_modulo$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -8129,9 +7420,6 @@ type expression_binary_arithmetic_modulo$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -8139,7 +7427,11 @@ type expression_binary_arithmetic_modulo$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -8166,40 +7458,14 @@ type expression_binary_arithmetic_modulo$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_arithmetic_modulo$175_left$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -8215,13 +7481,11 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.modulo.left', value);
 	}
 	switch (value.$path) {
@@ -8350,6 +7614,7 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -8379,18 +7644,19 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -8412,48 +7678,24 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 		default:
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 	}
 };
 type expression_binary_arithmetic_modulo$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -8606,9 +7848,6 @@ type expression_binary_arithmetic_modulo$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -8616,7 +7855,11 @@ type expression_binary_arithmetic_modulo$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -8643,40 +7886,14 @@ type expression_binary_arithmetic_modulo$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_arithmetic_modulo$175_right$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -8692,13 +7909,11 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.modulo.right', value);
 	}
 	switch (value.$path) {
@@ -8827,6 +8042,7 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -8856,18 +8072,19 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -8889,48 +8106,24 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 		default:
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 	}
 };
 type expression_binary_arithmetic_multiply$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -9083,9 +8276,6 @@ type expression_binary_arithmetic_multiply$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -9093,7 +8283,11 @@ type expression_binary_arithmetic_multiply$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -9120,40 +8314,14 @@ type expression_binary_arithmetic_multiply$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_arithmetic_multiply$175_left = (value: expression_binary_arithmetic_multiply$175_left$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -9169,13 +8337,11 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.multiply.left', value);
 	}
 	switch (value.$path) {
@@ -9304,6 +8470,7 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -9333,18 +8500,19 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -9366,48 +8534,24 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 		default:
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 	}
 };
 type expression_binary_arithmetic_multiply$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -9560,9 +8704,6 @@ type expression_binary_arithmetic_multiply$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -9570,7 +8711,11 @@ type expression_binary_arithmetic_multiply$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -9597,13 +8742,7 @@ type expression_binary_arithmetic_multiply$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_arithmetic_multiply$175_right = (
 	value: expression_binary_arithmetic_multiply$175_right$Item
 ) => {
@@ -9611,28 +8750,8 @@ const expression_binary_arithmetic_multiply$175_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -9648,13 +8767,11 @@ const expression_binary_arithmetic_multiply$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.multiply.right', value);
 	}
 	switch (value.$path) {
@@ -9783,6 +8900,7 @@ const expression_binary_arithmetic_multiply$175_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -9812,18 +8930,19 @@ const expression_binary_arithmetic_multiply$175_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -9845,48 +8964,24 @@ const expression_binary_arithmetic_multiply$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 		default:
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 	}
 };
 type expression_binary_arithmetic_subtract$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -10039,9 +9134,6 @@ type expression_binary_arithmetic_subtract$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -10049,7 +9141,11 @@ type expression_binary_arithmetic_subtract$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -10076,40 +9172,14 @@ type expression_binary_arithmetic_subtract$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_arithmetic_subtract$175_left = (value: expression_binary_arithmetic_subtract$175_left$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -10125,13 +9195,11 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.subtract.left', value);
 	}
 	switch (value.$path) {
@@ -10260,6 +9328,7 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -10289,18 +9358,19 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -10322,48 +9392,24 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 		default:
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 	}
 };
 type expression_binary_arithmetic_subtract$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -10516,9 +9562,6 @@ type expression_binary_arithmetic_subtract$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -10526,7 +9569,11 @@ type expression_binary_arithmetic_subtract$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -10553,13 +9600,7 @@ type expression_binary_arithmetic_subtract$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_arithmetic_subtract$175_right = (
 	value: expression_binary_arithmetic_subtract$175_right$Item
 ) => {
@@ -10567,28 +9608,8 @@ const expression_binary_arithmetic_subtract$175_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -10604,13 +9625,11 @@ const expression_binary_arithmetic_subtract$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.arithmetic.subtract.right', value);
 	}
 	switch (value.$path) {
@@ -10739,6 +9758,7 @@ const expression_binary_arithmetic_subtract$175_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -10768,18 +9788,19 @@ const expression_binary_arithmetic_subtract$175_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -10801,48 +9822,24 @@ const expression_binary_arithmetic_subtract$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 		default:
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 	}
 };
 type expression_binary_bitwise_and$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -10995,9 +9992,6 @@ type expression_binary_bitwise_and$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -11005,7 +9999,11 @@ type expression_binary_bitwise_and$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -11032,40 +10030,14 @@ type expression_binary_bitwise_and$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise_and$175_left$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -11081,13 +10053,11 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.bitwise.and.left', value);
 	}
 	switch (value.$path) {
@@ -11216,6 +10186,7 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -11245,18 +10216,19 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.and.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.bitwise.and.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -11278,48 +10250,24 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.bitwise.and.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.bitwise.and.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.bitwise.and.left', value);
 		default:
 			return unbuilt('expression.binary.bitwise.and.left', value);
 	}
 };
 type expression_binary_bitwise_and$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -11472,9 +10420,6 @@ type expression_binary_bitwise_and$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -11482,7 +10427,11 @@ type expression_binary_bitwise_and$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -11509,40 +10458,14 @@ type expression_binary_bitwise_and$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwise_and$175_right$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -11558,13 +10481,11 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.bitwise.and.right', value);
 	}
 	switch (value.$path) {
@@ -11693,6 +10614,7 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -11722,18 +10644,19 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.and.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.bitwise.and.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -11755,48 +10678,24 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.bitwise.and.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.bitwise.and.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.bitwise.and.right', value);
 		default:
 			return unbuilt('expression.binary.bitwise.and.right', value);
 	}
 };
 type expression_binary_bitwise_or$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -11949,9 +10848,6 @@ type expression_binary_bitwise_or$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -11959,7 +10855,11 @@ type expression_binary_bitwise_or$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -11986,40 +10886,14 @@ type expression_binary_bitwise_or$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_or$175_left$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -12035,13 +10909,11 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.bitwise.or.left', value);
 	}
 	switch (value.$path) {
@@ -12170,6 +11042,7 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -12199,18 +11072,19 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.or.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.bitwise.or.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -12232,48 +11106,24 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.bitwise.or.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.bitwise.or.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.bitwise.or.left', value);
 		default:
 			return unbuilt('expression.binary.bitwise.or.left', value);
 	}
 };
 type expression_binary_bitwise_or$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -12426,9 +11276,6 @@ type expression_binary_bitwise_or$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -12436,7 +11283,11 @@ type expression_binary_bitwise_or$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -12463,40 +11314,14 @@ type expression_binary_bitwise_or$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise_or$175_right$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -12512,13 +11337,11 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.bitwise.or.right', value);
 	}
 	switch (value.$path) {
@@ -12647,6 +11470,7 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -12676,18 +11500,19 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.or.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.bitwise.or.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -12709,48 +11534,24 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.bitwise.or.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.bitwise.or.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.bitwise.or.right', value);
 		default:
 			return unbuilt('expression.binary.bitwise.or.right', value);
 	}
 };
 type expression_binary_bitwise_xor$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -12903,9 +11704,6 @@ type expression_binary_bitwise_xor$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -12913,7 +11711,11 @@ type expression_binary_bitwise_xor$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -12940,40 +11742,14 @@ type expression_binary_bitwise_xor$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise_xor$175_left$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -12989,13 +11765,11 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.bitwise.xor.left', value);
 	}
 	switch (value.$path) {
@@ -13124,6 +11898,7 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -13153,18 +11928,19 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -13186,48 +11962,24 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 		default:
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 	}
 };
 type expression_binary_bitwise_xor$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -13380,9 +12132,6 @@ type expression_binary_bitwise_xor$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -13390,7 +12139,11 @@ type expression_binary_bitwise_xor$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -13417,40 +12170,14 @@ type expression_binary_bitwise_xor$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwise_xor$175_right$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -13466,13 +12193,11 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.bitwise.xor.right', value);
 	}
 	switch (value.$path) {
@@ -13601,6 +12326,7 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -13630,18 +12356,19 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -13663,48 +12390,24 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 		default:
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 	}
 };
 type expression_binary_comparison_equal$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -13857,9 +12560,6 @@ type expression_binary_comparison_equal$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -13867,7 +12567,11 @@ type expression_binary_comparison_equal$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -13894,40 +12598,14 @@ type expression_binary_comparison_equal$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_comparison_equal$175_left = (value: expression_binary_comparison_equal$175_left$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -13943,13 +12621,11 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.equal.left', value);
 	}
 	switch (value.$path) {
@@ -14078,6 +12754,7 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -14107,18 +12784,19 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.equal.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.comparison.equal.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.comparison.equal.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -14140,48 +12818,24 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.comparison.equal.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.comparison.equal.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.comparison.equal.left', value);
 		default:
 			return unbuilt('expression.binary.comparison.equal.left', value);
 	}
 };
 type expression_binary_comparison_equal$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -14334,9 +12988,6 @@ type expression_binary_comparison_equal$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -14344,7 +12995,11 @@ type expression_binary_comparison_equal$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -14371,40 +13026,14 @@ type expression_binary_comparison_equal$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_comparison_equal$175_right = (value: expression_binary_comparison_equal$175_right$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -14420,13 +13049,11 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.equal.right', value);
 	}
 	switch (value.$path) {
@@ -14555,6 +13182,7 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -14584,18 +13212,19 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.equal.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.comparison.equal.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.comparison.equal.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -14617,48 +13246,24 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.comparison.equal.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.comparison.equal.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.comparison.equal.right', value);
 		default:
 			return unbuilt('expression.binary.comparison.equal.right', value);
 	}
 };
 type expression_binary_comparison_greater$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -14811,9 +13416,6 @@ type expression_binary_comparison_greater$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -14821,7 +13423,11 @@ type expression_binary_comparison_greater$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -14848,40 +13454,14 @@ type expression_binary_comparison_greater$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_comparison_greater$175_left = (value: expression_binary_comparison_greater$175_left$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -14897,13 +13477,11 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.greater.left', value);
 	}
 	switch (value.$path) {
@@ -15032,6 +13610,7 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -15061,18 +13640,19 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.greater.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.comparison.greater.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.comparison.greater.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -15094,48 +13674,24 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.comparison.greater.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.comparison.greater.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.comparison.greater.left', value);
 		default:
 			return unbuilt('expression.binary.comparison.greater.left', value);
 	}
 };
 type expression_binary_comparison_greater$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -15288,9 +13844,6 @@ type expression_binary_comparison_greater$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -15298,7 +13851,11 @@ type expression_binary_comparison_greater$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -15325,40 +13882,14 @@ type expression_binary_comparison_greater$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_comparison_greater$175_right = (value: expression_binary_comparison_greater$175_right$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -15374,13 +13905,11 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.greater.right', value);
 	}
 	switch (value.$path) {
@@ -15509,6 +14038,7 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -15538,18 +14068,19 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.greater.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.comparison.greater.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.comparison.greater.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -15571,48 +14102,24 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.comparison.greater.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.comparison.greater.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.comparison.greater.right', value);
 		default:
 			return unbuilt('expression.binary.comparison.greater.right', value);
 	}
 };
 type expression_binary_comparison_greater_equal$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -15765,9 +14272,6 @@ type expression_binary_comparison_greater_equal$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -15775,7 +14279,11 @@ type expression_binary_comparison_greater_equal$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -15802,13 +14310,7 @@ type expression_binary_comparison_greater_equal$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_comparison_greater_equal$175_left = (
 	value: expression_binary_comparison_greater_equal$175_left$Item
 ) => {
@@ -15816,28 +14318,8 @@ const expression_binary_comparison_greater_equal$175_left = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -15853,13 +14335,11 @@ const expression_binary_comparison_greater_equal$175_left = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.greater_equal.left', value);
 	}
 	switch (value.$path) {
@@ -15988,6 +14468,7 @@ const expression_binary_comparison_greater_equal$175_left = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -16017,18 +14498,19 @@ const expression_binary_comparison_greater_equal$175_left = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -16050,48 +14532,24 @@ const expression_binary_comparison_greater_equal$175_left = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
 		default:
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
 	}
 };
 type expression_binary_comparison_greater_equal$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -16244,9 +14702,6 @@ type expression_binary_comparison_greater_equal$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -16254,7 +14709,11 @@ type expression_binary_comparison_greater_equal$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -16281,13 +14740,7 @@ type expression_binary_comparison_greater_equal$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_comparison_greater_equal$175_right = (
 	value: expression_binary_comparison_greater_equal$175_right$Item
 ) => {
@@ -16295,28 +14748,8 @@ const expression_binary_comparison_greater_equal$175_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -16332,13 +14765,11 @@ const expression_binary_comparison_greater_equal$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.greater_equal.right', value);
 	}
 	switch (value.$path) {
@@ -16467,6 +14898,7 @@ const expression_binary_comparison_greater_equal$175_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -16496,18 +14928,19 @@ const expression_binary_comparison_greater_equal$175_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -16529,48 +14962,24 @@ const expression_binary_comparison_greater_equal$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
 		default:
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
 	}
 };
 type expression_binary_comparison_less$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -16723,9 +15132,6 @@ type expression_binary_comparison_less$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -16733,7 +15139,11 @@ type expression_binary_comparison_less$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -16760,40 +15170,14 @@ type expression_binary_comparison_less$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_comparison_less$175_left = (value: expression_binary_comparison_less$175_left$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -16809,13 +15193,11 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.less.left', value);
 	}
 	switch (value.$path) {
@@ -16944,6 +15326,7 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -16973,18 +15356,19 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.less.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.comparison.less.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.comparison.less.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -17006,48 +15390,24 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.comparison.less.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.comparison.less.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.comparison.less.left', value);
 		default:
 			return unbuilt('expression.binary.comparison.less.left', value);
 	}
 };
 type expression_binary_comparison_less$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -17200,9 +15560,6 @@ type expression_binary_comparison_less$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -17210,7 +15567,11 @@ type expression_binary_comparison_less$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -17237,40 +15598,14 @@ type expression_binary_comparison_less$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_comparison_less$175_right = (value: expression_binary_comparison_less$175_right$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -17286,13 +15621,11 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.less.right', value);
 	}
 	switch (value.$path) {
@@ -17421,6 +15754,7 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -17450,18 +15784,19 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.less.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.comparison.less.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.comparison.less.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -17483,48 +15818,24 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.comparison.less.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.comparison.less.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.comparison.less.right', value);
 		default:
 			return unbuilt('expression.binary.comparison.less.right', value);
 	}
 };
 type expression_binary_comparison_less_equal$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -17677,9 +15988,6 @@ type expression_binary_comparison_less_equal$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -17687,7 +15995,11 @@ type expression_binary_comparison_less_equal$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -17714,13 +16026,7 @@ type expression_binary_comparison_less_equal$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_comparison_less_equal$175_left = (
 	value: expression_binary_comparison_less_equal$175_left$Item
 ) => {
@@ -17728,28 +16034,8 @@ const expression_binary_comparison_less_equal$175_left = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -17765,13 +16051,11 @@ const expression_binary_comparison_less_equal$175_left = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.less_equal.left', value);
 	}
 	switch (value.$path) {
@@ -17900,6 +16184,7 @@ const expression_binary_comparison_less_equal$175_left = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -17929,18 +16214,19 @@ const expression_binary_comparison_less_equal$175_left = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -17962,48 +16248,24 @@ const expression_binary_comparison_less_equal$175_left = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
 		default:
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
 	}
 };
 type expression_binary_comparison_less_equal$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -18156,9 +16418,6 @@ type expression_binary_comparison_less_equal$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -18166,7 +16425,11 @@ type expression_binary_comparison_less_equal$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -18193,13 +16456,7 @@ type expression_binary_comparison_less_equal$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_comparison_less_equal$175_right = (
 	value: expression_binary_comparison_less_equal$175_right$Item
 ) => {
@@ -18207,28 +16464,8 @@ const expression_binary_comparison_less_equal$175_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -18244,13 +16481,11 @@ const expression_binary_comparison_less_equal$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.less_equal.right', value);
 	}
 	switch (value.$path) {
@@ -18379,6 +16614,7 @@ const expression_binary_comparison_less_equal$175_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -18408,18 +16644,19 @@ const expression_binary_comparison_less_equal$175_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -18441,48 +16678,24 @@ const expression_binary_comparison_less_equal$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
 		default:
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
 	}
 };
 type expression_binary_comparison_not_equal$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -18635,9 +16848,6 @@ type expression_binary_comparison_not_equal$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -18645,7 +16855,11 @@ type expression_binary_comparison_not_equal$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -18672,13 +16886,7 @@ type expression_binary_comparison_not_equal$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_comparison_not_equal$175_left = (
 	value: expression_binary_comparison_not_equal$175_left$Item
 ) => {
@@ -18686,28 +16894,8 @@ const expression_binary_comparison_not_equal$175_left = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -18723,13 +16911,11 @@ const expression_binary_comparison_not_equal$175_left = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.not_equal.left', value);
 	}
 	switch (value.$path) {
@@ -18858,6 +17044,7 @@ const expression_binary_comparison_not_equal$175_left = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -18887,18 +17074,19 @@ const expression_binary_comparison_not_equal$175_left = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -18920,48 +17108,24 @@ const expression_binary_comparison_not_equal$175_left = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
 		default:
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
 	}
 };
 type expression_binary_comparison_not_equal$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -19114,9 +17278,6 @@ type expression_binary_comparison_not_equal$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -19124,7 +17285,11 @@ type expression_binary_comparison_not_equal$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -19151,13 +17316,7 @@ type expression_binary_comparison_not_equal$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_comparison_not_equal$175_right = (
 	value: expression_binary_comparison_not_equal$175_right$Item
 ) => {
@@ -19165,28 +17324,8 @@ const expression_binary_comparison_not_equal$175_right = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -19202,13 +17341,11 @@ const expression_binary_comparison_not_equal$175_right = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.comparison.not_equal.right', value);
 	}
 	switch (value.$path) {
@@ -19337,6 +17474,7 @@ const expression_binary_comparison_not_equal$175_right = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -19366,18 +17504,19 @@ const expression_binary_comparison_not_equal$175_right = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -19399,48 +17538,24 @@ const expression_binary_comparison_not_equal$175_right = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
 		default:
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
 	}
 };
 type expression_binary_logical_and$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -19593,9 +17708,6 @@ type expression_binary_logical_and$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -19603,7 +17715,11 @@ type expression_binary_logical_and$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -19630,40 +17746,14 @@ type expression_binary_logical_and$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_logical_and$175_left = (value: expression_binary_logical_and$175_left$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -19679,13 +17769,11 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.logical.and.left', value);
 	}
 	switch (value.$path) {
@@ -19814,6 +17902,7 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -19843,18 +17932,19 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.logical.and.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.logical.and.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -19876,48 +17966,24 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.logical.and.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.logical.and.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.logical.and.left', value);
 		default:
 			return unbuilt('expression.binary.logical.and.left', value);
 	}
 };
 type expression_binary_logical_and$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -20070,9 +18136,6 @@ type expression_binary_logical_and$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -20080,7 +18143,11 @@ type expression_binary_logical_and$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -20107,40 +18174,14 @@ type expression_binary_logical_and$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_logical_and$175_right = (value: expression_binary_logical_and$175_right$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -20156,13 +18197,11 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.logical.and.right', value);
 	}
 	switch (value.$path) {
@@ -20291,6 +18330,7 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -20320,18 +18360,19 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.logical.and.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.logical.and.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -20353,48 +18394,24 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.logical.and.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.logical.and.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.logical.and.right', value);
 		default:
 			return unbuilt('expression.binary.logical.and.right', value);
 	}
 };
 type expression_binary_logical_or$175_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -20547,9 +18564,6 @@ type expression_binary_logical_or$175_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -20557,7 +18571,11 @@ type expression_binary_logical_or$175_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -20584,40 +18602,14 @@ type expression_binary_logical_or$175_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_logical_or$175_left = (value: expression_binary_logical_or$175_left$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -20633,13 +18625,11 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.logical.or.left', value);
 	}
 	switch (value.$path) {
@@ -20768,6 +18758,7 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -20797,18 +18788,19 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.logical.or.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.logical.or.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -20830,48 +18822,24 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.logical.or.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.logical.or.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.logical.or.left', value);
 		default:
 			return unbuilt('expression.binary.logical.or.left', value);
 	}
 };
 type expression_binary_logical_or$175_right$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -21024,9 +18992,6 @@ type expression_binary_logical_or$175_right$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -21034,7 +18999,11 @@ type expression_binary_logical_or$175_right$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -21061,40 +19030,14 @@ type expression_binary_logical_or$175_right$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_logical_or$175_right = (value: expression_binary_logical_or$175_right$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -21110,13 +19053,11 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.logical.or.right', value);
 	}
 	switch (value.$path) {
@@ -21245,6 +19186,7 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -21274,18 +19216,19 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.logical.or.right', value);
 		case 'identifier':
-			return unbuilt('expression.binary.logical.or.right', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -21307,48 +19250,24 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.logical.or.right', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.logical.or.right', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.logical.or.right', value);
 		default:
 			return unbuilt('expression.binary.logical.or.right', value);
 	}
 };
 type expression_binary_membership_instanceof$176_left$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -21501,9 +19420,6 @@ type expression_binary_membership_instanceof$176_left$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -21511,7 +19427,11 @@ type expression_binary_membership_instanceof$176_left$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -21538,13 +19458,7 @@ type expression_binary_membership_instanceof$176_left$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_binary_membership_instanceof$176_left = (
 	value: expression_binary_membership_instanceof$176_left$Item
 ) => {
@@ -21552,28 +19466,8 @@ const expression_binary_membership_instanceof$176_left = (
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -21589,13 +19483,11 @@ const expression_binary_membership_instanceof$176_left = (
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.binary.membership.instanceof.left', value);
 	}
 	switch (value.$path) {
@@ -21724,6 +19616,7 @@ const expression_binary_membership_instanceof$176_left = (
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -21753,18 +19646,19 @@ const expression_binary_membership_instanceof$176_left = (
 		case 'expression.update.increment':
 			return unbuilt('expression.binary.membership.instanceof.left', value);
 		case 'identifier':
-			return unbuilt('expression.binary.membership.instanceof.left', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.binary.membership.instanceof.left', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -21786,19 +19680,13 @@ const expression_binary_membership_instanceof$176_left = (
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.binary.membership.instanceof.left', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.binary.membership.instanceof.left', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.binary.membership.instanceof.left', value);
 		default:
 			return unbuilt('expression.binary.membership.instanceof.left', value);
@@ -21876,7 +19764,7 @@ const expression_binary_membership_instanceof$176_right = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 205, 206, 288, 289, 290, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 205, 206, 288, 289, 290, 291, 292, 293, 294, 295, 373]))
 			return value;
 		return unseated('expression.binary.membership.instanceof.right', value);
 	}
@@ -21906,29 +19794,11 @@ const expression_binary_membership_instanceof$176_right = (
 	}
 };
 type expression_call$192_arguments$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -22081,9 +19951,6 @@ type expression_call$192_arguments$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -22091,7 +19958,11 @@ type expression_call$192_arguments$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -22118,41 +19989,15 @@ type expression_call$192_arguments$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_call$192_arguments = (value: expression_call$192_arguments$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return b.argumentList(115);
-			case 'boolean':
-				return b.argumentList(b.classLiteral(109));
-			case 'byte':
-				return b.argumentList(b.classLiteral(102));
-			case 'char':
-				return b.argumentList(b.classLiteral(106));
-			case 'double':
-				return b.argumentList(b.classLiteral(108));
-			case 'float':
-				return b.argumentList(b.classLiteral(107));
-			case 'int':
-				return b.argumentList(b.classLiteral(104));
-			case 'long':
-				return b.argumentList(b.classLiteral(105));
-			case 'short':
-				return b.argumentList(b.classLiteral(103));
-			case 'void':
-				return b.argumentList(b.classLiteral(110));
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 					return b.argumentList(b.identifier(value));
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.argumentList(b.classLiteral(b.identifier(value)));
 				return b.argumentList(b.identifier(value));
 		}
 	}
@@ -22168,13 +20013,11 @@ const expression_call$192_arguments = (value: expression_call$192_arguments$Item
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return b.argumentList(value);
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.argumentList(b.classLiteral(value));
 		return unseated('expression.call.arguments', value);
 	}
 	switch (value.$path) {
@@ -22303,6 +20146,7 @@ const expression_call$192_arguments = (value: expression_call$192_arguments$Item
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return b.argumentList(expression_member$327(value));
 			return b.argumentList(expression_member$189(value));
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -22332,18 +20176,19 @@ const expression_call$192_arguments = (value: expression_call$192_arguments$Item
 		case 'expression.update.increment':
 			return unbuilt('expression.call.arguments', value);
 		case 'identifier':
-			return unbuilt('expression.call.arguments', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.call.arguments', value);
+			return b.argumentList(identifier$1(value));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.argumentList(literal_boolean_false$6(value));
 		case 'true':
 		case 'literal.boolean.true':
 			return b.argumentList(literal_boolean_true$5(value));
+		case 'character':
 		case 'literal.character':
 			return b.argumentList(literal_character$7(value));
+		case 'class':
+		case 'literal.class':
+			return b.argumentList(literal_class$186(value));
 		case 'null':
 		case 'literal.null':
 			return b.argumentList(literal_null$16(value));
@@ -22365,48 +20210,24 @@ const expression_call$192_arguments = (value: expression_call$192_arguments$Item
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return b.argumentList(literal_string$329(value));
-			return b.argumentList(literal_string$330(value));
+				return b.argumentList(literal_string$330(value));
+			return b.argumentList(literal_string$331(value));
 		case 'multiline':
 		case 'literal.string.multiline':
-			return b.argumentList(literal_string_multiline$330(value));
+			return b.argumentList(literal_string_multiline$331(value));
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.call.arguments', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.call.arguments', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.call.arguments', value);
 		default:
 			return unbuilt('expression.call.arguments', value);
 	}
 };
 type expression_call$192_arguments$item$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -22559,9 +20380,6 @@ type expression_call$192_arguments$item$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -22569,7 +20387,11 @@ type expression_call$192_arguments$item$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -22596,40 +20418,14 @@ type expression_call$192_arguments$item$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_call$192_arguments$item = (value: expression_call$192_arguments$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -22645,13 +20441,11 @@ const expression_call$192_arguments$item = (value: expression_call$192_arguments
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.call.arguments', value);
 	}
 	switch (value.$path) {
@@ -22780,6 +20574,7 @@ const expression_call$192_arguments$item = (value: expression_call$192_arguments
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -22809,18 +20604,19 @@ const expression_call$192_arguments$item = (value: expression_call$192_arguments
 		case 'expression.update.increment':
 			return unbuilt('expression.call.arguments', value);
 		case 'identifier':
-			return unbuilt('expression.call.arguments', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.call.arguments', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -22842,19 +20638,13 @@ const expression_call$192_arguments$item = (value: expression_call$192_arguments
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.call.arguments', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.call.arguments', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.call.arguments', value);
 		default:
 			return unbuilt('expression.call.arguments', value);
@@ -22891,29 +20681,11 @@ const expression_call$192_function = (value: expression_call$192_function$Item) 
 	}
 };
 type expression_call_member$192_arguments$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -23066,9 +20838,6 @@ type expression_call_member$192_arguments$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -23076,7 +20845,11 @@ type expression_call_member$192_arguments$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -23103,41 +20876,15 @@ type expression_call_member$192_arguments$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_call_member$192_arguments = (value: expression_call_member$192_arguments$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return b.argumentList(115);
-			case 'boolean':
-				return b.argumentList(b.classLiteral(109));
-			case 'byte':
-				return b.argumentList(b.classLiteral(102));
-			case 'char':
-				return b.argumentList(b.classLiteral(106));
-			case 'double':
-				return b.argumentList(b.classLiteral(108));
-			case 'float':
-				return b.argumentList(b.classLiteral(107));
-			case 'int':
-				return b.argumentList(b.classLiteral(104));
-			case 'long':
-				return b.argumentList(b.classLiteral(105));
-			case 'short':
-				return b.argumentList(b.classLiteral(103));
-			case 'void':
-				return b.argumentList(b.classLiteral(110));
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 					return b.argumentList(b.identifier(value));
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.argumentList(b.classLiteral(b.identifier(value)));
 				return b.argumentList(b.identifier(value));
 		}
 	}
@@ -23153,13 +20900,11 @@ const expression_call_member$192_arguments = (value: expression_call_member$192_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return b.argumentList(value);
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.argumentList(b.classLiteral(value));
 		return unseated('expression.call.member.arguments', value);
 	}
 	switch (value.$path) {
@@ -23288,6 +21033,7 @@ const expression_call_member$192_arguments = (value: expression_call_member$192_
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return b.argumentList(expression_member$327(value));
 			return b.argumentList(expression_member$189(value));
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -23317,18 +21063,19 @@ const expression_call_member$192_arguments = (value: expression_call_member$192_
 		case 'expression.update.increment':
 			return unbuilt('expression.call.member.arguments', value);
 		case 'identifier':
-			return unbuilt('expression.call.member.arguments', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.call.member.arguments', value);
+			return b.argumentList(identifier$1(value));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.argumentList(literal_boolean_false$6(value));
 		case 'true':
 		case 'literal.boolean.true':
 			return b.argumentList(literal_boolean_true$5(value));
+		case 'character':
 		case 'literal.character':
 			return b.argumentList(literal_character$7(value));
+		case 'class':
+		case 'literal.class':
+			return b.argumentList(literal_class$186(value));
 		case 'null':
 		case 'literal.null':
 			return b.argumentList(literal_null$16(value));
@@ -23350,48 +21097,24 @@ const expression_call_member$192_arguments = (value: expression_call_member$192_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return b.argumentList(literal_string$329(value));
-			return b.argumentList(literal_string$330(value));
+				return b.argumentList(literal_string$330(value));
+			return b.argumentList(literal_string$331(value));
 		case 'multiline':
 		case 'literal.string.multiline':
-			return b.argumentList(literal_string_multiline$330(value));
+			return b.argumentList(literal_string_multiline$331(value));
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.call.member.arguments', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.call.member.arguments', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.call.member.arguments', value);
 		default:
 			return unbuilt('expression.call.member.arguments', value);
 	}
 };
 type expression_call_member$192_arguments$item$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -23544,9 +21267,6 @@ type expression_call_member$192_arguments$item$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -23554,7 +21274,11 @@ type expression_call_member$192_arguments$item$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -23581,40 +21305,14 @@ type expression_call_member$192_arguments$item$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_call_member$192_arguments$item = (value: expression_call_member$192_arguments$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -23630,13 +21328,11 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.call.member.arguments', value);
 	}
 	switch (value.$path) {
@@ -23765,6 +21461,7 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -23794,18 +21491,19 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 		case 'expression.update.increment':
 			return unbuilt('expression.call.member.arguments', value);
 		case 'identifier':
-			return unbuilt('expression.call.member.arguments', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.call.member.arguments', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -23827,19 +21525,13 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.call.member.arguments', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.call.member.arguments', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.call.member.arguments', value);
 		default:
 			return unbuilt('expression.call.member.arguments', value);
@@ -23861,6 +21553,10 @@ const expression_call_member$192_function = (value: expression_call_member$192_f
 	}
 	if (value.property === 'super')
 		throw new Error('portable build: expression.member\'s property "super" builds only in its holder\'s object slot');
+	if (value.property === 'this')
+		throw new Error(
+			'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+		);
 	return unbuilt('expression.call.member.function', value);
 };
 type expression_call_member$192_typeArguments$item$Item =
@@ -23922,7 +21618,7 @@ const expression_call_member$192_typeArguments$item = (value: expression_call_me
 		return unnumbered('expression.call.member.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295, 373]))
 			return value;
 		return unseated('expression.call.member.typeArguments', value);
 	}
@@ -23943,29 +21639,11 @@ const expression_call_member$192_typeArguments$item = (value: expression_call_me
 	}
 };
 type expression_conditional$179_alternative$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -24118,9 +21796,6 @@ type expression_conditional$179_alternative$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -24128,7 +21803,11 @@ type expression_conditional$179_alternative$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -24155,40 +21834,14 @@ type expression_conditional$179_alternative$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_conditional$179_alternative = (value: expression_conditional$179_alternative$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -24204,13 +21857,11 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.conditional.alternative', value);
 	}
 	switch (value.$path) {
@@ -24339,6 +21990,7 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -24368,18 +22020,19 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 		case 'expression.update.increment':
 			return unbuilt('expression.conditional.alternative', value);
 		case 'identifier':
-			return unbuilt('expression.conditional.alternative', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.conditional.alternative', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -24401,48 +22054,24 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.conditional.alternative', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.conditional.alternative', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.conditional.alternative', value);
 		default:
 			return unbuilt('expression.conditional.alternative', value);
 	}
 };
 type expression_conditional$179_condition$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -24595,9 +22224,6 @@ type expression_conditional$179_condition$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -24605,7 +22231,11 @@ type expression_conditional$179_condition$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -24632,40 +22262,14 @@ type expression_conditional$179_condition$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_conditional$179_condition = (value: expression_conditional$179_condition$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -24681,13 +22285,11 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.conditional.condition', value);
 	}
 	switch (value.$path) {
@@ -24816,6 +22418,7 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -24845,18 +22448,19 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 		case 'expression.update.increment':
 			return unbuilt('expression.conditional.condition', value);
 		case 'identifier':
-			return unbuilt('expression.conditional.condition', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.conditional.condition', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -24878,48 +22482,24 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.conditional.condition', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.conditional.condition', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.conditional.condition', value);
 		default:
 			return unbuilt('expression.conditional.condition', value);
 	}
 };
 type expression_conditional$179_consequence$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -25072,9 +22652,6 @@ type expression_conditional$179_consequence$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -25082,7 +22659,11 @@ type expression_conditional$179_consequence$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -25109,40 +22690,14 @@ type expression_conditional$179_consequence$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_conditional$179_consequence = (value: expression_conditional$179_consequence$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -25158,13 +22713,11 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.conditional.consequence', value);
 	}
 	switch (value.$path) {
@@ -25293,6 +22846,7 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -25322,18 +22876,19 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 		case 'expression.update.increment':
 			return unbuilt('expression.conditional.consequence', value);
 		case 'identifier':
-			return unbuilt('expression.conditional.consequence', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.conditional.consequence', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -25355,48 +22910,24 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.conditional.consequence', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.conditional.consequence', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.conditional.consequence', value);
 		default:
 			return unbuilt('expression.conditional.consequence', value);
 	}
 };
 type expression_interpolation$169_expression$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -25549,9 +23080,6 @@ type expression_interpolation$169_expression$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -25559,7 +23087,11 @@ type expression_interpolation$169_expression$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -25586,40 +23118,14 @@ type expression_interpolation$169_expression$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_interpolation$169_expression = (value: expression_interpolation$169_expression$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -25635,13 +23141,11 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.interpolation.expression', value);
 	}
 	switch (value.$path) {
@@ -25770,6 +23274,7 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -25799,18 +23304,19 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 		case 'expression.update.increment':
 			return unbuilt('expression.interpolation.expression', value);
 		case 'identifier':
-			return unbuilt('expression.interpolation.expression', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.interpolation.expression', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -25832,50 +23338,26 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.interpolation.expression', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.interpolation.expression', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.interpolation.expression', value);
 		default:
 			return unbuilt('expression.interpolation.expression', value);
 	}
 };
 type expression_member$189_object$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'super'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.call'>
 	| TailInput<JavaMap, 'expression.call', 'call'>
@@ -25915,7 +23397,11 @@ type expression_member$189_object$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -25939,13 +23425,7 @@ type expression_member$189_object$Item =
 	| JavaMap['nodes']['literal.string']
 	| BuildInput<JavaMap, 'literal.string.multiline'>
 	| TailInput<JavaMap, 'literal.string.multiline', 'multiline'>
-	| JavaMap['nodes']['literal.string.multiline']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['literal.string.multiline'];
 const expression_member$189_object = (value: expression_member$189_object$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -25953,28 +23433,8 @@ const expression_member$189_object = (value: expression_member$189_object$Item) 
 				return 116;
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -25989,14 +23449,12 @@ const expression_member$189_object = (value: expression_member$189_object$Item) 
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 161, 162, 163, 164, 165, 182, 183, 185, 187, 189, 190, 191, 192,
-					194, 326, 329, 330
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 161, 162, 163, 164, 165, 182, 183, 185, 186, 187, 189, 190, 191,
+					192, 194, 326, 327, 330, 331
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.member.object', value);
 	}
 	switch (value.$path) {
@@ -26017,6 +23475,7 @@ const expression_member$189_object = (value: expression_member$189_object$Item) 
 			return unbuilt('expression.member.object', value);
 		case 'expression.member':
 			if (value.property === 'super' && value.object !== undefined) return expression_member$326(value);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -26028,7 +23487,7 @@ const expression_member$189_object = (value: expression_member$189_object$Item) 
 		case 'expression.subscript':
 			return unbuilt('expression.member.object', value);
 		case 'identifier':
-			return unbuilt('expression.member.object', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member.object', value);
@@ -26038,8 +23497,12 @@ const expression_member$189_object = (value: expression_member$189_object$Item) 
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -26061,17 +23524,11 @@ const expression_member$189_object = (value: expression_member$189_object$Item) 
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.member.object', value);
-		case 'generic':
-		case 'type.generic':
-			return unbuilt('expression.member.object', value);
+			return literal_string_multiline$331(value);
 		default:
 			return unbuilt('expression.member.object', value);
 	}
@@ -26086,19 +23543,14 @@ type expression_member$189_property$Item =
 	| JavaMap['nodes']['identifier'];
 const expression_member$189_property = (value: expression_member$189_property$Item) => {
 	if (typeof value === 'string') {
-		switch (value) {
-			case 'this':
-				return 115;
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.member.property', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 115])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('expression.member.property', value);
 	}
 	switch (value.$path) {
@@ -26109,31 +23561,13 @@ const expression_member$189_property = (value: expression_member$189_property$It
 	}
 };
 type expression_member$319$192_object$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'super'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.call'>
 	| TailInput<JavaMap, 'expression.call', 'call'>
@@ -26173,7 +23607,11 @@ type expression_member$319$192_object$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -26197,13 +23635,7 @@ type expression_member$319$192_object$Item =
 	| JavaMap['nodes']['literal.string']
 	| BuildInput<JavaMap, 'literal.string.multiline'>
 	| TailInput<JavaMap, 'literal.string.multiline', 'multiline'>
-	| JavaMap['nodes']['literal.string.multiline']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['literal.string.multiline'];
 const expression_member$319$192_object = (value: expression_member$319$192_object$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -26211,28 +23643,8 @@ const expression_member$319$192_object = (value: expression_member$319$192_objec
 				return 116;
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -26247,14 +23659,12 @@ const expression_member$319$192_object = (value: expression_member$319$192_objec
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 161, 162, 163, 164, 165, 182, 183, 185, 187, 189, 190, 191, 192,
-					194, 326, 329, 330
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 161, 162, 163, 164, 165, 182, 183, 185, 186, 187, 189, 190, 191,
+					192, 194, 326, 327, 330, 331
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.member.object', value);
 	}
 	switch (value.$path) {
@@ -26275,6 +23685,7 @@ const expression_member$319$192_object = (value: expression_member$319$192_objec
 			return unbuilt('expression.member.object', value);
 		case 'expression.member':
 			if (value.property === 'super' && value.object !== undefined) return expression_member$326(value);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -26286,7 +23697,7 @@ const expression_member$319$192_object = (value: expression_member$319$192_objec
 		case 'expression.subscript':
 			return unbuilt('expression.member.object', value);
 		case 'identifier':
-			return unbuilt('expression.member.object', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member.object', value);
@@ -26296,8 +23707,12 @@ const expression_member$319$192_object = (value: expression_member$319$192_objec
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -26319,17 +23734,11 @@ const expression_member$319$192_object = (value: expression_member$319$192_objec
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.member.object', value);
-		case 'generic':
-		case 'type.generic':
-			return unbuilt('expression.member.object', value);
+			return literal_string_multiline$331(value);
 		default:
 			return unbuilt('expression.member.object', value);
 	}
@@ -26362,31 +23771,13 @@ const expression_member$319$192_property = (value: expression_member$319$192_pro
 	}
 };
 type expression_member$326_object$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'super'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.call'>
 	| TailInput<JavaMap, 'expression.call', 'call'>
@@ -26426,7 +23817,11 @@ type expression_member$326_object$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -26450,74 +23845,29 @@ type expression_member$326_object$Item =
 	| JavaMap['nodes']['literal.string']
 	| BuildInput<JavaMap, 'literal.string.multiline'>
 	| TailInput<JavaMap, 'literal.string.multiline', 'multiline'>
-	| JavaMap['nodes']['literal.string.multiline']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['literal.string.multiline'];
 const expression_member$326_object = (value: expression_member$326_object$Item) => {
 	if (typeof value === 'string') {
-		switch (value) {
-			case 'this':
-				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
-			default:
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
-				return b.identifier(value);
-		}
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
-		}
-		return unnumbered('expression.member.object', 'float');
+		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 182, 183, 185, 187, 189, 190, 191, 192, 194,
-					329, 330
-				]
-			)
-		)
-			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
+		if (seated(value, [1, 273])) return value;
 		return unseated('expression.member.object', value);
 	}
 	switch (value.$path) {
 		case 'call':
 		case 'expression.call':
-			return expression_call$192(value);
+			return unbuilt('expression.member.object', value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.member.object', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return expression_call_member$192(value);
+			return unbuilt('expression.member.object', value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.member.object', value);
@@ -26525,64 +23875,216 @@ const expression_member$326_object = (value: expression_member$326_object$Item) 
 		case 'expression.collection.list':
 			return unbuilt('expression.member.object', value);
 		case 'expression.member':
-			if (value.property === 'super')
-				throw new Error(
-					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
-				);
-			return expression_member$189(value);
+			return unbuilt('expression.member.object', value);
 		case 'member_reference':
 		case 'expression.member_reference':
-			return expression_member_reference$194(value);
+			return unbuilt('expression.member.object', value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
-			return expression_parenthesized$185(value);
+			return unbuilt('expression.member.object', value);
 		case 'subscript':
 		case 'expression.subscript':
 			return unbuilt('expression.member.object', value);
 		case 'identifier':
-			return unbuilt('expression.member.object', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member.object', value);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$6(value);
+			return unbuilt('expression.member.object', value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$5(value);
+			return unbuilt('expression.member.object', value);
+		case 'character':
 		case 'literal.character':
-			return literal_character$7(value);
+			return unbuilt('expression.member.object', value);
+		case 'class':
+		case 'literal.class':
+			return unbuilt('expression.member.object', value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$16(value);
+			return unbuilt('expression.member.object', value);
 		case 'float':
 		case 'literal.number.float':
 			return unbuilt('expression.member.object', value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$121(value);
+			return unbuilt('expression.member.object', value);
 		case 'binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$4(value);
+			return unbuilt('expression.member.object', value);
 		case 'hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$2(value);
+			return unbuilt('expression.member.object', value);
 		case 'octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$3(value);
+			return unbuilt('expression.member.object', value);
 		case 'string':
 		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+			return unbuilt('expression.member.object', value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
-		case 'array':
-		case 'type.array':
 			return unbuilt('expression.member.object', value);
-		case 'generic':
-		case 'type.generic':
+		default:
+			return unbuilt('expression.member.object', value);
+	}
+};
+type expression_member$327_object$Item =
+	| 'super'
+	| 'this'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'identifier.super'>
+	| Text<JavaMap, 'literal.number.integer'>
+	| Text<JavaMap, 'literal.number.integer.hex'>
+	| number
+	| BuildInput<JavaMap, 'expression.call'>
+	| TailInput<JavaMap, 'expression.call', 'call'>
+	| JavaMap['nodes']['expression.call']
+	| BuildInput<JavaMap, 'expression.call.construct'>
+	| TailInput<JavaMap, 'expression.call.construct', 'construct'>
+	| JavaMap['nodes']['expression.call.construct']
+	| BuildInput<JavaMap, 'expression.call.member'>
+	| TailInput<JavaMap, 'expression.call.member', 'call.member'>
+	| JavaMap['nodes']['expression.call.member']
+	| BuildInput<JavaMap, 'expression.call.template'>
+	| TailInput<JavaMap, 'expression.call.template', 'template'>
+	| JavaMap['nodes']['expression.call.template']
+	| BuildInput<JavaMap, 'expression.collection.list'>
+	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| JavaMap['nodes']['expression.collection.list']
+	| BuildInput<JavaMap, 'expression.member'>
+	| JavaMap['nodes']['expression.member']
+	| BuildInput<JavaMap, 'expression.member_reference'>
+	| TailInput<JavaMap, 'expression.member_reference', 'member_reference'>
+	| JavaMap['nodes']['expression.member_reference']
+	| BuildInput<JavaMap, 'expression.parenthesized'>
+	| TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>
+	| JavaMap['nodes']['expression.parenthesized']
+	| BuildInput<JavaMap, 'expression.subscript'>
+	| TailInput<JavaMap, 'expression.subscript', 'subscript'>
+	| JavaMap['nodes']['expression.subscript']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'literal.boolean.false'>
+	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
+	| JavaMap['nodes']['literal.boolean.false']
+	| BuildInput<JavaMap, 'literal.boolean.true'>
+	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
+	| JavaMap['nodes']['literal.boolean.true']
+	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
+	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
+	| BuildInput<JavaMap, 'literal.null'>
+	| TailInput<JavaMap, 'literal.null', 'null'>
+	| JavaMap['nodes']['literal.null']
+	| BuildInput<JavaMap, 'literal.number.float'>
+	| TailInput<JavaMap, 'literal.number.float', 'float'>
+	| JavaMap['nodes']['literal.number.float']
+	| BuildInput<JavaMap, 'literal.number.integer'>
+	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
+	| JavaMap['nodes']['literal.number.integer']
+	| BuildInput<JavaMap, 'literal.number.integer.binary'>
+	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
+	| JavaMap['nodes']['literal.number.integer.binary']
+	| BuildInput<JavaMap, 'literal.number.integer.hex'>
+	| TailInput<JavaMap, 'literal.number.integer.hex', 'hex'>
+	| JavaMap['nodes']['literal.number.integer.hex']
+	| BuildInput<JavaMap, 'literal.number.integer.octal'>
+	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
+	| JavaMap['nodes']['literal.number.integer.octal']
+	| BuildInput<JavaMap, 'literal.string'>
+	| TailInput<JavaMap, 'literal.string', 'string'>
+	| JavaMap['nodes']['literal.string']
+	| BuildInput<JavaMap, 'literal.string.multiline'>
+	| TailInput<JavaMap, 'literal.string.multiline', 'multiline'>
+	| JavaMap['nodes']['literal.string.multiline'];
+const expression_member$327_object = (value: expression_member$327_object$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.member.object', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 273])) return value;
+		return unseated('expression.member.object', value);
+	}
+	switch (value.$path) {
+		case 'call':
+		case 'expression.call':
+			return unbuilt('expression.member.object', value);
+		case 'construct':
+		case 'expression.call.construct':
+			return unbuilt('expression.member.object', value);
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('expression.member.object', value);
+		case 'template':
+		case 'expression.call.template':
+			return unbuilt('expression.member.object', value);
+		case 'list':
+		case 'expression.collection.list':
+			return unbuilt('expression.member.object', value);
+		case 'expression.member':
+			return unbuilt('expression.member.object', value);
+		case 'member_reference':
+		case 'expression.member_reference':
+			return unbuilt('expression.member.object', value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return unbuilt('expression.member.object', value);
+		case 'subscript':
+		case 'expression.subscript':
+			return unbuilt('expression.member.object', value);
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('expression.member.object', value);
+		case 'false':
+		case 'literal.boolean.false':
+			return unbuilt('expression.member.object', value);
+		case 'true':
+		case 'literal.boolean.true':
+			return unbuilt('expression.member.object', value);
+		case 'character':
+		case 'literal.character':
+			return unbuilt('expression.member.object', value);
+		case 'class':
+		case 'literal.class':
+			return unbuilt('expression.member.object', value);
+		case 'null':
+		case 'literal.null':
+			return unbuilt('expression.member.object', value);
+		case 'float':
+		case 'literal.number.float':
+			return unbuilt('expression.member.object', value);
+		case 'integer':
+		case 'literal.number.integer':
+			return unbuilt('expression.member.object', value);
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return unbuilt('expression.member.object', value);
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return unbuilt('expression.member.object', value);
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return unbuilt('expression.member.object', value);
+		case 'string':
+		case 'literal.string':
+			return unbuilt('expression.member.object', value);
+		case 'multiline':
+		case 'literal.string.multiline':
 			return unbuilt('expression.member.object', value);
 		default:
 			return unbuilt('expression.member.object', value);
@@ -26628,7 +24130,6 @@ type expression_member_reference$194_object$Item =
 	| 'short'
 	| 'super'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
@@ -26642,7 +24143,6 @@ type expression_member_reference$194_object$Item =
 	| Text<JavaMap, 'type.primitive.integral.int32'>
 	| Text<JavaMap, 'type.primitive.integral.int64'>
 	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.call'>
 	| TailInput<JavaMap, 'expression.call', 'call'>
@@ -26683,6 +24183,9 @@ type expression_member_reference$194_object$Item =
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -26737,12 +24240,8 @@ const expression_member_reference$194_object = (value: expression_member_referen
 				return 116;
 			case 'this':
 				return 115;
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -26758,12 +24257,12 @@ const expression_member_reference$194_object = (value: expression_member_referen
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 115, 116, 120, 121, 161, 162, 163, 164, 165,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 288, 289, 290, 291, 292, 293, 294, 295, 326, 329, 330, 372
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 288, 289, 290, 291, 292, 293, 294, 295, 326, 327, 330, 331,
+					373
 				]
 			)
 		)
 			return value;
-		if (seated(value, [110])) return b.classLiteral(value);
 		return unseated('expression.member_reference.object', value);
 	}
 	switch (value.$path) {
@@ -26784,6 +24283,7 @@ const expression_member_reference$194_object = (value: expression_member_referen
 			return unbuilt('expression.member_reference.object', value);
 		case 'expression.member':
 			if (value.property === 'super' && value.object !== undefined) return expression_member$326(value);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -26807,6 +24307,9 @@ const expression_member_reference$194_object = (value: expression_member_referen
 			return literal_boolean_true$5(value);
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -26828,11 +24331,11 @@ const expression_member_reference$194_object = (value: expression_member_referen
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'array':
 		case 'type.array':
 			return unbuilt('expression.member_reference.object', value);
@@ -26904,7 +24407,7 @@ const expression_member_reference$194_typeArguments$item = (
 		return unnumbered('expression.member_reference.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295, 372]))
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295, 373]))
 			return value;
 		return unseated('expression.member_reference.typeArguments', value);
 	}
@@ -26925,29 +24428,11 @@ const expression_member_reference$194_typeArguments$item = (
 	}
 };
 type expression_parenthesized$185_expression$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -27100,9 +24585,6 @@ type expression_parenthesized$185_expression$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -27110,7 +24592,11 @@ type expression_parenthesized$185_expression$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -27137,40 +24623,14 @@ type expression_parenthesized$185_expression$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const expression_parenthesized$185_expression = (value: expression_parenthesized$185_expression$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -27186,13 +24646,11 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('expression.parenthesized.expression', value);
 	}
 	switch (value.$path) {
@@ -27321,6 +24779,7 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -27350,18 +24809,19 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 		case 'expression.update.increment':
 			return unbuilt('expression.parenthesized.expression', value);
 		case 'identifier':
-			return unbuilt('expression.parenthesized.expression', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('expression.parenthesized.expression', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -27383,19 +24843,13 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('expression.parenthesized.expression', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('expression.parenthesized.expression', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('expression.parenthesized.expression', value);
 		default:
 			return unbuilt('expression.parenthesized.expression', value);
@@ -27413,6 +24867,86 @@ const literal_character$7_content = (value: literal_character$7_content$Item) =>
 		return unseated('literal.character.content', value);
 	}
 	throw new Error('literal.character.content takes no structure');
+};
+type literal_class$186_type$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| 'void'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| Text<JavaMap, 'type.primitive.void'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'type.array'>
+	| TailInput<JavaMap, 'type.array', 'array'>
+	| JavaMap['nodes']['type.array']
+	| BuildInput<JavaMap, 'type.generic'>
+	| TailInput<JavaMap, 'type.generic', 'generic'>
+	| JavaMap['nodes']['type.generic'];
+const literal_class$186_type = (value: literal_class$186_type$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			case 'void':
+				return 110;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('literal.class.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 373])) return value;
+		return unseated('literal.class.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return unbuilt('literal.class.type', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('literal.class.type', value);
+		case 'array':
+		case 'type.array':
+			return unbuilt('literal.class.type', value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('literal.class.type', value);
+		default:
+			return unbuilt('literal.class.type', value);
+	}
 };
 type literal_number_integer_binary$4_suffix$Item = 'L' | 'l';
 const literal_number_integer_binary$4_suffix = (value: literal_number_integer_binary$4_suffix$Item) => {
@@ -27440,7 +24974,7 @@ const literal_number_integer_octal$3_suffix = (value: literal_number_integer_oct
 	}
 	throw new Error('literal.number.integer.octal.suffix takes no structure');
 };
-type literal_string$329_elements$Item =
+type literal_string$330_elements$Item =
 	| string
 	| Text<JavaMap, 'literal.string.text'>
 	| PathInput<JavaMap, 'expression.interpolation'>
@@ -27452,7 +24986,7 @@ type literal_string$329_elements$Item =
 	| BuildInput<JavaMap, 'literal.string.text'>
 	| TailInput<JavaMap, 'literal.string.text', 'text'>
 	| JavaMap['nodes']['literal.string.text'];
-const literal_string$329_elements = (value: literal_string$329_elements$Item) => {
+const literal_string$330_elements = (value: literal_string$330_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\]+))$/u.test(value)) return b.stringFragment(value);
 		return b.stringFragment(value);
@@ -27496,7 +25030,7 @@ const literal_string$329_elements = (value: literal_string$329_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string$330_elements$Item =
+type literal_string$331_elements$Item =
 	| string
 	| Text<JavaMap, 'literal.string.text'>
 	| PathInput<JavaMap, 'expression.interpolation'>
@@ -27508,7 +25042,7 @@ type literal_string$330_elements$Item =
 	| BuildInput<JavaMap, 'literal.string.text'>
 	| TailInput<JavaMap, 'literal.string.text', 'text'>
 	| JavaMap['nodes']['literal.string.text'];
-const literal_string$330_elements = (value: literal_string$330_elements$Item) => {
+const literal_string$331_elements = (value: literal_string$331_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:[^"\\]+)|(?:"([^"\\]|\\")*)))$/u.test(value)) return b.multilineStringFragment(value);
 		return b.multilineStringFragment(value);
@@ -27553,7 +25087,7 @@ const literal_string$330_elements = (value: literal_string$330_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string_multiline$330_elements$Item =
+type literal_string_multiline$331_elements$Item =
 	| string
 	| Text<JavaMap, 'literal.string.text'>
 	| PathInput<JavaMap, 'expression.interpolation'>
@@ -27565,7 +25099,7 @@ type literal_string_multiline$330_elements$Item =
 	| BuildInput<JavaMap, 'literal.string.text'>
 	| TailInput<JavaMap, 'literal.string.text', 'text'>
 	| JavaMap['nodes']['literal.string.text'];
-const literal_string_multiline$330_elements = (value: literal_string_multiline$330_elements$Item) => {
+const literal_string_multiline$331_elements = (value: literal_string_multiline$331_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:[^"\\]+)|(?:"([^"\\]|\\")*)))$/u.test(value)) return b.multilineStringFragment(value);
 		return b.multilineStringFragment(value);
@@ -27612,35 +25146,17 @@ const literal_string_multiline$330_elements = (value: literal_string_multiline$3
 };
 type statement_block$211_statements$Item =
 	| ';'
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'declaration.module'>
 	| TailInput<JavaMap, 'declaration.module', 'module'>
 	| JavaMap['nodes']['declaration.module']
 	| BuildInput<JavaMap, 'declaration.type.class'>
-	| TailInput<JavaMap, 'declaration.type.class', 'class'>
+	| TailInput<JavaMap, 'declaration.type.class', 'type.class'>
 	| JavaMap['nodes']['declaration.type.class']
 	| BuildInput<JavaMap, 'declaration.type.enum'>
 	| TailInput<JavaMap, 'declaration.type.enum', 'enum'>
@@ -27811,9 +25327,6 @@ type statement_block$211_statements$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -27821,7 +25334,10 @@ type statement_block$211_statements$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -27894,12 +25410,6 @@ type statement_block$211_statements$Item =
 	| BuildInput<JavaMap, 'statement.try'>
 	| TailInput<JavaMap, 'statement.try', 'try'>
 	| JavaMap['nodes']['statement.try']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic']
 	| Unmapped<'java:annotation_type_declaration'>
 	| Unmapped<'java:package_declaration'>
 	| Unmapped<'java:synchronized_statement'>;
@@ -27910,33 +25420,11 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 				return 69;
 			case 'this':
 				return b.expressionStatement(115);
-			case 'boolean':
-				return b.expressionStatement(b.classLiteral(109));
-			case 'byte':
-				return b.expressionStatement(b.classLiteral(102));
-			case 'char':
-				return b.expressionStatement(b.classLiteral(106));
-			case 'double':
-				return b.expressionStatement(b.classLiteral(108));
-			case 'float':
-				return b.expressionStatement(b.classLiteral(107));
-			case 'int':
-				return b.expressionStatement(b.classLiteral(104));
-			case 'long':
-				return b.expressionStatement(b.classLiteral(105));
-			case 'short':
-				return b.expressionStatement(b.classLiteral(103));
-			case 'void':
-				return b.expressionStatement(b.classLiteral(110));
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 					return b.expressionStatement(b.identifier(value));
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.expressionStatement(b.classLiteral(b.identifier(value)));
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 					return b.yieldStatement(b.identifier(value));
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.yieldStatement(b.classLiteral(b.identifier(value)));
 				return b.expressionStatement(b.identifier(value));
 		}
 	}
@@ -27952,7 +25440,7 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 				value,
 				[
 					69, 199, 210, 211, 213, 214, 215, 216, 217, 218, 220, 221, 222, 227, 230, 231, 232, 233, 241, 242, 251, 252,
-					254, 258, 275, 276, 280, 303, 331, 332
+					254, 258, 275, 276, 280, 303, 332, 333
 				]
 			)
 		)
@@ -27962,20 +25450,18 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return b.expressionStatement(value);
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.expressionStatement(b.classLiteral(value));
 		return unseated('statement.block.statements', value);
 	}
 	switch (value.$path) {
 		case 'module':
 		case 'declaration.module':
 			return unbuilt('statement.block.statements', value);
-		case 'class':
+		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.block.statements', value);
 		case 'enum':
@@ -28121,6 +25607,8 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined)
+				return b.expressionStatement(expression_member$327(value));
 			return b.expressionStatement(expression_member$189(value));
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -28150,18 +25638,18 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 		case 'expression.update.increment':
 			return unbuilt('statement.block.statements', value);
 		case 'identifier':
-			return unbuilt('statement.block.statements', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('statement.block.statements', value);
+			return b.expressionStatement(identifier$1(value));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.expressionStatement(literal_boolean_false$6(value));
 		case 'true':
 		case 'literal.boolean.true':
 			return b.expressionStatement(literal_boolean_true$5(value));
+		case 'character':
 		case 'literal.character':
 			return b.expressionStatement(literal_character$7(value));
+		case 'literal.class':
+			return b.expressionStatement(literal_class$186(value));
 		case 'null':
 		case 'literal.null':
 			return b.expressionStatement(literal_null$16(value));
@@ -28183,11 +25671,11 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return b.expressionStatement(literal_string$329(value));
-			return b.expressionStatement(literal_string$330(value));
+				return b.expressionStatement(literal_string$330(value));
+			return b.expressionStatement(literal_string$331(value));
 		case 'multiline':
 		case 'literal.string.multiline':
-			return b.expressionStatement(literal_string_multiline$330(value));
+			return b.expressionStatement(literal_string_multiline$331(value));
 		case 'assert':
 		case 'statement.assert':
 			return unbuilt('statement.block.statements', value);
@@ -28235,13 +25723,7 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 			return statement_throw$221(value);
 		case 'try':
 		case 'statement.try':
-			return statement_try$332(value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('statement.block.statements', value);
-		case 'generic':
-		case 'type.generic':
-			return unbuilt('statement.block.statements', value);
+			return statement_try$333(value);
 		default:
 			return unbuilt('statement.block.statements', value);
 	}
@@ -28328,29 +25810,11 @@ const statement_import$252_argument = (value: statement_import$252_argument$Item
 	}
 };
 type statement_return$218_expression$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -28503,9 +25967,6 @@ type statement_return$218_expression$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -28513,7 +25974,11 @@ type statement_return$218_expression$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -28540,40 +26005,14 @@ type statement_return$218_expression$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const statement_return$218_expression = (value: statement_return$218_expression$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -28589,13 +26028,11 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('statement.return.expression', value);
 	}
 	switch (value.$path) {
@@ -28724,6 +26161,7 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -28753,18 +26191,19 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 		case 'expression.update.increment':
 			return unbuilt('statement.return.expression', value);
 		case 'identifier':
-			return unbuilt('statement.return.expression', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('statement.return.expression', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -28786,48 +26225,24 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('statement.return.expression', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('statement.return.expression', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('statement.return.expression', value);
 		default:
 			return unbuilt('statement.return.expression', value);
 	}
 };
 type statement_throw$221_expression$Item =
-	| 'boolean'
-	| 'byte'
-	| 'char'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'short'
 	| 'this'
-	| 'void'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
-	| Text<JavaMap, 'type.primitive.boolean'>
-	| Text<JavaMap, 'type.primitive.character'>
-	| Text<JavaMap, 'type.primitive.floating.float32'>
-	| Text<JavaMap, 'type.primitive.floating.float64'>
-	| Text<JavaMap, 'type.primitive.integral.int16'>
-	| Text<JavaMap, 'type.primitive.integral.int32'>
-	| Text<JavaMap, 'type.primitive.integral.int64'>
-	| Text<JavaMap, 'type.primitive.integral.int8'>
-	| Text<JavaMap, 'type.primitive.void'>
 	| number
 	| BuildInput<JavaMap, 'expression.assignment'>
 	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
@@ -28980,9 +26395,6 @@ type statement_throw$221_expression$Item =
 	| JavaMap['nodes']['expression.update.increment']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier']
-	| BuildInput<JavaMap, 'identifier.qualified'>
-	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
-	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
 	| JavaMap['nodes']['literal.boolean.false']
@@ -28990,7 +26402,11 @@ type statement_throw$221_expression$Item =
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
 	| JavaMap['nodes']['literal.boolean.true']
 	| BuildInput<JavaMap, 'literal.character'>
+	| TailInput<JavaMap, 'literal.character', 'character'>
 	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.class'>
+	| TailInput<JavaMap, 'literal.class', 'class'>
+	| JavaMap['nodes']['literal.class']
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
 	| JavaMap['nodes']['literal.null']
@@ -29017,40 +26433,14 @@ type statement_throw$221_expression$Item =
 	| JavaMap['nodes']['literal.string.multiline']
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
-	| JavaMap['nodes']['statement.switch']
-	| BuildInput<JavaMap, 'type.array'>
-	| TailInput<JavaMap, 'type.array', 'array'>
-	| JavaMap['nodes']['type.array']
-	| BuildInput<JavaMap, 'type.generic'>
-	| TailInput<JavaMap, 'type.generic', 'generic'>
-	| JavaMap['nodes']['type.generic'];
+	| JavaMap['nodes']['statement.switch'];
 const statement_throw$221_expression = (value: statement_throw$221_expression$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
 				return 115;
-			case 'boolean':
-				return b.classLiteral(109);
-			case 'byte':
-				return b.classLiteral(102);
-			case 'char':
-				return b.classLiteral(106);
-			case 'double':
-				return b.classLiteral(108);
-			case 'float':
-				return b.classLiteral(107);
-			case 'int':
-				return b.classLiteral(104);
-			case 'long':
-				return b.classLiteral(105);
-			case 'short':
-				return b.classLiteral(103);
-			case 'void':
-				return b.classLiteral(110);
 			default:
 				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
-				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-					return b.classLiteral(b.identifier(value));
 				return b.identifier(value);
 		}
 	}
@@ -29066,13 +26456,11 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 329, 330, 333, 334
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
 				]
 			)
 		)
 			return value;
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 372]))
-			return b.classLiteral(value);
 		return unseated('statement.throw.expression', value);
 	}
 	switch (value.$path) {
@@ -29201,6 +26589,7 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 				throw new Error(
 					'portable build: expression.member\'s property "super" builds only in its holder\'s object slot'
 				);
+			if (value.property === 'this' && value.object !== undefined) return expression_member$327(value);
 			return expression_member$189(value);
 		case 'member_reference':
 		case 'expression.member_reference':
@@ -29230,18 +26619,19 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 		case 'expression.update.increment':
 			return unbuilt('statement.throw.expression', value);
 		case 'identifier':
-			return unbuilt('statement.throw.expression', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('statement.throw.expression', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$6(value);
 		case 'true':
 		case 'literal.boolean.true':
 			return literal_boolean_true$5(value);
+		case 'character':
 		case 'literal.character':
 			return literal_character$7(value);
+		case 'class':
+		case 'literal.class':
+			return literal_class$186(value);
 		case 'null':
 		case 'literal.null':
 			return literal_null$16(value);
@@ -29263,19 +26653,13 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-				return literal_string$329(value);
-			return literal_string$330(value);
+				return literal_string$330(value);
+			return literal_string$331(value);
 		case 'multiline':
 		case 'literal.string.multiline':
-			return literal_string_multiline$330(value);
+			return literal_string_multiline$331(value);
 		case 'switch':
 		case 'statement.switch':
-			return unbuilt('statement.throw.expression', value);
-		case 'array':
-		case 'type.array':
-			return unbuilt('statement.throw.expression', value);
-		case 'generic':
-		case 'type.generic':
 			return unbuilt('statement.throw.expression', value);
 		default:
 			return unbuilt('statement.throw.expression', value);
@@ -29851,6 +27235,13 @@ const expression_member$326 = (
 	if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
 	return b.qualifiedSuper(expression_member$326_object(input.object));
 };
+const expression_member$327 = (
+	input: PathInput<JavaMap, 'expression.member', 'member'>
+): ReturnType<typeof b.qualifiedThis> => {
+	const unroutedSlot = unroutedIn(input, ['object', 'property']);
+	if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
+	return b.qualifiedThis(expression_member$327_object(input.object));
+};
 const expression_member_reference$194 = (
 	input: PathInput<JavaMap, 'expression.member_reference', 'member_reference'>
 ): ReturnType<typeof b.methodReference> => {
@@ -29887,12 +27278,19 @@ const literal_boolean_true$5 = (input: PathInput<JavaMap, 'literal.boolean.true'
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.true', unroutedSlot);
 	return 5;
 };
-const literal_character$7 = (input: PathInput<JavaMap, 'literal.character'>): ReturnType<typeof b.characterLiteral> => {
+const literal_character$7 = (
+	input: PathInput<JavaMap, 'literal.character', 'character'>
+): ReturnType<typeof b.characterLiteral> => {
 	const unroutedSlot = unroutedIn(input, ['content']);
 	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
 	return b.characterLiteral(
 		input.content === undefined ? missing('literal.character.content') : literal_character$7_content(input.content)
 	);
+};
+const literal_class$186 = (input: PathInput<JavaMap, 'literal.class', 'class'>): ReturnType<typeof b.classLiteral> => {
+	const unroutedSlot = unroutedIn(input, ['type']);
+	if (unroutedSlot !== undefined) return unrouted('literal.class', unroutedSlot);
+	return b.classLiteral(literal_class$186_type(input.type));
 };
 const literal_null$16 = (input: PathInput<JavaMap, 'literal.null', 'null'>) => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -29937,19 +27335,19 @@ const literal_number_integer_octal$3 = (
 		content: input.$value
 	});
 };
-const literal_string$329 = (
+const literal_string$330 = (
 	input: PathInput<JavaMap, 'literal.string', 'string'>
 ): ReturnType<typeof b.stringLiteralLine> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string', unroutedSlot);
-	return b.stringLiteralLine(...(input.elements ?? []).map(literal_string$329_elements));
+	return b.stringLiteralLine(...(input.elements ?? []).map(literal_string$330_elements));
 };
-const literal_string$330 = (
+const literal_string$331 = (
 	input: PathInput<JavaMap, 'literal.string', 'string'>
 ): ReturnType<typeof b.stringLiteralTextBlock> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string', unroutedSlot);
-	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string$330_elements) });
+	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string$331_elements) });
 };
 const literal_string_escape$130 = (
 	input: PathInput<JavaMap, 'literal.string.escape', 'escape'>
@@ -29991,12 +27389,12 @@ const literal_string_escape$134 = (
 	const text = input.$value;
 	return b.escapeSequenceArm5(text);
 };
-const literal_string_multiline$330 = (
+const literal_string_multiline$331 = (
 	input: PathInput<JavaMap, 'literal.string.multiline', 'multiline'>
 ): ReturnType<typeof b.stringLiteralTextBlock> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.multiline', unroutedSlot);
-	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string_multiline$330_elements) });
+	return b.stringLiteralTextBlock({ elements: (input.elements ?? []).map(literal_string_multiline$331_elements) });
 };
 const literal_string_text$10 = (
 	input: PathInput<JavaMap, 'literal.string.text', 'text'>
@@ -30064,7 +27462,7 @@ const statement_throw$221 = (
 			: statement_throw$221_expression(input.expression)
 	);
 };
-const statement_try$332 = (
+const statement_try$333 = (
 	input: PathInput<JavaMap, 'statement.try', 'try'>
 ): ReturnType<typeof b.tryStatementFinally> => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -30206,6 +27604,10 @@ const expression_interpolation = (input: PathInput<JavaMap, 'expression.interpol
 const expression_member = (input: PathInput<JavaMap, 'expression.member'>) => {
 	if (input.property === 'super')
 		throw new Error('portable build: expression.member\'s property "super" builds only in its holder\'s object slot');
+	if (input.property === 'this')
+		throw new Error(
+			'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
+		);
 	return expression_member$189(input);
 };
 const expression_member_reference = (input: PathInput<JavaMap, 'expression.member_reference'>) => {
@@ -30222,6 +27624,9 @@ const literal_boolean_true = (input: PathInput<JavaMap, 'literal.boolean.true'>)
 };
 const literal_character = (input: PathInput<JavaMap, 'literal.character'>) => {
 	return literal_character$7(input);
+};
+const literal_class = (input: PathInput<JavaMap, 'literal.class'>) => {
+	return literal_class$186(input);
 };
 const literal_null = (input: PathInput<JavaMap, 'literal.null'>) => {
 	return literal_null$16(input);
@@ -30240,8 +27645,8 @@ const literal_number_integer_octal = (input: PathInput<JavaMap, 'literal.number.
 };
 const literal_string = (input: PathInput<JavaMap, 'literal.string'>) => {
 	if ((input.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
-		return literal_string$329(input);
-	return literal_string$330(input);
+		return literal_string$330(input);
+	return literal_string$331(input);
 };
 const literal_string_escape = (input: PathInput<JavaMap, 'literal.string.escape'>) => {
 	if ((typeof input.$value !== 'string' || /^(?:(?:[^xu0-7]))$/u.test(input.$value)) && input.$value !== undefined)
@@ -30261,7 +27666,7 @@ const literal_string_escape = (input: PathInput<JavaMap, 'literal.string.escape'
 	return literal_string_escape$134(input);
 };
 const literal_string_multiline = (input: PathInput<JavaMap, 'literal.string.multiline'>) => {
-	return literal_string_multiline$330(input);
+	return literal_string_multiline$331(input);
 };
 const statement_block = (input: PathInput<JavaMap, 'statement.block'>) => {
 	return statement_block$211(input);
@@ -30282,7 +27687,7 @@ const statement_throw = (input: PathInput<JavaMap, 'statement.throw'>) => {
 	return statement_throw$221(input);
 };
 const statement_try = (input: PathInput<JavaMap, 'statement.try'>) => {
-	return statement_try$332(input);
+	return statement_try$333(input);
 };
 export const portableBuild = {
 	clause: { import: { wildcard: clause_import_wildcard } },
@@ -30337,6 +27742,7 @@ export const portableBuild = {
 	literal: {
 		boolean: { false: literal_boolean_false, true: literal_boolean_true },
 		character: literal_character,
+		class: literal_class,
 		null: literal_null,
 		number: {
 			integer: Object.assign(literal_number_integer, {

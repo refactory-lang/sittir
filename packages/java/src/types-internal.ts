@@ -86,6 +86,7 @@ export interface SubBuilderRowKind {
 	'expression.primary.methodReference': TSKindId.MethodReference;
 	'expression.primary.objectCreation': TSKindId.ObjectCreationExpression;
 	'expression.primary.parenthesized': TSKindId.ParenthesizedExpression;
+	'expression.primary.qualifiedThis': TSKindId.QualifiedThis;
 	'expression.primary.template': TSKindId.TemplateExpression;
 	'expression.primary.this': TSKindId.This;
 	'expression.switch': TSKindId.SwitchExpression;
@@ -144,6 +145,7 @@ export interface SubBuilderRowKind {
 	'primaryExpression.methodReference': TSKindId.MethodReference;
 	'primaryExpression.objectCreation': TSKindId.ObjectCreationExpression;
 	'primaryExpression.parenthesized': TSKindId.ParenthesizedExpression;
+	'primaryExpression.qualifiedThis': TSKindId.QualifiedThis;
 	'primaryExpression.template': TSKindId.TemplateExpression;
 	'primaryExpression.this': TSKindId.This;
 	'statement.assert': TSKindId.AssertStatement;

@@ -78,11 +78,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -107,28 +107,8 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.switch'>
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| ';'
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| V.Unmapped<'java:annotation_type_declaration'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
@@ -784,11 +764,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -798,27 +778,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -902,11 +862,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -916,27 +876,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1020,11 +960,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -1034,27 +974,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1138,11 +1058,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -1152,27 +1072,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1256,11 +1156,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -1270,27 +1170,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1374,11 +1254,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -1388,27 +1268,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1492,11 +1352,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -1506,27 +1366,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1610,11 +1450,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -1624,27 +1464,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1728,11 +1548,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -1742,27 +1562,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1846,11 +1646,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -1860,27 +1660,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -1964,11 +1744,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -1978,27 +1758,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2082,11 +1842,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -2096,27 +1856,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2194,11 +1934,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -2208,27 +1948,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2303,11 +2023,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -2317,27 +2037,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2414,11 +2114,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -2428,27 +2128,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2523,11 +2203,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -2537,27 +2217,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2635,11 +2295,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -2649,27 +2309,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2744,11 +2384,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -2758,27 +2398,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2856,11 +2476,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -2870,27 +2490,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -2965,11 +2565,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -2979,27 +2579,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3077,11 +2657,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -3091,27 +2671,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3186,11 +2746,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -3200,27 +2760,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3298,11 +2838,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -3312,27 +2852,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3407,11 +2927,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -3421,27 +2941,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3519,11 +3019,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -3533,27 +3033,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3628,11 +3108,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -3642,27 +3122,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3740,11 +3200,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -3754,27 +3214,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3849,11 +3289,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -3863,27 +3303,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -3961,11 +3381,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -3975,27 +3395,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4070,11 +3470,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -4084,27 +3484,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4182,11 +3562,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -4196,27 +3576,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4291,11 +3651,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -4305,27 +3665,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4403,11 +3743,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -4417,27 +3757,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4512,11 +3832,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -4526,27 +3846,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4624,11 +3924,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -4638,27 +3938,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4733,11 +4013,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -4747,27 +4027,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4845,11 +4105,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -4859,27 +4119,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -4954,11 +4194,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -4968,27 +4208,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5066,11 +4286,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -5080,27 +4300,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5175,11 +4375,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -5189,27 +4389,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5287,11 +4467,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -5301,27 +4481,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5396,11 +4556,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -5410,27 +4570,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5508,11 +4648,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -5522,27 +4662,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5617,11 +4737,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -5631,27 +4751,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5729,11 +4829,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -5743,27 +4843,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5838,11 +4918,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -5852,27 +4932,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -5950,11 +5010,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -5964,27 +5024,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6096,11 +5136,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -6110,27 +5150,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6235,11 +5255,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -6249,27 +5269,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6373,11 +5373,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -6387,27 +5387,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6520,11 +5500,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -6534,27 +5514,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6629,11 +5589,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -6643,27 +5603,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6738,11 +5678,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -6752,27 +5692,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6850,11 +5770,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -6864,27 +5784,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -6962,11 +5862,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -6977,27 +5877,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -7044,6 +5924,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -7052,28 +5933,8 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.number.integer.octal'>
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'super'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.BinaryIntegerLiteral.Parsed
 				| T.DecimalFloatingPointLiteral.Parsed
@@ -7084,7 +5945,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
-				| T.QualifiedSuper.Parsed
 				| T.StringLiteralLine.Parsed
 				| T.StringLiteralTextBlock.Parsed
 				| T.TemplateExpression.Parsed;
@@ -7094,7 +5954,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'identifier.super'>
 				| 'super'
 				| 'this';
-			readonly $forms: V.Form<'object', never, { readonly property: 'super' }> | V.Form<'object' | 'property'>;
+			readonly $forms:
+				| V.Form<'object', never, { readonly property: 'super' }>
+				| V.Form<'object', never, { readonly property: 'this' }>
+				| V.Form<'object' | 'property'>;
 		};
 		readonly 'expression.member_reference': {
 			readonly name: V.Read<JavaMap, 'identifier'> | 'new';
@@ -7115,6 +5978,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -7133,7 +5997,6 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'type.primitive.integral.int32'>
 				| V.Text<JavaMap, 'type.primitive.integral.int64'>
 				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| 'boolean'
 				| 'byte'
 				| 'char'
@@ -7144,7 +6007,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'super'
 				| 'this'
-				| 'void'
 				| V.Unmapped<'java:annotated_type'>
 				| T.ArrayAccess.Parsed
 				| T.BinaryIntegerLiteral.Parsed
@@ -7156,7 +6018,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
-				| T.QualifiedSuper.Parsed
 				| T.StringLiteralLine.Parsed
 				| T.StringLiteralTextBlock.Parsed
 				| T.TemplateExpression.Parsed;
@@ -7238,11 +6099,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -7252,27 +6113,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -7350,11 +6191,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -7364,27 +6205,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -7447,6 +6268,32 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'literal.character': {
 			readonly content: string;
 			readonly $forms: V.Form<'content'>;
+		};
+		readonly 'literal.class': {
+			readonly type:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.array'>
+				| V.Read<JavaMap, 'type.generic'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void';
+			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'literal.number.float': {
 			readonly $forms: V.Form<never, 'content'> | V.Form<'content'>;
@@ -7568,11 +6415,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -7597,28 +6444,8 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.switch'>
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| ';'
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| V.Unmapped<'java:annotation_type_declaration'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
@@ -7718,11 +6545,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -7747,28 +6574,8 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.switch'>
 				| V.Read<JavaMap, 'statement.throw'>
 				| V.Read<JavaMap, 'statement.try'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
 				| ';'
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| V.Unmapped<'java:annotation_type_declaration'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
@@ -7866,11 +6673,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -7880,27 +6687,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -7992,11 +6779,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -8006,27 +6793,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -8106,11 +6873,11 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.update.decrement'>
 				| V.Read<JavaMap, 'expression.update.increment'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Read<JavaMap, 'identifier.qualified'>
 				| V.Text<JavaMap, 'identifier.receiver'>
 				| V.Read<JavaMap, 'literal.boolean.false'>
 				| V.Read<JavaMap, 'literal.boolean.true'>
 				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
 				| V.Read<JavaMap, 'literal.null'>
 				| V.Read<JavaMap, 'literal.number.float'>
 				| V.Read<JavaMap, 'literal.number.integer'>
@@ -8120,27 +6887,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string'>
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
-				| V.Read<JavaMap, 'type.array'>
-				| V.Read<JavaMap, 'type.generic'>
-				| V.Text<JavaMap, 'type.primitive.boolean'>
-				| V.Text<JavaMap, 'type.primitive.character'>
-				| V.Text<JavaMap, 'type.primitive.floating.float32'>
-				| V.Text<JavaMap, 'type.primitive.floating.float64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int16'>
-				| V.Text<JavaMap, 'type.primitive.integral.int32'>
-				| V.Text<JavaMap, 'type.primitive.integral.int64'>
-				| V.Text<JavaMap, 'type.primitive.integral.int8'>
-				| V.Text<JavaMap, 'type.primitive.void'>
-				| 'boolean'
-				| 'byte'
-				| 'char'
-				| 'double'
-				| 'float'
-				| 'int'
-				| 'long'
-				| 'short'
 				| 'this'
-				| 'void'
 				| T.ArrayAccess.Parsed
 				| T.AssignmentExpression.Parsed
 				| T.BinaryExpression.Parsed
@@ -8348,7 +7095,11 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'expression.conditional': TSKindId.TernaryExpression;
 			readonly 'expression.interpolation': TSKindId.StringInterpolation;
 			readonly 'expression.lambda': TSKindId.LambdaExpression;
-			readonly 'expression.member': TSKindId.FieldAccess | TSKindId.MethodInvocationArm | TSKindId.QualifiedSuper;
+			readonly 'expression.member':
+				| TSKindId.FieldAccess
+				| TSKindId.MethodInvocationArm
+				| TSKindId.QualifiedSuper
+				| TSKindId.QualifiedThis;
 			readonly 'expression.member_reference': TSKindId.MethodReference;
 			readonly 'expression.parenthesized': TSKindId.ParenthesizedExpression;
 			readonly 'expression.subscript': TSKindId.ArrayAccess;
@@ -8366,6 +7117,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'literal.boolean.false': TSKindId.False;
 			readonly 'literal.boolean.true': TSKindId.True;
 			readonly 'literal.character': TSKindId.CharacterLiteral;
+			readonly 'literal.class': TSKindId.ClassLiteral;
 			readonly 'literal.null': TSKindId.NullLiteral;
 			readonly 'literal.number.float': TSKindId.DecimalFloatingPointLiteral | TSKindId.HexFloatingPointLiteral;
 			readonly 'literal.number.integer': TSKindId.DecimalIntegerLiteralArm1 | TSKindId.DecimalIntegerLiteralArm2;
@@ -8525,6 +7277,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'literal.boolean.false': never;
 		readonly 'literal.boolean.true': never;
 		readonly 'literal.character': never;
+		readonly 'literal.class': never;
 		readonly 'literal.null': never;
 		readonly 'literal.number.float': never;
 		readonly 'literal.number.integer': never;
@@ -8633,7 +7386,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'clause.case.switch': {
 			readonly statements: {
 				readonly 'declaration.module': 'module';
-				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'private';
 				readonly 'declaration.type.enum.public': 'public';
@@ -8689,10 +7442,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -8717,17 +7470,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.switch': 'switch';
 				readonly 'statement.throw': 'throw';
 				readonly 'statement.try': 'try';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'clause.import.wildcard': { readonly path: { readonly 'identifier.qualified': 'qualified' } };
@@ -9046,10 +7788,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -9059,17 +7802,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.assignment.compound.add': {
@@ -9124,10 +7856,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -9137,17 +7870,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.assignment.compound.bitwise_and': {
@@ -9202,10 +7924,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -9215,17 +7938,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.assignment.compound.bitwise_or': {
@@ -9280,10 +7992,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -9293,17 +8006,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.assignment.compound.bitwise_xor': {
@@ -9358,10 +8060,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -9371,17 +8074,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.assignment.compound.divide': {
@@ -9436,10 +8128,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -9449,17 +8142,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.assignment.compound.modulo': {
@@ -9514,10 +8196,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -9527,17 +8210,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.assignment.compound.multiply': {
@@ -9592,10 +8264,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -9605,17 +8278,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.assignment.compound.shift_left': {
@@ -9670,10 +8332,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -9683,17 +8346,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.assignment.compound.shift_right': {
@@ -9748,10 +8400,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -9761,17 +8414,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.assignment.compound.shift_right_unsigned': {
@@ -9826,10 +8468,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -9839,17 +8482,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.assignment.compound.subtract': {
@@ -9904,10 +8536,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -9917,17 +8550,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary': {
@@ -9981,10 +8603,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -9994,17 +8617,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -10056,10 +8668,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -10069,17 +8682,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.arithmetic.add': {
@@ -10133,10 +8735,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -10146,17 +8749,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -10208,10 +8800,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -10221,17 +8814,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.arithmetic.divide': {
@@ -10285,10 +8867,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -10298,17 +8881,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -10360,10 +8932,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -10373,17 +8946,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.arithmetic.modulo': {
@@ -10437,10 +8999,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -10450,17 +9013,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -10512,10 +9064,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -10525,17 +9078,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.arithmetic.multiply': {
@@ -10589,10 +9131,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -10602,17 +9145,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -10664,10 +9196,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -10677,17 +9210,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.arithmetic.subtract': {
@@ -10741,10 +9263,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -10754,17 +9277,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -10816,10 +9328,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -10829,17 +9342,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.bitwise.and': {
@@ -10893,10 +9395,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -10906,17 +9409,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -10968,10 +9460,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -10981,17 +9474,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.bitwise.or': {
@@ -11045,10 +9527,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -11058,17 +9541,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -11120,10 +9592,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -11133,17 +9606,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.bitwise.xor': {
@@ -11197,10 +9659,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -11210,17 +9673,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -11272,10 +9724,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -11285,17 +9738,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.comparison.equal': {
@@ -11349,10 +9791,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -11362,17 +9805,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -11424,10 +9856,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -11437,17 +9870,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.comparison.greater': {
@@ -11501,10 +9923,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -11514,17 +9937,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -11576,10 +9988,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -11589,17 +10002,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.comparison.greater_equal': {
@@ -11653,10 +10055,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -11666,17 +10069,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -11728,10 +10120,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -11741,17 +10134,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.comparison.less': {
@@ -11805,10 +10187,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -11818,17 +10201,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -11880,10 +10252,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -11893,17 +10266,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.comparison.less_equal': {
@@ -11957,10 +10319,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -11970,17 +10333,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -12032,10 +10384,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -12045,17 +10398,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.comparison.not_equal': {
@@ -12109,10 +10451,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -12122,17 +10465,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -12184,10 +10516,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -12197,17 +10530,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.logical.and': {
@@ -12261,10 +10583,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -12274,17 +10597,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -12336,10 +10648,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -12349,17 +10662,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.logical.or': {
@@ -12413,10 +10715,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -12426,17 +10729,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -12488,10 +10780,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -12501,17 +10794,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.binary.membership.instanceof': {
@@ -12565,10 +10847,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -12578,17 +10861,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly right: {
 				readonly 'declaration.variable': 'variable';
@@ -12658,10 +10930,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -12671,17 +10944,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly function: { readonly 'expression.member': 'member' };
 			readonly typeArguments: {
@@ -12749,10 +11011,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -12762,17 +11025,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
@@ -12839,10 +11091,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -12852,17 +11105,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
@@ -12929,10 +11171,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -12942,17 +11185,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly condition: {
 				readonly 'expression.assignment': 'assignment';
@@ -13004,10 +11236,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -13017,17 +11250,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly consequence: {
 				readonly 'expression.assignment': 'assignment';
@@ -13079,10 +11301,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -13092,17 +11315,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.interpolation': {
@@ -13156,10 +11368,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -13169,17 +11382,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.lambda': {
@@ -13233,10 +11435,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -13247,17 +11450,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.block': 'block';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly parameters: { readonly 'declaration.parameter.receiver': 'receiver' };
 		};
@@ -13276,6 +11468,8 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.super': 'super';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -13284,17 +11478,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.number.integer.octal': 'octal';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly property: { readonly 'identifier.receiver': 'receiver'; readonly 'identifier.super': 'super' };
 		};
@@ -13313,6 +11496,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'identifier.super': 'super';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -13331,7 +11515,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
@@ -13398,10 +11581,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -13411,17 +11595,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'expression.subscript': {
@@ -13475,10 +11648,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -13488,10 +11662,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
+			};
+		};
+		readonly 'identifier.qualified': {
+			readonly qualifier: { readonly 'identifier.qualified': 'qualified'; readonly 'type.generic': 'generic' };
+		};
+		readonly 'literal.class': {
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.generic': 'generic';
 				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
+				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.integral.int16': 'int16';
@@ -13500,9 +11682,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int8': 'int8';
 				readonly 'type.primitive.void': 'void';
 			};
-		};
-		readonly 'identifier.qualified': {
-			readonly qualifier: { readonly 'identifier.qualified': 'qualified'; readonly 'type.generic': 'generic' };
 		};
 		readonly 'literal.string': {
 			readonly elements: {
@@ -13521,7 +11700,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'statement.block': {
 			readonly statements: {
 				readonly 'declaration.module': 'module';
-				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'private';
 				readonly 'declaration.type.enum.public': 'public';
@@ -13577,10 +11756,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -13605,23 +11784,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.switch': 'switch';
 				readonly 'statement.throw': 'throw';
 				readonly 'statement.try': 'try';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'statement.if': {
 			readonly alternative: {
 				readonly 'declaration.module': 'module';
-				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'private';
 				readonly 'declaration.type.enum.public': 'public';
@@ -13677,10 +11845,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -13705,17 +11873,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.switch': 'switch';
 				readonly 'statement.throw': 'throw';
 				readonly 'statement.try': 'try';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'statement.import': {
@@ -13775,10 +11932,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -13788,17 +11946,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'statement.return': {
@@ -13852,10 +11999,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -13865,17 +12013,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'statement.throw': {
@@ -13929,10 +12066,11 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
 				readonly 'literal.null': 'null';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
@@ -13942,17 +12080,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
-				readonly 'type.array': 'array';
-				readonly 'type.generic': 'generic';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.void': 'void';
 			};
 		};
 		readonly 'type.array': {

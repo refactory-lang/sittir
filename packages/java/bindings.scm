@@ -105,6 +105,8 @@
 ((method_invocation_arm type_arguments: (_) @dropped) (#set! reason "a call's type arguments read on the call, as javac places them"))
 (qualified_super) @expression.member
 (qualified_super field: (super) @property)
+(qualified_this) @expression.member
+(qualified_this field: (this) @property)
 (method_reference) @expression.member_reference
 (method_reference . (_) @object)
 (array_access) @expression.subscript
@@ -203,6 +205,8 @@
 (true) @literal.boolean.true
 (false) @literal.boolean.false
 (null_literal) @literal.null
+(class_literal) @literal.class
+(class_literal (_) @type)
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
 (identifier) @identifier

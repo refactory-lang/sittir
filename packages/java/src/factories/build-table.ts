@@ -537,6 +537,20 @@ export interface Routes<Table extends AnyTable> {
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'>>,
 		options?: OptionsArg<Table['buildMethodReference']>
 	) => ReturnType<Table['buildMethodReference']>;
+	readonly methodReference$qualifiedThis: <
+		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Table['buildQualifiedThis']>[0];
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Table['buildQualifiedThis']>[0];
+				}
+			>,
+		options?: OptionsArg<Table['buildMethodReference']>
+	) => ReturnType<Table['buildMethodReference']>;
 	readonly methodReference$identifier: <
 		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
 			content: ArgsOf<Table['buildIdentifier']>;
@@ -881,6 +895,7 @@ export interface Routes<Table extends AnyTable> {
 			readonly voidType: Routes<Table>['methodReference$class$voidType'];
 		};
 		readonly this: Routes<Table>['methodReference$this'];
+		readonly qualifiedThis: Routes<Table>['methodReference$qualifiedThis'];
 		readonly identifier: Routes<Table>['methodReference$identifier'];
 		readonly parenthesized: Routes<Table>['methodReference$parenthesized'];
 		readonly objectCreation: Routes<Table>['methodReference$objectCreation'] & {
@@ -905,6 +920,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly literal: Routes<Table>['literal'];
 		readonly class: Routes<Table>['classLiteral'];
 		readonly this: typeof F.buildThis;
+		readonly qualifiedThis: Table['buildQualifiedThis'];
 		readonly identifier: typeof F.buildIdentifier;
 		readonly parenthesized: Table['buildParenthesizedExpression'];
 		readonly objectCreation: Routes<Table>['objectCreationExpression'];
@@ -967,6 +983,10 @@ export interface Routes<Table extends AnyTable> {
 		ArgsOf<Routes<Table>['classLiteral']>,
 		ReturnType<typeof F.buildAssertStatement>
 	>;
+	readonly assertStatement$primary$qualifiedThis: Seat<
+		ArgsOf<Table['buildQualifiedThis']>,
+		ReturnType<typeof F.buildAssertStatement>
+	>;
 	readonly assertStatement$primary$identifier: Seat<
 		ArgsOf<Table['buildIdentifier']>,
 		ReturnType<typeof F.buildAssertStatement>
@@ -1021,6 +1041,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly primary: {
 			readonly literal: {};
 			readonly class: Routes<Table>['assertStatement$primary$class'];
+			readonly qualifiedThis: Routes<Table>['assertStatement$primary$qualifiedThis'];
 			readonly identifier: Routes<Table>['assertStatement$primary$identifier'];
 			readonly parenthesized: Routes<Table>['assertStatement$primary$parenthesized'];
 			readonly objectCreation: Routes<Table>['assertStatement$primary$objectCreation'];
@@ -1200,6 +1221,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly enumConstants: Table['buildEnumConstants'];
 	readonly variableInitializers: Table['buildVariableInitializers'];
 	readonly qualifiedSuper: Table['buildQualifiedSuper'];
+	readonly qualifiedThis: Table['buildQualifiedThis'];
 	readonly formalParametersReceiver: Routes<Table>['formalParametersReceiver'];
 	readonly formalParametersList: Table['buildFormalParametersList'];
 	readonly stringLiteralLine: Table['buildStringLiteralLine'];
@@ -1669,6 +1691,10 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		$at('buildMethodReference'),
 		TSKindId.This
 	);
+	const methodReference$qualifiedThis: Routes<Table>['methodReference$qualifiedThis'] = K.methodReference$qualifiedThis(
+		$at('buildMethodReference'),
+		$at('buildQualifiedThis')
+	);
 	const methodReference$identifier: Routes<Table>['methodReference$identifier'] = K.methodReference$identifier(
 		$at('buildMethodReference'),
 		$at('buildIdentifier')
@@ -1751,6 +1777,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			} as const),
 			class: Object.freeze(Object.assign(methodReference$class, { voidType: methodReference$class$voidType } as const)),
 			this: methodReference$this,
+			qualifiedThis: methodReference$qualifiedThis,
 			identifier: methodReference$identifier,
 			parenthesized: methodReference$parenthesized,
 			objectCreation: Object.freeze(
@@ -1780,6 +1807,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		literal: literal,
 		class: classLiteral,
 		this: F.buildThis,
+		qualifiedThis: $at('buildQualifiedThis'),
 		identifier: F.buildIdentifier,
 		parenthesized: $at('buildParenthesizedExpression'),
 		objectCreation: objectCreationExpression,
@@ -1840,6 +1868,8 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		F.buildAssertStatement,
 		primaryExpression.class
 	);
+	const assertStatement$primary$qualifiedThis: Routes<Table>['assertStatement$primary$qualifiedThis'] =
+		K.assertStatement$primary$qualifiedThis(F.buildAssertStatement, primaryExpression.qualifiedThis);
 	const assertStatement$primary$identifier: Routes<Table>['assertStatement$primary$identifier'] =
 		K.assertStatement$primary$identifier(F.buildAssertStatement, $at('buildIdentifier'));
 	const assertStatement$primary$parenthesized: Routes<Table>['assertStatement$primary$parenthesized'] =
@@ -1879,6 +1909,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			primary: Object.freeze({
 				literal: Object.freeze({} as const),
 				class: assertStatement$primary$class,
+				qualifiedThis: assertStatement$primary$qualifiedThis,
 				identifier: assertStatement$primary$identifier,
 				parenthesized: assertStatement$primary$parenthesized,
 				objectCreation: assertStatement$primary$objectCreation,
@@ -2057,6 +2088,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		enumConstants: $at('buildEnumConstants'),
 		variableInitializers: $at('buildVariableInitializers'),
 		qualifiedSuper: $at('buildQualifiedSuper'),
+		qualifiedThis: $at('buildQualifiedThis'),
 		formalParametersReceiver: formalParametersReceiver,
 		formalParametersList: $at('buildFormalParametersList'),
 		stringLiteralLine: $at('buildStringLiteralLine'),

@@ -2503,3 +2503,15 @@ The member-references expression feature.
 ### `packages/types/src/vocabulary/features/methods/member-references/expression.ts::Expression::MemberReference`
 
 A reference to a member, named as a value without calling it (Java's `A::m`, `A.super::m`, `A::<T>m`, `A::new`): its qualifier, an expression or a type, in `object`; its type arguments in `typeArguments`; and the member in `name`, the word `new` for a constructor. It follows javac's member reference: the qualifier, its type arguments and the member's name.
+
+### `packages/types/src/vocabulary/features/methods/classes/class-literals/index.ts::ClassLiterals`
+
+The class-literals feature: a type named as a value, the class object it stands for (Java's `String.class`, `int.class`, `void.class`). It gates the path `literal.class`.
+
+### `packages/types/src/vocabulary/features/methods/classes/class-literals/literal.ts::Literal`
+
+The class-literals literal feature.
+
+### `packages/types/src/vocabulary/features/methods/classes/class-literals/literal.ts::Literal::Class`
+
+A class literal (JLS 15.8.2): the type it names, in `type` (`String`, `int`, `void`, `String[]`). `literal` belongs to no level, so `type` takes any type, and the literal sits wherever an expression does, as the object of a member access or a member reference (`String.class::getName`).

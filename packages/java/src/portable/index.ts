@@ -137,6 +137,7 @@ export interface PortableIds {
 		| TSKindId.BreakStatement
 		| TSKindId.CastExpression
 		| TSKindId.CharacterLiteral
+		| TSKindId.ClassLiteral
 		| TSKindId.ContinueStatement
 		| TSKindId.DecimalFloatingPointLiteral
 		| TSKindId.DecimalIntegerLiteralArm1
@@ -166,6 +167,7 @@ export interface PortableIds {
 		| TSKindId.OctalIntegerLiteral
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.QualifiedSuper
+		| TSKindId.QualifiedThis
 		| TSKindId.ReturnStatement
 		| TSKindId.ScopedIdentifier
 		| TSKindId.ScopedTypeIdentifier
@@ -251,6 +253,7 @@ export interface PortableIds {
 	'expression.literal':
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CharacterLiteral
+		| TSKindId.ClassLiteral
 		| TSKindId.DecimalFloatingPointLiteral
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
@@ -274,7 +277,11 @@ export interface PortableIds {
 		| TSKindId.EnhancedForStatement
 		| TSKindId.ForStatement
 		| TSKindId.WhileStatement;
-	'expression.member': TSKindId.FieldAccess | TSKindId.MethodInvocationArm | TSKindId.QualifiedSuper;
+	'expression.member':
+		| TSKindId.FieldAccess
+		| TSKindId.MethodInvocationArm
+		| TSKindId.QualifiedSuper
+		| TSKindId.QualifiedThis;
 	'expression.member_reference': TSKindId.MethodReference;
 	'expression.parenthesized': TSKindId.ParenthesizedExpression;
 	'expression.return': TSKindId.ReturnStatement;
@@ -301,6 +308,7 @@ export interface PortableIds {
 	literal:
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CharacterLiteral
+		| TSKindId.ClassLiteral
 		| TSKindId.DecimalFloatingPointLiteral
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
@@ -323,6 +331,7 @@ export interface PortableIds {
 	'literal.boolean.false': TSKindId.False;
 	'literal.boolean.true': TSKindId.True;
 	'literal.character': TSKindId.CharacterLiteral;
+	'literal.class': TSKindId.ClassLiteral;
 	'literal.null': TSKindId.NullLiteral;
 	'literal.number':
 		| TSKindId.BinaryIntegerLiteral
@@ -365,6 +374,7 @@ export interface PortableIds {
 		| TSKindId.ArrayAccess
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CharacterLiteral
+		| TSKindId.ClassLiteral
 		| TSKindId.DecimalFloatingPointLiteral
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
@@ -384,6 +394,7 @@ export interface PortableIds {
 		| TSKindId.OctalIntegerLiteral
 		| TSKindId.Pattern
 		| TSKindId.QualifiedSuper
+		| TSKindId.QualifiedThis
 		| TSKindId.RecordPattern
 		| TSKindId.RecordPatternComponent
 		| TSKindId.ScopedIdentifier
@@ -406,6 +417,7 @@ export interface PortableIds {
 	'pattern.literal':
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CharacterLiteral
+		| TSKindId.ClassLiteral
 		| TSKindId.DecimalFloatingPointLiteral
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
@@ -424,7 +436,11 @@ export interface PortableIds {
 		| TSKindId.StringLiteralLine
 		| TSKindId.StringLiteralTextBlock
 		| TSKindId.True;
-	'pattern.member': TSKindId.FieldAccess | TSKindId.MethodInvocationArm | TSKindId.QualifiedSuper;
+	'pattern.member':
+		| TSKindId.FieldAccess
+		| TSKindId.MethodInvocationArm
+		| TSKindId.QualifiedSuper
+		| TSKindId.QualifiedThis;
 	'pattern.struct': TSKindId.RecordPattern | TSKindId.RecordPatternComponent;
 	'pattern.struct.field': TSKindId.RecordPatternComponent;
 	'pattern.subscript': TSKindId.ArrayAccess;
@@ -444,6 +460,7 @@ export interface PortableIds {
 		| TSKindId.CastExpression
 		| TSKindId.CharacterLiteral
 		| TSKindId.ClassDeclaration
+		| TSKindId.ClassLiteral
 		| TSKindId.CompactConstructorDeclaration
 		| TSKindId.ConstantDeclaration
 		| TSKindId.ConstructorDeclaration
@@ -487,6 +504,7 @@ export interface PortableIds {
 		| TSKindId.OctalIntegerLiteral
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.QualifiedSuper
+		| TSKindId.QualifiedThis
 		| TSKindId.ReceiverParameter
 		| TSKindId.RecordDeclaration
 		| TSKindId.ReturnStatement
@@ -559,6 +577,7 @@ export interface PortableIds {
 		| TSKindId.BreakStatement
 		| TSKindId.CastExpression
 		| TSKindId.CharacterLiteral
+		| TSKindId.ClassLiteral
 		| TSKindId.ContinueStatement
 		| TSKindId.DecimalFloatingPointLiteral
 		| TSKindId.DecimalIntegerLiteralArm1
@@ -588,6 +607,7 @@ export interface PortableIds {
 		| TSKindId.OctalIntegerLiteral
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.QualifiedSuper
+		| TSKindId.QualifiedThis
 		| TSKindId.ReturnStatement
 		| TSKindId.ScopedIdentifier
 		| TSKindId.ScopedTypeIdentifier
@@ -638,6 +658,7 @@ export interface PortableIds {
 		| TSKindId.CastExpression
 		| TSKindId.CharKeyword
 		| TSKindId.CharacterLiteral
+		| TSKindId.ClassLiteral
 		| TSKindId.ContinueStatement
 		| TSKindId.DecimalFloatingPointLiteral
 		| TSKindId.DecimalIntegerLiteralArm1
@@ -672,6 +693,7 @@ export interface PortableIds {
 		| TSKindId.OctalIntegerLiteral
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.QualifiedSuper
+		| TSKindId.QualifiedThis
 		| TSKindId.ReturnStatement
 		| TSKindId.ScopedIdentifier
 		| TSKindId.ScopedTypeIdentifier
@@ -704,6 +726,7 @@ export interface PortableIds {
 		| TSKindId.BreakStatement
 		| TSKindId.CastExpression
 		| TSKindId.CharacterLiteral
+		| TSKindId.ClassLiteral
 		| TSKindId.ContinueStatement
 		| TSKindId.DecimalFloatingPointLiteral
 		| TSKindId.DecimalIntegerLiteralArm1
@@ -733,6 +756,7 @@ export interface PortableIds {
 		| TSKindId.OctalIntegerLiteral
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.QualifiedSuper
+		| TSKindId.QualifiedThis
 		| TSKindId.ReturnStatement
 		| TSKindId.ScopedIdentifier
 		| TSKindId.ScopedTypeIdentifier
@@ -923,6 +947,7 @@ export interface PortableTexts {
 	'literal.boolean.false': never;
 	'literal.boolean.true': never;
 	'literal.character': never;
+	'literal.class': never;
 	'literal.null': never;
 	'literal.number': never;
 	'literal.number.float': never;
@@ -1299,6 +1324,7 @@ export interface PortableKindsAt {
 		readonly $path: 'literal';
 		readonly boolean: PortableKindsAt['literal.boolean'];
 		readonly character: PortableKindsAt['literal.character'];
+		readonly class: PortableKindsAt['literal.class'];
 		readonly null: PortableKindsAt['literal.null'];
 		readonly number: PortableKindsAt['literal.number'];
 		readonly string: PortableKindsAt['literal.string'];
@@ -1311,6 +1337,7 @@ export interface PortableKindsAt {
 	'literal.boolean.false': { readonly $path: 'literal.boolean.false' };
 	'literal.boolean.true': { readonly $path: 'literal.boolean.true' };
 	'literal.character': { readonly $path: 'literal.character' };
+	'literal.class': { readonly $path: 'literal.class' };
 	'literal.null': { readonly $path: 'literal.null' };
 	'literal.number': {
 		readonly $path: 'literal.number';
@@ -2304,6 +2331,7 @@ export interface PortableIsAt {
 	literal: PortableGuard<PortableIds['literal'], JavaNode, TSKindId, PortableTexts['literal']> & {
 		readonly boolean: PortableIsAt['literal.boolean'];
 		readonly character: PortableIsAt['literal.character'];
+		readonly class: PortableIsAt['literal.class'];
 		readonly null: PortableIsAt['literal.null'];
 		readonly number: PortableIsAt['literal.number'];
 		readonly string: PortableIsAt['literal.string'];
@@ -2332,6 +2360,7 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['literal.character']
 	> & {};
+	'literal.class': PortableGuard<PortableIds['literal.class'], JavaNode, TSKindId, PortableTexts['literal.class']> & {};
 	'literal.null': PortableGuard<PortableIds['literal.null'], JavaNode, TSKindId, PortableTexts['literal.null']> & {};
 	'literal.number': PortableGuard<
 		PortableIds['literal.number'],
@@ -2900,6 +2929,7 @@ const table: PortableTable = {
 				TSKindId.BreakStatement,
 				TSKindId.CastExpression,
 				TSKindId.CharacterLiteral,
+				TSKindId.ClassLiteral,
 				TSKindId.ContinueStatement,
 				TSKindId.DecimalFloatingPointLiteral,
 				TSKindId.DecimalIntegerLiteralArm1,
@@ -2929,6 +2959,7 @@ const table: PortableTable = {
 				TSKindId.OctalIntegerLiteral,
 				TSKindId.ParenthesizedExpression,
 				TSKindId.QualifiedSuper,
+				TSKindId.QualifiedThis,
 				TSKindId.ReturnStatement,
 				TSKindId.ScopedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
@@ -3040,6 +3071,7 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.BinaryIntegerLiteral,
 				TSKindId.CharacterLiteral,
+				TSKindId.ClassLiteral,
 				TSKindId.DecimalFloatingPointLiteral,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
@@ -3068,7 +3100,7 @@ const table: PortableTable = {
 			targets: ['statement.loop']
 		},
 		'expression.member': {
-			ids: [TSKindId.FieldAccess, TSKindId.MethodInvocationArm, TSKindId.QualifiedSuper],
+			ids: [TSKindId.FieldAccess, TSKindId.MethodInvocationArm, TSKindId.QualifiedSuper, TSKindId.QualifiedThis],
 			exact: true
 		},
 		'expression.member_reference': { ids: [TSKindId.MethodReference], exact: true },
@@ -3108,6 +3140,7 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.BinaryIntegerLiteral,
 				TSKindId.CharacterLiteral,
+				TSKindId.ClassLiteral,
 				TSKindId.DecimalFloatingPointLiteral,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
@@ -3133,6 +3166,7 @@ const table: PortableTable = {
 		'literal.boolean.false': { ids: [TSKindId.False], exact: true },
 		'literal.boolean.true': { ids: [TSKindId.True], exact: true },
 		'literal.character': { ids: [TSKindId.CharacterLiteral], exact: true },
+		'literal.class': { ids: [TSKindId.ClassLiteral], exact: true },
 		'literal.null': { ids: [TSKindId.NullLiteral], exact: true },
 		'literal.number': {
 			ids: [
@@ -3195,6 +3229,7 @@ const table: PortableTable = {
 				TSKindId.ArrayAccess,
 				TSKindId.BinaryIntegerLiteral,
 				TSKindId.CharacterLiteral,
+				TSKindId.ClassLiteral,
 				TSKindId.DecimalFloatingPointLiteral,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
@@ -3214,6 +3249,7 @@ const table: PortableTable = {
 				TSKindId.OctalIntegerLiteral,
 				TSKindId.Pattern,
 				TSKindId.QualifiedSuper,
+				TSKindId.QualifiedThis,
 				TSKindId.RecordPattern,
 				TSKindId.RecordPatternComponent,
 				TSKindId.ScopedIdentifier,
@@ -3246,6 +3282,7 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.BinaryIntegerLiteral,
 				TSKindId.CharacterLiteral,
+				TSKindId.ClassLiteral,
 				TSKindId.DecimalFloatingPointLiteral,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
@@ -3269,7 +3306,7 @@ const table: PortableTable = {
 			targets: ['literal']
 		},
 		'pattern.member': {
-			ids: [TSKindId.FieldAccess, TSKindId.MethodInvocationArm, TSKindId.QualifiedSuper],
+			ids: [TSKindId.FieldAccess, TSKindId.MethodInvocationArm, TSKindId.QualifiedSuper, TSKindId.QualifiedThis],
 			exact: true,
 			targets: ['expression.member']
 		},
@@ -3293,6 +3330,7 @@ const table: PortableTable = {
 				TSKindId.CastExpression,
 				TSKindId.CharacterLiteral,
 				TSKindId.ClassDeclaration,
+				TSKindId.ClassLiteral,
 				TSKindId.CompactConstructorDeclaration,
 				TSKindId.ConstantDeclaration,
 				TSKindId.ConstructorDeclaration,
@@ -3336,6 +3374,7 @@ const table: PortableTable = {
 				TSKindId.OctalIntegerLiteral,
 				TSKindId.ParenthesizedExpression,
 				TSKindId.QualifiedSuper,
+				TSKindId.QualifiedThis,
 				TSKindId.ReceiverParameter,
 				TSKindId.RecordDeclaration,
 				TSKindId.ReturnStatement,
@@ -3435,6 +3474,7 @@ const table: PortableTable = {
 				TSKindId.BreakStatement,
 				TSKindId.CastExpression,
 				TSKindId.CharacterLiteral,
+				TSKindId.ClassLiteral,
 				TSKindId.ContinueStatement,
 				TSKindId.DecimalFloatingPointLiteral,
 				TSKindId.DecimalIntegerLiteralArm1,
@@ -3464,6 +3504,7 @@ const table: PortableTable = {
 				TSKindId.OctalIntegerLiteral,
 				TSKindId.ParenthesizedExpression,
 				TSKindId.QualifiedSuper,
+				TSKindId.QualifiedThis,
 				TSKindId.ReturnStatement,
 				TSKindId.ScopedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
@@ -3528,6 +3569,7 @@ const table: PortableTable = {
 				TSKindId.CastExpression,
 				TSKindId.CharKeyword,
 				TSKindId.CharacterLiteral,
+				TSKindId.ClassLiteral,
 				TSKindId.ContinueStatement,
 				TSKindId.DecimalFloatingPointLiteral,
 				TSKindId.DecimalIntegerLiteralArm1,
@@ -3562,6 +3604,7 @@ const table: PortableTable = {
 				TSKindId.OctalIntegerLiteral,
 				TSKindId.ParenthesizedExpression,
 				TSKindId.QualifiedSuper,
+				TSKindId.QualifiedThis,
 				TSKindId.ReturnStatement,
 				TSKindId.ScopedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
@@ -3609,6 +3652,7 @@ const table: PortableTable = {
 				TSKindId.BreakStatement,
 				TSKindId.CastExpression,
 				TSKindId.CharacterLiteral,
+				TSKindId.ClassLiteral,
 				TSKindId.ContinueStatement,
 				TSKindId.DecimalFloatingPointLiteral,
 				TSKindId.DecimalIntegerLiteralArm1,
@@ -3638,6 +3682,7 @@ const table: PortableTable = {
 				TSKindId.OctalIntegerLiteral,
 				TSKindId.ParenthesizedExpression,
 				TSKindId.QualifiedSuper,
+				TSKindId.QualifiedThis,
 				TSKindId.ReturnStatement,
 				TSKindId.ScopedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
@@ -3906,6 +3951,7 @@ const table: PortableTable = {
 		],
 		[TSKindId.CharacterLiteral]: [{ path: 'literal.character', within: [], test: [] }],
 		[TSKindId.ClassDeclaration]: [{ path: 'declaration.type.class', within: [], test: [] }],
+		[TSKindId.ClassLiteral]: [{ path: 'literal.class', within: [], test: [] }],
 		[TSKindId.CompactConstructorDeclaration]: [{ path: 'declaration.member.constructor', within: [], test: [] }],
 		[TSKindId.ConstantDeclaration]: [
 			{ path: 'declaration.constant', within: [], test: [] },
@@ -4117,6 +4163,7 @@ const table: PortableTable = {
 		[TSKindId.Pattern]: [{ path: 'pattern', within: [], test: [] }],
 		[TSKindId.Program]: [{ path: 'file', within: [], test: [] }],
 		[TSKindId.QualifiedSuper]: [{ path: 'expression.member', within: [], test: [] }],
+		[TSKindId.QualifiedThis]: [{ path: 'expression.member', within: [], test: [] }],
 		[TSKindId.ReceiverParameter]: [{ path: 'declaration.parameter.receiver', within: [], test: [] }],
 		[TSKindId.RecordDeclaration]: [{ path: 'declaration.type.class', within: [], test: [] }],
 		[TSKindId.RecordPattern]: [{ path: 'pattern.struct', within: [], test: [] }],
@@ -4191,12 +4238,12 @@ const table: PortableTable = {
 			{
 				path: 'expression.update.increment',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '++', slots: { '333': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '++', slots: { '334': 1 } } }]
 			},
 			{
 				path: 'expression.update.decrement',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '--', slots: { '333': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '--', slots: { '334': 1 } } }]
 			},
 			{ path: 'expression.update', within: [], test: [] }
 		],
@@ -4204,12 +4251,12 @@ const table: PortableTable = {
 			{
 				path: 'expression.update.increment',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '++', slots: { '334': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '++', slots: { '335': 0 } } }]
 			},
 			{
 				path: 'expression.update.decrement',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '--', slots: { '334': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '--', slots: { '335': 0 } } }]
 			},
 			{ path: 'expression.update', within: [], test: [] }
 		],
@@ -4374,21 +4421,21 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [252, 304] }
 		}
 	},
-	169: { expression: { prefix: { types: [334], kinds: [] } } },
-	174: { right: { prefix: { types: [334], kinds: [] } } },
-	175: { left: { prefix: { types: [334], kinds: [] } }, right: { prefix: { types: [334], kinds: [] } } },
-	176: { left: { prefix: { types: [334], kinds: [] } } },
-	177: { body: { prefix: { types: [334], kinds: [] } } },
+	169: { expression: { prefix: { types: [335], kinds: [] } } },
+	174: { right: { prefix: { types: [335], kinds: [] } } },
+	175: { left: { prefix: { types: [335], kinds: [] } }, right: { prefix: { types: [335], kinds: [] } } },
+	176: { left: { prefix: { types: [335], kinds: [] } } },
+	177: { body: { prefix: { types: [335], kinds: [] } } },
 	179: {
-		condition: { prefix: { types: [334], kinds: [] } },
-		consequence: { prefix: { types: [334], kinds: [] } },
-		alternative: { prefix: { types: [334], kinds: [] } }
+		condition: { prefix: { types: [335], kinds: [] } },
+		consequence: { prefix: { types: [335], kinds: [] } },
+		alternative: { prefix: { types: [335], kinds: [] } }
 	},
-	180: { operand: { prefix: { types: [334], kinds: [] } } },
-	184: { expression: { prefix: { types: [334], kinds: [] } } },
-	185: { expression: { prefix: { types: [334], kinds: [] } } },
-	191: { index: { prefix: { types: [334], kinds: [] } } },
-	193: { expressions: { prefix: { types: [334], kinds: [] } } },
+	180: { operand: { prefix: { types: [335], kinds: [] } } },
+	184: { expression: { prefix: { types: [335], kinds: [] } } },
+	185: { expression: { prefix: { types: [335], kinds: [] } } },
+	191: { index: { prefix: { types: [335], kinds: [] } } },
+	193: { expressions: { prefix: { types: [335], kinds: [] } } },
 	201: {
 		statements: {
 			abstract: { types: [], kinds: [258] },
@@ -4396,7 +4443,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [252] }
 		}
 	},
-	209: { expression: { prefix: { types: [334], kinds: [] } } },
+	209: { expression: { prefix: { types: [335], kinds: [] } } },
 	211: {
 		statements: {
 			abstract: { types: [], kinds: [258] },
@@ -4404,7 +4451,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [252] }
 		}
 	},
-	212: { expression: { prefix: { types: [334], kinds: [] } } },
+	212: { expression: { prefix: { types: [335], kinds: [] } } },
 	213: {
 		statement: {
 			abstract: { types: [], kinds: [258] },
@@ -4412,7 +4459,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [252] }
 		}
 	},
-	214: { content: { prefix: { types: [334], kinds: [] } } },
+	214: { content: { prefix: { types: [335], kinds: [] } } },
 	215: {
 		body: {
 			abstract: { types: [], kinds: [258] },
@@ -4420,9 +4467,9 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			static: { types: [], kinds: [252] }
 		}
 	},
-	218: { expression: { prefix: { types: [334], kinds: [] } } },
-	219: { expression: { prefix: { types: [334], kinds: [] } } },
-	221: { expression: { prefix: { types: [334], kinds: [] } } },
+	218: { expression: { prefix: { types: [335], kinds: [] } } },
+	219: { expression: { prefix: { types: [335], kinds: [] } } },
+	221: { expression: { prefix: { types: [335], kinds: [] } } },
 	230: {
 		consequence: {
 			abstract: { types: [], kinds: [258] },
@@ -4443,8 +4490,8 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		}
 	},
 	232: {
-		condition: { prefix: { types: [334], kinds: [] } },
-		updates: { prefix: { types: [334], kinds: [] } },
+		condition: { prefix: { types: [335], kinds: [] } },
+		updates: { prefix: { types: [335], kinds: [] } },
 		body: {
 			abstract: { types: [], kinds: [258] },
 			reflective: { types: [], kinds: [242] },
@@ -4452,15 +4499,15 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		}
 	},
 	233: {
-		value: { prefix: { types: [334], kinds: [] } },
+		value: { prefix: { types: [335], kinds: [] } },
 		body: {
 			abstract: { types: [], kinds: [258] },
 			reflective: { types: [], kinds: [242] },
 			static: { types: [], kinds: [252] }
 		}
 	},
-	237: { contents: { prefix: { types: [334], kinds: [] } } },
-	238: { value: { prefix: { types: [334], kinds: [] } } },
+	237: { contents: { prefix: { types: [335], kinds: [] } } },
+	238: { value: { prefix: { types: [335], kinds: [] } } },
 	256: {
 		classBodyDeclarations: {
 			abstract: { types: [], kinds: [258] },
@@ -4483,18 +4530,18 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		}
 	},
 	277: { elements: { abstract: { types: [], kinds: [258] } } },
-	278: { value: { prefix: { types: [334], kinds: [] } } },
+	278: { value: { prefix: { types: [335], kinds: [] } } },
 	282: { elements: { abstract: { types: [], kinds: [258] }, static: { types: [], kinds: [304] } } },
-	285: { value: { prefix: { types: [334], kinds: [] } } },
-	312: { items: { prefix: { types: [334], kinds: [] } } },
-	316: { items: { prefix: { types: [334], kinds: [] } } },
-	317: { value: { prefix: { types: [334], kinds: [] } } },
-	321: { contents: { prefix: { types: [334], kinds: [] } } },
-	323: { condition: { prefix: { types: [334], kinds: [] } }, message: { prefix: { types: [334], kinds: [] } } },
-	324: { value: { prefix: { types: [334], kinds: [] } } },
-	325: { inits: { prefix: { types: [334], kinds: [] } } },
-	333: { expression: { prefix: { types: [334], kinds: [] } } },
-	334: { expression: { prefix: { types: [334], kinds: [] } } }
+	285: { value: { prefix: { types: [335], kinds: [] } } },
+	312: { items: { prefix: { types: [335], kinds: [] } } },
+	316: { items: { prefix: { types: [335], kinds: [] } } },
+	317: { value: { prefix: { types: [335], kinds: [] } } },
+	321: { contents: { prefix: { types: [335], kinds: [] } } },
+	323: { condition: { prefix: { types: [335], kinds: [] } }, message: { prefix: { types: [335], kinds: [] } } },
+	324: { value: { prefix: { types: [335], kinds: [] } } },
+	325: { inits: { prefix: { types: [335], kinds: [] } } },
+	334: { expression: { prefix: { types: [335], kinds: [] } } },
+	335: { expression: { prefix: { types: [335], kinds: [] } } }
 } satisfies QuerySlotFlags);
 
 declare module '../types.js' {

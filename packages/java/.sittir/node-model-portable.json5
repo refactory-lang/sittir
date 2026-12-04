@@ -1659,6 +1659,29 @@
       ]
     },
     "class_literal": {
+      "vocab": "literal.class",
+      "read": [
+        {
+          "vocab": "literal.class",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "type",
+          "route": "slot",
+          "slot": "content",
+          "path": [
+            {
+              "owner": "class_literal",
+              "slot": "content"
+            }
+          ]
+        }
+      ],
       "container": {
         "slot": "content",
         "kinds": [
@@ -4496,15 +4519,39 @@
           "path": null,
           "spelled": true
         }
+      ]
+    },
+    "qualified_this": {
+      "vocab": "expression.member",
+      "read": [
+        {
+          "vocab": "expression.member",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
       ],
-      "container": {
-        "slot": "object",
-        "kinds": [
-          "primary_expression"
-        ],
-        "terminals": [],
-        "list": false
-      }
+      "slots": [
+        {
+          "name": "object",
+          "route": "slot",
+          "slot": "object",
+          "path": [
+            {
+              "owner": "qualified_this",
+              "slot": "object"
+            }
+          ]
+        },
+        {
+          "name": "property",
+          "route": "kind",
+          "kind": "this",
+          "path": null,
+          "spelled": true
+        }
+      ]
     },
     "receiver_parameter": {
       "vocab": "declaration.parameter.receiver",
@@ -5919,7 +5966,7 @@
                 "op": "eq",
                 "text": "++",
                 "slots": {
-                  "333": 1
+                  "334": 1
                 }
               }
             }
@@ -5944,7 +5991,7 @@
                 "op": "eq",
                 "text": "--",
                 "slots": {
-                  "333": 1
+                  "334": 1
                 }
               }
             }
@@ -6004,7 +6051,7 @@
                 "op": "eq",
                 "text": "++",
                 "slots": {
-                  "334": 0
+                  "335": 0
                 }
               }
             }
@@ -6029,7 +6076,7 @@
                 "op": "eq",
                 "text": "--",
                 "slots": {
-                  "334": 0
+                  "335": 0
                 }
               }
             }
@@ -6169,8 +6216,8 @@
       },
       {
         "depth": 2,
-        "paths": 56,
-        "kinds": 54,
+        "paths": 57,
+        "kinds": 56,
         "refinements": 5
       },
       {
