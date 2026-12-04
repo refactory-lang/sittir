@@ -39205,5 +39205,3 @@ declare module '@sittir/types/vocabulary' {
 		readonly 'python:key_value_pattern': T.KeyValuePattern.Parsed;
 	}
 }
-
-export type PythonMapFits = V.Assert<V.Fits<PythonMap>>;

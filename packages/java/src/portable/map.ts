@@ -12126,5 +12126,3 @@ declare module '@sittir/types/vocabulary' {
 		readonly 'java:wildcard': T.Wildcard.Parsed;
 	}
 }
-
-export type JavaMapFits = V.Assert<V.Fits<JavaMap>>;

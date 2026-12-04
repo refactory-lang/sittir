@@ -68393,5 +68393,3 @@ declare module '@sittir/types/vocabulary' {
 		readonly 'rust:impl_item_positive_clause': T.ImplItemPositiveClause.Parsed;
 	}
 }
-
-export type RustMapFits = V.Assert<V.Fits<RustMap>>;

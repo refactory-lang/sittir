@@ -343,6 +343,10 @@ Emits one grammar's typed portable module as source text, with the reads the emi
 
 The text of the tsconfig that type-checks the typed module together with the grammar's portable type tests. It is written beside the module in the `.sittir` directory.
 
+### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedOutput::fits`
+
+The source of the map's fit assertion, written to `PORTABLE_FITS_TEST`. The map module carries no assertion of its own, so it type-checks while it still has misfits.
+
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapFlagsOf`
 
 Per path in the portable map, the sorted unique flags of its build arms, in codepoint order. Paths are listed in codepoint order, so the output is stable across runs.

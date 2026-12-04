@@ -2086,6 +2086,10 @@ The admission command: prints the formatted report and returns 0.
 
 One grammar's raw-node arms, by group. `kind` and `value` count the claimed kinds that a raw arm in the per-kind group or the per-value group admits, each kind once however many slots admit it. The admission ratchet gates these counts. `perSlot` counts the arms themselves, one per slot that admits a kind. A slot that reads a list through a container counts its items' arms, so lifting one list onto several holders raises `perSlot` but not the gated counts. The report keeps `perSlot`, and nothing gates it.
 
+### `packages/tools/src/portable/admission.ts::VOCABULARY_DIR`
+
+The vocabulary's source directory. A probe written outside the workspace packages imports the vocabulary from it by path, since a package specifier resolves only from inside one.
+
 ### `packages/tools/src/portable/feature-guard.ts::UNHELD_SLOTS`
 
 The slots of a composed feature that the guard doesn't require a grammar's bindings to hold, as `path.slot` keys. Every other slot a composed feature owns is a `composed-not-claimed` row when the bindings hold none of it.
@@ -2153,3 +2157,11 @@ Gives each difference to the first accepted shape it matches and counts them per
 ### `packages/tools/src/validate/storage-parity.ts::run`
 
 The `sittir tool storage-parity` command. It compares the two storages on each grammar's validation corpus (`loadCorpusEntries`, what `bench-storage --validation` reads) and prints, for each check, how many of its units are apart, then each accepted count against its ceiling and each unaccepted difference with both storages' answers (or the report and its verdict as JSON). It exits 1 unless the verdict passes.
+
+### `packages/tools/src/portable/misfits.ts::misfitsOf`
+
+The places where a grammar map does not fit the vocabulary: each `fitsNoDefault` of `V.Fits<map>`, as `path.member`, sorted. A tsrs probe under the given tsconfig, with `noErrorTruncation`, assigns their union to `never`, so its one error lists every member, where an assertion of the map shows only the first. `sources` adds files beside the probe, for a map a test writes itself. Any other error in the program throws, listing each error's line, so a map that doesn't type-check never counts as fitting.
+
+### `packages/tools/src/portable/misfits.ts::portableMisfits`
+
+A grammar's misfits (`misfitsOf`) under its package tsconfig, read from its committed portable map without regenerating. The misfit ratchet (`packages/tools/tests/portable-misfit-ratchet.test.ts`) holds each count exactly at its ceiling in `portable-misfits.ceiling.json` beside it, as the conformance ratchet does: a rise fails, and a fall asks for the ceiling to be lowered. Every grammar with a portable map has a ceiling.

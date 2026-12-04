@@ -703,7 +703,7 @@ One gated compile for the preflight, with the generated top layer's fixpoint che
 
 ### `packages/codegen/src/run-codegen.ts::writePortableTyped`
 
-Writes the typed portable module and its tsconfig into a `.sittir` directory. When the source is undefined it removes both files instead.
+Writes the typed portable module and its tsconfig into a `.sittir` directory, the grammar map into the package's `src`, and the map's fit assertion to `PORTABLE_FITS_TEST`. When the source is undefined it removes all four files instead.
 
 ### `packages/codegen/src/run-codegen.ts::portableBuildTypeDiagnostics`
 
@@ -875,6 +875,10 @@ The real directory of the upstream package a grammar package depends on, found b
 ### `packages/codegen/src/grammars.ts::GRAMMAR_SHAPE_EMIT_SCRIPT`
 
 The script that writes a grammar's shape and upstream declaration, relative to the repository root. It takes grammar names as arguments (`shapePackages`).
+
+### `packages/codegen/src/grammars.ts::PORTABLE_FITS_TEST`
+
+The generated type test asserting that a grammar's portable map fits the vocabulary (`V.Assert<V.Fits<Map>>`), relative to the grammar package. It is one of the portable type tests (`PORTABLE_TYPE_TESTS`), so the package type-check leaves it out: a grammar whose map still has misfits type-checks, and the misfit ratchet counts them instead (`portableMisfits`). The conformance mirror checks it with the other portable type tests.
 
 ### `packages/codegen/src/corpus.ts::CORPUS_ROOT`
 

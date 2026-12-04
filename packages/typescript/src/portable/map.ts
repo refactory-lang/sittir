@@ -65869,5 +65869,3 @@ declare module '@sittir/types/vocabulary' {
 		readonly 'typescript:using_declaration': T.UsingDeclaration.Parsed;
 	}
 }
-
-export type TypeScriptMapFits = V.Assert<V.Fits<TypeScriptMap>>;

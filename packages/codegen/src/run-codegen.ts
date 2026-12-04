@@ -28,7 +28,7 @@ import { generateWithDerivedConflicts } from './transpile/conflict-driver.ts';
 import { assertGrammarRuntimeFloor } from './transpile/tree-sitter-cli.ts';
 import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { manifestPath, recordNativeBuild, recordedGeneration, sourceFingerprint, writeManifestForGrammar, type SourceFingerprint } from './scripts/generated-manifest.ts';
-import { GRAMMAR_ENTRY, NODE_MODEL_FILE, REPO_ROOT, PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, PORTABLE_SURFACE_FILE, grammarPackage, isGrammar, nativeCrateDir, nativeCrateRelDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
+import { GRAMMAR_ENTRY, NODE_MODEL_FILE, REPO_ROOT, PORTABLE_BUILD_FILE, PORTABLE_FITS_TEST, PORTABLE_MAP_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, PORTABLE_SURFACE_FILE, grammarPackage, isGrammar, nativeCrateDir, nativeCrateRelDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
 import { conflictResolutionsPath } from './transpile/conflict-resolutions-file.ts';
 import { nativeCrateFiles } from './emitters/native-crate.ts';
 import type { NodeMap } from './compiler/types.ts';
@@ -77,11 +77,13 @@ export async function writePortableTyped(sittirDir: string, typed: PortableTyped
 	const module = join(sittirDir, PORTABLE_TYPED_FILE);
 	const tsconfig = join(sittirDir, PORTABLE_TYPED_TSCONFIG);
 	const map = join(dirname(sittirDir), 'src', PORTABLE_MAP_FILE);
-	if (typed === undefined) for (const path of [module, tsconfig, map]) rmSync(path, { force: true });
+	const fits = join(dirname(sittirDir), PORTABLE_FITS_TEST);
+	if (typed === undefined) for (const path of [module, tsconfig, map, fits]) rmSync(path, { force: true });
 	else {
 		await writeFile(module, typed.source);
 		await writeFile(tsconfig, portableTsconfigText);
 		await writeFile(map, typed.map);
+		await writeFile(fits, typed.fits);
 	}
 }
 

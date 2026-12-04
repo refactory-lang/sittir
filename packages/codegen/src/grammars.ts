@@ -23,6 +23,7 @@ export const BASE_ENTRY = 'base.ts';
 export const BOOTSTRAP_INDENT_UNIT = '    ';
 export const GRAMMAR_TSCONFIG = 'tsconfig.grammar-sittir.json';
 export const PORTABLE_TYPE_TESTS = 'tests/*.portable.test-d.ts';
+export const PORTABLE_FITS_TEST = PORTABLE_TYPE_TESTS.replace('*', 'map-fits');
 export const PORTABLE_SURFACE_FILE = 'portable/index.ts';
 export const PORTABLE_BUILD_FILE = 'portable/build.ts';
 export const PORTABLE_TABLE_FILE = 'portable/table.ts';

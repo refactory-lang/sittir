@@ -9532,5 +9532,3 @@ declare module '@sittir/types/vocabulary' {
 		readonly 'go:map_type': T.MapType.Parsed;
 	}
 }
-
-export type GoMapFits = V.Assert<V.Fits<GoMap>>;
