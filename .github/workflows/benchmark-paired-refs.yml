@@ -41,10 +41,20 @@ on:
         required: false
         default: ''
       rows:
-        description: The corpus and built-text rows to time and summarize, space-separated; only the corpus and built-text workers run (run.py ROWS, summarize.py --rows). Empty times every row
+        description: The rows to time and summarize, space-separated, corpus and built-text rows by name and construction rows as construction:<row>; only the workers those rows need run (run.py ROWS, summarize.py --rows). Empty times every row
         type: string
         required: false
         default: ''
+      rounds:
+        description: Rounds of the corpus, built-text, construction and long-list workers (run.py ROUNDS); the retained-memory and held-tree workers run three, or fewer when this is fewer
+        type: number
+        required: false
+        default: 5
+      arena-only:
+        description: Measure every tree in arena storage alone, with no object-storage version; needs arena
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -118,15 +128,20 @@ jobs:
         shell: bash
         env:
           ARENA: ${{ inputs.arena }}
+          ARENA_ONLY: ${{ inputs.arena-only }}
           BUILT_PROFILE: ${{ inputs.built-profile }}
           ROWS: ${{ inputs.rows }}
+          ROUNDS: ${{ inputs.rounds }}
         run: |
+          if [[ $ARENA_ONLY == true && $ARENA != true ]]; then echo '::error::arena-only measures arena storage alone, so it needs arena'; exit 1; fi
           versions=()
-          for tree in $REF_TREES; do versions+=("$tree=$RUNNER_TEMP/trees/$tree"); done
-          if [[ $ARENA == true ]]; then for tree in $REF_TREES; do versions+=("$tree-arena=$RUNNER_TEMP/trees/$tree@arena"); done; fi
+          object() { [[ $ARENA_ONLY == true ]] || versions+=("$1=$RUNNER_TEMP/trees/$1"); }
+          arena() { [[ $ARENA != true ]] || versions+=("$1-arena=$RUNNER_TEMP/trees/$1@arena"); }
+          for tree in $REF_TREES; do object "$tree"; done
+          for tree in $REF_TREES; do arena "$tree"; done
           for tree in $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json"); do
-            versions+=("$tree=$RUNNER_TEMP/trees/$tree")
-            if [[ $ARENA == true ]]; then versions+=("$tree-arena=$RUNNER_TEMP/trees/$tree@arena"); fi
+            object "$tree"
+            arena "$tree"
           done
           python3 scripts/ci/paired-refs/run.py "$RUNNER_TEMP/paired-refs/runs" "${versions[@]}" 2>&1 | tee "$RUNNER_TEMP/paired-refs/run.log"
       - name: Check the trees did not change during measurement

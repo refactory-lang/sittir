@@ -5,8 +5,10 @@
 # Each grammar's built-text rows come from its built worker (built-worker.mjs),
 # every time its samples hold, in their order (the leaf split's included), and
 # its other corpus rows from its corpus worker.
-# The versions are base, master, feature and each candidate in object storage
-# and, when they ran, <tree>-arena (that tree in arena storage). Base is left
+# The versions are base, master, feature and each candidate in object storage,
+# in arena storage (<tree>-arena), or both, as the receipts name them; with
+# arena storage alone, the identity tree and base are their arena versions.
+# Each worker's rounds are the rounds its receipts name. Base is left
 # out when refs.json finds its code equal to master's (baseCodeEqualsMaster);
 # master then stands for base in every comparison, the identity included, and
 # the summary says so. A run without base and without that fact is refused. A
@@ -29,9 +31,9 @@
 # another value, naming its entries and keys. With --rows naming rows (a
 # run whose ROWS named them, run.py): corpus and built rows by their names,
 # construction rows as construction:<row>, the summary holds those rows
-# alone, in the order the workers time them, reads the construction worker
-# only for construction rows and no long list, retained-memory or held-tree
-# worker, and does not compare renders and edits the corpus worker skipped.
+# alone, in the order the workers time them, reads only the workers the
+# receipts name and no long list, retained-memory or held-tree worker, and
+# does not compare renders and edits the corpus worker skipped.
 import argparse, json, os, random, statistics, sys
 from pathlib import Path
 
@@ -71,10 +73,15 @@ CROSS_STORAGE = [('feature-arena', BASE), ('feature-arena', 'master')] + [(c + '
 PAIRS = [(a, b) for a, b in dict.fromkeys(LIKE_FOR_LIKE + CROSS_STORAGE) if a in VERSIONS and b in VERSIONS]
 AGAINST_BASE = [(a, b) for a, b in PAIRS if b in (BASE, BASE + '-arena') and (a, b) not in NULL_PAIRS and storageOf(a) == storageOf(b)]
 GRAMMARS = ['python', 'rust', 'typescript', 'regex', 'scm']
-ROUNDS = 5
+RAN = {r['phase'] for r in receipts}
+roundCount = lambda *phases: 1 + max((r['round'] for r in receipts if r['phase'] in phases), default=-1)
+ROUNDS = roundCount('corpus', 'built', 'timing')
+NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
 if IDENTITY == 'base':
     IDENTITY = BASE
 assert IDENTITY in TREES, f"identity {IDENTITY} is none of {', '.join(TREES)}"
+versionOf = lambda tree: tree if tree in VERSIONS else tree + '-arena'
+IDENTITY_VERSION, BASE_VERSION = versionOf(IDENTITY), versionOf(BASE)
 
 
 def interval(values, seed=20261029):
@@ -102,9 +109,8 @@ def phase(sample, ph):
     return sample[ph]
 
 
-CORPUS_TIMED = not ROWS or any(not ph.startswith('construction:') for ph in ROWS)
-BUILT_PHASES = [ph for ph in read(f'built-{GRAMMARS[0]}-{VERSIONS[0]}-0.json')['samples'][0] if ph.endswith('Ms')] if CORPUS_TIMED else []
-CORPUS_PHASES = ['pipelineMs', 'matchedPipelineMs', 'parseMs', 'renderMs', 'editMs', 'releaseMs', 'editReleaseMs', 'queryMs', 'wholeReadMs', 'textReadMs', 'textRereadMs', 'nonAsciiTextReadMs', 'nonAsciiTextRereadMs'] + BUILT_PHASES
+BUILT_PHASES = [ph for ph in read(f'built-{GRAMMARS[0]}-{VERSIONS[0]}-0.json')['samples'][0] if ph.endswith('Ms')] if 'built' in RAN else []
+CORPUS_PHASES = (['pipelineMs', 'matchedPipelineMs', 'parseMs', 'renderMs', 'editMs', 'releaseMs', 'editReleaseMs', 'queryMs', 'wholeReadMs', 'textReadMs', 'textRereadMs', 'nonAsciiTextReadMs', 'nonAsciiTextRereadMs'] if 'corpus' in RAN else []) + BUILT_PHASES
 samplesOf = lambda x, ph: x['samplesMatched'] if ph == 'matchedPipelineMs' else x['samples']
 CONSTRUCTION_PHASES = ['pipelineMs', 'buildMs', 'renderMs', 'editMs', 'releaseMs', 'editReleaseMs']
 LONG_LIST_PHASES = ['editMs', 'renderMs', 'releaseMs', 'editReleaseMs']
@@ -167,17 +173,19 @@ def workerResult(kind, g, v, r):
     return x
 
 
-for g in GRAMMARS if CORPUS_TIMED else []:
-    results = {v: [workerResult('corpus', g, v, r) for r in range(ROUNDS)] for v in VERSIONS}
-    builtResults = {v: [workerResult('built', g, v, r) for r in range(ROUNDS)] for v in VERSIONS}
-    signature = results[IDENTITY][0]['signature']
+resultsOf = lambda kind, g: {v: [workerResult(kind, g, v, r) for r in range(ROUNDS)] for v in VERSIONS} if kind in RAN else {}
+for g in GRAMMARS if 'corpus' in RAN or 'built' in RAN else []:
+    results = resultsOf('corpus', g)
+    builtResults = resultsOf('built', g)
+    signature = results[IDENTITY_VERSION][0]['signature'] if results else None
     for v, xs in results.items():
         for r, x in enumerate(xs):
             hashes[v][r].update(entryHashes(g, x))
-    queriedBy[g] = {v: [x['signature'].get('queried') for x in xs] for v, xs in results.items()}
+    if results:
+        queriedBy[g] = {v: [x['signature'].get('queried') for x in xs] for v, xs in results.items()}
     profiles.update(x['buildProfile'] for xs in [*results.values(), *builtResults.values()] for x in xs)
     med = {v: {ph: [median(phase(s, ph) for s in samplesOf(x, ph)) for x in (builtResults if ph in BUILT_PHASES else results)[v]] for ph in CORPUS_PHASES} for v in VERSIONS}
-    peakRss = {v: median(x['peakRssMB'] for x in results[v]) for v in VERSIONS}
+    peakRss = {v: median(x['peakRssMB'] for x in results[v]) for v in VERSIONS} if results else None
     corpus.append({'grammar': g, 'signature': signature, 'ms': {v: {ph: median(xs) for ph, xs in med[v].items()} for v in VERSIONS}, 'peakRssMB': peakRss, 'pairs': pairs(med)})
 construction = []
 NAMING = {(False, False, False): 'distinct name', (True, False, False): 'reused name', (False, True, False): 'many names', (False, False, True): 'commented'}
@@ -201,7 +209,7 @@ for n in [] if ROWS and not CONSTRUCTION_PHASES else [2000, 8000]:
         med = {v: {ph: [median(phase(s, ph) for s in x) for x in data[v]] for ph in CONSTRUCTION_PHASES} for v in VERSIONS}
         construction.append({'functionRoots': n, 'reusedName': reuse, 'manyNames': many, 'commented': commented, 'ms': {v: {ph: median(xs) for ph, xs in med[v].items()} for v in VERSIONS}, 'pairs': pairs(med)})
 def listOf(worker, edited):
-    rounds = {v: [read(f'{worker}-rust-{v}-{r}.json')['longList'] for r in range(ROUNDS)] for v in VERSIONS}
+    rounds = {v: [read(f'{worker}-rust-{v}-{r}.json')['longList'] for r in range(roundCount(worker))] for v in VERSIONS}
     items = rounds[VERSIONS[0]][0][0]['items']
     for v, xs in rounds.items():
         for r, x in enumerate(xs):
@@ -219,7 +227,7 @@ longListAlone = None if ROWS else listOf('list', 'edited in its own process')
 listItems = None if ROWS else longList['items']
 memory = {}
 for v in [] if ROWS else VERSIONS:
-    ds = [read(f'memory-rust-{v}-{r}.json') for r in range(3)]
+    ds = [read(f'memory-rust-{v}-{r}.json') for r in range(roundCount('memory'))]
     profiles.update(d['buildProfile'] for d in ds)
     memory[v] = {'medianDeltaHeapPlusExternalBytes': median(d['samples'][0]['delta']['heapUsed'] + d['samples'][0]['delta']['external'] for d in ds),
                  'medianDeltaBytes': {k: median(d['samples'][0]['delta'][k] for d in ds) for k in ['heapUsed', 'external', 'arrayBuffers', 'rss']},
@@ -231,29 +239,29 @@ for mode in {} if ROWS else HELD_MODES:
     for g in GRAMMARS:
         heldTrees[mode][g] = {}
         for v in VERSIONS:
-            ds = [read(f'held-{mode}-{g}-{v}-{r}.json') for r in range(3)]
+            ds = [read(f'held-{mode}-{g}-{v}-{r}.json') for r in range(roundCount('held'))]
             profiles.update(d['buildProfile'] for d in ds)
             heldTrees[mode][g][v] = {'entries': ds[0]['entries'], 'nodes': ds[0]['nodes'], 'medianDeltaHeapPlusExternalBytes': median(d['delta']['heapUsed'] + d['delta']['external'] for d in ds), 'medianDeltaRssBytes': median(d['delta']['rss'] for d in ds)}
 apartFromRoundZero = [(v, r, sorted(k for k in held.keys() | hashes[v][0].keys() if held.get(k) != hashes[v][0].get(k))) for v in VERSIONS for r, held in enumerate(hashes[v]) if r > 0]
 mismatches += apartLines([x for x in apartFromRoundZero if x[2]], lambda v: 'its round 0')
-identity, base = hashes[IDENTITY][0], hashes[BASE][0]
+identity, base = hashes[IDENTITY_VERSION][0], hashes[BASE_VERSION][0]
 everyKey = identity.keys() | base.keys()
 fromBase = sorted(k for k in everyKey if identity.get(k) != base.get(k))
 inFromBase = set(fromBase)
 apartFromIdentity = [(v, r, sorted(k for k in everyKey | held.keys() if held.get(k) != identity.get(k) and not (k in inFromBase and held.get(k) == base.get(k)))) for v in VERSIONS for r, held in enumerate(hashes[v])]
 mismatches += apartLines([x for x in apartFromIdentity if x[2]], lambda v: IDENTITY)
-apartFromObject = [(v, r, sorted(k for k in held.keys() | hashes[treeOf(v)][r].keys() if held.get(k) != hashes[treeOf(v)][r].get(k))) for v in VERSIONS if storageOf(v) == 'arena' for r, held in enumerate(hashes[v])]
+apartFromObject = [(v, r, sorted(k for k in held.keys() | hashes[treeOf(v)][r].keys() if held.get(k) != hashes[treeOf(v)][r].get(k))) for v in VERSIONS if storageOf(v) == 'arena' and treeOf(v) in VERSIONS for r, held in enumerate(hashes[v])]
 mismatches += apartLines([x for x in apartFromObject if x[2]], treeOf)
 
 
 def queriedApart():
     for g, counts in queriedBy.items():
-        ident, base = counts[IDENTITY][0], counts[BASE][0]
+        ident, base = counts[IDENTITY_VERSION][0], counts[BASE_VERSION][0]
         for v in VERSIONS:
             for r, n in enumerate(counts[v]):
                 if n not in (ident, base):
                     yield v, r, f'{g} queried {n} descendants, {IDENTITY} {ident} and {BASE} {base}'
-                if storageOf(v) == 'arena' and n != counts[treeOf(v)][r]:
+                if storageOf(v) == 'arena' and treeOf(v) in counts and n != counts[treeOf(v)][r]:
                     yield v, r, f'{g} queried {n} descendants, {treeOf(v)} {counts[treeOf(v)][r]}'
 
 
@@ -289,12 +297,12 @@ lines = [
     '## Paired refs: feature and master against their merge base', '',
     f"Trees: base `{refs['base'][:9]}` (merge base)" + ('' if baseMeasured else ": not measured, its code equal to master's outside docs/ and .claude/; master stands for it") + f", master `{refs['master'][:9]}`, feature `{refs['feature'][:9]}`"
     + ''.join(f", {c} `{refs['candidates'][c]['commit'][:9]}` ({refs['candidates'][c]['ref']})" for c in CANDIDATES) + f"; build profile {', '.join(sorted(profiles))}. "
-    + ("A version ending in -arena is its tree read with `nodeStorage: 'arena'`; the others use object storage." if any(v.endswith('-arena') for v in VERSIONS) else 'Every version uses object storage.'),
+    + ("Every version is its tree read with `nodeStorage: 'arena'`." if all(v.endswith('-arena') for v in VERSIONS) else "A version ending in -arena is its tree read with `nodeStorage: 'arena'`; the others use object storage." if any(v.endswith('-arena') for v in VERSIONS) else 'Every version uses object storage.'),
     (out / 'build-path.md').read_text().strip(),
     f"Runner: {runner['os']} {runner['arch']} image {runner['image']} {runner['imageVersion']}, {machine['cpu']}, {machine['cores']} cores, {machine['memory'] / 2**30:.1f} GiB{caches_line(machine)}.",
     f"{len(receipts)} fresh processes, no idle gate; load1 mean {statistics.mean(load):.2f}, max {max(load):.2f}.", '',
-    'Each ratio is the median over five rounds of the ratio of process medians, with a bootstrap 95% range. Every edit result and built root is released after its timed edit; release is its own time (ms only, since a version without counted release releases nothing) and edit+release is what a caller pays under explicit release. The 10-29 column is feature/master in object storage from docs/reviews/2026-10-29-paired-backends.md (a local macOS run against master 7471447a2).', '',
-    *([f"Rows: {', '.join(ROWS)}, and no others (--rows). No long list, retained-memory or held-tree worker ran{'' if construction else ', nor the construction worker'}, and the corpus worker skipped the renders and edits none of these rows times, so those are not compared.", ''] if ROWS else []),
+    f'Each ratio is the median over {NUMBER_WORDS[ROUNDS]} rounds of the ratio of process medians, with a bootstrap 95% range. Every edit result and built root is released after its timed edit; release is its own time (ms only, since a version without counted release releases nothing) and edit+release is what a caller pays under explicit release. The 10-29 column is feature/master in object storage from docs/reviews/2026-10-29-paired-backends.md (a local macOS run against master 7471447a2).', '',
+    *([f"Rows: {', '.join(ROWS)}, and no others (--rows). No long list, retained-memory or held-tree worker ran{'' if construction else ', nor the construction worker'}{'' if 'built' in RAN else ', nor the built-text worker'}" + (", and the corpus worker skipped the renders and edits none of these rows times, so those are not compared." if 'corpus' in RAN else ', nor the corpus worker, so no render or edit is compared.'), ''] if ROWS else []),
     f"Pipeline (parse + render) against {BASE} above ×{BAR:.2f}: {', '.join(over) if over else 'none'}." if 'pipelineMs' in CORPUS_PHASES else 'Pipeline (parse + render): not timed in this run.',
     f"Renders and edits that differ from the identity tree, {IDENTITY}: {'; '.join(mismatches) if mismatches else 'none'}.",
     *([f"Entries where {IDENTITY} differs from {BASE}: {len(fromBase)}" + (f" ({', '.join(f'{g} {sum(k[0] == g for k in fromBase)}' for g in GRAMMARS + ['construction', 'long list'] if any(k[0] == g for k in fromBase))})." if fromBase else '.')] if IDENTITY != BASE else []), '',
@@ -307,9 +315,10 @@ earlierCell = lambda timings, ph: f"{timings[ph]['featureOverMaster']:.3f}" if p
 for row in corpus:
     for ph in CORPUS_PHASES:
         lines.append(f"| {row['grammar']} | {NAMES.get(ph, ph[:-2])} | {earlierCell(old[row['grammar']], ph)} | {ratios(ph, row)} | {ms(ph, row)} |")
-lines += ['', '### Peak RSS per corpus worker (MiB, median over rounds)', '', '| grammar | ' + ' | '.join(VERSIONS) + ' |', '|' + '---|' * (1 + len(VERSIONS))]
-for row in corpus:
-    lines.append(f"| {row['grammar']} | " + ' | '.join(f"{row['peakRssMB'][v]:.0f}" for v in VERSIONS) + ' |')
+if 'corpus' in RAN:
+    lines += ['', '### Peak RSS per corpus worker (MiB, median over rounds)', '', '| grammar | ' + ' | '.join(VERSIONS) + ' |', '|' + '---|' * (1 + len(VERSIONS))]
+    for row in corpus:
+        lines.append(f"| {row['grammar']} | " + ' | '.join(f"{row['peakRssMB'][v]:.0f}" for v in VERSIONS) + ' |')
 if construction:
     lines += ['', '### Rust construction (function items)', '',
               f'| roots | naming | phase | 10-29 f/m | {heads} | {msHeads} |',

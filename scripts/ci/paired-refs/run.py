@@ -1,11 +1,12 @@
 # Usage: python3 run.py <out-dir> <name>=<tree>[@<storage>] <name>=<tree>[@<storage>]...
 # The protocol of docs/reviews/2026-10-29-paired-backends.md over any number of
 # versions, each a built tree read with one node storage (object unless named):
-# five rounds of every grammar's corpus worker, of its built-text worker (the
-# validator's rebuild, in a process of its own so no corpus timing shares one
-# with it) and of the Rust construction timing worker, five rounds of the
-# parsed long list alone in its own worker, then three rounds of the
-# retained-memory worker, then three rounds of every grammar's held-tree
+# ROUNDS rounds (five unless ROUNDS names a count) of every grammar's corpus
+# worker, of its built-text worker (the validator's rebuild, in a process of
+# its own so no corpus timing shares one with it) and of the Rust construction
+# timing worker, ROUNDS rounds of the parsed long list alone in its own worker,
+# then three rounds (fewer when ROUNDS is fewer) of the retained-memory worker,
+# then as many rounds of every grammar's held-tree
 # worker (held-worker.mjs) in each of its modes: kept and fully read, kept
 # unread, and read then dropped without a release. Each round
 # runs every version once in a fresh process; the order rotates by round and
@@ -18,13 +19,14 @@
 # whose resident set passes it is killed, and the run stops naming the worker
 # and the size it reached. Each receipt records the worker's peak resident set.
 # With ROWS naming rows (summarize.py --rows takes the same names: corpus and
-# built rows by name, construction rows as construction:<row>), the corpus and
-# built-text workers run only for corpus or built rows and the Rust
-# construction timing worker only for construction rows; no long list,
+# built rows by name, construction rows as construction:<row>), the built-text
+# worker runs only for built rows, the corpus worker only for the other corpus
+# rows (corpus-batch.mjs, workersOf) and the Rust construction timing worker
+# only for construction rows; no long list,
 # retained-memory or held-tree worker runs, and the corpus worker skips the
 # renders and edits none of the named rows times (corpus-batch.mjs,
 # corpusPhasesOf).
-import datetime, json, os, sys
+import datetime, json, os, subprocess, sys
 from pathlib import Path
 from rss_cap import half_of_memory, run_capped
 
@@ -45,8 +47,16 @@ receipts = []
 start = datetime.datetime.now(datetime.timezone.utc).isoformat()
 CAP = half_of_memory()
 ROWS = os.environ.get('ROWS', '').split()
-CORPUS_TIMED = not ROWS or any(not row.startswith('construction:') for row in ROWS)
+ROUNDS = int(os.environ.get('ROUNDS') or 5)
 CONSTRUCTION_TIMED = not ROWS or any(row.startswith('construction:') for row in ROWS)
+
+
+def workersOf(rows):
+    script = f"const {{ workersOf }} = await import({json.dumps((here / 'corpus-batch.mjs').as_uri())}); console.log(JSON.stringify(workersOf({json.dumps(rows)})));"
+    return json.loads(subprocess.run(['node', '--input-type=module', '-e', script], capture_output=True, text=True, check=True).stdout)
+
+
+WORKERS = workersOf([row for row in ROWS if not row.startswith('construction:')]) if ROWS else {'corpus': True, 'built': True}
 
 
 def now():
@@ -85,22 +95,22 @@ def worker(name, phase, index, grammar=None, mode=None):
         raise SystemExit(run.returncode)
 
 
-for index in range(5):
+for index in range(ROUNDS):
     order = orderOf(index)
-    for grammar in GRAMMARS if CORPUS_TIMED else []:
-        for name in order:
+    for grammar in GRAMMARS:
+        for name in order if WORKERS['corpus'] else []:
             worker(name, 'corpus', index, grammar)
-        for name in order:
+        for name in order if WORKERS['built'] else []:
             worker(name, 'built', index, grammar)
     for name in order if CONSTRUCTION_TIMED else []:
         worker(name, 'timing', index)
-for index in range(0 if ROWS else 5):
+for index in range(0 if ROWS else ROUNDS):
     for name in orderOf(index):
         worker(name, 'list', index)
-for index in range(0 if ROWS else 3):
+for index in range(0 if ROWS else min(3, ROUNDS)):
     for name in orderOf(index):
         worker(name, 'memory', index)
-for index in range(0 if ROWS else 3):
+for index in range(0 if ROWS else min(3, ROUNDS)):
     for mode in HELD_MODES:
         for grammar in GRAMMARS:
             for name in orderOf(index):

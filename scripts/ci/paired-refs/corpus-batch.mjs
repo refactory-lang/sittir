@@ -157,9 +157,14 @@ export function builtBatch(engine, sources, nonAscii, built) {
   const ascii = built.phase(wholes);
   const others = built.phase(foreign);
   for (const node of [...wholes, ...foreign]) node[Symbol.dispose]?.();
-  const times = { builtTextReadMs: ascii.readMs, builtTextRereadMs: ascii.rereadMs, builtNonAsciiTextReadMs: others.readMs, builtNonAsciiTextRereadMs: others.rereadMs, ...split.times };
+  const times = {};
+  for (const [corpus, read] of [['', ascii], ['NonAscii', others]]) for (const [field, step] of BUILT_TEXT_STEPS) times[builtTextRow(corpus, step)] = read[field];
+  Object.assign(times, split.times);
   return { times, texts: [...ascii.texts, ...others.texts], counts: { ascii: ascii.counts, nonAscii: others.counts, split: split.counts } };
 }
+
+const BUILT_TEXT_STEPS = [['readMs', 'TextReadMs'], ['rereadMs', 'TextRereadMs']];
+const builtTextRow = (corpus, step) => `built${corpus}${step}`;
 
 const LEAF_KINDS = ['literal', 'placed', 'parsed', 'linked'];
 const LEAF_STEPS = [['acquireMs', 'AcquireMs'], ['firstMs', 'FirstTextMs'], ['againMs', 'TextAgainMs'], ['queryMs', 'QueryMs']];
@@ -172,6 +177,14 @@ const leafRowName = (corpus, kind) => (corpus === '' ? kind : `${corpus}${kind[0
 // kinds a read gave a query facet of each, over the corpus and over the
 // non-ASCII sources (nonAscii...).
 export const LEAF_SPLIT_PHASES = ['', 'nonAscii'].flatMap((corpus) => LEAF_KINDS.flatMap((kind) => leafStepsOf(kind).map(([, step]) => `${leafRowName(corpus, kind)}${step}`)));
+
+// Every row the built worker times (builtBatch): the built text rows, then the
+// leaf split's.
+export const BUILT_ROWS = ['', 'NonAscii'].flatMap((corpus) => BUILT_TEXT_STEPS.map(([, step]) => builtTextRow(corpus, step))).concat(LEAF_SPLIT_PHASES);
+
+// The workers that time `rows`, construction rows left out: the built worker
+// for a row of BUILT_ROWS, the corpus worker for any other.
+export const workersOf = (rows) => ({ corpus: rows.some((row) => !BUILT_ROWS.includes(row)), built: rows.some((row) => BUILT_ROWS.includes(row)) });
 
 // The leaf split over whole reads of `sources` and of `nonAscii` made for it
 // alone and released before it returns: each row's time, and each kind's leaf
