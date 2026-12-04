@@ -12,7 +12,15 @@ export interface Version {
 	readonly name: string;
 	readonly tree: string;
 	readonly storage: NodeStorage;
+	readonly commit?: string;
 }
+
+export interface ReferenceTree {
+	readonly tree: string;
+	readonly commit: string;
+}
+
+export const REFERENCE = 'reference';
 
 export interface GateChecks {
 	readonly staleBuilds: (tree: string) => readonly string[];
@@ -24,12 +32,16 @@ export const HARNESS_ROOT = fileURLToPath(new URL('../../../../', import.meta.ur
 
 export const harnessScript = (path: string): string => resolve(HARNESS_ROOT, path);
 
-export function parseVersion(spec: string): Version {
+export function parseVersion(spec: string, reference?: () => ReferenceTree): Version {
 	const at = spec.indexOf('=');
 	const [tree, storage = 'object', ...rest] = at > 0 ? spec.slice(at + 1).split('@') : [];
 	if (!tree || rest.length || (storage !== 'object' && storage !== 'arena'))
 		throw new Error(`a version is name=<tree>[@object|@arena], not ${spec}`);
-	return { name: spec.slice(0, at), tree: resolve(tree), storage };
+	const name = spec.slice(0, at);
+	if (tree !== REFERENCE) return { name, tree: resolve(tree), storage };
+	if (reference === undefined) throw new Error(`${spec}: no resolver for the ${REFERENCE} tree`);
+	const found = reference();
+	return { name, tree: found.tree, storage, commit: found.commit };
 }
 
 export function distinctTrees(versions: readonly Version[]): Version[] {

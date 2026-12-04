@@ -188,7 +188,7 @@ The cargo profile a tree's addons were built under, as the native build stamp re
 
 ### `packages/tools/src/profile/paired-gate.ts::Version`
 
-One measured version: its name in the run, the built tree it reads (an absolute path) and its node storage. Two versions may name one tree in two storages.
+One measured version: its name in the run, the built tree it reads (an absolute path), its node storage and, for the master reference, the commit the reference is built at. Two versions may name one tree in two storages.
 
 ### `packages/tools/src/profile/paired-gate.ts::GateChecks`
 
@@ -204,7 +204,15 @@ A path under `HARNESS_ROOT`.
 
 ### `packages/tools/src/profile/paired-gate.ts::parseVersion`
 
-Reads `name=<tree>[@object|@arena]`, object storage unless named, the tree resolved to an absolute path. Throws on anything else, naming the form.
+Reads `name=<tree>[@object|@arena]`, object storage unless named, the tree resolved to an absolute path. A tree spelled `reference` is the master reference, asked of the resolver given, and carries its commit. Throws on anything else, naming the form, and on `reference` with no resolver.
+
+### `packages/tools/src/profile/paired-gate.ts::ReferenceTree`
+
+The master reference as a version resolves it: its tree and the commit it is checked out at.
+
+### `packages/tools/src/profile/paired-gate.ts::REFERENCE`
+
+The tree spelling, `reference`, that names the master reference in a version.
 
 ### `packages/tools/src/profile/paired-gate.ts::distinctTrees`
 
@@ -304,7 +312,7 @@ A paired run: its versions (the first is the base), grammars (every stable gramm
 
 ### `packages/tools/src/profile/paired.ts::PairedSeams`
 
-What a test may stand in for: spawning a worker, reading the machine, the gate, fingerprinting and its comparison, and the check that the runner itself is built.
+What a test may stand in for: spawning a worker, reading the machine, the gate, fingerprinting and its comparison, the check that the runner itself is built, and the master reference.
 
 ### `packages/tools/src/profile/paired.ts::Receipt`
 
@@ -328,4 +336,48 @@ Measures built trees in interleaved pairs. It checks the runner is built, gates 
 
 ### `packages/tools/src/profile/paired.ts::summaryMarkdown`
 
-The run's summary as Markdown: CPU and builds first, a "Not like for like" section before any table when output differed or a tree changed, then the rows, the A/A control and the contaminated series.
+The run's summary as Markdown: CPU, builds and the master reference's commit first, a "Not like for like" section before any table when output differed or a tree changed, then the rows, the A/A control and the contaminated series.
+
+### `packages/tools/src/profile/paired-reference.ts::REFERENCE_LOCK`
+
+The reason the master reference is `git worktree lock`ed with. `infigraph worktree clean` takes any clean, unlocked tree contained in master, and the reference would qualify.
+
+### `packages/tools/src/profile/paired-reference.ts::REFERENCE_DEFAULT_COMMIT`
+
+What the reference is checked out at unless a commit is named: `origin/master`, fetched first.
+
+### `packages/tools/src/profile/paired-reference.ts::ReferenceStep`
+
+One command that creates or updates the reference, with the environment it adds to the caller's.
+
+### `packages/tools/src/profile/paired-reference.ts::ReferenceState`
+
+The main checkout, and whether the reference exists there and is locked.
+
+### `packages/tools/src/profile/paired-reference.ts::ReferenceOptions`
+
+The commit the reference moves to (`origin/master` unless named) and the cargo profile its addons are built under (release unless named).
+
+### `packages/tools/src/profile/paired-reference.ts::ReferenceSeams`
+
+What a test may stand in for: reading the reference's state, running a step, listing the tree's grammars, reading its commit, and the profile's napi flags.
+
+### `packages/tools/src/profile/paired-reference.ts::referenceDir`
+
+Where the master reference stands: `scratchpad/wt-bench-master` in the main checkout of the runner's repository, so every worktree measures against one reference.
+
+### `packages/tools/src/profile/paired-reference.ts::referenceSteps`
+
+The steps that bring the reference to a commit and build its TypeScript: a fetch of master when no commit is named, then a detached worktree added with hooks off (or the existing one checked out at the commit), the lock when it is not already held, a frozen offline-preferring install and every package's build.
+
+### `packages/tools/src/profile/paired-reference.ts::referenceAddonSteps`
+
+Each grammar's addon built by the tree's own `scripts/build-native.mts` under the profile's flags, its cargo target pinned to `<tree>/target`, so a caller's `CARGO_TARGET_DIR` never moves it and an update stays incremental.
+
+### `packages/tools/src/profile/paired-reference.ts::resolveReference`
+
+The reference as a version reads it: its tree and checked-out commit. Throws when there is none, naming the command that makes it.
+
+### `packages/tools/src/profile/paired-reference.ts::updateReference`
+
+`sittir tool paired-reference`: runs the steps that prepare the reference, then builds the addons of the stable grammars the tree itself lists. It is the one place the runner builds anything, and never during a run.

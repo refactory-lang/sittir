@@ -5,7 +5,7 @@ export const pairedRefs: CommandModule = {
 	describe: 'Time built trees in interleaved A/B process pairs under a fixed sampling policy, the first version as base',
 	register: (program) => {
 		defineCommand(program, pairedRefs)
-			.argument('<versions...>', 'name=<tree>[@object|@arena], each a built tree; the first is the base')
+			.argument('<versions...>', 'name=<tree>[@object|@arena], each a built tree, or `reference` for the master reference; the first is the base')
 			.option('--grammars <grammars...>', 'Defaults to all stable grammars')
 			.option('--kinds <kinds...>', 'Worker kinds: corpus, built (both unless named)')
 			.option('--aa <pairs>', 'An A/A run of the first version alone, with this many pairs per kind and grammar')

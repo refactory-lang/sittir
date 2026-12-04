@@ -689,7 +689,7 @@ Time built trees in interleaved A/B process pairs under a fixed sampling policy,
 
 **Arguments**
 
-- `versions…` (required) — name=<tree>[@object|@arena], each a built tree; the first is the base
+- `versions…` (required) — name=<tree>[@object|@arena], each a built tree, or `reference` for the master reference; the first is the base
 
 **Options**
 
@@ -705,6 +705,21 @@ Time built trees in interleaved A/B process pairs under a fixed sampling policy,
 
 ```sh
 pnpm exec tsx packages/cli/src/cli.ts tool paired-refs <versions> [options]
+```
+
+### `tool paired-reference`
+
+Create or update the master reference tree paired-refs measures as `reference`: a locked worktree, installed and built
+
+**Options**
+
+- `--commit <sha>` — The commit to build it at (origin/master, fetched, unless named)
+- `--profile <profile>` — The cargo profile its addons are built under (default: `release`)
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool paired-reference [options]
 ```
 
 ### `tool phantom-kinds`

@@ -140,6 +140,14 @@ describe('the paired run', () => {
 		expect(control.floor).toBeNull();
 	});
 
+	it('records the commit of a version naming the master reference', async () => {
+		const h = harness({ time: () => 100 });
+		const seams: PairedSeams = { ...h.seams, reference: () => ({ tree: '/t/reference', commit: 'abc123' }) };
+		expect(await run(options(h.out, { versions: ['master=reference', 'feature=/t/feature'] }), seams)).toBe(0);
+		expect(h.summary().versions[0]).toEqual({ name: 'master', tree: '/t/reference', storage: 'object', commit: 'abc123' });
+		expect(readFileSync(join(h.out, 'summary.md'), 'utf8')).toContain('master is the master reference at abc123.');
+	});
+
 	it('runs an A/A control pair before and after the A/B pairs', async () => {
 		const h = harness({ time: () => 100 });
 		await run(options(h.out), h.seams);

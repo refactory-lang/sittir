@@ -7,7 +7,8 @@ import { stableGrammars } from '@sittir/codegen/grammars';
 import { measureBuilt } from '../built.ts';
 import { holdPeers as holdPeerWork } from './hold-peers.ts';
 import { contamination, readConditions, type Conditions } from './paired-conditions.ts';
-import { builtProfile, distinctTrees, fingerprint, gateVersions, parseVersion, sameFingerprint, type NativeProfile, type Version } from './paired-gate.ts';
+import { builtProfile, distinctTrees, fingerprint, gateVersions, parseVersion, sameFingerprint, type NativeProfile, type ReferenceTree, type Version } from './paired-gate.ts';
+import { resolveReference } from './paired-reference.ts';
 import {
 	PAIRS_MAX,
 	PAIRS_START,
@@ -43,6 +44,7 @@ export interface PairedSeams {
 	readonly fingerprint?: (tree: string, into: string) => void;
 	readonly sameFingerprint?: (before: string, after: string) => void;
 	readonly harness?: () => void;
+	readonly reference?: () => ReferenceTree;
 }
 
 export interface Receipt {
@@ -111,7 +113,7 @@ const ratiosOf = (base: WorkerResult, other: WorkerResult): Map<string, number> 
 
 export async function run(options: PairedOptions, seams: PairedSeams = {}): Promise<number> {
 	(seams.harness ?? (() => measureBuilt('paired-refs')))();
-	const versions = options.versions.map(parseVersion);
+	const versions = options.versions.map((spec) => parseVersion(spec, seams.reference ?? resolveReference));
 	if (!versions.length) throw new Error('paired-refs needs at least one version');
 	const names = new Set(versions.map((version) => version.name));
 	if (names.size !== versions.length) throw new Error('every version needs its own name');
@@ -288,6 +290,8 @@ const percent = (ratio: number | null | undefined): string => (ratio == null ? '
 
 export function summaryMarkdown(summary: PairedSummary): string {
 	const lines = [`# Paired run`, '', `${summary.cpu}, node ${summary.node}, V8 ${summary.v8}, ${summary.profile} builds.`, ''];
+	const references = summary.versions.filter((version) => version.commit !== undefined);
+	if (references.length) lines.push(...references.map((version) => `${version.name} is the master reference at ${version.commit}.`), '');
 	if (summary.mismatches.length || summary.moved.length) {
 		lines.push('## Not like for like', '');
 		for (const m of summary.mismatches) lines.push(`- ${m.version}: ${m.kind} ${m.grammar} gave other output than the base`);
