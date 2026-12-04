@@ -241,7 +241,7 @@ pub enum AnyNode {
     FormatSpecifier(FormatSpecifierNode),
     #[kind(kind::TYPE_CONVERSION)]
     TypeConversion(TypeConversionNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::AWAIT)]
     Await(AwaitNode),
@@ -2676,7 +2676,7 @@ impl ::sittir_core::render::Render for SuiteNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ParameterNodeRecord)]
 pub enum ParameterNode {
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::TYPED_PARAMETER)]
     TypedParameter(TypedParameterNode),
@@ -2817,7 +2817,7 @@ impl ::sittir_core::render::Render for ParameterNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = PatternNodeRecord)]
 pub enum PatternNode {
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::SUBSCRIPT)]
     Subscript(SubscriptNode),
@@ -2940,7 +2940,7 @@ pub enum ExpressionNode {
     BooleanOperator(BooleanOperatorNode),
     #[kind(kind::LAMBDA)]
     Lambda(LambdaNode),
-    #[kind(kind::AWAIT, kind::BINARY_OPERATOR, kind::IDENTIFIER, kind::STRING, kind::CONCATENATED_STRING, kind::INTEGER_HEX_LONG, kind::INTEGER_HEX_PLAIN, kind::INTEGER_OCTAL_LONG, kind::INTEGER_OCTAL_PLAIN, kind::INTEGER_BINARY_LONG, kind::INTEGER_BINARY_PLAIN, kind::INTEGER_LEGACY_OCTAL_LONG, kind::INTEGER_LEGACY_OCTAL_PLAIN, kind::INTEGER_DECIMAL_LONG, kind::INTEGER_DECIMAL_IMAGINARY, kind::INTEGER_DECIMAL_PLAIN, kind::FLOAT_POINT, kind::FLOAT_LEADING_POINT, kind::FLOAT_SCIENTIFIC, kind::TRUE, kind::FALSE, kind::NONE, kind::UNARY_OPERATOR, kind::ATTRIBUTE, kind::SUBSCRIPT, kind::CALL, kind::LIST, kind::LIST_COMPREHENSION, kind::DICTIONARY, kind::DICTIONARY_COMPREHENSION, kind::SET, kind::SET_COMPREHENSION, kind::TUPLE, kind::PARENTHESIZED_EXPRESSION, kind::GENERATOR_EXPRESSION, kind::ELLIPSIS, kind::LIST_SPLAT_PATTERN, kind::PRIMARY_EXPRESSION, kind::INTEGER, kind::FLOAT, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::AWAIT, kind::BINARY_OPERATOR, kind::IDENTIFIER, kind::STRING, kind::CONCATENATED_STRING, kind::INTEGER_HEX_LONG, kind::INTEGER_HEX_PLAIN, kind::INTEGER_OCTAL_LONG, kind::INTEGER_OCTAL_PLAIN, kind::INTEGER_BINARY_LONG, kind::INTEGER_BINARY_PLAIN, kind::INTEGER_LEGACY_OCTAL_LONG, kind::INTEGER_LEGACY_OCTAL_PLAIN, kind::INTEGER_DECIMAL_LONG, kind::INTEGER_DECIMAL_IMAGINARY, kind::INTEGER_DECIMAL_PLAIN, kind::FLOAT_POINT, kind::FLOAT_LEADING_POINT, kind::FLOAT_SCIENTIFIC, kind::TRUE, kind::FALSE, kind::NONE, kind::UNARY_OPERATOR, kind::ATTRIBUTE, kind::SUBSCRIPT, kind::CALL, kind::LIST, kind::LIST_COMPREHENSION, kind::DICTIONARY, kind::DICTIONARY_COMPREHENSION, kind::SET, kind::SET_COMPREHENSION, kind::TUPLE, kind::PARENTHESIZED_EXPRESSION, kind::GENERATOR_EXPRESSION, kind::ELLIPSIS, kind::LIST_SPLAT_PATTERN, kind::PRIMARY_EXPRESSION, kind::INTEGER, kind::FLOAT, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     PrimaryExpression(PrimaryExpressionNode),
     #[kind(kind::CONDITIONAL_EXPRESSION)]
     ConditionalExpression(ConditionalExpressionNode),
@@ -3067,7 +3067,7 @@ pub enum PrimaryExpressionNode {
     Await(AwaitNode),
     #[kind(kind::BINARY_OPERATOR)]
     BinaryOperator(BinaryOperatorNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::STRING)]
     String(StringNode),
@@ -4890,7 +4890,7 @@ pub enum ExpressionStatementContentNodeSlot {
     Await(AwaitNode),
     #[kind(kind::BINARY_OPERATOR)]
     BinaryOperator(BinaryOperatorNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::STRING)]
     String(StringNode),
@@ -5464,7 +5464,7 @@ pub enum ReturnStatementExpressionsNodeSlot {
     Await(AwaitNode),
     #[kind(kind::BINARY_OPERATOR)]
     BinaryOperator(BinaryOperatorNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::STRING)]
     String(StringNode),
@@ -6136,7 +6136,7 @@ impl ::sittir_core::render::Render for CaseClausePatternNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ForStatementLeftNodeSlotRecord)]
 pub enum ForStatementLeftNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::SUBSCRIPT)]
     Subscript(SubscriptNode),
@@ -6278,7 +6278,7 @@ impl ::sittir_core::render::Render for ForStatementLeftNodeSlotRecord<'_> {
 pub enum ExecStatementCodeNodeSlot {
     #[kind(kind::STRING)]
     String(StringNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[node(verbatim)]
     Verbatim(VerbatimNode),
@@ -7241,7 +7241,7 @@ impl ::sittir_core::render::Render for ComplexPatternOperatorNodeSlot {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = DefaultParameterNameNodeSlotRecord)]
 pub enum DefaultParameterNameNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::TUPLE_PATTERN)]
     TuplePattern(TuplePatternNode),
@@ -7331,7 +7331,7 @@ impl ::sittir_core::render::Render for DefaultParameterNameNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ListSplatPatternPatternNodeSlotRecord)]
 pub enum ListSplatPatternPatternNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::SUBSCRIPT)]
     Subscript(SubscriptNode),
@@ -7629,7 +7629,7 @@ pub enum LambdaWithinForInClauseBodyNodeSlot {
     Await(AwaitNode),
     #[kind(kind::BINARY_OPERATOR)]
     BinaryOperator(BinaryOperatorNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::STRING)]
     String(StringNode),
@@ -8250,7 +8250,7 @@ pub enum AugmentedAssignmentRightNodeSlot {
     Await(AwaitNode),
     #[kind(kind::BINARY_OPERATOR)]
     BinaryOperator(BinaryOperatorNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::STRING)]
     String(StringNode),
@@ -8796,7 +8796,7 @@ pub enum YieldContentNodeSlot {
     Await(AwaitNode),
     #[kind(kind::BINARY_OPERATOR)]
     BinaryOperator(BinaryOperatorNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::STRING)]
     String(StringNode),
@@ -9396,7 +9396,7 @@ impl ::sittir_core::render::Render for CallArgumentsNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TypedParameterNameNodeSlotRecord)]
 pub enum TypedParameterNameNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::LIST_SPLAT_PATTERN)]
     ListSplatPattern(ListSplatPatternNode),
@@ -9508,7 +9508,7 @@ pub enum TypeContentNodeSlot {
     Await(AwaitNode),
     #[kind(kind::BINARY_OPERATOR)]
     BinaryOperator(BinaryOperatorNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::STRING)]
     String(StringNode),
@@ -10060,7 +10060,7 @@ impl ::sittir_core::render::Render for TypeContentNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = SplatTypeTypeNodeSlotRecord)]
 pub enum SplatTypeTypeNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_TYPE)]
     GenericType(GenericTypeNode),
@@ -10162,7 +10162,7 @@ pub enum ParenthesizedExpressionExpressionNodeSlot {
     Await(AwaitNode),
     #[kind(kind::BINARY_OPERATOR)]
     BinaryOperator(BinaryOperatorNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::STRING)]
     String(StringNode),
@@ -10686,7 +10686,7 @@ pub enum CollectionElementsItemNodeSlot {
     Await(AwaitNode),
     #[kind(kind::BINARY_OPERATOR)]
     BinaryOperator(BinaryOperatorNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::STRING)]
     String(StringNode),
@@ -11612,7 +11612,7 @@ pub enum ArgumentListElementsItemNodeSlot {
     Await(AwaitNode),
     #[kind(kind::BINARY_OPERATOR)]
     BinaryOperator(BinaryOperatorNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::STRING)]
     String(StringNode),
@@ -12256,7 +12256,7 @@ pub enum SubscriptsElementsNodeSlot {
     Await(AwaitNode),
     #[kind(kind::BINARY_OPERATOR)]
     BinaryOperator(BinaryOperatorNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::STRING)]
     String(StringNode),
@@ -13008,7 +13008,7 @@ impl ::sittir_core::render::Render for ExceptClauseExceptionContentNodeSlotRecor
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = SplatPatternListPatternNodeSlotRecord)]
 pub enum SplatPatternListPatternNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::UNDERSCORE)]
     Underscore,
@@ -13110,7 +13110,7 @@ pub enum AssignmentEqValueNodeSlot {
     Await(AwaitNode),
     #[kind(kind::BINARY_OPERATOR)]
     BinaryOperator(BinaryOperatorNode),
-    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::MATCH_KEYWORD))]
+    #[kind(kind::IDENTIFIER, folded(kind::__INIT_U_KEYWORD), folded(kind::PRINT_KEYWORD), folded(kind::EXEC_KEYWORD), folded(kind::ASYNC_KEYWORD), folded(kind::AWAIT_KEYWORD), folded(kind::TYPE_KEYWORD), folded(kind::MATCH_KEYWORD))]
     Identifier(IdentifierNode),
     #[kind(kind::STRING)]
     String(StringNode),
@@ -22802,7 +22802,7 @@ fn prepare_type_conversion<N: TypeConversionPrepare + ?Sized>(node: &mut N, over
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IDENTIFIER, folded = [kind::__INIT_U_KEYWORD, kind::TYPE_KEYWORD, kind::PRINT_KEYWORD, kind::EXEC_KEYWORD, kind::ASYNC_KEYWORD, kind::AWAIT_KEYWORD, kind::MATCH_KEYWORD], text, words = 2, built_words = 2, fields = IdentifierFields, prepare = IdentifierPrepare, view = IdentifierNodeRecord, prepare_fn = prepare_identifier)]
+#[node(kind = kind::IDENTIFIER, folded = [kind::__INIT_U_KEYWORD, kind::PRINT_KEYWORD, kind::EXEC_KEYWORD, kind::ASYNC_KEYWORD, kind::AWAIT_KEYWORD, kind::TYPE_KEYWORD, kind::MATCH_KEYWORD], text, words = 2, built_words = 2, fields = IdentifierFields, prepare = IdentifierPrepare, view = IdentifierNodeRecord, prepare_fn = prepare_identifier)]
 pub struct IdentifierNode {
     #[wire(key = "$_layout")]
     #[layout]

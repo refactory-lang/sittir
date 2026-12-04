@@ -21,6 +21,7 @@ export interface NodeModelValue {
 	readonly value?: string;
 	readonly name?: string;
 	readonly parseKind?: string;
+	readonly relaxedKeywords?: readonly string[];
 	readonly seat?: {
 		readonly kind: string;
 		readonly shape: string;
@@ -119,6 +120,14 @@ const seatShapesOf = (slot: NodeModelSlot): { readonly flattens?: readonly strin
 	return { ...(flattens.length === 0 ? {} : { flattens }), ...(tuples.length === 0 ? {} : { tuples }) };
 };
 
+const relaxedOf = (slot: NodeModelSlot): { readonly relaxedKeywords?: Readonly<Record<string, readonly string[]>> } => {
+	const byWord = (slot.values ?? []).flatMap((value) => {
+		const word = value.parseKind ?? value.name;
+		return word === undefined || value.relaxedKeywords === undefined ? [] : [[word, value.relaxedKeywords] as const];
+	});
+	return byWord.length === 0 ? {} : { relaxedKeywords: Object.fromEntries(byWord) };
+};
+
 function unprecedented(rule: Rule<'evaluate'>): Rule<'evaluate'> {
 	switch (rule.type) {
 		case 'PREC':
@@ -188,6 +197,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				storage: s.storage ?? 'verbatim',
 				kinds: slotKindsOf(s),
 				terminals: (s.values ?? []).flatMap((v) => (v.kind === 'terminal' && v.value !== undefined ? [v.value] : [])),
+				...relaxedOf(s),
 				...((s.values ?? []).length > 0 && s.values!.every((v) => v.kind === 'terminal' && v.value !== undefined) ? { fixedTokens: true as const } : {}),
 				...(s.registered === true ? { registered: true as const } : {}),
 				...(s.valueSource === true ? { valueSource: true as const } : {}),

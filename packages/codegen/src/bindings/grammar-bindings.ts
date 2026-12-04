@@ -21,7 +21,7 @@ import type { EvaluatedGrammar, RawGrammar } from '../compiler/types.ts';
 import { isEnrichGroupLiftSymbol } from '../dsl/transform/transform-path.ts';
 import { groupLiftNames, isGroupLiftReference, isVisibleGroupAlias } from '../dsl/rule-metadata.ts';
 import { type BindingFacts, type LiteralText, type SlotFact, type ModelSlot, type RefinedClaim, type SlotModel, WILDCARD, isNamedSlot, literalClaimOf } from './facts.ts';
-import { type GrammarRoutes, type SlotRoute, formsOf, namesEvery, slotTargets, readsByKind } from './routes.ts';
+import { type GrammarRoutes, type SlotRoute, formsOf, modelNode, namesEvery, slotTargets, readsByKind } from './routes.ts';
 import { boundKindName } from './names.ts';
 import { boundNameCollisions } from './vocabulary.ts';
 import { deriveLeads } from './leads.ts';
@@ -76,23 +76,10 @@ export interface GrammarBindingsInput {
 
 export const slotFieldName = (slot: string): string => slot.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
 
-function relaxedTexts(rules: Readonly<Record<string, unknown>>, rule: unknown, display: string, entered: Set<string>, out: Set<string>): Set<string> {
-	if (Array.isArray(rule)) for (const r of rule) relaxedTexts(rules, r, display, entered, out);
-	if (!isRecord(rule)) return out;
-	if (rule.type === 'ALIAS' && rule.named === true && rule.value === display && isRecord(rule.content) && rule.content.type === 'STRING' && typeof rule.content.value === 'string') return out.add(rule.content.value);
-	if (rule.type === 'SYMBOL' && typeof rule.name === 'string') {
-		if (isParserHiddenName(rule.name) && !entered.has(rule.name)) relaxedTexts(rules, rules[rule.name], display, entered.add(rule.name), out);
-		return out;
-	}
-	for (const value of Object.values(rule)) relaxedTexts(rules, value, display, entered, out);
-	return out;
-}
-
-function relaxedFamilyOf(rules: Readonly<Record<string, unknown>>, kind: string, literal: LiteralText): ReadonlySet<string> {
+function relaxedFamilyOf(model: SlotModel, rules: Readonly<Record<string, unknown>>, kind: string, literal: LiteralText): ReadonlySet<string> {
 	const through = fieldThrough(rules, rules[kind], literal.field, new Set([kind])) ?? [];
-	const holder = rules[through[through.length - 1] ?? kind];
-	const contents = fieldRules(holder).filter((f) => f.name === literal.field).map((f) => f.content);
-	return relaxedTexts(rules, contents, literal.leaf, new Set(), new Set());
+	const slot = [through[through.length - 1] ?? kind, kind].flatMap((holder) => modelNode(model, holder)?.slots ?? []).find((held) => held.name === literal.field);
+	return new Set(slot?.relaxedKeywords?.[literal.leaf] ?? []);
 }
 
 function admitsDisplay(rules: Readonly<Record<string, unknown>>, rule: unknown, display: string, word: string, entered: Set<string>): boolean {
@@ -405,7 +392,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 		if (absent.length !== c.absent.length) return 'negated field is not a field of the split kind';
 		const steps = placedStepsOf(rules, stop, kind, within, shownRuleOf);
 		if (steps === 'several') return SEVERAL_FIELDS;
-		const family = relaxedFamilyOf(rules, kind, literal);
+		const family = relaxedFamilyOf(input.model, rules, kind, literal);
 		const relax = family.size === 0 || base.word === null ? [] : relaxSitesOf(input.layerRules as Readonly<Record<string, unknown>>, base.word, family, literal.texts);
 		return { kind, within, as, steps, literal: { ...literal, absent, relax } };
 	};

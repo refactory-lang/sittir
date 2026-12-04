@@ -56,6 +56,17 @@ describe('unaliasWordDisplays', () => {
 		expect(unalias(rule)).toEqual(choice(sym('identifier'), alias('identifier', sym('_kw'))));
 	});
 
+	it('keeps the reserved wrapper around a keyword arm it rewrites', () => {
+		const wrapped = (content: Shape): Shape => ({ type: 'RESERVED', context_name: 'properties', content });
+		const rule = wrapped(alias('property_name', str('type')));
+		expect(unalias(rule, { rule, other: alias('property_name', sym('identifier')) })).toEqual(wrapped(alias('identifier', str('type'))));
+	});
+
+	it('rewrites a display over a choice that is its only site to the word and the rest', () => {
+		const rule = alias('shorthand_name', choice(sym('identifier'), sym('_reserved_identifier')));
+		expect(unalias(rule)).toEqual(choice(sym('identifier'), alias('identifier', sym('_reserved_identifier'))));
+	});
+
 	it('is idempotent', () => {
 		const rule = choice(sym('identifier'), alias('property_name', sym('identifier')), alias('property_name', str('get')));
 		const once = unalias(rule);

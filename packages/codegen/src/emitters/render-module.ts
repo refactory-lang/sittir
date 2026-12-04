@@ -1,5 +1,5 @@
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
-import { relaxedKeywordIds, decidedKindOf, type DecidedKinds } from './kind-id-rust.ts';
+import { relaxedWordTokenIds, decidedKindOf, type DecidedKinds } from './kind-id-rust.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 import { ERROR_KIND_ID } from '@sittir/common/error-kind';
@@ -1452,7 +1452,7 @@ function foldsWithRelaxed(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
 ): ReadonlyMap<number, readonly number[]> {
-	const relaxed = [...new Set(relaxedKeywordIds(nodeMap, kindEntries))];
+	const relaxed = [...new Set(relaxedWordTokenIds(nodeMap, kindEntries))];
 	const word = nodeMap.word === null || nodeMap.word === undefined ? undefined : findKindEntry(kindEntries, nodeMap.word);
 	if (relaxed.length === 0 || word === undefined) return folds;
 	const merged = new Map(folds);

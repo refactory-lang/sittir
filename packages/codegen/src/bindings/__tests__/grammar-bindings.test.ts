@@ -82,6 +82,9 @@ const node = (kind: string, extra: Partial<ModelNode> = {}): ModelNode => ({
 	spells: [],
 	...extra
 });
+const RELAXING_MODEL: SlotModel = new Map([
+	['meth_plain', node('meth_plain', { slots: [{ name: 'name', propertyName: 'name', required: true, multiple: false, storage: 'verbatim', kinds: ['identifier'], terminals: [], relaxedKeywords: { identifier: ['get'] } }] })]
+]);
 const MODEL: SlotModel = new Map([
 	['let_item', node('let_item')],
 	['call', node('call')]
@@ -669,7 +672,7 @@ describe('deriveGrammarBindings', () => {
 				optional_one_m: { type: 'CHOICE', members: [{ type: 'CHOICE', members: [{ type: 'CHOICE', members: [symbol('identifier'), relaxed('identifier', 'get')] }, { type: 'BLANK' }] }, symbol('string_m')] },
 				optional_many_m: { type: 'CHOICE', members: [{ type: 'CHOICE', members: [relaxed('identifier', 'get'), symbol('string_m'), { type: 'BLANK' }] }, symbol('identifier')] }
 			};
-			const { bindings, diagnostics } = bind({ file: FILE, facts: { ...FACTS, claims: [literalClaim('meth_plain', ['member_m'], 'identifier', 'constructor')], slots: [] }, base: { ...grammar, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model: NO_MODEL } as never);
+			const { bindings, diagnostics } = bind({ file: FILE, facts: { ...FACTS, claims: [literalClaim('meth_plain', ['member_m'], 'identifier', 'constructor')], slots: [] }, base: { ...grammar, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model: RELAXING_MODEL } as never);
 			expect(diagnostics).toEqual([]);
 			expect(bindings.splits.map((split) => split.literal?.relax)).toEqual([
 				[
@@ -697,7 +700,7 @@ describe('deriveGrammarBindings', () => {
 				_maybe: optional,
 				expr_m: { type: 'CHOICE', members: [symbol('_maybe'), relaxed('identifier', 'get')] }
 			};
-			const { bindings, diagnostics } = bind({ file: FILE, facts: { ...FACTS, claims: [literalClaim('meth_plain', ['member_m'], 'identifier', 'constructor')], slots: [] }, base: { ...grammar, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model: NO_MODEL } as never);
+			const { bindings, diagnostics } = bind({ file: FILE, facts: { ...FACTS, claims: [literalClaim('meth_plain', ['member_m'], 'identifier', 'constructor')], slots: [] }, base: { ...grammar, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model: RELAXING_MODEL } as never);
 			expect(diagnostics).toEqual([]);
 			expect(bindings.splits.map((split) => split.literal?.relax)).toEqual([
 				[

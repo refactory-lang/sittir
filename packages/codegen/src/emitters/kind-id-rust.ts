@@ -8,6 +8,7 @@ import { depthMembersOf } from '../compiler/model/layout-kinds.ts';
 import { layoutMemberKindIds, elementWrapperKindIds, listKindIds, rootKindIds, unitKindIds } from './wrap.ts';
 import { innerRegions, namedExtras } from '../compiler/model/trivia.ts';
 import { displayClaimedIds } from './node-projection.ts';
+import { relaxedWordTexts } from '../compiler/model/reserved-wordsets.ts';
 
 export interface EmitKindIdRustConfig {
 	grammar: string;
@@ -54,25 +55,11 @@ export function kindBitsOf(constants: readonly KindConstant[]): number {
 	return bits;
 }
 
-export function relaxedKeywordIds(nodeMap: NodeMap, entries: readonly KindEnumEntry[]): number[] {
-	const fixed = nodeMap.word === null || nodeMap.word === undefined ? [] : (nodeMap.fixedNameLiterals?.[nodeMap.word] ?? []);
-	return [...new Set([...(nodeMap.relaxedLiterals ?? []), ...fixed])].flatMap((literal) => {
-		const entry = findKindEntryForLiteral(entries, literal);
+export function relaxedWordTokenIds(nodeMap: NodeMap, entries: readonly KindEnumEntry[]): number[] {
+	return relaxedWordTexts(nodeMap).flatMap((text) => {
+		const entry = findKindEntryForLiteral(entries, text);
 		return entry === undefined ? [] : [entry.id];
 	});
-}
-
-export interface RelaxationTable {
-	/** The word rule's own display id and the keyword tokens aliased to it. */
-	readonly word?: { readonly display: number; readonly tokens: readonly number[] };
-}
-
-export function relaxationTable(nodeMap: NodeMap, entries: readonly KindEnumEntry[]): RelaxationTable {
-	const wordId = nodeMap.word === null || nodeMap.word === undefined ? undefined : findEntryForKindName(entries, nodeMap.word)?.id;
-	const tokens = relaxedKeywordIds(nodeMap, entries);
-	return {
-		...(wordId === undefined || tokens.length === 0 ? {} : { word: { display: wordId, tokens } })
-	};
 }
 
 export interface DecidedKindCtx {
@@ -92,8 +79,9 @@ function ascending(ids: Iterable<number>): number[] {
 export function decidedKindOf(nodeMap: NodeMap, ctx: DecidedKindCtx): DecidedKinds {
 	const claimed = ascending(displayClaimedIds(nodeMap));
 	const claims = new Set(claimed);
-	const { word } = relaxationTable(nodeMap, ctx.entries);
-	const relaxed = word === undefined || claims.has(word.display) || word.tokens.length === 0 ? [] : [{ display: word.display, tokens: ascending(word.tokens) }];
+	const word = nodeMap.word === null || nodeMap.word === undefined ? undefined : findEntryForKindName(ctx.entries, nodeMap.word)?.id;
+	const tokens = ascending(relaxedWordTokenIds(nodeMap, ctx.entries));
+	const relaxed = word === undefined || claims.has(word) || tokens.length === 0 ? [] : [{ display: word, tokens }];
 	return {
 		claimed,
 		relaxed,

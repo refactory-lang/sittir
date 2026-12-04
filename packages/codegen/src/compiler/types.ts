@@ -137,7 +137,6 @@ export interface RawGrammar {
 	readonly precedences: PrecedenceEntry[][];
 	readonly word: string | null;
 	readonly reserved?: ReservedWordsets;
-	readonly relaxedLiterals?: readonly string[];
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly references: SymbolRef[];
@@ -229,7 +228,6 @@ export interface LinkedGrammar {
 	readonly lineEndings: LineEndings;
 	readonly word: string | null;
 	readonly reserved?: ReservedWordsets;
-	readonly relaxedLiterals?: readonly string[];
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
@@ -258,7 +256,6 @@ export interface NormalizedGrammar {
 	readonly word: string | null;
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
-	readonly relaxedLiterals?: readonly string[];
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
@@ -298,7 +295,6 @@ export interface SimplifiedGrammar {
 	readonly word: string | null;
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
-	readonly relaxedLiterals?: readonly string[];
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
@@ -345,7 +341,6 @@ export interface NodeMap {
 	readonly word?: string | null;
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
-	readonly relaxedLiterals?: readonly string[];
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;

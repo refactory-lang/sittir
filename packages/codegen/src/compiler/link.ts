@@ -47,7 +47,7 @@ import {
 	isOptional,
 	isField
 } from '../types/rule.ts';
-import { normalizeEnumMembers, makeRuleMetadata } from '../dsl/rule-metadata.ts';
+import { GLOBAL_WORDSET, normalizeEnumMembers, makeRuleMetadata, reservedWordsetsOf } from '../dsl/rule-metadata.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { findEntryForKindName, findEntryForLiteralText, findEntryForPatternValue, isParserHiddenKind, isSurfaceHiddenKind, isAliasedHiddenStorage, isShownConcreteKind, modelKindOfEntry, findOwnKindEntry, seatedOf, type GeneratedIdTables, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type {
@@ -323,7 +323,6 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		word: raw.word,
 		wordMatcher: wordMatcherRegex,
 		reserved: raw.reserved,
-		relaxedLiterals: raw.relaxedLiterals,
 		fixedNameLiterals: raw.fixedNameLiterals,
 		fileTypes: raw.fileTypes,
 		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, variantOf: ownedVariants(variantChildren, references, linkCtx.copyBase) },
@@ -944,13 +943,33 @@ function spliceTextLeaves(raw: RawGrammar, ctx: KindCatalogCtx): RawGrammar {
 	return { ...raw, rules };
 }
 
+function withRelaxedKeywords(ref: Rule<'evaluate'>, sources: readonly Rule<'evaluate'>[]): Rule<'evaluate'> {
+	const texts = [...new Set(sources.flatMap((source) => (source.type === SYMBOL ? (source.relaxedKeywords ?? []) : [])))];
+	return texts.length === 0 ? ref : ({ ...ref, relaxedKeywords: texts } as Rule<'evaluate'>);
+}
+function stampWordRefs(rules: Record<string, Rule<'evaluate'>>, word: string | null): Record<string, Rule<'evaluate'>> {
+	if (word === null) return rules;
+	const under = (rule: Rule<'evaluate'>, wordsets: readonly string[]): Rule<'evaluate'> =>
+		rule.type === SYMBOL && rule.name === word && rule.literal === undefined && rule.reservedWordsets === undefined
+			? { ...rule, reservedWordsets: wordsets }
+			: rule;
+	const within = (rule: Rule<'evaluate'>, wordsets: readonly string[]): Rule<'evaluate'> =>
+		under(visibilityWalker.map(rule, (child) => under(child, wordsets)), wordsets);
+	const enclosing = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
+		const wordsets = reservedWordsetsOf(rule.metadata);
+		return wordsets === undefined ? rule : within(rule, wordsets);
+	};
+	return Object.fromEntries(
+		Object.entries(rules).map(([name, rule]) => [name, within(enclosing(visibilityWalker.map(rule, enclosing)), [GLOBAL_WORDSET])])
+	);
+}
 function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher: RegExp | undefined): RawGrammar {
 	const inlineCtx: InlineAtReferenceCtx = {
 		symbols: catalogSymbolSource({ ...symbolFactsOf(raw), kindEntries: ctx.kindEntries }),
 		inlineNames: new Set(raw.inline),
 		selfReferencing: new Map()
 	};
-	const relaxedLiterals = new Set<string>();
+	let relaxes = false;
 	const fixedNameLiterals = new Map<string, Set<string>>();
 	const fixedNames = fixedNamesOf(raw.rules);
 	const relaxedWord = (rule: Rule<'evaluate'>): Rule<'evaluate'> | undefined => {
@@ -962,8 +981,8 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 			fixedNameLiterals.set(rule.value, (fixedNameLiterals.get(rule.value) ?? new Set<string>()).add(literal));
 			return undefined;
 		}
-		relaxedLiterals.add(literal);
-		return { type: SYMBOL, name: raw.word, inline: false } as SymbolRule<'evaluate'>;
+		relaxes = true;
+		return { type: SYMBOL, name: raw.word, inline: false, relaxedKeywords: [literal], ...(rule.metadata === undefined ? {} : { metadata: rule.metadata }) } as SymbolRule<'evaluate'>;
 	};
 	const dedupeWordArms = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
 		if (rule.type !== CHOICE) return rule;
@@ -980,9 +999,10 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 		for (const [key, arms] of armsByKey) {
 			kept.set(key, arms.find((arm) => arm.annotations?.variant === raw.word) ?? arms.find((arm) => arm.annotations !== undefined) ?? arms[0]!);
 		}
-		const members = rule.members.filter((member) => {
+		const members = rule.members.flatMap((member) => {
 			const key = wordArmKey(member);
-			return key === undefined || kept.get(key) === member;
+			if (key === undefined) return [member];
+			return kept.get(key) === member ? [withRelaxedKeywords(member, armsByKey.get(key)!)] : [];
 		});
 		if (members.length === rule.members.length) return rule;
 		return members.length === 1 ? peelWrapper({ ...rule, members }) : { ...rule, members };
@@ -1012,7 +1032,7 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 		};
 	}
 	const fixed = fixedNameLiterals.size === 0 ? {} : { fixedNameLiterals: Object.fromEntries([...fixedNameLiterals].map(([display, literals]) => [display, [...literals]])) };
-	if (relaxedLiterals.size === 0 || raw.word === null) return { ...raw, ...fixed, rules };
+	if (!relaxes || raw.word === null) return { ...raw, ...fixed, rules: stampWordRefs(rules, raw.word) };
 	const isWordOnly = (name: string): boolean => {
 		const body = rules[name];
 		return (
@@ -1023,17 +1043,20 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 		);
 	};
 	const dissolved = new Set(Object.keys(rules).filter(isWordOnly));
-	const toWord = (rule: Rule<'evaluate'>): Rule<'evaluate'> =>
-		rule.type === SYMBOL && dissolved.has(rule.name) ? { ...rule, name: raw.word!, inline: false } : rule;
+	const toWord = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
+		if (rule.type !== SYMBOL || !dissolved.has(rule.name)) return rule;
+		const body = rules[rule.name]!;
+		const metadata = rule.metadata ?? body.metadata;
+		return withRelaxedKeywords({ ...rule, name: raw.word!, inline: false, ...(metadata === undefined ? {} : { metadata }) }, [rule, body]);
+	};
 	const kept: Record<string, Rule<'evaluate'>> = {};
 	for (const [name, rule] of Object.entries(rules)) {
 		if (!dissolved.has(name)) kept[name] = dedupeWordArms(visibilityWalker.map(visibilityWalker.map(rule, toWord), dedupeWordArms));
 	}
 	return {
 		...raw,
-		rules: kept,
+		rules: stampWordRefs(kept, raw.word),
 		inline: raw.inline.filter((name) => !dissolved.has(name)),
-		relaxedLiterals: [...relaxedLiterals],
 		...fixed
 	};
 }

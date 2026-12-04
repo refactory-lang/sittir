@@ -13,7 +13,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, isHiddenPresenceMarker, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf } from '../compiler/model/node-map.ts';
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
-import { wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
+import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
 import {
 	interiorSlotGuards,
 	numberInputType,
@@ -335,7 +335,7 @@ function buildLeafReConsts(
 ): Map<string, string> {
 	const leafReConsts = new Map<string, string>();
 	const word = nodeMap.word ? nodeMap.nodes.get(nodeMap.word) : undefined;
-	const relaxed = new Set(nodeMap.relaxedLiterals ?? []);
+	const relaxed = new Set(relaxedKeywordsOf(nodeMap));
 	const reserved = reservedWordset(nodeMap.reserved, 'global', kindEntries).words.filter((text) => !relaxed.has(text));
 	const leafReserved = nodeMap.wordLeafReserved ?? [];
 	if (word?.rawFactoryName) {

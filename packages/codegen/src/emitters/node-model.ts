@@ -28,7 +28,6 @@ import { printRecordLines } from './record-lines.ts';
 import { resolveFieldStorageInfo, compareOrdinal } from './shared.ts';
 import { anchoredLeafRegexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { collectKindEntries } from './kind-discriminant.ts';
-import { relaxationTable, type RelaxationTable } from './kind-id-rust.ts';
 import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
 import { interiorOf } from './interior.ts';
 import { declaredDelimiterDefault } from './factories.ts';
@@ -55,6 +54,8 @@ interface SerializedValue {
 	readOnly?: true;
 	seat?: Seat;
 	default?: true;
+	relaxedKeywords?: readonly string[];
+	reservedWordsets?: readonly string[];
 }
 
 interface SerializedSlot {
@@ -173,7 +174,7 @@ export interface SerializedNodeModel {
 	fieldAliasMap: Readonly<Record<string, Readonly<Record<string, string>>>>;
 	displayUnions: Readonly<Record<string, readonly DisplayUnionMember[]>>;
 	spelledTrivia: SpelledTriviaTable | null;
-	relaxes: RelaxationTable | null;
+	fixedNameLiterals: Readonly<Record<string, readonly string[]>>;
 	nodes: SerializedNode[];
 }
 
@@ -234,7 +235,7 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 		fieldAliasMap: factoryData.fieldAliasMap,
 		displayUnions,
 		spelledTrivia: spelledTriviaTable(nodeMap) ?? null,
-		relaxes: relaxationTable(nodeMap, kindEntries),
+		fixedNameLiterals: nodeMap.fixedNameLiterals ?? {},
 		nodes
 	};
 }
@@ -434,6 +435,8 @@ function serializeValue(v: NodeOrTerminal, seat: Seat | undefined): SerializedVa
 		if (isUnresolvedRef(v.node)) out.unresolved = true;
 		if (seat !== undefined) out.seat = seat;
 		if (v.default === true) out.default = true;
+		if (v.relaxedKeywords !== undefined) out.relaxedKeywords = v.relaxedKeywords;
+		if (v.reservedWordsets !== undefined) out.reservedWordsets = v.reservedWordsets;
 		return out;
 	}
 	const out: SerializedValue = {

@@ -368,7 +368,6 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		word: normalized.word,
 		wordMatcher: normalized.wordMatcher,
 		reserved: normalized.reserved,
-		relaxedLiterals: normalized.relaxedLiterals,
 		fixedNameLiterals: normalized.fixedNameLiterals,
 		fileTypes: normalized.fileTypes,
 		provenance: normalized.provenance,

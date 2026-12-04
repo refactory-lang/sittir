@@ -8256,7 +8256,35 @@
               "kinds": [
                 "identifier"
               ],
-              "terminals": []
+              "terminals": [],
+              "relaxedKeywords": {
+                "identifier": [
+                  "declare",
+                  "namespace",
+                  "type",
+                  "public",
+                  "private",
+                  "protected",
+                  "override",
+                  "readonly",
+                  "module",
+                  "any",
+                  "number",
+                  "boolean",
+                  "string",
+                  "symbol",
+                  "export",
+                  "object",
+                  "new",
+                  "get",
+                  "set",
+                  "async",
+                  "await",
+                  "static",
+                  "let",
+                  "constructor"
+                ]
+              }
             },
             "list": false
           }

@@ -244,6 +244,8 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> {
 	readonly tokenized?: boolean;
 	readonly copyOf?: string;
 	readonly final?: true;
+	readonly relaxedKeywords?: readonly string[];
+	readonly reservedWordsets?: readonly string[];
 }
 
 export type NodeOrTerminal = NodeRef;
@@ -864,6 +866,7 @@ export function deriveValuesForRule(
 						parseKindId: parseKindIdOf(rule),
 						...armFacts,
 						...(rule.copyOf === undefined ? {} : { copyOf: rule.copyOf }),
+						...wordFactsOf(rule),
 						multiplicity
 					}
 				];
@@ -879,6 +882,7 @@ export function deriveValuesForRule(
 					parseKindId: rule.aliasedToId ?? parseEntry?.parseId ?? parseEntry?.id,
 					...armFacts,
 					...(rule.copyOf === undefined ? {} : { copyOf: rule.copyOf }),
+					...wordFactsOf(rule),
 					multiplicity
 				}
 			];
@@ -993,8 +997,15 @@ export function deriveValuesForRule(
 	}
 }
 
+function wordFactsOf(rule: SymbolRule<'normalize'>): Pick<NodeRef, 'relaxedKeywords' | 'reservedWordsets'> {
+	return {
+		...(rule.relaxedKeywords === undefined ? {} : { relaxedKeywords: rule.relaxedKeywords }),
+		...(rule.reservedWordsets === undefined ? {} : { reservedWordsets: rule.reservedWordsets })
+	};
+}
+
 export function dedupeValues(values: NodeOrTerminal[]): NodeOrTerminal[] {
-	const seen = new Set<string>();
+	const seen = new Map<string, number>();
 	const result: NodeOrTerminal[] = [];
 	for (const v of values) {
 		const parseKind = v.parseKind?.name ?? '';
@@ -1002,9 +1013,16 @@ export function dedupeValues(values: NodeOrTerminal[]): NodeOrTerminal[] {
 		const key = isNodeRef(v)
 			? `node-ref:${nodeName ?? '?'}:${parseKind}:${v.multiplicity}:${v.parseName ?? ''}`
 			: `terminal:${v.value ?? ''}:${parseKind}:${v.multiplicity}:${v.parseName ?? ''}`;
-		if (!seen.has(key)) {
-			seen.add(key);
+		const at = seen.get(key);
+		if (at === undefined) {
+			seen.set(key, result.length);
 			result.push(v);
+		} else result[at] = withUnitedWordFacts(result[at]!);
+		function withUnitedWordFacts(held: NodeOrTerminal): NodeOrTerminal {
+			if (v.relaxedKeywords === undefined && v.reservedWordsets === undefined) return held;
+			const relaxed = new Set([...(held.relaxedKeywords ?? []), ...(v.relaxedKeywords ?? [])]);
+			const wordsets = new Set([...(held.reservedWordsets ?? []), ...(v.reservedWordsets ?? [])]);
+			return { ...held, ...(relaxed.size === 0 ? {} : { relaxedKeywords: [...relaxed] }), ...(wordsets.size === 0 ? {} : { reservedWordsets: [...wordsets] }) };
 		}
 	}
 	return result;

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { link } from '../link.ts';
+import { canonicalRuleTree } from '../canonical-rules.ts';
 import type { Rule } from '../../types/rule.ts';
 import type { RawGrammar } from '../types.ts';
 import type { GeneratedIdEntry, GeneratedIdTables } from '../../dsl/symbol-table.ts';
@@ -54,6 +55,28 @@ describe('link fixed names of the word', () => {
 			{ generatedIdTables: { ...idTables, kindIds: { ...idTables.kindIds, '(': anonEntry(9, '('), identifier: aliasEntry(10, 'identifier') } } }
 		);
 		expect(linked.fixedNameLiterals).toEqual({ identifier: ['for'] });
-		expect(linked.relaxedLiterals ?? []).not.toContain('for');
+		expect(JSON.stringify(linked.rules)).not.toContain('relaxedKeywords');
+	});
+});
+
+describe('link word arms', () => {
+	it('collapses the word and its relaxed keywords into one reference that holds them and the site\'s reserved wordset', () => {
+		const arms = { type: 'CHOICE', members: [sym('identifier'), alias('identifier', str('for')), alias('identifier', str('while'))] };
+		const site = canonicalRuleTree({ type: 'RESERVED', context_name: 'properties', content: arms } as never);
+		const linked = link(
+			makeRaw(
+				{
+					member: { type: 'SEQ', members: [{ type: 'FIELD', name: 'name', content: site }, str('('), sym('plain')] } as Rule<'evaluate'>,
+					plain: { type: 'SEQ', members: [{ type: 'FIELD', name: 'name', content: sym('identifier') }, str('(')] } as Rule<'evaluate'>,
+					identifier: { type: 'PATTERN', value: '[a-z]+' } as Rule<'evaluate'>
+				},
+				{ word: 'identifier', reserved: { global: [str('for')], properties: [] } as never }
+			),
+			{ generatedIdTables: { ...idTables, kindIds: { ...idTables.kindIds, '(': anonEntry(9, '('), identifier: aliasEntry(10, 'identifier') } } }
+		);
+		const fieldContent = (kind: string): unknown => (linked.rules[kind] as unknown as { members: { content: unknown }[] }).members[0]!.content;
+		expect(fieldContent('member')).toMatchObject({ type: 'SYMBOL', name: 'identifier', relaxedKeywords: ['for', 'while'], reservedWordsets: ['properties'] });
+		expect(fieldContent('plain')).toMatchObject({ type: 'SYMBOL', name: 'identifier', reservedWordsets: ['global'] });
+		expect(fieldContent('plain')).not.toHaveProperty('relaxedKeywords');
 	});
 });

@@ -548,8 +548,8 @@ export interface LoadedNodeModel {
 	readonly delimiterTokens: ReadonlySet<string>;
 	readonly delimiterFacets: Record<string, Readonly<Record<string, DelimiterFacet>>>;
 	readonly flagTokens: Record<string, FlagTokens>;
-	/** Whether a node with these grammar and display ids is a relaxed keyword: the model's table read as the generated reader reads it. */
-	readonly relaxes: (grammar: number, display: number) => boolean;
+	/** Whether a node is a relaxed keyword or a fixed name of the word, which reads as its display kind. */
+	readonly relaxes: (node: { readonly type: string; readonly text: string }) => boolean;
 }
 
 export interface FlagTokens {
@@ -563,25 +563,38 @@ export interface ModelFullForm {
 }
 
 interface RelaxationFacts {
-	readonly word?: { readonly display: number; readonly tokens: readonly number[] };
+	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
+	readonly nodes: readonly {
+		readonly slots?: readonly { readonly values?: readonly { readonly name?: string; readonly parseKind?: string; readonly relaxedKeywords?: readonly string[] }[] }[];
+	}[];
 }
 
 /**
- * Whether a node with these grammar and display ids reads as its display id:
- * a relaxed keyword of the word rule (`decided_kind` in kind_ids.rs).
+ * Whether a node reads as its display kind because it is a relaxed keyword or
+ * a fixed name of the word: the union `decided_kind` in kind_ids.rs takes,
+ * read from the node model's word values and its fixed names.
  */
-export function relaxesOf(table: RelaxationFacts | null | undefined): (grammar: number, display: number) => boolean {
-	return (grammar, display) =>
-		table !== undefined &&
-		table !== null &&
-		table.word?.display === display &&
-		table.word.tokens.includes(grammar);
+export function relaxesOf(model: RelaxationFacts): (node: { readonly type: string; readonly text: string }) => boolean {
+	const byWord = new Map<string, Set<string>>();
+	const add = (word: string, texts: readonly string[]): void => {
+		const held = byWord.get(word) ?? new Set<string>();
+		for (const text of texts) held.add(text);
+		byWord.set(word, held);
+	};
+	for (const [word, texts] of Object.entries(model.fixedNameLiterals ?? {})) add(word, texts);
+	for (const node of model.nodes) {
+		for (const value of (node.slots ?? []).flatMap((slot) => slot.values ?? [])) {
+			const word = value.parseKind ?? value.name;
+			if (word !== undefined && value.relaxedKeywords !== undefined) add(word, value.relaxedKeywords);
+		}
+	}
+	return (node) => byWord.get(node.type)?.has(node.text) ?? false;
 }
 
 interface ParsedNodeModel {
 	displayUnions?: DisplayFamilies;
 	root?: string | null;
-	relaxes?: RelaxationFacts | null;
+	fixedNameLiterals?: Record<string, readonly string[]>;
 	nodes?: ReadonlyArray<NodeModelEntry<ParsedModelNode>>;
 	fieldAliasMap?: Record<string, Record<string, string>>;
 	polymorphVariants?: PolymorphVariantMap;
@@ -897,7 +910,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		delimiterTokens,
 		delimiterFacets,
 		flagTokens,
-		relaxes: relaxesOf(model.relaxes)
+		relaxes: relaxesOf({ fixedNameLiterals: model.fixedNameLiterals, nodes })
 	};
 }
 
