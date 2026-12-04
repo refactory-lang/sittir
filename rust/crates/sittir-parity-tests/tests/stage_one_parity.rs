@@ -287,6 +287,27 @@ fn queries_list_units_in_render_body_order() {
     each_grammar!(check);
 }
 
+fn units_list_alike<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: &[&str]) {
+    for source in sources {
+        over_tree_and_records::<G, N>(grammar, options, source, |tree, records| {
+            aligned(&format!("{name} {source:?}"), &listed::<G, _>(tree, NodeIndex::ROOT, None), &listed::<G, _>(records, NodeIndex::ROOT, None));
+        });
+    }
+}
+
+#[test]
+fn a_query_lists_a_fixed_text_alias_unit_as_records_do() {
+    units_list_alike::<_, sittir_rust::render::AnyNode>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &["crate mod foo; use crate::a;\n", "pub(self) fn f() {}\n"]);
+    units_list_alike::<_, sittir_typescript::render::AnyNode>("typescript", sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &["class C { m(): this { return this; } }\n"]);
+}
+
+#[test]
+fn a_query_lists_a_folded_or_two_id_token_unit_as_records_do() {
+    units_list_alike::<_, sittir_rust::render::AnyNode>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &["fn f() { !a; m!(); }\n"]);
+    units_list_alike::<_, sittir_typescript::render::AnyNode>("typescript", sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &["`a`; \"b\";\n", "import.meta;\nfunction f(this: T) {}\n"]);
+    units_list_alike::<_, sittir_python::render::AnyNode>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults, &["from a import *\na * b\n"]);
+}
+
 #[test]
 fn a_named_fixed_token_leaves_query_results() {
     fn check<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) {

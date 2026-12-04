@@ -789,8 +789,11 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// (every one when `kinds` is empty) and that satisfy `plan`, and the
     /// path to resume after the last, when the walk stopped at `limit`. A
     /// node's stored id is the id its read stores: its unit id when the read
-    /// stores it as a unit (`EngineGrammar::unit_id`), which the walk yields
-    /// in place of the node, and otherwise its stamp. `resume` is the path of
+    /// stores it as a unit, which the walk yields in place of the node, and
+    /// otherwise its stamp. A unit its holder's read routes to a slot takes
+    /// that slot's id (`SlotUnit`); a flag's keyword, whose slot has none, and
+    /// any other node take `EngineGrammar::unit_id`.
+    /// `resume` is the path of
     /// child indices, from the node at `index`, of the last node an earlier
     /// batch visited; the walk continues after it. `depth` bounds the levels
     /// walked below it (every level when absent). An extra is trivia: the
@@ -844,15 +847,22 @@ pub trait Backing<G: EngineGrammar>: Sized {
             if !kid.named || kid.extra || surface.is_depth_member(kid.grammar) || !(held_unit || kid.error() || self.grammar().admits(kid.grammar, kid.display)) {
                 continue;
             }
-            let unit = if held_unit { Some(kid.grammar) } else { self.grammar().unit_id(nodes, &kid) };
             let holder = levels.len().checked_sub(2).map_or(start, |above| levels[above].0[levels[above].1]);
-            if let (false, Some(crate::read::Router::Children(route, ..))) = (held_unit, router(&holder)) {
-                let routed = route(&kid);
-                let written_by_holder = if unit.is_some() { matches!(routed, Ok(crate::read::Route::Layout | crate::read::Route::Separator { .. })) } else { !kid.error() && !matches!(routed, Ok(crate::read::Route::Slot { .. })) };
-                if written_by_holder {
-                    continue;
-                }
-            }
+            let unit = match (held_unit, router(&holder)) {
+                (true, _) => Some(kid.grammar),
+                (false, Some(crate::read::Router::Children(route, slot_unit, _))) => match route(&kid) {
+                    Ok(crate::read::Route::Slot { slot, .. }) => slot_unit(slot, nodes, &kid).or_else(|| self.grammar().unit_id(nodes, &kid)),
+                    routed => {
+                        let unit = self.grammar().unit_id(nodes, &kid);
+                        let written_by_holder = if unit.is_some() { matches!(routed, Ok(crate::read::Route::Layout | crate::read::Route::Separator { .. })) } else { !kid.error() };
+                        if written_by_holder {
+                            continue;
+                        }
+                        unit
+                    }
+                },
+                (false, _) => self.grammar().unit_id(nodes, &kid),
+            };
             if (kinds.is_empty() || kinds.contains(&unit.unwrap_or_else(|| ctx.stamped_kind(kid.grammar, kid.display)))) && plan.is_none_or(|plan| plan.holds(nodes, &kid, &query)) {
                 items.push(unit.map_or(Descendant::Node(kid), Descendant::Unit));
                 if crate::types::narrow(items.len()) >= limit {
