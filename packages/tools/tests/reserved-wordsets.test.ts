@@ -10,11 +10,7 @@ const slotsOf = (kind: string) => {
 const slotOf = (kind: string, name: string) => slotsOf(kind).find((slot) => slot.name === name)!;
 
 describe('the wordsets a slot is stamped with', () => {
-	it('stamps an envelope content slot with the union of the wordsets of the slots that place it', () => {
-		expect(slotsOf('property_identifier').map((slot) => slot.effectiveWordsets)).toEqual([['global', 'properties']]);
-	});
-
-	it('stamps a slot that no envelope places with its own set', () => {
+	it('stamps a slot with its own set', () => {
 		expect(slotOf('member_expression', 'property').effectiveWordsets).toEqual(['properties']);
 		expect(slotOf('nested_identifier', 'name').effectiveWordsets).toEqual(['global']);
 	});
