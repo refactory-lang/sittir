@@ -34,12 +34,16 @@ function readName(text: string): { $type: number; $text?: string } {
 }
 
 describe('the grammar reserved wordset', () => {
-	it.each(['class', 'import', 'yield'])('the identifier builder rejects %j', (word) => {
+	it.each(['class', 'import', 'yield', 'async', 'await'])('the identifier builder rejects %j', (word) => {
 		expect(() => py.build.identifier(word)).toThrow(`identifier: '${word}' is a reserved word`);
 	});
 
-	it.each(['async', 'await'])('the identifier builder admits %j, which the grammar reserves and also relaxes into identifier', (word) => {
-		expect(py.build.identifier(word).$text()).toBe(word);
+	it.each(['x = async', 'x = await', 'async(1)', 'await = 1', 'f(async=1)'])('parses %j with an error', (src) => {
+		expect(py.parse(src).$errors).not.toEqual([]);
+	});
+
+	it.each(['async def f():\n    await g()\n', 'async for x in y:\n    pass\n'])('keeps async and await as keywords: %j', (src) => {
+		expect(py.parse(src).$errors).toEqual([]);
 	});
 
 	it('the identifier builder admits a contextual keyword the grammar does not reserve', () => {

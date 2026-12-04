@@ -346,11 +346,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "expression",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "expression"
 		},
 		{
 			"kind": "seam",

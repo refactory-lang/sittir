@@ -48,13 +48,13 @@ describe('the words a slot refuses', () => {
 	);
 
 	it(
-		'refuse a word the leaf guard admits where the slot reaches no reference that relaxes it',
+		'need no list where the leaf guard already refuses every word a reference could relax',
 		async () => {
 			const { nodeMap, of } = await reservedBySlot('python');
-			expect(nodeMap.wordLeafReserved).not.toContain('async');
+			expect(nodeMap.wordLeafReserved).toContain('async');
+			expect(nodeMap.wordLeafReserved).toContain('await');
 			for (const path of ['function_definition.name', 'class_definition.name', 'attribute.property'] as const) {
-				expect(of(path), path).toContain('async');
-				expect(of(path), path).toContain('await');
+				expect(of(path), path).toBeUndefined();
 			}
 		},
 		FULL_PIPELINE_TIMEOUT

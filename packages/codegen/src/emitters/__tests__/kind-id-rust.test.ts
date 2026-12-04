@@ -22,17 +22,17 @@ describe('facts the wrap layer owns', () => {
 		'resolves relaxed literals by catalog precedence regardless of row order',
 		async () => {
 			const { nodeMap } = await emittedKindIds('python');
-			expect(relaxedKeywordsOf(nodeMap)).toContain('async');
-			const anonymous = { kind: 'async', member: 'Async', id: 22, literalText: 'async', anon: true };
+			expect(relaxedKeywordsOf(nodeMap)).toContain('print');
+			const anonymous = { kind: 'print', member: 'Print', id: 22, literalText: 'print', anon: true };
 			const literal = {
-				kind: 'async_literal',
-				member: 'AsyncLiteral',
+				kind: 'print_literal',
+				member: 'PrintLiteral',
 				id: 11,
-				literalText: 'async',
+				literalText: 'print',
 				literalRule: true
 			};
-			const terminal = { kind: 'async_token', member: 'AsyncToken', id: 5, literalText: 'async', terminal: true };
-			const other = { kind: 'async_branch', member: 'AsyncBranch', id: 1, literalText: 'async' };
+			const terminal = { kind: 'print_token', member: 'PrintToken', id: 5, literalText: 'print', terminal: true };
+			const other = { kind: 'print_branch', member: 'PrintBranch', id: 1, literalText: 'print' };
 			for (const entries of [
 				[literal, anonymous],
 				[anonymous, literal],
