@@ -4056,7 +4056,7 @@ declare module './identifier.ts' {
 		interface Label<
 			G extends GrammarMap,
 			K extends gate.Under<'identifier.label'> = 'identifier.label'
-		> extends labeledControlFlow.Identifier.Label<G, K> {}
+		> extends lifetimes.Identifier.Label<G, K> {}
 		interface Lifetime<
 			G extends GrammarMap,
 			K extends gate.Under<'identifier.lifetime'> = 'identifier.lifetime'
@@ -6560,7 +6560,7 @@ declare module './map.ts' {
 		readonly 'expression.yield.delegate': gate.In<G, features.Generators, V.Expression.Yield.Delegate<G>>;
 		readonly file: V.File<G>;
 		readonly identifier: V.Identifier<G>;
-		readonly 'identifier.label': gate.In<G, features.LabeledControlFlow, V.Identifier.Label<G>>;
+		readonly 'identifier.label': gate.In<G, features.Lifetimes, V.Identifier.Label<G>>;
 		readonly 'identifier.lifetime': gate.In<G, features.Lifetimes, V.Identifier.Lifetime<G>>;
 		readonly 'identifier.metavariable': gate.In<G, features.SyntacticMetaprogramming, V.Identifier.Metavariable<G>>;
 		readonly 'identifier.qualified': V.Identifier.Qualified<G>;
