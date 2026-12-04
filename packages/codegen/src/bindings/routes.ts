@@ -54,6 +54,7 @@ export interface ReadEntry {
 	readonly separated?: true;
 	readonly spelled?: true;
 	readonly decided?: true;
+	readonly splitClone?: string;
 	readonly empty?: true;
 }
 
@@ -1436,6 +1437,7 @@ interface ClaimRead {
 	readonly index: number;
 	readonly spelled: boolean;
 	readonly decided: boolean;
+	readonly splitClone: string | undefined;
 }
 
 type ClaimReads = ReadonlyMap<string, readonly ClaimRead[]>;
@@ -1458,10 +1460,13 @@ export function readsByKind(model: SlotModel, claims: readonly ClaimFact[], shor
 		if (owner === null) return;
 		const forms = owner === WILDCARD ? admittedKinds(model, claim).filter((kind) => !claimsOwn.has(`${kind} ${claim.vocab}`)) : claimFormsOf(model, owner, claim);
 		const literal = owner !== WILDCARD && literalClaimOf(claim) !== undefined;
+		const cloneNamed = (kind: string): string => boundKindName(claim.vocab, isParserHiddenName(kind), shortened);
+		const clone = literal && modelNode(model, cloneNamed(owner))?.splitFrom != null ? cloneNamed(owner) : undefined;
 		for (const form of forms.filter(parsedForm(model)))
 			for (const { kind, spelled } of readKinds(model, form, claim)) {
-				const decided = literal && modelNode(model, form)?.splitFrom != null && form === boundKindName(claim.vocab, isParserHiddenName(form), shortened);
-				const read = { form, claimed: owner === WILDCARD ? form : owner, vocab: claim.vocab, claim, index, spelled, decided };
+				const decided = literal && modelNode(model, form)?.splitFrom != null && form === cloneNamed(form);
+				const splitClone = decided || form === clone ? undefined : clone;
+				const read = { form, claimed: owner === WILDCARD ? form : owner, vocab: claim.vocab, claim, index, spelled, decided, splitClone };
 				(reads.get(kind) ?? reads.set(kind, []).get(kind))?.push(read);
 			}
 	});
@@ -1666,7 +1671,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 		if (!shownNameOnly(input.model, kind))
 			readEntries.set(
 				kind,
-				at.map(({ form, claimed, vocab, claim, index, spelled, decided }) => {
+				at.map(({ form, claimed, vocab, claim, index, spelled, decided, splitClone }) => {
 					const entry: ReadEntry = {
 						kind,
 						claimed,
@@ -1681,7 +1686,8 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 						slots: [],
 						...(separatedBy(input.model, kind, claim) ? { separated: true as const } : {}),
 						...(spelled ? { spelled: true as const } : {}),
-						...(decided ? { decided: true as const } : {})
+						...(decided ? { decided: true as const } : {}),
+						...(splitClone === undefined ? {} : { splitClone })
 					};
 					if (form !== claimed) inherited.add(entry);
 					if (form !== claimed && modelNode(input.model, form)?.splitFrom != null) cloned.add(entry);

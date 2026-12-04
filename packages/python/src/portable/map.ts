@@ -2963,7 +2963,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'declaration.type_parameter'>
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
 				| V.Read<PythonMap, 'declaration.type_parameter.variadic'>;
-			readonly $forms: V.Form<'parameters', 'doc'> | V.Form<'parameters'>;
+			readonly $forms: V.Form<'parameters'>;
 		};
 		readonly 'declaration.member.method': {
 			readonly decorators:

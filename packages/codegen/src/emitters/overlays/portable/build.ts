@@ -1376,6 +1376,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		}
 	}
 	for (const [path, arms] of byPath) {
+		const built = new Set(arms.map((arm) => arm.kind));
+		byPath.set(path, arms.filter(({ entry }) => entry.splitClone === undefined || !built.has(entry.splitClone)));
+	}
+	for (const [path, arms] of byPath) {
 		const pickable = arms.filter((arm) => !flagOnly.has(storageName(arm.kind)));
 		if (pickable.length > 0 && pickable.length < arms.length) byPath.set(path, pickable);
 	}

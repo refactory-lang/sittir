@@ -386,6 +386,8 @@ describe('resolveRoutes', () => {
 			['declaration.method', undefined]
 		]);
 		expect(routes.readEntries.get('meth')?.find((e) => e.vocab === 'declaration.constructor')?.decided).toBeUndefined();
+		expect(routes.readEntries.get('meth')?.find((e) => e.vocab === 'declaration.constructor')?.splitClone).toBe('constructor_declaration');
+		expect(routes.readEntries.get('constructor_declaration')?.map((e) => e.splitClone)).toEqual([undefined, undefined]);
 	});
 
 	it("gives a hidden copy its source's forms, and the source its hidden copy, without revisiting either", () => {

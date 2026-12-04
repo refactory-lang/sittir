@@ -2260,6 +2260,10 @@ The kind a capture's field holds where `form` spells that field as one fixed wor
 
 The text of a member the kind's own form spells: for a `kind` route marked `spelled` that is no flag, its kind's one text, else undefined. `slotsOf` makes such a route only for a fixed-text kind, so every one has a text. A read states it as the member's value and a build tests it, both from this one text: the build table's `{ spelled, value }` pick test (`emitters/overlays/portable/build.ts::portableBuildTable`) and the typed read's member (`emitters/overlays/portable/typed.ts`).
 
+### `packages/codegen/src/bindings/routes.ts::ReadEntry::splitClone`
+
+The split clone of the entry's literal claim (`facts.ts::literalClaimOf`), on an entry read on any other form. The clone is the kind the claim's path names (`names.ts::boundKindName`) when the model has it as a split (`ModelNode.splitFrom`). python's `((method_declaration name: (identifier) @_name) @declaration.member.constructor (#eq? @_name "__init__"))` claims `method_declaration`, an alias of `function_definition`, and its clone `constructor_declaration` is split from `function_definition`, so the claim's forms never reach the clone. The parser reads the claimed text only as the clone. So the entry keeps its read test, but it builds no arm on a path where the clone has one (`portableBuildTable`).
+
 ### `packages/codegen/src/bindings/vocabulary.ts::DeclaredAlias`
 
 An alias as the vocabulary reader finds it: a type alias in a namespace whose right side is a `V.`-qualified name, such as `type If<G> = V.Statement.If<G>`. `target` is that name as written, `.Any` included.

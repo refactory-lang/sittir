@@ -320,8 +320,13 @@ describe('the portable build table', () => {
 		expect(kinds.indexOf(typescript.kinds.NumberFloatPoint)).toBeLessThan(kinds.indexOf(typescript.kinds.NumberFloatScientific));
 	});
 
-	it("writes the text a claim's predicate fixes, and spells a templated slot from its holes", () => {
-		expect(armOf('python', 'declaration.member.constructor', python.kinds.MethodDeclaration).presets).toContainEqual({ steps: [{ key: 'name' }], text: '__init__', builder: 'identifier' });
+	it("builds python's constructor through its split clone alone, at the root: the alias the literal claim reads gives its arm way", () => {
+		const constructor = tables.python.table.paths['declaration.member.constructor']!;
+		expect(constructor.arms.map((arm) => arm.kind)).toEqual([python.kinds.ConstructorDeclaration]);
+		expect(constructor.root).toBe(true);
+	});
+
+	it('spells a templated slot from its holes', () => {
 		expect(armOf('python', 'declaration.member.method.special', python.kinds.MethodDeclaration).template).toEqual({ slot: 'name', pattern: '__${string}__', holes: ['stem'], match: '^__(?<stem>.*)__$' });
 	});
 

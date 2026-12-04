@@ -568,26 +568,6 @@
   {
     "scope": "grammar",
     "grammar": "python",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "block_class_declaration",
-    "slotName": "statements",
-    "message": "declaration.member.constructor: nothing picks among constructor_declaration, method_declaration in block_class_declaration's slot statements"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "decorated_definition_class_declaration",
-    "slotName": "definition",
-    "message": "declaration.member.constructor: nothing picks among constructor_declaration, method_declaration in decorated_definition_class_declaration's slot definition"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
     "code": "portable-emit-unplaced-path",
     "severity": "warning",
     "canProceed": true,
