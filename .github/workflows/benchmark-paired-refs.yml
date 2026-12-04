@@ -47,9 +47,9 @@ on:
         default: ''
       rounds:
         description: Rounds of the corpus, built-text, construction and long-list workers (run.py ROUNDS); the retained-memory and held-tree workers run three, or fewer when this is fewer
-        type: number
+        type: string
         required: false
-        default: 5
+        default: '5'
       arena-only:
         description: Measure every tree in arena storage alone, with no object-storage version; needs arena
         type: boolean
