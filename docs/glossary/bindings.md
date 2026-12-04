@@ -578,6 +578,10 @@ The choices where a relaxed literal's display joins: for each rule, each choice 
 
 Whether a rule can produce a node shown as `display`: a symbol of that name, a named alias to it over content that admits the word, or a choice with an arm that does. It reads through precedence, through an optional in either form (`optionalContentOf`), since an optional produces what its content does, and through hidden rules, each entered once.
 
+### `packages/codegen/src/bindings/grammar-bindings.ts::relaxedFamilyOf`
+
+The family of a literal split: the contextual keywords of the slot the claim names its kind by, read from the model (`ModelSlot::contextualKeywords`). A new contextual keyword has to stay a name wherever the whole family already is one, which is what `relaxSitesOf` looks for. A globally reserved word is not in the family: where one is admitted as a name (a property key), it never becomes a name elsewhere, so it says nothing about where the new keyword must stay one.
+
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 
 Where `bindings-inventory --write` writes a grammar's generated layer: `grammars.ts::BINDINGS_MODULE` in the grammar's package, beside its `grammar.sittir.ts`.
@@ -1980,6 +1984,10 @@ The separator token of the node's list, when the list has one.
 
 The trailing delimiter of the node's list: `mandatory`, `optional`, or `none`.
 
+### `packages/codegen/src/bindings/input.ts::NodeModelRecord::reservedWordsets`
+
+The serialized model's reserved wordsets (`SerializedNodeModel::reservedWordsets`); the bindings read the global one.
+
 ### `packages/codegen/src/bindings/routes.ts::ContainerUnwrap::slot`
 
 The slot a container unwraps through.
@@ -2167,6 +2175,10 @@ Whether the capture is tested by the container's read.
 ### `packages/codegen/src/bindings/facts.ts::ModelSlot::chain`
 
 The wrapper chain the hoist reads the slot through, stamped from `wrapperChainOfSlot` when the node model is written: the wrappers' stored kinds (`storage`), each wrapper's one slot (`slots`), and `list` when the hoist reads the slot as a list (`chainReadsAsList`). Absent when the hoist does not hoist the slot. A capture through a list container reads this stamp to take the hoist's route (`slotNamedThroughContainer`), so the bindings and the hoisted surface agree on which slots read through which wrappers.
+
+### `packages/codegen/src/bindings/facts.ts::ModelSlot::contextualKeywords`
+
+Per word kind the slot refers to, the keywords it relaxes that the grammar's global wordset does not reserve. `slotModelOf` takes both from the node model: the relaxed keywords on the slot's word references and the global wordset's words.
 
 ### `packages/codegen/src/bindings/routes.ts::readEntriesLookup`
 

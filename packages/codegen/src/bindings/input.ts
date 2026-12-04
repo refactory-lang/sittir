@@ -2,7 +2,7 @@ import type { PortableMountCall } from '@sittir/types';
 import { existsSync, readFileSync } from 'node:fs';
 import { slotKindsOf } from '../emitters/node-model-read.ts';
 import { boundNameAt, boundNameOf } from '../dsl/bind.ts';
-import { groupLiftNames } from '../dsl/rule-metadata.ts';
+import { GLOBAL_WORDSET, groupLiftNames } from '../dsl/rule-metadata.ts';
 import { isParserHiddenName } from '../dsl/rule-patterns.ts';
 import type { Rule } from '../types/rule.ts';
 import { CHOICE, REPEAT1, SEQ, STRING, SYMBOL, TOKEN } from '../types/rule-types.ts';
@@ -97,6 +97,7 @@ export function resolvedModelNodes<N extends { readonly kind: string; readonly m
 }
 
 export interface NodeModelRecord {
+	readonly reservedWordsets?: Readonly<Record<string, readonly string[]>>;
 	readonly nodes: readonly NodeModelEntry<NodeModelNode>[] | Readonly<Record<string, NodeModelEntry<NodeModelNode>>>;
 }
 
@@ -120,13 +121,14 @@ const seatShapesOf = (slot: NodeModelSlot): { readonly flattens?: readonly strin
 	return { ...(flattens.length === 0 ? {} : { flattens }), ...(tuples.length === 0 ? {} : { tuples }) };
 };
 
-const relaxedOf = (slot: NodeModelSlot): { readonly relaxedKeywords?: Readonly<Record<string, readonly string[]>> } => {
+function contextualKeywordsOf(slot: NodeModelSlot, reserved: ReadonlySet<string>): { readonly contextualKeywords?: Readonly<Record<string, readonly string[]>> } {
 	const byWord = (slot.values ?? []).flatMap((value) => {
 		const word = value.parseKind ?? value.name;
-		return word === undefined || value.relaxedKeywords === undefined ? [] : [[word, value.relaxedKeywords] as const];
+		const contextual = (value.relaxedKeywords ?? []).filter((text) => !reserved.has(text));
+		return word === undefined || contextual.length === 0 ? [] : [[word, contextual] as const];
 	});
-	return byWord.length === 0 ? {} : { relaxedKeywords: Object.fromEntries(byWord) };
-};
+	return byWord.length === 0 ? {} : { contextualKeywords: Object.fromEntries(byWord) };
+}
 
 function unprecedented(rule: Rule<'evaluate'>): Rule<'evaluate'> {
 	switch (rule.type) {
@@ -180,6 +182,7 @@ function spelledTokens(rules: Readonly<Record<string, Rule<'evaluate'>>>, supert
 
 export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGrammarFacts, 'rules' | 'supertypes'>): SlotModel {
 	const spells = spelledTokens(grammar.rules ?? {}, new Set(grammar.supertypes ?? []));
+	const reserved = new Set(record.reservedWordsets?.[GLOBAL_WORDSET] ?? []);
 	const out = new Map<string, ModelNode>();
 	for (const n of nodesOf(record)) {
 		out.set(n.kind, {
@@ -197,7 +200,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				storage: s.storage ?? 'verbatim',
 				kinds: slotKindsOf(s),
 				terminals: (s.values ?? []).flatMap((v) => (v.kind === 'terminal' && v.value !== undefined ? [v.value] : [])),
-				...relaxedOf(s),
+				...contextualKeywordsOf(s, reserved),
 				...((s.values ?? []).length > 0 && s.values!.every((v) => v.kind === 'terminal' && v.value !== undefined) ? { fixedTokens: true as const } : {}),
 				...(s.registered === true ? { registered: true as const } : {}),
 				...(s.valueSource === true ? { valueSource: true as const } : {}),

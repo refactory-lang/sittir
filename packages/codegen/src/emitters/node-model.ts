@@ -3,7 +3,7 @@ import { storageNodeOf } from '../compiler/model/node-map.ts';
 import { spelledTriviaTable, type SpelledTriviaTable } from '../compiler/model/trivia.ts';
 import { seatOf, type Seat } from '../compiler/model/sub-factories.ts';
 import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
-import { parsesUnderOwnName, type GeneratedIdTables, type KindEntryLike } from '../dsl/symbol-table.ts';
+import { parsesUnderOwnName, reservedWordset, type GeneratedIdTables, type KindEntryLike } from '../dsl/symbol-table.ts';
 import type { DisplayUnionMember, NodeMap } from '../compiler/types.ts';
 import type {
 	AssembledNode,
@@ -175,6 +175,7 @@ export interface SerializedNodeModel {
 	displayUnions: Readonly<Record<string, readonly DisplayUnionMember[]>>;
 	spelledTrivia: SpelledTriviaTable | null;
 	fixedNameLiterals: Readonly<Record<string, readonly string[]>>;
+	reservedWordsets: Readonly<Record<string, readonly string[]>>;
 	nodes: SerializedNode[];
 }
 
@@ -236,6 +237,7 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 		displayUnions,
 		spelledTrivia: spelledTriviaTable(nodeMap) ?? null,
 		fixedNameLiterals: nodeMap.fixedNameLiterals ?? {},
+		reservedWordsets: Object.fromEntries(Object.keys(nodeMap.reserved ?? {}).map((set) => [set, reservedWordset(nodeMap.reserved, set, kindEntries).words])),
 		nodes
 	};
 }

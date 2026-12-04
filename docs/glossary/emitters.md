@@ -14609,6 +14609,10 @@ The options the node-model emitter takes.
 
 The node model as the emitter serializes it.
 
+### `packages/codegen/src/emitters/node-model.ts::SerializedNodeModel::reservedWordsets`
+
+Each of the grammar's reserved wordsets as its literal words, read once through `reservedWordset`. Word references in the model name their wordsets; this is where a reader of the serialized model finds the words.
+
 ### `packages/codegen/src/emitters/render-module.ts::RenderModuleBundle`
 
 The bundle the render-module emitter produces.

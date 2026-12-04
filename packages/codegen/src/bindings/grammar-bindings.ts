@@ -79,7 +79,7 @@ export const slotFieldName = (slot: string): string => slot.replace(/[A-Z]/g, (c
 function relaxedFamilyOf(model: SlotModel, rules: Readonly<Record<string, unknown>>, kind: string, literal: LiteralText): ReadonlySet<string> {
 	const through = fieldThrough(rules, rules[kind], literal.field, new Set([kind])) ?? [];
 	const slot = [through[through.length - 1] ?? kind, kind].flatMap((holder) => modelNode(model, holder)?.slots ?? []).find((held) => held.name === literal.field);
-	return new Set(slot?.relaxedKeywords?.[literal.leaf] ?? []);
+	return new Set(slot?.contextualKeywords?.[literal.leaf] ?? []);
 }
 
 function admitsDisplay(rules: Readonly<Record<string, unknown>>, rule: unknown, display: string, word: string, entered: Set<string>): boolean {

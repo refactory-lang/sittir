@@ -124,6 +124,7 @@
 		]
 	},
 	"fixedNameLiterals": {},
+	"reservedWordsets": {},
 	"nodes": [
 		{"kind":"_blankline","modelType":"punctuation","typeName":"Blankline","builderPathAlternates":[["layout","blankline"]],"unit":true,"layout":true,"text":"\n\n","factoryShape":"constant"},
 		{"kind":"_block_comment_content","modelType":"pattern","typeName":"BlockCommentContent","irKey":"blockCommentContent","builderPath":["blockCommentContent"],"pattern":"[^]*","leafPattern":"/^(?:(?:[^]*))$/u","factoryShape":"text","shownAs":["doc_comment"]},

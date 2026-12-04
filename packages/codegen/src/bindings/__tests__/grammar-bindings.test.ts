@@ -15,6 +15,7 @@ import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
 import { lead, type Split } from '../../dsl/bind.ts';
 import { match } from '../../dsl/primitives/narrow.ts';
 import { BINDINGS_MODULE, layerPath } from '../../grammars.ts';
+import { slotModelOf } from '../input.ts';
 import {
 	type BindingFacts,
 	type ClaimFact,
@@ -83,7 +84,7 @@ const node = (kind: string, extra: Partial<ModelNode> = {}): ModelNode => ({
 	...extra
 });
 const RELAXING_MODEL: SlotModel = new Map([
-	['meth_plain', node('meth_plain', { slots: [{ name: 'name', propertyName: 'name', required: true, multiple: false, storage: 'verbatim', kinds: ['identifier'], terminals: [], relaxedKeywords: { identifier: ['get'] } }] })]
+	['meth_plain', node('meth_plain', { slots: [{ name: 'name', propertyName: 'name', required: true, multiple: false, storage: 'verbatim', kinds: ['identifier'], terminals: [], contextualKeywords: { identifier: ['get'] } }] })]
 ]);
 const MODEL: SlotModel = new Map([
 	['let_item', node('let_item')],
@@ -1224,5 +1225,14 @@ describe('a claim on a supertype owner', () => {
 		expect(report.fieldRenames).toEqual([]);
 		expect(bindings.patches).toEqual(new Map());
 		expect(report.realizedSlots).toEqual(['arm.pattern']);
+	});
+});
+
+describe('slotModelOf', () => {
+	it("holds a slot's contextual keywords: its relaxed words less the global reserved set", () => {
+		const value = { kind: 'node-ref', parseKind: 'identifier', relaxedKeywords: ['get', 'for'] };
+		const record = { reservedWordsets: { global: ['for'] }, nodes: [{ kind: 'meth_plain', modelType: 'branch', slots: [{ name: 'name', accessor: 'name', values: [value] }] }] };
+		const [slot] = slotModelOf(record as never, { rules: {}, supertypes: [] }).get('meth_plain')!.slots;
+		expect(slot!.contextualKeywords).toEqual({ identifier: ['get'] });
 	});
 });

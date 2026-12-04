@@ -8257,7 +8257,7 @@
                 "identifier"
               ],
               "terminals": [],
-              "relaxedKeywords": {
+              "contextualKeywords": {
                 "identifier": [
                   "declare",
                   "namespace",
@@ -8273,9 +8273,7 @@
                   "boolean",
                   "string",
                   "symbol",
-                  "export",
                   "object",
-                  "new",
                   "get",
                   "set",
                   "async",
