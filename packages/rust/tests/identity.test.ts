@@ -120,11 +120,11 @@ describe('a variant arm a query reached', () => {
 
 describe('an alias envelope and its content', () => {
 	it('returns cached content without decoding its cell again', () => {
-		const root = engine.parse('fn f() { a.b; }\n', { depth: 1 });
-		const access = root.$query().$descendants.ofType(engine.kinds.FieldExpression).at(0);
-		if (access === undefined || !engine.is.fieldExpression(access)) throw new Error('expected a field expression');
-		const envelope = access.property();
-		if (!engine.is.fieldIdentifier(envelope)) throw new Error('expected a field identifier');
+		const root = engine.parse('fn f() { |a| a; }\n', { depth: 1 });
+		const access = root.$query().$descendants.ofType(engine.kinds.ClosureExpression).at(0);
+		if (access === undefined || !engine.is.closureExpression(access)) throw new Error('expected a closure');
+		const envelope = access.parameters()[0];
+		if (envelope === undefined || !engine.is.closureParameter(envelope)) throw new Error('expected a closure parameter');
 		const content = envelope.content();
 		const words: unknown = Reflect.get(envelope, '$words');
 		if (!(words instanceof Uint32Array)) throw new Error('expected record words');
@@ -142,40 +142,36 @@ describe('an alias envelope and its content', () => {
 		}
 	});
 	it('are two objects, each the same through every route', () => {
-		const root = engine.parse('fn f() { a.b; }\n', { depth: 1 });
-		const access = root.$query().$descendants.ofType(engine.kinds.FieldExpression).at(0);
-		if (access === undefined || !engine.is.fieldExpression(access)) throw new Error('expected a field expression');
-		const envelope = access.property();
-		if (!engine.is.fieldIdentifier(envelope)) throw new Error('expected a field identifier');
+		const root = engine.parse('fn f() { |a| a; }\n', { depth: 1 });
+		const access = root.$query().$descendants.ofType(engine.kinds.ClosureExpression).at(0);
+		if (access === undefined || !engine.is.closureExpression(access)) throw new Error('expected a closure');
+		const envelope = access.parameters()[0];
+		if (envelope === undefined || !engine.is.closureParameter(envelope)) throw new Error('expected a closure parameter');
 		const content = envelope.content();
-		expect(access.property()).toBe(envelope);
+		expect(access.parameters()[0]).toBe(envelope);
 		expect(envelope.content()).toBe(content);
 		expect(content).not.toBe(envelope);
-		expect(Array.from(root.$query().$descendants).find((node) => engine.is.fieldIdentifier(node))?.$equals(envelope)).toBe(true);
+		expect(Array.from(root.$query().$descendants).find((node) => engine.is.closureParameter(node))?.$equals(envelope)).toBe(true);
 	});
 });
 
 describe('ofType at an alias envelope', () => {
-	const SOURCE_FIELDS = 'fn f() { a.b; c.d; }\n';
-	const accessed = (root: ReturnType<typeof engine.parse>) =>
-		root.$query().$descendants.ofType(engine.kinds.FieldExpression).map((access) => {
-			if (!engine.is.fieldExpression(access)) throw new Error('expected a field expression');
-			return access.property();
+	it('selects the envelopes by their alias kind, the objects the accessors return', () => {
+		const root = engine.parse('fn f() { |a| a; |c| c; }\n', { depth: 1 });
+		const parameters = [...root.$query().$descendants.ofType(engine.kinds.ClosureExpression)].map((closure) => {
+			if (!engine.is.closureExpression(closure)) throw new Error('expected a closure');
+			return closure.parameters()[0];
 		});
-
-	it('selects the envelopes by their display kind, the objects the accessors return', () => {
-		const root = engine.parse(SOURCE_FIELDS, { depth: 1 });
-		const fields = [...accessed(root)];
-		expect(fields.length).toBe(2);
-		expect([...root.$query().$descendants.ofType(engine.kinds.FieldIdentifier)].map((node, at) => node.$equals(fields[at]))).toEqual([true, true]);
-		const [first] = root.$query().$descendants.ofType(engine.kinds.FieldIdentifier);
-		expect(first?.$equals(fields[0])).toBe(true);
+		expect(parameters.length).toBe(2);
+		expect([...root.$query().$descendants.ofType(engine.kinds.ClosureParameter)].map((node, at) => node.$equals(parameters[at] as never))).toEqual([true, true]);
+		const [first] = root.$query().$descendants.ofType(engine.kinds.ClosureParameter);
+		expect(first?.$equals(parameters[0] as never)).toBe(true);
 	});
 
-	it('does not select an aliased node by its content kind', () => {
-		const root = engine.parse(SOURCE_FIELDS, { depth: 1 });
+	it('selects a field name by the identifier kind', () => {
+		const root = engine.parse('fn f() { a.b; c.d; }\n', { depth: 1 });
 		const identifiers = [...root.$query().$descendants.ofType(engine.kinds.Identifier)];
-		expect(identifiers.map((node) => (node as { $text(): string }).$text())).toEqual(['f', 'a', 'c']);
+		expect(identifiers.map((node) => (node as { $text(): string }).$text())).toEqual(['f', 'a', 'b', 'c', 'd']);
 		expect(identifiers.every((node) => (node as { readonly $type: number }).$type === engine.kinds.Identifier)).toBe(true);
 	});
 });
@@ -397,16 +393,16 @@ describe.each([
 	});
 
 	it('an alias envelope and its own content are not $equals', () => {
-		const root = rs.parse('fn f() { a.b; }\n', { depth: 1 });
-		const access = [...root.$query().$descendants.ofType(rs.kinds.FieldExpression)][0];
-		if (access === undefined || !rs.is.fieldExpression(access)) throw new Error('expected a field expression');
-		const envelope = access.property();
-		if (!rs.is.fieldIdentifier(envelope)) throw new Error('expected a field identifier');
+		const root = rs.parse('fn f() { |a| a; }\n', { depth: 1 });
+		const access = [...root.$query().$descendants.ofType(rs.kinds.ClosureExpression)][0];
+		if (access === undefined || !rs.is.closureExpression(access)) throw new Error('expected a closure');
+		const envelope = access.parameters()[0];
+		if (envelope === undefined || !rs.is.closureParameter(envelope)) throw new Error('expected a closure parameter');
 		const content = envelope.content();
 		expect(envelope.$equals(content)).toBe(false);
-		expect(content.$equals(envelope)).toBe(false);
-		const queried = [...root.$query().$descendants].find((node) => rs.is.fieldIdentifier(node));
-		expect(queried?.$equals(envelope)).toBe(true);
+		expect(asNode(content).$equals(envelope)).toBe(false);
+		const queried = [...root.$query().$descendants].find((node) => rs.is.closureParameter(node));
+		expect(asNode(queried).$equals(envelope)).toBe(true);
 	});
 
 	it('a $with draft of a parsed node is not $equals that node', () => {

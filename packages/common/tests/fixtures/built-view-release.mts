@@ -5,9 +5,8 @@
 // the statement's call is a node, its function leaf, what the call's `$with`
 // builds, and a side written on the call. Then a parsed name, with a comment of
 // its own, that only a built call names: its structure, whether it is still the
-// parsed node, whether it still snapshots, and the call's render. Then parsed
-// alias content only a built call names, while its envelope, which shares its
-// row, is kept: its kind and text, and the call's render.
+// parsed node, whether it still snapshots, and the call's render. Then a parsed
+// type name only a built call names: its kind and text, and the call's render.
 // A child process, because a collection can only be forced under `--expose-gc`.
 import { createEngine } from '../../src/index.ts';
 import { arenaRefOf } from '../../src/built-ref.ts';
@@ -50,8 +49,7 @@ const attempt = (f: () => unknown): string => String(attemptValue(f));
 const snapshotText = () => attempt(() => JSON.stringify(snapshotOf(block)));
 const before = snapshotText();
 const named = b.callExpression!({ function: (rs.parse('fn f /* kept */() {}\n').statements()[0] as unknown as { name(): unknown }).name() }) as Call;
-const envelope = (rs.parse('type A = Foo;\n').statements()[0] as unknown as { value(): { content(): unknown } }).value();
-const aliased = b.callExpression!({ function: envelope.content() }) as Call;
+const typed = b.callExpression!({ function: (rs.parse('type A = Foo;\n').statements()[0] as unknown as { value(): unknown }).value() }) as Call;
 await settle();
 const unchanged = snapshotText() === before;
 const call = block.statements()[0]!.content().expression();
@@ -72,11 +70,10 @@ console.log(
 		parsed: isParsedNode(named.function()),
 		snapshots: typeof (named.function() as { $snapshot?: unknown }).$snapshot === 'function',
 		namedRender: attempt(() => rs.render(named as never).toString()),
-		content: attemptValue(() => {
-			const content = aliased.function() as { readonly $type: number };
-			return { $type: content.$type, $text: nodeText(content) };
+		typeName: attemptValue(() => {
+			const name = typed.function() as { readonly $type: number };
+			return { $type: name.$type, $text: nodeText(name) };
 		}),
-		aliasedRender: attempt(() => rs.render(aliased as never).toString()),
-		envelope: isParsedNode(envelope)
+		typedRender: attempt(() => rs.render(typed as never).toString())
 	})
 );
