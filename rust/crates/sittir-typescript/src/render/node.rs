@@ -4947,6 +4947,9 @@ pub enum PrimaryTypeNode {
     TypeQuery(TypeQueryNode),
     #[kind(kind::INDEX_TYPE_QUERY)]
     IndexTypeQuery(IndexTypeQueryNode),
+    #[kind(display(kind::_THIS_TYPE))]
+    #[node(edged)]
+    This(::sittir_core::options::Edges),
     #[kind(kind::EXISTENTIAL_TYPE)]
     #[node(edged)]
     ExistentialType(::sittir_core::options::Edges),
@@ -4980,6 +4983,7 @@ impl ::sittir_core::prepare::Prepare for PrimaryTypeNode {
             PrimaryTypeNode::FlowMaybeType(t) => t.prepare(ctx),
             PrimaryTypeNode::TypeQuery(t) => t.prepare(ctx),
             PrimaryTypeNode::IndexTypeQuery(t) => t.prepare(ctx),
+            PrimaryTypeNode::This(_) => Ok(()),
             PrimaryTypeNode::ExistentialType(_) => Ok(()),
             PrimaryTypeNode::LiteralType(t) => t.prepare(ctx),
             PrimaryTypeNode::LookupType(t) => t.prepare(ctx),
@@ -5003,6 +5007,7 @@ impl ::sittir_core::prepare::Prepare for PrimaryTypeNode {
             PrimaryTypeNode::FlowMaybeType(t) => t.gap_edges(),
             PrimaryTypeNode::TypeQuery(t) => t.gap_edges(),
             PrimaryTypeNode::IndexTypeQuery(t) => t.gap_edges(),
+            PrimaryTypeNode::This(edges) => Some(edges),
             PrimaryTypeNode::ExistentialType(edges) => Some(edges),
             PrimaryTypeNode::LiteralType(t) => t.gap_edges(),
             PrimaryTypeNode::LookupType(t) => t.gap_edges(),
@@ -5026,6 +5031,7 @@ impl ::sittir_core::prepare::Prepare for PrimaryTypeNode {
             PrimaryTypeNode::FlowMaybeType(t) => t.snapshot_edge(),
             PrimaryTypeNode::TypeQuery(t) => t.snapshot_edge(),
             PrimaryTypeNode::IndexTypeQuery(t) => t.snapshot_edge(),
+            PrimaryTypeNode::This(_) => None,
             PrimaryTypeNode::ExistentialType(_) => None,
             PrimaryTypeNode::LiteralType(t) => t.snapshot_edge(),
             PrimaryTypeNode::LookupType(t) => t.snapshot_edge(),
@@ -5049,6 +5055,7 @@ impl ::sittir_core::prepare::Prepare for PrimaryTypeNode {
             PrimaryTypeNode::FlowMaybeType(t) => t.source_coordinate(),
             PrimaryTypeNode::TypeQuery(t) => t.source_coordinate(),
             PrimaryTypeNode::IndexTypeQuery(t) => t.source_coordinate(),
+            PrimaryTypeNode::This(_) => None,
             PrimaryTypeNode::ExistentialType(_) => None,
             PrimaryTypeNode::LiteralType(t) => t.source_coordinate(),
             PrimaryTypeNode::LookupType(t) => t.source_coordinate(),
@@ -5081,6 +5088,7 @@ impl ::sittir_core::view::KindOf for PrimaryTypeNode {
             Self::FlowMaybeType(inner) => inner.kind_in(kinds),
             Self::TypeQuery(inner) => inner.kind_in(kinds),
             Self::IndexTypeQuery(inner) => inner.kind_in(kinds),
+            Self::This(_) => [::sittir_core::types::KindId(279)].iter().any(|k| kinds.contains(k)),
             Self::ExistentialType(_) => [::sittir_core::types::KindId(364)].iter().any(|k| kinds.contains(k)),
             Self::LiteralType(inner) => inner.kind_in(kinds),
             Self::LookupType(inner) => inner.kind_in(kinds),
@@ -5106,6 +5114,7 @@ fn primary_type_node_to_any(t: PrimaryTypeNode) -> AnyNode {
         PrimaryTypeNode::FlowMaybeType(inner) => AnyNode::FlowMaybeType(inner),
         PrimaryTypeNode::TypeQuery(inner) => AnyNode::TypeQuery(inner),
         PrimaryTypeNode::IndexTypeQuery(inner) => AnyNode::IndexTypeQuery(inner),
+        PrimaryTypeNode::This(edges) => AnyNode::This(edges),
         PrimaryTypeNode::ExistentialType(edges) => AnyNode::ExistentialType(edges),
         PrimaryTypeNode::LiteralType(inner) => AnyNode::LiteralType(inner),
         PrimaryTypeNode::LookupType(inner) => AnyNode::LookupType(inner),
@@ -5138,6 +5147,7 @@ impl ::sittir_core::view::KindOf for PrimaryTypeNodeRecord<'_> {
             Self::FlowMaybeType(inner) => inner.kind_in(kinds),
             Self::TypeQuery(inner) => inner.kind_in(kinds),
             Self::IndexTypeQuery(inner) => inner.kind_in(kinds),
+            Self::This(_) => [::sittir_core::types::KindId(279)].iter().any(|k| kinds.contains(k)),
             Self::ExistentialType(_) => [::sittir_core::types::KindId(364)].iter().any(|k| kinds.contains(k)),
             Self::LiteralType(inner) => inner.kind_in(kinds),
             Self::LookupType(inner) => inner.kind_in(kinds),
@@ -47576,7 +47586,7 @@ impl ::sittir_core::prepare::SeatTarget for PrimaryTypeNode {
             Self::TemplateLiteralType(t) => t.seat_target(table, ctx),
             Self::IntersectionType(t) => t.seat_target(table, ctx),
             Self::UnionType(t) => t.seat_target(table, ctx),
-            Self::PredefinedType { .. } | Self::Identifier { .. } | Self::Verbatim { .. } => None,
+            Self::PredefinedType { .. } | Self::Identifier { .. } | Self::This { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -54203,6 +54213,7 @@ fn render_primary_type(t: &PrimaryTypeNode, w: &mut dyn ::sittir_core::render::R
         PrimaryTypeNode::FlowMaybeType(inner) => inner.render(w),
         PrimaryTypeNode::TypeQuery(inner) => inner.render(w),
         PrimaryTypeNode::IndexTypeQuery(inner) => inner.render(w),
+        PrimaryTypeNode::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(279), edges, w, render_this),
         PrimaryTypeNode::ExistentialType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(364), edges, w, render_existential_type),
         PrimaryTypeNode::LiteralType(inner) => inner.render(w),
         PrimaryTypeNode::LookupType(inner) => inner.render(w),
@@ -54228,6 +54239,7 @@ fn render_primary_type_record(t: &PrimaryTypeNodeRecord<'_>, w: &mut dyn ::sitti
         PrimaryTypeNodeRecord::FlowMaybeType(inner) => inner.render(w),
         PrimaryTypeNodeRecord::TypeQuery(inner) => inner.render(w),
         PrimaryTypeNodeRecord::IndexTypeQuery(inner) => inner.render(w),
+        PrimaryTypeNodeRecord::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(279), edges, w, render_this),
         PrimaryTypeNodeRecord::ExistentialType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(364), edges, w, render_existential_type),
         PrimaryTypeNodeRecord::LiteralType(inner) => inner.render(w),
         PrimaryTypeNodeRecord::LookupType(inner) => inner.render(w),

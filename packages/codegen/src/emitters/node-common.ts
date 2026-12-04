@@ -1,6 +1,6 @@
 import type { NodeMap } from '../compiler/types.ts';
 import type { AssembledNode, AssembledNonterminal, StorageNode, AssembledAlias } from '../compiler/model/node-map.ts';
-import { AssembledSupertype, concreteKindsOf, isFixedTextLeaf, kindsOf, storageNodeOf } from '../compiler/model/node-map.ts';
+import { AssembledSupertype, concreteKindsOf, kindsOf, storageNodeOf } from '../compiler/model/node-map.ts';
 
 export type SlotClass =
 	| { readonly tag: 'concrete'; readonly kind: string; readonly typeName: string }
@@ -210,7 +210,7 @@ export function supertypeNodeKinds(
 	}
 	for (const subKind of node.subtypeNames) {
 		const subNode = nodeMap.nodes.get(subKind);
-		if (subNode === undefined || (subNode.modelType === 'alias' && isFixedTextLeaf(subNode))) continue;
+		if (subNode === undefined) continue;
 		if (isReservedSupertypeNodeNode(subNode)) {
 			state.suppressed.add(subKind);
 			supertypeNodeKinds(storageNodeOf(subNode) as AssembledSupertype, nodeMap, seen, state);

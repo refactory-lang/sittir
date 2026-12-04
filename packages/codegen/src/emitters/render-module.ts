@@ -281,6 +281,7 @@ const RESERVED_NODE_STRUCT_NAMES = new Set(['AnyNode', 'ProtectedNode', 'Literal
 interface EffectiveSupertypeNodeSubtype {
 	readonly subKind: string;
 	readonly subNode: AssembledNode;
+	readonly variant: string;
 }
 
 interface EffectiveSupertypeNodeShape {
@@ -299,7 +300,7 @@ function collectEffectiveSupertypeNodeShape(
 	for (const subKind of walk.kinds) {
 		const subNode = nodeMap.nodes.get(subKind);
 		if (subNode === undefined) continue;
-		const variantName = rustTypeIdent(subNode.typeName);
+		const variantName = rustNodeVariantName(isFixedTextLeaf(subNode) ? storageNodeOf(subNode) : subNode);
 		const existingKind = variantKindByName.get(variantName);
 		if (existingKind !== undefined && existingKind !== subKind) {
 			throw emitShapeFailure({
@@ -310,7 +311,7 @@ function collectEffectiveSupertypeNodeShape(
 			});
 		}
 		variantKindByName.set(variantName, subKind);
-		subtypes.push({ subKind, subNode });
+		subtypes.push({ subKind, subNode, variant: variantName });
 	}
 	return { subtypes, suppressedKinds: walk.suppressed, parseNames: walk.parseNames };
 }
@@ -1822,8 +1823,7 @@ function claimSupertypeIds(
 		if (id !== undefined) emittedIds.add(id);
 	}
 	for (const aliasId of selfAliasIds ?? []) emittedIds.add(aliasId);
-	const members = kindIdStoredFirst(shape.subtypes, (s) => s.subNode).map(({ subKind, subNode }) => {
-		const variant = rustTypeIdent(subNode.typeName);
+	const members = kindIdStoredFirst(shape.subtypes, (s) => s.subNode).map(({ subKind, subNode, variant }) => {
 		const idsOf = (parseName: string | undefined): number[] =>
 			resolveAcceptedNodeIds({ kind: subKind, node: subNode, nodeMap, kindIdByKind, kindEntries, parseName });
 		const acceptedIds = idsOf(shape.parseNames.get(subKind));
@@ -1870,20 +1870,19 @@ function emitSupertypeNodeEnum(
 	const viewed = supertypeViewed(supertypeNode, nodeMap);
 
 	lines.push(...nodeDeclaration(read, NODE_DERIVE, viewed ? `${CHOICE_ARGS}, ${viewArg(enumName)}` : CHOICE_ARGS, 'enum', enumName));
-	for (const { subKind, subNode } of validSubtypes) {
-		const variant = rustTypeIdent(subNode.typeName);
+	for (const { subKind, subNode, variant } of validSubtypes) {
 		lines.push(...variantKindLines(enumName, variant, subNode, claimedBy.get(variant) ?? [], read));
 		lines.push(...(isFixedTextLeaf(subNode) ? fixedVariantLines(fixedLiteralOf(fixed, subKind)) : [`    ${variant}(${choicePayloadType(subNode, read)}),`]));
 	}
 	if (admitsVerbatim) lines.push(`    #[node(verbatim)]`, `    Verbatim(VerbatimNode),`);
 	lines.push(`}`);
 	lines.push(``);
-	read.variants.set(enumName, [...validSubtypes.map(({ subNode }) => rustTypeIdent(subNode.typeName)), ...(admitsVerbatim ? ['Verbatim'] : [])]);
+	read.variants.set(enumName, [...validSubtypes.map(({ variant }) => variant), ...(admitsVerbatim ? ['Verbatim'] : [])]);
 	admit(read, enumName, [...claimedBy.values()].flat());
 	lines.push(
 		...prepareEnumImpl(enumName, [
-			...validSubtypes.map(({ subKind, subNode }) => ({
-				variant: rustTypeIdent(subNode.typeName),
+			...validSubtypes.map(({ subKind, subNode, variant }) => ({
+				variant,
 				payload: !isFixedTextLeaf(subNode),
 				edged: isFixedTextLeaf(subNode) && fixedLiteralOf(fixed, subKind).edged
 			})),
@@ -1894,8 +1893,7 @@ function emitSupertypeNodeEnum(
 	const kindOf = (subject: RenderSubject): string[] =>
 		kindOfImplLines(
 			subject.type,
-			validSubtypes.map(({ subKind, subNode }) => {
-				const variant = rustTypeIdent(subNode.typeName);
+			validSubtypes.map(({ subKind, subNode, variant }) => {
 				if (!isFixedTextLeaf(subNode)) return { variant, payload: true };
 				const { ownId, edged } = fixedLiteralOf(fixed, subKind);
 				return { variant, payload: edged, ids: ownId === undefined ? [] : [ownId] };
@@ -1911,8 +1909,7 @@ function emitSupertypeNodeEnum(
 
 	lines.push(`fn ${rustSnakeIdent(supertypeNode.typeName)}_node_to_any(t: ${enumName}) -> AnyNode {`);
 	lines.push(`    match t {`);
-	for (const { subKind, subNode } of validSubtypes) {
-		const variant = rustTypeIdent(subNode.typeName);
+	for (const { subKind, subNode, variant } of validSubtypes) {
 		const boxed = isBoxed(subNode);
 		if (isFixedTextLeaf(subNode)) {
 			const unit = fixedLiteralOf(fixed, subKind);
@@ -1925,7 +1922,7 @@ function emitSupertypeNodeEnum(
 				lines.push(`        ${enumName}::${variant}(inner) => ${subBridgeFn}(inner),`);
 			}
 		} else {
-			lines.push(`        ${enumName}::${variant}(inner) => AnyNode::${rustTypeIdent(subNode.typeName)}(inner),`);
+			lines.push(`        ${enumName}::${variant}(inner) => AnyNode::${variant}(inner),`);
 		}
 	}
 	if (admitsVerbatim) lines.push(`        ${enumName}::Verbatim(inner) => AnyNode::Verbatim(inner),`);
@@ -1964,8 +1961,7 @@ function emitSupertypeRenderHelper(supertypeNode: AssembledSupertype, nodeMap: N
 			`fn ${supertypeRenderFnName(supertypeNode, subject)}(t: &${subject.type}, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {`,
 			`    match t {`
 		];
-		for (const { subKind, subNode } of validSubtypes) {
-			const variant = rustTypeIdent(subNode.typeName);
+		for (const { subKind, subNode, variant } of validSubtypes) {
 			if (isFixedTextLeaf(subNode)) {
 				lines.push(`        ${fixedRenderArm(`${subject.path}::${variant}`, fixedLiteralOf(fixed, subKind))}`);
 				continue;
@@ -3345,7 +3341,7 @@ function renderSeatTargets(
 		const enumName = `${rustTypeIdent(node.typeName)}Node`;
 		if (RESERVED_SUPERTYPE_ENUM_NAMES.has(enumName)) continue;
 		const subtypes = collectEffectiveSupertypeNodeShape(nodeStorage, nodeMap).subtypes;
-		const reaching = subtypes.filter(({ subKind }) => reaches(subKind)).map(({ subKind, subNode }) => seatArm(rustTypeIdent(subNode.typeName), subKind, subNode, fixed));
+		const reaching = subtypes.filter(({ subKind }) => reaches(subKind)).map(({ subKind, subNode, variant }) => seatArm(variant, subKind, subNode, fixed));
 		lines.push(...seatTargetMatchImpl(enumName, reaching, read));
 	}
 	for (const entry of perSlotEnums) {
