@@ -2612,9 +2612,9 @@ The `Declaration` namespace of declaration patterns, beneath `pattern.declaratio
 
 The declarator-lists declaration of the vocabulary.
 
-### `packages/types/src/vocabulary/features/declarator-lists/declaration.ts::Declaration::Constant`
+### `packages/types/src/vocabulary/features/declarator-lists/constant-declarator-lists/declaration.ts::Declaration::Constant`
 
-The constant declaration's member under declarator lists: `declarators`, the constants one declaration introduces together, each a `declaration.variable` (Go's `const ( a = 1; b = 2 )`, a Java interface's `int A = 1, B = 2;`).
+The constant declaration's member under constant declarator lists: `declarators`, the constants one declaration introduces together, each a `declaration.variable` (Go's `const ( a = 1; b = 2 )`, a Java interface's `int A = 1, B = 2;`).
 
 ### `packages/types/src/vocabulary/features/declarator-lists/declaration.ts::Declaration::Variable`
 
@@ -2634,7 +2634,7 @@ The field-declarator-lists feature: one field declaration that introduces severa
 
 ### `packages/types/src/vocabulary/features/declarator-lists/index.ts::DeclaratorLists`
 
-The declarator-lists feature: one variable or constant declaration that introduces several, each by its own declarator. It adds the `declarators` member of `declaration.variable` and `declaration.constant`. Typescript, Go and Java hold it; field declarator lists and JavaScript bindings extend it.
+The declarator-lists feature: one variable declaration that introduces several variables, each by its own declarator. It adds the `declarators` member of `declaration.variable`. Typescript, Go and Java hold it; JavaScript bindings, field declarator lists and constant declarator lists extend it.
 
 ### `packages/types/src/vocabulary/features/deferred-execution/statement.ts::Statement`
 
@@ -3023,3 +3023,11 @@ The `Member` namespace of volatile fields. Its `Field` member adds the flag `vol
 ### `packages/types/src/vocabulary/features/volatile-fields/index.ts::VolatileFields`
 
 The volatile-fields feature: a field every thread reads and writes through memory, never through a cached copy (Java's and C#'s volatile fields). It adds the flag `volatile` on `declaration.member.field`. Java holds it, and on paper C#. C's and C++'s `volatile` is a type qualifier, another fact.
+
+### `packages/types/src/vocabulary/features/declarator-lists/constant-declarator-lists/index.ts::ConstantDeclaratorLists`
+
+The constant-declarator-lists feature: one constant declaration that introduces several constants, each by its own declarator (C#'s constant declarators, Go's const groups, a Java interface's constants). It extends declarator lists and adds the `declarators` member of `declaration.constant`. Go and Java hold it, and on paper C# and C++. C reads its `const` declarations as `declaration.variable.constant`; python's and rust's constants declare one name; typescript holds no `declaration.constant`, so the member stays out of declarator lists, which typescript composes.
+
+### `packages/types/src/vocabulary/features/declarator-lists/constant-declarator-lists/declaration.ts::Declaration`
+
+The constant-declarator-lists declaration of the vocabulary.

@@ -44,6 +44,7 @@ import type * as comprehensions from './features/comprehensions/index.ts';
 import type * as computedKeys from './features/computed-keys/index.ts';
 import type * as conditionalExpressions from './features/conditional-expressions/index.ts';
 import type * as constGenerics from './features/parametric-polymorphism/const-generics/index.ts';
+import type * as constantDeclaratorLists from './features/declarator-lists/constant-declarator-lists/index.ts';
 import type * as constantParameters from './features/constant-parameters/index.ts';
 import type * as constants from './features/constants/index.ts';
 import type * as constrainedTypeParameters from './features/parametric-polymorphism/bounded-quantification/constrained-type-parameters/index.ts';
@@ -668,8 +669,8 @@ declare module './declaration.ts' {
 		> extends constants.Declaration.Constant<G, K> {
 			readonly declarators?: gate.In<
 				G,
-				features.DeclaratorLists,
-				declaratorLists.Declaration.Constant<G, K>['declarators']
+				features.ConstantDeclaratorLists,
+				constantDeclaratorLists.Declaration.Constant<G, K>['declarators']
 			>;
 			readonly names?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.Constant<G, K>['names']>;
 			readonly type?: gate.In<G, features.AnnotatedConstants, annotatedConstants.Declaration.Constant<G, K>['type']>;

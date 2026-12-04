@@ -14432,6 +14432,7 @@ export const build: PortableBuildTable = {
 		'Classes',
 		'CompositeLiterals',
 		'ConditionalExpressions',
+		'ConstantDeclaratorLists',
 		'ConstantParameters',
 		'Constants',
 		'ConstructorNames',

@@ -13,7 +13,4 @@ export namespace Declaration {
 			| V.Declaration.Variable.Reassignable<G>
 		>[];
 	}
-	export interface Constant<G extends GrammarMap, K extends Under<'declaration.constant'> = 'declaration.constant'> {
-		readonly declarators?: Slot<G, K, 'declarators', V.Declaration.Variable<G>>[];
-	}
 }

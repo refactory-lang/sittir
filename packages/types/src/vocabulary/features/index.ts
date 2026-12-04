@@ -44,6 +44,7 @@ export type { Comprehensions } from './comprehensions/index.ts';
 export type { ComputedKeys } from './computed-keys/index.ts';
 export type { ConditionalExpressions } from './conditional-expressions/index.ts';
 export type { ConstGenerics } from './parametric-polymorphism/const-generics/index.ts';
+export type { ConstantDeclaratorLists } from './declarator-lists/constant-declarator-lists/index.ts';
 export type { ConstantParameters } from './constant-parameters/index.ts';
 export type { Constants } from './constants/index.ts';
 export type { ConstrainedTypeParameters } from './parametric-polymorphism/bounded-quantification/constrained-type-parameters/index.ts';
