@@ -166,6 +166,7 @@ if (action === 'fetch') {
 } else if (action === 'cap') {
 	const [count, kept, mode] = args;
 	const perKind = wholeArgument(count);
+	if (args.length > 3 || (mode !== undefined && mode !== '--dry-run')) throw new Error(USAGE);
 	const keep = new Set(existsSync(kept) ? readdirSync(kept) : []);
 	const rows = releaseAssets();
 	const newest = new Map<string, number>();
