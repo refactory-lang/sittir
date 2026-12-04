@@ -93,13 +93,6 @@ export function handleEngine(this: Positioned): EngineHandle['current'] | undefi
 }
 
 
-export function leafText(this: LeafHandle): string {
-	const arena = this.$tree.arena;
-	if (arena === undefined) throw new Error('a leaf handle names no built arena');
-	refuseReleasedLeaf(this, arena);
-	return arena.entryText(this.$entry);
-}
-
 export function leafLeading(this: Received<LeafHandle>, ...items: unknown[]): AnyUntypedNode | readonly TriviaEntry[] {
 	const node = receiverOf(this, '$trivia.leading');
 	return triviaSide(node, handleOf(node), 'leading', items);
@@ -1061,7 +1054,7 @@ export { metricsEnabled, recordFfi } from './metrics.ts';
 export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spanOf, sourceTextOf, nodeText, hasNodeText, textOf, sideOf, sidesOf, writtenSides, carryPlace, type NodeDataLayout, type KindView, markEdited, detachCoordinate, treeHandleOf, isStorageKey, isDataKey, holdsSlots, holdTree, carryParsed, carryParsedTree, placeOf } from './node-data.ts';
 export { TREE, holdTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 export { SOURCE, sourceOf } from './source-stamp.ts';
-export { LEAF_HOLDER, LEAF_LITERAL, leafLiteral, type LeafLiteral } from './leaf-literal.ts';
+export { LEAF_HOLDER, LEAF_LITERAL, leafLiteral, leafText, type LeafLiteral } from './leaf-literal.ts';
 export { isLeafLiteral, LEAF_TEXT } from './handle.ts';
 import { heldLeafLiteral, LEAF_LITERAL, type LeafLiteral } from './leaf-literal.ts';
 export { storedSlotRead } from './stored-slot.ts';
@@ -1102,6 +1095,6 @@ export {
 	storedSlotValues,
 	type RefusedSlot
 } from './record-view.ts';
-export { callSetter, HANDLE, handleDispose, INPUT, isLeafHandle, isRecordPosition, OPTIONS, READ_TREE, RECEIVER, receiverOf, releaseNothing, WITH, type Held, type LeafHandle, type LeafMaker, type LeafSite, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
+export { callSetter, HANDLE, handleDispose, INPUT, isLeafHandle, isRecordPosition, OPTIONS, READ_TREE, RECEIVER, receiverOf, releaseNothing, RELEASE_COUNT, WITH, type Held, type LeafHandle, type LeafMaker, type LeafSite, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
 
 export { Arena, builtRecordOf, isArenaNode, patchCell, patchFlag, patchList, patchListOptions, storeCell, storeFlag, storeList, storeListOptions, type BuiltDraft, type BuiltPlace, type BuiltText, type BuiltViews, type BuiltWith } from './built-arena.ts';

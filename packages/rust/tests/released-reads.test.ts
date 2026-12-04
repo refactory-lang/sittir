@@ -126,6 +126,31 @@ describe('a view after its chunk is freed, arena storage', () => {
 		expect(() => name.$trivia.leading()).toThrow(RELEASED);
 	});
 
+	it('a built leaf read before its engine is disposed refuses after', async () => {
+		const rs = await arenaEngine();
+		const fn = rs.build.functionItem({ name: rs.build.identifier('f'), parameters: rs.build.parameters(), body: rs.build.block() });
+		const name = fn.name();
+		expect(name.$text()).toBe('f');
+		rs[Symbol.dispose]();
+		expect(() => name.$text()).toThrow(RELEASED);
+	});
+
+	it('a parsed leaf read before its engine is disposed refuses after', async () => {
+		const rs = await arenaEngine();
+		const name = items(rs.parse(SOURCE))[0]!.name();
+		expect(name.$text()).toBe('a');
+		rs[Symbol.dispose]();
+		expect(() => name.$text()).toThrow(RELEASED);
+	});
+
+	it('a record view read before its engine is disposed refuses after', async () => {
+		const rs = await arenaEngine();
+		const [first] = items(rs.parse(SOURCE));
+		first!.body();
+		rs[Symbol.dispose]();
+		expect(() => first!.body()).toThrow(RELEASED);
+	});
+
 	it('a cached read in the same job as the release that frees its chunk refuses', async () => {
 		using rs = await arenaEngine();
 		const root = rs.parse(SOURCE);

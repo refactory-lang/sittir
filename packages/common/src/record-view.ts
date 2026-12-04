@@ -22,7 +22,7 @@ import {
 	type RecordCell
 } from './record-cell.ts';
 import { asReadOutput, coordinateOf, holdParsedTree, isStorageKey, type ReadOutput } from './node-data.ts';
-import { isRecordPosition, type RecordHandle, type RecordPosition } from './handle.ts';
+import { isRecordPosition, RELEASE_COUNT, type RecordHandle, type RecordPosition } from './handle.ts';
 
 export function positionWords(position: RecordPosition): ChunkWords {
 	const own = (position as Partial<RecordHandle>).$words;
@@ -56,13 +56,16 @@ export function freedRecord(at: number): string {
 export function liveWords(holder: RecordPosition, length = 1): ChunkWords {
 	const records = recordsOf(holder.$tree);
 	const words = (holder as Partial<RecordHandle>).$words ?? records.words(holder.$at, length);
+	const cache = (holder as Partial<RecordHandle>).$cache;
+	if (cache !== undefined && cache[RELEASE_COUNT] === records.releaseCount) return words;
 	records.refuseReleasedRead(holder.$at, words);
+	if (cache !== undefined) cache[RELEASE_COUNT] = records.releaseCount;
 	return words;
 }
 
 export function cacheOf(node: RecordHandle): Record<number, unknown> {
 	liveWords(node);
-	return (node.$cache ??= {});
+	return (node.$cache ??= { [RELEASE_COUNT]: recordsOf(node.$tree).releaseCount });
 }
 
 function holderWords(holder: RecordPosition, length: number): { readonly words: ChunkWords; readonly start: number; readonly records: RecordWords } {
@@ -134,7 +137,7 @@ export function rowData(stub: RecordPosition): unknown {
 	const at = coordinateOf(stub);
 	if (at === undefined) throw new Error('a record view names no row');
 	if (stub.$tree.arena === undefined) throw new Error('a record view needs the handle a built arena reads through');
-	return parsedLeaf(stub.$tree.arena, stub.$at, stub.$type, at.$span, undefined, positionWords(stub));
+	return parsedLeaf(stub.$tree.arena, stub.$at, stub.$type, at.$span, undefined, positionWords(stub), undefined);
 }
 
 type Members = Readonly<Record<string, (...args: unknown[]) => unknown>>;
@@ -154,11 +157,15 @@ export function rowTrivia(node: RecordPosition, wrap: (data: object, tree: TreeH
 }
 
 /** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which the arena answers each time it is asked, and its coordinate, which names it by its holder and site. */
-export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined, words: ChunkWords): ReadOutput {
+export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined, words: ChunkWords, checked: number | undefined): ReadOutput {
 	const at = site === undefined ? { $node: holder, $span: span, $type: parsedRow(arena.tree, holder).stamped } : { $node: holder, $site: site, $span: span, $type: kind };
 	let source: SourceText | undefined;
 	const text = (): string => {
-		arena.refuseReleasedRead(holder, words);
+		const count = arena.releaseCount;
+		if (checked !== count) {
+			arena.refuseReleasedRead(holder, words);
+			checked = count;
+		}
 		source ??= arena.sourceText(arena.sourceOf(holder, words), holder);
 		return arena.spanText(source, words, holder, span);
 	};
@@ -174,7 +181,7 @@ function cellData(holder: RecordPosition, cell: RecordCell, word: number, item: 
 		case 'absent':
 			return undefined;
 		case 'parsedLeaf':
-			return parsedLeaf(arena, holder.$at, cell.kind, cell.span, cell.row === 1 ? undefined : [word, item], positionWords(holder));
+			return parsedLeaf(arena, holder.$at, cell.kind, cell.span, cell.row === 1 ? undefined : [word, item], positionWords(holder), arena.releaseCount);
 		case 'parsedText':
 			return arena.readText(holder.$at, cell.span);
 		case 'child':

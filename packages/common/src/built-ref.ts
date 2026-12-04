@@ -1,5 +1,5 @@
 import type { Arena, BuiltText } from './built-arena.ts';
-import { isHandle, type LeafHandle, type LeafSite } from './handle.ts';
+import { isHandle, RELEASE_COUNT, type LeafHandle, type LeafSite } from './handle.ts';
 import type { TreeHandle } from './read.ts';
 
 export interface ArenaRecordRef {
@@ -42,27 +42,31 @@ export function builtLeafOf(value: unknown): BuiltLeafRef | undefined {
 
 const ITEM_RADIX = 2 ** 14;
 const WORD_RADIX = 2 ** 7;
-const HOLDER_RADIX = ITEM_RADIX * WORD_RADIX;
+const WORD_UNIT = 2 ** 32;
+const ITEM_UNIT = WORD_UNIT * WORD_RADIX;
 
 export function packSite(holder: number, word: number, item: number): LeafSite {
-	return word < WORD_RADIX && item < ITEM_RADIX ? holder * HOLDER_RADIX + word * ITEM_RADIX + item : [holder, word, item];
+	return word < WORD_RADIX && item < ITEM_RADIX ? holder + word * WORD_UNIT + item * ITEM_UNIT : [holder, word, item];
 }
 
 function holderAt(site: LeafSite): number {
-	return typeof site === 'number' ? Math.floor(site / HOLDER_RADIX) : site[0]!;
+	return typeof site === 'number' ? site >>> 0 : site[0]!;
 }
 
 export function refuseReleasedLeaf(leaf: LeafHandle, arena: Arena): void {
+	const count = arena.releaseCount;
+	if (leaf[RELEASE_COUNT] === count) return;
 	const { $site: site, $words: words } = leaf;
 	if (site !== undefined && words !== undefined) arena.refuseReleasedRead(holderAt(site), words);
+	leaf[RELEASE_COUNT] = count;
 }
 
 function wordAt(site: LeafSite): number {
-	return typeof site === 'number' ? Math.floor(site / ITEM_RADIX) % WORD_RADIX : site[1]!;
+	return typeof site === 'number' ? Math.floor(site / WORD_UNIT) % WORD_RADIX : site[1]!;
 }
 
 function itemAt(site: LeafSite): number {
-	return typeof site === 'number' ? site % ITEM_RADIX : site[2]!;
+	return typeof site === 'number' ? Math.floor(site / ITEM_UNIT) : site[2]!;
 }
 
 export function sameLeafSite(site: LeafSite, other: LeafSite): boolean {
@@ -70,5 +74,5 @@ export function sameLeafSite(site: LeafSite, other: LeafSite): boolean {
 }
 
 export function siteOf(site: LeafSite): readonly number[] {
-	return typeof site === 'number' ? [Math.floor(site / HOLDER_RADIX), Math.floor(site / ITEM_RADIX) % WORD_RADIX, site % ITEM_RADIX] : site;
+	return typeof site === 'number' ? [holderAt(site), wordAt(site), itemAt(site)] : site;
 }

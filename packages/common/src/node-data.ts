@@ -243,9 +243,10 @@ export function indexOf(node: object): number | undefined {
 }
 
 export function refuseReleasedCoordinate(node: object, at: NodeCoordinate, arena: Arena | undefined = treeOf(node)?.arena): void {
+	if (arena === undefined) return;
 	const holder = (at as { readonly $node?: number }).$node;
 	const words = (node as { readonly $words?: LeafHandle['$words'] }).$words;
-	if (arena !== undefined && holder !== undefined && words !== undefined) arena.refuseReleasedView(holder, words);
+	if (holder !== undefined && words !== undefined) arena.refuseReleasedView(holder, words);
 }
 
 export function packedSite(site: CellSite | undefined, format: NodeIdFormat): number {

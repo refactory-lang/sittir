@@ -13,7 +13,7 @@ export interface RecordPosition {
 
 export interface RecordHandle extends RecordPosition {
 	readonly $words: ChunkWords;
-	$cache: Record<number, unknown> | undefined;
+	$cache: { [slot: number]: unknown; [RELEASE_COUNT]?: number } | undefined;
 }
 
 export type LeafSite = number | readonly number[];
@@ -24,9 +24,12 @@ export interface LeafHandle {
 	readonly $entry: BuiltText;
 	readonly $site: LeafSite | undefined;
 	readonly $words: ChunkWords | undefined;
+	[RELEASE_COUNT]: number;
 }
 
-export type LeafMaker = (tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined) => object;
+export const RELEASE_COUNT: unique symbol = Symbol('sittir.releaseCount');
+
+export type LeafMaker = (tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number) => object;
 
 export const RECEIVER: unique symbol = Symbol('receiver');
 

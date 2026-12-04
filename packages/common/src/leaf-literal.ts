@@ -1,5 +1,6 @@
 import { currentHandle, renderText, type EngineHandle } from './engine-scope.ts';
-import { HANDLE, LEAF_TEXT } from './handle.ts';
+import { refuseReleasedLeaf } from './built-ref.ts';
+import { HANDLE, LEAF_TEXT, type LeafHandle } from './handle.ts';
 import { Source } from './source.ts';
 import { SOURCE } from './source-stamp.ts';
 
@@ -40,8 +41,13 @@ export function heldLeafLiteral(value: unknown, holder: object): LeafLiteral | u
 	return leaf[LEAF_HOLDER] === holder ? leaf[LEAF_LITERAL] : undefined;
 }
 
-function literalText(this: LeafLiteral): string {
-	return this[LEAF_TEXT];
+export function leafText(this: LeafHandle): string {
+	const literal = (this as { readonly [LEAF_TEXT]?: string })[LEAF_TEXT];
+	if (literal !== undefined) return literal;
+	const arena = this.$tree.arena;
+	if (arena === undefined) throw new Error('a leaf handle names no built arena');
+	refuseReleasedLeaf(this, arena);
+	return arena.entryText(this.$entry);
 }
 
 function literalRender(this: LeafLiteral): string {
@@ -55,7 +61,7 @@ function literalEngine(this: LeafLiteral): EngineHandle['current'] | undefined {
 export function leafLiteral(type: number, text: string, view?: LeafView, handle: EngineHandle | undefined = currentHandle()): LeafLiteral {
 	const literal = {
 		$type: type,
-		$text: literalText,
+		$text: leafText,
 		$render: literalRender,
 		$engine: literalEngine,
 		[LEAF_TEXT]: text,

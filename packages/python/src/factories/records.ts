@@ -63,6 +63,7 @@ import {
 	patchListOptions,
 	handleOf,
 	leafText,
+	RELEASE_COUNT,
 	leafLeading,
 	leafTrailing,
 	handleRender,
@@ -378,7 +379,8 @@ function leafImportPrefix(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	releaseCount: number
 ): object {
 	const node = {
 		$type: TSKindId.ImportPrefix as const,
@@ -386,6 +388,7 @@ function leafImportPrefix(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -10870,7 +10873,8 @@ function leafTypeConversion(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	releaseCount: number
 ): object {
 	const node = {
 		$type: TSKindId.TypeConversion as const,
@@ -10878,6 +10882,7 @@ function leafTypeConversion(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -10907,7 +10912,8 @@ function leafIdentifier(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	releaseCount: number
 ): object {
 	const node = {
 		$type: TSKindId.Identifier as const,
@@ -10915,6 +10921,7 @@ function leafIdentifier(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -12275,7 +12282,8 @@ function leafFormatSpecifierText(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	releaseCount: number
 ): object {
 	const node = {
 		$type: TSKindId.FormatSpecifierText as const,
@@ -12283,6 +12291,7 @@ function leafFormatSpecifierText(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -14918,7 +14927,8 @@ function leafIntegerDecimalImaginary(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	releaseCount: number
 ): object {
 	const node = {
 		$type: TSKindId.IntegerDecimalImaginary as const,
@@ -14926,6 +14936,7 @@ function leafIntegerDecimalImaginary(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -14960,7 +14971,8 @@ function leafIntegerDecimalPlain(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	releaseCount: number
 ): object {
 	const node = {
 		$type: TSKindId.IntegerDecimalPlain as const,
@@ -14968,6 +14980,7 @@ function leafIntegerDecimalPlain(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -16325,7 +16338,8 @@ function leafLineContinuationNewline(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	releaseCount: number
 ): object {
 	const node = {
 		$type: TSKindId.LineContinuationNewline as const,
@@ -16333,6 +16347,7 @@ function leafLineContinuationNewline(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -18165,7 +18180,8 @@ function leafStringFragment(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	releaseCount: number
 ): object {
 	const node = {
 		$type: TSKindId.StringFragment as const,
@@ -18173,6 +18189,7 @@ function leafStringFragment(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -18201,7 +18218,8 @@ function leafEscapeInterpolation(
 	tree: TreeHandle,
 	entry: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined
+	words: ChunkWords | undefined,
+	releaseCount: number
 ): object {
 	const node = {
 		$type: TSKindId.EscapeInterpolation as const,
@@ -18209,6 +18227,7 @@ function leafEscapeInterpolation(
 		$entry: entry,
 		$site: site,
 		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,

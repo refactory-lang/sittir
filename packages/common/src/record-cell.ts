@@ -367,9 +367,13 @@ export function chunkOf(address: number, format: CellFormat): number {
 	return address >>> format.chunkShift;
 }
 
+export function wordMaskOf(format: CellFormat): number {
+	return (1 << format.chunkShift) - 1;
+}
+
 /** The word within its chunk a packed address names. */
 export function wordOf(address: number, format: CellFormat): number {
-	return address & ((1 << format.chunkShift) - 1);
+	return address & wordMaskOf(format);
 }
 
 /** The address of `word` in `chunk`, packed as a cell holds it. */
