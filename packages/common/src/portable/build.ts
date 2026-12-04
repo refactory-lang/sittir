@@ -62,6 +62,7 @@ class Frame {
 	readonly presets = new Set<string>();
 	input: unknown;
 	mount: string | undefined;
+	merged: string | undefined;
 	seated: PortableCallShape | undefined;
 	delimiter: number | undefined;
 	listed = false;
@@ -413,8 +414,11 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			if (!mountable(host, builder)) return undefined;
 			const entered = mounts(host, builder) ? 1 : 0;
 			const superseded = entered === 0 && frame.presets.has(mounted.key);
+			const merging = mounted.call === 'merge';
+			if (merging && frame.config[mounted.key] !== undefined && !frame.presets.has(mounted.key)) return undefined;
 			if (create) {
 				mountOnto(host, builder);
+				if (merging) host.merged = mounted.key;
 				if (host.mount === builder) for (const [at, outer] of formed) at.form = outer;
 				if (superseded) {
 					delete frame.config[mounted.key];
@@ -481,6 +485,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			return owner.frame;
 		};
 		const set = (frame: Frame, key: string, value: unknown, path: string): void => {
+			if (key === frame.merged) throw new Error(`portable build: ${path} sets ${key} beside the slots merged through ${frame.mount}`);
 			const held = frame.config[key];
 			if (held instanceof Frame) {
 				if (held.input !== undefined || Object.keys(held.config).length > 0) throw new Error(`portable build: ${path} sets ${key} twice`);

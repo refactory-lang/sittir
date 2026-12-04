@@ -81,6 +81,19 @@ describe.each(Object.entries(engines))("the generated build of a member call bui
 		expect(built).toBe(withoutSpace(reference));
 		expect(built).toBe(withoutSpace(String(engine.render(runtime.build(read as never) as never))));
 	});
+
+	it.each([
+		['function first', (callee: unknown) => ({ $path: 'expression.call.member', function: callee, typeArguments: ['T'], arguments: [] }), 'expression.call.member: typeArguments has no route beside the other slots'],
+		['type arguments first', (callee: unknown) => ({ $path: 'expression.call.member', typeArguments: ['T'], function: callee, arguments: [] }), 'expression.call.member sets content beside the slots merged through methodInvocation.arm']
+	])('refuses a built callee beside type arguments that build through its mount, as the generated build does (%s)', async (_, structureOf, refusal) => {
+		const runtime = await portableRuntime(engine);
+		const callee = [...engine.parse('class C { void f() { a.b(); } }').$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).MethodInvocationArm as never)][0];
+		const generated = scopeBuilders(engine, portableBuild) as unknown as { readonly expression: { readonly call: { readonly member: (input: unknown) => unknown } } };
+		const alone = { $path: 'expression.call.member', function: callee, arguments: [] };
+		expect(withoutSpace(String(engine.render(runtime.build(alone as never) as never)))).toBe('a.b()');
+		expect(() => runtime.build(structureOf(callee) as never)).toThrow(refusal);
+		expect(() => generated.expression.call.member(structureOf(callee))).toThrow('no form of arm');
+	});
 });
 
 describe.each(Object.entries(engines))('a method reference reads as a member reference: its qualifier as object, its member as name, in %s storage', (_, engine) => {
