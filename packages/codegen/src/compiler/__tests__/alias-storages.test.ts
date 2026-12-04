@@ -33,10 +33,11 @@ describe('an alias over a visible kind is an AssembledAlias', () => {
 		expect(Object.getPrototypeOf(alias)).toBe(AssembledAlias.prototype);
 	});
 
-	it('makes the identifier aliases aliases of identifier, and this_type an alias of this', () => {
+	it('has no node for a display of the word, and makes this_type an alias of this', () => {
 		const identifier = nodeMap.nodes.get('identifier')!;
 		for (const kind of ['type_identifier', 'property_identifier', 'statement_identifier', 'shorthand_property_identifier', 'shorthand_property_identifier_pattern'])
-			expect(storageNodeOf(nodeMap.nodes.get(kind)!)).toBe(identifier);
+			expect(nodeMap.nodes.has(kind)).toBe(false);
+		expect(identifier.modelType).toBe('pattern');
 		expect(storageNodeOf(nodeMap.nodes.get('this_type')!)).toBe(nodeMap.nodes.get('this'));
 	});
 });
