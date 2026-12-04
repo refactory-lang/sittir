@@ -903,7 +903,7 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
 | rust | `fieldIdentifier`, `shorthandFieldIdentifier`, `typeIdentifier` | the three `is.*` | `FieldIdentifier`, `ShorthandFieldIdentifier`, `TypeIdentifier` | `Identifier` (#1) |
 | typescript | `propertyIdentifier`, `shorthandPropertyIdentifier`, `shorthandPropertyIdentifierPattern`, `statementIdentifier`, `typeIdentifier` | the five `is.*` | `PropertyIdentifier`, `ShorthandPropertyIdentifier`, `ShorthandPropertyIdentifierPattern`, `StatementIdentifier`, `TypeIdentifier` | `Identifier` (#1) |
 
-- Slot types that named a word display name `Identifier`: typescript `member_expression.property` becomes `Identifier | PrivatePropertyIdentifier`, rust `field_expression.field` becomes `Identifier | IntegerLiteral`.
+- Slot types that named a word display name `Identifier`: typescript `member_expression.property` becomes `Identifier | PrivatePropertyIdentifier`, rust `field_expression.property` becomes `Identifier | IntegerLiteral`.
 - A relaxed keyword built at a slot is `identifier('type')`, accepted where that slot's word reference relaxes `type`.
 - The ids of `this_type`, `self_module`, `let_chain`, `method_declaration` and `signature_method_declaration` change (table above). Kind ids are public through `TSKindId`, so this is a row.
 - **The typescript label (portable).** A label is an `identifier` in its parent's `label` member (bindings spec §2.1), so typescript no longer claims `identifier.label`. Rust still does: its `label` is a compound kind, `'` and a `name`.
@@ -921,8 +921,9 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
 | ts `a.type` | `member_expression { object: identifier "a", property: property_identifier "type" }` (keyword token, shown #505) | `property: identifier "type"` (keyword token, shown #1) | `f.memberExpression({ object: 'a', property: 'type' })`: the `property` slot's word reference relaxes `type` |
 | ts `let x: T` | `type_annotation { type: type_identifier "T" }` | `type: identifier "T"` | `f.typeAnnotation('T')` |
 | ts `label: for(;;){}` | `labeled_statement { label: statement_identifier "label", body: for_statement }`; portable `statement.labeled { label: identifier.label "label" }` | `label: identifier "label"`; portable `statement.labeled { label: identifier "label" }` | `f.labeledStatement({ label: 'label', body: … })`; `bindings.scm` claims nothing for the label: its `label` member names the role |
-| rust `s.field` | `field_expression { value: identifier "s", field: field_identifier "field" }` | `field: identifier "field"` | `f.fieldExpression({ value: 's', field: 'field' })` |
-| rust `S { field }` | `struct_expression { name: type_identifier "S", body: field_initializer_list { shorthand_field_initializer: shorthand_field_identifier "field" } }` | `name: identifier "S"`; the shorthand's content `identifier "field"` | `f.structExpression({ name: 'S', body: f.fieldInitializerList(f.shorthandFieldInitializer('field')) })` |
+| rust `s.field` | `field_expression { object: identifier "s", property: field_identifier "field" }` | `property: identifier "field"` | `f.fieldExpression({ object: 's', property: 'field' })` |
+| rust `S { field }` | `struct_expression { name: type_identifier "S", body: field_initializer_list { shorthand_field_initializer { name: identifier "field" } } }` | `name: identifier "S"`; the initializer's `name` is already `identifier` | `f.structExpression({ name: 'S', body: f.fieldInitializerList(f.shorthandFieldInitializer({ name: 'field' })) })` |
+| rust `let S { field } = s;` | `struct_pattern { type: type_identifier "S", fields: field_pattern_shorthand { name: shorthand_field_identifier "field" } }` | `type: identifier "S"`; the shorthand's `name: identifier "field"` | `f.fieldPatternShorthand({ name: 'field' })` in `f.structPattern({ type: 'S', … })` |
 
 **Consumers that name the kinds (hand-written):**
 
