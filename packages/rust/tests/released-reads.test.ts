@@ -60,6 +60,8 @@ describe('a view after its record is released, arena storage, its chunk held liv
 		root[Symbol.dispose]();
 		expect(() => released[1]!.body()).toThrow(RELEASED);
 		expect(() => name.$text()).toThrow(RELEASED);
+		expect(() => released[0]!.$query()).toThrow(RELEASED);
+		expect(() => name.$query()).toThrow(RELEASED);
 	});
 
 	it("a released record's trivia refuses, read or written", async () => {
@@ -82,6 +84,18 @@ describe('a view after its record is released, arena storage, its chunk held liv
 		expect(() => name.$trivia.trailing('// c')).toThrow(RELEASED);
 		expect(() => String(name.$render())).toThrow(RELEASED);
 		expect(() => name.$query()).toThrow(RELEASED);
+	});
+
+	it("a record held elsewhere keeps its source's text once its parse's root is released and the arena has freed and reused chunks", async () => {
+		using rs = await arenaEngine();
+		const { root, kept, held } = heldElsewhere(rs);
+		const name = held.name();
+		expect(name.$text()).toBe('a');
+		root[Symbol.dispose]();
+		await nextTurn();
+		for (let n = 0; n < 2000; n++) rs.parse(`fn q${n}() { w${n}; }\n`)[Symbol.dispose]();
+		await nextTurn();
+		expect([name.$text(), held.name().$text(), String(held.body().$render()), String(kept.$render())]).toEqual(['a', 'a', '{ x; }', 'fn a() { x; }\n']);
 	});
 
 	it('a record still held elsewhere keeps answering', async () => {
@@ -124,6 +138,7 @@ describe('a view after its chunk is freed, arena storage', () => {
 		await nextTurn();
 		expect(() => name.$text()).toThrow(RELEASED);
 		expect(() => name.$trivia.leading()).toThrow(RELEASED);
+		expect(() => name.$trivia.leading('// c')).toThrow(RELEASED);
 	});
 
 	it('a built leaf read before its engine is disposed refuses after', async () => {

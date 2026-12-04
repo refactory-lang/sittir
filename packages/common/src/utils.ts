@@ -209,7 +209,6 @@ export function writeTrivia(node: object, trivia: NodeTrivia): void {
 	if (sited !== undefined && leaf !== undefined) {
 		refuseReleasedLeaf(sited, leaf.arena);
 		const [holder, word, item] = siteOf(sited.$site);
-		leaf.arena.refuseReleased(holder!);
 		writeSiteSides(leaf.arena, holder!, word!, item!, trivia, wireSides(node, trivia));
 		return;
 	}

@@ -13,7 +13,7 @@ import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, type ArenaRecordRef } from './built-ref.ts';
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
 import { cacheOf, freedRecord, recordDelimiter, recordFlag, recordSeparator, recordSlot, recordSlots, parsedLeaf, parsedPosition } from './record-view.ts';
-import { HANDLE, isLeafLiteral, isParsedPosition, isRecordPosition, LEAF_TEXT, type LeafMaker, type RecordHandle, type RecordPosition } from './handle.ts';
+import { HANDLE, isLeafLiteral, isParsedPosition, isRecordPosition, LEAF_TEXT, RELEASE_COUNT, type LeafMaker, type RecordHandle, type RecordPosition } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
 import { forEachTriviaList, mapTriviaEntries, type TriviaSides } from './trivia.ts';
 import { Source } from './source.ts';
@@ -312,7 +312,6 @@ export class Arena {
 	readonly #bump: ArenaRecords['bump'];
 	readonly #release: ArenaRecords['release'];
 	readonly #cross: ArenaRecords['cross'];
-	#releasing = false;
 	#releaseCount = 0;
 	readonly #wordMask: number;
 	readonly #releasedBit: number;
@@ -350,7 +349,6 @@ export class Arena {
 		this.#bump = bump;
 		this.#release = (at, held) => {
 			this.#releaseCount++;
-			this.#releasing = true;
 			release(at, held);
 		};
 		this.#cross = cross;
@@ -430,7 +428,6 @@ export class Arena {
 			this.#heads[chunk] = undefined;
 			this.#entryAt[chunk] = undefined;
 			for (const text of this.#sourceTexts[chunk]?.values() ?? []) {
-				text.live = false;
 				text.raw = null;
 				text.text = null;
 				text.table = null;
@@ -660,8 +657,6 @@ export class Arena {
 	}
 
 	#crossReleases(): void {
-		if (!this.#releasing) return;
-		this.#releasing = false;
 		this.#cross();
 	}
 
@@ -811,7 +806,7 @@ export class Arena {
 	}
 
 	liveAt(node: object, at: number): number {
-		this.refuseReleasedView(at, (node as RecordHandle).$words);
+		this.refuseReleasedView(at, (node as RecordHandle).$words, (node as Partial<RecordHandle>).$cache);
 		return at;
 	}
 
@@ -829,9 +824,11 @@ export class Arena {
 		throw new Error(words.length === 0 ? freedRecord(at) : releasedRecord(at));
 	}
 
-	refuseReleasedView(at: number, words: ChunkWords): void {
-		if (!this.#releasing && this.#heldIn(at, words)) return;
-		if (isLive(this.#handle.current)) this.refuseReleasedRead(at, words);
+	refuseReleasedView(at: number, words: ChunkWords, passed: { [RELEASE_COUNT]?: number } | undefined): void {
+		if (passed !== undefined && passed[RELEASE_COUNT] === this.#releaseCount) return;
+		if (!isLive(this.#handle.current)) return;
+		this.refuseReleasedRead(at, words);
+		if (passed !== undefined) passed[RELEASE_COUNT] = this.#releaseCount;
 	}
 
 	#heldIn(at: number, words: ChunkWords): boolean {
@@ -1622,7 +1619,8 @@ export class Arena {
 
 	/** The text `span` covers in the source the read's record at `node` was read from, `known` that source's entry when its caller already has it. */
 	readText(node: number, span: { readonly start: number; readonly end: number }, known?: number): string {
-		return this.spanText(this.sourceText(known ?? this.sourceOf(node), node), this.liveWords(node), node, span);
+		this.liveWords(node);
+		return this.spanText(this.sourceText(known ?? this.sourceOf(node), node), node, span);
 	}
 
 	liveWords(node: number): ChunkWords {
@@ -1637,13 +1635,12 @@ export class Arena {
 		if (known !== undefined) return known;
 		const bytes = this.#parsedBytes(chunk);
 		if (bytes === undefined || bytes.length === 0) throw new Error(releasedRecord(node));
-		const text: SourceText = { at: source, raw: undefined, text: undefined, table: undefined, length: 0, live: true };
+		const text: SourceText = { at: source, raw: undefined, text: undefined, table: undefined, length: 0 };
 		(this.#sourceTexts[chunk] ??= new Map()).set(source, text);
 		return text;
 	}
 
-	spanText(source: SourceText, words: ArrayLike<number>, node: number, span: { readonly start: number; readonly end: number }): string {
-		if (!source.live || words.length === 0) throw new Error(releasedRecord(node));
+	spanText(source: SourceText, node: number, span: { readonly start: number; readonly end: number }): string {
 		const text = source.text ?? this.#wholeText(source, node);
 		const { start, end } = span;
 		if (!(start <= end && end <= source.length)) throw new Error(`${start}..${end} is not a span of the source of the record at ${node}`);
@@ -1690,7 +1687,7 @@ export class Arena {
 		this.#roots.set(root, entry);
 		const sources = chunkOf(entry, this.format);
 		this.#sweepIfFreed(sources);
-		(this.#sourceTexts[sources] ??= new Map()).set(entry, { at: entry, raw: source, text: undefined, table: undefined, length: 0, live: true });
+		(this.#sourceTexts[sources] ??= new Map()).set(entry, { at: entry, raw: source, text: undefined, table: undefined, length: 0 });
 		if (this.#commits.length > 0) this.#recordMinted(root, this.#chunk(root, 1));
 		const regions = Object.freeze(errors);
 		if (regions.length > 0) this.#errors.set(entry, regions);
@@ -1893,7 +1890,6 @@ export interface SourceText {
 	text: string | null | undefined;
 	table: ByteIndexTable | null | undefined;
 	length: number;
-	live: boolean;
 }
 
 interface KeptEntry {

@@ -167,7 +167,7 @@ export function parsedLeaf(arena: Arena, holder: number, kind: number, span: Byt
 			checked = count;
 		}
 		source ??= arena.sourceText(arena.sourceOf(holder, words), holder);
-		return arena.spanText(source, words, holder, span);
+		return arena.spanText(source, holder, span);
 	};
 	const leaf = asReadOutput({ $type: kind, $text: text, $_layout: { at: at as unknown as NodeCoordinate }, $words: words });
 	holdParsedTree(leaf, arena.token);

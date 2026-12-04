@@ -5,7 +5,7 @@ import { assertHoldsTree, carryTree, holdTreeOn, releaseTreeOn, treeOf, treeOfTo
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
-import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, type LeafHandle } from './handle.ts';
+import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, type LeafHandle, type RecordHandle } from './handle.ts';
 import { hydrateOn, hydrateStored } from './engine-scope.ts';
 import { storedSlotValues } from './record-view.ts';
 import { readStored } from './spelled.ts';
@@ -246,7 +246,7 @@ export function refuseReleasedCoordinate(node: object, at: NodeCoordinate, arena
 	if (arena === undefined) return;
 	const holder = (at as { readonly $node?: number }).$node;
 	const words = (node as { readonly $words?: LeafHandle['$words'] }).$words;
-	if (holder !== undefined && words !== undefined) arena.refuseReleasedView(holder, words);
+	if (holder !== undefined && words !== undefined) arena.refuseReleasedView(holder, words, (node as Partial<RecordHandle>).$cache);
 }
 
 export function packedSite(site: CellSite | undefined, format: NodeIdFormat): number {

@@ -267,6 +267,17 @@ describe('a built arena', () => {
 		]);
 	});
 
+	it("surfaces its engine's stored crossing failure at the first check that crosses, with no release of its own queued", () => {
+		const stored = new Error('a stored crossing failure');
+		const arena = new Arena(
+			{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), bump: () => undefined, release: () => [], cross: () => { throw stored; }, onFreed: () => undefined, ...NO_READS },
+			(data) => data,
+			engineHandle({ render: () => '' }),
+			NO_VIEWS
+		);
+		expect(() => arena.refuseReleasedRead(1, new Uint32Array(0))).toThrow(stored);
+	});
+
 	it('refuses a read past its written words', () => {
 		const arena = arenaOf();
 		const place = arena.run(3);
