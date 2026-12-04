@@ -3246,7 +3246,7 @@ export const build: PortableBuildTable = {
 			flags: ['async']
 		},
 		'declaration.member.constructor': {
-			root: true,
+			root: false,
 			arms: [
 				{
 					kind: 316,
@@ -3639,7 +3639,7 @@ export const build: PortableBuildTable = {
 					},
 					when: [
 						{
-							absent: ['doc', 'name'],
+							absent: ['doc'],
 							required: ['parameters']
 						}
 					]
@@ -3648,27 +3648,6 @@ export const build: PortableBuildTable = {
 					kind: 361,
 					builder: 'methodDeclaration',
 					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [361, 'name'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
 						{
 							name: 'typeParameters',
 							steps: [
@@ -3986,6 +3965,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [147, 'content'],
@@ -4100,8 +4080,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					owners: [
-						[0, 1, 2, 3, 4],
-						[0, 1, 2, 3, 5]
+						[0, 1, 2, 3],
+						[0, 1, 2, 4]
 					],
 					presets: [
 						{
@@ -4133,7 +4113,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name', 'parameters']
+							required: ['parameters']
 						}
 					]
 				}

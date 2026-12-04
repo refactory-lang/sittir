@@ -112390,7 +112390,7 @@ const declaration_constant$205 = (
 	const unroutedSlot = unroutedIn(input, ['name', 'type', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.constant', unroutedSlot);
 	return b.constItem({
-		name: declaration_constant$205_name(input.name),
+		name: input.name === undefined ? missing('declaration.constant.name') : declaration_constant$205_name(input.name),
 		type: input.type === undefined ? missing('declaration.constant.type') : declaration_constant$205_type(input.type),
 		value: input.value === undefined ? undefined : declaration_constant$205_value(input.value)
 	});

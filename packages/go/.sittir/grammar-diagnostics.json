@@ -752,14 +752,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.names: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.function.body: routed, but its interface does not declare it"
   },
   {
@@ -776,22 +768,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.names: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.field.tag: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.member.method.body: routed, but its interface does not declare it"
   },
   {
@@ -801,14 +777,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.name: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter.names: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -856,14 +824,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.type_parameter.names: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.variable.content: routed, but its interface does not declare it"
   },
   {
@@ -873,14 +833,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.variable.left: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.names: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -992,23 +944,7 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.collection.list.type: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "expression.collection.map.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.collection.map.type: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1073,14 +1009,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "expression.reference.operand: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.slice.capacity: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1192,14 +1120,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.if.initializer: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "statement.import.content: routed, but its interface does not declare it"
   },
   {
@@ -1281,14 +1201,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "statement.switch.elements: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.switch.initializer: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -2390,7 +2302,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant: names has no exact set"
+    "message": "declaration.constant: constSpecGroup has no exact set"
   },
   {
     "scope": "grammar",
@@ -2398,7 +2310,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.private: names has no exact set"
+    "message": "declaration.constant.private: constSpecGroup has no exact set"
   },
   {
     "scope": "grammar",
@@ -2406,7 +2318,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.public: names has no exact set"
+    "message": "declaration.constant.public: constSpecGroup has no exact set"
   },
   {
     "scope": "grammar",
@@ -2446,7 +2358,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field: names has no exact set"
+    "message": "declaration.member.field: fieldDeclarationArm has no exact set"
   },
   {
     "scope": "grammar",
@@ -2454,7 +2366,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.private: names has no exact set"
+    "message": "declaration.member.field.private: fieldDeclarationArm has no exact set"
   },
   {
     "scope": "grammar",
@@ -2462,7 +2374,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.public: names has no exact set"
+    "message": "declaration.member.field.public: fieldDeclarationArm has no exact set"
   },
   {
     "scope": "grammar",
@@ -2495,14 +2407,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.member.method.signature: returnType seats a text outside its list container"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter: names has no exact set"
   },
   {
     "scope": "grammar",
@@ -2566,7 +2470,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.type_parameter: names has no exact set"
+    "message": "declaration.type_parameter: bounds is a list with no list container seat"
   },
   {
     "scope": "grammar",
@@ -2574,7 +2478,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.private: names has no exact set"
+    "message": "declaration.variable.private: content has no exact set"
   },
   {
     "scope": "grammar",
@@ -2582,7 +2486,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.public: names has no exact set"
+    "message": "declaration.variable.public: content has no exact set"
   },
   {
     "scope": "grammar",
@@ -2870,7 +2774,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.collection.list: type has no exact set"
+    "message": "expression.collection.list: body has no exact set"
   },
   {
     "scope": "grammar",
@@ -2878,7 +2782,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.collection.map: type has no exact set"
+    "message": "expression.collection.map: body has no exact set"
   },
   {
     "scope": "grammar",
@@ -3078,7 +2982,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.if: initializer has no exact set"
+    "message": "statement.if: 5 arms of literal.number.integer fit initializer's seats, and nothing picks arm 83 among them"
   },
   {
     "scope": "grammar",

@@ -124844,7 +124844,7 @@ const statement_labeled$227 = (
 	if (unroutedSlot !== undefined) return unrouted('statement.labeled', unroutedSlot);
 	return b.labeledStatement({
 		label: statement_labeled$227_label(input.label),
-		body: statement_labeled$227_body(input.body)
+		body: input.body === undefined ? missing('statement.labeled.body') : statement_labeled$227_body(input.body)
 	});
 };
 const statement_loop_counted$214 = (
@@ -124952,7 +124952,7 @@ const statement_switch$213 = (
 	const cases$first = (input.cases ?? [])[0];
 	const cases$rest = (input.cases ?? []).slice(1);
 	return b.switchStatement({
-		value: statement_switch$213_value(input.value),
+		value: input.value === undefined ? missing('statement.switch.value') : statement_switch$213_value(input.value),
 		body:
 			cases$first === undefined
 				? b.switchBody()

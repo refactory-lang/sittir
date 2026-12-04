@@ -42767,6 +42767,7 @@ export const build: PortableBuildTable = {
 		'Coroutines',
 		'CountedLoops',
 		'DebuggerStatements',
+		'DeclaratorLists',
 		'Decorators',
 		'DefaultArguments',
 		'Destructuring',

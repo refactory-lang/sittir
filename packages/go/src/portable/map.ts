@@ -110,18 +110,18 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.constant': {
 			readonly name: never;
-			readonly type: never;
-			readonly $forms: V.Form<'names'>;
+			readonly names: V.Read<GoMap, 'identifier'>;
+			readonly $forms: V.Form<never, never, {}, 'names'>;
 		};
 		readonly 'declaration.constant.private': {
 			readonly name: never;
-			readonly type: never;
-			readonly $forms: V.Form<'names'>;
+			readonly names: V.Read<GoMap, 'identifier'>;
+			readonly $forms: V.Form<never, never, {}, 'names'>;
 		};
 		readonly 'declaration.constant.public': {
 			readonly name: never;
-			readonly type: never;
-			readonly $forms: V.Form<'names'>;
+			readonly names: V.Read<GoMap, 'identifier'>;
+			readonly $forms: V.Form<never, never, {}, 'names'>;
 		};
 		readonly 'declaration.function': {
 			readonly name: V.Read<GoMap, 'identifier'>;
@@ -205,6 +205,11 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.field': {
 			readonly name: never;
+			readonly names: V.Read<GoMap, 'identifier'>;
+			readonly tag:
+				| V.Read<GoMap, 'literal.string'>
+				| V.Read<GoMap, 'literal.string.raw'>
+				| T.InterpretedStringLiteral.Parsed;
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
@@ -220,6 +225,11 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.field.private': {
 			readonly name: never;
+			readonly names: V.Read<GoMap, 'identifier'>;
+			readonly tag:
+				| V.Read<GoMap, 'literal.string'>
+				| V.Read<GoMap, 'literal.string.raw'>
+				| T.InterpretedStringLiteral.Parsed;
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
@@ -236,6 +246,11 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.field.public': {
 			readonly name: never;
+			readonly names: V.Read<GoMap, 'identifier'>;
+			readonly tag:
+				| V.Read<GoMap, 'literal.string'>
+				| V.Read<GoMap, 'literal.string.raw'>
+				| T.InterpretedStringLiteral.Parsed;
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
@@ -336,6 +351,7 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.parameter': {
 			readonly name: never;
+			readonly names: V.Read<GoMap, 'identifier'>;
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
@@ -352,6 +368,7 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.parameter.variadic': {
 			readonly name: V.Read<GoMap, 'identifier'>;
+			readonly names: never;
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
@@ -404,22 +421,26 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type_parameter': {
 			readonly bounds: V.Read<GoMap, 'clause.bounds'>;
 			readonly name: never;
-			readonly $forms: V.Form<'bounds' | 'names'>;
+			readonly names: V.Read<GoMap, 'identifier'>;
+			readonly $forms: V.Form<'bounds', never, {}, 'names'>;
 		};
 		readonly 'declaration.variable': {
 			readonly name: never;
+			readonly names: V.Read<GoMap, 'identifier'>;
 			readonly type: never;
-			readonly $forms: V.Form<'content' | 'names', 'left' | 'right'> | V.Form<'left' | 'right', 'content' | 'names'>;
+			readonly $forms: V.Form<'content', 'left' | 'right', {}, 'names'> | V.Form<'left' | 'right', 'content' | 'names'>;
 		};
 		readonly 'declaration.variable.private': {
 			readonly name: never;
+			readonly names: V.Read<GoMap, 'identifier'>;
 			readonly type: never;
-			readonly $forms: V.Form<'content' | 'names'>;
+			readonly $forms: V.Form<'content', never, {}, 'names'>;
 		};
 		readonly 'declaration.variable.public': {
 			readonly name: never;
+			readonly names: V.Read<GoMap, 'identifier'>;
 			readonly type: never;
-			readonly $forms: V.Form<'content' | 'names'>;
+			readonly $forms: V.Form<'content', never, {}, 'names'>;
 		};
 		readonly 'element.pair': {
 			readonly key:
@@ -4776,9 +4797,11 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'operand' | 'type'>;
 		};
 		readonly 'expression.collection.list': {
+			readonly type: V.Read<GoMap, 'type.array'> | T.ArrayType.Parsed;
 			readonly $forms: V.Form<'body' | 'type'>;
 		};
 		readonly 'expression.collection.map': {
+			readonly type: V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'body' | 'type'>;
 		};
 		readonly 'expression.collection.struct': {
@@ -4886,6 +4909,77 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'operand'>;
 		};
 		readonly 'expression.slice': {
+			readonly capacity:
+				| V.Read<GoMap, 'expression.binary'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<GoMap, 'expression.binary.bitwise.and'>
+				| V.Read<GoMap, 'expression.binary.bitwise.or'>
+				| V.Read<GoMap, 'expression.binary.bitwise.xor'>
+				| V.Read<GoMap, 'expression.binary.comparison.equal'>
+				| V.Read<GoMap, 'expression.binary.comparison.greater'>
+				| V.Read<GoMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<GoMap, 'expression.binary.comparison.less'>
+				| V.Read<GoMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<GoMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<GoMap, 'expression.binary.logical.and'>
+				| V.Read<GoMap, 'expression.binary.logical.or'>
+				| V.Read<GoMap, 'expression.binary.shift.left'>
+				| V.Read<GoMap, 'expression.binary.shift.right'>
+				| V.Read<GoMap, 'expression.call'>
+				| V.Read<GoMap, 'expression.call.member'>
+				| V.Read<GoMap, 'expression.cast'>
+				| V.Read<GoMap, 'expression.cast.conversion'>
+				| V.Read<GoMap, 'expression.collection.list'>
+				| V.Read<GoMap, 'expression.collection.map'>
+				| V.Read<GoMap, 'expression.collection.struct'>
+				| V.Read<GoMap, 'expression.function'>
+				| V.Read<GoMap, 'expression.instantiation'>
+				| V.Read<GoMap, 'expression.member'>
+				| V.Read<GoMap, 'expression.parenthesized'>
+				| V.Read<GoMap, 'expression.reference'>
+				| V.Read<GoMap, 'expression.slice'>
+				| V.Read<GoMap, 'expression.subscript'>
+				| V.Read<GoMap, 'expression.unary'>
+				| V.Read<GoMap, 'expression.unary.bitwise_not'>
+				| V.Read<GoMap, 'expression.unary.deref'>
+				| V.Read<GoMap, 'expression.unary.negation'>
+				| V.Read<GoMap, 'expression.unary.not'>
+				| V.Read<GoMap, 'expression.unary.plus'>
+				| V.Read<GoMap, 'identifier'>
+				| V.Read<GoMap, 'literal.boolean.false'>
+				| V.Read<GoMap, 'literal.boolean.true'>
+				| V.Read<GoMap, 'literal.character'>
+				| V.Read<GoMap, 'literal.null'>
+				| V.Read<GoMap, 'literal.number.float'>
+				| V.Read<GoMap, 'literal.number.integer'>
+				| V.Read<GoMap, 'literal.number.integer.binary'>
+				| V.Read<GoMap, 'literal.number.integer.hex'>
+				| V.Read<GoMap, 'literal.number.integer.imaginary'>
+				| V.Read<GoMap, 'literal.number.integer.octal'>
+				| V.Read<GoMap, 'literal.string'>
+				| V.Read<GoMap, 'literal.string.raw'>
+				| 'iota'
+				| T.BinaryExpression.Parsed
+				| T.FloatLiteralArm1.Parsed
+				| T.FloatLiteralArm2.Parsed
+				| T.FloatLiteralArm3.Parsed
+				| T.ImaginaryLiteralArm4.Parsed
+				| T.ImaginaryLiteralArm6.Parsed
+				| T.ImaginaryLiteralArm7.Parsed
+				| T.ImaginaryLiteralArm8.Parsed
+				| T.IndexExpression.Parsed
+				| T.IntLiteralArm4.Parsed
+				| T.InterpretedStringLiteral.Parsed
+				| T.ParenthesizedExpression.Parsed
+				| T.SelectorExpression.Parsed
+				| T.SliceExpression.Parsed
+				| T.TypeAssertionExpression.Parsed
+				| T.TypeConversionExpression.Parsed
+				| T.UnaryExpression.Parsed;
 			readonly start:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -5186,6 +5280,94 @@ export interface GoMap extends V.GrammarMap {
 				| T.TypeAssertionExpression.Parsed
 				| T.TypeConversionExpression.Parsed
 				| T.UnaryExpression.Parsed;
+			readonly initializer:
+				| V.Read<GoMap, 'declaration.variable'>
+				| V.Read<GoMap, 'expression.assignment'>
+				| V.Read<GoMap, 'expression.assignment.compound.add'>
+				| V.Read<GoMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<GoMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<GoMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<GoMap, 'expression.assignment.compound.divide'>
+				| V.Read<GoMap, 'expression.assignment.compound.modulo'>
+				| V.Read<GoMap, 'expression.assignment.compound.multiply'>
+				| V.Read<GoMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<GoMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<GoMap, 'expression.assignment.compound.subtract'>
+				| V.Read<GoMap, 'expression.binary'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<GoMap, 'expression.binary.bitwise.and'>
+				| V.Read<GoMap, 'expression.binary.bitwise.or'>
+				| V.Read<GoMap, 'expression.binary.bitwise.xor'>
+				| V.Read<GoMap, 'expression.binary.comparison.equal'>
+				| V.Read<GoMap, 'expression.binary.comparison.greater'>
+				| V.Read<GoMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<GoMap, 'expression.binary.comparison.less'>
+				| V.Read<GoMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<GoMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<GoMap, 'expression.binary.logical.and'>
+				| V.Read<GoMap, 'expression.binary.logical.or'>
+				| V.Read<GoMap, 'expression.binary.shift.left'>
+				| V.Read<GoMap, 'expression.binary.shift.right'>
+				| V.Read<GoMap, 'expression.call'>
+				| V.Read<GoMap, 'expression.call.member'>
+				| V.Read<GoMap, 'expression.cast'>
+				| V.Read<GoMap, 'expression.cast.conversion'>
+				| V.Read<GoMap, 'expression.collection.list'>
+				| V.Read<GoMap, 'expression.collection.map'>
+				| V.Read<GoMap, 'expression.collection.struct'>
+				| V.Read<GoMap, 'expression.function'>
+				| V.Read<GoMap, 'expression.instantiation'>
+				| V.Read<GoMap, 'expression.member'>
+				| V.Read<GoMap, 'expression.parenthesized'>
+				| V.Read<GoMap, 'expression.reference'>
+				| V.Read<GoMap, 'expression.slice'>
+				| V.Read<GoMap, 'expression.subscript'>
+				| V.Read<GoMap, 'expression.unary'>
+				| V.Read<GoMap, 'expression.unary.bitwise_not'>
+				| V.Read<GoMap, 'expression.unary.deref'>
+				| V.Read<GoMap, 'expression.unary.negation'>
+				| V.Read<GoMap, 'expression.unary.not'>
+				| V.Read<GoMap, 'expression.unary.plus'>
+				| V.Read<GoMap, 'expression.update.decrement'>
+				| V.Read<GoMap, 'expression.update.increment'>
+				| V.Read<GoMap, 'identifier'>
+				| V.Read<GoMap, 'literal.boolean.false'>
+				| V.Read<GoMap, 'literal.boolean.true'>
+				| V.Read<GoMap, 'literal.character'>
+				| V.Read<GoMap, 'literal.null'>
+				| V.Read<GoMap, 'literal.number.float'>
+				| V.Read<GoMap, 'literal.number.integer'>
+				| V.Read<GoMap, 'literal.number.integer.binary'>
+				| V.Read<GoMap, 'literal.number.integer.hex'>
+				| V.Read<GoMap, 'literal.number.integer.imaginary'>
+				| V.Read<GoMap, 'literal.number.integer.octal'>
+				| V.Read<GoMap, 'literal.string'>
+				| V.Read<GoMap, 'literal.string.raw'>
+				| 'iota'
+				| V.Unmapped<'go:send_statement'>
+				| T.BinaryExpression.Parsed
+				| T.DecStatement.Parsed
+				| T.FloatLiteralArm1.Parsed
+				| T.FloatLiteralArm2.Parsed
+				| T.FloatLiteralArm3.Parsed
+				| T.ImaginaryLiteralArm4.Parsed
+				| T.ImaginaryLiteralArm6.Parsed
+				| T.ImaginaryLiteralArm7.Parsed
+				| T.ImaginaryLiteralArm8.Parsed
+				| T.IncStatement.Parsed
+				| T.IndexExpression.Parsed
+				| T.IntLiteralArm4.Parsed
+				| T.InterpretedStringLiteral.Parsed
+				| T.ParenthesizedExpression.Parsed
+				| T.SelectorExpression.Parsed
+				| T.SliceExpression.Parsed
+				| T.TypeAssertionExpression.Parsed
+				| T.TypeConversionExpression.Parsed
+				| T.UnaryExpression.Parsed;
 			readonly $forms: V.Form<'condition' | 'consequence'>;
 		};
 		readonly 'statement.import': {
@@ -5205,6 +5387,94 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'body' | 'content'>;
 		};
 		readonly 'statement.switch': {
+			readonly initializer:
+				| V.Read<GoMap, 'declaration.variable'>
+				| V.Read<GoMap, 'expression.assignment'>
+				| V.Read<GoMap, 'expression.assignment.compound.add'>
+				| V.Read<GoMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<GoMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<GoMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<GoMap, 'expression.assignment.compound.divide'>
+				| V.Read<GoMap, 'expression.assignment.compound.modulo'>
+				| V.Read<GoMap, 'expression.assignment.compound.multiply'>
+				| V.Read<GoMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<GoMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<GoMap, 'expression.assignment.compound.subtract'>
+				| V.Read<GoMap, 'expression.binary'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<GoMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<GoMap, 'expression.binary.bitwise.and'>
+				| V.Read<GoMap, 'expression.binary.bitwise.or'>
+				| V.Read<GoMap, 'expression.binary.bitwise.xor'>
+				| V.Read<GoMap, 'expression.binary.comparison.equal'>
+				| V.Read<GoMap, 'expression.binary.comparison.greater'>
+				| V.Read<GoMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<GoMap, 'expression.binary.comparison.less'>
+				| V.Read<GoMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<GoMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<GoMap, 'expression.binary.logical.and'>
+				| V.Read<GoMap, 'expression.binary.logical.or'>
+				| V.Read<GoMap, 'expression.binary.shift.left'>
+				| V.Read<GoMap, 'expression.binary.shift.right'>
+				| V.Read<GoMap, 'expression.call'>
+				| V.Read<GoMap, 'expression.call.member'>
+				| V.Read<GoMap, 'expression.cast'>
+				| V.Read<GoMap, 'expression.cast.conversion'>
+				| V.Read<GoMap, 'expression.collection.list'>
+				| V.Read<GoMap, 'expression.collection.map'>
+				| V.Read<GoMap, 'expression.collection.struct'>
+				| V.Read<GoMap, 'expression.function'>
+				| V.Read<GoMap, 'expression.instantiation'>
+				| V.Read<GoMap, 'expression.member'>
+				| V.Read<GoMap, 'expression.parenthesized'>
+				| V.Read<GoMap, 'expression.reference'>
+				| V.Read<GoMap, 'expression.slice'>
+				| V.Read<GoMap, 'expression.subscript'>
+				| V.Read<GoMap, 'expression.unary'>
+				| V.Read<GoMap, 'expression.unary.bitwise_not'>
+				| V.Read<GoMap, 'expression.unary.deref'>
+				| V.Read<GoMap, 'expression.unary.negation'>
+				| V.Read<GoMap, 'expression.unary.not'>
+				| V.Read<GoMap, 'expression.unary.plus'>
+				| V.Read<GoMap, 'expression.update.decrement'>
+				| V.Read<GoMap, 'expression.update.increment'>
+				| V.Read<GoMap, 'identifier'>
+				| V.Read<GoMap, 'literal.boolean.false'>
+				| V.Read<GoMap, 'literal.boolean.true'>
+				| V.Read<GoMap, 'literal.character'>
+				| V.Read<GoMap, 'literal.null'>
+				| V.Read<GoMap, 'literal.number.float'>
+				| V.Read<GoMap, 'literal.number.integer'>
+				| V.Read<GoMap, 'literal.number.integer.binary'>
+				| V.Read<GoMap, 'literal.number.integer.hex'>
+				| V.Read<GoMap, 'literal.number.integer.imaginary'>
+				| V.Read<GoMap, 'literal.number.integer.octal'>
+				| V.Read<GoMap, 'literal.string'>
+				| V.Read<GoMap, 'literal.string.raw'>
+				| 'iota'
+				| V.Unmapped<'go:send_statement'>
+				| T.BinaryExpression.Parsed
+				| T.DecStatement.Parsed
+				| T.FloatLiteralArm1.Parsed
+				| T.FloatLiteralArm2.Parsed
+				| T.FloatLiteralArm3.Parsed
+				| T.ImaginaryLiteralArm4.Parsed
+				| T.ImaginaryLiteralArm6.Parsed
+				| T.ImaginaryLiteralArm7.Parsed
+				| T.ImaginaryLiteralArm8.Parsed
+				| T.IncStatement.Parsed
+				| T.IndexExpression.Parsed
+				| T.IntLiteralArm4.Parsed
+				| T.InterpretedStringLiteral.Parsed
+				| T.ParenthesizedExpression.Parsed
+				| T.SelectorExpression.Parsed
+				| T.SliceExpression.Parsed
+				| T.TypeAssertionExpression.Parsed
+				| T.TypeConversionExpression.Parsed
+				| T.UnaryExpression.Parsed;
 			readonly value:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -5758,6 +6028,9 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.function.private': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.function.public': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.function.signature': { readonly typeParameters: 'declaration.type_parameter' };
+		readonly 'declaration.member.field': { readonly tag: 'literal.string' };
+		readonly 'declaration.member.field.private': { readonly tag: 'literal.string' };
+		readonly 'declaration.member.field.public': { readonly tag: 'literal.string' };
 		readonly 'declaration.type.interface': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.struct': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.struct.private': { readonly typeParameters: 'declaration.type_parameter' };
@@ -5766,6 +6039,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.type_alias.private': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.type_alias.public': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type_parameter': { readonly bounds: 'clause.bounds' };
+		readonly 'expression.collection.list': { readonly type: 'type.array' };
 		readonly 'statement.break': { readonly label: 'identifier.label' };
 		readonly 'statement.continue': { readonly label: 'identifier.label' };
 		readonly 'statement.labeled': { readonly label: 'identifier.label' };
@@ -5897,6 +6171,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.field': {
+			readonly tag: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
@@ -5908,6 +6183,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.field.private': {
+			readonly tag: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
@@ -5919,6 +6195,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.field.public': {
+			readonly tag: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
@@ -9206,6 +9483,57 @@ export interface GoMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.slice': {
+			readonly capacity: {
+				readonly 'expression.binary.arithmetic.add': 'add';
+				readonly 'expression.binary.arithmetic.divide': 'divide';
+				readonly 'expression.binary.arithmetic.modulo': 'modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.cast': 'cast';
+				readonly 'expression.cast.conversion': 'conversion';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.map': 'map';
+				readonly 'expression.collection.struct': 'struct';
+				readonly 'expression.function': 'function';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.reference': 'reference';
+				readonly 'expression.slice': 'slice';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary': 'unary';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.deref': 'deref';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.imaginary': 'imaginary';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.raw': 'raw';
+			};
 			readonly start: {
 				readonly 'expression.binary.arithmetic.add': 'add';
 				readonly 'expression.binary.arithmetic.divide': 'divide';
@@ -9367,8 +9695,138 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.raw': 'raw';
 			};
+			readonly initializer: {
+				readonly 'declaration.variable': 'variable';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.cast': 'cast';
+				readonly 'expression.cast.conversion': 'conversion';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.map': 'map';
+				readonly 'expression.collection.struct': 'struct';
+				readonly 'expression.function': 'function';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.reference': 'reference';
+				readonly 'expression.slice': 'slice';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary': 'unary';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.deref': 'deref';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.imaginary': 'imaginary';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.raw': 'raw';
+			};
 		};
 		readonly 'statement.switch': {
+			readonly initializer: {
+				readonly 'declaration.variable': 'variable';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.cast': 'cast';
+				readonly 'expression.cast.conversion': 'conversion';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.map': 'map';
+				readonly 'expression.collection.struct': 'struct';
+				readonly 'expression.function': 'function';
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.reference': 'reference';
+				readonly 'expression.slice': 'slice';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary': 'unary';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.deref': 'deref';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.imaginary': 'imaginary';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.raw': 'raw';
+			};
 			readonly value: {
 				readonly 'expression.binary.arithmetic.add': 'add';
 				readonly 'expression.binary.arithmetic.divide': 'divide';
@@ -9530,5 +9988,6 @@ declare module '@sittir/types/vocabulary' {
 	interface UnmappedKinds {
 		readonly 'go:interface_type_group': T.InterfaceTypeGroup.Parsed;
 		readonly 'go:map_type': T.MapType.Parsed;
+		readonly 'go:send_statement': T.SendStatement.Parsed;
 	}
 }

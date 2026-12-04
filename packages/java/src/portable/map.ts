@@ -174,6 +174,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'declaration.constant': {
+			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -195,9 +196,10 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short';
-			readonly $forms: V.Form<'declarators' | 'type'>;
+			readonly $forms: V.Form<'type', never, {}, 'declarators'>;
 		};
 		readonly 'declaration.constant.private': {
+			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -219,9 +221,10 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short';
-			readonly $forms: V.Form<'declarators' | 'modifiers' | 'type'>;
+			readonly $forms: V.Form<'modifiers' | 'type', never, {}, 'declarators'>;
 		};
 		readonly 'declaration.constant.public': {
+			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -243,9 +246,10 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short';
-			readonly $forms: V.Form<'declarators' | 'modifiers' | 'type'>;
+			readonly $forms: V.Form<'modifiers' | 'type', never, {}, 'declarators'>;
 		};
 		readonly 'declaration.member.constructor': {
+			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter.receiver'>
 				| V.Unmapped<'java:formal_parameters_list'>;
@@ -253,6 +257,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'body' | 'name' | 'parameters'>;
 		};
 		readonly 'declaration.member.constructor.private': {
+			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter.receiver'>
 				| V.Unmapped<'java:formal_parameters_list'>;
@@ -260,6 +265,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'body' | 'modifiers' | 'name' | 'parameters'>;
 		};
 		readonly 'declaration.member.constructor.protected': {
+			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter.receiver'>
 				| V.Unmapped<'java:formal_parameters_list'>;
@@ -267,6 +273,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'body' | 'modifiers' | 'name' | 'parameters'>;
 		};
 		readonly 'declaration.member.constructor.public': {
+			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter.receiver'>
 				| V.Unmapped<'java:formal_parameters_list'>;
@@ -274,10 +281,100 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'body' | 'modifiers' | 'name' | 'parameters'>;
 		};
 		readonly 'declaration.member.enum_member': {
+			readonly arguments:
+				| V.Read<JavaMap, 'expression.assignment'>
+				| V.Read<JavaMap, 'expression.assignment.compound.add'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<JavaMap, 'expression.assignment.compound.divide'>
+				| V.Read<JavaMap, 'expression.assignment.compound.modulo'>
+				| V.Read<JavaMap, 'expression.assignment.compound.multiply'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<JavaMap, 'expression.assignment.compound.subtract'>
+				| V.Read<JavaMap, 'expression.binary.arithmetic.add'>
+				| V.Read<JavaMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<JavaMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<JavaMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<JavaMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<JavaMap, 'expression.binary.bitwise.and'>
+				| V.Read<JavaMap, 'expression.binary.bitwise.or'>
+				| V.Read<JavaMap, 'expression.binary.bitwise.xor'>
+				| V.Read<JavaMap, 'expression.binary.comparison.equal'>
+				| V.Read<JavaMap, 'expression.binary.comparison.greater'>
+				| V.Read<JavaMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<JavaMap, 'expression.binary.comparison.less'>
+				| V.Read<JavaMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<JavaMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<JavaMap, 'expression.binary.logical.and'>
+				| V.Read<JavaMap, 'expression.binary.logical.or'>
+				| V.Read<JavaMap, 'expression.binary.membership.instanceof'>
+				| V.Read<JavaMap, 'expression.binary.shift.left'>
+				| V.Read<JavaMap, 'expression.binary.shift.right'>
+				| V.Read<JavaMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<JavaMap, 'expression.call'>
+				| V.Read<JavaMap, 'expression.call.construct'>
+				| V.Read<JavaMap, 'expression.call.member'>
+				| V.Read<JavaMap, 'expression.call.template'>
+				| V.Read<JavaMap, 'expression.cast'>
+				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<JavaMap, 'expression.conditional'>
+				| V.Read<JavaMap, 'expression.lambda'>
+				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'expression.member_reference'>
+				| V.Read<JavaMap, 'expression.parenthesized'>
+				| V.Read<JavaMap, 'expression.subscript'>
+				| V.Read<JavaMap, 'expression.unary.bitwise_not'>
+				| V.Read<JavaMap, 'expression.unary.negation'>
+				| V.Read<JavaMap, 'expression.unary.not'>
+				| V.Read<JavaMap, 'expression.unary.plus'>
+				| V.Read<JavaMap, 'expression.update.decrement'>
+				| V.Read<JavaMap, 'expression.update.increment'>
+				| V.Read<JavaMap, 'identifier'>
+				| V.Text<JavaMap, 'identifier.receiver'>
+				| V.Read<JavaMap, 'literal.boolean.false'>
+				| V.Read<JavaMap, 'literal.boolean.true'>
+				| V.Read<JavaMap, 'literal.character'>
+				| V.Read<JavaMap, 'literal.class'>
+				| V.Read<JavaMap, 'literal.null'>
+				| V.Read<JavaMap, 'literal.number.float'>
+				| V.Read<JavaMap, 'literal.number.integer'>
+				| V.Read<JavaMap, 'literal.number.integer.binary'>
+				| V.Read<JavaMap, 'literal.number.integer.hex'>
+				| V.Read<JavaMap, 'literal.number.integer.octal'>
+				| V.Read<JavaMap, 'literal.string'>
+				| V.Read<JavaMap, 'literal.string.multiline'>
+				| V.Read<JavaMap, 'statement.switch'>
+				| 'this'
+				| T.ArrayAccess.Parsed
+				| T.AssignmentExpression.Parsed
+				| T.BinaryExpression.Parsed
+				| T.BinaryIntegerLiteral.Parsed
+				| T.CastExpression.Parsed
+				| T.DecimalFloatingPointLiteral.Parsed
+				| T.DecimalIntegerLiteralArm2.Parsed
+				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteral.Parsed
+				| T.HexIntegerLiteral.Parsed
+				| T.InstanceofExpression.Parsed
+				| T.LambdaExpression.Parsed
+				| T.MethodReference.Parsed
+				| T.OctalIntegerLiteral.Parsed
+				| T.ParenthesizedExpression.Parsed
+				| T.StringLiteralLine.Parsed
+				| T.StringLiteralTextBlock.Parsed
+				| T.TemplateExpression.Parsed
+				| T.TernaryExpression.Parsed
+				| T.UnaryExpression.Parsed
+				| T.UpdateExpressionPostfix.Parsed
+				| T.UpdateExpressionPrefix.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.field': {
+			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -299,9 +396,10 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short';
-			readonly $forms: V.Form<'declarators' | 'type'>;
+			readonly $forms: V.Form<'type', never, {}, 'declarators'>;
 		};
 		readonly 'declaration.member.field.private': {
+			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -323,9 +421,10 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short';
-			readonly $forms: V.Form<'declarators' | 'type'>;
+			readonly $forms: V.Form<'type', never, {}, 'declarators'>;
 		};
 		readonly 'declaration.member.field.protected': {
+			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -347,9 +446,10 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short';
-			readonly $forms: V.Form<'declarators' | 'type'>;
+			readonly $forms: V.Form<'type', never, {}, 'declarators'>;
 		};
 		readonly 'declaration.member.field.public': {
+			readonly declarators: V.Unmapped<'java:variable_declarator'>;
 			readonly type:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -371,7 +471,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'int'
 				| 'long'
 				| 'short';
-			readonly $forms: V.Form<'declarators' | 'type'>;
+			readonly $forms: V.Form<'type', never, {}, 'declarators'>;
 		};
 		readonly 'declaration.member.method': {
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -5443,6 +5543,26 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'templateArgument' | 'templateProcessor'>;
 		};
 		readonly 'expression.collection.list': {
+			readonly type:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.generic'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short';
 			readonly $forms:
 				| V.Form<never, 'annotations' | 'content' | 'type'>
 				| V.Form<'content' | 'type', 'variableInitializers'>;
@@ -7516,6 +7636,73 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int32': 'int32';
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
+			};
+		};
+		readonly 'declaration.member.enum_member': {
+			readonly arguments: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.template': 'template';
+				readonly 'expression.cast': 'cast';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.member_reference': 'member_reference';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.multiline': 'multiline';
+				readonly 'statement.switch': 'switch';
 			};
 		};
 		readonly 'declaration.member.field': {
@@ -11109,6 +11296,20 @@ export interface JavaMap extends V.GrammarMap {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
+				readonly 'type.generic': 'generic';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.character': 'character';
+				readonly 'type.primitive.floating.float32': 'float32';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.integral.int16': 'int16';
+				readonly 'type.primitive.integral.int32': 'int32';
+				readonly 'type.primitive.integral.int64': 'int64';
+				readonly 'type.primitive.integral.int8': 'int8';
+			};
+		};
+		readonly 'expression.collection.list': {
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.generic': 'generic';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';

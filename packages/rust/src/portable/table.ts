@@ -58403,6 +58403,7 @@ export const build: PortableBuildTable = {
 		'UnsafeCode',
 		'UntaggedUnions',
 		'ValuedBlocks',
+		'ValuedBreaks',
 		'Visibility',
 		'WhereClauses',
 		'WildcardImports',

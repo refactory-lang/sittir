@@ -94,6 +94,278 @@ const clause_import_wildcard$135_path = (value: clause_import_wildcard$135_path$
 			return unbuilt('clause.import.wildcard.path', value);
 	}
 };
+type declaration_parameter$149_names$Item =
+	| Text<GoMap, 'identifier'>
+	| BuildInput<GoMap, 'identifier'>
+	| GoMap['nodes']['identifier'];
+const declaration_parameter$149_names = (value: declaration_parameter$149_names$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.parameter.names', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.parameter.names', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('declaration.parameter.names', value);
+	}
+};
+type declaration_parameter$149_type$Item =
+	| Text<GoMap, 'identifier'>
+	| BuildInput<GoMap, 'identifier'>
+	| GoMap['nodes']['identifier']
+	| BuildInput<GoMap, 'identifier.qualified'>
+	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
+	| GoMap['nodes']['identifier.qualified']
+	| BuildInput<GoMap, 'type.array'>
+	| TailInput<GoMap, 'type.array', 'array'>
+	| GoMap['nodes']['type.array']
+	| BuildInput<GoMap, 'type.function'>
+	| TailInput<GoMap, 'type.function', 'function'>
+	| GoMap['nodes']['type.function']
+	| BuildInput<GoMap, 'type.generic'>
+	| TailInput<GoMap, 'type.generic', 'generic'>
+	| GoMap['nodes']['type.generic']
+	| BuildInput<GoMap, 'type.object'>
+	| TailInput<GoMap, 'type.object', 'object'>
+	| GoMap['nodes']['type.object']
+	| BuildInput<GoMap, 'type.parenthesized'>
+	| TailInput<GoMap, 'type.parenthesized', 'parenthesized'>
+	| GoMap['nodes']['type.parenthesized']
+	| BuildInput<GoMap, 'type.pointer'>
+	| TailInput<GoMap, 'type.pointer', 'pointer'>
+	| GoMap['nodes']['type.pointer']
+	| Unmapped<'go:interface_type_group'>
+	| Unmapped<'go:map_type'>;
+const declaration_parameter$149_type = (value: declaration_parameter$149_type$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value)));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value)));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(b.negatedType(b.identifier(value)));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeBidirectional(
+				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value)));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.channelTypeBidirectional(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value)));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.negatedType(b.identifier(value)));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(b.negatedType(b.channelTypeReceiveOnly(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeSendOnly(
+				b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value)));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeBidirectional(b.channelTypeSendOnly(b.negatedType(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeBidirectional(b.negatedType(b.channelTypeSendOnly(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value)));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(b.channelTypeBidirectional(b.negatedType(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.negatedType(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.channelTypeSendOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.negatedType(b.identifier(value)));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.negatedType(b.channelTypeBidirectional(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(b.negatedType(b.channelTypeSendOnly(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.channelTypeReceiveOnly(
+				b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.negatedType(b.identifier(value));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.channelTypeBidirectional(b.identifier(value)));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.channelTypeSendOnly(b.identifier(value)));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(b.channelTypeBidirectional(b.channelTypeReceiveOnly(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.channelTypeReceiveOnly(b.identifier(value)));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(b.channelTypeBidirectional(b.channelTypeSendOnly(b.identifier(value))))
+			);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.identifier(value))));
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.negatedType(
+				b.channelTypeReceiveOnly(b.channelTypeSendOnly(b.channelTypeBidirectional(b.identifier(value))))
+			);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.parameter.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 298])) return value;
+		if (seated(value, [260])) return b.interfaceType(value);
+		if (seated(value, [265])) return b.channelTypeBidirectional(value);
+		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
+		if (seated(value, [267])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
+		if (seated(value, [164]))
+			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
+		return unseated('declaration.parameter.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return unbuilt('declaration.parameter.type', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('declaration.parameter.type', value);
+		case 'array':
+		case 'type.array':
+			if (value.element !== undefined && value.length === undefined) return type_array$162(value);
+			return unbuilt('declaration.parameter.type', value);
+		case 'function':
+		case 'type.function':
+			return unbuilt('declaration.parameter.type', value);
+		case 'generic':
+		case 'type.generic':
+			return type_generic$157(value);
+		case 'object':
+		case 'type.object':
+			return unbuilt('declaration.parameter.type', value);
+		case 'parenthesized':
+		case 'type.parenthesized':
+			return type_parenthesized$155(value);
+		case 'pointer':
+		case 'type.pointer':
+			return type_pointer$159(value);
+		default:
+			return unbuilt('declaration.parameter.type', value);
+	}
+};
 type declaration_parameter_variadic$150_name$Item =
 	| Text<GoMap, 'identifier'>
 	| BuildInput<GoMap, 'identifier'>
@@ -1607,6 +1879,16 @@ const comment_line$109 = (input: PathInput<GoMap, 'comment.line'>): ReturnType<t
 	const text = input.$value;
 	return b.commentArm1(text);
 };
+const declaration_parameter$149 = (
+	input: PathInput<GoMap, 'declaration.parameter', 'parameter'>
+): ReturnType<typeof b.parameterDeclaration> => {
+	const unroutedSlot = unroutedIn(input, ['names', 'type']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.parameter', unroutedSlot);
+	return b.parameterDeclaration({
+		names: (input.names ?? []).map(declaration_parameter$149_names),
+		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$149_type(input.type)
+	});
+};
 const declaration_parameter_variadic$150 = (
 	input: PathInput<GoMap, 'declaration.parameter.variadic', 'variadic'>
 ): ReturnType<typeof b.variadicParameterDeclaration> => {
@@ -1861,6 +2143,9 @@ const comment_block = (input: PathInput<GoMap, 'comment.block'>) => {
 const comment_line = (input: PathInput<GoMap, 'comment.line'>) => {
 	return comment_line$109(input);
 };
+const declaration_parameter = (input: PathInput<GoMap, 'declaration.parameter'>) => {
+	return declaration_parameter$149(input);
+};
 const declaration_parameter_variadic = (input: PathInput<GoMap, 'declaration.parameter.variadic'>) => {
 	return declaration_parameter_variadic$150(input);
 };
@@ -1961,7 +2246,7 @@ const type_parenthesized = (input: PathInput<GoMap, 'type.parenthesized'>) => {
 export const portableBuild = {
 	clause: { import: { wildcard: clause_import_wildcard } },
 	comment: { block: comment_block, line: comment_line },
-	declaration: { parameter: { variadic: declaration_parameter_variadic } },
+	declaration: { parameter: Object.assign(declaration_parameter, { variadic: declaration_parameter_variadic }) },
 	literal: {
 		boolean: { false: literal_boolean_false, true: literal_boolean_true },
 		character: literal_character,

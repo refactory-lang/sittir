@@ -912,14 +912,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.declarators: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.constant.modifiers: routed, but its interface does not declare it"
   },
   {
@@ -928,23 +920,7 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.private.declarators: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.constant.private.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.constant.public.declarators: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -976,14 +952,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.constructor.name: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.member.constructor.private.body: routed, but its interface does not declare it"
   },
   {
@@ -993,14 +961,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.member.constructor.private.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.private.name: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1032,14 +992,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.constructor.protected.name: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.member.constructor.protected.throws: routed, but its interface does not declare it"
   },
   {
@@ -1064,14 +1016,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.constructor.public.name: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.member.constructor.public.throws: routed, but its interface does not declare it"
   },
   {
@@ -1081,14 +1025,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.member.constructor.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.arguments: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1112,38 +1048,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.declarators: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.field.private.declarators: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.field.protected.declarators: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.field.public.declarators: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.member.method.annotations: routed, but its interface does not declare it"
   },
   {
@@ -1160,14 +1064,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.dimensions: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.member.method.private.annotations: routed, but its interface does not declare it"
   },
   {
@@ -1177,14 +1073,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.member.method.private.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.private.dimensions: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1216,14 +1104,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.protected.dimensions: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.member.method.protected.throws: routed, but its interface does not declare it"
   },
   {
@@ -1248,14 +1128,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.dimensions: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.member.method.public.throws: routed, but its interface does not declare it"
   },
   {
@@ -1272,14 +1144,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.dimensions: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.member.method.signature.abstract.throws: routed, but its interface does not declare it"
   },
   {
@@ -1289,14 +1153,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.member.method.signature.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.signature.dimensions: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1337,14 +1193,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.module.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter.dimensions: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1721,14 +1569,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "expression.collection.list.content: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.collection.list.type: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -2721,7 +2561,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field: declarators has no exact set"
+    "message": "declaration.member.field: flag static's preset is not one keyword"
   },
   {
     "scope": "grammar",
@@ -2729,7 +2569,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.private: declarators has no exact set"
+    "message": "declaration.member.field.private: a preset at modifiers.elements below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -2737,7 +2577,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.protected: declarators has no exact set"
+    "message": "declaration.member.field.protected: a preset at modifiers.elements below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -2745,7 +2585,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.public: declarators has no exact set"
+    "message": "declaration.member.field.public: a preset at modifiers.elements below a holder with no builder"
   },
   {
     "scope": "grammar",

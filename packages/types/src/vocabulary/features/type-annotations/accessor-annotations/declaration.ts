@@ -8,11 +8,9 @@ export namespace Declaration {
 				G,
 				K,
 				'type',
-				| V.Expression.Any<G>
 				| V.Identifier.Any<G>
 				| V.Literal.Any<G>
-				| V.Pattern.Rest<G>
-				| V.Type.Any<G>
+				| V.Type.AnyWithExpression<G>
 			>;
 		}
 	}

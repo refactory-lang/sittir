@@ -1321,6 +1321,17 @@
           ]
         },
         {
+          "name": "type",
+          "route": "slot",
+          "slot": "type",
+          "path": [
+            {
+              "owner": "composite_literal",
+              "slot": "type"
+            }
+          ]
+        },
+        {
           "name": "body",
           "route": "slot",
           "slot": "body",

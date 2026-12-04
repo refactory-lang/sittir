@@ -9918,6 +9918,7 @@ export const build: PortableBuildTable = {
 							],
 							multiple: true,
 							nonEmpty: true,
+							list: true,
 							seats: [
 								{
 									at: [140, 'names'],
@@ -9976,6 +9977,7 @@ export const build: PortableBuildTable = {
 							],
 							multiple: true,
 							nonEmpty: true,
+							list: true,
 							seats: [
 								{
 									at: [140, 'names'],
@@ -10034,6 +10036,7 @@ export const build: PortableBuildTable = {
 							],
 							multiple: true,
 							nonEmpty: true,
+							list: true,
 							seats: [
 								{
 									at: [140, 'names'],
@@ -13285,8 +13288,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['async', 'const', 'generator', 'default', 'unsafe']
+			]
 		},
 		'declaration.function.private': {
 			root: true,
@@ -16498,8 +16500,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['async', 'const', 'generator', 'default', 'unsafe']
+			]
 		},
 		'declaration.function.public': {
 			root: true,
@@ -19711,8 +19712,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['async', 'const', 'generator', 'default', 'unsafe']
+			]
 		},
 		'declaration.function.signature': {
 			root: true,
@@ -22909,8 +22909,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['async', 'const', 'generator', 'default', 'unsafe']
+			]
 		},
 		'declaration.member.field': {
 			root: true,
@@ -22928,6 +22927,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
+							list: true,
 							seats: [
 								{
 									at: [166, 'names'],
@@ -26041,6 +26041,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [166, 'tag'],
@@ -26053,17 +26054,6 @@ export const build: PortableBuildTable = {
 					flags: {},
 					when: []
 				}
-			],
-			flags: [
-				'computed',
-				'privateName',
-				'abstract',
-				'override',
-				'static',
-				'readonly',
-				'declare',
-				'definite',
-				'optional'
 			]
 		},
 		'declaration.member.field.private': {
@@ -26081,6 +26071,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
+							list: true,
 							seats: [
 								{
 									at: [166, 'names'],
@@ -29194,6 +29185,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [166, 'tag'],
@@ -29211,17 +29203,6 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: [
-				'computed',
-				'privateName',
-				'abstract',
-				'override',
-				'static',
-				'readonly',
-				'declare',
-				'definite',
-				'optional'
 			]
 		},
 		'declaration.member.field.public': {
@@ -29239,6 +29220,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
+							list: true,
 							seats: [
 								{
 									at: [166, 'names'],
@@ -32352,6 +32334,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [166, 'tag'],
@@ -32369,17 +32352,6 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: [
-				'computed',
-				'privateName',
-				'abstract',
-				'override',
-				'static',
-				'readonly',
-				'declare',
-				'definite',
-				'optional'
 			]
 		},
 		'declaration.member.method': {
@@ -35594,19 +35566,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: [
-				'default',
-				'static',
-				'async',
-				'const',
-				'computed',
-				'generator',
-				'privateName',
-				'override',
-				'readonly',
-				'optional',
-				'unsafe'
-			]
+			flags: ['default', 'static']
 		},
 		'declaration.member.method.private': {
 			root: true,
@@ -38820,19 +38780,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: [
-				'default',
-				'static',
-				'async',
-				'const',
-				'computed',
-				'generator',
-				'privateName',
-				'override',
-				'readonly',
-				'optional',
-				'unsafe'
-			]
+			flags: ['default', 'static']
 		},
 		'declaration.member.method.public': {
 			root: true,
@@ -42046,19 +41994,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: [
-				'default',
-				'static',
-				'async',
-				'const',
-				'computed',
-				'generator',
-				'privateName',
-				'override',
-				'readonly',
-				'optional',
-				'unsafe'
-			]
+			flags: ['default', 'static']
 		},
 		'declaration.member.method.signature': {
 			root: true,
@@ -45223,19 +45159,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: [
-				'static',
-				'async',
-				'override',
-				'readonly',
-				'optional',
-				'default',
-				'const',
-				'computed',
-				'generator',
-				'privateName',
-				'unsafe'
-			]
+			flags: ['static', 'default']
 		},
 		'declaration.parameter': {
 			root: true,
@@ -45253,6 +45177,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
+							list: true,
 							seats: [
 								{
 									at: [149, 'names'],
@@ -48350,8 +48275,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['override', 'readonly', 'mutable', 'optional']
+			]
 		},
 		'declaration.parameter.variadic': {
 			root: true,
@@ -51466,8 +51390,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['mutable', 'override', 'readonly', 'optional']
+			]
 		},
 		'declaration.type.interface': {
 			root: true,
@@ -67440,6 +67363,7 @@ export const build: PortableBuildTable = {
 							],
 							multiple: true,
 							nonEmpty: true,
+							list: true,
 							seats: [
 								{
 									at: [147, 'names'],
@@ -67499,6 +67423,7 @@ export const build: PortableBuildTable = {
 							],
 							multiple: true,
 							nonEmpty: true,
+							list: true,
 							seats: [
 								{
 									at: [142, 'names'],
@@ -67683,7 +67608,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['byReference', 'mutable', 'static', 'definite']
+			flags: ['byReference']
 		},
 		'declaration.variable.private': {
 			root: true,
@@ -67701,6 +67626,7 @@ export const build: PortableBuildTable = {
 							],
 							multiple: true,
 							nonEmpty: true,
+							list: true,
 							seats: [
 								{
 									at: [142, 'names'],
@@ -67769,7 +67695,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['byReference', 'mutable', 'static', 'definite']
+			flags: ['byReference']
 		},
 		'declaration.variable.public': {
 			root: true,
@@ -67787,6 +67713,7 @@ export const build: PortableBuildTable = {
 							],
 							multiple: true,
 							nonEmpty: true,
+							list: true,
 							seats: [
 								{
 									at: [142, 'names'],
@@ -67855,7 +67782,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['byReference', 'mutable', 'static', 'definite']
+			flags: ['byReference']
 		},
 		'element.pair': {
 			root: true,
@@ -68000,8 +67927,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['computed']
+			]
 		},
 		'element.spread': {
 			root: true,
@@ -71177,13 +71103,11 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['optionalChain']
+			]
 		},
 		'expression.call.member': {
 			root: false,
-			arms: [],
-			flags: ['optionalChain']
+			arms: []
 		},
 		'expression.cast': {
 			root: true,
@@ -77465,6 +77389,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [218, 'type'],
@@ -77575,6 +77500,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [218, 'type'],
@@ -80933,8 +80859,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['async', 'generator']
+			]
 		},
 		'expression.instantiation': {
 			root: true,
@@ -87697,8 +87622,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['privateName', 'optionalChain']
+			]
 		},
 		'expression.parenthesized': {
 			root: true,
@@ -87923,6 +87847,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [214, 'capacity'],
@@ -88038,8 +87963,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['optionalChain']
+			]
 		},
 		'expression.unary': {
 			root: true,
@@ -90161,6 +90085,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [194, 'initializer'],
@@ -90314,8 +90239,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['static', 'typeOnly']
+			]
 		},
 		'statement.labeled': {
 			root: true,
@@ -90714,7 +90638,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['async']
+			flags: ['define']
 		},
 		'statement.return': {
 			root: true,
@@ -90790,6 +90714,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [198, 'initializer'],
@@ -90896,6 +90821,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [201, 'initializer'],
@@ -103505,8 +103431,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['unsafe']
+			]
 		},
 		'type.generic': {
 			root: true,
@@ -114548,207 +114473,70 @@ export const build: PortableBuildTable = {
 		'264': ['expressions']
 	},
 	features: [
-		'AbstractClasses',
-		'AccessorAnnotations',
-		'AccessorSignatures',
-		'Accessors',
 		'AlgebraicDataTypes',
-		'AmbientDeclarations',
-		'Annotated',
-		'AnnotatedConstants',
-		'AnnotatedLambdas',
-		'ArbitraryPrecisionIntegers',
-		'Arguments',
-		'Assertions',
-		'AssociatedTypes',
-		'AsyncAwait',
-		'AsyncBlocks',
-		'AsyncContexts',
-		'AsyncFunctionExpressions',
-		'AsyncFunctionSignatures',
-		'AsyncIteration',
-		'AsyncLambdas',
-		'Asynchronous',
-		'Attributes',
-		'BareTuples',
-		'BigIntegerRadixes',
 		'BlockComments',
 		'BoundClauses',
 		'BoundedQuantification',
-		'ByteStrings',
 		'CFamilyUnaryOperators',
-		'CLike',
-		'CStrings',
 		'Characters',
-		'ClassLiterals',
-		'ClassVisibility',
-		'Classes',
-		'CoerciveEquality',
-		'CompileTimeEvaluation',
 		'ComplexNumbers',
-		'Comprehensions',
-		'ComputedKeys',
-		'ConcurrencySyntax',
-		'ConditionalExpressions',
-		'ConstGenerics',
+		'CompositeLiterals',
 		'Constants',
-		'ConstrainedTypeParameters',
-		'Coroutines',
 		'CountedLoops',
-		'DebuggerStatements',
-		'Decorators',
-		'DefaultArguments',
-		'DefaultParameterForms',
+		'DeclaratorLists',
 		'DeferredExecution',
 		'Destructuring',
-		'DisposableDeclarations',
-		'DocComments',
-		'DynamicScope',
-		'Elisions',
-		'EllipsisLiteral',
-		'Encapsulation',
 		'Enumerations',
-		'ErrorPropagation',
-		'Exceptions',
-		'ExecStatements',
-		'ExplicitOverrides',
+		'ExplicitFallthrough',
 		'ExplicitReceivers',
-		'ExponentiationAndMembership',
-		'ExternalModules',
-		'FieldEncapsulation',
-		'FieldSignatures',
+		'FieldDeclaratorLists',
 		'FieldsAndModifiers',
-		'ForEachTargets',
-		'ForInHeaders',
 		'ForeignFunctionInterface',
-		'FormatStrings',
-		'FromImports',
-		'FunctionDecorators',
 		'FunctionSignatures',
-		'GeneratorBlocks',
-		'GeneratorFunctions',
-		'Generators',
-		'Generic',
-		'GenericClasses',
-		'GenericConstructors',
-		'GenericExpressions',
-		'GenericItems',
-		'GenericLambdas',
 		'GenericSignatures',
-		'HigherRankPolymorphism',
-		'HtmlComments',
-		'IdentityComparison',
+		'GoDeclarations',
+		'GoExpressions',
+		'GoStatements',
+		'GoTypes',
+		'GotoStatements',
 		'IfAlternative',
-		'ImplicitConcatenation',
 		'ImportAliases',
 		'ImportTrees',
-		'InnerDocComments',
-		'InterfaceConformance',
-		'InterfaceExtends',
 		'Interfaces',
-		'JavaScriptBindings',
-		'JavaScriptClasses',
 		'JavaScriptExpressions',
-		'JavaScriptModules',
 		'JavaScriptOperators',
 		'KeyValuePairs',
 		'LabeledControlFlow',
 		'LabeledStatements',
-		'LeadingPointFloats',
-		'LetPatterns',
-		'Lifetimes',
-		'LineDocComments',
 		'LiteralFacets',
-		'LiteralSuffixes',
-		'LoopLabels',
-		'ManifestTyping',
 		'MapLiterals',
-		'MappingPatterns',
-		'MatchExpressions',
-		'MemberDecorators',
-		'MemberOverrides',
-		'MemberReferences',
+		'MapTypes',
 		'MethodSignatures',
 		'Methods',
 		'ModuleDeclarations',
 		'ModuleVisibility',
 		'Modules',
-		'MultilineByteStrings',
 		'MultilineStrings',
-		'MultipleInheritance',
 		'MultiwayBranch',
-		'NamedArguments',
-		'NonNullAssertions',
-		'NullableTypes',
-		'ObjectOriented',
-		'ObjectPatterns',
-		'OpenModules',
-		'OpenTypeExtension',
-		'OperatorOverloading',
-		'OptionalChaining',
-		'OptionalMembers',
-		'Overloading',
-		'ParamSpecs',
+		'PackageClauses',
 		'ParametricPolymorphism',
-		'PatternMatching',
-		'PostTestLoops',
-		'PrintStatements',
-		'PythonDeclarations',
-		'PythonDestructuring',
-		'PythonOperators',
-		'PythonStatements',
-		'PythonTypeForms',
-		'RangeExpressions',
-		'RawStringForms',
 		'RawStrings',
-		'ReadonlyMembers',
 		'References',
-		'RegularExpressions',
-		'ResourceManagement',
-		'ResourceStatements',
-		'RestPatterns',
-		'RustDeclarations',
-		'RustExpressions',
-		'ScopeDeclarations',
-		'ScopedVisibility',
-		'SetLiterals',
-		'SingleInheritance',
+		'SelectionInitializers',
 		'SliceExpressions',
-		'SpecialMethods',
-		'Specialization',
 		'Spreads',
-		'StaticImports',
-		'StaticStorage',
 		'StaticTypes',
-		'StringInterpolation',
 		'StructLiterals',
 		'StructPatterns',
 		'Structs',
-		'StructuralConformance',
-		'SyntacticMetaprogramming',
 		'SystemsTypes',
-		'TaggedTemplates',
 		'Traits',
-		'TuplePatterns',
-		'TupleStructs',
-		'Tuples',
 		'TypeAlgebra',
 		'TypeAliases',
 		'TypeAnnotations',
 		'TypeExpressions',
-		'TypeOnlyImports',
-		'Typeclasses',
-		'TypedReceivers',
-		'UndefinedValue',
-		'UnicodeStrings',
-		'UnionTypes',
-		'UnitValues',
-		'UnsafeCode',
 		'UntaggedUnions',
-		'ValuedBlocks',
-		'VariadicTypeParameters',
 		'Visibility',
-		'WhereClauses',
 		'WildcardImports',
 		'WildcardPatterns'
 	]

@@ -25,18 +25,12 @@ export interface PortableIds {
 	declaration:
 		| TSKindId.ConstSpec
 		| TSKindId.FieldDeclaration
-		| TSKindId.FieldIdentifier
 		| TSKindId.FunctionDeclaration
-		| TSKindId.Identifier
-		| TSKindId.LabelName
 		| TSKindId.MethodDeclaration
 		| TSKindId.MethodElem
-		| TSKindId.PackageIdentifier
 		| TSKindId.ParameterDeclaration
-		| TSKindId.QualifiedType
 		| TSKindId.ShortVarDeclaration
 		| TSKindId.TypeAlias
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeParameterDeclaration
 		| TSKindId.TypeSpec
 		| TSKindId.VarSpec
@@ -52,8 +46,7 @@ export interface PortableIds {
 		| TSKindId.ConstSpec
 		| TSKindId.FieldDeclaration
 		| TSKindId.MethodDeclaration
-		| TSKindId.MethodElem
-		| TSKindId.TypeAlias;
+		| TSKindId.MethodElem;
 	'declaration.member.constant': TSKindId.ConstSpec;
 	'declaration.member.field': TSKindId.FieldDeclaration;
 	'declaration.member.field.private': TSKindId.FieldDeclaration;
@@ -62,23 +55,7 @@ export interface PortableIds {
 	'declaration.member.method.private': TSKindId.MethodDeclaration;
 	'declaration.member.method.public': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature': TSKindId.MethodElem;
-	'declaration.member.type_alias': TSKindId.TypeAlias;
-	'declaration.parameter':
-		| TSKindId.FieldIdentifier
-		| TSKindId.Identifier
-		| TSKindId.LabelName
-		| TSKindId.PackageIdentifier
-		| TSKindId.ParameterDeclaration
-		| TSKindId.QualifiedType
-		| TSKindId.TypeIdentifier
-		| TSKindId.VariadicParameterDeclaration;
-	'declaration.parameter.identifier':
-		| TSKindId.FieldIdentifier
-		| TSKindId.Identifier
-		| TSKindId.LabelName
-		| TSKindId.PackageIdentifier
-		| TSKindId.QualifiedType
-		| TSKindId.TypeIdentifier;
+	'declaration.parameter': TSKindId.ParameterDeclaration | TSKindId.VariadicParameterDeclaration;
 	'declaration.parameter.variadic': TSKindId.VariadicParameterDeclaration;
 	'declaration.type': TSKindId.TypeAlias | TSKindId.TypeSpec;
 	'declaration.type.interface': TSKindId.TypeSpec;
@@ -98,11 +75,8 @@ export interface PortableIds {
 	expression:
 		| TSKindId.AssignmentStatement
 		| TSKindId.BinaryExpression
-		| TSKindId.Block
-		| TSKindId.BreakStatement
 		| TSKindId.CallExpression
 		| TSKindId.CompositeLiteral
-		| TSKindId.ContinueStatement
 		| TSKindId.DecStatement
 		| TSKindId.EscapeSequenceArm1
 		| TSKindId.EscapeSequenceArm2
@@ -117,10 +91,8 @@ export interface PortableIds {
 		| TSKindId.FloatLiteralArm4Arm1
 		| TSKindId.FloatLiteralArm4Arm2
 		| TSKindId.FloatLiteralArm4Arm3
-		| TSKindId.ForStatement
 		| TSKindId.FuncLiteral
 		| TSKindId.Identifier
-		| TSKindId.IfStatement
 		| TSKindId.ImaginaryLiteralArm1
 		| TSKindId.ImaginaryLiteralArm2
 		| TSKindId.ImaginaryLiteralArm3
@@ -148,7 +120,6 @@ export interface PortableIds {
 		| TSKindId.QualifiedType
 		| TSKindId.RawStringLiteral
 		| TSKindId.RawStringLiteralContent
-		| TSKindId.ReturnStatement
 		| TSKindId.RuneLiteralArm1
 		| TSKindId.RuneLiteralArm2Arm1
 		| TSKindId.RuneLiteralArm2Arm2
@@ -199,8 +170,6 @@ export interface PortableIds {
 	'expression.binary.shift': TSKindId.BinaryExpression;
 	'expression.binary.shift.left': TSKindId.BinaryExpression;
 	'expression.binary.shift.right': TSKindId.BinaryExpression;
-	'expression.block': TSKindId.Block;
-	'expression.break': TSKindId.BreakStatement;
 	'expression.call': TSKindId.CallExpression;
 	'expression.call.member': TSKindId.CallExpression;
 	'expression.cast': TSKindId.TypeAssertionExpression | TSKindId.TypeConversionExpression;
@@ -209,7 +178,6 @@ export interface PortableIds {
 	'expression.collection.list': TSKindId.CompositeLiteral;
 	'expression.collection.map': TSKindId.CompositeLiteral;
 	'expression.collection.struct': TSKindId.CompositeLiteral;
-	'expression.continue': TSKindId.ContinueStatement;
 	'expression.function': TSKindId.FuncLiteral;
 	'expression.identifier':
 		| TSKindId.FieldIdentifier
@@ -218,7 +186,6 @@ export interface PortableIds {
 		| TSKindId.PackageIdentifier
 		| TSKindId.QualifiedType
 		| TSKindId.TypeIdentifier;
-	'expression.if': TSKindId.IfStatement;
 	'expression.instantiation': TSKindId.TypeInstantiationExpression;
 	'expression.literal':
 		| TSKindId.EscapeSequenceArm1
@@ -261,11 +228,9 @@ export interface PortableIds {
 		| TSKindId.RuneLiteralArm2Arm4
 		| TSKindId.RuneLiteralArm2Arm5
 		| TSKindId.True;
-	'expression.loop': TSKindId.ForStatement;
 	'expression.member': TSKindId.SelectorExpression;
 	'expression.parenthesized': TSKindId.ParenthesizedExpression;
 	'expression.reference': TSKindId.UnaryExpression;
-	'expression.return': TSKindId.ReturnStatement;
 	'expression.slice': TSKindId.SliceExpression;
 	'expression.subscript': TSKindId.IndexExpression;
 	'expression.unary': TSKindId.UnaryExpression;
@@ -612,18 +577,12 @@ export interface PortableIds {
 	'statement.declaration':
 		| TSKindId.ConstSpec
 		| TSKindId.FieldDeclaration
-		| TSKindId.FieldIdentifier
 		| TSKindId.FunctionDeclaration
-		| TSKindId.Identifier
-		| TSKindId.LabelName
 		| TSKindId.MethodDeclaration
 		| TSKindId.MethodElem
-		| TSKindId.PackageIdentifier
 		| TSKindId.ParameterDeclaration
-		| TSKindId.QualifiedType
 		| TSKindId.ShortVarDeclaration
 		| TSKindId.TypeAlias
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeParameterDeclaration
 		| TSKindId.TypeSpec
 		| TSKindId.VarSpec
@@ -632,11 +591,8 @@ export interface PortableIds {
 	'statement.expression':
 		| TSKindId.AssignmentStatement
 		| TSKindId.BinaryExpression
-		| TSKindId.Block
-		| TSKindId.BreakStatement
 		| TSKindId.CallExpression
 		| TSKindId.CompositeLiteral
-		| TSKindId.ContinueStatement
 		| TSKindId.DecStatement
 		| TSKindId.EscapeSequenceArm1
 		| TSKindId.EscapeSequenceArm2
@@ -651,10 +607,8 @@ export interface PortableIds {
 		| TSKindId.FloatLiteralArm4Arm1
 		| TSKindId.FloatLiteralArm4Arm2
 		| TSKindId.FloatLiteralArm4Arm3
-		| TSKindId.ForStatement
 		| TSKindId.FuncLiteral
 		| TSKindId.Identifier
-		| TSKindId.IfStatement
 		| TSKindId.ImaginaryLiteralArm1
 		| TSKindId.ImaginaryLiteralArm2
 		| TSKindId.ImaginaryLiteralArm3
@@ -682,7 +636,6 @@ export interface PortableIds {
 		| TSKindId.QualifiedType
 		| TSKindId.RawStringLiteral
 		| TSKindId.RawStringLiteralContent
-		| TSKindId.ReturnStatement
 		| TSKindId.RuneLiteralArm1
 		| TSKindId.RuneLiteralArm2Arm1
 		| TSKindId.RuneLiteralArm2Arm2
@@ -708,149 +661,20 @@ export interface PortableIds {
 	type:
 		| TSKindId.PointerTypeFieldDeclarationArm
 		| TSKindId.ArrayType
-		| TSKindId.AssignmentStatement
-		| TSKindId.BinaryExpression
-		| TSKindId.Block
-		| TSKindId.BreakStatement
-		| TSKindId.CallExpression
-		| TSKindId.CompositeLiteral
-		| TSKindId.ContinueStatement
-		| TSKindId.DecStatement
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5
-		| TSKindId.False
 		| TSKindId.FieldIdentifier
-		| TSKindId.FloatLiteralArm1
-		| TSKindId.FloatLiteralArm2
-		| TSKindId.FloatLiteralArm3
-		| TSKindId.FloatLiteralArm4Arm1
-		| TSKindId.FloatLiteralArm4Arm2
-		| TSKindId.FloatLiteralArm4Arm3
-		| TSKindId.ForStatement
-		| TSKindId.FuncLiteral
 		| TSKindId.FunctionType
 		| TSKindId.GenericType
 		| TSKindId.Identifier
-		| TSKindId.IfStatement
-		| TSKindId.ImaginaryLiteralArm1
-		| TSKindId.ImaginaryLiteralArm2
-		| TSKindId.ImaginaryLiteralArm3
-		| TSKindId.ImaginaryLiteralArm4
-		| TSKindId.ImaginaryLiteralArm5
-		| TSKindId.ImaginaryLiteralArm6
-		| TSKindId.ImaginaryLiteralArm7
-		| TSKindId.ImaginaryLiteralArm8
-		| TSKindId.ImaginaryLiteralArm9Arm1
-		| TSKindId.ImaginaryLiteralArm9Arm2
-		| TSKindId.ImaginaryLiteralArm9Arm3
 		| TSKindId.ImplicitLengthArrayType
-		| TSKindId.IncStatement
-		| TSKindId.IndexExpression
-		| TSKindId.IntLiteralArm1
-		| TSKindId.IntLiteralArm2
-		| TSKindId.IntLiteralArm3
-		| TSKindId.IntLiteralArm4
-		| TSKindId.IntLiteralArm5
-		| TSKindId.InterpretedStringLiteral
-		| TSKindId.InterpretedStringLiteralContent
 		| TSKindId.LabelName
-		| TSKindId.Nil
 		| TSKindId.PackageIdentifier
-		| TSKindId.ParenthesizedExpression
 		| TSKindId.ParenthesizedType
 		| TSKindId.PointerType
 		| TSKindId.QualifiedType
-		| TSKindId.RawStringLiteral
-		| TSKindId.RawStringLiteralContent
-		| TSKindId.ReturnStatement
-		| TSKindId.RuneLiteralArm1
-		| TSKindId.RuneLiteralArm2Arm1
-		| TSKindId.RuneLiteralArm2Arm2
-		| TSKindId.RuneLiteralArm2Arm3
-		| TSKindId.RuneLiteralArm2Arm4
-		| TSKindId.RuneLiteralArm2Arm5
-		| TSKindId.SelectorExpression
-		| TSKindId.SliceExpression
 		| TSKindId.SliceType
 		| TSKindId.StructType
-		| TSKindId.True
-		| TSKindId.TypeAssertionExpression
-		| TSKindId.TypeConversionExpression
-		| TSKindId.TypeIdentifier
-		| TSKindId.TypeInstantiationExpression
-		| TSKindId.UnaryExpression;
+		| TSKindId.TypeIdentifier;
 	'type.array': TSKindId.ArrayType | TSKindId.ImplicitLengthArrayType | TSKindId.SliceType;
-	'type.expression':
-		| TSKindId.AssignmentStatement
-		| TSKindId.BinaryExpression
-		| TSKindId.Block
-		| TSKindId.BreakStatement
-		| TSKindId.CallExpression
-		| TSKindId.CompositeLiteral
-		| TSKindId.ContinueStatement
-		| TSKindId.DecStatement
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
-		| TSKindId.EscapeSequenceArm5
-		| TSKindId.False
-		| TSKindId.FieldIdentifier
-		| TSKindId.FloatLiteralArm1
-		| TSKindId.FloatLiteralArm2
-		| TSKindId.FloatLiteralArm3
-		| TSKindId.FloatLiteralArm4Arm1
-		| TSKindId.FloatLiteralArm4Arm2
-		| TSKindId.FloatLiteralArm4Arm3
-		| TSKindId.ForStatement
-		| TSKindId.FuncLiteral
-		| TSKindId.Identifier
-		| TSKindId.IfStatement
-		| TSKindId.ImaginaryLiteralArm1
-		| TSKindId.ImaginaryLiteralArm2
-		| TSKindId.ImaginaryLiteralArm3
-		| TSKindId.ImaginaryLiteralArm4
-		| TSKindId.ImaginaryLiteralArm5
-		| TSKindId.ImaginaryLiteralArm6
-		| TSKindId.ImaginaryLiteralArm7
-		| TSKindId.ImaginaryLiteralArm8
-		| TSKindId.ImaginaryLiteralArm9Arm1
-		| TSKindId.ImaginaryLiteralArm9Arm2
-		| TSKindId.ImaginaryLiteralArm9Arm3
-		| TSKindId.IncStatement
-		| TSKindId.IndexExpression
-		| TSKindId.IntLiteralArm1
-		| TSKindId.IntLiteralArm2
-		| TSKindId.IntLiteralArm3
-		| TSKindId.IntLiteralArm4
-		| TSKindId.IntLiteralArm5
-		| TSKindId.InterpretedStringLiteral
-		| TSKindId.InterpretedStringLiteralContent
-		| TSKindId.LabelName
-		| TSKindId.Nil
-		| TSKindId.PackageIdentifier
-		| TSKindId.ParenthesizedExpression
-		| TSKindId.QualifiedType
-		| TSKindId.RawStringLiteral
-		| TSKindId.RawStringLiteralContent
-		| TSKindId.ReturnStatement
-		| TSKindId.RuneLiteralArm1
-		| TSKindId.RuneLiteralArm2Arm1
-		| TSKindId.RuneLiteralArm2Arm2
-		| TSKindId.RuneLiteralArm2Arm3
-		| TSKindId.RuneLiteralArm2Arm4
-		| TSKindId.RuneLiteralArm2Arm5
-		| TSKindId.SelectorExpression
-		| TSKindId.SliceExpression
-		| TSKindId.True
-		| TSKindId.TypeAssertionExpression
-		| TSKindId.TypeConversionExpression
-		| TSKindId.TypeIdentifier
-		| TSKindId.TypeInstantiationExpression
-		| TSKindId.UnaryExpression;
 	'type.function': TSKindId.FunctionType;
 	'type.generic': TSKindId.GenericType;
 	'type.identifier':
@@ -894,9 +718,7 @@ export interface PortableTexts {
 	'declaration.member.method.private': never;
 	'declaration.member.method.public': never;
 	'declaration.member.method.signature': never;
-	'declaration.member.type_alias': never;
 	'declaration.parameter': never;
-	'declaration.parameter.identifier': never;
 	'declaration.parameter.variadic': never;
 	'declaration.type': never;
 	'declaration.type.interface': never;
@@ -950,8 +772,6 @@ export interface PortableTexts {
 	'expression.binary.shift': never;
 	'expression.binary.shift.left': never;
 	'expression.binary.shift.right': never;
-	'expression.block': never;
-	'expression.break': never;
 	'expression.call': never;
 	'expression.call.member': never;
 	'expression.cast': never;
@@ -960,17 +780,13 @@ export interface PortableTexts {
 	'expression.collection.list': never;
 	'expression.collection.map': never;
 	'expression.collection.struct': never;
-	'expression.continue': never;
 	'expression.function': never;
 	'expression.identifier': never;
-	'expression.if': never;
 	'expression.instantiation': never;
 	'expression.literal': never;
-	'expression.loop': never;
 	'expression.member': never;
 	'expression.parenthesized': never;
 	'expression.reference': never;
-	'expression.return': never;
 	'expression.slice': never;
 	'expression.subscript': never;
 	'expression.unary': never;
@@ -1027,7 +843,6 @@ export interface PortableTexts {
 	'statement.switch': never;
 	type: never;
 	'type.array': never;
-	'type.expression': never;
 	'type.function': never;
 	'type.generic': never;
 	'type.identifier': never;
@@ -1096,7 +911,6 @@ export interface PortableKindsAt {
 		readonly constant: PortableKindsAt['declaration.member.constant'];
 		readonly field: PortableKindsAt['declaration.member.field'];
 		readonly method: PortableKindsAt['declaration.member.method'];
-		readonly type_alias: PortableKindsAt['declaration.member.type_alias'];
 	};
 	'declaration.member.constant': { readonly $namespace: 'declaration.member.constant' };
 	'declaration.member.field': {
@@ -1115,13 +929,10 @@ export interface PortableKindsAt {
 	'declaration.member.method.private': { readonly $path: 'declaration.member.method.private' };
 	'declaration.member.method.public': { readonly $path: 'declaration.member.method.public' };
 	'declaration.member.method.signature': { readonly $path: 'declaration.member.method.signature' };
-	'declaration.member.type_alias': { readonly $namespace: 'declaration.member.type_alias' };
 	'declaration.parameter': {
 		readonly $path: 'declaration.parameter';
-		readonly identifier: PortableKindsAt['declaration.parameter.identifier'];
 		readonly variadic: PortableKindsAt['declaration.parameter.variadic'];
 	};
-	'declaration.parameter.identifier': { readonly $namespace: 'declaration.parameter.identifier' };
 	'declaration.parameter.variadic': { readonly $path: 'declaration.parameter.variadic' };
 	'declaration.type': {
 		readonly $namespace: 'declaration.type';
@@ -1163,22 +974,16 @@ export interface PortableKindsAt {
 		readonly $path: 'expression';
 		readonly assignment: PortableKindsAt['expression.assignment'];
 		readonly binary: PortableKindsAt['expression.binary'];
-		readonly block: PortableKindsAt['expression.block'];
-		readonly break: PortableKindsAt['expression.break'];
 		readonly call: PortableKindsAt['expression.call'];
 		readonly cast: PortableKindsAt['expression.cast'];
 		readonly collection: PortableKindsAt['expression.collection'];
-		readonly continue: PortableKindsAt['expression.continue'];
 		readonly function: PortableKindsAt['expression.function'];
 		readonly identifier: PortableKindsAt['expression.identifier'];
-		readonly if: PortableKindsAt['expression.if'];
 		readonly instantiation: PortableKindsAt['expression.instantiation'];
 		readonly literal: PortableKindsAt['expression.literal'];
-		readonly loop: PortableKindsAt['expression.loop'];
 		readonly member: PortableKindsAt['expression.member'];
 		readonly parenthesized: PortableKindsAt['expression.parenthesized'];
 		readonly reference: PortableKindsAt['expression.reference'];
-		readonly return: PortableKindsAt['expression.return'];
 		readonly slice: PortableKindsAt['expression.slice'];
 		readonly subscript: PortableKindsAt['expression.subscript'];
 		readonly unary: PortableKindsAt['expression.unary'];
@@ -1270,8 +1075,6 @@ export interface PortableKindsAt {
 	};
 	'expression.binary.shift.left': { readonly $path: 'expression.binary.shift.left' };
 	'expression.binary.shift.right': { readonly $path: 'expression.binary.shift.right' };
-	'expression.block': { readonly $namespace: 'expression.block' };
-	'expression.break': { readonly $namespace: 'expression.break' };
 	'expression.call': { readonly $path: 'expression.call'; readonly member: PortableKindsAt['expression.call.member'] };
 	'expression.call.member': { readonly $path: 'expression.call.member' };
 	'expression.cast': {
@@ -1288,17 +1091,13 @@ export interface PortableKindsAt {
 	'expression.collection.list': { readonly $path: 'expression.collection.list' };
 	'expression.collection.map': { readonly $path: 'expression.collection.map' };
 	'expression.collection.struct': { readonly $path: 'expression.collection.struct' };
-	'expression.continue': { readonly $namespace: 'expression.continue' };
 	'expression.function': { readonly $path: 'expression.function' };
 	'expression.identifier': { readonly $namespace: 'expression.identifier' };
-	'expression.if': { readonly $namespace: 'expression.if' };
 	'expression.instantiation': { readonly $path: 'expression.instantiation' };
 	'expression.literal': { readonly $namespace: 'expression.literal' };
-	'expression.loop': { readonly $namespace: 'expression.loop' };
 	'expression.member': { readonly $path: 'expression.member' };
 	'expression.parenthesized': { readonly $path: 'expression.parenthesized' };
 	'expression.reference': { readonly $path: 'expression.reference' };
-	'expression.return': { readonly $namespace: 'expression.return' };
 	'expression.slice': { readonly $path: 'expression.slice' };
 	'expression.subscript': { readonly $path: 'expression.subscript' };
 	'expression.unary': {
@@ -1423,7 +1222,6 @@ export interface PortableKindsAt {
 	type: {
 		readonly $path: 'type';
 		readonly array: PortableKindsAt['type.array'];
-		readonly expression: PortableKindsAt['type.expression'];
 		readonly function: PortableKindsAt['type.function'];
 		readonly generic: PortableKindsAt['type.generic'];
 		readonly identifier: PortableKindsAt['type.identifier'];
@@ -1432,7 +1230,6 @@ export interface PortableKindsAt {
 		readonly pointer: PortableKindsAt['type.pointer'];
 	};
 	'type.array': { readonly $path: 'type.array' };
-	'type.expression': { readonly $namespace: 'type.expression' };
 	'type.function': { readonly $path: 'type.function' };
 	'type.generic': { readonly $path: 'type.generic' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
@@ -1553,7 +1350,6 @@ export interface PortableIsAt {
 		readonly constant: PortableIsAt['declaration.member.constant'];
 		readonly field: PortableIsAt['declaration.member.field'];
 		readonly method: PortableIsAt['declaration.member.method'];
-		readonly type_alias: PortableIsAt['declaration.member.type_alias'];
 	};
 	'declaration.member.constant': PortableGuard<
 		PortableIds['declaration.member.constant'],
@@ -1610,27 +1406,12 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.member.method.signature']
 	> & {};
-	'declaration.member.type_alias': PortableGuard<
-		PortableIds['declaration.member.type_alias'],
-		GoNode,
-		TSKindId,
-		PortableTexts['declaration.member.type_alias']
-	> & {};
 	'declaration.parameter': PortableGuard<
 		PortableIds['declaration.parameter'],
 		GoNode,
 		TSKindId,
 		PortableTexts['declaration.parameter']
-	> & {
-		readonly identifier: PortableIsAt['declaration.parameter.identifier'];
-		readonly variadic: PortableIsAt['declaration.parameter.variadic'];
-	};
-	'declaration.parameter.identifier': PortableGuard<
-		PortableIds['declaration.parameter.identifier'],
-		GoNode,
-		TSKindId,
-		PortableTexts['declaration.parameter.identifier']
-	> & {};
+	> & { readonly variadic: PortableIsAt['declaration.parameter.variadic'] };
 	'declaration.parameter.variadic': PortableGuard<
 		PortableIds['declaration.parameter.variadic'],
 		GoNode,
@@ -1736,22 +1517,16 @@ export interface PortableIsAt {
 	expression: PortableGuard<PortableIds['expression'], GoNode, TSKindId, PortableTexts['expression']> & {
 		readonly assignment: PortableIsAt['expression.assignment'];
 		readonly binary: PortableIsAt['expression.binary'];
-		readonly block: PortableIsAt['expression.block'];
-		readonly break: PortableIsAt['expression.break'];
 		readonly call: PortableIsAt['expression.call'];
 		readonly cast: PortableIsAt['expression.cast'];
 		readonly collection: PortableIsAt['expression.collection'];
-		readonly continue: PortableIsAt['expression.continue'];
 		readonly function: PortableIsAt['expression.function'];
 		readonly identifier: PortableIsAt['expression.identifier'];
-		readonly if: PortableIsAt['expression.if'];
 		readonly instantiation: PortableIsAt['expression.instantiation'];
 		readonly literal: PortableIsAt['expression.literal'];
-		readonly loop: PortableIsAt['expression.loop'];
 		readonly member: PortableIsAt['expression.member'];
 		readonly parenthesized: PortableIsAt['expression.parenthesized'];
 		readonly reference: PortableIsAt['expression.reference'];
-		readonly return: PortableIsAt['expression.return'];
 		readonly slice: PortableIsAt['expression.slice'];
 		readonly subscript: PortableIsAt['expression.subscript'];
 		readonly unary: PortableIsAt['expression.unary'];
@@ -2013,18 +1788,6 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['expression.binary.shift.right']
 	> & {};
-	'expression.block': PortableGuard<
-		PortableIds['expression.block'],
-		GoNode,
-		TSKindId,
-		PortableTexts['expression.block']
-	> & {};
-	'expression.break': PortableGuard<
-		PortableIds['expression.break'],
-		GoNode,
-		TSKindId,
-		PortableTexts['expression.break']
-	> & {};
 	'expression.call': PortableGuard<
 		PortableIds['expression.call'],
 		GoNode,
@@ -2077,12 +1840,6 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['expression.collection.struct']
 	> & {};
-	'expression.continue': PortableGuard<
-		PortableIds['expression.continue'],
-		GoNode,
-		TSKindId,
-		PortableTexts['expression.continue']
-	> & {};
 	'expression.function': PortableGuard<
 		PortableIds['expression.function'],
 		GoNode,
@@ -2095,7 +1852,6 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['expression.identifier']
 	> & {};
-	'expression.if': PortableGuard<PortableIds['expression.if'], GoNode, TSKindId, PortableTexts['expression.if']> & {};
 	'expression.instantiation': PortableGuard<
 		PortableIds['expression.instantiation'],
 		GoNode,
@@ -2107,12 +1863,6 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['expression.literal']
-	> & {};
-	'expression.loop': PortableGuard<
-		PortableIds['expression.loop'],
-		GoNode,
-		TSKindId,
-		PortableTexts['expression.loop']
 	> & {};
 	'expression.member': PortableGuard<
 		PortableIds['expression.member'],
@@ -2131,12 +1881,6 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['expression.reference']
-	> & {};
-	'expression.return': PortableGuard<
-		PortableIds['expression.return'],
-		GoNode,
-		TSKindId,
-		PortableTexts['expression.return']
 	> & {};
 	'expression.slice': PortableGuard<
 		PortableIds['expression.slice'],
@@ -2467,7 +2211,6 @@ export interface PortableIsAt {
 	> & {};
 	type: PortableGuard<PortableIds['type'], GoNode, TSKindId, PortableTexts['type']> & {
 		readonly array: PortableIsAt['type.array'];
-		readonly expression: PortableIsAt['type.expression'];
 		readonly function: PortableIsAt['type.function'];
 		readonly generic: PortableIsAt['type.generic'];
 		readonly identifier: PortableIsAt['type.identifier'];
@@ -2476,12 +2219,6 @@ export interface PortableIsAt {
 		readonly pointer: PortableIsAt['type.pointer'];
 	};
 	'type.array': PortableGuard<PortableIds['type.array'], GoNode, TSKindId, PortableTexts['type.array']> & {};
-	'type.expression': PortableGuard<
-		PortableIds['type.expression'],
-		GoNode,
-		TSKindId,
-		PortableTexts['type.expression']
-	> & {};
 	'type.function': PortableGuard<PortableIds['type.function'], GoNode, TSKindId, PortableTexts['type.function']> & {};
 	'type.generic': PortableGuard<PortableIds['type.generic'], GoNode, TSKindId, PortableTexts['type.generic']> & {};
 	'type.identifier': PortableGuard<
@@ -2554,25 +2291,19 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.ConstSpec,
 				TSKindId.FieldDeclaration,
-				TSKindId.FieldIdentifier,
 				TSKindId.FunctionDeclaration,
-				TSKindId.Identifier,
-				TSKindId.LabelName,
 				TSKindId.MethodDeclaration,
 				TSKindId.MethodElem,
-				TSKindId.PackageIdentifier,
 				TSKindId.ParameterDeclaration,
-				TSKindId.QualifiedType,
 				TSKindId.ShortVarDeclaration,
 				TSKindId.TypeAlias,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeParameterDeclaration,
 				TSKindId.TypeSpec,
 				TSKindId.VarSpec,
 				TSKindId.VariadicParameterDeclaration
 			],
 			exact: true,
-			targets: ['declaration.constant', 'declaration.type.type_alias', 'identifier']
+			targets: ['declaration.constant']
 		},
 		'declaration.constant': { ids: [TSKindId.ConstSpec], exact: true },
 		'declaration.constant.private': { ids: [TSKindId.ConstSpec], exact: false },
@@ -2582,15 +2313,9 @@ const table: PortableTable = {
 		'declaration.function.public': { ids: [TSKindId.FunctionDeclaration], exact: false },
 		'declaration.function.signature': { ids: [TSKindId.FunctionDeclaration], exact: false },
 		'declaration.member': {
-			ids: [
-				TSKindId.ConstSpec,
-				TSKindId.FieldDeclaration,
-				TSKindId.MethodDeclaration,
-				TSKindId.MethodElem,
-				TSKindId.TypeAlias
-			],
+			ids: [TSKindId.ConstSpec, TSKindId.FieldDeclaration, TSKindId.MethodDeclaration, TSKindId.MethodElem],
 			exact: true,
-			targets: ['declaration.constant', 'declaration.type.type_alias']
+			targets: ['declaration.constant']
 		},
 		'declaration.member.constant': { ids: [TSKindId.ConstSpec], exact: true, targets: ['declaration.constant'] },
 		'declaration.member.field': { ids: [TSKindId.FieldDeclaration], exact: true },
@@ -2600,36 +2325,9 @@ const table: PortableTable = {
 		'declaration.member.method.private': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.method.public': { ids: [TSKindId.MethodDeclaration], exact: false },
 		'declaration.member.method.signature': { ids: [TSKindId.MethodElem], exact: true },
-		'declaration.member.type_alias': {
-			ids: [TSKindId.TypeAlias],
-			exact: true,
-			targets: ['declaration.type.type_alias']
-		},
 		'declaration.parameter': {
-			ids: [
-				TSKindId.FieldIdentifier,
-				TSKindId.Identifier,
-				TSKindId.LabelName,
-				TSKindId.PackageIdentifier,
-				TSKindId.ParameterDeclaration,
-				TSKindId.QualifiedType,
-				TSKindId.TypeIdentifier,
-				TSKindId.VariadicParameterDeclaration
-			],
-			exact: true,
-			targets: ['identifier']
-		},
-		'declaration.parameter.identifier': {
-			ids: [
-				TSKindId.FieldIdentifier,
-				TSKindId.Identifier,
-				TSKindId.LabelName,
-				TSKindId.PackageIdentifier,
-				TSKindId.QualifiedType,
-				TSKindId.TypeIdentifier
-			],
-			exact: true,
-			targets: ['identifier']
+			ids: [TSKindId.ParameterDeclaration, TSKindId.VariadicParameterDeclaration],
+			exact: true
 		},
 		'declaration.parameter.variadic': { ids: [TSKindId.VariadicParameterDeclaration], exact: true },
 		'declaration.type': { ids: [TSKindId.TypeAlias, TSKindId.TypeSpec], exact: false },
@@ -2651,11 +2349,8 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.AssignmentStatement,
 				TSKindId.BinaryExpression,
-				TSKindId.Block,
-				TSKindId.BreakStatement,
 				TSKindId.CallExpression,
 				TSKindId.CompositeLiteral,
-				TSKindId.ContinueStatement,
 				TSKindId.DecStatement,
 				TSKindId.EscapeSequenceArm1,
 				TSKindId.EscapeSequenceArm2,
@@ -2670,10 +2365,8 @@ const table: PortableTable = {
 				TSKindId.FloatLiteralArm4Arm1,
 				TSKindId.FloatLiteralArm4Arm2,
 				TSKindId.FloatLiteralArm4Arm3,
-				TSKindId.ForStatement,
 				TSKindId.FuncLiteral,
 				TSKindId.Identifier,
-				TSKindId.IfStatement,
 				TSKindId.ImaginaryLiteralArm1,
 				TSKindId.ImaginaryLiteralArm2,
 				TSKindId.ImaginaryLiteralArm3,
@@ -2701,7 +2394,6 @@ const table: PortableTable = {
 				TSKindId.QualifiedType,
 				TSKindId.RawStringLiteral,
 				TSKindId.RawStringLiteralContent,
-				TSKindId.ReturnStatement,
 				TSKindId.RuneLiteralArm1,
 				TSKindId.RuneLiteralArm2Arm1,
 				TSKindId.RuneLiteralArm2Arm2,
@@ -2718,16 +2410,7 @@ const table: PortableTable = {
 				TSKindId.UnaryExpression
 			],
 			exact: false,
-			targets: [
-				'identifier',
-				'literal',
-				'statement.block',
-				'statement.break',
-				'statement.continue',
-				'statement.if',
-				'statement.loop',
-				'statement.return'
-			]
+			targets: ['identifier', 'literal']
 		},
 		'expression.assignment': { ids: [TSKindId.AssignmentStatement], exact: true },
 		'expression.assignment.compound': { ids: [TSKindId.AssignmentStatement], exact: false },
@@ -2765,8 +2448,6 @@ const table: PortableTable = {
 		'expression.binary.shift': { ids: [TSKindId.BinaryExpression], exact: false },
 		'expression.binary.shift.left': { ids: [TSKindId.BinaryExpression], exact: false },
 		'expression.binary.shift.right': { ids: [TSKindId.BinaryExpression], exact: false },
-		'expression.block': { ids: [TSKindId.Block], exact: true, targets: ['statement.block'] },
-		'expression.break': { ids: [TSKindId.BreakStatement], exact: true, targets: ['statement.break'] },
 		'expression.call': { ids: [TSKindId.CallExpression], exact: true },
 		'expression.call.member': { ids: [TSKindId.CallExpression], exact: false },
 		'expression.cast': { ids: [TSKindId.TypeAssertionExpression, TSKindId.TypeConversionExpression], exact: true },
@@ -2775,7 +2456,6 @@ const table: PortableTable = {
 		'expression.collection.list': { ids: [TSKindId.CompositeLiteral], exact: false },
 		'expression.collection.map': { ids: [TSKindId.CompositeLiteral], exact: false },
 		'expression.collection.struct': { ids: [TSKindId.CompositeLiteral], exact: false },
-		'expression.continue': { ids: [TSKindId.ContinueStatement], exact: true, targets: ['statement.continue'] },
 		'expression.function': { ids: [TSKindId.FuncLiteral], exact: true },
 		'expression.identifier': {
 			ids: [
@@ -2789,7 +2469,6 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['identifier']
 		},
-		'expression.if': { ids: [TSKindId.IfStatement], exact: true, targets: ['statement.if'] },
 		'expression.instantiation': { ids: [TSKindId.TypeInstantiationExpression], exact: true },
 		'expression.literal': {
 			ids: [
@@ -2837,11 +2516,9 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['literal']
 		},
-		'expression.loop': { ids: [TSKindId.ForStatement], exact: true, targets: ['statement.loop'] },
 		'expression.member': { ids: [TSKindId.SelectorExpression], exact: true },
 		'expression.parenthesized': { ids: [TSKindId.ParenthesizedExpression], exact: true },
 		'expression.reference': { ids: [TSKindId.UnaryExpression], exact: false },
-		'expression.return': { ids: [TSKindId.ReturnStatement], exact: true, targets: ['statement.return'] },
 		'expression.slice': { ids: [TSKindId.SliceExpression], exact: true },
 		'expression.subscript': { ids: [TSKindId.IndexExpression], exact: true },
 		'expression.unary': { ids: [TSKindId.UnaryExpression], exact: true },
@@ -3239,20 +2916,7 @@ const table: PortableTable = {
 				TSKindId.VariadicParameterDeclaration
 			],
 			exact: false,
-			targets: [
-				'declaration',
-				'declaration.constant',
-				'declaration.type.type_alias',
-				'expression',
-				'identifier',
-				'literal',
-				'statement.block',
-				'statement.break',
-				'statement.continue',
-				'statement.if',
-				'statement.loop',
-				'statement.return'
-			]
+			targets: ['declaration', 'declaration.constant', 'expression', 'identifier', 'literal']
 		},
 		'statement.block': { ids: [TSKindId.Block], exact: true },
 		'statement.break': { ids: [TSKindId.BreakStatement], exact: true },
@@ -3261,36 +2925,27 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.ConstSpec,
 				TSKindId.FieldDeclaration,
-				TSKindId.FieldIdentifier,
 				TSKindId.FunctionDeclaration,
-				TSKindId.Identifier,
-				TSKindId.LabelName,
 				TSKindId.MethodDeclaration,
 				TSKindId.MethodElem,
-				TSKindId.PackageIdentifier,
 				TSKindId.ParameterDeclaration,
-				TSKindId.QualifiedType,
 				TSKindId.ShortVarDeclaration,
 				TSKindId.TypeAlias,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeParameterDeclaration,
 				TSKindId.TypeSpec,
 				TSKindId.VarSpec,
 				TSKindId.VariadicParameterDeclaration
 			],
 			exact: true,
-			targets: ['declaration', 'declaration.constant', 'declaration.type.type_alias', 'identifier']
+			targets: ['declaration', 'declaration.constant']
 		},
 		'statement.empty': { ids: [TSKindId.EmptyStatement], exact: true },
 		'statement.expression': {
 			ids: [
 				TSKindId.AssignmentStatement,
 				TSKindId.BinaryExpression,
-				TSKindId.Block,
-				TSKindId.BreakStatement,
 				TSKindId.CallExpression,
 				TSKindId.CompositeLiteral,
-				TSKindId.ContinueStatement,
 				TSKindId.DecStatement,
 				TSKindId.EscapeSequenceArm1,
 				TSKindId.EscapeSequenceArm2,
@@ -3305,10 +2960,8 @@ const table: PortableTable = {
 				TSKindId.FloatLiteralArm4Arm1,
 				TSKindId.FloatLiteralArm4Arm2,
 				TSKindId.FloatLiteralArm4Arm3,
-				TSKindId.ForStatement,
 				TSKindId.FuncLiteral,
 				TSKindId.Identifier,
-				TSKindId.IfStatement,
 				TSKindId.ImaginaryLiteralArm1,
 				TSKindId.ImaginaryLiteralArm2,
 				TSKindId.ImaginaryLiteralArm3,
@@ -3336,7 +2989,6 @@ const table: PortableTable = {
 				TSKindId.QualifiedType,
 				TSKindId.RawStringLiteral,
 				TSKindId.RawStringLiteralContent,
-				TSKindId.ReturnStatement,
 				TSKindId.RuneLiteralArm1,
 				TSKindId.RuneLiteralArm2Arm1,
 				TSKindId.RuneLiteralArm2Arm2,
@@ -3353,17 +3005,7 @@ const table: PortableTable = {
 				TSKindId.UnaryExpression
 			],
 			exact: false,
-			targets: [
-				'expression',
-				'identifier',
-				'literal',
-				'statement.block',
-				'statement.break',
-				'statement.continue',
-				'statement.if',
-				'statement.loop',
-				'statement.return'
-			]
+			targets: ['expression', 'identifier', 'literal']
 		},
 		'statement.if': { ids: [TSKindId.IfStatement], exact: true },
 		'statement.import': { ids: [TSKindId.ImportDeclaration], exact: true },
@@ -3377,178 +3019,24 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.PointerTypeFieldDeclarationArm,
 				TSKindId.ArrayType,
-				TSKindId.AssignmentStatement,
-				TSKindId.BinaryExpression,
-				TSKindId.Block,
-				TSKindId.BreakStatement,
-				TSKindId.CallExpression,
-				TSKindId.CompositeLiteral,
-				TSKindId.ContinueStatement,
-				TSKindId.DecStatement,
-				TSKindId.EscapeSequenceArm1,
-				TSKindId.EscapeSequenceArm2,
-				TSKindId.EscapeSequenceArm3,
-				TSKindId.EscapeSequenceArm4,
-				TSKindId.EscapeSequenceArm5,
-				TSKindId.False,
 				TSKindId.FieldIdentifier,
-				TSKindId.FloatLiteralArm1,
-				TSKindId.FloatLiteralArm2,
-				TSKindId.FloatLiteralArm3,
-				TSKindId.FloatLiteralArm4Arm1,
-				TSKindId.FloatLiteralArm4Arm2,
-				TSKindId.FloatLiteralArm4Arm3,
-				TSKindId.ForStatement,
-				TSKindId.FuncLiteral,
 				TSKindId.FunctionType,
 				TSKindId.GenericType,
 				TSKindId.Identifier,
-				TSKindId.IfStatement,
-				TSKindId.ImaginaryLiteralArm1,
-				TSKindId.ImaginaryLiteralArm2,
-				TSKindId.ImaginaryLiteralArm3,
-				TSKindId.ImaginaryLiteralArm4,
-				TSKindId.ImaginaryLiteralArm5,
-				TSKindId.ImaginaryLiteralArm6,
-				TSKindId.ImaginaryLiteralArm7,
-				TSKindId.ImaginaryLiteralArm8,
-				TSKindId.ImaginaryLiteralArm9Arm1,
-				TSKindId.ImaginaryLiteralArm9Arm2,
-				TSKindId.ImaginaryLiteralArm9Arm3,
 				TSKindId.ImplicitLengthArrayType,
-				TSKindId.IncStatement,
-				TSKindId.IndexExpression,
-				TSKindId.IntLiteralArm1,
-				TSKindId.IntLiteralArm2,
-				TSKindId.IntLiteralArm3,
-				TSKindId.IntLiteralArm4,
-				TSKindId.IntLiteralArm5,
-				TSKindId.InterpretedStringLiteral,
-				TSKindId.InterpretedStringLiteralContent,
 				TSKindId.LabelName,
-				TSKindId.Nil,
 				TSKindId.PackageIdentifier,
-				TSKindId.ParenthesizedExpression,
 				TSKindId.ParenthesizedType,
 				TSKindId.PointerType,
 				TSKindId.QualifiedType,
-				TSKindId.RawStringLiteral,
-				TSKindId.RawStringLiteralContent,
-				TSKindId.ReturnStatement,
-				TSKindId.RuneLiteralArm1,
-				TSKindId.RuneLiteralArm2Arm1,
-				TSKindId.RuneLiteralArm2Arm2,
-				TSKindId.RuneLiteralArm2Arm3,
-				TSKindId.RuneLiteralArm2Arm4,
-				TSKindId.RuneLiteralArm2Arm5,
-				TSKindId.SelectorExpression,
-				TSKindId.SliceExpression,
 				TSKindId.SliceType,
 				TSKindId.StructType,
-				TSKindId.True,
-				TSKindId.TypeAssertionExpression,
-				TSKindId.TypeConversionExpression,
-				TSKindId.TypeIdentifier,
-				TSKindId.TypeInstantiationExpression,
-				TSKindId.UnaryExpression
+				TSKindId.TypeIdentifier
 			],
-			exact: false,
-			targets: [
-				'expression',
-				'identifier',
-				'literal',
-				'statement.block',
-				'statement.break',
-				'statement.continue',
-				'statement.if',
-				'statement.loop',
-				'statement.return'
-			]
+			exact: true,
+			targets: ['identifier']
 		},
 		'type.array': { ids: [TSKindId.ArrayType, TSKindId.ImplicitLengthArrayType, TSKindId.SliceType], exact: true },
-		'type.expression': {
-			ids: [
-				TSKindId.AssignmentStatement,
-				TSKindId.BinaryExpression,
-				TSKindId.Block,
-				TSKindId.BreakStatement,
-				TSKindId.CallExpression,
-				TSKindId.CompositeLiteral,
-				TSKindId.ContinueStatement,
-				TSKindId.DecStatement,
-				TSKindId.EscapeSequenceArm1,
-				TSKindId.EscapeSequenceArm2,
-				TSKindId.EscapeSequenceArm3,
-				TSKindId.EscapeSequenceArm4,
-				TSKindId.EscapeSequenceArm5,
-				TSKindId.False,
-				TSKindId.FieldIdentifier,
-				TSKindId.FloatLiteralArm1,
-				TSKindId.FloatLiteralArm2,
-				TSKindId.FloatLiteralArm3,
-				TSKindId.FloatLiteralArm4Arm1,
-				TSKindId.FloatLiteralArm4Arm2,
-				TSKindId.FloatLiteralArm4Arm3,
-				TSKindId.ForStatement,
-				TSKindId.FuncLiteral,
-				TSKindId.Identifier,
-				TSKindId.IfStatement,
-				TSKindId.ImaginaryLiteralArm1,
-				TSKindId.ImaginaryLiteralArm2,
-				TSKindId.ImaginaryLiteralArm3,
-				TSKindId.ImaginaryLiteralArm4,
-				TSKindId.ImaginaryLiteralArm5,
-				TSKindId.ImaginaryLiteralArm6,
-				TSKindId.ImaginaryLiteralArm7,
-				TSKindId.ImaginaryLiteralArm8,
-				TSKindId.ImaginaryLiteralArm9Arm1,
-				TSKindId.ImaginaryLiteralArm9Arm2,
-				TSKindId.ImaginaryLiteralArm9Arm3,
-				TSKindId.IncStatement,
-				TSKindId.IndexExpression,
-				TSKindId.IntLiteralArm1,
-				TSKindId.IntLiteralArm2,
-				TSKindId.IntLiteralArm3,
-				TSKindId.IntLiteralArm4,
-				TSKindId.IntLiteralArm5,
-				TSKindId.InterpretedStringLiteral,
-				TSKindId.InterpretedStringLiteralContent,
-				TSKindId.LabelName,
-				TSKindId.Nil,
-				TSKindId.PackageIdentifier,
-				TSKindId.ParenthesizedExpression,
-				TSKindId.QualifiedType,
-				TSKindId.RawStringLiteral,
-				TSKindId.RawStringLiteralContent,
-				TSKindId.ReturnStatement,
-				TSKindId.RuneLiteralArm1,
-				TSKindId.RuneLiteralArm2Arm1,
-				TSKindId.RuneLiteralArm2Arm2,
-				TSKindId.RuneLiteralArm2Arm3,
-				TSKindId.RuneLiteralArm2Arm4,
-				TSKindId.RuneLiteralArm2Arm5,
-				TSKindId.SelectorExpression,
-				TSKindId.SliceExpression,
-				TSKindId.True,
-				TSKindId.TypeAssertionExpression,
-				TSKindId.TypeConversionExpression,
-				TSKindId.TypeIdentifier,
-				TSKindId.TypeInstantiationExpression,
-				TSKindId.UnaryExpression
-			],
-			exact: false,
-			targets: [
-				'expression',
-				'identifier',
-				'literal',
-				'statement.block',
-				'statement.break',
-				'statement.continue',
-				'statement.if',
-				'statement.loop',
-				'statement.return'
-			]
-		},
 		'type.function': { ids: [TSKindId.FunctionType], exact: true },
 		'type.generic': { ids: [TSKindId.GenericType], exact: true },
 		'type.identifier': {
