@@ -42,12 +42,14 @@ export function heldLeafLiteral(value: unknown, holder: object): LeafLiteral | u
 }
 
 export function leafText(this: LeafHandle): string {
-	const literal = (this as { readonly [LEAF_TEXT]?: string })[LEAF_TEXT];
-	if (literal !== undefined) return literal;
 	const arena = this.$tree.arena;
 	if (arena === undefined) throw new Error('a leaf handle names no built arena');
 	refuseReleasedLeaf(this, arena);
 	return arena.entryText(this.$entry);
+}
+
+function literalText(this: LeafLiteral): string {
+	return this[LEAF_TEXT];
 }
 
 function literalRender(this: LeafLiteral): string {
@@ -61,7 +63,7 @@ function literalEngine(this: LeafLiteral): EngineHandle['current'] | undefined {
 export function leafLiteral(type: number, text: string, view?: LeafView, handle: EngineHandle | undefined = currentHandle()): LeafLiteral {
 	const literal = {
 		$type: type,
-		$text: leafText,
+		$text: literalText,
 		$render: literalRender,
 		$engine: literalEngine,
 		[LEAF_TEXT]: text,
