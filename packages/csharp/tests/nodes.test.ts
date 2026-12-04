@@ -2894,7 +2894,16 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.recursive.discard builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.recursive.discard({
-				switchSectionArm2: [{ pattern: [{}] }]
+				switchSectionArm2: [
+					{
+						pattern: [
+							{
+								type: TSKindId.ImplicitType as never,
+								positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never
+							}
+						]
+					}
+				]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2902,7 +2911,17 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.recursive.parenthesizedVariableDesignation builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.recursive.parenthesizedVariableDesignation({
-				switchSectionArm2: [{ pattern: [{ variableDesignation: [TSKindId.Discard as never] }] }]
+				switchSectionArm2: [
+					{
+						pattern: [
+							{
+								type: TSKindId.ImplicitType as never,
+								positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never,
+								variableDesignation: [TSKindId.Discard as never]
+							}
+						]
+					}
+				]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -3764,7 +3783,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('recursive_pattern sub-factories', () => {
 		it('discard builds the parent', () => {
-			const node = ir.recursivePattern.discard({});
+			const node = ir.recursivePattern.discard({
+				type: TSKindId.ImplicitType as never,
+				positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never
+			});
 			expect(node.$type).toBe(TSKindId.RecursivePattern);
 			const seated = (node as any).variableDesignation();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Discard);
@@ -3772,6 +3794,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('parenthesizedVariableDesignation builds the parent', () => {
 			const node = ir.recursivePattern.parenthesizedVariableDesignation({
+				type: TSKindId.ImplicitType as never,
+				positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never,
 				variableDesignation: [TSKindId.Discard as never]
 			});
 			expect(node.$type).toBe(TSKindId.RecursivePattern);

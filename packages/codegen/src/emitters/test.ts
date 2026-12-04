@@ -274,12 +274,14 @@ interface MinimalSlotsCtx {
 	readonly nodeMap: NodeMap;
 }
 
-function minimalArm(node: AbstractAssembledCompound, ctx: MinimalSlotsCtx) {
+function minimalArm(node: Pick<AbstractAssembledCompound, 'kind' | 'slots'>, ctx: MinimalSlotsCtx, holding?: string) {
 	const held = ctx.nodeMap.nodes.get(node.kind);
 	const exclusive = held === undefined ? undefined : exclusiveArmsOfNode(held);
 	if (exclusive === undefined) return undefined;
 	const required = new Set(node.slots.filter(isRequired).map((slot) => slot.propertyName));
-	return { keys: exclusive.keys, arm: exclusive.arms.find((arm) => arm.needed.every((key) => required.has(key))) ?? exclusive.arms[0]! };
+	const arms = holding === undefined ? exclusive.arms : exclusive.arms.filter((arm) => arm.keys.includes(holding));
+	const arm = arms.find((candidate) => candidate.needed.every((key) => key === holding || required.has(key))) ?? arms[0];
+	return arm === undefined ? undefined : { keys: exclusive.keys, arm };
 }
 
 function minimalSlots(node: AbstractAssembledCompound, ctx: MinimalSlotsCtx): ReadonlySet<AssembledNonterminal> {
@@ -442,12 +444,9 @@ function childBareCallArgs(
 	}
 }
 
-function requiredFieldParts(
-	slots: readonly AssembledNonterminal[],
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): string[] {
-	return slots.filter(isRequired).flatMap((f) => fieldDummyParts(f, nodeMap, kindEntries));
+function residualParts(parent: string, sub: SubFactory, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string[] {
+	const needed = minimalArm({ kind: parent, slots: sub.residual }, { nodeMap }, sub.slot.propertyName)?.arm.needed ?? [];
+	return sub.residual.filter((f) => isRequired(f) || needed.includes(f.propertyName)).flatMap((f) => fieldDummyParts(f, nodeMap, kindEntries));
 }
 
 function fieldDummyParts(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], strict = false, at: DummyAt = TOP, options?: DummyOptions): string[] {
@@ -468,6 +467,7 @@ function objectFrom(parts: readonly string[]): string {
 }
 
 function subFactoryCallArgs(
+	parent: string,
 	sub: SubFactory,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
@@ -482,7 +482,7 @@ function subFactoryCallArgs(
 			const sole = sub.residual[0];
 			return sole === undefined ? '' : dummyValue(sole, nodeMap, kindEntries);
 		}
-		return objectFrom(requiredFieldParts(sub.residual, nodeMap, kindEntries));
+		return objectFrom(residualParts(parent, sub, nodeMap, kindEntries));
 	}
 
 	const { child, path } = sub.arm;
@@ -494,25 +494,25 @@ function subFactoryCallArgs(
 		const nested = subFactoriesOf(child, nodeMap, { isEmitted }).entries.find((e) => e.name === path[0]);
 		if (nested === undefined) return undefined;
 		const nextVisiting = new Set([...visiting, child.kind]);
-		childArgs = subFactoryCallArgs(nested, nodeMap, kindEntries, isEmitted, bundledKinds, nextVisiting);
+		childArgs = subFactoryCallArgs(child.kind, nested, nodeMap, kindEntries, isEmitted, bundledKinds, nextVisiting);
 	}
 	if (childArgs === undefined) return undefined;
 	if (sub.residual.length === 0) return childArgs;
 
-	const residualParts = requiredFieldParts(sub.residual, nodeMap, kindEntries);
+	const residual = residualParts(parent, sub, nodeMap, kindEntries);
 	const mergeShaped = path.length === 0 && sub.merges;
 	if (mergeShaped) {
 		const inner = objectLiteralInner(childArgs);
 		if (inner === undefined) return undefined;
-		const parts = inner.length > 0 ? [...residualParts, inner] : residualParts;
+		const parts = inner.length > 0 ? [...residual, inner] : residual;
 		return objectFrom(parts);
 	}
-	if (child.parameterless) return objectFrom(residualParts);
+	if (child.parameterless) return objectFrom(residual);
 	if (seatsConfigChild(sub, nodeMap)) {
-		return objectFrom([...residualParts, `${sub.slot.propertyName}: ${childArgs === '' ? '{}' : childArgs}`]);
+		return objectFrom([...residual, `${sub.slot.propertyName}: ${childArgs === '' ? '{}' : childArgs}`]);
 	}
 	const tuple = childArgs === '' ? '[]' : `[${childArgs}]`;
-	return objectFrom([...residualParts, `${sub.slot.propertyName}: ${tuple}`]);
+	return objectFrom([...residual, `${sub.slot.propertyName}: ${tuple}`]);
 }
 
 function subFactoryBase(node: AssembledNode, key: string, polymorphWires: PolymorphWires): string | undefined {
@@ -545,7 +545,7 @@ function emitSubFactoryTests(
 	const cases: string[] = [];
 	for (const sub of entries) {
 		buildable(cases, unbuilt, `${kind}.${sub.name}`, (into) => {
-			const args = subFactoryCallArgs(sub, nodeMap, kindEntries, isEmitted, bundledKinds, new Set(), positional);
+			const args = subFactoryCallArgs(kind, sub, nodeMap, kindEntries, isEmitted, bundledKinds, new Set(), positional);
 			if (args === undefined) return;
 			const spelling = emittedArmPath(kind, [sub.name], polymorphWires).join('.');
 			const knownFailure = expectTestFailures?.[`${kind}.${spelling}`];

@@ -13565,7 +13565,7 @@ One slot's factory metadata: its model name (`propertyName`, the key a config ho
 
 ### `packages/codegen/src/emitters/test.ts::subFactoryCallArgs`
 
-The call arguments for one sub-factory case, following the arm shapes `shape` emits in the same order: a merged config, then a parameterless child (the residual keys alone), then a seated config, then a seated tuple.
+The call arguments for one sub-factory case, following the arm shapes `shape` emits in the same order: a merged config, then a parameterless child (the residual keys alone), then a seated config, then a seated tuple. The residual keys it fills are those required on their own and those needed by the parent's arm that holds the sub-factory's slot (`minimalArm` with that slot), so a parent that is a choice of arms gets a config one of its arms admits.
 
 #### body
 
