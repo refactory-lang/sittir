@@ -38,6 +38,11 @@
 			"import": "./dist/native-binding.js",
 			"default": "./dist/native-binding.js"
 		},
+		"./arms": {
+			"types": "./src/arms.ts",
+			"import": "./src/arms.ts",
+			"default": "./src/arms.ts"
+		},
 		"./blank-arm": {
 			"types": "./src/blank-arm.ts",
 			"import": "./src/blank-arm.ts",

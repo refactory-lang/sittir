@@ -1,34 +1,33 @@
-import { CHOICE } from '../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule, Rule, RuleBase, Multiplicity, RuleId, RuleAnnotations } from '../types/rule.ts';
+import { CHOICE, SEQ, STRING } from '../types/rule-types.ts'; // @rule-type-consts
+import type { AnyRule, PhaseName, Rule, RuleBase, Multiplicity, RuleId, RuleAnnotations, SeqRule } from '../types/rule.ts';
 import { RuleWalker } from './rule-walker.ts';
 import { separatorFactsEqual } from './rule-patterns.ts';
 import { rebasedRuleId, reownedRuleId } from '../compiler/rule-catalog.ts';
 
+const STAMPED_ATTRS = ['fieldName', 'multiplicity', 'separator', 'optionalElement', 'tokenized', 'immediate'] as const;
+const SEQ_IDENTITY_KEYS: ReadonlySet<string> = new Set(['type', 'members', 'id', 'absorbedIds']);
+const withoutIdentityKeys = (key: string, value: unknown): unknown => (key === 'id' || key === 'absorbedIds' ? undefined : value);
+
 export function withAttrsFrom<R extends AnyRule>(original: AnyRule, result: R): R {
 	const src = original as StampedAttrs & { id?: string };
-	const { fieldName, multiplicity, separator, optionalElement, id, tokenized, immediate } = src;
+	const { id } = src;
 	const patch: Record<string, unknown> = {};
-	if (fieldName !== undefined && !Object.prototype.hasOwnProperty.call(result, 'fieldName'))
-		patch['fieldName'] = fieldName;
-	if (multiplicity !== undefined && !Object.prototype.hasOwnProperty.call(result, 'multiplicity'))
-		patch['multiplicity'] = multiplicity;
-	if (separator !== undefined && !Object.prototype.hasOwnProperty.call(result, 'separator'))
-		patch['separator'] = separator;
-	if (optionalElement !== undefined && !Object.prototype.hasOwnProperty.call(result, 'optionalElement'))
-		patch['optionalElement'] = optionalElement;
-	if (tokenized !== undefined && !Object.prototype.hasOwnProperty.call(result, 'tokenized'))
-		patch['tokenized'] = tokenized;
-	if (immediate !== undefined && !Object.prototype.hasOwnProperty.call(result, 'immediate'))
-		patch['immediate'] = immediate;
+	for (const attr of STAMPED_ATTRS) {
+		if (src[attr] !== undefined && !Object.prototype.hasOwnProperty.call(result, attr)) patch[attr] = src[attr];
+	}
 	if (id !== undefined && !Object.prototype.hasOwnProperty.call(result, 'id')) patch['id'] = id;
 	const withPatch = Object.keys(patch).length === 0 ? result : { ...result, ...patch };
 	return absorbIds(withPatch, { ...original, id: original.id === withPatch.id ? undefined : original.id });
 }
 
+export function ownRuleIds(rule: { readonly id?: RuleId; readonly absorbedIds?: readonly RuleId[] }): RuleId[] {
+	return [...(rule.id === undefined ? [] : [rule.id]), ...(rule.absorbedIds ?? [])];
+}
+
 export function absorbIds<R extends AnyRule>(host: R, ...absorbed: readonly AnyRule[]): R {
-	return withAbsorbedIds(
-		host,
-		absorbed.flatMap((r) => [...(r.id === undefined ? [] : [r.id]), ...(r.absorbedIds ?? [])])
+	return withSpelledFields(
+		withFixedTokens(withAbsorbedIds(host, absorbed.flatMap(ownRuleIds)), absorbed.flatMap((rule) => rule.fixedTokens ?? [])),
+		Object.assign({}, ...absorbed.map((rule) => rule.spelledFields ?? {}))
 	);
 }
 
@@ -50,11 +49,7 @@ function withAbsorbedIds<R extends AnyRule>(host: R, absorbed: readonly RuleId[]
 const idWalker = new RuleWalker();
 
 export function ruleIdsWithin(rule: AnyRule): RuleId[] {
-	return [
-		...(rule.id === undefined ? [] : [rule.id]),
-		...(rule.absorbedIds ?? []),
-		...idWalker.childrenOf(rule).flatMap(ruleIdsWithin)
-	];
+	return [...ownRuleIds(rule), ...idWalker.childrenOf(rule).flatMap(ruleIdsWithin)];
 }
 
 type RuleBag = {
@@ -62,6 +57,49 @@ type RuleBag = {
 	readonly content?: AnyRule;
 	readonly separator?: { readonly value: AnyRule };
 };
+
+export function factoredSeqOf<T extends PhaseName>([members, arms]: readonly [Rule<T>[], readonly SeqRule<T>[]]): Rule<T> {
+	return armsAreCopies(arms) ? { ...arms[0]!, members } : absorbIds({ type: SEQ, ...sharedSeqFacts(arms), members }, ...arms);
+}
+
+function armsAreCopies(arms: readonly AnyRule[]): boolean {
+	const ids = new Set(arms.map((arm) => arm.id));
+	return arms.length > 0 && ids.size === 1 && !ids.has(undefined);
+}
+
+type RuleFacts = Readonly<Record<string, unknown>>;
+
+function factEqual(fact: string, [a, b]: readonly [RuleFacts, RuleFacts]): boolean {
+	return fact === 'separator'
+		? separatorFactsEqual(a['separator'] as Rule['separator'], b['separator'] as Rule['separator'])
+		: JSON.stringify(a[fact], withoutIdentityKeys) === JSON.stringify(b[fact], withoutIdentityKeys);
+}
+
+export function sharedSeqFacts(arms: readonly AnyRule[]): RuleFacts | undefined {
+	const seqs = arms.filter((arm) => arm.type === SEQ) as readonly RuleFacts[];
+	const first = seqs[0] ?? {};
+	const shared: Record<string, unknown> = {};
+	for (const fact of new Set(seqs.flatMap((seq) => Object.keys(seq).filter((key) => !SEQ_IDENTITY_KEYS.has(key))))) {
+		if (!(arms as readonly RuleFacts[]).every((arm) => factEqual(fact, [arm, first]))) return undefined;
+		if (first[fact] !== undefined) shared[fact] = first[fact];
+	}
+	return shared;
+}
+
+export function armsCanFactor(choice: AnyRule, arms: readonly AnyRule[]): boolean {
+	const shared = sharedSeqFacts(arms);
+	if (shared === undefined) return false;
+	const repeated = shared['multiplicity'] === 'array' || shared['multiplicity'] === 'nonEmptyArray';
+	if (repeated && !armsAreCopies(arms)) return false;
+	const own = choice as RuleFacts;
+	return STAMPED_ATTRS.every((attr) => own[attr] === undefined || shared[attr] === undefined || factEqual(attr, [own, shared]));
+}
+
+export function nonPositionFactsOf(rule: object): RuleFacts {
+	const rest: Record<string, unknown> = { ...rule };
+	for (const key of ['type', 'members', ...STAMPED_ATTRS]) delete rest[key];
+	return rest;
+}
 
 export function absorbAlignedIds<R extends AnyRule>(host: R, ...absorbed: readonly AnyRule[]): R {
 	const merged = absorbIds(host, ...absorbed);
@@ -94,7 +132,7 @@ export function absorbAlignedIds<R extends AnyRule>(host: R, ...absorbed: readon
 }
 
 export function structuralKey(rule: AnyRule): string {
-	return JSON.stringify(rule, (key, value: unknown) => (key === 'id' || key === 'absorbedIds' ? undefined : value));
+	return JSON.stringify(rule, withoutIdentityKeys);
 }
 
 export function withKindFacts<R extends AnyRule>(result: R, source: AnyRule): R {
@@ -109,6 +147,17 @@ export function withKindFacts<R extends AnyRule>(result: R, source: AnyRule): R 
 	return Object.keys(patch).length === 0 ? result : { ...result, ...patch };
 }
 
+export function factoredAtRoot<R extends AnyRule>(rule: R, factor: (bare: R) => R): R {
+	const { hidden, annotations, ...rest } = rule;
+	const bare = rest as unknown as R;
+	const factored = factor(bare);
+	if (structuralKey(factored) === structuralKey(bare)) return rule;
+	const holdsInlinedFrom = (node: AnyRule): boolean => (node.id === rule.id && node.inlinedFrom === rule.inlinedFrom) || idWalker.childrenOf(node).some(holdsInlinedFrom);
+	const heldInside = rule.id !== undefined && idWalker.childrenOf(factored).some(holdsInlinedFrom);
+	const kindFacts = { type: rule.type, hidden, annotations, ...(heldInside ? {} : { inlinedFrom: rule.inlinedFrom }) } as AnyRule;
+	return withKindFacts(factored, kindFacts);
+}
+
 export interface SharedArmAttrs {
 	readonly fieldName?: string;
 	readonly multiplicity?: Multiplicity;
@@ -119,10 +168,7 @@ export interface SharedArmAttrs {
 
 const MULTIPLICITY_RANK: Record<Multiplicity, number> = { single: 0, optional: 1, array: 2, nonEmptyArray: 3 };
 
-type StampedAttrs = Pick<
-	RuleBase<'normalize'>,
-	'fieldName' | 'multiplicity' | 'nonterminal' | 'separator' | 'optionalElement' | 'tokenized' | 'immediate'
->;
+type StampedAttrs = Pick<RuleBase<'normalize'>, (typeof STAMPED_ATTRS)[number] | 'nonterminal'>;
 
 function armsOf(rule: AnyRule): readonly AnyRule[] {
 	if (rule.type === CHOICE) return rule.members;
@@ -170,4 +216,31 @@ export function rebaseRuleIds<R extends AnyRule>(body: R, hostId: RuleId | undef
 	if (hostId === undefined) return body;
 	const rebase = (r: R): R => (r.id === undefined ? r : { ...r, id: rebasedRuleId(r.id, hostId) });
 	return rebase(new RuleWalker<R>().map(body, rebase));
+}
+
+export function fixedTokensWithin(rule: AnyRule): readonly number[] {
+	const own = rule.fixedTokens ?? [];
+	if ('fieldName' in rule && rule.fieldName !== undefined) return own;
+	const literal = rule.type === STRING && rule.resolvedKindId !== undefined ? [rule.resolvedKindId] : [];
+	const members = rule.type === SEQ || rule.type === CHOICE ? rule.members.flatMap(fixedTokensWithin) : [];
+	return [...own, ...literal, ...members];
+}
+
+export function withFixedTokens<R extends AnyRule>(rule: R, kinds: readonly number[]): R {
+	const own = rule.fixedTokens ?? [];
+	if (kinds.every((kind) => own.includes(kind))) return rule;
+	return { ...rule, fixedTokens: [...new Set([...own, ...kinds])].sort((a, b) => a - b) };
+}
+
+export function withSpelledFields<R extends AnyRule>(rule: R, fields: Readonly<Record<string, string>>): R {
+	const own = rule.spelledFields ?? {};
+	if (Object.entries(fields).every(([field, kind]) => own[field] === kind)) return rule;
+	return { ...rule, spelledFields: { ...own, ...fields } };
+}
+
+export function spelledFieldsWithin(rule: AnyRule): Readonly<Record<string, string>> {
+	const own = rule.spelledFields ?? {};
+	if ('fieldName' in rule && rule.fieldName !== undefined) return own;
+	const members = rule.type === SEQ || rule.type === CHOICE ? rule.members.map(spelledFieldsWithin) : [];
+	return Object.assign({}, own, ...members);
 }

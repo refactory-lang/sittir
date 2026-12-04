@@ -9,11 +9,11 @@ export const records = {
 	ModuleNode: { words: 3, builtWords: 3, statements: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
 	SimpleStatementsNode: { words: 5, builtWords: 3, statements: { word: 2, width: 3, forms: 1, built: 2 } },
 	ImportStatementNode: { words: 5, builtWords: 3, names: { word: 2, width: 3, forms: 1, built: 2 } },
-	ImportPrefixNode: { words: 2, builtWords: 2 },
+	ImportPrefixNode: { words: 3, builtWords: 3, dot: { word: 2, count: true } },
 	RelativeImportNode: {
 		words: 8,
 		builtWords: 4,
-		dots: { word: 2, width: 3, forms: 1, built: 2 },
+		level: { word: 2, width: 3, forms: 1, built: 2 },
 		name: { word: 5, width: 3, forms: 1, built: 3 }
 	},
 	FutureImportStatementNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
@@ -419,6 +419,7 @@ export const records = {
 		format_specifier: { word: 10, width: 3, forms: 1, built: 5 }
 	},
 	FormatSpecifierNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
+	FormatSpecifierTextNode: { words: 2, builtWords: 2 },
 	TypeConversionNode: { words: 2, builtWords: 2 },
 	IdentifierNode: { words: 2, builtWords: 2 },
 	AwaitNode: { words: 6, builtWords: 3, expression: { word: 2, width: 4, forms: 3, built: 2 } },
@@ -438,7 +439,6 @@ export const records = {
 	SubscriptsNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
 	DictionaryElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
 	SliceGroupNode: { words: 6, builtWords: 3, expression: { word: 2, width: 4, forms: 3, built: 2 } },
-	FormatSpecifierTextNode: { words: 2, builtWords: 2 },
 	TypeParamsNode: { words: 5, builtWords: 3, items: { word: 2, width: 3, forms: 1, built: 2 } },
 	TypeParamsItemsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
 	TuplePatternElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },

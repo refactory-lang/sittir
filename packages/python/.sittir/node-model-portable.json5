@@ -5187,19 +5187,6 @@
         "list": true
       }
     },
-    "import_prefix": {
-      "vocab": "clause.import.relative.prefix",
-      "read": [
-        {
-          "vocab": "clause.import.relative.prefix",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
     "import_statement": {
       "vocab": "statement.import",
       "read": [
@@ -6235,17 +6222,6 @@
           ]
         },
         {
-          "name": "name",
-          "route": "slot",
-          "slot": "name",
-          "path": [
-            {
-              "owner": "method_declaration",
-              "slot": "name"
-            }
-          ]
-        },
-        {
           "name": "typeParameters",
           "route": "slot",
           "slot": "type_parameters",
@@ -6357,73 +6333,6 @@
             {
               "owner": "suite_inline",
               "slot": "statements"
-            }
-          ]
-        },
-        {
-          "name": "doc",
-          "route": "nested",
-          "via": [
-            {
-              "field": "item",
-              "kind": "expression_statement",
-              "after": null,
-              "anchor": "first"
-            },
-            {
-              "field": null,
-              "kind": "simple_statements_elements",
-              "after": null,
-              "anchor": null
-            },
-            {
-              "field": null,
-              "kind": "simple_statements",
-              "after": null,
-              "anchor": "first"
-            },
-            {
-              "field": null,
-              "kind": "block",
-              "after": null,
-              "anchor": null
-            },
-            {
-              "field": "body",
-              "kind": "suite_block",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "expression_statement",
-          "slot": "content",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "method_declaration",
-              "slot": "body"
-            },
-            {
-              "owner": "suite_block",
-              "slot": "block"
-            },
-            {
-              "owner": "block",
-              "slot": "statements",
-              "anchor": "first"
-            },
-            {
-              "owner": "_simple_statements",
-              "slot": "statements"
-            },
-            {
-              "owner": "simple_statements_elements",
-              "slot": "item",
-              "anchor": "first"
-            },
-            {
-              "owner": "expression_statement",
-              "slot": "content"
             }
           ]
         },
@@ -7025,17 +6934,6 @@
       ],
       "slots": [
         {
-          "name": "dots",
-          "route": "slot",
-          "slot": "dots",
-          "path": [
-            {
-              "owner": "relative_import",
-              "slot": "dots"
-            }
-          ]
-        },
-        {
           "name": "name",
           "route": "slot",
           "slot": "name",
@@ -7043,6 +6941,29 @@
             {
               "owner": "relative_import",
               "slot": "name"
+            }
+          ]
+        },
+        {
+          "name": "level",
+          "route": "presence",
+          "via": [
+            {
+              "field": "level",
+              "kind": "import_prefix",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "token": ".",
+          "path": [
+            {
+              "owner": "relative_import",
+              "slot": "level"
+            },
+            {
+              "owner": "import_prefix",
+              "slot": "dot"
             }
           ]
         }
@@ -9247,9 +9168,9 @@
       },
       {
         "depth": 4,
-        "paths": 66,
-        "kinds": 20,
-        "refinements": 31
+        "paths": 65,
+        "kinds": 19,
+        "refinements": 30
       },
       {
         "depth": 5,

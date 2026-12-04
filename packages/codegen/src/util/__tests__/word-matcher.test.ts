@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALIAS, FIELD, IMMEDIATE_TOKEN, PATTERN, SEQ, STRING, TOKEN } from '../../types/rule-types.ts';
+import { ALIAS, CHOICE, FIELD, IMMEDIATE_TOKEN, OPTIONAL, PATTERN, SEQ, STRING, TOKEN } from '../../types/rule-types.ts';
 import type { AnyRule } from '../../types/rule.ts';
 import { compileWordMatcher, ruleToRegexSource } from '../word-matcher.ts';
 
@@ -28,5 +28,15 @@ describe('ruleToRegexSource', () => {
 			}
 		} as AnyRule;
 		expect(new RegExp(`^(?:${ruleToRegexSource(rule)})$`).test('0xff')).toBe(true);
+	});
+});
+
+describe('ruleToRegexSource writes an optional one way', () => {
+	const at = { type: STRING, value: '@' } as AnyRule;
+	it.each([
+		['a choice with a blank arm', { type: CHOICE, members: [at, { type: 'BLANK' }] }],
+		['a choice whose blank arm comes first', { type: CHOICE, members: [{ type: 'BLANK' }, at] }]
+	])('%s is written as the optional of its other arms', (_, choice) => {
+		expect(ruleToRegexSource(choice as AnyRule)).toBe(ruleToRegexSource({ type: OPTIONAL, content: at } as AnyRule));
 	});
 });

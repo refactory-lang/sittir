@@ -34,6 +34,45 @@ describe("variant key '*' names every arm no other key names", () => {
 		expect(raw.layerDiagnostics).toEqual([expect.objectContaining({ code: 'edit-entry-invalid', message: expect.stringMatching(/already named at '3'/) })]);
 	}, 60_000);
 
+	it('refuses one variant name on keys that are not arms of one choice', async () => {
+		const raw = await run("{ 0: variant('x'), '1/0': variant('x') }");
+		expect(raw.layerDiagnostics).toEqual([expect.objectContaining({ code: 'edit-entry-invalid', message: expect.stringMatching(/already named at '0'/) })]);
+	}, 60_000);
+
+	it('refuses two blank keys', async () => {
+		const raw = await run("{ 0: variant('', { default: true }), 1: variant('', { default: true }) }");
+		expect(raw.layerDiagnostics).toEqual([expect.objectContaining({ code: 'edit-entry-invalid', message: expect.stringMatching(/already named at '0'/) })]);
+	}, 60_000);
+
+	it('gathers the arms keys name alike, and the key takes the arms between them', async () => {
+		const arm = (precedence: number, operator: string) => `prec.left(${precedence}, seq(field('left', $.num), '${operator}', field('right', $.num)))`;
+		const rules = `expr: ($) => choice(${arm(1, '+')}, ${arm(2, '*')}, ${arm(3, '<')}, ${arm(4, '>')}), num: () => /[0-9]+/`;
+		const raw = await evaluateTempGrammar({ extras: '', rules }, '', { bindings: "edits: { expr: { 0: variant('x'), 2: variant('x'), '*': variant('', { default: true }) } }" });
+		expect(raw.layerDiagnostics ?? []).toEqual([]);
+		const named = JSON.stringify(raw.rules.expr_x);
+		const rest = JSON.stringify(raw.rules.expr_default);
+		for (const operator of ['"+"', '"<"']) {
+			expect(named).toContain(operator);
+			expect(rest).not.toContain(operator);
+		}
+		for (const operator of ['"*"', '">"']) {
+			expect(rest).toContain(operator);
+			expect(named).not.toContain(operator);
+		}
+		expect((raw.rules.expr as { members: unknown[] }).members).toHaveLength(2);
+	}, 60_000);
+
+	it('follows an arm a gathering moved, so a key inside it still reaches it', async () => {
+		const rules = "source: ($) => repeat($.holder), holder: ($) => seq('(', field('e', $.expr), ')'), expr: ($) => choice($.a, $.c, seq($.a, $.b)), a: () => /a+/, b: () => /b+/, c: () => /c+/";
+		const raw = await evaluateTempGrammar({ extras: '', rules }, '', { bindings: "edits: { expr: { '2/0': variant('first'), '2/1': variant('second'), '*': variant('', { default: true }) } }" });
+		expect((raw.layerDiagnostics ?? []).filter((record) => record.code === 'edit-entry-invalid')).toEqual([]);
+		const parent = raw.rules.expr as { members: unknown[] };
+		expect(parent.members).toHaveLength(2);
+		expect(JSON.stringify(parent.members[1])).toContain('"variant":"first"');
+		expect(JSON.stringify(parent.members[1])).toContain('"variant":"second"');
+		expect(JSON.stringify(raw.rules.expr_default)).not.toContain('"b"');
+	}, 60_000);
+
 	it('refuses the key when every arm is named', async () => {
 		const raw = await run("{ 0: variant('a'), 1: variant('b'), 2: variant('c'), 3: variant('d'), '*': variant('e') }");
 		expect(raw.layerDiagnostics).toEqual([expect.objectContaining({ code: 'edit-entry-invalid', message: expect.stringMatching(/no such arm/) })]);
@@ -88,7 +127,7 @@ describe("variant key '*' beside selector keys and direct arms", () => {
 	}, 60_000);
 
 	it('refuses the key on a rule whose body is a sequence, where the keyed variants hoist', async () => {
-		const rules = "source: ($) => repeat($.holder), holder: ($) => seq('(', choice($.a, $.b), ')'), a: () => /a+/, b: () => /b+/";
+		const rules = "source: ($) => repeat($.holder), holder: ($) => seq('(', choice(seq('x', $.a), $.b), ')'), a: () => /a+/, b: () => /b+/";
 		const raw = await evaluateTempGrammar({ extras: '', rules }, '', { bindings: "edits: { holder: { '1/0': variant('x'), '*': variant('', { default: true }) } }" });
 		expect(raw.layerDiagnostics).toEqual([expect.objectContaining({ code: 'edit-entry-invalid', message: expect.stringMatching(/no such arm/) })]);
 	}, 60_000);

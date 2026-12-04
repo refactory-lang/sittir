@@ -72,6 +72,10 @@ export type RuleBase<Phase extends PhaseName = 'normalize'> = {
 	readonly nonterminal?: boolean;
 
 	readonly lexed?: boolean;
+
+	readonly fixedTokens?: readonly number[];
+
+	readonly spelledFields?: Readonly<Record<string, string>>;
 } & (Phase extends NormalizedPhase
 	? {
 			readonly fieldName?: string;
@@ -84,6 +88,7 @@ export type RuleBase<Phase extends PhaseName = 'normalize'> = {
 			readonly immediate?: boolean;
 
 			readonly staticSeamBefore?: 'glued' | 'spaced';
+			readonly inAbsentBranch?: true;
 
 			readonly prec?: {
 				readonly kind: 'left' | 'right' | 'dynamic' | undefined;
@@ -141,6 +146,7 @@ export type OptionalRule<T extends PhaseName = 'link'> = T extends WrapperPhase
 export type ChoiceRule<T extends PhaseName = 'normalize'> = RuleBase<T> & {
 	readonly type: typeof CHOICE;
 	readonly members: Rule<T>[];
+	readonly literalArmIsText?: true;
 };
 
 export type DelimiterMode = 'mandatory' | 'optional';

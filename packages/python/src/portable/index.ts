@@ -17,7 +17,6 @@ export interface PortableIds {
 		| TSKindId.FinallyClause
 		| TSKindId.ForInClause
 		| TSKindId.IfClause
-		| TSKindId.ImportPrefix
 		| TSKindId.RelativeImport
 		| TSKindId.WildcardImport
 		| TSKindId.WithClauseBare
@@ -32,10 +31,9 @@ export interface PortableIds {
 	'clause.else': TSKindId.ElseClause;
 	'clause.else_if': TSKindId.ElifClause;
 	'clause.finally': TSKindId.FinallyClause;
-	'clause.import': TSKindId.AliasedImport | TSKindId.ImportPrefix | TSKindId.RelativeImport | TSKindId.WildcardImport;
+	'clause.import': TSKindId.AliasedImport | TSKindId.RelativeImport | TSKindId.WildcardImport;
 	'clause.import.alias': TSKindId.AliasedImport;
-	'clause.import.relative': TSKindId.ImportPrefix | TSKindId.RelativeImport;
-	'clause.import.relative.prefix': TSKindId.ImportPrefix;
+	'clause.import.relative': TSKindId.RelativeImport;
 	'clause.import.wildcard': TSKindId.WildcardImport;
 	'clause.resource': TSKindId.WithClauseBare | TSKindId.WithClauseParen | TSKindId.WithItem;
 	'clause.resource.item': TSKindId.WithItem;
@@ -828,152 +826,14 @@ export interface PortableIds {
 	'statement.throw': TSKindId.RaiseStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
-		| TSKindId.Attribute
-		| TSKindId.AugmentedAssignment
-		| TSKindId.Await
-		| TSKindId.BinaryOperator
-		| TSKindId.BooleanOperator
-		| TSKindId.Call
-		| TSKindId.ComparisonOperator
-		| TSKindId.ConcatenatedString
-		| TSKindId.ConditionalExpression
 		| TSKindId.ConstrainedType
-		| TSKindId.Dictionary
-		| TSKindId.DictionaryComprehension
-		| TSKindId.DictionarySplatPattern
 		| TSKindId.DottedName
-		| TSKindId.Ellipsis
-		| TSKindId.EscapeInterpolation
-		| TSKindId.EscapeSequenceHex
-		| TSKindId.EscapeSequenceLineBreak
-		| TSKindId.EscapeSequenceNamed
-		| TSKindId.EscapeSequenceOctal
-		| TSKindId.EscapeSequenceSimple
-		| TSKindId.EscapeSequenceUnicodeFixed
-		| TSKindId.EscapeSequenceUnicodeWide
-		| TSKindId.ExpressionList
-		| TSKindId.ExpressionStatementTuple
-		| TSKindId.False
-		| TSKindId.FloatLeadingPoint
-		| TSKindId.FloatPoint
-		| TSKindId.FloatScientific
-		| TSKindId.FormatExpression
-		| TSKindId.FormatSpecifier
-		| TSKindId.GeneratorExpression
 		| TSKindId.GenericType
 		| TSKindId.Identifier
-		| TSKindId.IntegerBinaryLong
-		| TSKindId.IntegerBinaryPlain
-		| TSKindId.IntegerDecimalImaginary
-		| TSKindId.IntegerDecimalLong
-		| TSKindId.IntegerDecimalPlain
-		| TSKindId.IntegerHexLong
-		| TSKindId.IntegerHexPlain
-		| TSKindId.IntegerLegacyOctalLong
-		| TSKindId.IntegerLegacyOctalPlain
-		| TSKindId.IntegerOctalLong
-		| TSKindId.IntegerOctalPlain
-		| TSKindId.Interpolation
-		| TSKindId.Lambda
-		| TSKindId.LambdaWithinForInClause
-		| TSKindId.List
-		| TSKindId.ListComprehension
-		| TSKindId.ListSplatPattern
 		| TSKindId.MemberType
-		| TSKindId.NamedExpression
-		| TSKindId.None
-		| TSKindId.NotOperator
-		| TSKindId.ParenthesizedExpression
-		| TSKindId.Set
-		| TSKindId.SetComprehension
-		| TSKindId.SimplePatternNegative
-		| TSKindId.Slice
-		| TSKindId.SplatPatternDictionary
-		| TSKindId.SplatPatternList
 		| TSKindId.SplatType
-		| TSKindId.String
-		| TSKindId.StringFragment
-		| TSKindId.Subjects
-		| TSKindId.Subscript
-		| TSKindId.Subscripts
-		| TSKindId.True
-		| TSKindId.Tuple
-		| TSKindId.TypeConversion
-		| TSKindId.UnaryOperator
-		| TSKindId.UnionType
-		| TSKindId.Yield;
+		| TSKindId.UnionType;
 	'type.constrained': TSKindId.ConstrainedType;
-	'type.expression':
-		| TSKindId.Attribute
-		| TSKindId.AugmentedAssignment
-		| TSKindId.Await
-		| TSKindId.BinaryOperator
-		| TSKindId.BooleanOperator
-		| TSKindId.Call
-		| TSKindId.ComparisonOperator
-		| TSKindId.ConcatenatedString
-		| TSKindId.ConditionalExpression
-		| TSKindId.Dictionary
-		| TSKindId.DictionaryComprehension
-		| TSKindId.DictionarySplatPattern
-		| TSKindId.DottedName
-		| TSKindId.Ellipsis
-		| TSKindId.EscapeInterpolation
-		| TSKindId.EscapeSequenceHex
-		| TSKindId.EscapeSequenceLineBreak
-		| TSKindId.EscapeSequenceNamed
-		| TSKindId.EscapeSequenceOctal
-		| TSKindId.EscapeSequenceSimple
-		| TSKindId.EscapeSequenceUnicodeFixed
-		| TSKindId.EscapeSequenceUnicodeWide
-		| TSKindId.ExpressionList
-		| TSKindId.ExpressionStatementTuple
-		| TSKindId.False
-		| TSKindId.FloatLeadingPoint
-		| TSKindId.FloatPoint
-		| TSKindId.FloatScientific
-		| TSKindId.FormatExpression
-		| TSKindId.FormatSpecifier
-		| TSKindId.GeneratorExpression
-		| TSKindId.Identifier
-		| TSKindId.IntegerBinaryLong
-		| TSKindId.IntegerBinaryPlain
-		| TSKindId.IntegerDecimalImaginary
-		| TSKindId.IntegerDecimalLong
-		| TSKindId.IntegerDecimalPlain
-		| TSKindId.IntegerHexLong
-		| TSKindId.IntegerHexPlain
-		| TSKindId.IntegerLegacyOctalLong
-		| TSKindId.IntegerLegacyOctalPlain
-		| TSKindId.IntegerOctalLong
-		| TSKindId.IntegerOctalPlain
-		| TSKindId.Interpolation
-		| TSKindId.Lambda
-		| TSKindId.LambdaWithinForInClause
-		| TSKindId.List
-		| TSKindId.ListComprehension
-		| TSKindId.ListSplatPattern
-		| TSKindId.MemberType
-		| TSKindId.NamedExpression
-		| TSKindId.None
-		| TSKindId.NotOperator
-		| TSKindId.ParenthesizedExpression
-		| TSKindId.Set
-		| TSKindId.SetComprehension
-		| TSKindId.SimplePatternNegative
-		| TSKindId.Slice
-		| TSKindId.SplatPatternDictionary
-		| TSKindId.SplatPatternList
-		| TSKindId.String
-		| TSKindId.StringFragment
-		| TSKindId.Subjects
-		| TSKindId.Subscript
-		| TSKindId.Subscripts
-		| TSKindId.True
-		| TSKindId.Tuple
-		| TSKindId.TypeConversion
-		| TSKindId.UnaryOperator
-		| TSKindId.Yield;
 	'type.generic': TSKindId.GenericType;
 	'type.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'type.nullable': TSKindId.GenericType;
@@ -997,7 +857,6 @@ export interface PortableTexts {
 	'clause.import': '*';
 	'clause.import.alias': never;
 	'clause.import.relative': never;
-	'clause.import.relative.prefix': never;
 	'clause.import.wildcard': '*';
 	'clause.resource': never;
 	'clause.resource.item': never;
@@ -1222,7 +1081,6 @@ export interface PortableTexts {
 	'statement.try': never;
 	type: never;
 	'type.constrained': never;
-	'type.expression': never;
 	'type.generic': never;
 	'type.identifier': never;
 	'type.nullable': never;
@@ -1264,11 +1122,7 @@ export interface PortableKindsAt {
 		readonly wildcard: PortableKindsAt['clause.import.wildcard'];
 	};
 	'clause.import.alias': { readonly $path: 'clause.import.alias' };
-	'clause.import.relative': {
-		readonly $path: 'clause.import.relative';
-		readonly prefix: PortableKindsAt['clause.import.relative.prefix'];
-	};
-	'clause.import.relative.prefix': { readonly $path: 'clause.import.relative.prefix' };
+	'clause.import.relative': { readonly $path: 'clause.import.relative' };
 	'clause.import.wildcard': { readonly $path: 'clause.import.wildcard' };
 	'clause.resource': { readonly $path: 'clause.resource'; readonly item: PortableKindsAt['clause.resource.item'] };
 	'clause.resource.item': { readonly $path: 'clause.resource.item' };
@@ -1808,7 +1662,6 @@ export interface PortableKindsAt {
 	type: {
 		readonly $path: 'type';
 		readonly constrained: PortableKindsAt['type.constrained'];
-		readonly expression: PortableKindsAt['type.expression'];
 		readonly generic: PortableKindsAt['type.generic'];
 		readonly identifier: PortableKindsAt['type.identifier'];
 		readonly nullable: PortableKindsAt['type.nullable'];
@@ -1816,7 +1669,6 @@ export interface PortableKindsAt {
 		readonly union: PortableKindsAt['type.union'];
 	};
 	'type.constrained': { readonly $path: 'type.constrained' };
-	'type.expression': { readonly $namespace: 'type.expression' };
 	'type.generic': { readonly $path: 'type.generic' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
 	'type.nullable': { readonly $path: 'type.nullable' };
@@ -1901,12 +1753,6 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['clause.import.relative']
-	> & { readonly prefix: PortableIsAt['clause.import.relative.prefix'] };
-	'clause.import.relative.prefix': PortableGuard<
-		PortableIds['clause.import.relative.prefix'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['clause.import.relative.prefix']
 	> & {};
 	'clause.import.wildcard': PortableGuard<
 		PortableIds['clause.import.wildcard'],
@@ -3387,7 +3233,6 @@ export interface PortableIsAt {
 	> & {};
 	type: PortableGuard<PortableIds['type'], PythonNode, TSKindId, PortableTexts['type']> & {
 		readonly constrained: PortableIsAt['type.constrained'];
-		readonly expression: PortableIsAt['type.expression'];
 		readonly generic: PortableIsAt['type.generic'];
 		readonly identifier: PortableIsAt['type.identifier'];
 		readonly nullable: PortableIsAt['type.nullable'];
@@ -3399,12 +3244,6 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['type.constrained']
-	> & {};
-	'type.expression': PortableGuard<
-		PortableIds['type.expression'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['type.expression']
 	> & {};
 	'type.generic': PortableGuard<PortableIds['type.generic'], PythonNode, TSKindId, PortableTexts['type.generic']> & {};
 	'type.identifier': PortableGuard<
@@ -3467,7 +3306,6 @@ const table: PortableTable = {
 				TSKindId.FinallyClause,
 				TSKindId.ForInClause,
 				TSKindId.IfClause,
-				TSKindId.ImportPrefix,
 				TSKindId.RelativeImport,
 				TSKindId.WildcardImport,
 				TSKindId.WithClauseBare,
@@ -3485,13 +3323,9 @@ const table: PortableTable = {
 		'clause.else': { ids: [TSKindId.ElseClause], exact: true },
 		'clause.else_if': { ids: [TSKindId.ElifClause], exact: true },
 		'clause.finally': { ids: [TSKindId.FinallyClause], exact: true },
-		'clause.import': {
-			ids: [TSKindId.AliasedImport, TSKindId.ImportPrefix, TSKindId.RelativeImport, TSKindId.WildcardImport],
-			exact: true
-		},
+		'clause.import': { ids: [TSKindId.AliasedImport, TSKindId.RelativeImport, TSKindId.WildcardImport], exact: true },
 		'clause.import.alias': { ids: [TSKindId.AliasedImport], exact: true },
-		'clause.import.relative': { ids: [TSKindId.ImportPrefix, TSKindId.RelativeImport], exact: true },
-		'clause.import.relative.prefix': { ids: [TSKindId.ImportPrefix], exact: true },
+		'clause.import.relative': { ids: [TSKindId.RelativeImport], exact: true },
 		'clause.import.wildcard': { ids: [TSKindId.WildcardImport], exact: true },
 		'clause.resource': { ids: [TSKindId.WithClauseBare, TSKindId.WithClauseParen, TSKindId.WithItem], exact: true },
 		'clause.resource.item': { ids: [TSKindId.WithItem], exact: true },
@@ -4457,161 +4291,18 @@ const table: PortableTable = {
 		'statement.try': { ids: [TSKindId.TryStatement], exact: true },
 		type: {
 			ids: [
-				TSKindId.Attribute,
-				TSKindId.AugmentedAssignment,
-				TSKindId.Await,
-				TSKindId.BinaryOperator,
-				TSKindId.BooleanOperator,
-				TSKindId.Call,
-				TSKindId.ComparisonOperator,
-				TSKindId.ConcatenatedString,
-				TSKindId.ConditionalExpression,
 				TSKindId.ConstrainedType,
-				TSKindId.Dictionary,
-				TSKindId.DictionaryComprehension,
-				TSKindId.DictionarySplatPattern,
 				TSKindId.DottedName,
-				TSKindId.Ellipsis,
-				TSKindId.EscapeInterpolation,
-				TSKindId.EscapeSequenceHex,
-				TSKindId.EscapeSequenceLineBreak,
-				TSKindId.EscapeSequenceNamed,
-				TSKindId.EscapeSequenceOctal,
-				TSKindId.EscapeSequenceSimple,
-				TSKindId.EscapeSequenceUnicodeFixed,
-				TSKindId.EscapeSequenceUnicodeWide,
-				TSKindId.ExpressionList,
-				TSKindId.ExpressionStatementTuple,
-				TSKindId.False,
-				TSKindId.FloatLeadingPoint,
-				TSKindId.FloatPoint,
-				TSKindId.FloatScientific,
-				TSKindId.FormatExpression,
-				TSKindId.FormatSpecifier,
-				TSKindId.GeneratorExpression,
 				TSKindId.GenericType,
 				TSKindId.Identifier,
-				TSKindId.IntegerBinaryLong,
-				TSKindId.IntegerBinaryPlain,
-				TSKindId.IntegerDecimalImaginary,
-				TSKindId.IntegerDecimalLong,
-				TSKindId.IntegerDecimalPlain,
-				TSKindId.IntegerHexLong,
-				TSKindId.IntegerHexPlain,
-				TSKindId.IntegerLegacyOctalLong,
-				TSKindId.IntegerLegacyOctalPlain,
-				TSKindId.IntegerOctalLong,
-				TSKindId.IntegerOctalPlain,
-				TSKindId.Interpolation,
-				TSKindId.Lambda,
-				TSKindId.LambdaWithinForInClause,
-				TSKindId.List,
-				TSKindId.ListComprehension,
-				TSKindId.ListSplatPattern,
 				TSKindId.MemberType,
-				TSKindId.NamedExpression,
-				TSKindId.None,
-				TSKindId.NotOperator,
-				TSKindId.ParenthesizedExpression,
-				TSKindId.Set,
-				TSKindId.SetComprehension,
-				TSKindId.SimplePatternNegative,
-				TSKindId.Slice,
-				TSKindId.SplatPatternDictionary,
-				TSKindId.SplatPatternList,
 				TSKindId.SplatType,
-				TSKindId.String,
-				TSKindId.StringFragment,
-				TSKindId.Subjects,
-				TSKindId.Subscript,
-				TSKindId.Subscripts,
-				TSKindId.True,
-				TSKindId.Tuple,
-				TSKindId.TypeConversion,
-				TSKindId.UnaryOperator,
-				TSKindId.UnionType,
-				TSKindId.Yield
+				TSKindId.UnionType
 			],
-			exact: false,
-			targets: ['expression', 'identifier', 'literal', 'pattern.rest']
+			exact: true,
+			targets: ['identifier']
 		},
 		'type.constrained': { ids: [TSKindId.ConstrainedType], exact: true },
-		'type.expression': {
-			ids: [
-				TSKindId.Attribute,
-				TSKindId.AugmentedAssignment,
-				TSKindId.Await,
-				TSKindId.BinaryOperator,
-				TSKindId.BooleanOperator,
-				TSKindId.Call,
-				TSKindId.ComparisonOperator,
-				TSKindId.ConcatenatedString,
-				TSKindId.ConditionalExpression,
-				TSKindId.Dictionary,
-				TSKindId.DictionaryComprehension,
-				TSKindId.DictionarySplatPattern,
-				TSKindId.DottedName,
-				TSKindId.Ellipsis,
-				TSKindId.EscapeInterpolation,
-				TSKindId.EscapeSequenceHex,
-				TSKindId.EscapeSequenceLineBreak,
-				TSKindId.EscapeSequenceNamed,
-				TSKindId.EscapeSequenceOctal,
-				TSKindId.EscapeSequenceSimple,
-				TSKindId.EscapeSequenceUnicodeFixed,
-				TSKindId.EscapeSequenceUnicodeWide,
-				TSKindId.ExpressionList,
-				TSKindId.ExpressionStatementTuple,
-				TSKindId.False,
-				TSKindId.FloatLeadingPoint,
-				TSKindId.FloatPoint,
-				TSKindId.FloatScientific,
-				TSKindId.FormatExpression,
-				TSKindId.FormatSpecifier,
-				TSKindId.GeneratorExpression,
-				TSKindId.Identifier,
-				TSKindId.IntegerBinaryLong,
-				TSKindId.IntegerBinaryPlain,
-				TSKindId.IntegerDecimalImaginary,
-				TSKindId.IntegerDecimalLong,
-				TSKindId.IntegerDecimalPlain,
-				TSKindId.IntegerHexLong,
-				TSKindId.IntegerHexPlain,
-				TSKindId.IntegerLegacyOctalLong,
-				TSKindId.IntegerLegacyOctalPlain,
-				TSKindId.IntegerOctalLong,
-				TSKindId.IntegerOctalPlain,
-				TSKindId.Interpolation,
-				TSKindId.Lambda,
-				TSKindId.LambdaWithinForInClause,
-				TSKindId.List,
-				TSKindId.ListComprehension,
-				TSKindId.ListSplatPattern,
-				TSKindId.MemberType,
-				TSKindId.NamedExpression,
-				TSKindId.None,
-				TSKindId.NotOperator,
-				TSKindId.ParenthesizedExpression,
-				TSKindId.Set,
-				TSKindId.SetComprehension,
-				TSKindId.SimplePatternNegative,
-				TSKindId.Slice,
-				TSKindId.SplatPatternDictionary,
-				TSKindId.SplatPatternList,
-				TSKindId.String,
-				TSKindId.StringFragment,
-				TSKindId.Subjects,
-				TSKindId.Subscript,
-				TSKindId.Subscripts,
-				TSKindId.True,
-				TSKindId.Tuple,
-				TSKindId.TypeConversion,
-				TSKindId.UnaryOperator,
-				TSKindId.Yield
-			],
-			exact: false,
-			targets: ['expression', 'identifier', 'literal', 'pattern.rest']
-		},
 		'type.generic': { ids: [TSKindId.GenericType], exact: false },
 		'type.identifier': {
 			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
@@ -5083,7 +4774,6 @@ const table: PortableTable = {
 		[TSKindId.IfClause]: [{ path: 'clause.comprehension.if', within: [], test: [] }],
 		[TSKindId.IfStatement]: [{ path: 'statement.if', within: [], test: [] }],
 		[TSKindId.ImportFromStatement]: [{ path: 'statement.import.from', within: [], test: [] }],
-		[TSKindId.ImportPrefix]: [{ path: 'clause.import.relative.prefix', within: [], test: [] }],
 		[TSKindId.ImportStatement]: [{ path: 'statement.import', within: [], test: [] }],
 		[TSKindId.IntegerBinaryLong]: [{ path: 'literal.number.integer.big.binary', within: [], test: [] }],
 		[TSKindId.IntegerBinaryPlain]: [{ path: 'literal.number.integer.binary', within: [], test: [] }],

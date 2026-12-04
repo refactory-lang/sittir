@@ -3,10 +3,10 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/common/error-kind';
 import type { KindEntryLike } from '../dsl/symbol-table.ts';
-import { rustStringLiteral as q } from '../util/string-literal.ts';
+import { rustStringLiteral } from '../util/string-literal.ts';
 import { findEntryForKindName } from '../dsl/symbol-table.ts';
 import { Delimiter } from '@sittir/common/delimiter';
-import { AssembledLeaf } from '../compiler/model/node-map.ts';
+import { AssembledLeaf, separatorTextOfArm } from '../compiler/model/node-map.ts';
 import { LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/model/layout-kinds.ts';
 import {
 	BLANK_ARM,
@@ -20,8 +20,7 @@ import { DEDENT_TEXT, INDENT_TEXT, depthBreakOf, siteKey } from '../dsl/primitiv
 import type { SeamAddress, SeparatorSide, SpacingAddress } from '../types/spacing.ts';
 import { pathOf } from '../compiler/model/site-addresses.ts';
 import { comparePreferencePaths, formatPreferencePath, type PreferenceSegment } from '../dsl/primitives/preference-path.ts';
-import { toScreamingSnakeCase } from '../compiler/model/casing.ts';
-import { rustStringLiteral } from './render-body.ts';
+import { distinctNamer, toScreamingSnakeCase } from '../compiler/model/casing.ts';
 import type { BoundaryArm, BoundaryMark, KindBoundary } from './boundary-arms.ts';
 import { childIndexOf, optionKey, type AddressLeafEntry, type AddressTables, type ChildIndex } from './options.ts';
 import { lineBreakTerminatedKinds, lineTerminatedKinds } from '../compiler/model/trivia.ts';
@@ -124,6 +123,8 @@ const KIND_LINE_BREAK_TERMINATED = 4;
 const KIND_ROOT = 8;
 const KIND_JOINS_NEXT = 16;
 const KIND_TERMINATOR_ONLY = 32;
+const KIND_FLANK_BEFORE = 64;
+const KIND_FLANK_AFTER = 128;
 
 const DELIMITER_BITS: Readonly<Record<string, number>> = Object.fromEntries(
 	Object.entries(Delimiter).map(([member, bits]) => [`Delimiter.${member}`, bits])
@@ -153,15 +154,24 @@ function screaming(s: string): string {
 	return toScreamingSnakeCase(s, s);
 }
 
-function kindFlagsOf(kindEntries: readonly IdEntry[], nodeMap: NodeMap, joins: JoinFacts): { readonly id: number; readonly flags: number }[] {
+function kindFlagsOf(
+	kindEntries: readonly IdEntry[],
+	nodeMap: NodeMap,
+	joins: JoinFacts,
+	tightSides: ReadonlyMap<string, ReadonlySet<SeparatorSide>>
+): { readonly id: number; readonly flags: number }[] {
 	const flags = new Map<number, number>();
 	for (const entry of kindEntries) {
 		if (entry.id === undefined) continue;
+		const root = nodeMap.nodes.get(entry.kind)?.grammarRoot === true;
+		const flanks = root ? tightSides.get(entry.kind) : undefined;
 		const bits =
 			(entry.anon === true ? KIND_ANON : 0) |
 			(lineTerminatedKinds(nodeMap).has(entry.kind) ? KIND_LINE_TERMINATED : 0) |
 			(lineBreakTerminatedKinds(nodeMap).has(entry.kind) ? KIND_LINE_BREAK_TERMINATED : 0) |
-			(nodeMap.nodes.get(entry.kind)?.grammarRoot === true ? KIND_ROOT : 0) |
+			(root ? KIND_ROOT : 0) |
+			(flanks?.has('before') === true ? KIND_FLANK_BEFORE : 0) |
+			(flanks?.has('after') === true ? KIND_FLANK_AFTER : 0) |
 			([entry.kind, entry.symbolName, entry.parseName].some((name) => name !== undefined && joins.joinsNextKinds.has(name)) ? KIND_JOINS_NEXT : 0) |
 			(terminatorOnlyKinds(nodeMap).has(entry.kind) ? KIND_TERMINATOR_ONLY : 0);
 		if (bits !== 0) flags.set(entry.id, (flags.get(entry.id) ?? 0) | bits);
@@ -188,13 +198,15 @@ export function planRenderOptions(
 	whitespaceText: ReadonlyMap<string, string>,
 	declaredIndent: string | undefined,
 	grammar: string,
-	seatWrappers: readonly SeatWrapper[] = []
+	seatWrappers: readonly SeatWrapper[] = [],
+	tightSides: ReadonlyMap<string, ReadonlySet<SeparatorSide>> = new Map()
 ): RenderOptionsPlan {
 	const spacing: SpacingSite[] = [];
 	const delimiters: DelimiterSite[] = [];
 	const delimiterPaths = new Map<DelimiterSite, readonly PreferenceSegment[]>();
 	const depthCapable: SpacingSite[] = [];
 	const paths = new Map<SpacingSite, readonly PreferenceSegment[]>();
+	const siteConstName = distinctNamer();
 	const pushSpacing = (row: SpacingSite, site: SitePreference): void => {
 		spacing.push(row);
 		paths.set(row, pathOf(site, kindEntries, nodeMap));
@@ -212,8 +224,9 @@ export function planRenderOptions(
 			continue;
 		}
 		if (site.source === 'separator') {
-			const defaultEntry = findEntryForKindName(kindEntries, site.defaultArm);
-			if (defaultEntry?.literalText === undefined) throw emitShapeFailure({ code: 'separator-default-without-text', message: `options.rs: ${at} separator default '${site.defaultArm}' has no token text` });
+			const defaultArm = site.arms.find((arm) => arm.value === site.defaultArm)?.separatorArm;
+			if (defaultArm === undefined) throw emitShapeFailure({ code: 'separator-default-without-text', message: `options.rs: ${at} separator default '${site.defaultArm}' has no token text` });
+			const defaultText = separatorTextOfArm(defaultArm, site.kind, nodeMap);
 			pushSpacing({
 				display,
 				source,
@@ -221,14 +234,14 @@ export function planRenderOptions(
 				slot: site.slot,
 				address: site.address,
 				label: site.label,
-				constName: `SITE_${screaming(source)}_${screaming(site.address)}`,
+				constName: siteConstName(`SITE_${screaming(source)}_${screaming(site.address)}`),
 				fieldIdent: 'separator_kind',
 				wireKey: '_separator',
 				defaultId: idOf(kindEntries, site.defaultArm, at),
 				allowedIds: site.arms.map((arm) => idOf(kindEntries, arm.kind ?? arm.value, at)),
 				strength: SEAM_DECLARED,
 				role: 'separator',
-				defaultText: defaultEntry.literalText
+				defaultText
 			}, site);
 			continue;
 		}
@@ -249,7 +262,7 @@ export function planRenderOptions(
 			slot: site.slot,
 			address: site.address,
 			label: site.label,
-			constName: `SITE_${screaming(source)}_${screaming(field)}`,
+			constName: siteConstName(`SITE_${screaming(source)}_${screaming(field)}`),
 			fieldIdent: field,
 			wireKey: `_${field}`,
 			defaultId: armIdOf(kindEntries, defaultArm, at),
@@ -287,7 +300,7 @@ export function planRenderOptions(
 		whitespaceText: [...whitespaceText]
 			.map(([kind, text]) => ({ id: idOf(kindEntries, kind, 'renderAs'), text }))
 			.sort((a, b) => a.id - b.id),
-		kindFlags: kindFlagsOf(kindEntries, nodeMap, joins),
+		kindFlags: kindFlagsOf(kindEntries, nodeMap, joins, tightSides),
 		leafEdges: leafEdgesTable(kindEntries, nodeMap),
 		seatWrappers: [...seatWrappers].sort((a, b) => a.id - b.id),
 		gaps: [...whitespaceText.keys()]
@@ -403,15 +416,15 @@ function emitAddressLevel(prefix: readonly PreferenceSegment[], indent: string, 
 		if (child.branch !== undefined) {
 			const segments = child.branch.segments;
 			return [
-				`${indent}::sittir_core::options::AddressNode::Branch { key: ${q(child.key)}, path: ${q(formatPreferencePath(segments))}, children: &[`,
+				`${indent}::sittir_core::options::AddressNode::Branch { key: ${rustStringLiteral(child.key)}, path: ${rustStringLiteral(formatPreferencePath(segments))}, children: &[`,
 				...emitAddressLevel(segments, `${indent}    `, plan, childIndex, siteIndex),
 				`${indent}] },`
 			];
 		}
 		const refs = siteRefsOf(child.leaf!, siteIndex);
 		const variant = refs[0]!.site === 'spacing' ? 'Spacing' : 'Delimiter';
-		const sites = refs.map((ref) => `::sittir_core::options::SiteRef { site: ${siteConstOf(ref, plan)}, path: ${q(ref.path)} }`).join(', ');
-		return [`${indent}::sittir_core::options::AddressNode::${variant} { key: ${q(child.key)}, sites: &[${sites}] },`];
+		const sites = refs.map((ref) => `::sittir_core::options::SiteRef { site: ${siteConstOf(ref, plan)}, path: ${rustStringLiteral(ref.path)} }`).join(', ');
+		return [`${indent}::sittir_core::options::AddressNode::${variant} { key: ${rustStringLiteral(child.key)}, sites: &[${sites}] },`];
 	});
 }
 
@@ -640,7 +653,12 @@ export function edgeSitesOf(plan: RenderOptionsPlan): EdgeSiteRow[] {
 		const arm = row.edgeArm.kindId;
 		const seam = seamOf(row);
 		if (id === undefined || arm === undefined) {
-			throw new Error(`options.rs: edge arm site '${row.address}' of '${row.source}' names '${seam.token}', which has no kind id`);
+			throw emitShapeFailure({
+				code: 'kind-id-literal-not-in-parser',
+				ownerKind: row.source,
+				message: `edge arm site '${row.address}' of '${row.source}' names '${seam.token}', which has no kind id`,
+				details: { site: row.address, token: seam.token }
+			});
 		}
 		rowOf(id)[seam.side === 'before' ? 'beforeArms' : 'afterArms'].push({ arm, site });
 	});
@@ -741,7 +759,7 @@ export function renderOptionsRs(
 	L.push('/// (kind, address, label, allowed kind ids), in canonical path order.');
 	L.push('pub static SPACING_SITES: &[(&str, &str, &str, &[KindId])] = &[');
 	for (const s of plan.spacingSites) {
-		L.push(`    (${q(s.display)}, ${q(s.address)}, ${q(s.label)}, &[${kindIdList(s.allowedIds)}]),`);
+		L.push(`    (${rustStringLiteral(s.display)}, ${rustStringLiteral(s.address)}, ${rustStringLiteral(s.label)}, &[${kindIdList(s.allowedIds)}]),`);
 	}
 	L.push('];', '');
 	const sited = new Map(edgeSitesOf(plan).map((row) => [row.kind, row]));
@@ -767,13 +785,13 @@ export function renderOptionsRs(
 	L.push(...denseFlags('LEAF_EDGES', plan.leafEdges, 'u16').map((line) => line.replace('pub static', 'pub const')));
 	L.push('/// (kind, `<slot>_delimiter` key, allowed delimiters, default delimiters), in site order.');
 	L.push('pub static DELIMITER_SITES: &[(&str, &str, Delimiter, Delimiter)] = &[');
-	for (const s of plan.delimiterSites) L.push(`    (${q(s.display)}, ${q(`${s.slot}_delimiter`)}, Delimiter(${s.allowed}), Delimiter(${s.defaultBits})),`);
+	for (const s of plan.delimiterSites) L.push(`    (${rustStringLiteral(s.display)}, ${rustStringLiteral(`${s.slot}_delimiter`)}, Delimiter(${s.allowed}), Delimiter(${s.defaultBits})),`);
 	L.push('];', '');
 	L.push(`pub const INDENT_KIND: KindId = KindId(${plan.indentId});`);
 	L.push(`pub const DEDENT_KIND: KindId = KindId(${plan.dedentId});`, '');
 	L.push('/// (kind, its indent-capable sites in rule order): an indent opened at one site is dedented at a later one of the same kind.');
 	L.push('pub static DEPTH_SITES: &[(&str, &[SiteId])] = &[');
-	for (const d of plan.depthSites) L.push(`    (${q(d.kind)}, &[${d.sites.map((site) => idLiteral('SiteId', site)).join(', ')}]),`);
+	for (const d of plan.depthSites) L.push(`    (${rustStringLiteral(d.kind)}, &[${d.sites.map((site) => idLiteral('SiteId', site)).join(', ')}]),`);
 	L.push('];', '');
 	L.push('#[must_use]');
 	L.push("pub fn spacing_text(kind: KindId) -> &'static str {");

@@ -36,6 +36,7 @@ import {
 	admitAliasContent,
 	admitSplicedEnvelope,
 	coerceKindEnumStorage,
+	countStorage,
 	kindIdStorage,
 	listStorage,
 	numberText,
@@ -50,11 +51,13 @@ import {
 	patchesByCopy,
 	setSlot,
 	storeCell,
+	storeCount,
 	storeFlag,
 	storeList,
 	storeListOptions,
 	patchCell,
 	carriedSlot,
+	patchCount,
 	patchFlag,
 	patchList,
 	patchListOptions,
@@ -74,10 +77,9 @@ import {
 	_reservedWordList_buildIdentifier,
 	type _ReservedWord_buildIdentifier,
 	_reservedWords_buildIdentifier,
-	_leafRe_buildImportPrefix,
+	_leafRe_buildFormatSpecifierText,
 	_leafRe_buildTypeConversion,
 	_leafRe_buildIdentifier,
-	_leafRe_buildFormatSpecifierText,
 	_leafRe_buildIntegerDecimalImaginary,
 	_leafRe_buildIntegerDecimalPlain,
 	_leafRe_buildLineContinuationNewline,
@@ -365,51 +367,87 @@ function withImportStatement(node: object, setter: string, args: readonly unknow
 	throw new Error(`import_statement has no $with.${setter}`);
 }
 
-export function buildImportPrefix(text: string): T.ImportPrefix.Bound {
-	if (typeof text !== 'string') throw new Error(`import_prefix: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`import_prefix: text must be non-empty`);
-	if (!_leafRe_buildImportPrefix.test(text))
-		throw new Error(`import_prefix: text does not match pattern: ${describeValue(text)}`);
+export function buildImportPrefix(config: T.ImportPrefix.Config): T.ImportPrefix.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportPrefix, [config]);
+	const _dot = countStorage(config.dots, 1, 'dots');
 	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafImportPrefix, text) as unknown as T.ImportPrefix.Bound;
+	if (handle !== undefined) admitChildren(handle, 'import_prefix', { dots: _dot });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ImportPrefix as const, { _dot });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ImportPrefix as const);
+		storeCount(record.data, record.base + 2, _dot);
+		const node = arena.view(record);
+		return node as unknown as T.ImportPrefix.Bound;
+	});
 }
 
-function leafImportPrefix(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
-	const node = {
-		$type: TSKindId.ImportPrefix as const,
-		$tree: tree,
-		$entry: entry,
-		$site: site,
-		$_layout: undefined,
-		$text: leafText,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handleEngine,
-		[LEAF_SITES]: null,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
-	return node;
+function buildImportPrefix$patch(source: object, config: T.ImportPrefix.Config): T.ImportPrefix.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportPrefix, [config]);
+	const _dot = countStorage(config.dots, 1, 'dots');
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'import_prefix', { dots: _dot });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ImportPrefix as const, { _dot });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ImportPrefix as const);
+		patchCount(record, 2, _dot);
+		const node = arena.view(record);
+		return node as unknown as T.ImportPrefix.Bound;
+	});
+}
+function buildImportPrefix$set(
+	source: object,
+	...[slot, input]: ['dots', Partial<T.ImportPrefix.Config>]
+): T.ImportPrefix.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'dots':
+				return buildImportPrefix$patch(source, { ...(inputs.config as T.ImportPrefix.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'dots': {
+			const config = input;
+			const _dot = countStorage(config.dots, 1, 'dots');
+			return setSlot(
+				source,
+				TSKindId.ImportPrefix as const,
+				'import_prefix',
+				0,
+				'dots',
+				_dot
+			) as unknown as T.ImportPrefix.Bound;
+		}
+	}
+}
+function withImportPrefix(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'dots':
+			return applySetter(args, (value: Admit<NonNullable<T.ImportPrefix.Config>['dots']>) =>
+				rebuilt(node, handle, () => buildImportPrefix$set(node, 'dots', { dots: value }))
+			);
+	}
+	throw new Error(`import_prefix has no $with.${setter}`);
 }
 
 export function buildRelativeImport<
-	DotsSlot extends T.RelativeImport.Config['dots'],
+	LevelSlot extends T.RelativeImport.Config['level'],
 	NameSlot extends T.RelativeImport.Config['name']
->(config: RefusingConfig<T.RelativeImport.Config, { dots: DotsSlot; name: NameSlot }>): T.RelativeImport.Bound;
+>(config: RefusingConfig<T.RelativeImport.Config, { level: LevelSlot; name: NameSlot }>): T.RelativeImport.Bound;
 export function buildRelativeImport(config: T.RelativeImport.Config): T.RelativeImport.Bound {
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [config]);
-	const _dots = config.dots;
+	const _level = config.level;
 	const _name = config.name;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'relative_import', { dots: _dots, name: _name });
+	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RelativeImport as const, { _dots, _name });
+	handle?.verifyStored?.(TSKindId.RelativeImport as const, { _level, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RelativeImport as const);
-		storeCell(arena, record, 2, 2, _dots);
+		storeCell(arena, record, 2, 2, _level);
 		storeCell(arena, record, 3, 5, _name);
 		const node = arena.view(record);
 		return node as unknown as T.RelativeImport.Bound;
@@ -418,15 +456,15 @@ export function buildRelativeImport(config: T.RelativeImport.Config): T.Relative
 
 function buildRelativeImport$patch(source: object, config: T.RelativeImport.Config): T.RelativeImport.Bound {
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [config]);
-	const _dots = config.dots;
+	const _level = config.level;
 	const _name = config.name;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'relative_import', { dots: _dots, name: _name });
+	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RelativeImport as const, { _dots, _name });
+	handle?.verifyStored?.(TSKindId.RelativeImport as const, { _level, _name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.RelativeImport as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'dots', _dots));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'level', _level));
 		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.RelativeImport.Bound;
@@ -434,27 +472,27 @@ function buildRelativeImport$patch(source: object, config: T.RelativeImport.Conf
 }
 function buildRelativeImport$set(
 	source: object,
-	...[slot, input]: ['dots', Partial<T.RelativeImport.Config>] | ['name', Partial<T.RelativeImport.Config>]
+	...[slot, input]: ['level', Partial<T.RelativeImport.Config>] | ['name', Partial<T.RelativeImport.Config>]
 ): T.RelativeImport.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'dots':
+			case 'level':
 			case 'name':
 				return buildRelativeImport$patch(source, { ...(inputs.config as T.RelativeImport.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'dots': {
+		case 'level': {
 			const config = input;
-			const _dots = config.dots;
+			const _level = config.level;
 			return setSlot(
 				source,
 				TSKindId.RelativeImport as const,
 				'relative_import',
 				0,
-				'dots',
-				_dots
+				'level',
+				_level
 			) as unknown as T.RelativeImport.Bound;
 		}
 		case 'name': {
@@ -474,9 +512,9 @@ function buildRelativeImport$set(
 function withRelativeImport(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'dots':
+		case 'level':
 			return applySetter(args, (value: Admit<T.ImportPrefix>) =>
-				rebuilt(node, handle, () => buildRelativeImport$set(node, 'dots', { dots: value }))
+				rebuilt(node, handle, () => buildRelativeImport$set(node, 'level', { level: value }))
 			);
 		case 'name':
 			return applySetter(args, (value?: Admit<T.DottedName>) =>
@@ -5040,12 +5078,12 @@ export function buildUnionPattern(
 	config: WidenSlots<T.UnionPattern.Config, { left: Admit<T.SimplePattern>; right: Admit<T.SimplePattern> }>
 ): T.UnionPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.UnionPattern, [config]);
-	const _left = admitSplicedEnvelope(
+	const _left = admitSplicedEnvelope<NonNullable<T.UnionPattern['_left']>>(
 		kindIdStorage<NonNullable<T.UnionPattern['_left']>>(config.left),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'UnionPattern.left'
 	);
-	const _right = admitSplicedEnvelope(
+	const _right = admitSplicedEnvelope<NonNullable<T.UnionPattern['_right']>>(
 		kindIdStorage<NonNullable<T.UnionPattern['_right']>>(config.right),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'UnionPattern.right'
@@ -5068,12 +5106,12 @@ function buildUnionPattern$patch(
 	config: WidenSlots<T.UnionPattern.Config, { left: Admit<T.SimplePattern>; right: Admit<T.SimplePattern> }>
 ): T.UnionPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.UnionPattern, [config]);
-	const _left = admitSplicedEnvelope(
+	const _left = admitSplicedEnvelope<NonNullable<T.UnionPattern['_left']>>(
 		kindIdStorage<NonNullable<T.UnionPattern['_left']>>(config.left),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'UnionPattern.left'
 	);
-	const _right = admitSplicedEnvelope(
+	const _right = admitSplicedEnvelope<NonNullable<T.UnionPattern['_right']>>(
 		kindIdStorage<NonNullable<T.UnionPattern['_right']>>(config.right),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'UnionPattern.right'
@@ -5105,7 +5143,7 @@ function buildUnionPattern$set(
 	switch (slot) {
 		case 'left': {
 			const config = input;
-			const _left = admitSplicedEnvelope(
+			const _left = admitSplicedEnvelope<NonNullable<T.UnionPattern['_left']>>(
 				kindIdStorage<NonNullable<T.UnionPattern['_left']>>(config.left),
 				[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 				'UnionPattern.left'
@@ -5121,7 +5159,7 @@ function buildUnionPattern$set(
 		}
 		case 'right': {
 			const config = input;
-			const _right = admitSplicedEnvelope(
+			const _right = admitSplicedEnvelope<NonNullable<T.UnionPattern['_right']>>(
 				kindIdStorage<NonNullable<T.UnionPattern['_right']>>(config.right),
 				[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 				'UnionPattern.right'
@@ -5269,7 +5307,7 @@ export function buildKeyValuePattern(
 	config: WidenSlots<T.KeyValuePattern.Config, { key: Admit<T.SimplePattern> }>
 ): T.KeyValuePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeyValuePattern, [config]);
-	const _key = admitSplicedEnvelope(
+	const _key = admitSplicedEnvelope<NonNullable<T.KeyValuePattern['_key']>>(
 		kindIdStorage<NonNullable<T.KeyValuePattern['_key']>>(config.key),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'KeyValuePattern.key'
@@ -5293,7 +5331,7 @@ function buildKeyValuePattern$patch(
 	config: WidenSlots<T.KeyValuePattern.Config, { key: Admit<T.SimplePattern> }>
 ): T.KeyValuePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeyValuePattern, [config]);
-	const _key = admitSplicedEnvelope(
+	const _key = admitSplicedEnvelope<NonNullable<T.KeyValuePattern['_key']>>(
 		kindIdStorage<NonNullable<T.KeyValuePattern['_key']>>(config.key),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'KeyValuePattern.key'
@@ -5326,7 +5364,7 @@ function buildKeyValuePattern$set(
 	switch (slot) {
 		case 'key': {
 			const config = input;
-			const _key = admitSplicedEnvelope(
+			const _key = admitSplicedEnvelope<NonNullable<T.KeyValuePattern['_key']>>(
 				kindIdStorage<NonNullable<T.KeyValuePattern['_key']>>(config.key),
 				[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 				'KeyValuePattern.key'
@@ -5398,7 +5436,7 @@ export function buildKeywordPattern(
 ): T.KeywordPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordPattern, [config]);
 	const _name = config.name;
-	const _pattern = admitSplicedEnvelope(
+	const _pattern = admitSplicedEnvelope<NonNullable<T.KeywordPattern['_pattern']>>(
 		kindIdStorage<NonNullable<T.KeywordPattern['_pattern']>>(config.pattern),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'KeywordPattern.pattern'
@@ -5422,7 +5460,7 @@ function buildKeywordPattern$patch(
 ): T.KeywordPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordPattern, [config]);
 	const _name = config.name;
-	const _pattern = admitSplicedEnvelope(
+	const _pattern = admitSplicedEnvelope<NonNullable<T.KeywordPattern['_pattern']>>(
 		kindIdStorage<NonNullable<T.KeywordPattern['_pattern']>>(config.pattern),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'KeywordPattern.pattern'
@@ -5466,7 +5504,7 @@ function buildKeywordPattern$set(
 		}
 		case 'pattern': {
 			const config = input;
-			const _pattern = admitSplicedEnvelope(
+			const _pattern = admitSplicedEnvelope<NonNullable<T.KeywordPattern['_pattern']>>(
 				kindIdStorage<NonNullable<T.KeywordPattern['_pattern']>>(config.pattern),
 				[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 				'KeywordPattern.pattern'
@@ -6561,8 +6599,8 @@ export function buildAsPattern(config: T.AsPattern.Config): T.AsPattern.Bound {
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 		[
 			[
-				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 69, 70,
-				71, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
+				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 70, 71,
+				72, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -6586,8 +6624,8 @@ function buildAsPattern$patch(source: object, config: T.AsPattern.Config): T.AsP
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 		[
 			[
-				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 69, 70,
-				71, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
+				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 70, 71,
+				72, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -6634,8 +6672,8 @@ function buildAsPattern$set(
 			const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 				[
 					[
-						218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 69,
-						70, 71, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
+						218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 70,
+						71, 72, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
 					],
 					(v: unknown) => buildAsPatternTarget(v as never)
 				]
@@ -10853,6 +10891,36 @@ function withFormatSpecifier(node: object, setter: string, args: readonly unknow
 	throw new Error(`format_specifier has no $with.${setter}`);
 }
 
+export function buildFormatSpecifierText(text: string): T.FormatSpecifierText.Bound {
+	if (typeof text !== 'string') throw new Error(`format_specifier_text: text must be a string: ${describeValue(text)}`);
+	if (text.length === 0) throw new Error(`format_specifier_text: text must be non-empty`);
+	if (!_leafRe_buildFormatSpecifierText.test(text))
+		throw new Error(`format_specifier_text: text does not match pattern: ${describeValue(text)}`);
+	const handle = currentHandle();
+	return engineArenaOf(handle).leaf(leafFormatSpecifierText, text) as unknown as T.FormatSpecifierText.Bound;
+}
+
+function leafFormatSpecifierText(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+	const node = {
+		$type: TSKindId.FormatSpecifierText as const,
+		$tree: tree,
+		$entry: entry,
+		$site: site,
+		$_layout: undefined,
+		$text: leafText,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handleEngine,
+		[LEAF_SITES]: null,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	return node;
+}
+
 export function buildTypeConversion(text: string): T.TypeConversion.Bound {
 	if (typeof text !== 'string') throw new Error(`type_conversion: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`type_conversion: text must be non-empty`);
@@ -12246,36 +12314,6 @@ function withSliceGroup(node: object, setter: string, args: readonly unknown[]):
 			);
 	}
 	throw new Error(`slice_group has no $with.${setter}`);
-}
-
-export function buildFormatSpecifierText(text: string): T.FormatSpecifierText.Bound {
-	if (typeof text !== 'string') throw new Error(`format_specifier_text: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`format_specifier_text: text must be non-empty`);
-	if (!_leafRe_buildFormatSpecifierText.test(text))
-		throw new Error(`format_specifier_text: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafFormatSpecifierText, text) as unknown as T.FormatSpecifierText.Bound;
-}
-
-function leafFormatSpecifierText(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
-	const node = {
-		$type: TSKindId.FormatSpecifierText as const,
-		$tree: tree,
-		$entry: entry,
-		$site: site,
-		$_layout: undefined,
-		$text: leafText,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handleEngine,
-		[LEAF_SITES]: null,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
-	return node;
 }
 
 export function buildTypeParams<V extends Admit<T.TypeParamsItems>>(
@@ -17395,7 +17433,7 @@ export function buildSuiteInline(...args: unknown[]) {
 }
 function _buildSuiteInline(value: Admit<T.SimpleStatementsElements | Admit<T.SimpleStatements>>): T.SuiteInline.Bound {
 	const _statements = hydrateStored(
-		admitSplicedEnvelope(
+		admitSplicedEnvelope<NonNullable<T.SuiteInline['_statements']>>(
 			value,
 			[TSKindId.SimpleStatements, 'statements', 'simple_statements'],
 			'SuiteInline.statements'
@@ -17420,7 +17458,7 @@ function _buildSuiteInline$patch(
 	value: Admit<T.SimpleStatementsElements | Admit<T.SimpleStatements>>
 ): T.SuiteInline.Bound {
 	const _statements = hydrateStored(
-		admitSplicedEnvelope(
+		admitSplicedEnvelope<NonNullable<T.SuiteInline['_statements']>>(
 			value,
 			[TSKindId.SimpleStatements, 'statements', 'simple_statements'],
 			'SuiteInline.statements'
@@ -19611,7 +19649,7 @@ export type FluentKindMap = {
 	module: T.Module.Bound;
 	_simple_statements: T.SimpleStatements.Bound;
 	import_statement: T.ImportStatement.Bound;
-	import_prefix: T.ImportPrefix;
+	import_prefix: T.ImportPrefix.Bound;
 	relative_import: T.RelativeImport.Bound;
 	future_import_statement: T.FutureImportStatement.Bound;
 	import_from_statement: T.ImportFromStatement.Bound;
@@ -19722,6 +19760,7 @@ export type FluentKindMap = {
 	interpolation: T.Interpolation.Bound;
 	not_escape_sequence: T.NotEscapeSequence;
 	format_specifier: T.FormatSpecifier.Bound;
+	format_specifier_text: T.FormatSpecifierText;
 	type_conversion: T.TypeConversion;
 	identifier: T.Identifier;
 	true: T.True;
@@ -19741,7 +19780,6 @@ export type FluentKindMap = {
 	subscripts: T.Subscripts.Bound;
 	dictionary_elements: T.DictionaryElements.Bound;
 	slice_group: T.SliceGroup.Bound;
-	format_specifier_text: T.FormatSpecifierText;
 	type_params: T.TypeParams.Bound;
 	type_params_items: T.TypeParamsItems.Bound;
 	tuple_pattern_elements: T.TuplePatternElements.Bound;
@@ -19935,6 +19973,7 @@ export const _factoryMap = {
 	interpolation: buildInterpolation,
 	not_escape_sequence: buildNotEscapeSequence,
 	format_specifier: buildFormatSpecifier,
+	format_specifier_text: buildFormatSpecifierText,
 	type_conversion: buildTypeConversion,
 	identifier: buildIdentifier,
 	true: buildTrue,
@@ -19954,7 +19993,6 @@ export const _factoryMap = {
 	subscripts: buildSubscripts,
 	dictionary_elements: buildDictionaryElements,
 	slice_group: buildSliceGroup,
-	format_specifier_text: buildFormatSpecifierText,
 	type_params: buildTypeParams,
 	type_params_items: buildTypeParamsItems,
 	tuple_pattern_elements: buildTuplePatternElements,
@@ -20036,7 +20074,7 @@ export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
 	withs: Object.freeze({
-		72: withComment,
+		73: withComment,
 		90: withIntegerHexLong,
 		91: withIntegerHexPlain,
 		92: withIntegerOctalLong,
@@ -20061,6 +20099,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		133: withModule,
 		135: withSimpleStatements,
 		136: withImportStatement,
+		137: withImportPrefix,
 		138: withRelativeImport,
 		139: withFutureImportStatement,
 		140: withImportFromStatement,
@@ -20219,7 +20258,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		362: withNames
 	}),
 	words: Object.freeze({
-		72: 4,
+		73: 4,
 		90: 6,
 		91: 5,
 		92: 6,
@@ -20244,6 +20283,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		133: 3,
 		135: 3,
 		136: 3,
+		137: 3,
 		138: 4,
 		139: 3,
 		140: 4,
@@ -20402,7 +20442,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		362: 3
 	}),
 	cells: Object.freeze({
-		72: 2,
+		73: 2,
 		90: 2,
 		91: 2,
 		92: 2,
@@ -20427,6 +20467,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		133: 2,
 		135: 2,
 		136: 2,
+		137: 3,
 		138: 2,
 		139: 2,
 		140: 2,
@@ -20585,7 +20626,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		362: 2
 	}),
 	places: Object.freeze({
-		72: [[2, 2, 2, 4, 0, '_content']],
+		73: [[2, 2, 2, 4, 0, '_content']],
 		90: [
 			[2, 2, 2, 4, 0, '_radix_prefix'],
 			[4, 3, 2, 4, 0, '_content'],
@@ -20663,8 +20704,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		133: [[2, 2, 1, 1, 3, '_statements']],
 		135: [[2, 2, 3, 1, 0, '_statements']],
 		136: [[2, 2, 3, 1, 0, '_names']],
+		137: [[2]],
 		138: [
-			[2, 2, 3, 1, 0, '_dots'],
+			[2, 2, 3, 1, 0, '_level'],
 			[5, 3, 3, 1, 0, '_name']
 		],
 		139: [[2, 2, 3, 1, 0, '_content']],
@@ -21132,13 +21174,12 @@ export const builtViews: BuiltViews = Object.freeze({
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,
-		65: leafTypeConversion,
-		88: leafFormatSpecifierText,
+		65: leafFormatSpecifierText,
+		66: leafTypeConversion,
 		99: leafIntegerDecimalImaginary,
 		100: leafIntegerDecimalPlain,
 		111: leafLineContinuationNewline,
 		125: leafStringFragment,
-		126: leafEscapeInterpolation,
-		137: leafImportPrefix
+		126: leafEscapeInterpolation
 	})
 });

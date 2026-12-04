@@ -47,7 +47,7 @@
 (method_definition_setter (accessibility_modifier "private")) @declaration.member.property.setter.private
 (method_definition_setter (accessibility_modifier "protected")) @declaration.member.property.setter.protected
 (method_definition_setter (accessibility_modifier "public")) @declaration.member.property.setter.public
-(class_body_member_method ((method_definition_plain !static !override !readonly !async !accessor_kind !optional !type_parameters !return_type name: (property_identifier) @name) @declaration.member.constructor (#eq? @name "constructor")))
+(class_body_member_method ((method_definition_plain !static !override !readonly !async !accessor_kind !optional !type_parameters !return_type name: (property_identifier) @_name) @declaration.member.constructor (#eq? @_name "constructor")))
 (constructor_declaration) @declaration.member.constructor
 ((constructor_declaration (accessibility_modifier "private")) @declaration.member.constructor.private)
 ((constructor_declaration (accessibility_modifier "protected")) @declaration.member.constructor.protected)

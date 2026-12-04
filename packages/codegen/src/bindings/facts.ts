@@ -68,7 +68,7 @@ export interface ClaimFact {
 	readonly flag?: string;
 	readonly template?: TemplateFact;
 	readonly match?: LeadMatch;
-	readonly value?: boolean;
+	readonly value?: boolean | number;
 	readonly token?: string;
 }
 
@@ -209,6 +209,7 @@ export interface ModelNode {
 	readonly textLeavesThrough: readonly string[];
 	readonly shownAs: readonly string[];
 	readonly spells: readonly string[];
+	readonly spelledFields?: Readonly<Record<string, string>>;
 	readonly list?: ModelList;
 }
 

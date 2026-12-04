@@ -105,45 +105,6 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 /** Validator-only facts; read ONLY via `readFacts` (never branched on by the compiler). */
 ```
 
-### `packages/tools/src/validate/common.ts::CorpusEntry`
-
-```text
-// ---------------------------------------------------------------------------
-// Corpus parser — tree-sitter test corpus format
-// ---------------------------------------------------------------------------
-```
-
-### `packages/tools/src/validate/common.ts::parseCorpus`
-
-Splits a tree-sitter test corpus file into entries exactly as the
-`tree-sitter test` harness (cli/src/test.rs) does, so the validators see the
-bytes the parser was tested on:
-
-- A header is a `===` line, the name line (plus attribute lines), and a
-  closing `===` line. Only headers whose suffix (text after the `=` run)
-  equals the first header's suffix count, and only dividers with that
-  suffix split input from expected tree.
-- When a body holds several matching `---` dividers, the one with the most
-  hyphens splits it (the line ending doesn't count); on a tie, the last, as
-  the harness's `max_by_key` returns the last of equal maxima.
-- The input is the bytes from the header's end to the divider, minus one
-  trailing `\n` (and a `\r` before it). A typical entry therefore reads as
-  `"\n<source>\n"`; the leading newline stays, and a token that needs its
-  line end (a shebang) keeps it.
-
-Entries are dropped, not counted, when they carry `:error`, when their
-expected tree holds `(ERROR` or `(MISSING` (intentional error tests), when
-`:language(x)` names a grammar other than `grammar` (the validator loads a
-single parser per grammar), or when the input is blank.
-
-### `packages/tools/src/validate/common.ts::loadCorpusEntries`
-
-A grammar's corpus: every `upstream/*.txt` under
-`packages/codegen/fixtures/<grammar>/` in name order, then that directory's
-`local.txt` (sittir-authored entries). A grammar with no entries throws,
-naming `sittir tool fetch-corpus --grammar <grammar>`; an empty corpus
-would otherwise report a passing 0/0 run.
-
 ### `packages/tools/src/validate/common.ts::NativeEngine`
 
 The public engine a validator reads and renders through, typed for any grammar: `Engine<LanguageAPI>`. One engine per grammar per process, because a coordinate names the tree by the tag its engine minted.
@@ -641,7 +602,7 @@ The node's kind id (`TSKindId`); a reader resolves it to a kind name through the
 
 ### `packages/tools/src/validate/common.ts::resolveChild`
 
-One child of a node as the config takes it. A scalar passes through. Given no tree or no factory map, a child object passes through unchanged: it is the read node itself, which a builder admits. Given both, the child is hydrated (`hydrateForConfig`) and built through its kind's factory (`buildWithFactory`); a kind with no factory of its own is resolved through its single wrapped child. A builder is never handed a node it could not build: an anonymous token object, a kind with no factory and no single wrapped child, and a node nested more than 64 deep each throw, naming the kind and its slot path (`pathOf`).
+One child of a node as the config takes it. A scalar passes through. Given no tree or no factory map, a child object passes through unchanged: it is the read node itself, which a builder admits. Given both, the child is hydrated (`hydrateForConfig`) and built through its kind's factory (`buildWithFactory`), which records the node it built on the caller's `_built` list, so a refused call can dispose it; a kind with no factory of its own is resolved through its single wrapped child. A builder is never handed a node it could not build: an anonymous token object, a kind with no factory and no single wrapped child, and a node nested more than 64 deep each throw, naming the kind and its slot path (`pathOf`).
 
 #### body
 
@@ -877,13 +838,7 @@ otherwise.
 
 ### `packages/tools/src/validate/common.ts::buildWithFactory`
 
-```text
-/**
- * Build `referenceData` through `factory` by the calling convention its
- * declared shape implies; on the `ir` surface the same convention is applied
- * to the kind's `ir` binding (or its mount route) instead.
- */
-```
+Builds `referenceData` through `factory` by the calling convention its declared shape implies; on the `ir` surface the same convention is applied to the kind's `ir` binding (or its mount route) instead. A text-shaped kind takes the source span, since external-scanner delimiters can't be rebuilt from children. Otherwise its config is read with `nodeToConfig`, which builds each child through `resolveChild`. Every node built on the way, a config child or an entry of the node's sides (`writeSides`), goes on this call's own `_built` list. When the config, the factory or the side writes refuse, those nodes and the node itself, if it was built, are disposed (`disposeBuilt`) before the refusal is rethrown, so a refused build leaves no record in an arena. When the factory returns nothing (null or undefined), nothing holds them, so they are disposed too. Any other result goes on the caller's `_built` list together with that list: attaching a side can copy it rather than take it, so a later refusal by an ancestor disposes them all, and disposing one its holder already took is a no-op. A constant kind's factory-map entry is returned as it is and recorded nowhere, because this call did not build it. A child handed in already built is not this call's to dispose.
 
 #### body
 
@@ -911,7 +866,7 @@ A read node's sides as the lanes build them: from its tree's table while it hold
 
 ### `packages/tools/src/validate/common.ts::writeSides`
 
-A factory rebuilds a node from its config alone, and trivia is not config, so the lanes copy a read node's sides onto the value built from it. It is a copy, not an edit: the sides are written where the built value holds them (`writeTrivia`: an object node's data, a built record's arena table), and none of the trivia writers' refusals apply (a parsed typescript block holds its zero-width automatic semicolon as a stored child, which a built block renders with width). A node read from a tree takes its sides from the tree's table (`tableSides`); a detached copy carries its sides as data, each entry resolved as a child: `rebuildChildren` takes them from the table, and the factory-source emitter seats them from the read.
+A factory rebuilds a node from its config alone, and trivia is not config, so the lanes copy a read node's sides onto the value built from it. It is a copy, not an edit: the sides are written where the built value holds them (`writeTrivia`: an object node's data, a built record's arena table), and none of the trivia writers' refusals apply (a parsed typescript block holds its zero-width automatic semicolon as a stored child, which a built block renders with width). A node read from a tree takes its sides from the tree's table (`tableSides`); a detached copy carries its sides as data, each entry resolved as a child: `rebuildChildren` takes them from the table, and the factory-source emitter seats them from the read. Each entry it builds goes on the `_built` list of the build it serves (`buildWithFactory`), so when a later entry is refused, the earlier ones are disposed with the node.
 
 ### `packages/tools/src/validate/common.ts::directFactoryValue`
 
@@ -1134,7 +1089,7 @@ The shared primary render, reparse and AST verification for read, factory and IR
 
 ### `packages/tools/src/validate/factory-storage.ts::validateFactoryStorage`
 
-An optional profile records read-reference materialization, recursive round-trip construction, primary rendering and reparsing. The separate storage-check construction, candidate enumeration and AST/storage comparisons remain in total validator time. Raw and IR constructors currently produce object-backed built nodes for either parsed storage setting.
+An optional profile records read-reference materialization, recursive round-trip construction, primary rendering and reparsing. The separate storage-check construction, candidate enumeration and AST/storage comparisons remain in total validator time. Raw and IR constructors currently produce object-backed built nodes for either parsed storage setting. A case builds its children bottom-up before its root; when the root's build refuses, the children built for the case are disposed (`disposeBuilt`), since no root holds them.
 
 Builds a node through the factory surface (raw builders, or the `ir` binding) from each corpus candidate's read, then checks two things apart. Its storage is compared with the read's (`compareNodeStorage`): the `factory-storage` and `ir-storage` rows. The built node is rendered and reparsed through `renderReparse`, its AST compared with the source's: the `render` result, the `built-render-parse` row. The render runs whether or not storage matched, so a storage defect and a render defect never hide each other. Both builds are given the read tree, so every child is built through its own factory: the storage comparison reads nested content the factory built, never the read's own children, and a builder is never handed a `materialize` copy. Only a candidate whose kind has no factory is skipped. A factory that throws, the kind's own or a child's, fails the candidate: the error is recorded, the storage comparison has nothing to compare, and the render still runs.
 
@@ -1775,6 +1730,10 @@ The text the candidate renders to.
 
 The spellings that normalize the render to the input.
 
+### `packages/tools/src/validate/read-render-parse.ts::AstTolerance::admitsOnlyWhitespace`
+
+The kinds whose token admits only whitespace, loaded per grammar from the node model (`LoadedNodeModel::admitsOnlyWhitespace`). Two leaves of such a kind with different text compare equal, and the comparison records the pair in `normalized`. A built or rebuilt list writes its separator's one text and takes its gaps from options, so a blank line the lexer folded into the token (Go's `"\n\n"` terminator) is layout, not content. Only the read-render-parse and built-render-parse comparisons carry it.
+
 ### `packages/tools/src/validate/common.ts::LoadedNodeModel::unitKinds`
 
 The kinds that are units in the loaded node model.
@@ -1866,6 +1825,14 @@ A grammar's engine of the named node storage, built with `createEngine`'s defaul
 ### `packages/tools/src/validate/common.ts::loadAdoptingEngine`
 
 The cached native engine the read-render-parse check uses. Its parses adopt each source's style as the engine's options (`adoptStyle`), so it is cached apart from `loadNativeEngine`'s engine, whose options the other validators rely on.
+
+### `packages/tools/src/validate/common.ts::LoadedNodeModel::admitsOnlyWhitespace`
+
+The kinds whose pattern leaf the node model stamps `admitsOnlyWhitespace` (`compiler/model/line-endings.ts::admitsOnlyWhitespace`, from the rule tree-sitter sees). Empty when the grammar has no node model.
+
+### `packages/tools/src/validate/common.ts::disposeBuilt`
+
+Disposes a node the validator built, or does nothing for `null`, `undefined` or a value with no dispose. Disposing a child its built parent already holds does nothing more: the parent's own dispose released it. `buildWithFactory` disposes what it built for a refused call with it, and `validateFactoryStorage` disposes each case's roots and, when a case's build refuses, the children it built for that case.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripStage`
 
@@ -2119,6 +2086,10 @@ The admission command: prints the formatted report and returns 0.
 
 One grammar's raw-node arms, by group. `kind` and `value` count the claimed kinds that a raw arm in the per-kind group or the per-value group admits, each kind once however many slots admit it. The admission ratchet gates these counts. `perSlot` counts the arms themselves, one per slot that admits a kind. A slot that reads a list through a container counts its items' arms, so lifting one list onto several holders raises `perSlot` but not the gated counts. The report keeps `perSlot`, and nothing gates it.
 
+### `packages/tools/src/portable/admission.ts::VOCABULARY_DIR`
+
+The vocabulary's source directory. A probe written outside the workspace packages imports the vocabulary from it by path, since a package specifier resolves only from inside one.
+
 ### `packages/tools/src/portable/feature-guard.ts::UNHELD_SLOTS`
 
 The slots of a composed feature that the guard doesn't require a grammar's bindings to hold, as `path.slot` keys. Every other slot a composed feature owns is a `composed-not-claimed` row when the bindings hold none of it.
@@ -2186,3 +2157,11 @@ Gives each difference to the first accepted shape it matches and counts them per
 ### `packages/tools/src/validate/storage-parity.ts::run`
 
 The `sittir tool storage-parity` command. It compares the two storages on each grammar's validation corpus (`loadCorpusEntries`, what `bench-storage --validation` reads) and prints, for each check, how many of its units are apart, then each accepted count against its ceiling and each unaccepted difference with both storages' answers (or the report and its verdict as JSON). It exits 1 unless the verdict passes.
+
+### `packages/tools/src/portable/misfits.ts::misfitsOf`
+
+The places where a grammar map does not fit the vocabulary: each `fitsNoDefault` of `V.Fits<map>`, as `path.member`, sorted. A tsrs probe under the given tsconfig, with `noErrorTruncation`, assigns their union to `never`, so its one error lists every member, where an assertion of the map shows only the first. `sources` adds files beside the probe, for a map a test writes itself. Any other error in the program throws, listing each error's line, so a map that doesn't type-check never counts as fitting.
+
+### `packages/tools/src/portable/misfits.ts::portableMisfits`
+
+A grammar's misfits (`misfitsOf`) under its package tsconfig, read from its committed portable map without regenerating. The misfit ratchet (`packages/tools/tests/portable-misfit-ratchet.test.ts`) holds each count exactly at its ceiling in `portable-misfits.ceiling.json` beside it, as the conformance ratchet does: a rise fails, and a fall asks for the ceiling to be lowered. Every grammar with a portable map has a ceiling.

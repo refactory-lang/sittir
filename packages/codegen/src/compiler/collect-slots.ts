@@ -8,22 +8,24 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 } from '../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule, ChoiceRule, RuleBase, RuleId, Multiplicity, SeqRule, SimplifiedRule } from '../types/rule.ts';
+import type { AnyRule, ChoiceRule, RuleBase, Multiplicity, SeqRule, SimplifiedRule } from '../types/rule.ts';
 import { isLiteralChoiceContent } from '../dsl/rule-patterns.ts';
 import type { RuleMetadata } from '../types/rule-metadata-brand.ts';
 import { reservedWordsetsOf, withReservedWordsets } from '../dsl/rule-metadata.ts';
-import { sharedArmAttrs } from '../dsl/rule-attrs.ts';
+import { fixedTokensWithin, ownRuleIds, sharedArmAttrs } from '../dsl/rule-attrs.ts';
+import { armsDiffer } from '@sittir/common/arms';
 import {
 	AssembledNonterminal,
 	type AssembleDiagnosticsCollector,
 	type DeriveCtx,
 	type NodeOrTerminal,
-	type SlotArms,
 	deriveValuesForRule,
 	dedupeValues,
 	extractSeparatorKindId,
 	extractSeparatorString,
+	foldedRequired,
 	isRequired,
+	mergeArmsHeld,
 	mergeDelimiterMode,
 	mergeSlotsByName,
 	mergeSourceRuleIds,
@@ -93,6 +95,7 @@ function strongestArmMultiplicity(rule: AnyRule): Multiplicity | undefined {
 }
 
 export function isStructuralChoice(rule: ChoiceRule<'simplify'>): boolean {
+	if (rule.literalArmIsText === true) return true;
 	if (sharedArmFieldName(rule) !== undefined) return false;
 	return rule.members.some((m) => (m.type === SEQ && m.members.length > 1) || carriesNamedField(m, simplifyArmStage));
 }
@@ -155,16 +158,18 @@ function mergeChoiceArms(arms: AssembledNonterminal[][]): AssembledNonterminal[]
 				merged.set(slot.name, slot);
 				continue;
 			}
+			const values = dedupeValues([...prev.values, ...slot.values]);
 			merged.set(
 				slot.name,
 				prev.with({
-					values: dedupeValues([...prev.values, ...slot.values]),
+					values,
+					required: foldedRequired({ parts: [prev, slot], values }, { inSequence: false }),
 					hasTrailingDelimiter: prev.hasTrailingDelimiter || slot.hasTrailingDelimiter,
 					hasLeadingDelimiter: prev.hasLeadingDelimiter || slot.hasLeadingDelimiter,
 					trailingDelimiter: mergeDelimiterMode([prev.trailingDelimiter, slot.trailingDelimiter]),
 					leadingDelimiter: mergeDelimiterMode([prev.leadingDelimiter, slot.leadingDelimiter]),
 					sourceRuleIds: mergeSourceRuleIds(prev.sourceRuleIds, slot.sourceRuleIds),
-					arms: mergeArmsHeld(prev.arms, slot.arms)
+					arms: mergeArmsHeld([prev.arms, slot.arms])
 				})
 			);
 		}
@@ -177,35 +182,44 @@ function mergeChoiceArms(arms: AssembledNonterminal[][]): AssembledNonterminal[]
 	return [...namedOut, ...unnamedOut];
 }
 
-function mergeArmsHeld(a: SlotArms | undefined, b: SlotArms | undefined): SlotArms | undefined {
-	if (a === undefined || b === undefined) return a ?? b;
-	return { choice: a.choice, held: [...a.held, ...b.held.filter((h) => !a.held.some((g) => g.arm === h.arm))] };
-}
-
 function stampArms(
 	armSlots: AssembledNonterminal[][],
-	rule: SimplifiedRule,
+	rule: ChoiceRule,
 	kindForName: string | undefined,
 	diagnostics: AssembleDiagnosticsCollector | undefined
 ): AssembledNonterminal[][] {
-	const choice = (rule as { id?: RuleId }).id;
+	const choice = rule.id;
 	if (choice === undefined || armSlots.length < 2) return armSlots;
-	const names = new Set(armSlots.flat().map((slot) => slot.name));
-	if ([...names].every((name) => armSlots.every((arm) => arm.some((slot) => slot.name === name)))) return armSlots;
+	if (!armsDiffer(armSlots.map((arm) => [arm.map((slot) => slot.name), arm.filter(isRequired).map((slot) => slot.name)] as const))) return armSlots;
 	if (armSlots.some((arm) => arm.some((slot) => slot.arms !== undefined))) {
 		recordUnclassifiableShape(kindForName, rule, 'nested-arms', diagnostics);
 	}
-	return armSlots.map((arm, index) => arm.map((slot) => slot.with({ arms: { choice, held: [{ arm: index, required: isRequired(slot) }] } })));
+	const fixed = rule.members.map(fixedTokensWithin);
+	const readAs = (slot: AssembledNonterminal, kinds: readonly number[]): boolean =>
+		slot.values.some((value) => {
+			const stored = value.storageKindId ?? value.resolvedKindId;
+			return stored !== undefined && kinds.includes(stored);
+		});
+	const writtenAsText = (slot: AssembledNonterminal, index: number): { arm: number; required: boolean }[] =>
+		!slot.isUnnamed
+			? []
+			: fixed.flatMap((kinds, arm) => (arm !== index && !armSlots[arm]!.some((other) => other.name === slot.name) && readAs(slot, kinds) ? [{ arm, required: false }] : []));
+	return armSlots.map((arm, index) =>
+		arm.map((slot) => slot.with({ arms: { choice, armCount: armSlots.length, held: [{ arm: index, required: isRequired(slot) }, ...writtenAsText(slot, index)] } }))
+	);
 }
 
 function relaxToOptional(slot: AssembledNonterminal): AssembledNonterminal {
 	return slot.with({
-		values: slot.values.map((v) =>
-			v.multiplicity === 'single'
-				? { ...v, multiplicity: 'optional' as const }
-				: v.multiplicity === 'nonEmptyArray'
-					? { ...v, multiplicity: 'array' as const }
-					: v
+		required: undefined,
+		values: dedupeValues(
+			slot.values.map((v) =>
+				v.multiplicity === 'single'
+					? { ...v, multiplicity: 'optional' as const }
+					: v.multiplicity === 'nonEmptyArray'
+						? { ...v, multiplicity: 'array' as const }
+						: v
+			)
 		)
 	});
 }
@@ -251,8 +265,9 @@ function buildSlot(
 		unnamedChoiceWarner(rule.id ?? kindForName);
 	}
 
+	const fieldName = (rule as { fieldName?: string }).fieldName;
 	const rawValues = deriveValuesForRule(rule, { ...deriveCtx, stampArmFieldNamesAsParseName: sanctionedUnion }, mult);
-	const dedupedValues = dedupeValues(rawValues);
+	const dedupedValues = dedupeValues(fieldName === undefined ? rawValues : rawValues.map((value) => ({ ...value, parseName: value.parseName ?? fieldName })));
 	if (dedupedValues.length === 0) return null;
 
 	const isMultiSlot = dedupedValues.some((v) => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray');
@@ -288,13 +303,12 @@ function buildSlot(
 		optionalElement: (rule as { optionalElement?: boolean }).optionalElement
 	});
 
-	const memberIds =
-		rule.type === CHOICE ? rule.members.flatMap((m) => [...(m.id ? [m.id] : []), ...(m.absorbedIds ?? [])]) : [];
-	const sourceRuleIds = [...new Set([...(rule.id ? [rule.id] : []), ...(rule.absorbedIds ?? []), ...memberIds])];
+	const memberIds = rule.type === CHOICE ? rule.members.flatMap(ownRuleIds) : [];
+	const sourceRuleIds = [...new Set([...ownRuleIds(rule), ...memberIds])];
 
 	return new AssembledNonterminal({
 		values,
-		fieldName: (rule as { fieldName?: string }).fieldName,
+		fieldName,
 		inlinedFrom: rule.inlinedFrom,
 		hasTrailingDelimiter,
 		hasLeadingDelimiter,
@@ -399,7 +413,7 @@ function resolveMember(
 				if (partition.structuredArms.length > 0 || partition.structuredNamedArms.length > 0) {
 					recordUnclassifiableShape(kindForName, rule, 'choice-with-structured-arms', diagnostics);
 				}
-				if (partition.unionArms.length > 0) {
+				if (partition.unionArms.length > 0 && rule.literalArmIsText !== true) {
 					const ruleId = (rule as { id?: string }).id;
 					const site = `choice ${ruleId ?? '(no id)'}`;
 					const effectiveMult =

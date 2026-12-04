@@ -241,7 +241,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "dots",
+          "name": "level",
           "content": {
             "type": "SYMBOL",
             "name": "import_prefix"
@@ -6093,6 +6093,17 @@
         }
       ]
     },
+    "format_specifier_text": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "[^{}\\n]+"
+        }
+      }
+    },
     "type_conversion": {
       "type": "PATTERN",
       "value": "![a-z]"
@@ -7173,17 +7184,6 @@
           }
         }
       ]
-    },
-    "format_specifier_text": {
-      "type": "IMMEDIATE_TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 1,
-        "content": {
-          "type": "PATTERN",
-          "value": "[^{}\\n]+"
-        }
-      }
     },
     "type_param": {
       "type": "CHOICE",

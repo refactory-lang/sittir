@@ -9,6 +9,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
+import type { SymbolRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
 
 import {
 	field,
@@ -22,6 +23,11 @@ import {
 	spellings,
 	preference,
 	reauthored,
+	replace,
+	edit,
+	copy,
+	narrow,
+	match,
 	vocabulary,
 	enrich,
 	wire
@@ -53,10 +59,75 @@ const TUPLE_ATTRIBUTE_WITNESSES = [
 	}
 ] as const;
 
+const IDENTIFIER_PATTERN_PRODUCTION =
+	'Rust reference IdentifierPattern: `ref`? `mut`? IDENTIFIER ( `@` PatternNoTopAlt )?. The pattern after `@` has no top-level or-pattern; rustc reads `|` there as no binding pattern';
+
+const CAPTURED_TOP_ALT_WITNESSES = [
+	{
+		text: 'fn f(x: i32) { match x { y @ | a => 0 } }\n',
+		form: [{ symbol: 'identifier' }, '@', { symbol: 'or_pattern' }],
+		kind: 'captured_pattern',
+		production: IDENTIFIER_PATTERN_PRODUCTION
+	}
+] as const;
+
+const FUNCTION_PARAM_PRODUCTION =
+	'Rust reference FunctionParamPattern: PatternNoTopAlt `:` ( Type | `...` ); ClosureParam: OuterAttribute* PatternNoTopAlt ( `:` Type )?. A typed parameter has no top-level or-pattern; rustc rejects it with "function parameters require top-level or-patterns in parentheses"';
+
+const PARAMETER_TOP_ALT_WITNESSES = [
+	{
+		text: 'fn f(E::A(x) | E::B(x): E) {}\n',
+		form: [{ symbol: 'or_pattern' }, ':', { symbol: '_type_identifier' }],
+		kind: 'parameter',
+		production: FUNCTION_PARAM_PRODUCTION
+	}
+] as const;
+
+const VARIADIC_TOP_ALT_WITNESSES = [
+	{
+		text: 'unsafe extern "C" fn f(n: i32, a | a: ...) {}\n',
+		form: [{ symbol: 'or_pattern' }, ':', '...'],
+		kind: 'variadic_parameter',
+		production: FUNCTION_PARAM_PRODUCTION
+	}
+] as const;
+
+const BINDING_MODE_PRODUCTION =
+	'Rust reference IdentifierPattern: `ref`? `mut`? IDENTIFIER ( `@` PatternNoTopAlt )?. `ref` and `mut` bind one identifier; rustc rejects `mut (a, b)` with "`mut` must be attached to each individual binding" and `ref (a, b)` with "expected identifier"';
+
+const MUT_OPERAND_WITNESSES = [
+	{ text: 'fn f() { match (1, 2) { mut (a, b) => 0 }; }\n', form: [{ symbol: 'mutable_specifier' }, { symbol: 'tuple_pattern' }], kind: 'mut_pattern', production: BINDING_MODE_PRODUCTION },
+	{ text: 'fn f() { match &1 { mut &a => 0 }; }\n', form: [{ symbol: 'mutable_specifier' }, { symbol: 'reference_pattern' }], kind: 'mut_pattern', production: BINDING_MODE_PRODUCTION },
+	{ text: 'fn f() { match Some(1) { mut Some(a) => 0, _ => 1 }; }\n', form: [{ symbol: 'mutable_specifier' }, { symbol: 'tuple_struct_pattern' }], kind: 'mut_pattern', production: BINDING_MODE_PRODUCTION }
+] as const;
+
+const REF_OPERAND_WITNESSES = [
+	{ text: 'fn f() { match (1, 2) { ref (a, b) => 0 }; }\n', form: ['ref', { symbol: 'tuple_pattern' }], kind: 'ref_pattern', production: BINDING_MODE_PRODUCTION },
+	{ text: 'fn f() { match Some(1) { ref Some(a) => 0, _ => 1 }; }\n', form: ['ref', { symbol: 'tuple_struct_pattern' }], kind: 'ref_pattern', production: BINDING_MODE_PRODUCTION }
+] as const;
+
+const bindingModeOperands = ($: Readonly<Record<string, SymbolRule<string>>>) => [$.identifier, $.captured_pattern] as const;
+
+const REFERENCE_PATTERN_PRODUCTION =
+	'Rust reference ReferencePattern: ( `&` | `&&` ) `mut`? PatternWithoutRange. The pattern after `&` is neither an or-pattern nor a range pattern; rustc rejects `&1..=2` as a range pattern of ambiguous interpretation';
+
+const REFERENCE_OPERAND_WITNESSES = [
+	{ text: 'fn f(x: &i32) { match x { & | a => 0 } }\n', form: ['&', { symbol: 'or_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION },
+	{ text: 'fn f(x: &i32) { match x { &1..=2 => 0, _ => 1 } }\n', form: ['&', { symbol: 'range_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION },
+	{ text: 'fn f(x: &i32) { match x { &a..b => 0, _ => 1 } }\n', form: ['&', { symbol: 'range_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION },
+	{ text: 'fn f(x: &i32) { match x { &..=2 => 0, _ => 1 } }\n', form: ['&', { symbol: 'range_pattern' }], kind: 'reference_pattern', production: REFERENCE_PATTERN_PRODUCTION }
+] as const;
+
+const BREAK_OPERAND_MISREAD = [
+	{ text: 'fn f() { loop { break -1; } }\n', form: ['-', { symbol: 'integer_literal' }], kind: 'unary_expression', read: 'binary_expression' },
+	{ text: 'fn f() { loop { break |x| x; } }\n', form: [{ symbol: 'closure_parameters' }, { symbol: 'identifier' }], kind: 'closure_expression', read: 'binary_expression' },
+	{ text: 'fn f() { loop { break (1); } }\n', form: ['(', { symbol: 'integer_literal' }, ')'], kind: 'parenthesized_expression', read: 'call_expression' }
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'rust',
-	supertypes: ($, previous) => [...(previous ?? []), $.comment, $._statement],
+	supertypes: ($, previous) => [...(previous ?? []), $.comment, $._statement, $._pattern_no_top_alt],
 
 	groups: {
 		attributed_field_declaration: ($) => seq(repeat($.attribute_item), $.field_declaration),
@@ -188,8 +259,6 @@ export default grammar(enrich(base), wire({
 		delim_token_tree_paren: { before: preference('tight') },
 		token_tree_paren: { before: preference('tight') },
 		token_binding_pattern: { '":"/after': preference('tight'), 'fragment:/before': preference('tight') },
-		token_repetition: { 'operator:/before': preference('tight') },
-		token_repetition_pattern: { 'operator:/before': preference('tight') },
 
 		block: { before: preference('space'), 'statements:/end': preference('newline') },
 		match_block: { before: preference('space') },
@@ -395,7 +464,7 @@ export default grammar(enrich(base), wire({
 			{ '1/1/0/1/3/0': field('in'), '1/1/0/1/0': alias('self_module') },
 			{ '1/1/0/1/3': variant('in_path') },
 			{ '1/1/0': variant('scope') },
-			{ '0': variant('crate'), '1': variant('pub') },
+			{ '1': variant('pub') },
 			// A bare `crate` is a visibility modifier only at this arm; the
 			// alias names that form, so a read decides it without its
 			// parent. `pub(crate)`'s `crate` is another site and stays.
@@ -523,8 +592,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		expression_statement: {
-			0: variant('with_semi'),
-			1: variant('block_ending')
+			0: variant('with_semi')
 		},
 
 		foreign_mod_item: {
@@ -584,16 +652,6 @@ export default grammar(enrich(base), wire({
 
 		struct_item: { '4/0': variant('brace'), '4/1': variant('tuple'), '4/2': variant('unit') },
 
-		// The wildcard `_` is a bare literal alternative of the `_pattern`
-		// supertype choice. At multi-valued list positions (`sepBy(',',
-		// $._pattern)` in tuple_struct_pattern, tuple_pattern, slice_pattern,
-		// closure parameters) tree-sitter surfaces `_` as an anonymous child
-		// that the read's named-only capture drops. Aliasing it to the named
-		// `wildcard_pattern` kind (alias() mints the `_wildcard_pattern` leaf)
-		// gives it a real node, so every `_pattern` list position round-trips
-		// without render-side heuristics.
-		_pattern: { '-1': alias('wildcard_pattern') },
-
 		// `self` at a path's root names the current module; everywhere else
 		// it is the receiver. The alias gives the module reading its own kind.
 		_path: { '0': alias('self_module') }
@@ -602,11 +660,43 @@ export default grammar(enrich(base), wire({
 		'unclassifiable-shape': ['_let_chain'],
 		'rule-reauthored-without-cause': [
 			'_non_special_token',
+			'_pattern',
 			'impl_item',
 			'reference_expression'
 		]
 	},
 	rules: {
+		_pattern: reauthored('alias-shape', ($) => choice($._pattern_no_top_alt, $.or_pattern)),
+
+		_pattern_no_top_alt: vocabulary(($) => choice($._pattern_without_range, $.range_pattern)),
+
+		// The wildcard `_` is a bare literal alternative of the `_pattern`
+		// supertype choice, so it is one of PatternWithoutRange's arms. At multi-valued list positions (`sepBy(',',
+		// $._pattern)` in tuple_struct_pattern, tuple_pattern, slice_pattern,
+		// closure parameters) tree-sitter surfaces `_` as an anonymous child
+		// that the read's named-only capture drops. Aliasing it to the named
+		// `wildcard_pattern` kind (alias() mints the `_wildcard_pattern` leaf)
+		// gives it a real node, so every `_pattern` list position round-trips
+		// without render-side heuristics.
+		_pattern_without_range: vocabulary(() =>
+			edit(copy.base('_pattern', { name: '_pattern_without_range' }), {
+				'.': narrow.except(match('or_pattern'), match('range_pattern')),
+				'-1': alias('wildcard_pattern')
+			})
+		),
+
+		parameter: reauthored('accepts-invalid-syntax', PARAMETER_TOP_ALT_WITNESSES, ($, original) => replace(original, '1/0/0', $._pattern_no_top_alt)),
+
+		mut_pattern: reauthored('accepts-invalid-syntax', MUT_OPERAND_WITNESSES, ($, original) => replace(original, '1', field('pattern', choice(...bindingModeOperands($))))),
+
+		ref_pattern: reauthored('accepts-invalid-syntax', REF_OPERAND_WITNESSES, ($, original) => replace(original, '1', field('pattern', choice(...bindingModeOperands($), $.mut_pattern)))),
+
+		variadic_parameter: reauthored('accepts-invalid-syntax', VARIADIC_TOP_ALT_WITNESSES, ($, original) => replace(original, '1/0/0/0', $._pattern_no_top_alt)),
+
+		captured_pattern: reauthored('accepts-invalid-syntax', CAPTURED_TOP_ALT_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_no_top_alt))),
+
+		reference_pattern: reauthored('accepts-invalid-syntax', REFERENCE_OPERAND_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_without_range))),
+
 		_token_tree_punctuation: vocabulary(($) =>
 			choice(
 				'+',
@@ -701,6 +791,8 @@ export default grammar(enrich(base), wire({
 				'while'
 			)
 		),
+
+		break_expression: reauthored('misreads-valid-syntax', BREAK_OPERAND_MISREAD, ($) => prec.right(seq('break', optional(field('label', $.label)), optional($._expression)))),
 
 		_range_expression_unbounded: vocabulary(($) => '..'),
 

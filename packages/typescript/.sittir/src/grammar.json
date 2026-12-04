@@ -471,9 +471,6 @@
           "annotations": {
             "variant": "namespace_import",
             "variantOf": "import_clause"
-          },
-          "metadata": {
-            "fieldSource": "override"
           }
         },
         {
@@ -482,9 +479,6 @@
           "annotations": {
             "variant": "named_imports",
             "variantOf": "import_clause"
-          },
-          "metadata": {
-            "fieldSource": "override"
           }
         },
         {
@@ -5050,9 +5044,6 @@
           "annotations": {
             "variant": "implements_clause",
             "variantOf": "class_heritage"
-          },
-          "metadata": {
-            "fieldSource": "override"
           }
         }
       ]
@@ -7279,11 +7270,8 @@
           }
         },
         {
-          "type": "IMMEDIATE_TOKEN",
-          "content": {
-            "type": "STRING",
-            "value": "`"
-          }
+          "type": "STRING",
+          "value": "`"
         }
       ]
     },
@@ -7291,11 +7279,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "IMMEDIATE_TOKEN",
-          "content": {
-            "type": "STRING",
-            "value": "${"
-          }
+          "type": "STRING",
+          "value": "${"
         },
         {
           "type": "FIELD",
@@ -9131,9 +9116,6 @@
               "annotations": {
                 "variant": "declaration",
                 "variantOf": "ambient_declaration"
-              },
-              "metadata": {
-                "fieldSource": "override"
               }
             },
             {
@@ -10617,11 +10599,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "IMMEDIATE_TOKEN",
-          "content": {
-            "type": "STRING",
-            "value": "${"
-          }
+          "type": "STRING",
+          "value": "${"
         },
         {
           "type": "FIELD",
@@ -10685,11 +10664,8 @@
           }
         },
         {
-          "type": "IMMEDIATE_TOKEN",
-          "content": {
-            "type": "STRING",
-            "value": "`"
-          }
+          "type": "STRING",
+          "value": "`"
         }
       ]
     },

@@ -286,3 +286,33 @@ describe('the portable read', () => {
 		expect(() => runtime.build({ $path: 'expression.call.member', arguments: ['x'] } as Read)).toThrow('no rust form of expression.call.member builds this structure (slots arguments)');
 	});
 });
+
+describe('a wildcard import', () => {
+	it.each([
+		['use a::b::*;\n', { $path: 'clause.import.wildcard', path: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' } }],
+		['use *;\n', { $path: 'clause.import.wildcard' }]
+	] as const)('reads %j as a wildcard clause holding its path, and builds it back', (source, argument) => {
+		expect(readFirst(source)).toMatchObject({ $path: 'statement.import', argument });
+		expect(roundTrip(source)).toBe(source);
+	});
+});
+
+describe.each(['arena', 'object'] as const)('a receiver seat builds a parameter by the word its form spells, in %s storage', (nodeStorage) => {
+	it("builds `self` from a parameter named self, refuses one with no name, and builds the receiver path with none", async () => {
+		const runtime = await portableRuntime(await createEngine(rust, { api: 'strict', nodeStorage }));
+		const source = 'fn f(self: Box<Self>, x: u8) {}';
+		const fn = (runtime.read(runtime.engine.parse(`${source}\n`)) as { readonly statements: readonly Read[] }).statements[0]!;
+		const type = (fn.receiver as Read).type;
+		const built = (receiver: object): string => String(runtime.engine.render(runtime.build({ ...fn, receiver } as never) as never));
+		expect(built({ $path: 'declaration.parameter', name: 'self', type })).toBe(source);
+		expect(() => built({ $path: 'declaration.parameter', type })).toThrow();
+		expect(built({ $path: 'declaration.parameter.receiver', type })).toBe(source);
+	});
+
+	it('refuses a parameter named self in the parameter list, naming the receiver slot it builds in', async () => {
+		const runtime = await portableRuntime(await createEngine(rust, { api: 'strict', nodeStorage }));
+		const fn = (runtime.read(runtime.engine.parse('fn f(x: u8) {}\n')) as { readonly statements: readonly Read[] }).statements[0]!;
+		const parameters = [...(fn.parameters as readonly Read[]), { $path: 'declaration.parameter', name: 'self', type: 'u8' }];
+		expect(() => runtime.build({ ...fn, parameters } as never)).toThrow(`portable build: declaration.parameter's name "self" builds only in its holder's receiver slot`);
+	});
+});

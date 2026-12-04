@@ -2,7 +2,7 @@
 import * as F from './raw.js';
 import * as K from './combinators.js';
 import { delegate } from '@sittir/common/utils';
-import type { ArgsOf, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
+import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { TSKindId } from '../types.js';
 import type * as LooseTable from './loose.js';
 import type * as StrictTable from './strict.js';
@@ -34,13 +34,13 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly importStatement$clauseFrom: <
 		const V extends OmitEach<ArgsOf<Table['buildImportStatement']>[0], 'fromClause'> &
-			ArgsOf<Table['buildImportStatementClauseFrom']>[0]
+			ConfigObject<ArgsOf<Table['buildImportStatementClauseFrom']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildImportStatement']>[0], 'fromClause'> &
-					ArgsOf<Table['buildImportStatementClauseFrom']>[0]
+					ConfigObject<ArgsOf<Table['buildImportStatementClauseFrom']>[0]>
 			>,
 		options?: OptionsArg<Table['buildImportStatement']>
 	) => ReturnType<Table['buildImportStatement']>;
@@ -189,12 +189,14 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildArrowFunction']>
 	) => ReturnType<Table['buildArrowFunction']>;
 	readonly arrowFunction$callSignature: <
-		const V extends OmitEach<ArgsOf<Table['buildArrowFunction']>[0], 'content'> & ArgsOf<Table['buildCallSignature']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildArrowFunction']>[0], 'content'> &
+			ConfigObject<ArgsOf<Table['buildCallSignature']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildArrowFunction']>[0], 'content'> & ArgsOf<Table['buildCallSignature']>[0]
+				OmitEach<ArgsOf<Table['buildArrowFunction']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildCallSignature']>[0]>
 			>,
 		options?: OptionsArg<Table['buildArrowFunction']>
 	) => ReturnType<Table['buildArrowFunction']>;
@@ -369,37 +371,37 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly classBodyMemberMethod$plain: <
 		const V extends OmitEach<ArgsOf<Table['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
-			ArgsOf<Table['buildMethodDefinitionPlain']>[0]
+			ConfigObject<ArgsOf<Table['buildMethodDefinitionPlain']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
-					ArgsOf<Table['buildMethodDefinitionPlain']>[0]
+					ConfigObject<ArgsOf<Table['buildMethodDefinitionPlain']>[0]>
 			>,
 		options?: OptionsArg<Table['buildClassBodyMemberMethod']>
 	) => ReturnType<Table['buildClassBodyMemberMethod']>;
 	readonly classBodyMemberMethod$getter: <
 		const V extends OmitEach<ArgsOf<Table['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
-			ArgsOf<Table['buildMethodDefinitionGetter']>[0]
+			ConfigObject<ArgsOf<Table['buildMethodDefinitionGetter']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
-					ArgsOf<Table['buildMethodDefinitionGetter']>[0]
+					ConfigObject<ArgsOf<Table['buildMethodDefinitionGetter']>[0]>
 			>,
 		options?: OptionsArg<Table['buildClassBodyMemberMethod']>
 	) => ReturnType<Table['buildClassBodyMemberMethod']>;
 	readonly classBodyMemberMethod$setter: <
 		const V extends OmitEach<ArgsOf<Table['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
-			ArgsOf<Table['buildMethodDefinitionSetter']>[0]
+			ConfigObject<ArgsOf<Table['buildMethodDefinitionSetter']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
-					ArgsOf<Table['buildMethodDefinitionSetter']>[0]
+					ConfigObject<ArgsOf<Table['buildMethodDefinitionSetter']>[0]>
 			>,
 		options?: OptionsArg<Table['buildClassBodyMemberMethod']>
 	) => ReturnType<Table['buildClassBodyMemberMethod']>;
@@ -455,25 +457,25 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildExportStatementDefaultFrom']>;
 	readonly exportStatementDefaultFrom$nsFrom: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultFrom']>[0], 'content'> &
-			ArgsOf<Table['buildExportStatementDefaultFromNsFrom']>[0]
+			ConfigObject<ArgsOf<Table['buildExportStatementDefaultFromNsFrom']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultFrom']>[0], 'content'> &
-					ArgsOf<Table['buildExportStatementDefaultFromNsFrom']>[0]
+					ConfigObject<ArgsOf<Table['buildExportStatementDefaultFromNsFrom']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultFrom']>
 	) => ReturnType<Table['buildExportStatementDefaultFrom']>;
 	readonly exportStatementDefaultFrom$clauseFrom: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultFrom']>[0], 'content'> &
-			ArgsOf<Table['buildExportStatementDefaultFromClauseFrom']>[0]
+			ConfigObject<ArgsOf<Table['buildExportStatementDefaultFromClauseFrom']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultFrom']>[0], 'content'> &
-					ArgsOf<Table['buildExportStatementDefaultFromClauseFrom']>[0]
+					ConfigObject<ArgsOf<Table['buildExportStatementDefaultFromClauseFrom']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultFrom']>
 	) => ReturnType<Table['buildExportStatementDefaultFrom']>;
@@ -696,25 +698,25 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly exportStatementDefaultDeclaration$function: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ArgsOf<Table['buildFunctionDeclaration']>[0]
+			ConfigObject<ArgsOf<Table['buildFunctionDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ArgsOf<Table['buildFunctionDeclaration']>[0]
+					ConfigObject<ArgsOf<Table['buildFunctionDeclaration']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$generatorFunction: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ArgsOf<Table['buildGeneratorFunctionDeclaration']>[0]
+			ConfigObject<ArgsOf<Table['buildGeneratorFunctionDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ArgsOf<Table['buildGeneratorFunctionDeclaration']>[0]
+					ConfigObject<ArgsOf<Table['buildGeneratorFunctionDeclaration']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
@@ -734,13 +736,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$lexical: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ArgsOf<Table['buildLexicalDeclaration']>[0]
+			ConfigObject<ArgsOf<Table['buildLexicalDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ArgsOf<Table['buildLexicalDeclaration']>[0]
+					ConfigObject<ArgsOf<Table['buildLexicalDeclaration']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
@@ -760,25 +762,25 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$using: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ArgsOf<Table['buildUsingDeclaration']>[0]
+			ConfigObject<ArgsOf<Table['buildUsingDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ArgsOf<Table['buildUsingDeclaration']>[0]
+					ConfigObject<ArgsOf<Table['buildUsingDeclaration']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$functionSignature: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ArgsOf<Table['buildFunctionSignature']>[0]
+			ConfigObject<ArgsOf<Table['buildFunctionSignature']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ArgsOf<Table['buildFunctionSignature']>[0]
+					ConfigObject<ArgsOf<Table['buildFunctionSignature']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
@@ -798,73 +800,73 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$module: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ArgsOf<Table['buildModule']>[0]
+			ConfigObject<ArgsOf<Table['buildModule']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ArgsOf<Table['buildModule']>[0]
+					ConfigObject<ArgsOf<Table['buildModule']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$internalModule: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ArgsOf<Table['buildInternalModule']>[0]
+			ConfigObject<ArgsOf<Table['buildInternalModule']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ArgsOf<Table['buildInternalModule']>[0]
+					ConfigObject<ArgsOf<Table['buildInternalModule']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$typeAlias: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ArgsOf<Table['buildTypeAliasDeclaration']>[0]
+			ConfigObject<ArgsOf<Table['buildTypeAliasDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ArgsOf<Table['buildTypeAliasDeclaration']>[0]
+					ConfigObject<ArgsOf<Table['buildTypeAliasDeclaration']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$enum: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ArgsOf<Table['buildEnumDeclaration']>[0]
+			ConfigObject<ArgsOf<Table['buildEnumDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ArgsOf<Table['buildEnumDeclaration']>[0]
+					ConfigObject<ArgsOf<Table['buildEnumDeclaration']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$interface: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ArgsOf<Table['buildInterfaceDeclaration']>[0]
+			ConfigObject<ArgsOf<Table['buildInterfaceDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ArgsOf<Table['buildInterfaceDeclaration']>[0]
+					ConfigObject<ArgsOf<Table['buildInterfaceDeclaration']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$importAlias: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ArgsOf<Table['buildImportAlias']>[0]
+			ConfigObject<ArgsOf<Table['buildImportAlias']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ArgsOf<Table['buildImportAlias']>[0]
+					ConfigObject<ArgsOf<Table['buildImportAlias']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;

@@ -71,11 +71,11 @@ export type LeafStringMap = {
 	[TSKindId.Plus]: '+';
 	[TSKindId.Qmark]: '?';
 	[TSKindId.Lbrace]: '{';
+	[TSKindId.Comma]: ',';
 	[TSKindId.Rbrace]: '}';
 	[TSKindId.Bslashk]: '\\k';
 	[TSKindId.Lt]: '<';
 	[TSKindId.LparenQmarkPEq]: '(?P=';
-	[TSKindId.Comma]: ',';
 	[TSKindId.Colon]: ':';
 };
 
@@ -114,18 +114,18 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[32, 'lt'],
 	[33, 'lparen_qmarkP_eq'],
 	[34, 'decimal_escape'],
-	[35, 'unicode_property_value'],
-	[36, 'control_letter_escape'],
-	[37, 'identity_escape'],
-	[38, 'group_name'],
-	[39, 'decimal_digits'],
-	[40, 'colon'],
-	[41, 'character_class_escape_text1'],
-	[42, 'character_class_escape_text2'],
-	[43, 'unicode_character_escape_text1'],
-	[44, 'unicode_character_escape_text2'],
-	[45, 'control_escape_text1'],
-	[46, 'control_escape_text2'],
+	[35, 'character_class_escape_text1'],
+	[36, 'character_class_escape_text2'],
+	[37, 'unicode_character_escape_text1'],
+	[38, 'unicode_character_escape_text2'],
+	[39, 'unicode_property_value'],
+	[40, 'control_escape_text1'],
+	[41, 'control_escape_text2'],
+	[42, 'control_letter_escape'],
+	[43, 'identity_escape'],
+	[44, 'group_name'],
+	[45, 'decimal_digits'],
+	[46, 'colon'],
 	[47, '_tight'],
 	[48, '_newline'],
 	[49, '_blankline'],
@@ -209,18 +209,18 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[32, '<'],
 	[33, '(?P='],
 	[34, 'decimal_escape'],
-	[35, 'unicode_property_value'],
-	[36, 'control_letter_escape'],
-	[37, 'identity_escape'],
-	[38, 'group_name'],
-	[39, 'decimal_digits'],
-	[40, ':'],
-	[41, 'character_class_escape_text1'],
-	[42, 'character_class_escape_text2'],
-	[43, 'unicode_character_escape_text1'],
-	[44, 'unicode_character_escape_text2'],
-	[45, 'control_escape_text1'],
-	[46, 'control_escape_text2'],
+	[35, 'character_class_escape_text1'],
+	[36, 'character_class_escape_text2'],
+	[37, 'unicode_character_escape_text1'],
+	[38, 'unicode_character_escape_text2'],
+	[39, 'unicode_property_value'],
+	[40, 'control_escape_text1'],
+	[41, 'control_escape_text2'],
+	[42, 'control_letter_escape'],
+	[43, 'identity_escape'],
+	[44, 'group_name'],
+	[45, 'decimal_digits'],
+	[46, ':'],
 	[47, '_tight'],
 	[48, '_newline'],
 	[49, '_blankline'],
@@ -341,8 +341,20 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.LparenQmarkPEq;
 		case 'decimal_escape':
 			return TSKindId.DecimalEscape;
+		case 'character_class_escape_text1':
+			return TSKindId.CharacterClassEscapeText1;
+		case 'character_class_escape_text2':
+			return TSKindId.CharacterClassEscapeText2;
+		case 'unicode_character_escape_text1':
+			return TSKindId.UnicodeCharacterEscapeText1;
+		case 'unicode_character_escape_text2':
+			return TSKindId.UnicodeCharacterEscapeText2;
 		case 'unicode_property_value':
 			return TSKindId.UnicodePropertyValue;
+		case 'control_escape_text1':
+			return TSKindId.ControlEscapeText1;
+		case 'control_escape_text2':
+			return TSKindId.ControlEscapeText2;
 		case 'control_letter_escape':
 			return TSKindId.ControlLetterEscape;
 		case 'identity_escape':
@@ -353,18 +365,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.DecimalDigits;
 		case 'colon':
 			return TSKindId.Colon;
-		case 'character_class_escape_text1':
-			return TSKindId.CharacterClassEscapeText1;
-		case 'character_class_escape_text2':
-			return TSKindId.CharacterClassEscapeText2;
-		case 'unicode_character_escape_text1':
-			return TSKindId.UnicodeCharacterEscapeText1;
-		case 'unicode_character_escape_text2':
-			return TSKindId.UnicodeCharacterEscapeText2;
-		case 'control_escape_text1':
-			return TSKindId.ControlEscapeText1;
-		case 'control_escape_text2':
-			return TSKindId.ControlEscapeText2;
 		case '_tight':
 			return TSKindId.Tight;
 		case '_newline':
@@ -1148,6 +1148,8 @@ export type PosixClassName = Terminal<TSKindId.PosixClassName, string>;
 export type ClassCharacter = Terminal<TSKindId.ClassCharacter, string>;
 export type Flags = Terminal<TSKindId.Flags, string>;
 export type DecimalEscape = Terminal<TSKindId.DecimalEscape, string>;
+export type CharacterClassEscapeText1 = Terminal<TSKindId.CharacterClassEscapeText1, string>;
+export type CharacterClassEscapeText2 = Terminal<TSKindId.CharacterClassEscapeText2, string>;
 export type UnicodeCharacterEscape = Terminal<TSKindId.UnicodeCharacterEscape, string>;
 export type UnicodePropertyValue = Terminal<TSKindId.UnicodePropertyValue, string>;
 export type ControlEscape = Terminal<TSKindId.ControlEscape, string>;
@@ -1155,8 +1157,6 @@ export type ControlLetterEscape = Terminal<TSKindId.ControlLetterEscape, string>
 export type GroupName = Terminal<TSKindId.GroupName, string>;
 export type DecimalDigits = Terminal<TSKindId.DecimalDigits, string>;
 export type Lazy = TSKindId.Lazy;
-export type CharacterClassEscapeText1 = Terminal<TSKindId.CharacterClassEscapeText1, string>;
-export type CharacterClassEscapeText2 = Terminal<TSKindId.CharacterClassEscapeText2, string>;
 export type Negation = TSKindId.Negation;
 export type Tight = TSKindId.Tight;
 export type Newline = TSKindId.Newline;
@@ -1187,24 +1187,13 @@ export type RegexNode = NodeOfNamespaces<NamespaceMap>;
 
 export interface OptionsHintMap {
 	pattern: Pattern.Hints;
-	alternation: Alternation.Hints;
-	term: Term.Hints;
-	lookaheadAssertion: LookaheadAssertion.Hints;
 	lookbehindAssertion: LookbehindAssertion.Hints;
-	characterClass: CharacterClass.Hints;
 	posixCharacterClass: PosixCharacterClass.Hints;
-	classRange: ClassRange.Hints;
-	anonymousCapturingGroup: AnonymousCapturingGroup.Hints;
 	namedCapturingGroup: NamedCapturingGroup.Hints;
-	nonCapturingGroup: NonCapturingGroup.Hints;
-	zeroOrMore: ZeroOrMore.Hints;
-	oneOrMore: OneOrMore.Hints;
-	optional: Optional.Hints;
 	countQuantifier: CountQuantifier.Hints;
 	backreferenceEscape: BackreferenceEscape.Hints;
 	namedGroupBackreference: NamedGroupBackreference.Hints;
 	unicodePropertyValueExpression: UnicodePropertyValueExpression.Hints;
-	termGroup: TermGroup.Hints;
 	countQuantifierGroup: CountQuantifierGroup.Hints;
 	countQuantifierArm: CountQuantifierArm.Hints;
 	characterClassEscapeArm: CharacterClassEscapeArm.Hints;
@@ -1220,151 +1209,28 @@ export namespace Pattern {
 	}
 }
 
-export namespace Alternation {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly terms?: {
-				readonly separator?: {
-					readonly pipe?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-				};
-			};
-		};
-	}
-}
-
-export namespace Term {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly termGroup?: {
-				readonly separator?: WhitespaceKindId;
-				readonly termGroup?: { readonly after?: WhitespaceKindId };
-			};
-		};
-	}
-}
-
-export namespace LookaheadAssertion {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly bang?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly before?: WhitespaceKindId;
-			readonly eq?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly lparenQmark?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
-		};
-	}
-}
-
 export namespace LookbehindAssertion {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly bang?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly before?: WhitespaceKindId;
-			readonly eq?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly bang?: { readonly before?: WhitespaceKindId };
+			readonly eq?: { readonly before?: WhitespaceKindId };
 			readonly lparenQmarkLt?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
-		};
-	}
-}
-
-export namespace CharacterClass {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly caret?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly lbrack?: { readonly after?: WhitespaceKindId };
-			readonly rbrack?: { readonly before?: WhitespaceKindId };
 		};
 	}
 }
 
 export namespace PosixCharacterClass {
 	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly colonRbrack?: { readonly before?: WhitespaceKindId };
-			readonly lbrackColon?: { readonly after?: WhitespaceKindId };
-		};
-	}
-}
-
-export namespace ClassRange {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly dash?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-		};
-	}
-}
-
-export namespace AnonymousCapturingGroup {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly lparen?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
-		};
+		readonly __optionsHint__?: { readonly lbrackColon?: { readonly after?: WhitespaceKindId } };
 	}
 }
 
 export namespace NamedCapturingGroup {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly gt?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly lparenQmarkPLt?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly lparenQmarkLt?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
-		};
-	}
-}
-
-export namespace NonCapturingGroup {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly lparenQmarkColon?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
-		};
-	}
-}
-
-export namespace ZeroOrMore {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly qmark?: { readonly before?: WhitespaceKindId };
-			readonly star?: { readonly after?: WhitespaceKindId };
-		};
-	}
-}
-
-export namespace OneOrMore {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly plus?: { readonly after?: WhitespaceKindId };
-			readonly qmark?: { readonly before?: WhitespaceKindId };
-		};
-	}
-}
-
-export namespace Optional {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly qmark?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly gt?: { readonly before?: WhitespaceKindId };
+			readonly lparenQmarkPLt?: { readonly after?: WhitespaceKindId };
+			readonly lparenQmarkLt?: { readonly after?: WhitespaceKindId };
 		};
 	}
 }
@@ -1372,11 +1238,9 @@ export namespace Optional {
 export namespace CountQuantifier {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
+			readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 			readonly lbrace?: { readonly after?: WhitespaceKindId };
-			readonly qmark?: { readonly before?: WhitespaceKindId };
-			readonly rbrace?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly rbrace?: { readonly before?: WhitespaceKindId };
 		};
 	}
 }
@@ -1384,8 +1248,6 @@ export namespace CountQuantifier {
 export namespace BackreferenceEscape {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
 			readonly bslashk?: { readonly after?: WhitespaceKindId };
 			readonly gt?: { readonly before?: WhitespaceKindId };
 			readonly lt?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
@@ -1396,8 +1258,6 @@ export namespace BackreferenceEscape {
 export namespace NamedGroupBackreference {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
 			readonly lparenQmarkPEq?: { readonly after?: WhitespaceKindId };
 			readonly rparen?: { readonly before?: WhitespaceKindId };
 		};
@@ -1407,20 +1267,6 @@ export namespace NamedGroupBackreference {
 export namespace UnicodePropertyValueExpression {
 	export interface Hints {
 		readonly __optionsHint__?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-	}
-}
-
-export namespace TermGroup {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly anyCharacter?: { readonly after?: WhitespaceKindId };
-			readonly before?: WhitespaceKindId;
-			readonly boundaryAssertion?: { readonly after?: WhitespaceKindId };
-			readonly caret?: { readonly after?: WhitespaceKindId };
-			readonly endAssertion?: { readonly after?: WhitespaceKindId };
-			readonly nonBoundaryAssertion?: { readonly after?: WhitespaceKindId };
-		};
 	}
 }
 
@@ -1443,8 +1289,6 @@ export namespace CountQuantifierArm {
 export namespace CharacterClassEscapeArm {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
 			readonly lbrace?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 			readonly rbrace?: { readonly before?: WhitespaceKindId };
 		};
@@ -1466,9 +1310,7 @@ export namespace InlineFlagsGroupEnable {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 			readonly lparenQmark?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
 		};
 	}
 }
@@ -1478,8 +1320,7 @@ export namespace InlineFlagsGroupToggle {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly dash?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly dash?: { readonly after?: WhitespaceKindId };
 			readonly lparenQmark?: { readonly after?: WhitespaceKindId };
 			readonly rparen?: { readonly before?: WhitespaceKindId };
 		};
@@ -1491,10 +1332,7 @@ export namespace InlineFlagsGroupDisable {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly dash?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly lparenQmark?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
+			readonly dash?: { readonly after?: WhitespaceKindId };
 		};
 	}
 }
@@ -1593,7 +1431,7 @@ export interface CharacterClassNs extends NodeNs<
 	never,
 	TSKindId.CharacterClass,
 	CharacterClass.Parsed,
-	EmptyCharacterClass
+	never
 > {
 	readonly BuildArgs: CharacterClass.BuildArgs;
 	readonly LooseArgs: CharacterClass.LooseArgs;
@@ -1941,6 +1779,18 @@ export interface ClassCharacterNs extends LeafNs<
 > {}
 export interface FlagsNs extends LeafNs<Flags, string, Flags.Bound, TSKindId.Flags> {}
 export interface DecimalEscapeNs extends LeafNs<DecimalEscape, string, DecimalEscape.Bound, TSKindId.DecimalEscape> {}
+export interface CharacterClassEscapeText1Ns extends LeafNs<
+	CharacterClassEscapeText1,
+	string,
+	CharacterClassEscapeText1.Bound,
+	TSKindId.CharacterClassEscapeText1
+> {}
+export interface CharacterClassEscapeText2Ns extends LeafNs<
+	CharacterClassEscapeText2,
+	string,
+	CharacterClassEscapeText2.Bound,
+	TSKindId.CharacterClassEscapeText2
+> {}
 export interface UnicodeCharacterEscapeNs extends LeafNs<
 	UnicodeCharacterEscape,
 	string,
@@ -1966,18 +1816,6 @@ export interface DecimalDigitsNs extends LeafNs<
 	string | number | bigint,
 	DecimalDigits.Bound,
 	TSKindId.DecimalDigits
-> {}
-export interface CharacterClassEscapeText1Ns extends LeafNs<
-	CharacterClassEscapeText1,
-	string,
-	CharacterClassEscapeText1.Bound,
-	TSKindId.CharacterClassEscapeText1
-> {}
-export interface CharacterClassEscapeText2Ns extends LeafNs<
-	CharacterClassEscapeText2,
-	string,
-	CharacterClassEscapeText2.Bound,
-	TSKindId.CharacterClassEscapeText2
 > {}
 export interface UnicodePropertyNameNs extends LeafNs<
 	UnicodePropertyName,
@@ -2032,14 +1870,14 @@ export interface NamespaceMap {
 	[TSKindId.ClassCharacter]: ClassCharacterNs;
 	[TSKindId.Flags]: FlagsNs;
 	[TSKindId.DecimalEscape]: DecimalEscapeNs;
+	[TSKindId.CharacterClassEscapeText1]: CharacterClassEscapeText1Ns;
+	[TSKindId.CharacterClassEscapeText2]: CharacterClassEscapeText2Ns;
 	[TSKindId.UnicodeCharacterEscape]: UnicodeCharacterEscapeNs;
 	[TSKindId.UnicodePropertyValue]: UnicodePropertyValueNs;
 	[TSKindId.ControlEscape]: ControlEscapeNs;
 	[TSKindId.ControlLetterEscape]: ControlLetterEscapeNs;
 	[TSKindId.GroupName]: GroupNameNs;
 	[TSKindId.DecimalDigits]: DecimalDigitsNs;
-	[TSKindId.CharacterClassEscapeText1]: CharacterClassEscapeText1Ns;
-	[TSKindId.CharacterClassEscapeText2]: CharacterClassEscapeText2Ns;
 	[TSKindId.UnicodePropertyName]: UnicodePropertyNameNs;
 }
 
@@ -2078,14 +1916,14 @@ export interface BoundByKindId {
 	[TSKindId.ClassCharacter]: ClassCharacter.Bound;
 	[TSKindId.Flags]: Flags.Bound;
 	[TSKindId.DecimalEscape]: DecimalEscape.Bound;
+	[TSKindId.CharacterClassEscapeText1]: CharacterClassEscapeText1.Bound;
+	[TSKindId.CharacterClassEscapeText2]: CharacterClassEscapeText2.Bound;
 	[TSKindId.UnicodeCharacterEscape]: UnicodeCharacterEscape.Bound;
 	[TSKindId.UnicodePropertyValue]: UnicodePropertyValue.Bound;
 	[TSKindId.ControlEscape]: ControlEscape.Bound;
 	[TSKindId.ControlLetterEscape]: ControlLetterEscape.Bound;
 	[TSKindId.GroupName]: GroupName.Bound;
 	[TSKindId.DecimalDigits]: DecimalDigits.Bound;
-	[TSKindId.CharacterClassEscapeText1]: CharacterClassEscapeText1.Bound;
-	[TSKindId.CharacterClassEscapeText2]: CharacterClassEscapeText2.Bound;
 	[TSKindId.UnicodePropertyName]: UnicodePropertyName.Bound;
 }
 
@@ -2124,14 +1962,14 @@ export interface ParsedByKindId {
 	[TSKindId.ClassCharacter]: ClassCharacter.Parsed;
 	[TSKindId.Flags]: Flags.Parsed;
 	[TSKindId.DecimalEscape]: DecimalEscape.Parsed;
+	[TSKindId.CharacterClassEscapeText1]: CharacterClassEscapeText1.Parsed;
+	[TSKindId.CharacterClassEscapeText2]: CharacterClassEscapeText2.Parsed;
 	[TSKindId.UnicodeCharacterEscape]: UnicodeCharacterEscape.Parsed;
 	[TSKindId.UnicodePropertyValue]: UnicodePropertyValue.Parsed;
 	[TSKindId.ControlEscape]: ControlEscape.Parsed;
 	[TSKindId.ControlLetterEscape]: ControlLetterEscape.Parsed;
 	[TSKindId.GroupName]: GroupName.Parsed;
 	[TSKindId.DecimalDigits]: DecimalDigits.Parsed;
-	[TSKindId.CharacterClassEscapeText1]: CharacterClassEscapeText1.Parsed;
-	[TSKindId.CharacterClassEscapeText2]: CharacterClassEscapeText2.Parsed;
 	[TSKindId.UnicodePropertyName]: UnicodePropertyName.Parsed;
 }
 
@@ -2168,11 +2006,11 @@ export type FixedTextKindId =
 	| TSKindId.Plus
 	| TSKindId.Qmark
 	| TSKindId.Lbrace
+	| TSKindId.Comma
 	| TSKindId.Rbrace
 	| TSKindId.Bslashk
 	| TSKindId.Lt
 	| TSKindId.LparenQmarkPEq
-	| TSKindId.Comma
 	| TSKindId.Colon;
 
 export interface TypeKeyOf {
@@ -2221,14 +2059,14 @@ export interface TypeKeyOf {
 	[TSKindId.ClassCharacter]: 'classCharacter';
 	[TSKindId.Flags]: 'flags';
 	[TSKindId.DecimalEscape]: 'decimalEscape';
+	[TSKindId.CharacterClassEscapeText1]: 'characterClassEscapeText1';
+	[TSKindId.CharacterClassEscapeText2]: 'characterClassEscapeText2';
 	[TSKindId.UnicodeCharacterEscape]: 'unicodeCharacterEscape';
 	[TSKindId.UnicodePropertyValue]: 'unicodePropertyValue';
 	[TSKindId.ControlEscape]: 'controlEscape';
 	[TSKindId.ControlLetterEscape]: 'controlLetterEscape';
 	[TSKindId.GroupName]: 'groupName';
 	[TSKindId.DecimalDigits]: 'decimalDigits';
-	[TSKindId.CharacterClassEscapeText1]: 'characterClassEscapeText1';
-	[TSKindId.CharacterClassEscapeText2]: 'characterClassEscapeText2';
 	[TSKindId.UnicodePropertyName]: 'unicodePropertyName';
 }
 
@@ -3170,6 +3008,38 @@ export namespace DecimalEscape {
 	export type LooseArgs = DecimalEscapeNs['LooseArgs'];
 	export type Kind = TSKindId.DecimalEscape;
 }
+export namespace CharacterClassEscapeText1 {
+	export type Config = CharacterClassEscapeText1Ns['Config'];
+	export interface Bound extends NodeMethodsOf, HoldsSource {
+		readonly $type: TSKindId.CharacterClassEscapeText1;
+		$text(): string;
+	}
+	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: TSKindId.CharacterClassEscapeText1;
+		$text(): string;
+	}
+	export type Loose = CharacterClassEscapeText1Ns['Loose'];
+	export type LooseConfig = CharacterClassEscapeText1Ns['LooseConfig'];
+	export type BuildArgs = CharacterClassEscapeText1Ns['BuildArgs'];
+	export type LooseArgs = CharacterClassEscapeText1Ns['LooseArgs'];
+	export type Kind = TSKindId.CharacterClassEscapeText1;
+}
+export namespace CharacterClassEscapeText2 {
+	export type Config = CharacterClassEscapeText2Ns['Config'];
+	export interface Bound extends NodeMethodsOf, HoldsSource {
+		readonly $type: TSKindId.CharacterClassEscapeText2;
+		$text(): string;
+	}
+	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: TSKindId.CharacterClassEscapeText2;
+		$text(): string;
+	}
+	export type Loose = CharacterClassEscapeText2Ns['Loose'];
+	export type LooseConfig = CharacterClassEscapeText2Ns['LooseConfig'];
+	export type BuildArgs = CharacterClassEscapeText2Ns['BuildArgs'];
+	export type LooseArgs = CharacterClassEscapeText2Ns['LooseArgs'];
+	export type Kind = TSKindId.CharacterClassEscapeText2;
+}
 export namespace UnicodeCharacterEscape {
 	export type Config = UnicodeCharacterEscapeNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -3266,38 +3136,6 @@ export namespace DecimalDigits {
 	export type LooseArgs = DecimalDigitsNs['LooseArgs'];
 	export type Kind = TSKindId.DecimalDigits;
 }
-export namespace CharacterClassEscapeText1 {
-	export type Config = CharacterClassEscapeText1Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
-		readonly $type: TSKindId.CharacterClassEscapeText1;
-		$text(): string;
-	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: TSKindId.CharacterClassEscapeText1;
-		$text(): string;
-	}
-	export type Loose = CharacterClassEscapeText1Ns['Loose'];
-	export type LooseConfig = CharacterClassEscapeText1Ns['LooseConfig'];
-	export type BuildArgs = CharacterClassEscapeText1Ns['BuildArgs'];
-	export type LooseArgs = CharacterClassEscapeText1Ns['LooseArgs'];
-	export type Kind = TSKindId.CharacterClassEscapeText1;
-}
-export namespace CharacterClassEscapeText2 {
-	export type Config = CharacterClassEscapeText2Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
-		readonly $type: TSKindId.CharacterClassEscapeText2;
-		$text(): string;
-	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: TSKindId.CharacterClassEscapeText2;
-		$text(): string;
-	}
-	export type Loose = CharacterClassEscapeText2Ns['Loose'];
-	export type LooseConfig = CharacterClassEscapeText2Ns['LooseConfig'];
-	export type BuildArgs = CharacterClassEscapeText2Ns['BuildArgs'];
-	export type LooseArgs = CharacterClassEscapeText2Ns['LooseArgs'];
-	export type Kind = TSKindId.CharacterClassEscapeText2;
-}
 export namespace UnicodePropertyName {
 	export type Config = UnicodePropertyNameNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -3317,22 +3155,10 @@ export namespace UnicodePropertyName {
 
 export interface RegexTypeMap extends GrammarTypeMap {
 	readonly namespaces: NamespaceMap;
-	readonly empty:
-		| { readonly node: CharacterClass; readonly empty: EmptyCharacterClass }
-		| { readonly node: CharacterClass.Bound; readonly empty: EmptyCharacterClass }
-		| { readonly node: CharacterClass.Parsed; readonly empty: EmptyCharacterClass.Parsed };
+	readonly empty: never;
 	readonly trivia: Layout;
 }
 
 export type NodeMethodsOf = NodeMethods & HoldsTrivia<RegexTypeMap['trivia']>;
 export type TriviaSetterOf<Self> = TriviaSetter<Self, RegexTypeMap['trivia']>;
 export type InnerTrivia<N> = GrammarInnerTrivia<N, RegexTypeMap['trivia']>;
-
-export interface EmptyCharacterClass extends CharacterClass.Bound {
-	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-}
-export namespace EmptyCharacterClass {
-	export type Parsed = CharacterClass.Parsed & {
-		readonly $trivia: TriviaSetterOf<EmptyCharacterClass.Parsed> & InnerTrivia<EmptyCharacterClass.Parsed>;
-	};
-}

@@ -354,6 +354,14 @@ The marker a vocabulary interface declares a yes/no fact with: `readonly static?
 
 The brand on a keyword-presence slot's boolean storage, carrying the keyword's text. It lives in its own module so the query types read it (`IsBooleanKeyword`) without importing the package index.
 
+### `packages/types/src/keyword-presence.ts::CountedKeyword`
+
+The brand on a count slot's input hint, carrying the keyword's text: the slot holds how many times a keyword the grammar repeats occurs. The type level reads a plain `number` in a hint as a bare kind id, so without the brand a count's loose input widens to `unknown`. `WidenBrandMembers` reads it as a number, and `BareKindId` leaves it out.
+
+### `packages/types/src/keyword-presence.ts::IsCountedKeyword`
+
+Whether a type carries the `CountedKeyword` brand. It distributes over a union, so an optional hint, which may be `undefined`, gives `boolean`, not `true`. `ConfigHoistedValue`'s count arm therefore applies only to a required hint (a `repeat1` count); an optional count's config value stays the brand, which takes a plain number, as an optional boolean slot's stays `BooleanKeyword`.
+
 ### `packages/types/src/query.ts::QueryPlan`
 
 The plan language one condition compiles to, which the native walk and `holds` both evaluate. Leaves read the values a slot holds, the slot named by its number in each kind (`SlotSubject`): `eq` and `match` their text, `present` that one exists, and `is` their kind ids: the id the read stores for a value it stores as a unit (an enum kind's member, however its node spells it), and the stamped kind id of any other. An `is` leaf may instead test the node itself (`SelfText`), by its stamped kind: under a `child` step that guards a kind's own plan to the nodes of that kind. The ids are expanded by membership when the plan is compiled, as `ofType` expands them, so the evaluators compare ids and never names. `child` moves the condition to a node the slot holds, narrowed by an anchor, so a flag spelled inside a wrapper (rust `function_item (function_modifiers "async")`) is still one plan. `not`, `and` and `or` combine. A constant is `and` or `or` over no plans, never an op of its own: a plan that always holds (a flag the kind's own form spells) is `{ op: 'and', of: [] }`, and one that never holds is `{ op: 'or', of: [] }`.
@@ -500,7 +508,7 @@ The minimum count a query plan requires.
 
 ### `packages/types/src/engine-api.ts::StructureRow`
 
-One kind's structure facts, as the generated types prove them, keyed by slot storage key. The two checks read different fields. On a built node, `verifyStructure` checks `required` (the slot holds a value), `nonEmpty` (the list holds an item) and `nodeOnly` (the slot holds a built node, never bare text). On a builder's input, `checkInput` checks `config` (the keys the kind declares) and `lists` (each list's `holes` and `arrival`). A kind with nothing to check has no row.
+One kind's structure facts, as the generated types prove them, keyed by slot storage key. The two checks read different fields. On a built node, `verifyStructure` checks `required` (the slot holds a value), `nonEmpty` (the list holds an item), `nodeOnly` (the slot holds a built node, never bare text) and `arms` (one arm of the kind's choice admits the slots it fills). On a builder's input, `checkInput` checks `config` (the keys the kind declares) and `lists` (each list's `holes` and `arrival`). A kind with nothing to check has no row.
 
 ### `packages/types/src/engine-api.ts::NodeMethods::$render`
 
@@ -1002,6 +1010,14 @@ A branch-typed node of the given shape as a setter returns it: the surface witho
 
 The `$has` of a node with an optional branch, declared once for both shapes. Naming a slot the branch requires narrows the node to its present shape when true and to its absent shape when false, and any one required slot decides it; naming any other slot of the branch answers a boolean and narrows nothing, since an optional slot says nothing about the branch.
 
+### `packages/types/src/node-surface.ts::RefusingInput`
+
+A seat's parameter, and the one place its refusals are composed: the value intersected with `RefuseUndeclared` against the declared input, and with `RowRefusals` when the input is a row. `RefuseUndeclared` reads the value without `undefined`, so a value left out refuses nothing and an optional config is judged as the config it holds. `Seat`, `ConfigSeat` and `OptionalConfigSeat` take it, and a coercer's declaration (`declaredOverload`) prints the same signatures over it, so a coercer's type is its seat alias's type.
+
+### `packages/types/src/node-surface.ts::RowRefusals`
+
+The refusals a row adds to `RefusingInput`: `RefuseLoneEmptyList` and `RefuseNumericFirst` when the value and the declared input are both argument lists, and `unknown` otherwise. A config seat's declared input is one argument, a config or a kind's loose input; it reads as a row only when every form it admits is a list.
+
 ### `packages/types/src/engine-api.ts::StructureRow::single`
 
 The single-slot entries of a structure row, as storage key and label pairs.
@@ -1021,6 +1037,10 @@ Writes `text` to `path` through the native writer: a new file when `create`, whi
 ### `packages/types/src/engine-api.ts::SavesFile`
 
 A root that saves itself. `$save(path)` returns the pending write of the root through its engine: nothing is written until the result is awaited or disposed, and then it is written once.
+
+### `packages/types/src/engine-api.ts::StructureRow::arms`
+
+The arms of a kind's one required choice of arms, emitted from the arm stamps that also type the builder's `ArmRows` (`armRowsOf`). `checkArms` reads it on each built node in `'runtime'` mode, so the refusal and the types agree on which slots go together.
 
 ### `packages/types/src/portable.ts::PortableRows::flags`
 
@@ -1198,7 +1218,7 @@ The presets the step unsets, when it unsets any.
 
 ### `packages/types/src/portable-build.ts::PortablePickTest`
 
-A test that picks a build arm: absent, required, flag, set, member, kinds, text, boolean, variant, value or default.
+A test that picks a build arm: absent, required, flag, set, member, kinds, text, literal, spelled, variant, value or default.
 
 ### `packages/types/src/portable-build.ts::PortablePickTest::absent`
 
@@ -1228,9 +1248,9 @@ The arm applies to the given kinds.
 
 The arm applies to the given text.
 
-### `packages/types/src/portable-build.ts::PortablePickTest::boolean`
+### `packages/types/src/portable-build.ts::PortablePickTest::literal`
 
-The arm applies to a boolean value.
+The arm applies when the structure's value is the arm's literal value, the one a binding declares for its kind: that boolean or number, or a bigint equal to the number.
 
 ### `packages/types/src/portable-build.ts::PortablePickTest::variant`
 
@@ -1238,7 +1258,7 @@ The arm applies to a variant.
 
 ### `packages/types/src/portable-build.ts::PortablePickTest::value`
 
-The arm applies to the given value.
+The arm applies to the given value. In a `spelled` test the value is the arm's own: no other arm of the path builds a structure whose `spelled` slot holds it (java's qualified super claims `property: "super"`).
 
 ### `packages/types/src/portable-build.ts::PortablePickTest::default`
 
@@ -1544,6 +1564,14 @@ Stamped on an arm whose slot admits a value an earlier arm of the path also take
 
 Marks a flag whose presence makes the node's source text part of its value. Python's `f"{a+b=}"` prints `a+b=` followed by the result, so respacing the expression changes the string. A read keeps such a node instead of a structure, and a build from a structure still sets the flag, since a new node has no source text to preserve.
 
+### `packages/types/src/portable-build.ts::PortableSeat::count`
+
+`true` on a seat that holds a count: how many times its slot repeats one fixed token. It is read and built as a number, never a list; the builder's count check refuses one below the slot's least.
+
+### `packages/types/src/portable-build.ts::PortablePickTest::spelled`
+
+The arm applies when this member holds its `value`, the one word the arm's kind spells in its own form. A read of the kind states the member with that text, and a build of it writes nothing for it: java's qualified super `A.super` is an `expression.member` whose `property` is `'super'`.
+
 ### `packages/types/src/vocabulary/features/range-expressions/expression.ts::Legacy`
 
 The legacy form of the inclusive range expression: a sub-kind of `Expression.Range.Inclusive`, with the `$kind` `expression.range.inclusive.legacy`, claimed by the `r` pattern.
@@ -1631,6 +1659,26 @@ Rust's features, operator overloading through its traits included.
 ### `packages/types/src/vocabulary/compositions.ts::TypeScriptFeatures`
 
 TypeScript's features: JavaScript's features, and its typing features.
+
+### `packages/types/src/vocabulary/compositions.ts::ProbeAllFeatures`
+
+Every feature of the vocabulary, each named bare, as the vocabulary reader resolves a composition's heritage. A grammar bootstrapped to measure the vocabulary composes this, so no claim it makes is gated by a feature it lacks.
+
+### `packages/types/src/vocabulary/compositions.ts::CFeatures`
+
+C's features: every feature (`ProbeAllFeatures`), since C is a grammar bootstrapped to measure the vocabulary, and its claims are measured ungated.
+
+### `packages/types/src/vocabulary/compositions.ts::CsharpFeatures`
+
+C#'s features: every feature (`ProbeAllFeatures`), as for C.
+
+### `packages/types/src/vocabulary/compositions.ts::GoFeatures`
+
+Go's features: every feature (`ProbeAllFeatures`), as for C.
+
+### `packages/types/src/vocabulary/compositions.ts::JavaFeatures`
+
+Java's features: every feature (`ProbeAllFeatures`), as for C.
 
 ### `packages/types/src/vocabulary/expression.ts::Expression::Identifier`
 
@@ -2136,9 +2184,9 @@ The non-null-assertions pattern of the vocabulary.
 
 The alias `pattern.non_null`, of `expression.cast.non_null`: typescript's `a! = 1` assigns through one.
 
-### `packages/types/src/vocabulary/features/type-annotations/python-type-forms/type.ts::Type::Expression`
+### `packages/types/src/vocabulary/features/type-annotations/python-type-forms/type.ts::Type::AnyWithExpression`
 
-The alias `type.expression`, of `expression`: a python annotation is an expression.
+The union a python annotation takes: a type, or, where the map composes python type forms, an expression, since a python annotation is an expression. Elsewhere the expression arm is `Missing`, so the other languages' annotations stay types. A type parameter's bounds and a generic's type arguments take it too.
 
 ### `packages/types/src/vocabulary/features/unsafe-code/statement.ts::Statement`
 
@@ -2415,3 +2463,571 @@ The refusals `RefuseNumeric` reports, named once: `a bare number` when the bare 
 ### `packages/types/src/index.ts::ArmRows`
 
 The argument tuples of a builder whose rule is a required choice of arms that hold different slots: one tuple per arm, each needing the keys its arm requires and naming none that only another arm holds, so mixing arms and an empty config are type errors. A key every arm holds is in each tuple. A row that leads with an optional config keeps it optional in a tuple only when that arm requires nothing. A config member that is not an object, or is a built node, is in every tuple. The tuples are a union and not overloads, because `ArgsOf` and `Parameters` read only an overload's last signature. An arm's config replaces the keys it requires instead of intersecting them (`Omit` then `Required<Pick>`): intersecting a slot's widened union with itself multiplies its members and overflows the checker on a kind reached through a flattened group.
+
+### `packages/types/src/index.ts::ConfigObject`
+
+The config objects among `C`, the members that are objects and not built nodes. It types the config a merging mount takes: the mount partitions its config's own keys between parent and child, so it builds only from a config object. Bare text spreads as character keys (`'0'`), and a built node's own properties become config keys, so the parent receives keys it does not declare. Dropping those members also keeps the checker from comparing the cross product of the parent's config union and the child's whole argument union, which on a choice of arms (`ArmRows`, where every arm's tuple keeps the non-object members) exceeds its comparison budget (TS2859).
+
+### `packages/types/src/vocabulary/features/modules/static-imports/index.ts::StaticImports`
+
+The static-imports feature: an import of a type's static members, which the importing file then uses by their own names. It gates the `static` flag on an import statement.
+
+### `packages/types/src/vocabulary/features/modules/static-imports/statement.ts::Statement`
+
+The static-imports statement feature.
+
+### `packages/types/src/vocabulary/features/modules/static-imports/statement.ts::Statement::Import`
+
+An import statement that may import a type's static members: its `static` flag says so (Java's `import static a.B.c;`).
+
+### `packages/types/src/vocabulary/features/modules/module-declarations/open-modules/index.ts::OpenModules`
+
+The open-modules feature: a module that opens all of its packages to reflection at run time. It gates the `reflective` flag on a module declaration.
+
+### `packages/types/src/vocabulary/features/modules/module-declarations/open-modules/declaration.ts::Declaration`
+
+The open-modules declaration feature.
+
+### `packages/types/src/vocabulary/features/modules/module-declarations/open-modules/declaration.ts::Declaration::Module`
+
+A module declaration that may open all of its packages to reflection: its `reflective` flag says so (Java's `open module m {}`).
+
+### `packages/types/src/vocabulary/features/methods/member-references/index.ts::MemberReferences`
+
+The member-references feature: a method or a constructor named as a value, without calling it. It gates the path `expression.member_reference`.
+
+### `packages/types/src/vocabulary/features/methods/member-references/expression.ts::Expression`
+
+The member-references expression feature.
+
+### `packages/types/src/vocabulary/features/methods/member-references/expression.ts::Expression::MemberReference`
+
+A reference to a member, named as a value without calling it (Java's `A::m`, `A.super::m`, `A::<T>m`, `A::new`): its qualifier, an expression or a type, in `object`; its type arguments in `typeArguments`; and the member in `name`, the word `new` for a constructor. It follows javac's member reference: the qualifier, its type arguments and the member's name.
+
+### `packages/types/src/vocabulary/features/methods/classes/class-literals/index.ts::ClassLiterals`
+
+The class-literals feature: a type named as a value, the class object it stands for (Java's `String.class`, `int.class`, `void.class`). It gates the path `literal.class`.
+
+### `packages/types/src/vocabulary/features/methods/classes/class-literals/literal.ts::Literal`
+
+The class-literals literal feature.
+
+### `packages/types/src/vocabulary/features/methods/classes/class-literals/literal.ts::Literal::Class`
+
+A class literal (JLS 15.8.2): the type it names, in `type` (`String`, `int`, `void`, `String[]`). `literal` belongs to no level, so `type` takes any type, and the literal sits wherever an expression does, as the object of a member access or a member reference (`String.class::getName`).
+
+### `packages/types/src/vocabulary/features/array-creation-expressions/expression.ts::Expression`
+
+The array-creation-expressions expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/array-creation-expressions/expression.ts::Expression::Collection`
+
+The `Collection` namespace of array creation expressions. Its `List` member adds `lengths` to `expression.collection.list`: the length of each dimension an array creation gives (Java's `new int[3][4]`), as javac's `JCNewArray.dims`. The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/array-creation-expressions/index.ts::ArrayCreationExpressions`
+
+The array-creation-expressions feature: a new array, created with the length of each of its dimensions. It adds the `lengths` member of `expression.collection.list`. Java holds it, and on paper C# and C++.
+
+### `packages/types/src/vocabulary/features/attributed-types/index.ts::AttributedTypes`
+
+The attributed-types feature: a type use that carries attributes (Java's annotations on types, Swift's type attributes). It gates the path `type.element.attributed`. Java holds it, and on paper Swift.
+
+### `packages/types/src/vocabulary/features/attributed-types/type.ts::Type`
+
+The attributed-types type of the vocabulary.
+
+### `packages/types/src/vocabulary/features/attributed-types/type.ts::Type::Element`
+
+The `Element` namespace of attributed types. Its `Attributed` kind, `type.element.attributed`, is a type use with annotations on it (Java's `@A String`), the annotations in `attributes` and the type in `type`, as javac's `JCAnnotatedType`.
+
+### `packages/types/src/vocabulary/features/composite-literals/expression.ts::Expression`
+
+The composite-literals expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/composite-literals/expression.ts::Expression::Collection`
+
+The `Collection` namespace of composite literals. Its `List` member adds an optional `type` to `expression.collection.list`: the type a literal names before its elements, as Go's `[]int{1, 2}` and Java's `new int[]{1, 2}` write it. The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/composite-literals/index.ts::CompositeLiterals`
+
+The composite-literals feature: a literal that names its type, then lists its elements in braces (Go's composite literal, Java's array creation with an initializer). It adds the `type` member of `expression.collection.list`.
+
+### `packages/types/src/vocabulary/features/constant-parameters/declaration.ts::Declaration`
+
+The constant-parameters declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/constant-parameters/declaration.ts::Declaration::Parameter`
+
+The `Parameter` namespace of constant parameters. Its `Constant` kind, `declaration.parameter.constant`, is a parameter the body cannot assign (Java's `final int x`), a parameter in every other respect. The namespace declares no slots of its own.
+
+### `packages/types/src/vocabulary/features/constant-parameters/index.ts::ConstantParameters`
+
+The constant-parameters feature: a parameter the function's body cannot assign. It gates the path `declaration.parameter.constant`. Java holds it (a `final` parameter), and on paper C and C++ (a `const` parameter). Swift's parameters are always constant and rust's are unless `mut`, so neither holds the refinement.
+
+### `packages/types/src/vocabulary/features/constructor-names/declaration.ts::Declaration`
+
+The constructor-names declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/constructor-names/declaration.ts::Declaration::Member`
+
+The `Member` namespace of constructor names. Its `Constructor` member adds `name` to `declaration.member.constructor`: the class's name the constructor repeats (Java's `Point(int x) { … }`). The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/constructor-names/index.ts::ConstructorNames`
+
+The constructor-names feature: a constructor named by its class's name, which it repeats as variable text. It adds the `name` member of `declaration.member.constructor`. Java holds it, and on paper C# and C++. Python's, typescript's and Swift's constructors have fixed spellings (`__init__`, `constructor`, `init`), so they don't.
+
+### `packages/types/src/vocabulary/features/counted-loops/counted-loop-lists/index.ts::CountedLoopLists`
+
+The counted-loop-lists feature: a counted loop that initializes and updates several expressions. It extends counted loops and adds the `initializers` and `increments` members of `statement.loop.counted`. Java holds it, and on paper C#. C and typescript write one comma expression instead.
+
+### `packages/types/src/vocabulary/features/counted-loops/counted-loop-lists/statement.ts::Statement`
+
+The counted-loop-lists statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/counted-loops/counted-loop-lists/statement.ts::Statement::Loop`
+
+The `Loop` namespace of counted loop lists. Its `Counted` member adds `initializers` and `increments` to `statement.loop.counted`: the lists before the first `;` and after the second (Java's `for (i = 0, j = 0; …; i++, j--)`), always lists, as javac's `JCForLoop{init, step}`. The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/declaration-patterns/expression.ts::Expression`
+
+The declaration-patterns expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/declaration-patterns/expression.ts::Expression::AnyWithPattern`
+
+The union `instanceof`'s right operand takes: an expression, or, where the map composes declaration patterns, a type or a pattern, as javac's `JCInstanceOf.pattern` holds a type or a pattern. Elsewhere the type and pattern arms are `Missing`, so typescript's right operand stays an expression.
+
+### `packages/types/src/vocabulary/features/declaration-patterns/index.ts::DeclarationPatterns`
+
+The declaration-patterns feature: a pattern that tests a value's type and declares a variable bound to it (Java's type pattern, C#'s declaration pattern), and the type test that takes one. It gates the path `pattern.declaration.variable` and the type and pattern arms of `instanceof`'s right operand. Java holds it, and on paper C#.
+
+### `packages/types/src/vocabulary/features/declaration-patterns/pattern.ts::Pattern`
+
+The declaration-patterns pattern of the vocabulary.
+
+### `packages/types/src/vocabulary/features/declaration-patterns/pattern.ts::Pattern::Declaration`
+
+The `Declaration` namespace of declaration patterns, beneath `pattern.declaration`. Its `Variable` kind is a type pattern (Java's `String s`), its `type` and `name`, as javac's `JCBindingPattern` holds a variable declaration.
+
+### `packages/types/src/vocabulary/features/declarator-lists/declaration.ts::Declaration`
+
+The declarator-lists declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/declarator-lists/constant-declarator-lists/declaration.ts::Declaration::Constant`
+
+The constant declaration's member under constant declarator lists: `declarators`, the constants one declaration introduces together, each a `declaration.variable` (Go's `const ( a = 1; b = 2 )`, a Java interface's `int A = 1, B = 2;`).
+
+### `packages/types/src/vocabulary/features/declarator-lists/declaration.ts::Declaration::Variable`
+
+The variable declaration's member under declarator lists: `declarators`, the variables one declaration introduces together, each a `declaration.variable` or a pattern binding (typescript's `let a = 1, b = 2`, Go's `var ( a = 1; b = 2 )`).
+
+### `packages/types/src/vocabulary/features/declarator-lists/field-declarator-lists/declaration.ts::Declaration`
+
+The field-declarator-lists declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/declarator-lists/field-declarator-lists/declaration.ts::Declaration::Member`
+
+The `Member` namespace of field declarator lists. Its `Field` member adds `declarators` to `declaration.member.field`: the variables one field declaration introduces together, each a `declaration.variable` (Java's `int a, b = 1;`). The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/declarator-lists/field-declarator-lists/index.ts::FieldDeclaratorLists`
+
+The field-declarator-lists feature: one field declaration that introduces several fields (Java's `int a, b = 1;`). It extends declarator lists and adds the `declarators` member of `declaration.member.field`. Java holds it, and on paper C#, C, C++ and Swift.
+
+### `packages/types/src/vocabulary/features/declarator-lists/index.ts::DeclaratorLists`
+
+The declarator-lists feature: one variable declaration that introduces several variables, each by its own declarator. It adds the `declarators` member of `declaration.variable`. Typescript, Go and Java hold it; JavaScript bindings, field declarator lists and constant declarator lists extend it.
+
+### `packages/types/src/vocabulary/features/deferred-execution/statement.ts::Statement`
+
+The deferred-execution statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/deferred-execution/statement.ts::Statement::Defer`
+
+The `statement.defer` node: a call run when the enclosing function returns (Go's `defer f()`), the call in `call`. It follows go/ast's `DeferStmt`.
+
+### `packages/types/src/vocabulary/features/enum-conformance/declaration.ts::Declaration`
+
+The enum-conformance declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/enum-conformance/declaration.ts::Declaration::Type`
+
+The `Type` namespace of enum conformance. Its `Enum` member adds `implements` to `declaration.type.enum`: the interfaces an enum implements (Java's `enum E implements I`). The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/enum-conformance/index.ts::EnumConformance`
+
+The enum-conformance feature: an enumeration declares the interfaces it implements. It extends interface conformance and enumerations, and adds the `implements` member of `declaration.type.enum`. Java holds it, and on paper Swift. C#'s enums name only an integral base type.
+
+### `packages/types/src/vocabulary/features/exception-specifications/declaration.ts::Declaration`
+
+The exception-specifications declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/exception-specifications/declaration.ts::Declaration::Member`
+
+The `Member` namespace of exception specifications. Its `Method` and `Constructor` members add `thrown`, the types after `throws` (Java's `void f() throws IOException`), as javac's `JCMethodDecl.thrown`. The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/exception-specifications/index.ts::ExceptionSpecifications`
+
+The exception-specifications feature: the exception types a method or a constructor declares it may throw (Java's throws clause, Swift's typed throws). It adds the `thrown` member of `declaration.member.method` and `declaration.member.constructor`. Java holds it, and on paper Swift. C++'s dynamic exception specification isn't counted: C++17 removed it.
+
+### `packages/types/src/vocabulary/features/explicit-fallthrough/index.ts::ExplicitFallthrough`
+
+The explicit-fallthrough feature: a statement that ends a case by passing control to the next case's statements, where cases don't fall through on their own. It gates the path `statement.fallthrough`. Go holds it, and on paper Swift, whose pinned grammar reads `fallthrough` as a token ending a case rather than a statement node. C's fallthrough is implicit.
+
+### `packages/types/src/vocabulary/features/explicit-fallthrough/statement.ts::Statement`
+
+The explicit-fallthrough statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/explicit-fallthrough/statement.ts::Statement::Fallthrough`
+
+The `statement.fallthrough` node: Go's `fallthrough`, which passes control to the next case's statements. It holds no slot; go/ast holds it as a `BranchStmt` with `FALLTHROUGH`.
+
+### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration`
+
+The go-declarations declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::Constant`
+
+The constant declaration's members under Go's declarations: `names` and `values`, as the variable declaration's (Go's `const a, b = 1, 2`).
+
+### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::Function`
+
+The function declaration's member under Go's declarations: `results`, the function's result parameters, each a parameter whose name may be absent (Go's `func f() (int, error)`). It follows go/ast's `FuncType.Results`.
+
+### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::Member`
+
+The `Member` namespace of Go's declarations. Its `Method` member adds `results` to `declaration.member.method`, as the function's. Its `Field` member adds to `declaration.member.field` `names`, the field names declared together with one type (Go's `X, Y int`), and `tag`, the string literal after a struct field (Go's `` X int `json:"x"` ``, go/ast's `Field.Tag`). The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::Parameter`
+
+The parameter's member under Go's declarations: `names`, the identifiers declared together with one type (Go's `func f(a, b int)`), as go/ast's `Field.Names`.
+
+### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::Type`
+
+The `Type` namespace of Go's declarations. Its `Definition` kind, `declaration.type.definition`, is a type definition, a new named type (Go's `type Celsius float64`): `name`, optional `typeParameters`, and the type it is defined as in `value`, as go/ast's `TypeSpec` without `Assign`. Its `List` kind, `declaration.type.list`, is a type declaration with its specs in `declarators`, each a definition, an alias, a struct or an interface (Go's `type ( A int; B = C )`), as go/ast's `GenDecl`.
+
+### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::TypeParameter`
+
+The type parameter's member under Go's declarations: `names`, the type parameters declared together with one constraint (Go's `[K, V any]`).
+
+### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::Variable`
+
+The variable declaration's members under Go's declarations: `names`, the variables declared together, and `values`, one value for each (Go's `var a, b = 1, 2`), as go/ast's `ValueSpec{Names, Values}`.
+
+### `packages/types/src/vocabulary/features/go-declarations/expression.ts::Expression`
+
+The go-declarations expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/go-declarations/expression.ts::Expression::Function`
+
+The function literal's member under Go's declarations: `results`, its result parameters, as a function declaration's.
+
+### `packages/types/src/vocabulary/features/go-declarations/index.ts::GoDeclarations`
+
+The go-declarations feature: what Go's declarations hold that the other languages' don't. It gates the paths `declaration.type.definition` and `declaration.type.list`. It adds `results` to functions, methods, function literals and function types, `tag` to struct fields, and the identifier lists: `names` on parameters, type parameters, fields, variables and constants, and `values` on variables and constants, several names declared together with one type and a value for each (go/ast's `Field.Names` and `ValueSpec`).
+
+### `packages/types/src/vocabulary/features/go-declarations/type.ts::Type`
+
+The go-declarations type of the vocabulary.
+
+### `packages/types/src/vocabulary/features/go-declarations/type.ts::Type::Function`
+
+The function type's member under Go's declarations: `results`, its result parameters, as a function declaration's.
+
+### `packages/types/src/vocabulary/features/go-expressions/expression.ts::Expression`
+
+The go-expressions expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/go-expressions/expression.ts::Expression::AnyWithType`
+
+The union a slot takes where go/ast reads a type as an expression (`make([]int, n)`, `new(T)`, a conversion, a type switch's case values): an expression, or, where the map composes go-expressions, a type. Elsewhere the type arm is `Missing`, so other languages' slots stay expressions.
+
+### `packages/types/src/vocabulary/features/go-expressions/expression.ts::Expression::Assignment`
+
+The assignment's members under Go's expressions: `targets` and `values`, the lists of a tuple assignment (Go's `a, b = b, a`), always lists, as go/ast's `AssignStmt{Lhs, Rhs}`. Its `Compound` namespace holds `expression.assignment.compound.bitwise_and_not`, Go's `a &^= b`.
+
+### `packages/types/src/vocabulary/features/go-expressions/expression.ts::Expression::Binary`
+
+The `Binary` namespace of Go's expressions. Its `Bitwise` namespace holds `expression.binary.bitwise.and_not`, Go's bit clear `a &^ b` (go/ast's `AND_NOT`), which, as the other bitwise kinds, sets `operator` to never. The namespace declares no slots of its own.
+
+### `packages/types/src/vocabulary/features/go-expressions/expression.ts::Expression::Collection`
+
+The `Collection` namespace of Go's expressions. Its `Elided` kind, `expression.collection.elided`, is a composite literal written without its type inside another one (Go's `{1, 2}` in `[][]int{{1, 2}}`), its elements in `elements`; "elided" is the Go spec's word, and go/ast holds it as a `CompositeLit` with no type. Its `Map` member adds `type` to `expression.collection.map`, the type a map literal names.
+
+### `packages/types/src/vocabulary/features/go-expressions/expression.ts::Expression::Slice`
+
+The slice expression's members under Go's expressions: `object`, the operand sliced, and `capacity`, the third index of a full slice expression (Go's `a[1:2:3]`), as go/ast's `SliceExpr{X, Max}`.
+
+### `packages/types/src/vocabulary/features/go-expressions/expression.ts::Expression::Unary`
+
+The `Unary` namespace of Go's expressions. Its `Receive` kind, `expression.unary.receive`, is a receive from a channel (Go's `<-ch`), a unary expression whose operand is the channel. The namespace declares no slots of its own.
+
+### `packages/types/src/vocabulary/features/go-expressions/index.ts::GoExpressions`
+
+The go-expressions feature: what Go's expressions hold that the other languages' don't. It gates the paths `expression.collection.elided`, `expression.binary.bitwise.and_not`, `expression.assignment.compound.bitwise_and_not` and `expression.unary.receive`, and adds an assignment's `targets` and `values`, a slice's `object` and `capacity`, and a map literal's `type`.
+
+### `packages/types/src/vocabulary/features/go-statements/clause.ts::Clause`
+
+The go-statements clause of the vocabulary.
+
+### `packages/types/src/vocabulary/features/go-statements/clause.ts::Clause::Case`
+
+The `Case` namespace of Go's statements. Its `Select` kind, `clause.case.select`, is one case of a select statement: the send or receive it waits on in `communication` (absent for `default`), and the statements it runs in `statements`. It follows go/ast's `CommClause`.
+
+### `packages/types/src/vocabulary/features/go-statements/index.ts::GoStatements`
+
+The go-statements feature: what Go's statements hold that the other languages' don't. It gates the paths `statement.switch.type`, `statement.go`, `statement.select`, `clause.case.select` and `statement.send`, and adds a return's `values` and a range loop's `key`, `value` and `define`. Goroutines, channels and `select` are Go's alone: Swift's concurrency is actors and `async`, and C++'s is coroutines.
+
+### `packages/types/src/vocabulary/features/go-statements/statement.ts::Statement`
+
+The go-statements statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/go-statements/statement.ts::Statement::Go`
+
+The `statement.go` node: a call run in a new goroutine (Go's `go f()`), the call in `call`. It follows go/ast's `GoStmt`.
+
+### `packages/types/src/vocabulary/features/go-statements/statement.ts::Statement::Loop`
+
+The `Loop` namespace of Go's statements. Its `ForEach` member adds to `statement.loop.for_each` a range clause's `key` and `value`, and the flag `define`, set when they're declared with `:=` (Go's `for k, v := range m`), as go/ast's `RangeStmt{Key, Value, Tok}`. The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/go-statements/statement.ts::Statement::Return`
+
+The return statement's member under Go's statements: `values`, the results it returns, always a list (Go's `return a, b`), as go/ast's `ReturnStmt.Results`.
+
+### `packages/types/src/vocabulary/features/go-statements/statement.ts::Statement::Select`
+
+The `statement.select` node: a statement that waits on several channel operations (Go's `select`), its cases in `cases`, each a `clause.case.select`. It follows go/ast's `SelectStmt`.
+
+### `packages/types/src/vocabulary/features/go-statements/statement.ts::Statement::Send`
+
+The `statement.send` node: a value sent on a channel (Go's `ch <- v`), the channel in `channel` and the value in `value`. It follows go/ast's `SendStmt`.
+
+### `packages/types/src/vocabulary/features/go-statements/statement.ts::Statement::Switch`
+
+The `Switch` namespace of Go's statements. Its `Type` kind, `statement.switch.type`, is a type switch (Go's `switch v := x.(type)`), the bound name in `name`, as go/ast's `TypeSwitchStmt`. Java's, C#'s and Swift's type cases are patterns instead. The namespace declares no slots of its own.
+
+### `packages/types/src/vocabulary/features/go-types/index.ts::GoTypes`
+
+The go-types feature: what Go's types hold that the other languages' don't. It gates the paths `type.expression.unary.underlying`, `type.declaration.interface` and `type.channel` with `.send_only` and `.receive_only`.
+
+### `packages/types/src/vocabulary/features/go-types/type.ts::Type`
+
+The go-types type of the vocabulary.
+
+### `packages/types/src/vocabulary/features/go-types/type.ts::Type::Channel`
+
+The `type.channel` node: a channel type (Go's `chan T`), its element type in `element`. Its refinements `.send_only` (`chan<- T`) and `.receive_only` (`<-chan T`) name the direction; a plain channel goes both ways. It follows go/ast's `ChanType`.
+
+### `packages/types/src/vocabulary/features/go-types/type.ts::Type::Declaration`
+
+The `Declaration` namespace of Go's types. Its `Interface` kind, `type.declaration.interface`, is an interface type written where a type stands (Go's `interface { M() }`), its methods in `members` and its embedded elements in `extends`, as go/ast's `InterfaceType`. Beneath `type`, the host's `declaration.type.interface` drops its repeated `type` segment.
+
+### `packages/types/src/vocabulary/features/go-types/type.ts::Type::Expression`
+
+The `Expression` namespace of Go's types, beneath `type.expression`. Its `Unary.Underlying` kind is an underlying-type term (Go's `~int`), the type in `type`, mirroring the host's unary expressions, as go/ast's `UnaryExpr` with `TILDE`.
+
+### `packages/types/src/vocabulary/features/goto-statements/index.ts::GotoStatements`
+
+The goto-statements feature: a jump to a labeled statement. It gates the path `statement.goto`. Go holds it, and on paper C#, C and C++.
+
+### `packages/types/src/vocabulary/features/goto-statements/statement.ts::Statement`
+
+The goto-statements statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/goto-statements/statement.ts::Statement::Goto`
+
+The `statement.goto` node: a jump to a label (Go's `goto L`), the label in `label`. It follows go/ast's `BranchStmt` with `GOTO`.
+
+### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration`
+
+The java-declarations declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Member`
+
+The `Member` namespace of Java's declarations. `declaration.member.constructor.compact` is a record's compact constructor. A method gains `dimensions` and the flags `strictfp` and `synchronized`, a field the flag `transient`, and an enum constant its `arguments` and the `members` of its body. The flags are named for javac's `Flags`. C# marks synchronization and serialization with attributes, so they are Java's alone.
+
+### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Parameter`
+
+The parameter's member under Java's declarations: `dimensions`, the count of `[]` written after its name (Java's `int a[]`), which can't join the type. Its `Receiver` member adds `qualifier` to `declaration.parameter.receiver`: the enclosing class's name before `this` (Java's `Outer.this`), one identifier or qualified identifier, as javac holds it in one name expression.
+
+### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Type`
+
+The `Type` namespace of Java's declarations. A class and an interface gain the flags `sealed`, `nonSealed` and `strictfp`, and `permitting`, the types after `permits`. `declaration.type.interface.annotation` is an annotation interface (Java's `@interface`). C#'s `sealed` is Java's `final`, another fact, so Java's `sealed` is Java's alone.
+
+### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Variable`
+
+The variable declaration's member under Java's declarations: `dimensions`, the count of `[]` written after its name (Java's `int a[]`).
+
+### `packages/types/src/vocabulary/features/java-declarations/index.ts::JavaDeclarations`
+
+The java-declarations feature: what Java's declarations hold that no other language in the feature matrix does. It gates the paths `declaration.member.constructor.compact` and `declaration.type.interface.annotation`, and adds the flags `synchronized`, `transient`, `strictfp`, `sealed` and `nonSealed`, `permitting`, `dimensions`, an enum constant's `arguments` and `members`, and the receiver's `qualifier`.
+
+### `packages/types/src/vocabulary/features/java-expressions/expression.ts::Expression`
+
+The java-expressions expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/java-expressions/expression.ts::Expression::Call`
+
+The `Call` namespace of Java's expressions. Its `Construct` member adds to `expression.call.construct` the `attributes` on the created type and `members`, an anonymous class's body (Java's `new @A T() { … }`), as javac's `JCNewClass.def`. The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/java-expressions/index.ts::JavaExpressions`
+
+The java-expressions feature: what Java's expressions hold that no other language in the feature matrix does. It adds an instance creation's `attributes` and `members`, an anonymous class's body; C#'s anonymous types hold no class body.
+
+### `packages/types/src/vocabulary/features/java-patterns/index.ts::JavaPatterns`
+
+The java-patterns feature: a type pattern whose variable is final. It extends declaration patterns and gates the path `pattern.declaration.variable.constant`.
+
+### `packages/types/src/vocabulary/features/java-patterns/pattern.ts::Pattern`
+
+The java-patterns pattern of the vocabulary.
+
+### `packages/types/src/vocabulary/features/java-patterns/pattern.ts::Pattern::Declaration`
+
+The `Declaration` namespace of Java's patterns, beneath `pattern.declaration`. Its `Variable.Constant` kind, `pattern.declaration.variable.constant`, is a type pattern declared `final` (Java's `final String s`). The namespace declares no slots of its own.
+
+### `packages/types/src/vocabulary/features/java-statements/index.ts::JavaStatements`
+
+The java-statements feature: what Java's statements hold that no other language in the feature matrix does. It adds a try-with-resources' `handlers` and `finalizer`; C#'s `using` takes no catch.
+
+### `packages/types/src/vocabulary/features/java-statements/statement.ts::Statement`
+
+The java-statements statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/java-statements/statement.ts::Statement::Resource`
+
+The resource statement's members under Java's statements: `handlers`, its catch clauses, and `finalizer`, the statements of its `finally` block, named as the try statement's. Java's try-with-resources with a catch or a finally is a resource statement inside an ordinary try (JLS 14.20.3.2), so the resource scope holds them.
+
+### `packages/types/src/vocabulary/features/lock-statements/index.ts::LockStatements`
+
+The lock-statements feature: a block that runs while it holds an object's lock (Java's synchronized statement, C#'s lock statement). It gates the path `statement.lock`. Java holds it, and on paper C#.
+
+### `packages/types/src/vocabulary/features/lock-statements/statement.ts::Statement`
+
+The lock-statements statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/lock-statements/statement.ts::Statement::Lock`
+
+The `statement.lock` node: statements run while holding an object's monitor (Java's `synchronized (l) { … }`, C#'s `lock`), the object in `value` and the body in `statements`. It follows javac's `JCSynchronized`.
+
+### `packages/types/src/vocabulary/features/map-types/index.ts::MapTypes`
+
+The map-types feature: the type of a map from a key type to a value type (Go's map types, Swift's dictionary type). It gates the path `type.expression.collection.map`. Go holds it, and on paper Swift.
+
+### `packages/types/src/vocabulary/features/map-types/type.ts::Type`
+
+The map-types type of the vocabulary.
+
+### `packages/types/src/vocabulary/features/map-types/type.ts::Type::Expression`
+
+The `Expression` namespace of map types, beneath `type.expression`. Its `Collection.Map` kind is a map type (Go's `map[K]V`), its `key` and `value` types, as go/ast's `MapType`.
+
+### `packages/types/src/vocabulary/features/methods/classes/final-classes/declaration.ts::Declaration`
+
+The final-classes declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/classes/final-classes/declaration.ts::Declaration::Member`
+
+The `Member` namespace of final classes. Its `Method` member adds the flag `final` to `declaration.member.method`: a method no subclass overrides. The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/methods/classes/final-classes/declaration.ts::Declaration::Type`
+
+The `Type` namespace of final classes. Its `Class` member adds the flag `final` to `declaration.type.class`: a class no class extends. The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/methods/classes/final-classes/index.ts::FinalClasses`
+
+The final-classes feature: a class no class extends, and a method no subclass overrides (Java's `final`, C#'s `sealed`, C++'s and Swift's `final`). It extends classes, as abstract classes does, and adds the flag `final` on `declaration.type.class` and `declaration.member.method`. Java holds it, and on paper C#, C++ and Swift. C#'s claim maps its `sealed` to `final`; `sealed` is no synonym, since Java's `sealed` is another fact.
+
+### `packages/types/src/vocabulary/features/methods/classes/records/declaration.ts::Declaration`
+
+The records declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/classes/records/declaration.ts::Declaration::Type`
+
+The `Type` namespace of records. Its `Class.Record` kind, `declaration.type.class.record`, is a record (Java's `record P(int x, int y) { … }`), its components in `parameters`, as javac's record class holds them. The namespace declares no slots of its own.
+
+### `packages/types/src/vocabulary/features/methods/classes/records/index.ts::Records`
+
+The records feature: a class declared by its components, from which the language derives its fields, its canonical constructor and its accessors (Java's records, C#'s records). It extends classes and gates the path `declaration.type.class.record`. Java holds it, and on paper C#.
+
+### `packages/types/src/vocabulary/features/modules/java-modules/clause.ts::Clause`
+
+The java-modules clause of the vocabulary.
+
+### `packages/types/src/vocabulary/features/modules/java-modules/clause.ts::Clause::Module`
+
+The `Module` namespace of Java's modules, beneath `clause.module`: the directives of a module declaration, each naming its module, package or service in `name`. `clause.module.requires` adds the flags `transitive` and `static`, as javac's `JCRequires`. `.exports` and `.opens` add `modules`, the optional `to` list of module names (javac's `moduleNames`). `.provides` adds `providers`, the `with` list of implementation types, at least one (javac's `implNames`). `.uses` holds `name` alone, as javac's `JCUses`.
+
+### `packages/types/src/vocabulary/features/modules/java-modules/index.ts::JavaModules`
+
+The java-modules feature: the directives of Java's module declarations. It extends modules and gates the paths `clause.module.requires`, `.exports`, `.opens`, `.uses` and `.provides`.
+
+### `packages/types/src/vocabulary/features/package-clauses/file.ts::File`
+
+The file's member under package clauses: `package`, the name of the package the file belongs to (Go's `package main`, Java's `package a.b;`), as go/ast's `File.Name` and javac's compilation unit hold it.
+
+### `packages/types/src/vocabulary/features/package-clauses/index.ts::PackageClauses`
+
+The package-clauses feature: a source file names the package it belongs to. It adds the `package` member of `file`.
+
+### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Member`
+
+The `Member` namespace of python's declarations. Its `Constructor` member adds `doc` to `declaration.member.constructor`: the docstring a constructor's body opens with, as a function's `doc` holds it.
+
+### `packages/types/src/vocabulary/features/selection-initializers/index.ts::SelectionInitializers`
+
+The selection-initializers feature: a statement an `if` or a `switch` runs before it tests, scoped to the statement (C++17's selection statements with initializer, Go's simple statement before the condition). It adds the `initializer` member of `statement.if` and `statement.switch`. Go holds it, and on paper C++.
+
+### `packages/types/src/vocabulary/features/selection-initializers/statement.ts::Statement`
+
+The selection-initializers statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/selection-initializers/statement.ts::Statement::If`
+
+The if statement's member under selection initializers: `initializer`, the simple statement before the condition (Go's `if v := f(); v > 0 {`), as go/ast's `IfStmt.Init`.
+
+### `packages/types/src/vocabulary/features/selection-initializers/statement.ts::Statement::Switch`
+
+The switch statement's member under selection initializers: `initializer`, the simple statement before the tag (Go's `switch v := f(); v {`), as go/ast's `SwitchStmt.Init`.
+
+### `packages/types/src/vocabulary/features/switch-expressions/expression.ts::Expression`
+
+The switch-expressions expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/switch-expressions/expression.ts::Expression::Switch`
+
+The alias `expression.switch`, of `statement.switch`: Java's switch is an expression where an expression stands (`return switch (i) { … };`), as rust's `if` is.
+
+### `packages/types/src/vocabulary/features/switch-expressions/index.ts::SwitchExpressions`
+
+The switch-expressions feature: a switch that stands where an expression stands and yields a value (Java's, C#'s and Swift's switch expressions). It gates the alias `expression.switch`. Java holds it, and on paper C# and Swift.
+
+### `packages/types/src/vocabulary/features/valued-breaks/index.ts::ValuedBreaks`
+
+The valued-breaks feature: a `break` that carries a value out of the construct it leaves (rust's `break 'a v`, Java's `yield v`). It adds the `expression` member of `statement.break`. Valued blocks extends it.
+
+### `packages/types/src/vocabulary/features/valued-breaks/statement.ts::Statement`
+
+The valued-breaks statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/valued-breaks/statement.ts::Statement::Break`
+
+The break statement's member under valued breaks: `expression`, the value the break carries out of the block, loop or switch expression it leaves.
+
+### `packages/types/src/vocabulary/features/volatile-fields/declaration.ts::Declaration`
+
+The volatile-fields declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/volatile-fields/declaration.ts::Declaration::Member`
+
+The `Member` namespace of volatile fields. Its `Field` member adds the flag `volatile` to `declaration.member.field`. The namespace declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/volatile-fields/index.ts::VolatileFields`
+
+The volatile-fields feature: a field every thread reads and writes through memory, never through a cached copy (Java's and C#'s volatile fields). It adds the flag `volatile` on `declaration.member.field`. Java holds it, and on paper C#. C's and C++'s `volatile` is a type qualifier, another fact.
+
+### `packages/types/src/vocabulary/features/declarator-lists/constant-declarator-lists/index.ts::ConstantDeclaratorLists`
+
+The constant-declarator-lists feature: one constant declaration that introduces several constants, each by its own declarator (C#'s constant declarators, Go's const groups, a Java interface's constants). It extends declarator lists and adds the `declarators` member of `declaration.constant`. Go and Java hold it, and on paper C# and C++. C reads its `const` declarations as `declaration.variable.constant`; python's and rust's constants declare one name; typescript holds no `declaration.constant`, so the member stays out of declarator lists, which typescript composes.
+
+### `packages/types/src/vocabulary/features/declarator-lists/constant-declarator-lists/declaration.ts::Declaration`
+
+The constant-declarator-lists declaration of the vocabulary.

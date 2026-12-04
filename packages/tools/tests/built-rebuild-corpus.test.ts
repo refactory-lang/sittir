@@ -5,7 +5,9 @@
 // one place a built node is rebuilt from its slots. Once the validator has
 // released its roots, the built arena holds no record, on the raw surface and
 // on the ir surface, where a seated group is read apart into its parent's call
-// and so is never built on its own.
+// and so is never built on its own. A case whose build refuses releases the
+// children it built for it too, so a corpus with refused cases holds no record
+// either.
 import { afterAll, describe, expect, it } from 'vitest';
 import { isNode, snapshotOf, storedSlotValues } from '@sittir/common/utils';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
@@ -98,6 +100,21 @@ describe.each(['rust', 'typescript', 'python', 'regex', 'scm'])('the %s corpus, 
 			const live = (): number | undefined => engine.diagnostics.arenaMemory?.()?.live;
 			const before = live();
 			await validateFactoryStorage(grammar, 'native', { surface: 'ir' });
+			expect(live()).toBe(before);
+		},
+		FULL_PIPELINE_TIMEOUT
+	);
+});
+
+describe.each(['csharp', 'java'])('the %s corpus, built as records, with cases whose build refuses', (grammar) => {
+	it(
+		'holds no record once the validator has released its roots, a refused case included',
+		async () => {
+			const engine = await loadNativeEngine(grammar);
+			const live = (): number | undefined => engine.diagnostics.arenaMemory?.()?.live;
+			const before = live();
+			const result = await validateFactoryStorage(grammar, 'native');
+			expect(result.errors.some((error) => error.message.startsWith('factory threw'))).toBe(true);
 			expect(live()).toBe(before);
 		},
 		FULL_PIPELINE_TIMEOUT

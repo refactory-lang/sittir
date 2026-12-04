@@ -14,7 +14,8 @@ import {
 	forwardsTargetArguments,
 	resolveFactoryFieldNames,
 	isAuthoredCompound,
-	registeredSlots
+	registeredSlots,
+	resolveFieldStorageInfo
 } from './shared.ts';
 import type { FactoryShape } from './shared.ts';
 import type { PolymorphVariantDescriptor, PolymorphVariantMap } from '../polymorph-variant.ts';
@@ -84,10 +85,11 @@ export function buildFactoryMap(nodeMap: NodeMap, kindEntries: readonly KindEnum
 		const registered = new Set(registeredSlots(node));
 		const valueSources = new Set(factoryShapes[kind] === undefined ? [] : numberSlotsOf(node, factoryShapes[kind] === 'config').filter((slot) => !registered.has(slot)));
 		for (const field of node.slots) {
+			const cardinality = cardinalityOf(nodeMap, field);
 			slots[field.name] = {
 				...createFactorySlotMeta(
 					field.propertyName,
-					cardinalityOf(nodeMap, field),
+					{ ...cardinality, multiple: cardinality.multiple && !resolveFieldStorageInfo(field, nodeMap).collapsesMultiplicity },
 					registered.has(field) ? { registered: true, ...(hasBlankArm(field) ? { blank: true } : {}), ...optionDefaultOf(field, kindEntries, `${kind}.${field.name}`) } : {}
 				),
 				...(valueSources.has(field) ? { valueSource: true as const } : {})

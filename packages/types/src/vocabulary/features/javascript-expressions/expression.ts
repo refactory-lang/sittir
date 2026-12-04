@@ -41,6 +41,7 @@ export namespace Expression {
 			| V.Declaration.Parameter.Protected<G>
 			| V.Declaration.Parameter.Public<G>
 			| V.Declaration.Parameter.Receiver<G>
+			| V.Declaration.Parameter.Variadic<G>
 		>[];
 		readonly statements: Slot<G, K, 'statements', V.Statement.Any<G>>[];
 	}

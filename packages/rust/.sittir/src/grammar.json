@@ -85,11 +85,8 @@
             "type": "SYMBOL",
             "name": "_expression_ending_with_block",
             "annotations": {
-              "variant": "block_ending",
+              "variant": "expression_ending_with_block",
               "variantOf": "expression_statement"
-            },
-            "metadata": {
-              "fieldSource": "override"
             }
           }
         }
@@ -511,6 +508,10 @@
           }
         }
       ]
+    },
+    "token_repetition_pattern_text": {
+      "type": "PATTERN",
+      "value": "[^+*?]+"
     },
     "fragment_specifier": {
       "type": "CHOICE",
@@ -2962,17 +2963,10 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "FIELD",
+              "type": "SYMBOL",
               "name": "use_wildcard_group",
-              "content": {
-                "type": "SYMBOL",
-                "name": "use_wildcard_group",
-                "metadata": {
-                  "symbolSource": "group-lift"
-                }
-              },
               "metadata": {
-                "fieldSource": "override"
+                "symbolSource": "group-lift"
               }
             },
             {
@@ -3178,7 +3172,7 @@
           "name": "name",
           "content": {
             "type": "SYMBOL",
-            "name": "_pattern"
+            "name": "_pattern_no_top_alt"
           },
           "metadata": {
             "fieldSource": "override"
@@ -3237,9 +3231,6 @@
             "annotations": {
               "variant": "crate",
               "variantOf": "visibility_modifier"
-            },
-            "metadata": {
-              "fieldSource": "override"
             }
           },
           "named": true,
@@ -6835,7 +6826,7 @@
       ]
     },
     "break_expression": {
-      "type": "PREC_LEFT",
+      "type": "PREC_RIGHT",
       "value": 0,
       "content": {
         "type": "SEQ",
@@ -6855,7 +6846,7 @@
                   "name": "label"
                 },
                 "metadata": {
-                  "fieldSource": "enriched"
+                  "fieldSource": "override"
                 }
               },
               {
@@ -7205,307 +7196,9 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "_literal_pattern",
+          "name": "_pattern_no_top_alt",
           "annotations": {
-            "variant": "literal",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "u8"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "i8"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "u16"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "i16"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "u32"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "i32"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "u64"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "i64"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "u128"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "i128"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "isize"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "usize"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "f32"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "f64"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "bool"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "str"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "char"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "identifier",
-          "annotations": {
-            "variant": "identifier",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "scoped_identifier",
-            "annotations": {
-              "variant": "scoped_identifier",
-              "variantOf": "_pattern"
-            }
-          },
-          "named": true,
-          "value": "qualified_identifier"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "generic_pattern",
-          "annotations": {
-            "variant": "generic",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "tuple_pattern",
-          "annotations": {
-            "variant": "tuple",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "tuple_struct_pattern",
-          "annotations": {
-            "variant": "tuple_struct",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "struct_pattern",
-          "annotations": {
-            "variant": "struct",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "default"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "union"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "gen"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "STRING",
-            "value": "raw"
-          },
-          "named": true,
-          "value": "identifier"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "ref_pattern",
-          "annotations": {
-            "variant": "ref",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "slice_pattern",
-          "annotations": {
-            "variant": "slice",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "captured_pattern",
-          "annotations": {
-            "variant": "captured",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "reference_pattern",
-          "annotations": {
-            "variant": "reference",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "remaining_field_pattern",
-          "annotations": {
-            "variant": "remaining_field",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "mut_pattern",
-          "annotations": {
-            "variant": "mut",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "range_pattern",
-          "annotations": {
-            "variant": "range",
+            "variant": "no_top_alt",
             "variantOf": "_pattern"
           }
         },
@@ -7516,35 +7209,6 @@
             "variant": "or",
             "variantOf": "_pattern"
           }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "const_block",
-          "annotations": {
-            "variant": "const_block",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "macro_invocation",
-          "annotations": {
-            "variant": "macro_invocation",
-            "variantOf": "_pattern"
-          }
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_wildcard_pattern",
-            "annotations": {
-              "variant": "wildcard",
-              "variantOf": "_pattern"
-            }
-          },
-          "named": true,
-          "value": "wildcard_pattern"
         }
       ]
     },
@@ -7824,11 +7488,20 @@
             "type": "FIELD",
             "name": "pattern",
             "content": {
-              "type": "SYMBOL",
-              "name": "_pattern"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "identifier"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "captured_pattern"
+                }
+              ]
             },
             "metadata": {
-              "fieldSource": "enriched"
+              "fieldSource": "override"
             }
           }
         ]
@@ -7877,11 +7550,24 @@
           "type": "FIELD",
           "name": "pattern",
           "content": {
-            "type": "SYMBOL",
-            "name": "_pattern"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "captured_pattern"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "mut_pattern"
+              }
+            ]
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         }
       ]
@@ -7909,10 +7595,10 @@
           "name": "pattern",
           "content": {
             "type": "SYMBOL",
-            "name": "_pattern"
+            "name": "_pattern_no_top_alt"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         }
       ]
@@ -7948,10 +7634,10 @@
           "name": "pattern",
           "content": {
             "type": "SYMBOL",
-            "name": "_pattern"
+            "name": "_pattern_without_range"
           },
           "metadata": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         }
       ]
@@ -8230,6 +7916,10 @@
         }
       ]
     },
+    "string_literal_text": {
+      "type": "PATTERN",
+      "value": "[bc]?\""
+    },
     "raw_string_literal": {
       "type": "SEQ",
       "members": [
@@ -8468,6 +8158,21 @@
           ]
         }
       ]
+    },
+    "line_comment_text1": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 2,
+        "content": {
+          "type": "PATTERN",
+          "value": "\\/\\/"
+        }
+      }
+    },
+    "line_comment_text2": {
+      "type": "PATTERN",
+      "value": ".*"
     },
     "_inner_line_doc_comment_marker": {
       "type": "IMMEDIATE_TOKEN",
@@ -9657,7 +9362,7 @@
           "name": "pattern",
           "content": {
             "type": "SYMBOL",
-            "name": "_pattern"
+            "name": "_pattern_no_top_alt"
           }
         },
         {
@@ -10459,28 +10164,26 @@
       "type": "STRING",
       "value": "const"
     },
-    "token_repetition_pattern_text": {
-      "type": "PATTERN",
-      "value": "[^+*?]+"
-    },
-    "string_literal_text": {
-      "type": "PATTERN",
-      "value": "[bc]?\""
-    },
-    "line_comment_text1": {
-      "type": "IMMEDIATE_TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 2,
-        "content": {
-          "type": "PATTERN",
-          "value": "\\/\\/"
+    "_pattern_no_top_alt": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_pattern_without_range",
+          "annotations": {
+            "variant": "without_range",
+            "variantOf": "_pattern_no_top_alt"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "range_pattern",
+          "annotations": {
+            "variant": "range",
+            "variantOf": "_pattern_no_top_alt"
+          }
         }
-      }
-    },
-    "line_comment_text2": {
-      "type": "PATTERN",
-      "value": ".*"
+      ]
     },
     "_token_tree_punctuation": {
       "type": "CHOICE",
@@ -14909,10 +14612,6 @@
         "hoisted": true
       }
     },
-    "_wildcard_pattern": {
-      "type": "STRING",
-      "value": "_"
-    },
     "_attributed_field_declaration": {
       "type": "SEQ",
       "members": [
@@ -15213,6 +14912,342 @@
       "annotations": {
         "hoisted": true
       }
+    },
+    "_pattern_without_range": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_literal_pattern",
+          "annotations": {
+            "variant": "literal",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "u8"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "i8"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "u16"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "i16"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "u32"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "i32"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "u64"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "i64"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "u128"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "i128"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "isize"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "usize"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "f32"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "f64"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "bool"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "str"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "char"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier",
+          "annotations": {
+            "variant": "identifier",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "scoped_identifier",
+            "annotations": {
+              "variant": "scoped_identifier",
+              "variantOf": "_pattern"
+            }
+          },
+          "named": true,
+          "value": "qualified_identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "generic_pattern",
+          "annotations": {
+            "variant": "generic",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tuple_pattern",
+          "annotations": {
+            "variant": "tuple",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tuple_struct_pattern",
+          "annotations": {
+            "variant": "tuple_struct",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "struct_pattern",
+          "annotations": {
+            "variant": "struct",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "default"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "union"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "gen"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "raw"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "ref_pattern",
+          "annotations": {
+            "variant": "ref",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "slice_pattern",
+          "annotations": {
+            "variant": "slice",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "captured_pattern",
+          "annotations": {
+            "variant": "captured",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "reference_pattern",
+          "annotations": {
+            "variant": "reference",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "remaining_field_pattern",
+          "annotations": {
+            "variant": "remaining_field",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mut_pattern",
+          "annotations": {
+            "variant": "mut",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "const_block",
+          "annotations": {
+            "variant": "const_block",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "macro_invocation",
+          "annotations": {
+            "variant": "macro_invocation",
+            "variantOf": "_pattern"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_wildcard_pattern",
+            "annotations": {
+              "variant": "wildcard",
+              "variantOf": "_pattern"
+            }
+          },
+          "named": true,
+          "value": "wildcard_pattern"
+        }
+      ]
+    },
+    "_wildcard_pattern": {
+      "type": "STRING",
+      "value": "_"
     },
     "array_expression_semi": {
       "type": "SEQ",
@@ -15982,8 +16017,12 @@
   ],
   "conflicts": [
     [
-      "_pattern",
-      "_primitive_type"
+      "_attributed_parameter",
+      "_wildcard_pattern"
+    ],
+    [
+      "_primitive_type",
+      "_pattern_without_range"
     ],
     [
       "_type",
@@ -15991,11 +16030,12 @@
     ],
     [
       "_type",
-      "_pattern"
+      "_pattern_without_range"
     ],
     [
-      "_wildcard_pattern",
-      "_attributed_parameter"
+      "_type",
+      "mut_pattern",
+      "_pattern_without_range"
     ],
     [
       "function_modifiers",
@@ -16152,6 +16192,7 @@
     "_layout",
     "comment",
     "_statement",
+    "_pattern_no_top_alt",
     "array_expression",
     "reference_expression",
     "impl_item",
@@ -16170,6 +16211,7 @@
     "macro_definition",
     "range_pattern",
     "struct_item",
+    "_pattern_without_range",
     "_declaration_statement_trait_item",
     "_declaration_statement_impl_item_body"
   ],

@@ -1702,6 +1702,8 @@ literal text of a keyword-shaped rule body (STRING, TOKEN- or prec-wrapped).
  */
 ```
 
+The result also keeps the original's `fixedTokens`, joined with its own, through `absorbIds`, as every rewrite that builds a rule from other rules does.
+
 #### body
 
 ```text
@@ -1724,6 +1726,8 @@ literal text of a keyword-shaped rule body (STRING, TOKEN- or prec-wrapped).
  */
 ```
 
+
+It also joins each absorbed rule's own `fixedTokens` onto the host (`withFixedTokens`), and its own `spelledFields` (`withSpelledFields`). Every rewrite that builds a rule from other rules absorbs them, since their ids must survive it: a collapse or splice through `withAttrsFrom`, choice factoring through `absorbAlignedIds` and `factoredSeqOf`. So it is the one place `fixedTokens` compose, and two aliases of one text that factoring merges keep both kinds they parse as.
 ### `packages/codegen/src/dsl/rule-attrs.ts::withKindFacts`
 
 ```text
@@ -3751,6 +3755,8 @@ non-token body.
  */
 ```
 
+A `PATTERN` is fixed when its language is exactly one string (`util/pattern-pieces.ts::patternLiteral`): go's newline terminator `/\n/` writes `\n`, rust's `/\/\//` writes `//`. The symbol catalog reads a pattern's literal text through this function (`symbol-table.ts::literalRuleValue`), so the two readings are one derivation.
+
 The SEQ join inserts a space only where the lexer needs one: when the last character of the left part and the first of the right are both word characters under `wordCharClass`. A punctuation pair joins tight (`seq('(', ')')` is `()`, not `( )`), a word pair keeps its space (`raw const`), and a `tokenized` context means the parts are one lexeme, so no seam exists at all. The joiner is the same question the render sink answers at write time; there is no fixed joiner string.
 
 `ctx.wordMatcher` is the grammar's Link-pinned word matcher; every caller
@@ -4285,16 +4291,9 @@ The list a lead can split: a head-form separated list (`separatedListBodyInfo`) 
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::armsDifferOnlyByLiteralChoice`
 
-```text
-/**
- * Two choice arms that differ ONLY at literal-choice positions must stay
- * one kind with an enum slot — splitting them would mint a form whose
- * sole difference is a cardinality-1 (determined) enum.
- * `mintStructuredChoiceArm`'s callers decline such arms. Returns true
- * when the arms are structurally identical except for at least one
- * literal-choice position whose texts differ.
- */
-```
+Two choice arms that differ only at a literal-choice position stay one kind with an enum slot: splitting them would mint a form whose sole difference is a determined enum, so the clause hoist (`enrich.ts::applyClauseHoist`) declines to hoist such an arm. True when the arms are structurally identical except for exactly one literal-choice position whose texts differ.
+
+A literal-choice position is a string, a choice of them, or a symbol with no node of its own (hidden or inlined, asked of the `SymbolSource`) whose rule, or enrich's minted keyword rule of that name (`kwRules`), holds one literal (`symbolLiteralOf`). A field edit that names a fixed token turns its string into such a keyword rule, so the arms it tells apart read the same before and after the edit, and the layer stays enrich's fixpoint. A visible rule that holds a literal is a kind of its own and compares by name.
 
 #### body
 
@@ -5141,6 +5140,8 @@ minted group.
  */
 ```
 
+Each arm, through precedence, must be an alias or a symbol that is not a text token, so every arm is one node. It refuses string arms, text-token symbols and nested choices, which `isSupertypeLike` admits (a nested choice when its arms are named aliases): rust's `_primitive_type`, a choice of `u8`, `i8` and the other primitive names, is supertype-like but not a hidden pure union.
+
 ### `packages/codegen/src/dsl/automatic-groups.ts::peelTransparentElementWrappers`
 
 ```text
@@ -5217,6 +5218,8 @@ scope. A body whose elements are all fielded is left alone.
  */
 ```
 
+When the grammar labelled only the repeated elements (java's `provides A with B, C`), the head takes that label and the repeat is left as written, so the parser labels every element and link folds them into one list. The head is then fielded, so a second enrich leaves it alone.
+
 The mint declines when the element is a choice one of whose arms already
 carries a field (`hasFieldedArm`): a uniform `element` field over that
 choice would erase the arm's own label, which routes that arm at read
@@ -5228,7 +5231,7 @@ enum_assignment)`) is the shape this covers.
 
 ### `packages/codegen/src/dsl/enrich.ts::separatedListTail`
 
-The one list-element predicate: whether the member at `i` heads a separated list. That is, the next member (through prec wrappers) is a repeat whose content `separatorOf` reads as `seq(SEP, element)` with no trailing separator, the element has the head's shape (`sameElementShape`), and the head is neither fielded inside nor able to match empty. It returns the repeat, its content and the prec wrappers on each, which `fieldSeparatedListElements` rebuilds. A list's head and its tail elements are one slot, so they are fielded together or not at all. The per-member field passes (`applySymbolToField`, `tryPromoteInRepeatSeq`, `tryPromoteInRepeatMember`, `applyChoiceArmFieldWrap`) leave a member for which this holds to `fieldSeparatedListElements`, which fields the head and every tail element with one name. A pass that fielded the head alone would leave an unfielded tail that list fusion, which compares field names, cannot join to it (go `statements`).
+The one list-element predicate: whether the member at `i` heads a separated list. That is, the next member (through prec wrappers) is a repeat whose content `separatorOf` reads as `seq(SEP, element)` with no trailing separator, the element has the head's shape (`sameElementShape`), and the head is neither fielded inside nor able to match empty. An unfielded head also matches a repeat element the grammar labelled, compared through that label, and `elementField` then holds its name. It returns the repeat, its content and the prec wrappers on each, which `fieldSeparatedListElements` rebuilds. A list's head and its tail elements are one slot, so they are fielded together or not at all. The per-member field passes (`applySymbolToField`, `tryPromoteInRepeatSeq`, `tryPromoteInRepeatMember`, `applyChoiceArmFieldWrap`) leave a member for which this holds to `fieldSeparatedListElements`, which fields the head and every tail element with one name. A pass that fielded the head alone would leave an unfielded tail that list fusion, which compares field names, cannot join to it (go `statements`).
 
 ### `packages/codegen/src/dsl/enrich.ts::SeparatedListTail`
 
@@ -6267,7 +6270,7 @@ The identity of a token body, compared the way tree-sitter compares tokens: the 
 
 Names every inline text token of a non-terminal rule. A text token is an unnamed PATTERN, or a TOKEN / IMMEDIATE_TOKEN whose content (after peeling PREC) is not a STRING: the shapes tree-sitter otherwise extracts as an anonymous auxiliary token (`<rule>_token<n>`), which the reader cannot tell apart from the text around it. Sites with the same body (`tokenBodyKey`) share one minted rule, as tree-sitter shares one auxiliary token among them.
 
-Names come from `ctx.namingRules`, which defaults to `rules` itself. Enrich passes the upstream rules, so a site named after the rule that held it upstream keeps that name after enrich lifts it into a hoisted arm (rust `line_comment_text1`, not the lifted arm's name). A body is named after the first rule in naming order that holds it, with any leading underscores dropped: `<owner>_text`, or `<owner>_text1..n` in site order when that owner holds more than one body. A body enrich produced that has no upstream site is named after its owner in `rules`. Only the names still referenced are minted.
+Names come from `ctx.namingRules`, which defaults to `rules` itself. Enrich passes the upstream rules, so a site named after the rule that held it upstream keeps that name after enrich lifts it into a hoisted arm (rust `line_comment_text1`, not the lifted arm's name). A body is named after the first rule in naming order that holds it, with any leading underscores dropped: `<owner>_text`, or `<owner>_text1..n` in site order when that owner holds more than one body. A body enrich produced that has no upstream site is named after its owner in `rules`. Only the names still referenced are minted. Each minted rule sits right after the rule it is named after, so it keeps the place its inline token had: tree-sitter breaks a same-length tie by rule order, which is how C's `#if` beats `preproc_directive`. Moving a token moves the generated kind ids after it.
 
 The minted rule is one site's body without its site annotations: the first body visited, or the first that holds no empty choice (`annotations.ts::emptyChoicesWithin`) when the first does. Each site becomes a reference to it that keeps the site's annotations (`variantOf` and the like belong to the arm, not to the token) and carries the records of the site's root; when the site is not the one whose body was minted, the reference also carries every empty choice within that body, even when the two spell one key (`tokenBodyKey` reads no record), so the choice is refused in the rule that wrote it for as long as that rule holds the reference. A site whose body was minted keeps its records on their carriers inside the minted rule. `owners` lists the rules that reference each minted name. The walk does not descend into a named ALIAS (the alias already names its content) or into a token (a token is one site). A rule whose root is a terminal is skipped, since it is already a named token. `ctx.symbol` builds the reference in the calling runtime's own shape. A minted name the grammar already uses is an error. Two owners whose names agree once their leading underscores are dropped give their bodies one name: with `selects`, two accepted bodies that differ as `selects` returns them are an error naming both owners, since one minted rule cannot hold both tokens, unless `sameForms` says they split into the same forms, in which case one of them is minted as above; without it, every site of that name references the one body minted.
 
@@ -6344,9 +6347,13 @@ family's display.
 The content under a chain of named aliases.
 ```
 
+### `packages/codegen/src/dsl/rule-transforms.ts::tokenBodyOwners`
+
+Token rules grouped by body (`tokenBodyKey`), in the order given: for each body, the rules that write it. tree-sitter's `extract_tokens` gives a token body several rules share one hidden `<first owner>_token<n>` symbol and makes those rules nonterminals, so the first owner in a list names the auxiliary tokens of every rule in it. The catalog coverage check and `GrammarView.auxTokensOf` both read it.
+
 ### `packages/codegen/src/dsl/builders.ts::collapsedInto`
 
-A wrapper that collapses into its one survivor: a sequence of one member, or a choice whose one non-blank arm became optional. The wrapper's attributes merge onto the survivor by the composition rules every collapse uses: `rule-attrs.ts::withAttrsFrom`'s absent-only transfer for the identity and flag attributes, and the multiplicity lattice for the composing one (`withWrapperMultiplicity`), so a survivor `optional` inside an `array` sequence is `array`. The one collapse for `buildSeq` and simplify's sequence and choice collapses (`compiler/simplify.ts::collapseSingleMemberSeq`, `simplifySeqRule`, `simplifyChoiceRule`).
+A wrapper that collapses into its one survivor: a sequence of one member, or a choice whose one non-blank arm became optional. The wrapper's attributes merge onto the survivor by the composition rules every collapse uses: `rule-attrs.ts::withAttrsFrom`'s absent-only transfer for the identity and flag attributes, and the multiplicity lattice for the composing one (`withWrapperMultiplicity`), so a survivor `optional` inside an `array` sequence is `array`. The wrapper's `fixedTokens` join the survivor's through the same transfer. The one collapse for `buildSeq` and simplify's sequence and choice collapses (`compiler/simplify.ts::collapseSingleMemberSeq`, `simplifySeqRule`, `simplifyChoiceRule`).
 
 ### `packages/codegen/src/dsl/builders.ts::withWrapperMultiplicity`
 
@@ -6394,7 +6401,7 @@ Whether an origin records a rule enrich minted, as opposed to an authored hidden
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isSupertypeLike`
 
-Whether a hidden rule's body is a choice of kinds: symbols, strings and named aliases, through precedence. A member that is itself a choice counts when every one of its arms is a named alias, so the body reads the same before and after the alias-distribution stage splits `alias(choice(...), name)` into a choice of aliases. A nested choice of anything else is not supertype-like.
+Whether a hidden rule's body is a choice of kinds: symbols, strings and named aliases, through precedence. A member that is itself a choice counts when every one of its arms is a named alias, so the body reads the same before and after the alias-distribution stage splits `alias(choice(...), name)` into a choice of aliases. A nested choice of anything else is not supertype-like. It is wider than `isHiddenPureUnionRule`, which admits only arms that are each one node. Beyond those it admits string arms, symbols that are text tokens and nested choices of named aliases, so typescript's `_semicolon`, `_automatic_semicolon` or `;`, is supertype-like but not a hidden pure union. It refuses an alias arm with no name, which `isHiddenPureUnionRule` admits.
 
 ### `packages/codegen/src/dsl/enrich-ctx.ts::EnrichCtx`
 
@@ -6482,14 +6489,7 @@ The catalog row for tree-sitter's builtin ERROR symbol (`ts_builtin_sym_error`),
 
 ### `packages/codegen/src/dsl/symbol-table.ts::literalRuleValue`
 
-```text
-/**
- * The literal text a grammar-JSON rule node stands for, when the node is
- * itself a bare `STRING` or an unnamed `ALIAS` wrapping one — the two rule
- * shapes tree-sitter treats as a literal for aliasing purposes. Returns
- * `undefined` for every other rule shape.
- */
-```
+The literal text a grammar-JSON rule node stands for: a bare `STRING`, an unnamed `ALIAS` wrapping one, or a `PATTERN` without flags whose language is exactly one string, such as go's newline terminator `/\n/`. A pattern's text is `rule-patterns.ts::collectFixedLiteral`'s, the reading every fixed-text consumer shares; the flags test stays here because only grammar JSON carries a pattern's flags. Returns `undefined` for every other rule shape.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::walkGrammarNode`
 
@@ -7570,7 +7570,7 @@ The field name a degenerate arm carries, read through the same unwrapping as `is
 
 ### `packages/codegen/src/dsl/choice-arm-partition.ts::partitionChoiceArms`
 
-Partitions a choice's arms. Each arm is classified in priority order: field-named (degenerate, else structured named), then nested choice or multi-member seq (structured), then single-nonterminal reference (union), then bare literal. A single-member seq classifies as its sole member.
+Partitions a choice's arms. Each arm is classified in priority order: field-named (degenerate, else structured named), then nested choice or multi-member seq (structured), then an arm the stage admits to a union slot (`ArmStage.isUnionArm`: a single nonterminal reference, and at the simplify stage also a visible fixed-text kind), then bare literal. A single-member seq classifies as its sole member.
 
 ### `packages/codegen/src/dsl/choice-arm-partition.ts::unionRoutingGateB`
 
@@ -7647,6 +7647,10 @@ Mints a bare `field(name, ref)` arm of an element choice as its own visible kind
 ### `packages/codegen/src/dsl/choice-arm-partition.ts::ArmStage::isFieldedSlot`
 
 Whether a choice arm is a slot inside a field.
+
+### `packages/codegen/src/dsl/choice-arm-partition.ts::ArmStage::isUnionArm`
+
+Whether an unlabelled arm can join a choice's union slot. At the DSL stage it is `isSlotNode`. At the simplify stage it is also true for a reference to a visible fixed-text kind: a SYMBOL stamped `nonterminal: false` (flatten's stamp for a reference to a literal rule), not stamped hidden, and carrying a stamped kind id. Such a fixed word tells forms apart (C#'s `discard`, `_`, beside `parenthesized_variable_designation`), so the low level carries it as a kind in the slot rather than dropping it to fixed text, where an arm holding it and an arm without it would hold the same slots. A STRING arm, a hidden fixed-text kind and one with no kind id stay literal arms. `isSlotNode` itself is unchanged, so every other reader of a slot node is unaffected.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isNonterminalRuleType`
 
@@ -8761,6 +8765,18 @@ Reads the word matcher an evaluated grammar carries under `ENRICH_WORD_MATCHER_K
 
 The key under which an evaluated grammar carries its word matcher: `'__enrichedWordMatcher__'`.
 
+### `packages/codegen/src/dsl/enrich.ts::isEligibleFieldReferent`
+
+Whether a `repeat` of a lone reference to `name`, in a rule that references it once, gets a field named for the referent: the referent is a declared supertype, or a hidden rule `isHiddenPureUnionRule` accepts, one whose every arm is already a node. It uses that test rather than the wider `isSupertypeLike` because the field holds one node per item, and this path does not promote the referent's literal arms into `_kw_` symbols as `promoteLiteralChoiceArms` does for a repeat's inline choice. `isSupertypeLike` also accepts arms that are token text, such as rust's `_primitive_type` (`u8`, `i8`, …) and typescript's `_semicolon` (`_automatic_semicolon` or `;`), and would admit each of those as a referent whose items are not nodes.
+
+### `packages/codegen/src/dsl/enrich.ts::authoredFieldAt`
+
+The field name an authored `field()` patch gives at exactly this index path, or `undefined` when no patch addresses it.
+
+### `packages/codegen/src/dsl/enrich.ts::oneFieldArmsOf`
+
+The seq arms of a rule's choices that the clause hoist must not mint, by rule key. A choice is one list slot only when every arm, a blank aside, holds one and the same field, whether that field is already on the rule or an authored patch will put it there. An arm holds one field when every position in it, through precedence, repeat, optional, seq and nested choice wrappers, is inside a field, and the only field name anywhere in it is that one. A position with no field, such as fixed text between two fields, disqualifies it because a list would lose that text. A second field nested inside the first disqualifies it because that field would land on the parent. Reading both is what keeps the layer an enrich fixpoint: the check re-runs enrich over the patched rule, with no authored sites. Any other arm in the choice, including an unfielded one or one holding a second field, leaves all of its arms to mint as usual. An arm key that also occurs in a choice that does not qualify is not held.
+
 ### `packages/codegen/src/dsl/layer.ts::LayerConfig::contexts`
 
 The contexts the layer declares (`ContextsConfig`).
@@ -9245,6 +9261,54 @@ Whether every site of the named field, reached through the owner's transparent h
 
 Gives each rule id a new owner.
 
+### `packages/codegen/src/dsl/rule-attrs.ts::factoredSeqOf`
+
+The seq factored out of a choice of seqs: the factored members, holding the arm seqs' ids. When every arm is a copy of one seq (all carry the same id, as `fanOutSeqChoices` leaves them), it is that seq again, with all its attrs. Otherwise it has no id of its own and absorbs each arm's ids, because it stands for the arms' shared parts rather than any one source seq, and it carries the facts the arms share (`sharedSeqFacts`). A factoring checks `armsCanFactor` first, so no arm's fact is lost. Normalize's `factorChoiceBranches` and flatten's `factorChoiceArms` and `factorSharedLiterals` build their seq with it, at either phase.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::sharedSeqFacts`
+
+The facts every seq arm of a factoring shares, or `undefined` when an arm differs on one. A fact is anything on a seq other than its `type`, `members`, `id` and `absorbedIds`, so the comparison needs no list of them: field, multiplicity, separator, annotations, metadata, `inlinedFrom` and the rest. A missing fact counts as a value, so an arm with a field and an arm without one differ. A bare atom arm is compared by its own value of each fact a seq arm holds: rust's `return` arm carries the same `variantOf` as the `return x` arm, so the two agree (`factEqual`).
+
+### `packages/codegen/src/dsl/rule-attrs.ts::armsCanFactor`
+
+Whether factoring these arms keeps every fact they carry. The arms must agree (`sharedSeqFacts`). Arms that each repeat do not factor, because `(a x)* | (a y)*` is not `(a (x|y))*`; copies of one source seq do (`armsAreCopies`), since factoring them restores that seq. Optional arms factor, because `(a x)? | (a y)?` is `(a (x|y))?`. Only the six position attributes (`fieldName`, `multiplicity`, `separator`, `optionalElement`, `tokenized`, `immediate`) compare the arms with the choice, because those are what `withAttrsFrom` moves from the choice to the seq; the choice's other facts stay on the inner choice (`nonPositionFactsOf`). Normalize's `factorChoiceBranches` and flatten's `factorChoiceArms`, `factorSharedLiterals` and `foldPermutationArms` check it before rebuilding. A choice that fails it stays a choice.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::factEqual`
+
+Whether two rules hold the same value of one fact, ignoring rule ids inside it. A separator compares by `separatorFactsEqual`, the canonical comparison of a separator's token and flags. Any other fact compares by its JSON without `id` and `absorbedIds`. A fact missing from both counts as equal.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::armsAreCopies`
+
+Whether these arms are copies of one seq: every arm carries the same rule id, as `fanOutSeqChoices` leaves them. Factoring copies restores the source seq, so `factoredSeqOf` returns that seq with all its facts, and `armsCanFactor` lets repeated copies through.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::nonPositionFactsOf`
+
+A rule's identity and facts without its structure and the six position attributes. This is what a factored inner choice keeps of its source choice, or the `optional` that takes its place when one arm body is left. `inlinedFrom` has to survive here because `buildSlot` names the slot from it. The position attributes go to the seq around it instead (`withAttrsFrom`). At a kind's root the factoring runs through `factoredAtRoot`, which has already taken `hidden` and `annotations` off, so those stay on the root alone.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::factoredAtRoot`
+
+Runs a factoring over a kind's root so each root fact ends up on one node. `hidden` and `annotations` belong to the kind: the factoring runs without them and they go back on whatever replaces the root, so a factored root's inner choice does not read as `hoisted`. `inlinedFrom` stays on what the choice became, the inner choice or the `optional` a one-body factoring leaves, because `fanOutSeqChoices` leaves a nested choice at the root with its own id and `inlinedFrom`, and `buildSlot` names the slot from it. When a node with the root's id and `inlinedFrom` remains below the result, the result does not take a copy. When none does, as when identical arms collapse, the result keeps `inlinedFrom`, so the fact is never lost. A root the factoring leaves unchanged is returned as it was.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::ownRuleIds`
+
+A rule's own id followed by the ids it absorbed (`absorbedIds`): every id that names this rule, without looking into its content. `absorbIds` gives a host the own ids of the rules it replaces, and the render reads them to match a join fact keyed by an id the rule absorbed.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::fixedTokensWithin`
+
+The grammar kinds the fixed tokens in `rule` parse as: its own `fixedTokens`, a literal's `resolvedKindId`, and the same of each member of a sequence or choice. A rule with a field (`fieldName`) gives only its own `fixedTokens`, the kinds carried onto it from stripped siblings: its own text is read through its field, never by kind, so it puts no token into a slot another arm reads by kind. A literal has two ids. Its `resolvedKindId` is the kind it shows as, which is what the edge and layout readers take it for. The kind it parses as goes in `fixedTokens` only when the two differ, as for the literal an anonymous alias lowers to (`compiler/link.ts::resolveRule`). For a plain literal, or one a renderAs lowers, the two ids are the same, so it needs no `fixedTokens`. This is the one reader of the kinds a literal parses as. `compiler/collect-slots.ts::stampArms` matches each slot's stored kind against an arm's.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::withFixedTokens`
+
+`rule` with `kinds` added to its `fixedTokens`, sorted and without repeats, or `rule` itself when it already holds them all. Link puts there the kind a literal parses as when it differs from the kind it shows as (`compiler/link.ts::resolveRule`). Simplify adds the kinds of the literals it strips from a sequence to that sequence (`compiler/simplify.ts::simplifySeqRule`), and `absorbIds` carries each absorbed rule's `fixedTokens` onto the rule that takes its place, so an arm's fixed tokens outlive the stripping and every merge. `fixedTokensWithin` reads them.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::withSpelledFields`
+
+`rule` with `fields` (field name → kind) added to its `spelledFields`, or `rule` itself when it already holds them all. Simplify stamps there the fields of the one-word members it strips from a sequence (`compiler/simplify.ts::simplifySeqRule`), and `absorbIds` carries each absorbed rule's `spelledFields` onto the rule that takes its place, as it does `fixedTokens`, so the field outlives the stripping and every merge. `spelledFieldsWithin` reads them.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::spelledFieldsWithin`
+
+The fields a rule's form spells as one fixed word, by the kind that spells each: its own `spelledFields` and those of each member of a sequence or choice. As in `fixedTokensWithin`, a rule with a field gives only its own: what lies under a field belongs to that slot's content, not to the kind. `compiler/model/node-map.ts::AbstractAssembledCompound` stamps the result on the node as `spelledFields`.
+
 ### `packages/codegen/src/dsl/rule-metadata.ts::aliasStorageOf`
 
 The storage a rule's alias envelope holds.
@@ -9276,6 +9340,14 @@ Whether a rule, under its PREC wrappers, is a PATTERN, a STRING or a token: a ru
 ### `packages/codegen/src/dsl/rule-patterns.ts::unwrapPrecAndOptional`
 
 Strips `PREC*` and optional wrappers down to the node that decides an arm's slot topology.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::symbolLiteralOf`
+
+The literal a symbol's rule holds: enrich's minted keyword rule of that name (`kwRules`) first, else the grammar's rule, read through `resolveRuleLiteral`; null when the body is not a literal. The permutation keys (`permutationAtomKey`) and the literal-split test (`armsDifferOnlyByLiteralChoice`) both read a symbol's literal through it; the split test asks it only of a symbol with no node of its own.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::mintAddsNodeLevel`
+
+Whether minting a kind over a hidden rule would put a new node level in every position the rule appears in: the grammar declares it a supertype, or its body is a dispatch union (`isSupertypeLike`). Such a rule splices away at parse time, and the one tree node there is its arm's. Enrich's arm mint (`enrich.ts::mintStructuredChoiceArm`) and a `variant()` on a bare hidden symbol arm (`transform/transform.ts::resolvePatch`) both decline on it. The declared half is a stamped grammar fact, not a second test of the shape.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::PrecedenceEntry`
 

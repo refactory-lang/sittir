@@ -447,7 +447,7 @@ function judgeOtherKindWitnesses(
 	);
 }
 
-function judgeUnderivedWitnesses(
+function judgeValidSyntaxWitnesses(
 	grammar: string,
 	name: string,
 	cause: 'rejects-valid-syntax' | 'misreads-valid-syntax',
@@ -461,12 +461,11 @@ function judgeUnderivedWitnesses(
 		witnesses,
 		cause === 'rejects-valid-syntax'
 			? 'The witness must be a form the upstream rule does not derive'
-			: 'The witness must be a form the upstream rule does not derive, read by upstream as another rule it names',
+			: 'The witness must name the rule it is read as by upstream, another rule upstream declares',
 		(witness) => {
 			const body = upstream.rules[witness.kind];
 			if (body === undefined) return `upstream declares no rule '${witness.kind}'`;
-			if (derivesForm(upstream, body, witness.form)) return `upstream '${witness.kind}' already derives the witness form`;
-			if (cause === 'rejects-valid-syntax') return undefined;
+			if (cause === 'rejects-valid-syntax') return derivesForm(upstream, body, witness.form) ? `upstream '${witness.kind}' already derives the witness form` : undefined;
 			const { read } = witness as Partial<MisreadWitness>;
 			if (typeof read !== 'string' || read.length === 0) return 'it names no kind upstream reads it as';
 			if (read === witness.kind) return `it names '${read}', the witness kind, as what upstream reads it as`;
@@ -560,7 +559,7 @@ function judgeReauthored(
 		);
 	}
 	if (cause === 'rejects-valid-syntax' || cause === 'misreads-valid-syntax')
-		return judgeUnderivedWitnesses(grammar, name, cause, witnesses, upstream);
+		return judgeValidSyntaxWitnesses(grammar, name, cause, witnesses, upstream);
 	if (cause === 'accepts-invalid-syntax' || cause === 'ruled-narrowing')
 		return judgeNarrowingWitnesses(grammar, name, cause, witnesses, upstream, authored);
 	if (cause === 'accepts-other-kind' || cause === 'semantic-gap')

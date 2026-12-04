@@ -15,15 +15,16 @@ import {
 	SYMBOL,
 	TOKEN,
 } from '../types/rule-types.ts'; // @rule-type-consts
-import type { ChoiceRule, RenderRule, Rule, RuleSeparator, SeqRule } from '../types/rule.ts';
+import type { ChoiceRule, RenderRule, Rule, RuleId, RuleSeparator, SeqRule } from '../types/rule.ts';
 import { fuseHeadRepeatLists } from '../dsl/rule-transforms.ts';
 import { selfReferentialFoldOf, collectFixedLiteral } from '../dsl/rule-patterns.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { attributeBuilder, buildOptional, carryNodeFacts } from '../dsl/builders.ts';
-import { withId, withKindFacts, withAttrsFrom, sharedArmAttrs, absorbIds, absorbAlignedIds, structuralKey } from '../dsl/rule-attrs.ts';
+import { withId, withKindFacts, withAttrsFrom, sharedArmAttrs, absorbIds, absorbAlignedIds, armsCanFactor, factoredSeqOf, nonPositionFactsOf, sharedSeqFacts, structuralKey, factoredAtRoot } from '../dsl/rule-attrs.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import { reservedWordsetsOf, withReservedWordsets } from '../dsl/rule-metadata.ts';
 import { supertypeArmsOf } from '../dsl/symbol-table.ts';
+import { memberRuleId } from './rule-catalog.ts';
 import { LAYOUT_SUPERTYPE } from '../dsl/primitives/spacing.ts';
 
 function applySelfReferentialFold(ownName: string, rule: Rule<'link'>): Rule<'link'> {
@@ -73,7 +74,7 @@ function construct(node: Input): Output {
 		case REPEAT1:
 			return b.repeat1(withSeparator(rebuild(node.content), node.separator));
 		case FIELD:
-			return withKindFacts(b.field(node.name, rebuild(node.content)), node);
+			return b.field(node.name, rebuild(node.content));
 		case ALIAS: {
 			const aliased = b.alias(rebuild(node.content), node.named ? { ...b.symbol(node.value), kindId: node.kindId } : node.value);
 			const reservedWordsets = reservedWordsetsOf(node.metadata);
@@ -105,7 +106,7 @@ function rebuiltLeaf<N extends Input, B extends Output>(node: N, built: B): N & 
 }
 
 function rebuild(node: Input): Output {
-	const built = construct(node);
+	const built = withKindFacts(construct(node), node);
 	return absorbIds(node.id === undefined ? built : withId(built, node.id), built, node);
 }
 
@@ -119,7 +120,15 @@ export function flattenRules(rules: Record<string, Rule<'link'>>, wordMatcher?: 
 		const flat = fuseHeadRepeatLists(flatten(applySelfReferentialFold(name, rule)));
 		result[name] = withKindFacts(flat, rule);
 	}
-	return stampTerminality(factorChoiceArmsToFixpoint(result), wordMatcher);
+	const factored = stampTerminality(factorChoiceArmsToFixpoint(result), wordMatcher);
+	return Object.fromEntries(Object.entries(factored).map(([name, rule]) => [name, withoutSelfVariant([name, rule])]));
+}
+
+function withoutSelfVariant([kind, rule]: readonly [string, RenderRule]): RenderRule {
+	if (rule.type !== SEQ || rule.annotations?.variantOf !== kind) return rule;
+	const { variantOf: _variantOf, definedBy: _definedBy, ...annotations } = rule.annotations;
+	const { annotations: _annotations, ...bare } = rule;
+	return Object.keys(annotations).length === 0 ? bare : { ...bare, annotations };
 }
 
 function stampTerminality(rules: Record<string, RenderRule>, wordMatcher: RegExp | undefined): Record<string, RenderRule> {
@@ -145,8 +154,8 @@ function stampTerminality(rules: Record<string, RenderRule>, wordMatcher: RegExp
 		if (rule.type === CHOICE) {
 			const labels = (field: string): number => rule.members.filter((m) => m.fieldName === field).length;
 			const labelled = (m: RenderRule): boolean => m.type === SYMBOL && m.nonterminal === false && m.fieldName !== undefined && isSingle(m) && labels(m.fieldName) === 1;
-			if (!rule.members.some(labelled)) return rule;
-			return { ...rule, members: rule.members.map((m) => (labelled(m) ? { ...m, nonterminal: true } : m)) };
+			const seated = rule.members.some(labelled) ? { ...rule, members: rule.members.map((m) => (labelled(m) ? { ...m, nonterminal: true } : m)) } : rule;
+			return isSingle(seated) && hasLiteralBesideTextArm(seated) ? { ...seated, literalArmIsText: true } : seated;
 		}
 		return rule;
 	};
@@ -156,6 +165,14 @@ function stampTerminality(rules: Record<string, RenderRule>, wordMatcher: RegExp
 	const out: Record<string, RenderRule> = {};
 	for (const [name, rule] of Object.entries(rules)) out[name] = isLayoutBody(rule) ? rule : stamp(ruleWalker.map(rule, stamp));
 	return out;
+}
+
+function hasLiteralBesideTextArm(rule: ChoiceRule<'normalize'>): boolean {
+	if (rule.fieldName !== undefined || rule.members.length !== 2) return false;
+	const isText = (member: RenderRule): boolean => member.type === STRING && member.nonterminal !== true;
+	const literal = rule.members.find(isText);
+	const arm = rule.members.find((member) => member !== literal);
+	return literal !== undefined && arm?.type === SEQ && arm.members.some(isText) && arm.members.some((member) => member.nonterminal === true);
 }
 
 const ruleWalker = new RuleWalker<RenderRule>();
@@ -171,7 +188,7 @@ function factorChoiceArms(rule: RenderRule): RenderRule {
 		const first = structuralKey(seqArms[0]!.members[i]!);
 		if (seqArms.some((arm) => structuralKey(arm.members[i]!) !== first)) differing.push(i);
 	}
-	if (differing.length !== 1) return rule;
+	if (differing.length !== 1 || !armsCanFactor(rule, seqArms)) return rule;
 	const at = differing[0]!;
 	const variantAt = new Map<string, number>();
 	const variants: RenderRule[] = [];
@@ -186,16 +203,13 @@ function factorChoiceArms(rule: RenderRule): RenderRule {
 		variantAt.set(key, variants.length);
 		variants.push(m);
 	}
-	const shared = sharedArmAttrs({ type: CHOICE, members: variants });
-	const choice: RenderRule = {
-		...b.choice(...variants),
-		...(shared.fieldName !== undefined ? { fieldName: shared.fieldName } : {}),
-		...(shared.multiplicity !== undefined ? { multiplicity: shared.multiplicity } : {})
-	};
+	const whole = seqArms.length === rule.members.length;
+	const seqId = whole || rule.id === undefined ? undefined : memberRuleId(rule.id, seqArms.map((arm) => rule.members.indexOf(arm)));
+	const choice = factoredChoiceOf(variants, whole ? rule : seqId === undefined ? undefined : { id: memberRuleId(seqId, [at]) });
 	const others = seqArms.slice(1);
 	const members = seqArms[0]!.members.map((m, i) => (i === at ? choice : absorbAlignedIds(m, ...others.map((arm) => arm.members[i]!))));
-	const factored = absorbIds({ ...seqArms[0]!, members }, ...others);
-	if (seqArms.length === rule.members.length) return withAttrsFrom(rule, factored);
+	const factored = seqId === undefined ? factoredSeqOf([members, seqArms]) : absorbIds({ type: SEQ, id: seqId, ...sharedSeqFacts(seqArms), members }, ...seqArms);
+	if (whole) return withAttrsFrom(withoutIdentity(rule), factored);
 	let placed = false;
 	const rebuilt: RenderRule[] = [];
 	for (const arm of rule.members) {
@@ -211,7 +225,7 @@ function factorChoiceArms(rule: RenderRule): RenderRule {
 function factorSharedLiterals(rule: RenderRule): RenderRule {
 	if (rule.type !== CHOICE || rule.members.length < 2) return rule;
 	const seqArms = rule.members.filter((arm): arm is SeqRule<'normalize'> => arm.type === SEQ);
-	if (seqArms.length !== rule.members.length) return rule;
+	if (seqArms.length !== rule.members.length || !armsCanFactor(rule, seqArms)) return rule;
 	const isLiteral = (m: RenderRule): boolean => m.type === STRING && m.nonterminal === false;
 	const shortest = Math.min(...seqArms.map((arm) => arm.members.length));
 	const sharedAt = (from: (arm: SeqRule<'normalize'>, offset: number) => RenderRule, offset: number): boolean => {
@@ -225,26 +239,31 @@ function factorSharedLiterals(rule: RenderRule): RenderRule {
 	if (prefix + suffix === 0) return rule;
 	const middle = (arm: SeqRule<'normalize'>): RenderRule => {
 		const members = arm.members.slice(prefix, arm.members.length - suffix);
-		const slots = members.filter((m) => !isLiteral(m));
-		const kept = slots.length > 0 ? slots : members;
-		const dropped = members.filter((m) => !kept.includes(m));
-		return kept.length === 1 ? absorbIds(kept[0]!, ...dropped) : absorbIds({ ...arm, members: kept }, ...dropped);
+		return members.length === 1 ? members[0]! : { type: SEQ, members };
 	};
 	const first = seqArms[0]!;
 	const others = seqArms.slice(1);
-	const variants = seqArms.map(middle);
-	const shared = sharedArmAttrs({ type: CHOICE, members: variants });
-	const inner: RenderRule = {
-		...b.choice(...variants),
-		...(shared.fieldName !== undefined ? { fieldName: shared.fieldName } : {}),
-		...(shared.multiplicity !== undefined ? { multiplicity: shared.multiplicity } : {})
-	};
+	const inner = factoredChoiceOf(seqArms.map(middle), rule);
 	const sharedMembers = (from: (arm: SeqRule<'normalize'>, offset: number) => RenderRule, count: number): RenderRule[] =>
 		Array.from({ length: count }, (_, offset) => absorbAlignedIds(from(first, offset), ...others.map((arm) => from(arm, offset))));
 	const head = sharedMembers((arm, i) => arm.members[i]!, prefix);
 	const tail = sharedMembers((arm, i) => arm.members[arm.members.length - 1 - i]!, suffix).reverse();
-	const members = [...head, inner, ...tail];
-	return withAttrsFrom(rule, absorbIds({ ...first, members }, ...others));
+	return withAttrsFrom(withoutIdentity(rule), factoredSeqOf([[...head, inner, ...tail], seqArms]));
+}
+
+function factoredChoiceOf(variants: RenderRule[], source: { readonly id?: RuleId } | undefined): RenderRule {
+	const shared = sharedArmAttrs({ type: CHOICE, members: variants });
+	return {
+		...b.choice(...variants),
+		...(source === undefined ? {} : nonPositionFactsOf(source)),
+		...(shared.fieldName !== undefined ? { fieldName: shared.fieldName } : {}),
+		...(shared.multiplicity !== undefined ? { multiplicity: shared.multiplicity } : {})
+	};
+}
+
+function withoutIdentity(rule: RenderRule): RenderRule {
+	const { id: _id, absorbedIds: _absorbedIds, ...attrs } = rule;
+	return attrs;
 }
 
 function permutationKey(rule: RenderRule): string {
@@ -256,7 +275,7 @@ function permutationKey(rule: RenderRule): string {
 function foldPermutationArms(rule: RenderRule): RenderRule {
 	if (rule.type !== CHOICE) return rule;
 	const seqArms = rule.members.filter((arm): arm is SeqRule<'normalize'> => arm.type === SEQ);
-	if (seqArms.length < 2 || seqArms.length !== rule.members.length) return rule;
+	if (seqArms.length < 2 || seqArms.length !== rule.members.length || !armsCanFactor(rule, seqArms)) return rule;
 	const len = seqArms[0]!.members.length;
 	if (len < 2 || !seqArms.every((arm) => arm.members.length === len)) return rule;
 	const isSingle = (m: RenderRule): boolean => m.multiplicity === undefined || m.multiplicity === 'single';
@@ -296,10 +315,10 @@ function factorChoiceArmsToFixpoint(rules: Record<string, RenderRule>): Record<s
 			cap: 16,
 			step: () => {
 				const step = (r: RenderRule): RenderRule => foldPermutationArms(factorSharedLiterals(factorChoiceArms(r)));
-				const next = step(ruleWalker.map(current, step));
-				const changed = !(next === current || structuralKey(next) === structuralKey(current));
+				const next = factoredAtRoot(current, (bare) => step(ruleWalker.map(bare, step)));
+				if (next === current) return false;
 				current = next;
-				return changed;
+				return true;
 			}
 		});
 		out[name] = current;

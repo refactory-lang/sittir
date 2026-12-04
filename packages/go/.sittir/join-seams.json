@@ -1,0 +1,42 @@
+{
+	"parser": {
+		"source": "1d592c7a24fb806130d3cea1b6ba32a32067e5fa13434c910b82d1daa09d6ffc",
+		"wasm": "97f18b4b4ddcd571e154279d14eea097a67c1137f31dade0cd5b89053e1bdff1"
+	},
+	"inputs": "2da1234b66a5dcafe4b5e4fae6801d7f0a6ebccdbea9c940b3c47c6eae50275c",
+	"seams": [
+		{"seam":"binary_expression:members.0/members.1","next":"proven"},
+		{"seam":"binary_expression:members.0/members.1/members.5","next":"proven"},
+		{"seam":"binary_expression:members.0/members.2","previous":"proven"},
+		{"seam":"binary_expression:members.1/members.1","next":"proven"},
+		{"seam":"binary_expression:members.1/members.1/members.0","next":"proven"},
+		{"seam":"binary_expression:members.1/members.1/members.1","next":"proven"},
+		{"seam":"binary_expression:members.1/members.2","previous":"proven"},
+		{"seam":"binary_expression:members.2/members.1","next":"proven"},
+		{"seam":"binary_expression:members.2/members.1/members.2","next":"proven"},
+		{"seam":"binary_expression:members.2/members.2","previous":"proven"}
+	],
+	"pairs": [
+		{"pair":"&&","proof":"proven"},
+		{"pair":"&^","proof":"proven"},
+		{"pair":"++","proof":"proven"},
+		{"pair":"--","proof":"proven"},
+		{"pair":"<-","proof":"proven"},
+		{"pair":"<<","proof":"proven"}
+	],
+	"joinsNextKinds": [
+		"&",
+		"+",
+		"-",
+		"<"
+	],
+	"blocked": [],
+	"tight": [
+		{"seam":"interpreted_string_literal:members.1/content","previous":"\"","next":"hi","witness":"corpus","reason":"the space lexes into the next token"},
+		{"seam":"interpreted_string_literal:members.1","previous":"\"","next":"hi","witness":"corpus","reason":"the space lexes into the next token"},
+		{"seam":"interpreted_string_literal:members.2","previous":"hi","next":"\"","witness":"corpus","reason":"the space lexes into the previous token"},
+		{"seam":"raw_string_literal:members.1","previous":"`","next":"json:\"h\"","witness":"corpus","reason":"the space lexes into the next token"},
+		{"seam":"raw_string_literal:members.2","previous":"json:\"h\"","next":"`","witness":"corpus","reason":"the space lexes into the previous token"}
+	],
+	"disagreeing": []
+}

@@ -50,17 +50,7 @@ One `[naming]` line per automatic type-name rename, for the gen log.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::writeGrammarDiagnosticsJson`
 
-```text
-/**
- * Persist a diagnostics array to JSON. Sibling of
- * {@link formatGrammarDiagnostics}/{@link formatCompilerDiagnostics} — those
- * format for stderr, this serializes the same shape for a later task to
- * merge into a unified validation report. Works for either
- * `GrammarDiagnostic` or `CompilerDiagnostic` since both extend the shared
- * `Diagnostic` base (code/severity/message/proposal + scope-specific
- * fields), so no shape adaptation is needed — the array is written as-is.
- */
-```
+Persists a diagnostics array to JSON, as `formatGrammarDiagnostics` and `formatCompilerDiagnostics` format one for stderr. It takes any `Diagnostic` and writes the array as-is, so `gen` can record an emit halt's blocking diagnostics beside the compile records. A later report merges the file into the unified validation report.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::diagnoseContentAliasInjectivity`
 
@@ -450,7 +440,7 @@ and feed the phantom-kind ratchet; they are not grammar diagnostics.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::UNEXPECTABLE_CODES`
 
-The codes no `expectDiagnostics` entry may name: a grammar tree-sitter rejects (`dangling-internal-ref`, `unpredictable-symbol-table`) a config declaration that does not fit the grammar (`groups-config-invalid`, `refine-config-invalid`), a `rules:` or `renderAs:` declaration that contradicts the grammar (`rule-cause-missing`, `rule-cause-mismatch`, `render-only-not-external`, `vocabulary-replaces-upstream`, `vocabulary-serves-unwitnessed`, `vocabulary-serves-unrelated`), a definition of a name enrich mints for the whitespace vocabulary (`whitespace-mint-collision`), and a conflict the grammar authors or the derivation cannot settle (`conflict-authored`, `conflict-unresolvable`, `conflict-resolutions-stale`), dynamic precedence reshaping lost (`conflict-dynamic-precedence-lost`), a receiver claim the lead derivation refuses (`lead-refused`), an `eof()` anywhere but last in the start rule or inside a token (`eof-not-last`, `eof-in-token`), an empty choice, which tree-sitter and sittir read differently (`empty-choice`), and a shape enrich rewrites that reaches the model as written (every code in `dsl/enrich-shapes.ts::ENRICH_SHAPES`). Each is fixed at its cause, never accepted. The debt codes `rule-reauthored-without-cause` and `patch-without-cause` stay floorable.
+The codes no `expectDiagnostics` entry may name: a grammar tree-sitter rejects (`dangling-internal-ref`, `unpredictable-symbol-table`) a config declaration that does not fit the grammar (`groups-config-invalid`, `refine-config-invalid`), a `rules:` or `renderAs:` declaration that contradicts the grammar (`rule-cause-missing`, `rule-cause-mismatch`, `render-only-not-external`, `vocabulary-replaces-upstream`, `vocabulary-serves-unwitnessed`, `vocabulary-serves-unrelated`), a definition of a name enrich mints for the whitespace vocabulary (`whitespace-mint-collision`), and a conflict the grammar authors or the derivation cannot settle (`conflict-authored`, `conflict-unresolvable`, `conflict-resolutions-stale`), dynamic precedence reshaping lost (`conflict-dynamic-precedence-lost`), a receiver claim the lead derivation refuses (`lead-refused`), an `eof()` anywhere but last in the start rule or inside a token (`eof-not-last`, `eof-in-token`), an `expectDiagnostics` entry that matches no raised record (`expect-diagnostics-stale`), a kind with two slots of one storage name (`storagename-collision`, which a `field()` patch names apart; only an explicit `--allow-diagnostic` run keeps the last of them), an empty choice, which tree-sitter and sittir read differently (`empty-choice`), a portable table entry no read or build can apply (every code in `REFUSED_PORTABLE_CODES`), and a shape enrich rewrites that reaches the model as written (every code in `dsl/enrich-shapes.ts::ENRICH_SHAPES`). Each is fixed at its cause, never accepted. The debt codes `rule-reauthored-without-cause` and `patch-without-cause` stay floorable.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::unexpectableExpectEntries`
 
@@ -679,8 +669,17 @@ The `whitespace-mint-collision` message for each collision site: a `visibleExter
 The judgement of one cause of a `reauthored` entry (`diagnoseRuleCauses` judges each on its own): the cause must be a `PROVOKING_CODES` key (grammar files are unchecked, so an unknown cause reaches here and is `rule-cause-mismatch` naming the valid causes), the name must be an upstream rule, some
 `PROVOKING_CODES` code must fire on it upstream, and one of those codes must
 belong to the declared cause. A witnessed cause is judged by its witnesses
-instead: `judgeOtherKindWitnesses`, `judgeRejectedWitnesses` or
-`judgeNarrowingWitnesses`.
+instead: `judgeOtherKindWitnesses`, `judgeValidSyntaxWitnesses` or
+`judgeNarrowingWitnesses`. `judgeValidSyntaxWitnesses` judges the two causes
+about valid syntax: a `'rejects-valid-syntax'` witness's form must be one the
+upstream rule does not derive, and a `'misreads-valid-syntax'` witness must name
+`read`, a rule upstream declares other than `kind`. A misread's form may be one
+upstream derives, as it is when precedence alone picks the other tree, so the
+gate does not judge it. The witness test checks the text against both parsers:
+both parse it without error, and in a pre-order walk of each tree the
+first node that is `kind` or `read` is `read` in upstream's tree and `kind` in
+the grammar's own parser's, and the two overlap in the text, so they are one
+occurrence. Both trees may hold both kinds, nested the other way round.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::NARROWING_JUSTIFICATIONS`
 
@@ -817,7 +816,7 @@ The catalog's anonymous auxiliary tokens: rows that are both `aux` and `terminal
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::MisplacedToken`
 
-A fixed token, the side of a slot it sits on in the rule, and that slot: a token the template writes somewhere else but not beside that slot (`positionedDroppedLiterals`). `undecided` replaces the claim when the check's case budget ran out before it could tell: the budget and the number of slots the template tests.
+A fixed token, the side of a slot it sits on in the rule, and that slot: a token the template writes somewhere else but not beside that slot (`positionedDroppedLiterals`), or a list slot's separator that the rule puts before its first item (`before`) or after its last (`after`) and the slot's list view does not write there. `undecided` replaces the claim when the check's case budget ran out before it could tell: the budget and the number of slots the template tests.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::DroppedTokens`
 
@@ -849,6 +848,14 @@ One blocking record per rule `dsl/eof-placement.ts::eofPlacements` refuses, nami
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::fromMissingParserTables`
 
 The `missing-parser-tables` record: a generated grammar's package has no parser.c to read its id tables from. It names the path and the `gen` command that writes it. It cannot proceed, and `loadPackageIdTables` throws it directly rather than through the gate, so no `--allow-diagnostic` can waive it.
+
+### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::staleExpectEntries`
+
+One blocking `expect-diagnostics-stale` record per `expectDiagnostics` entry (a code and a kind) that no raised record matches, in the authored spelling or the bound one. An entry floors a record only by matching it, so an entry that matches nothing floors nothing today and would hide the diagnostic if it came back. `diagnoseGrammar` runs it once the full record set of a compile is known, after the stage, patch-site and collected records; the code is unexpectable.
+
+### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::REFUSED_PORTABLE_CODES`
+
+The pick diagnostic codes that stop generation: `portable-presence-unflagged` and `portable-preset-stepless`. Each names a table entry that no read or build can apply, so `compiler/generate.ts::generate` raises it as an error with `canProceed: false`; every other pick diagnostic is a warning. `UNEXPECTABLE_CODES` holds them too, so no grammar's `expectDiagnostics` can silence one for good. A one-run `allowDiagnostics` still lets a run through, as for every refused code, and that run's table holds the entry no read or build can apply.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::PROVOKING_CODES::accepts-invalid-syntax`
 

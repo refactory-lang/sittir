@@ -4,6 +4,7 @@ import { absorbAlignedIds, absorbDroppedIds } from '../../dsl/rule-attrs.ts';
 import { attributeBuilder } from '../../dsl/builders.ts';
 import { compileGrammar } from '../compile.ts';
 import { flatten } from '../flatten.ts';
+import { factorChoiceBranches } from '../normalize.ts';
 import { grammarPackage } from '../../grammars.ts';
 import type { AnyRule, Rule, RuleId } from '../../types/rule.ts';
 
@@ -102,6 +103,25 @@ describe('absorbing rule ids', () => {
 	});
 });
 
+describe('composing fixed tokens', () => {
+	it('choice factoring keeps the fixed tokens of every aligned literal, as two aliases of one text leave them', () => {
+		const arm = (field: string, content: string, kind: number): Rule<'link'> =>
+			({
+				type: 'SEQ',
+				members: [
+					{ type: 'FIELD', name: field, content: { type: 'SYMBOL', name: content } },
+					{ type: 'STRING', value: '+', fixedTokens: [kind] }
+				]
+			}) as Rule<'link'>;
+		const factored = factorChoiceBranches({ type: 'CHOICE', members: [arm('left', 'word', 7), arm('right', 'digits', 9)] } as Rule<'link'>) as {
+			type: string;
+			members: { type: string; fixedTokens?: readonly number[] }[];
+		};
+		expect(factored.type).toBe('SEQ');
+		expect(factored.members.find((member) => member.type === 'STRING')?.fixedTokens).toEqual([7, 9]);
+	});
+});
+
 describe('rust rule ids survive normalize', () => {
 	let reached: ReadonlySet<RuleId>;
 
@@ -120,7 +140,9 @@ describe('rust rule ids survive normalize', () => {
 		['a list item under a collapsed field', 'rule:token_tree_paren:members.1/content/content'],
 		['a reference a hidden body is spliced over', 'rule:closure_parameters:members.1/content'],
 		['a spliced body under a collapsed optional', 'rule:let_declaration:members.4/content'],
-		['a choice fanned out over its sequence', 'rule:range_pattern_bounded:members.1']
+		['a choice fanned out over its sequence', 'rule:range_pattern_bounded:members.1'],
+		['a reference a text token is spliced over', 'rule:line_comment_extra_slashes:members.0'],
+		['a reference a hidden terminal is spliced over', 'rule:block_comment_regular:root']
 	])('%s keeps its id (%s)', (_what, id) => {
 		expect(reached.has(id)).toBe(true);
 	});

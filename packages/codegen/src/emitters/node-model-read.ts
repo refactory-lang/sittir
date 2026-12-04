@@ -1,5 +1,5 @@
 import type { FactorySlotMeta } from './factory-map.ts';
-import type { DelimiterFacetRole } from '../compiler/model/node-map.ts';
+import { storageCollapsesMultiplicity, type DelimiterFacetRole } from '../compiler/model/node-map.ts';
 
 export interface WrittenValue {
 	readonly kind?: string;
@@ -16,6 +16,7 @@ export interface WrittenSlot {
 	readonly required?: boolean;
 	readonly multiple?: boolean;
 	readonly nonEmpty?: boolean;
+	readonly storage?: string;
 	readonly registered?: boolean;
 	readonly blank?: boolean;
 	readonly optionDefault?: number | string;
@@ -37,11 +38,15 @@ export function slotKindsOf(slot: WrittenSlot): string[] {
 	return [...kinds];
 }
 
+export function isWrittenListStorage(slot: WrittenSlot): boolean {
+	return slot.multiple === true && (slot.storage === undefined || !storageCollapsesMultiplicity(slot.storage));
+}
+
 export function factorySlotMetaOf(slot: WrittenSlot): FactorySlotMeta {
 	return {
 		propertyName: slot.accessor,
 		required: slot.required === true,
-		multiple: slot.multiple === true,
+		multiple: isWrittenListStorage(slot),
 		nonEmpty: slot.nonEmpty === true,
 		...(slot.registered === undefined ? {} : { registered: slot.registered }),
 		...(slot.blank === undefined ? {} : { blank: slot.blank }),

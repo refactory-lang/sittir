@@ -3775,7 +3775,7 @@
     "type": "relative_import",
     "named": true,
     "fields": {
-      "dots": {
+      "level": {
         "multiple": false,
         "required": true,
         "types": [

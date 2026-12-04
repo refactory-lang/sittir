@@ -80,15 +80,23 @@ describe('keywordPresenceKind', () => {
 			expect(keywordPresenceKind(f, nm)).toBe('boolean');
 		});
 
-		it("repeat1(STRING('async')) degenerate one-literal → 'boolean'", () => {
-			const f = makeField([terminal('async', 'nonEmptyArray')]);
-			expect(keywordPresenceKind(f, makeNodeMap([]))).toBe('boolean');
+	});
+
+	describe('count classification', () => {
+		it("repeat1(STRING('.')) → 'count'", () => {
+			const f = makeField([terminal('.', 'nonEmptyArray')]);
+			expect(keywordPresenceKind(f, makeNodeMap([]))).toBe('count');
 		});
 
-		it("repeat(_kw_async) degenerate one-literal → 'boolean'", () => {
+		it("repeat(STRING(',')) → 'count'", () => {
+			const f = makeField([terminal(',', 'array')]);
+			expect(keywordPresenceKind(f, makeNodeMap([]))).toBe('count');
+		});
+
+		it("repeat(_kw_async) where _kw_async = 'async' → 'count'", () => {
 			const f = makeField([ref('_kw_async', 'array')]);
 			const nm = makeNodeMap([['_kw_async', withGeneratedIdTablesNode((kindEntries) => makeKeyword('_kw_async', 'async', kindEntries))]]);
-			expect(keywordPresenceKind(f, nm)).toBe('boolean');
+			expect(keywordPresenceKind(f, nm)).toBe('count');
 		});
 	});
 
@@ -163,9 +171,9 @@ describe('keywordPresenceValue', () => {
 		expect(keywordPresenceValue(f, nm)).toBe('async');
 	});
 
-	it('returns the single literal for degenerate repeat1(async)', () => {
-		const f = makeField([terminal('async', 'nonEmptyArray')]);
-		expect(keywordPresenceValue(f, makeNodeMap([]))).toBe('async');
+	it('returns the counted keyword for repeat1(STRING(\'.\'))', () => {
+		const f = makeField([terminal('.', 'nonEmptyArray')]);
+		expect(keywordPresenceValue(f, makeNodeMap([]))).toBe('.');
 	});
 
 	it('returns undefined for bitflag fields', () => {

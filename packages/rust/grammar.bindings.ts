@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "fe52b4c9418594f9ffacc362b8de4ecebd60a80f5f156319a51c9a46dff42c8f";
+export const hash = "44b2db7b731a7a9cba1dc59c5a5c437a460ce72100b6c81dcc21d90ce9a0bda3";
 
 export const renames = {
 	source_file: "file",
@@ -122,7 +122,7 @@ export default grammar(
 		edits: {
 			_expression_except_range: { "-16": alias("qualified_identifier") },
 			_path: { "-5": alias("qualified_identifier") },
-			_pattern: { "-20": alias("qualified_identifier") },
+			_pattern_without_range: { "-18": alias("qualified_identifier") },
 			_type: { "-12": alias("qualified_identifier") },
 			abstract_type: { "2/0/1": alias("qualified_identifier") },
 			attributed_element: { "0": field("attributes") },
@@ -171,7 +171,6 @@ export default grammar(
 			unary_expression: { "1": field("argument") },
 			use_as_clause: { "0": field("name"), "2": field("rename") },
 			use_list: { "1/0": field("use_clauses") },
-			use_wildcard: { "0/0": field("use_wildcard_group") },
 			where_clause: { "1/0": field("where_predicates") },
 			where_predicate: { "0/0/2": alias("qualified_identifier") },
 			parameters_elements: { ".": lead("attributed_parameter", "receiver", match("attributed_parameter", [match("self_parameter"), match("parameter", { "name": [match("self")] }, "receiver_parameter_declaration")])) },

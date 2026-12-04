@@ -1662,14 +1662,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'rename'>;
 		};
 		readonly 'clause.import.relative': {
-			readonly dots: V.Read<PythonMap, 'clause.import.relative.prefix'>;
 			readonly name: V.Read<PythonMap, 'identifier.qualified'>;
-			readonly $forms: V.Form<'dots'>;
-		};
-		readonly 'clause.import.relative.prefix': {
-			readonly dots: never;
-			readonly name: never;
-			readonly $forms: V.Form<'$value'>;
+			readonly $forms: V.Form<'level'>;
 		};
 		readonly 'clause.import.wildcard': {
 			readonly $text: PortableTexts['clause.import.wildcard'];
@@ -2659,6 +2653,25 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed
 				| T.Subscript.Parsed
 				| T.UnaryOperator.Parsed;
+			readonly doc:
+				| V.Read<PythonMap, 'literal.string'>
+				| V.Read<PythonMap, 'literal.string.bytes'>
+				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.multiline'>
+				| V.Read<PythonMap, 'literal.string.raw'>
+				| V.Read<PythonMap, 'literal.string.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.unicode'>
+				| T.String.Parsed;
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter.defaulted'>
 				| V.Read<PythonMap, 'declaration.parameter.typed'>
@@ -2950,7 +2963,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'declaration.type_parameter'>
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
 				| V.Read<PythonMap, 'declaration.type_parameter.variadic'>;
-			readonly $forms: V.Form<'parameters', 'doc' | 'name'> | V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'parameters'>;
 		};
 		readonly 'declaration.member.method': {
 			readonly decorators:
@@ -22038,7 +22051,6 @@ export interface PythonMap extends V.GrammarMap {
 		};
 	};
 	readonly inputs: {
-		readonly 'clause.import.relative.prefix': string;
 		readonly 'expression.interpolation.conversion': string;
 		readonly identifier: string;
 		readonly 'literal.boolean.false': false;
@@ -22070,7 +22082,6 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'clause.finally': TSKindId.FinallyClause;
 			readonly 'clause.import.alias': TSKindId.AliasedImport;
 			readonly 'clause.import.relative': TSKindId.RelativeImport;
-			readonly 'clause.import.relative.prefix': TSKindId.ImportPrefix;
 			readonly 'clause.import.wildcard': TSKindId.WildcardImport;
 			readonly 'clause.resource': TSKindId.WithClauseBare | TSKindId.WithClauseParen;
 			readonly 'clause.resource.item': TSKindId.WithItem;
@@ -22282,7 +22293,6 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'clause.finally': never;
 		readonly 'clause.import.alias': never;
 		readonly 'clause.import.relative': never;
-		readonly 'clause.import.relative.prefix': never;
 		readonly 'clause.import.wildcard': never;
 		readonly 'clause.resource': never;
 		readonly 'clause.resource.item': never;
@@ -24569,6 +24579,25 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'pattern.rest': 'rest';
+			};
+			readonly doc: {
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.raw.multiline': 'bytes.raw.multiline';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'literal.string.interpolated.deferred': 'deferred';
+				readonly 'literal.string.interpolated.deferred.multiline': 'deferred.multiline';
+				readonly 'literal.string.interpolated.deferred.raw': 'deferred.raw';
+				readonly 'literal.string.interpolated.deferred.raw.multiline': 'deferred.raw.multiline';
+				readonly 'literal.string.interpolated.multiline': 'interpolated.multiline';
+				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
+				readonly 'literal.string.interpolated.raw.multiline': 'interpolated.raw.multiline';
+				readonly 'literal.string.multiline': 'string.multiline';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
+				readonly 'literal.string.unicode': 'unicode';
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter.defaulted': 'defaulted';
@@ -39214,5 +39243,3 @@ declare module '@sittir/types/vocabulary' {
 		readonly 'python:key_value_pattern': T.KeyValuePattern.Parsed;
 	}
 }
-
-export type PythonMapFits = V.Assert<V.Fits<PythonMap>>;

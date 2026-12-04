@@ -331,3 +331,22 @@ describe('the portable read', () => {
 		expect(() => runtime.build(rest as Read)).toThrow('no typescript form of declaration.variable.pattern builds this structure');
 	});
 });
+
+describe.each(['arena', 'object'] as const)('a receiver seat builds a parameter by the word its form spells, in %s storage', (nodeStorage) => {
+	it("builds `this` from a parameter named this, refuses one with no name, and builds the receiver path with none", async () => {
+		const runtime = await portableRuntime(await createEngine(typescript, { api: 'strict', verifyStructure: 'runtime', nodeStorage }));
+		const source = 'function f(this: T, x: number) {}';
+		const fn = (runtime.read(runtime.engine.parse(`${source}\n`)) as { readonly statements: readonly Read[] }).statements[0]!;
+		const built = (receiver: object): string => String(runtime.engine.render(runtime.build({ ...fn, receiver } as never) as never));
+		expect(built({ $path: 'declaration.parameter', name: 'this', type: 'T' })).toBe(source);
+		expect(() => built({ $path: 'declaration.parameter', type: 'T' })).toThrow();
+		expect(built({ $path: 'declaration.parameter.receiver', type: 'T' })).toBe(source);
+	});
+
+	it('refuses a parameter named this in the parameter list, naming the receiver slot it builds in', async () => {
+		const runtime = await portableRuntime(await createEngine(typescript, { api: 'strict', verifyStructure: 'runtime', nodeStorage }));
+		const fn = (runtime.read(runtime.engine.parse('function f(x: number) {}\n')) as { readonly statements: readonly Read[] }).statements[0]!;
+		const parameters = [...(fn.parameters as readonly Read[]), { $path: 'declaration.parameter', name: 'this', type: 'T' }];
+		expect(() => runtime.build({ ...fn, parameters } as never)).toThrow(`portable build: declaration.parameter's name "this" builds only in its holder's receiver slot`);
+	});
+});

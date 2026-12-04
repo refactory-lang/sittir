@@ -12,6 +12,7 @@ import type {
 	TriviaFlanks,
 	NonEmptyArray,
 	BooleanKeyword as BaseBooleanKeyword,
+	CountedKeyword as BaseCountedKeyword,
 	KindEnum,
 	NodeOfNamespaces,
 	OmitEach,
@@ -234,30 +235,30 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[62, 'yield_keyword'],
 	[63, 'ellipsis'],
 	[64, 'bslash'],
-	[65, 'type_conversion'],
-	[66, 'print_keyword'],
-	[67, 'async_keyword'],
-	[68, 'await_keyword'],
-	[69, 'true'],
-	[70, 'false'],
-	[71, 'none'],
-	[72, 'comment'],
-	[73, 'semi'],
-	[74, 'dash_gt'],
-	[75, 'plus_eq'],
-	[76, 'dash_eq'],
-	[77, 'star_eq'],
-	[78, 'slash_eq'],
-	[79, 'at_eq'],
-	[80, 'slash_slash_eq'],
-	[81, 'percent_eq'],
-	[82, 'star_star_eq'],
-	[83, 'gt_gt_eq'],
-	[84, 'lt_lt_eq'],
-	[85, 'amp_eq'],
-	[86, 'caret_eq'],
-	[87, 'pipe_eq'],
-	[88, 'format_specifier_text'],
+	[65, 'format_specifier_text'],
+	[66, 'type_conversion'],
+	[67, 'print_keyword'],
+	[68, 'async_keyword'],
+	[69, 'await_keyword'],
+	[70, 'true'],
+	[71, 'false'],
+	[72, 'none'],
+	[73, 'comment'],
+	[74, 'semi'],
+	[75, 'dash_gt'],
+	[76, 'plus_eq'],
+	[77, 'dash_eq'],
+	[78, 'star_eq'],
+	[79, 'slash_eq'],
+	[80, 'at_eq'],
+	[81, 'slash_slash_eq'],
+	[82, 'percent_eq'],
+	[83, 'star_star_eq'],
+	[84, 'gt_gt_eq'],
+	[85, 'lt_lt_eq'],
+	[86, 'amp_eq'],
+	[87, 'caret_eq'],
+	[88, 'pipe_eq'],
 	[89, 'underscore'],
 	[90, 'integer_hex_long'],
 	[91, 'integer_hex_plain'],
@@ -603,30 +604,30 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[62, 'yield'],
 	[63, 'ellipsis'],
 	[64, '\\'],
-	[65, 'type_conversion'],
-	[66, 'print'],
-	[67, 'async'],
-	[68, 'await'],
-	[69, 'true'],
-	[70, 'false'],
-	[71, 'none'],
-	[72, 'comment'],
-	[73, ';'],
-	[74, '->'],
-	[75, '+='],
-	[76, '-='],
-	[77, '*='],
-	[78, '/='],
-	[79, '@='],
-	[80, '//='],
-	[81, '%='],
-	[82, '**='],
-	[83, '>>='],
-	[84, '<<='],
-	[85, '&='],
-	[86, '^='],
-	[87, '|='],
-	[88, 'format_specifier_text'],
+	[65, 'format_specifier_text'],
+	[66, 'type_conversion'],
+	[67, 'print'],
+	[68, 'async'],
+	[69, 'await'],
+	[70, 'true'],
+	[71, 'false'],
+	[72, 'none'],
+	[73, 'comment'],
+	[74, ';'],
+	[75, '->'],
+	[76, '+='],
+	[77, '-='],
+	[78, '*='],
+	[79, '/='],
+	[80, '@='],
+	[81, '//='],
+	[82, '%='],
+	[83, '**='],
+	[84, '>>='],
+	[85, '<<='],
+	[86, '&='],
+	[87, '^='],
+	[88, '|='],
 	[89, '_'],
 	[90, 'integer_hex_long'],
 	[91, 'integer_hex_plain'],
@@ -1039,6 +1040,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Ellipsis;
 		case 'bslash':
 			return TSKindId.Bslash;
+		case 'format_specifier_text':
+			return TSKindId.FormatSpecifierText;
 		case 'type_conversion':
 			return TSKindId.TypeConversion;
 		case 'print_keyword':
@@ -1085,8 +1088,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.CaretEq;
 		case 'pipe_eq':
 			return TSKindId.PipeEq;
-		case 'format_specifier_text':
-			return TSKindId.FormatSpecifierText;
 		case 'underscore':
 			return TSKindId.Underscore;
 		case 'integer_hex_long':
@@ -2160,19 +2161,34 @@ export interface ImportStatement {
 	readonly names: () => NonEmptyArray<DottedName | AliasedImport>;
 }
 
+export interface ImportPrefix {
+	readonly $type: TSKindId.ImportPrefix;
+	readonly _dot: number;
+	readonly __slotNames__?: {
+		readonly _dot: 'dots';
+	};
+	readonly __inputHints__?: {
+		readonly dot: BaseCountedKeyword<'.'>;
+	};
+	readonly __slotHints__?: {
+		readonly dots: SlotHint<NonNullable<T.ImportPrefix.Config>['dots']>;
+	};
+	readonly dots: () => number;
+}
+
 export interface RelativeImport {
 	readonly $type: TSKindId.RelativeImport;
-	readonly _dots: ImportPrefix;
+	readonly _level: ImportPrefix;
 	readonly _name?: DottedName;
 	readonly __slotNames__?: {
-		readonly _dots: 'dots';
+		readonly _level: 'level';
 		readonly _name: 'name';
 	};
 	readonly __slotHints__?: {
-		readonly dots: SlotHint<T.ImportPrefix>;
+		readonly level: SlotHint<T.ImportPrefix>;
 		readonly name: SlotHint<T.DottedName, true>;
 	};
-	readonly dots: () => ImportPrefix;
+	readonly level: () => ImportPrefix;
 	readonly name: () => DottedName | undefined;
 }
 
@@ -6491,13 +6507,13 @@ export interface MethodDeclaration {
 }
 
 // Leaf node types
-export type ImportPrefix = Terminal<TSKindId.ImportPrefix, string>;
 export type WildcardImport = TSKindId.WildcardImport;
 export type PassStatement = TSKindId.PassStatement;
 export type BreakStatement = TSKindId.BreakStatement;
 export type ContinueStatement = TSKindId.ContinueStatement;
 export type Ellipsis = TSKindId.Ellipsis;
 export type NotEscapeSequence = TSKindId.NotEscapeSequence;
+export type FormatSpecifierText = Terminal<TSKindId.FormatSpecifierText, string>;
 export type TypeConversion = Terminal<TSKindId.TypeConversion, string>;
 export type Identifier = Terminal<TSKindId.Identifier, string>;
 export type True = TSKindId.True;
@@ -6505,7 +6521,6 @@ export type False = TSKindId.False;
 export type None = TSKindId.None;
 export type PositionalSeparator = TSKindId.PositionalSeparator;
 export type KeywordSeparator = TSKindId.KeywordSeparator;
-export type FormatSpecifierText = Terminal<TSKindId.FormatSpecifierText, string>;
 export type WildcardPattern = TSKindId.WildcardPattern;
 export type IntegerDecimalImaginary = Terminal<TSKindId.IntegerDecimalImaginary, string>;
 export type IntegerDecimalPlain = Terminal<TSKindId.IntegerDecimalPlain, string>;
@@ -8298,8 +8313,6 @@ export namespace String {
 export namespace Interpolation {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
 			readonly debug?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 			readonly lbrace?: { readonly after?: WhitespaceKindId };
 			readonly rbrace?: { readonly before?: WhitespaceKindId };
@@ -8309,7 +8322,7 @@ export namespace Interpolation {
 
 export namespace FormatSpecifier {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+		readonly __optionsHint__?: { readonly before?: WhitespaceKindId };
 	}
 }
 
@@ -9193,6 +9206,20 @@ export interface ImportStatementNs extends NodeNs<
 > {
 	readonly BuildArgs: ImportStatement.BuildArgs;
 	readonly LooseArgs: ImportStatement.LooseArgs;
+}
+export interface ImportPrefixNs extends NodeNs<
+	ImportPrefix,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	ImportPrefix.Bound,
+	never,
+	TSKindId.ImportPrefix,
+	ImportPrefix.Parsed,
+	never
+> {
+	readonly BuildArgs: ImportPrefix.BuildArgs;
+	readonly LooseArgs: ImportPrefix.LooseArgs;
 }
 export interface RelativeImportNs extends NodeNs<
 	RelativeImport,
@@ -11714,7 +11741,12 @@ export interface TabNs extends LayoutNs<TSKindId.Tab, TSKindId.Tab> {}
 export interface NewlineNs extends LayoutNs<TSKindId.Newline, TSKindId.Newline> {}
 export interface BlanklineNs extends LayoutNs<TSKindId.Blankline, TSKindId.Blankline> {}
 export interface DoubleBlanklineNs extends LayoutNs<TSKindId.DoubleBlankline, TSKindId.DoubleBlankline> {}
-export interface ImportPrefixNs extends LeafNs<ImportPrefix, string, ImportPrefix.Bound, TSKindId.ImportPrefix> {}
+export interface FormatSpecifierTextNs extends LeafNs<
+	FormatSpecifierText,
+	string,
+	FormatSpecifierText.Bound,
+	TSKindId.FormatSpecifierText
+> {}
 export interface TypeConversionNs extends LeafNs<
 	TypeConversion,
 	string,
@@ -11722,12 +11754,6 @@ export interface TypeConversionNs extends LeafNs<
 	TSKindId.TypeConversion
 > {}
 export interface IdentifierNs extends LeafNs<Identifier, string, Identifier.Bound, TSKindId.Identifier> {}
-export interface FormatSpecifierTextNs extends LeafNs<
-	FormatSpecifierText,
-	string,
-	FormatSpecifierText.Bound,
-	TSKindId.FormatSpecifierText
-> {}
 export interface IntegerDecimalImaginaryNs extends LeafNs<
 	IntegerDecimalImaginary,
 	string,
@@ -11763,6 +11789,7 @@ export interface NamespaceMap {
 	[TSKindId.Module]: ModuleNs;
 	[TSKindId.SimpleStatements]: SimpleStatementsNs;
 	[TSKindId.ImportStatement]: ImportStatementNs;
+	[TSKindId.ImportPrefix]: ImportPrefixNs;
 	[TSKindId.RelativeImport]: RelativeImportNs;
 	[TSKindId.FutureImportStatement]: FutureImportStatementNs;
 	[TSKindId.ImportFromStatement]: ImportFromStatementNs;
@@ -11961,10 +11988,9 @@ export interface NamespaceMap {
 	[TSKindId.Newline]: NewlineNs;
 	[TSKindId.Blankline]: BlanklineNs;
 	[TSKindId.DoubleBlankline]: DoubleBlanklineNs;
-	[TSKindId.ImportPrefix]: ImportPrefixNs;
+	[TSKindId.FormatSpecifierText]: FormatSpecifierTextNs;
 	[TSKindId.TypeConversion]: TypeConversionNs;
 	[TSKindId.Identifier]: IdentifierNs;
-	[TSKindId.FormatSpecifierText]: FormatSpecifierTextNs;
 	[TSKindId.IntegerDecimalImaginary]: IntegerDecimalImaginaryNs;
 	[TSKindId.IntegerDecimalPlain]: IntegerDecimalPlainNs;
 	[TSKindId.LineContinuationNewline]: LineContinuationNewlineNs;
@@ -11976,6 +12002,7 @@ export interface BoundByKindId {
 	[TSKindId.Module]: Module.Bound;
 	[TSKindId.SimpleStatements]: SimpleStatements.Bound;
 	[TSKindId.ImportStatement]: ImportStatement.Bound;
+	[TSKindId.ImportPrefix]: ImportPrefix.Bound;
 	[TSKindId.RelativeImport]: RelativeImport.Bound;
 	[TSKindId.FutureImportStatement]: FutureImportStatement.Bound;
 	[TSKindId.ImportFromStatement]: ImportFromStatement.Bound;
@@ -12154,10 +12181,9 @@ export interface BoundByKindId {
 	[TSKindId.AsPatternTarget]: AsPatternTarget.Bound;
 	[TSKindId.FormatExpression]: FormatExpression.Bound;
 	[TSKindId.MethodDeclaration]: MethodDeclaration.Bound;
-	[TSKindId.ImportPrefix]: ImportPrefix.Bound;
+	[TSKindId.FormatSpecifierText]: FormatSpecifierText.Bound;
 	[TSKindId.TypeConversion]: TypeConversion.Bound;
 	[TSKindId.Identifier]: Identifier.Bound;
-	[TSKindId.FormatSpecifierText]: FormatSpecifierText.Bound;
 	[TSKindId.IntegerDecimalImaginary]: IntegerDecimalImaginary.Bound;
 	[TSKindId.IntegerDecimalPlain]: IntegerDecimalPlain.Bound;
 	[TSKindId.LineContinuationNewline]: LineContinuationNewline.Bound;
@@ -12169,6 +12195,7 @@ export interface ParsedByKindId {
 	[TSKindId.Module]: Module.Parsed;
 	[TSKindId.SimpleStatements]: SimpleStatements.Parsed;
 	[TSKindId.ImportStatement]: ImportStatement.Parsed;
+	[TSKindId.ImportPrefix]: ImportPrefix.Parsed;
 	[TSKindId.RelativeImport]: RelativeImport.Parsed;
 	[TSKindId.FutureImportStatement]: FutureImportStatement.Parsed;
 	[TSKindId.ImportFromStatement]: ImportFromStatement.Parsed;
@@ -12347,10 +12374,9 @@ export interface ParsedByKindId {
 	[TSKindId.AsPatternTarget]: AsPatternTarget.Parsed;
 	[TSKindId.FormatExpression]: FormatExpression.Parsed;
 	[TSKindId.MethodDeclaration]: MethodDeclaration.Parsed;
-	[TSKindId.ImportPrefix]: ImportPrefix.Parsed;
+	[TSKindId.FormatSpecifierText]: FormatSpecifierText.Parsed;
 	[TSKindId.TypeConversion]: TypeConversion.Parsed;
 	[TSKindId.Identifier]: Identifier.Parsed;
-	[TSKindId.FormatSpecifierText]: FormatSpecifierText.Parsed;
 	[TSKindId.IntegerDecimalImaginary]: IntegerDecimalImaginary.Parsed;
 	[TSKindId.IntegerDecimalPlain]: IntegerDecimalPlain.Parsed;
 	[TSKindId.LineContinuationNewline]: LineContinuationNewline.Parsed;
@@ -12473,6 +12499,7 @@ export interface TypeKeyOf {
 	[TSKindId.Module]: 'module';
 	[TSKindId.SimpleStatements]: 'simpleStatements';
 	[TSKindId.ImportStatement]: 'importStatement';
+	[TSKindId.ImportPrefix]: 'importPrefix';
 	[TSKindId.RelativeImport]: 'relativeImport';
 	[TSKindId.FutureImportStatement]: 'futureImportStatement';
 	[TSKindId.ImportFromStatement]: 'importFromStatement';
@@ -12671,10 +12698,9 @@ export interface TypeKeyOf {
 	[TSKindId.Newline]: 'newline';
 	[TSKindId.Blankline]: 'blankline';
 	[TSKindId.DoubleBlankline]: 'doubleBlankline';
-	[TSKindId.ImportPrefix]: 'importPrefix';
+	[TSKindId.FormatSpecifierText]: 'formatSpecifierText';
 	[TSKindId.TypeConversion]: 'typeConversion';
 	[TSKindId.Identifier]: 'identifier';
-	[TSKindId.FormatSpecifierText]: 'formatSpecifierText';
 	[TSKindId.IntegerDecimalImaginary]: 'integerDecimalImaginary';
 	[TSKindId.IntegerDecimalPlain]: 'integerDecimalPlain';
 	[TSKindId.LineContinuationNewline]: 'lineContinuationNewline';
@@ -12764,6 +12790,30 @@ export namespace ImportStatement {
 	export type BuildArgs = [value: Admit<T.Names>] | T.Names.BuildArgs;
 	export type LooseArgs = [value: T.ImportStatement.Loose] | T.Names.LooseArgs;
 	export type Kind = TSKindId.ImportStatement;
+}
+export namespace ImportPrefix {
+	export type Config = ConfigFor<TSKindId.ImportPrefix>;
+	export interface Bound extends BoundOf<T.ImportPrefix, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ImportPrefix['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.ImportPrefix, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ImportPrefix['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.ImportPrefix['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.ImportPrefix>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ImportPrefix>;
+	export type BuildArgs = [config: ConfigOf<T.ImportPrefix>];
+	export type LooseArgs = [config: T.ImportPrefix.Loose];
+	export type Kind = TSKindId.ImportPrefix;
 }
 export namespace RelativeImport {
 	export type Config = ConfigFor<TSKindId.RelativeImport>;
@@ -14624,9 +14674,11 @@ export namespace ComparisonOperator {
 			| (OmitEach<NonNullable<ConfigOf<T.ComparisonOperator>>, 'comparators'> & {
 					comparators: ReadonlyArray<
 						| T.ComparisonOperatorComparator.BuildArgs[0]
-						| (NonNullable<ConfigOf<T.ComparisonOperator>> extends { readonly comparators?: infer E }
-								? E extends readonly (infer I)[]
-									? I
+						| (NonNullable<ConfigOf<T.ComparisonOperator>> extends infer Q
+								? Q extends { readonly comparators?: infer E }
+									? E extends readonly (infer I)[]
+										? I
+										: never
 									: never
 								: never)
 					>;
@@ -14638,9 +14690,11 @@ export namespace ComparisonOperator {
 			| (OmitEach<NonNullable<T.ComparisonOperator.Loose>, 'comparators'> & {
 					comparators: ReadonlyArray<
 						| T.ComparisonOperatorComparator.LooseArgs[0]
-						| (NonNullable<T.ComparisonOperator.Loose> extends { readonly comparators?: infer E }
-								? E extends readonly (infer I)[]
-									? I
+						| (NonNullable<T.ComparisonOperator.Loose> extends infer Q
+								? Q extends { readonly comparators?: infer E }
+									? E extends readonly (infer I)[]
+										? I
+										: never
 									: never
 								: never)
 					>;
@@ -18543,21 +18597,21 @@ export namespace DoubleBlankline {
 	export type LooseArgs = DoubleBlanklineNs['LooseArgs'];
 	export type Kind = TSKindId.DoubleBlankline;
 }
-export namespace ImportPrefix {
-	export type Config = ImportPrefixNs['Config'];
+export namespace FormatSpecifierText {
+	export type Config = FormatSpecifierTextNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
-		readonly $type: TSKindId.ImportPrefix;
+		readonly $type: TSKindId.FormatSpecifierText;
 		$text(): string;
 	}
 	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: TSKindId.ImportPrefix;
+		readonly $type: TSKindId.FormatSpecifierText;
 		$text(): string;
 	}
-	export type Loose = ImportPrefixNs['Loose'];
-	export type LooseConfig = ImportPrefixNs['LooseConfig'];
-	export type BuildArgs = ImportPrefixNs['BuildArgs'];
-	export type LooseArgs = ImportPrefixNs['LooseArgs'];
-	export type Kind = TSKindId.ImportPrefix;
+	export type Loose = FormatSpecifierTextNs['Loose'];
+	export type LooseConfig = FormatSpecifierTextNs['LooseConfig'];
+	export type BuildArgs = FormatSpecifierTextNs['BuildArgs'];
+	export type LooseArgs = FormatSpecifierTextNs['LooseArgs'];
+	export type Kind = TSKindId.FormatSpecifierText;
 }
 export namespace TypeConversion {
 	export type Config = TypeConversionNs['Config'];
@@ -18590,22 +18644,6 @@ export namespace Identifier {
 	export type BuildArgs = IdentifierNs['BuildArgs'];
 	export type LooseArgs = IdentifierNs['LooseArgs'];
 	export type Kind = TSKindId.Identifier;
-}
-export namespace FormatSpecifierText {
-	export type Config = FormatSpecifierTextNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
-		readonly $type: TSKindId.FormatSpecifierText;
-		$text(): string;
-	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: TSKindId.FormatSpecifierText;
-		$text(): string;
-	}
-	export type Loose = FormatSpecifierTextNs['Loose'];
-	export type LooseConfig = FormatSpecifierTextNs['LooseConfig'];
-	export type BuildArgs = FormatSpecifierTextNs['BuildArgs'];
-	export type LooseArgs = FormatSpecifierTextNs['LooseArgs'];
-	export type Kind = TSKindId.FormatSpecifierText;
 }
 export namespace IntegerDecimalImaginary {
 	export type Config = IntegerDecimalImaginaryNs['Config'];

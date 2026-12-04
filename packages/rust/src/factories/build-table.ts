@@ -2,7 +2,7 @@
 import * as F from './raw.js';
 import * as K from './combinators.js';
 import { delegate } from '@sittir/common/utils';
-import type { ArgsOf, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
+import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { TSKindId } from '../types.js';
 import type * as LooseTable from './loose.js';
 import type * as StrictTable from './strict.js';
@@ -72,12 +72,13 @@ export interface Routes<Table extends AnyTable> {
 	readonly rawStringLiteral: Table['rawStringLiteral$seated'];
 	readonly attributeInput: Table['attributeInput$seated'];
 	readonly attribute$input: <
-		const V extends OmitEach<ArgsOf<Table['buildAttribute']>[0], 'input'> & ArgsOf<Routes<Table>['attributeInput']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildAttribute']>[0], 'input'> &
+			ConfigObject<ArgsOf<Routes<Table>['attributeInput']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildAttribute']>[0], 'input'> & ArgsOf<Routes<Table>['attributeInput']>[0]
+				OmitEach<ArgsOf<Table['buildAttribute']>[0], 'input'> & ConfigObject<ArgsOf<Routes<Table>['attributeInput']>[0]>
 			>,
 		options?: OptionsArg<Table['buildAttribute']>
 	) => ReturnType<Table['buildAttribute']>;
@@ -929,9 +930,9 @@ export interface Ir<Table extends AnyTable> {
 	readonly escapeSequenceUnicodeFixed: typeof F.buildEscapeSequenceUnicodeFixed;
 	readonly escapeSequenceUnicodeBraced: typeof F.buildEscapeSequenceUnicodeBraced;
 	readonly escapeSequenceHex: typeof F.buildEscapeSequenceHex;
-	readonly identifier: typeof F.buildIdentifier;
 	readonly tokenRepetitionPatternText: typeof F.buildTokenRepetitionPatternText;
 	readonly stringOpen: typeof F.buildStringOpen;
+	readonly identifier: typeof F.buildIdentifier;
 	readonly lineCommentExtraSlashes: typeof F.buildLineCommentExtraSlashes;
 	readonly lineCommentRegular: typeof F.buildLineCommentRegular;
 	readonly blockCommentRegular: typeof F.buildBlockCommentRegular;
@@ -1022,25 +1023,7 @@ export interface Ir<Table extends AnyTable> {
 		readonly constBlock: Table['buildConstBlock'];
 		readonly range: Routes<Table>['rangeExpression'];
 	};
-	readonly pattern: {
-		readonly identifier: typeof F.buildIdentifier;
-		readonly scopedIdentifier: Table['buildScopedIdentifier'];
-		readonly generic: Table['buildGenericPattern'];
-		readonly tuple: Table['buildTuplePattern'];
-		readonly tupleStruct: Routes<Table>['tupleStructPattern'];
-		readonly struct: Routes<Table>['structPattern'];
-		readonly ref: Table['buildRefPattern'];
-		readonly slice: Table['buildSlicePattern'];
-		readonly captured: Table['buildCapturedPattern'];
-		readonly reference: Table['buildReferencePattern'];
-		readonly remainingField: typeof F.buildRemainingFieldPattern;
-		readonly mut: Table['buildMutPattern'];
-		readonly range: Routes<Table>['rangePattern'];
-		readonly or: Routes<Table>['orPattern'];
-		readonly constBlock: Table['buildConstBlock'];
-		readonly macroInvocation: Table['buildMacroInvocation'];
-		readonly wildcard: typeof F.buildWildcardPattern;
-	};
+	readonly pattern: { readonly or: Routes<Table>['orPattern'] };
 	readonly literal: {
 		readonly string: Table['buildStringLiteral'];
 		readonly rawString: Routes<Table>['rawStringLiteral'];
@@ -1055,6 +1038,24 @@ export interface Ir<Table extends AnyTable> {
 		readonly integer: Routes<Table>['integerLiteral'];
 		readonly float: typeof F.buildFloatLiteral;
 		readonly negative: Table['buildNegativeLiteral'];
+	};
+	readonly patternNoTopAlt: { readonly range: Routes<Table>['rangePattern'] };
+	readonly patternWithoutRange: {
+		readonly identifier: typeof F.buildIdentifier;
+		readonly scopedIdentifier: Table['buildScopedIdentifier'];
+		readonly generic: Table['buildGenericPattern'];
+		readonly tuple: Table['buildTuplePattern'];
+		readonly tupleStruct: Routes<Table>['tupleStructPattern'];
+		readonly struct: Routes<Table>['structPattern'];
+		readonly ref: Table['buildRefPattern'];
+		readonly slice: Table['buildSlicePattern'];
+		readonly captured: Table['buildCapturedPattern'];
+		readonly reference: Table['buildReferencePattern'];
+		readonly remainingField: typeof F.buildRemainingFieldPattern;
+		readonly mut: Table['buildMutPattern'];
+		readonly constBlock: Table['buildConstBlock'];
+		readonly macroInvocation: Table['buildMacroInvocation'];
+		readonly wildcard: typeof F.buildWildcardPattern;
 	};
 	readonly layout: {
 		readonly tight: typeof F.buildTight;
@@ -1938,9 +1939,9 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		escapeSequenceUnicodeFixed: F.buildEscapeSequenceUnicodeFixed,
 		escapeSequenceUnicodeBraced: F.buildEscapeSequenceUnicodeBraced,
 		escapeSequenceHex: F.buildEscapeSequenceHex,
-		identifier: F.buildIdentifier,
 		tokenRepetitionPatternText: F.buildTokenRepetitionPatternText,
 		stringOpen: F.buildStringOpen,
+		identifier: F.buildIdentifier,
 		lineCommentExtraSlashes: F.buildLineCommentExtraSlashes,
 		lineCommentRegular: F.buildLineCommentRegular,
 		blockCommentRegular: F.buildBlockCommentRegular,
@@ -2031,25 +2032,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			constBlock: $at('buildConstBlock'),
 			range: rangeExpression
 		} as const),
-		pattern: Object.freeze({
-			identifier: F.buildIdentifier,
-			scopedIdentifier: $at('buildScopedIdentifier'),
-			generic: $at('buildGenericPattern'),
-			tuple: $at('buildTuplePattern'),
-			tupleStruct: tupleStructPattern,
-			struct: structPattern,
-			ref: $at('buildRefPattern'),
-			slice: $at('buildSlicePattern'),
-			captured: $at('buildCapturedPattern'),
-			reference: $at('buildReferencePattern'),
-			remainingField: F.buildRemainingFieldPattern,
-			mut: $at('buildMutPattern'),
-			range: rangePattern,
-			or: orPattern,
-			constBlock: $at('buildConstBlock'),
-			macroInvocation: $at('buildMacroInvocation'),
-			wildcard: F.buildWildcardPattern
-		} as const),
+		pattern: Object.freeze({ or: orPattern } as const),
 		literal: Object.freeze({
 			string: $at('buildStringLiteral'),
 			rawString: rawStringLiteral,
@@ -2064,6 +2047,24 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			integer: integerLiteral,
 			float: F.buildFloatLiteral,
 			negative: $at('buildNegativeLiteral')
+		} as const),
+		patternNoTopAlt: Object.freeze({ range: rangePattern } as const),
+		patternWithoutRange: Object.freeze({
+			identifier: F.buildIdentifier,
+			scopedIdentifier: $at('buildScopedIdentifier'),
+			generic: $at('buildGenericPattern'),
+			tuple: $at('buildTuplePattern'),
+			tupleStruct: tupleStructPattern,
+			struct: structPattern,
+			ref: $at('buildRefPattern'),
+			slice: $at('buildSlicePattern'),
+			captured: $at('buildCapturedPattern'),
+			reference: $at('buildReferencePattern'),
+			remainingField: F.buildRemainingFieldPattern,
+			mut: $at('buildMutPattern'),
+			constBlock: $at('buildConstBlock'),
+			macroInvocation: $at('buildMacroInvocation'),
+			wildcard: F.buildWildcardPattern
 		} as const),
 		layout: Object.freeze({
 			tight: F.buildTight,

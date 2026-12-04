@@ -703,7 +703,7 @@ One gated compile for the preflight, with the generated top layer's fixpoint che
 
 ### `packages/codegen/src/run-codegen.ts::writePortableTyped`
 
-Writes the typed portable module and its tsconfig into a `.sittir` directory. When the source is undefined it removes both files instead.
+Writes the typed portable module and its tsconfig into a `.sittir` directory, the grammar map into the package's `src`, and the map's fit assertion to `PORTABLE_FITS_TEST`. When the source is undefined it removes all four files instead.
 
 ### `packages/codegen/src/run-codegen.ts::portableBuildTypeDiagnostics`
 
@@ -859,3 +859,73 @@ The name of a grammar's node union, `<Prefix>Node` (`RustNode`, `TypescriptNode`
 ### `packages/codegen/src/grammars.ts::PORTABLE_TABLE_FILE`
 
 Where a grammar package keeps its portable build table, beside the generated build module: `portable/table.ts`. The build hook's loader, the tools' delimiter spellings and the grammar-internals module list read the table there.
+
+### `packages/codegen/src/grammars.ts::parserNameOf`
+
+The name tree-sitter generates a grammar's parser under, which names its C entry point and can differ from the package name. It is the `name` in the package's generated `grammar.json`. Before one exists it is the `name` in the upstream `grammar.json` at the path of the package's `tree-sitter.json` entry, because that config can spell the name differently (C#'s says `c-sharp`, its grammar `c_sharp`). An upstream with no `grammar.json` gives the entry's name, and a package with no upstream config gives the package name. A name pinned only by the wire layer is not visible until the first generate.
+
+### `packages/codegen/src/grammars.ts::grammarNameAt`
+
+The `name` of the `grammar.json` at a path.
+
+### `packages/codegen/src/grammars.ts::upstreamDirOf`
+
+The real directory of the upstream package a grammar package depends on, found by walking `node_modules` up from the package. It does not use `require.resolve`, because that also searches `NODE_PATH`, and pnpm's bin shims put every hoisted package there, so a package with no upstream dependency would read another grammar's.
+
+### `packages/codegen/src/grammars.ts::GRAMMAR_SHAPE_EMIT_SCRIPT`
+
+The script that writes a grammar's shape and upstream declaration, relative to the repository root. It takes grammar names as arguments (`shapePackages`).
+
+### `packages/codegen/src/grammars.ts::PORTABLE_FITS_TEST`
+
+The generated type test asserting that a grammar's portable map fits the vocabulary (`V.Assert<V.Fits<Map>>`), relative to the grammar package. It is one of the portable type tests (`PORTABLE_TYPE_TESTS`), so the package type-check leaves it out: a grammar whose map still has misfits type-checks, and the misfit ratchet counts them instead (`portableMisfits`). The conformance mirror checks it with the other portable type tests.
+
+### `packages/codegen/src/corpus.ts::CORPUS_ROOT`
+
+`packages/codegen/fixtures/`. Each grammar owns `<grammar>/upstream/` (the
+upstream `test/corpus/*.txt` files, verbatim, plus `SOURCE.json`) and
+`<grammar>/local.txt` (entries sittir authored, in the same format). Nothing
+under `upstream/` is edited by hand; a fix to an upstream entry is a
+`local.txt` entry or a refetch. The reader lives in codegen because the
+join-seams derivation reads corpus sources as witnesses; the validators and
+the fetch tool import it from `@sittir/codegen/corpus`.
+
+### `packages/codegen/src/corpus.ts::parseCorpus`
+
+Splits a tree-sitter test corpus file into entries exactly as the
+`tree-sitter test` harness (cli/src/test.rs) does, so the validators see the
+bytes the parser was tested on:
+
+- A header is a `===` line, the name line (plus attribute lines), and a
+  closing `===` line. Only headers whose suffix (text after the `=` run)
+  equals the first header's suffix count, and only dividers with that
+  suffix split input from expected tree.
+- When a body holds several matching `---` dividers, the one with the most
+  hyphens splits it (the line ending doesn't count); on a tie, the last, as
+  the harness's `max_by_key` returns the last of equal maxima.
+- The input is the bytes from the header's end to the divider, minus one
+  trailing `\n` (and a `\r` before it). A typical entry therefore reads as
+  `"\n<source>\n"`; the leading newline stays, and a token that needs its
+  line end (a shebang) keeps it.
+
+Entries are dropped, not counted, when they carry `:error`, when their
+expected tree holds `(ERROR` or `(MISSING` (intentional error tests), when
+`:language(x)` names a grammar other than `grammar` (the validator loads a
+single parser per grammar), or when the input is blank.
+
+### `packages/codegen/src/corpus.ts::loadCorpusEntries`
+
+A grammar's corpus: every `upstream/*.txt` under
+`packages/codegen/fixtures/<grammar>/` in name order, then that directory's
+`local.txt` (sittir-authored entries). A grammar with no entries throws,
+naming `sittir tool fetch-corpus --grammar <grammar>`; an empty corpus
+would otherwise report a passing 0/0 run.
+
+### `packages/codegen/src/corpus.ts::CorpusEntry`
+
+One corpus test: its header name and its input bytes as `parseCorpus`
+cuts them (the expected tree is not kept).
+
+### `packages/codegen/src/corpus.ts::corpusDir`
+
+The directory that holds `grammar`'s corpus: its fetched upstream files (`upstreamCorpusDir`) and its sittir-authored entries (`localCorpusPath`), both derived from it. Generation reads no corpus for a grammar without one (`join-seams/index.ts::corpusSourcesOf`).

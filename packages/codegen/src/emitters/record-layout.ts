@@ -35,6 +35,7 @@ export function parsedWidth(forms: number): number {
 
 export type RecordForm =
 	| { readonly tag: 'bit' }
+	| { readonly tag: 'count' }
 	| { readonly tag: 'cell'; readonly forms: number; readonly width: number; readonly run?: number };
 
 export interface RecordField {
@@ -44,6 +45,7 @@ export interface RecordField {
 
 export type RecordPlace =
 	| { readonly field: string; readonly word: number; readonly bit: number }
+	| { readonly field: string; readonly word: number; readonly count: true }
 	| {
 			readonly field: string;
 			readonly word: number;
@@ -60,7 +62,7 @@ export interface RecordLayout {
 }
 
 export function slotRecordForm(presence: boolean, stored: number, multiple: boolean): RecordForm {
-	if (presence) return { tag: 'bit' };
+	if (presence) return multiple ? { tag: 'count' } : { tag: 'bit' };
 	const forms = formsOf(stored);
 	return multiple ? { tag: 'cell', forms, width: 1, run: parsedWidth(forms) } : { tag: 'cell', forms, width: parsedWidth(forms) };
 }
@@ -71,10 +73,13 @@ export function firstBuiltCell(layout: RecordLayout): number {
 
 export function recordLayoutOf(fields: readonly RecordField[]): RecordLayout {
 	const bits = fields.filter(({ form }) => form.tag === 'bit').length;
+	const counts = fields.filter(({ form }) => form.tag === 'count').length;
 	let nextBit = 0;
-	let nextWord = RECORD_HEADER_WORDS + Math.ceil(bits / PRESENCE_BITS_PER_WORD);
+	let nextCount = RECORD_HEADER_WORDS + Math.ceil(bits / PRESENCE_BITS_PER_WORD);
+	let nextWord = nextCount + counts;
 	let nextBuilt = nextWord;
 	const places = fields.map(({ field, form }): RecordPlace => {
+		if (form.tag === 'count') return { field, word: nextCount++, count: true };
 		if (form.tag === 'bit') {
 			const at = nextBit++;
 			return {
@@ -99,6 +104,7 @@ export function recordLayoutOf(fields: readonly RecordField[]): RecordLayout {
 
 export function recordArgs(place: RecordPlace): string {
 	if ('bit' in place) return `word = ${place.word}, bit = ${place.bit}`;
+	if ('count' in place) return `word = ${place.word}, count`;
 	const run = place.run === undefined ? '' : `, run = ${place.run}`;
 	return `word = ${place.word}, width = ${place.width}${run}, forms = ${place.forms}, built = ${place.built}`;
 }
