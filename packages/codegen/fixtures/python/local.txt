@@ -87,3 +87,37 @@ b = f"pre{val:.2f}post"
                 (string_fragment))
               (string_end))))))
     (newline)))
+
+================================================================================
+Async / await spelled as names
+================================================================================
+
+async_ = 4
+await_ = 5
+print async_, await_
+
+--------------------------------------------------------------------------------
+
+(module
+  (simple_statements
+    (simple_statements_elements
+      (expression_statement
+        (assignment_eq
+          (identifier)
+          (integer_decimal_plain))))
+    (newline))
+  (simple_statements
+    (simple_statements_elements
+      (expression_statement
+        (assignment_eq
+          (identifier)
+          (integer_decimal_plain))))
+    (newline))
+  (simple_statements
+    (simple_statements_elements
+      (print_statement
+        (print_statement_plain
+          (print_arguments
+            (identifier)
+            (identifier)))))
+    (newline)))

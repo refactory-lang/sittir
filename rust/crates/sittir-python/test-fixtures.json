@@ -210548,5 +210548,580 @@
     "sourceIn": ":.2f",
     "wrappedOffset": 9,
     "wrappedText": "_ = (f\"{b:.2f}\")"
+  },
+  {
+    "expectedOutput": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n",
+    "grammar": "python",
+    "input": {
+      "$errors": [],
+      "$type": 133,
+      "_statements": [
+        {
+          "$type": 135,
+          "_statements": {
+            "$type": 265,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 147,
+                "_content": {
+                  "$type": 302,
+                  "_name": {
+                    "$text": "async_",
+                    "$type": 1
+                  },
+                  "_value": {
+                    "$text": "4",
+                    "$type": 100
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": 135,
+          "_statements": {
+            "$type": 265,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 147,
+                "_content": {
+                  "$type": 302,
+                  "_name": {
+                    "$text": "await_",
+                    "$type": 1
+                  },
+                  "_value": {
+                    "$text": "5",
+                    "$type": 100
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": 135,
+          "_statements": {
+            "$type": 265,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 144,
+                "_content": {
+                  "$type": 288,
+                  "_arguments": {
+                    "$type": 285,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$text": "async_",
+                        "$type": 1
+                      },
+                      {
+                        "$text": "await_",
+                        "$type": 1
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "module",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier))))) (newline)))",
+    "expectedSourceOut": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "module",
+    "sourceIn": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "expectedOutput": "async_ = 4\n",
+    "grammar": "python",
+    "input": {
+      "$type": 135,
+      "_statements": {
+        "$type": 265,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 147,
+            "_content": {
+              "$type": 302,
+              "_name": {
+                "$text": "async_",
+                "$type": 1
+              },
+              "_value": {
+                "$text": "4",
+                "$type": 100
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "_simple_statements",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline))",
+    "expectedSourceOut": "async_ = 4\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "_simple_statements",
+    "sourceIn": "async_ = 4",
+    "wrappedOffset": 0,
+    "wrappedText": "async_ = 4\n\n"
+  },
+  {
+    "expectedOutput": "await_ = 5\n",
+    "grammar": "python",
+    "input": {
+      "$type": 135,
+      "_statements": {
+        "$type": 265,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 147,
+            "_content": {
+              "$type": 302,
+              "_name": {
+                "$text": "await_",
+                "$type": 1
+              },
+              "_value": {
+                "$text": "5",
+                "$type": 100
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "_simple_statements",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline))",
+    "expectedSourceOut": "await_ = 5\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "_simple_statements",
+    "sourceIn": "await_ = 5",
+    "wrappedOffset": 0,
+    "wrappedText": "await_ = 5\n\n"
+  },
+  {
+    "expectedOutput": "print async_, await_\n",
+    "grammar": "python",
+    "input": {
+      "$type": 135,
+      "_statements": {
+        "$type": 265,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 144,
+            "_content": {
+              "$type": 288,
+              "_arguments": {
+                "$type": 285,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$text": "async_",
+                    "$type": 1
+                  },
+                  {
+                    "$text": "await_",
+                    "$type": 1
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "_simple_statements",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier))))) (newline))",
+    "expectedSourceOut": "print async_, await_\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "_simple_statements",
+    "sourceIn": "print async_, await_",
+    "wrappedOffset": 0,
+    "wrappedText": "print async_, await_\n\n"
+  },
+  {
+    "expectedOutput": "async_ = 4",
+    "grammar": "python",
+    "input": {
+      "$type": 265,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 147,
+          "_content": {
+            "$type": 302,
+            "_name": {
+              "$text": "async_",
+              "$type": 1
+            },
+            "_value": {
+              "$text": "4",
+              "$type": 100
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "simple_statements_elements",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain))))",
+    "expectedSourceOut": "async_ = 4",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "simple_statements_elements",
+    "sourceIn": "async_ = 4",
+    "wrappedOffset": 0,
+    "wrappedText": "async_ = 4\n"
+  },
+  {
+    "expectedOutput": "await_ = 5",
+    "grammar": "python",
+    "input": {
+      "$type": 265,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 147,
+          "_content": {
+            "$type": 302,
+            "_name": {
+              "$text": "await_",
+              "$type": 1
+            },
+            "_value": {
+              "$text": "5",
+              "$type": 100
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "simple_statements_elements",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain))))",
+    "expectedSourceOut": "await_ = 5",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "simple_statements_elements",
+    "sourceIn": "await_ = 5",
+    "wrappedOffset": 0,
+    "wrappedText": "await_ = 5\n"
+  },
+  {
+    "expectedOutput": "print async_, await_",
+    "grammar": "python",
+    "input": {
+      "$type": 265,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 144,
+          "_content": {
+            "$type": 288,
+            "_arguments": {
+              "$type": 285,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$text": "async_",
+                  "$type": 1
+                },
+                {
+                  "$text": "await_",
+                  "$type": 1
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "simple_statements_elements",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier)))))",
+    "expectedSourceOut": "print async_, await_",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "simple_statements_elements",
+    "sourceIn": "print async_, await_",
+    "wrappedOffset": 0,
+    "wrappedText": "print async_, await_\n"
+  },
+  {
+    "expectedOutput": "async_ = 4",
+    "grammar": "python",
+    "input": {
+      "$type": 147,
+      "_content": {
+        "$type": 302,
+        "_name": {
+          "$text": "async_",
+          "$type": 1
+        },
+        "_value": {
+          "$text": "4",
+          "$type": 100
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))",
+    "expectedSourceOut": "async_ = 4",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "async_ = 4",
+    "wrappedOffset": 0,
+    "wrappedText": "async_ = 4"
+  },
+  {
+    "expectedOutput": "await_ = 5",
+    "grammar": "python",
+    "input": {
+      "$type": 147,
+      "_content": {
+        "$type": 302,
+        "_name": {
+          "$text": "await_",
+          "$type": 1
+        },
+        "_value": {
+          "$text": "5",
+          "$type": 100
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))",
+    "expectedSourceOut": "await_ = 5",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "await_ = 5",
+    "wrappedOffset": 0,
+    "wrappedText": "await_ = 5"
+  },
+  {
+    "expectedOutput": "async_ = 4",
+    "grammar": "python",
+    "input": {
+      "$type": 302,
+      "_name": {
+        "$text": "async_",
+        "$type": 1
+      },
+      "_value": {
+        "$text": "4",
+        "$type": 100
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_eq",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_eq name: (identifier) value: (integer_decimal_plain))",
+    "expectedSourceOut": "async_ = 4",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "assignment_eq",
+    "sourceIn": "async_ = 4",
+    "wrappedOffset": 0,
+    "wrappedText": "async_ = 4"
+  },
+  {
+    "expectedOutput": "await_ = 5",
+    "grammar": "python",
+    "input": {
+      "$type": 302,
+      "_name": {
+        "$text": "await_",
+        "$type": 1
+      },
+      "_value": {
+        "$text": "5",
+        "$type": 100
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_eq",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_eq name: (identifier) value: (integer_decimal_plain))",
+    "expectedSourceOut": "await_ = 5",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "assignment_eq",
+    "sourceIn": "await_ = 5",
+    "wrappedOffset": 0,
+    "wrappedText": "await_ = 5"
+  },
+  {
+    "expectedOutput": "print async_, await_",
+    "grammar": "python",
+    "input": {
+      "$type": 144,
+      "_content": {
+        "$type": 288,
+        "_arguments": {
+          "$type": 285,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$text": "async_",
+              "$type": 1
+            },
+            {
+              "$text": "await_",
+              "$type": 1
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "print_statement",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(print_statement (print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier))))",
+    "expectedSourceOut": "print async_, await_",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "print_statement",
+    "sourceIn": "print async_, await_",
+    "wrappedOffset": 0,
+    "wrappedText": "print async_, await_"
+  },
+  {
+    "expectedOutput": "print async_, await_",
+    "grammar": "python",
+    "input": {
+      "$type": 288,
+      "_arguments": {
+        "$type": 285,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$text": "async_",
+            "$type": 1
+          },
+          {
+            "$text": "await_",
+            "$type": 1
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "print_statement_plain",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier)))",
+    "expectedSourceOut": "print async_, await_",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "print_statement_plain",
+    "sourceIn": "print async_, await_",
+    "wrappedOffset": 0,
+    "wrappedText": "print async_, await_"
+  },
+  {
+    "expectedOutput": "async_, await_",
+    "grammar": "python",
+    "input": {
+      "$type": 285,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$text": "async_",
+          "$type": 1
+        },
+        {
+          "$text": "await_",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "print_arguments",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(print_arguments item: (identifier) item: (identifier))",
+    "expectedSourceOut": "async_, await_",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "print_arguments",
+    "sourceIn": "async_, await_",
+    "wrappedOffset": 6,
+    "wrappedText": "print async_, await_"
   }
 ]
