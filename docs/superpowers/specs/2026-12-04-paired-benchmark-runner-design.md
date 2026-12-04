@@ -1,6 +1,6 @@
 # Paired benchmark runner: one runner over built trees, locally and in CI
 
-**Status:** Draft, 2026-12-04, sittir-brainstorm. The requirements below are the user's (§ Requirements). The design and every number in § Protocol are proposals until the user approves this spec.
+**Status:** Approved by the user, 2026-12-04 (§ Decided). Written by sittir-brainstorm. The requirements are the user's (§ Requirements).
 
 ## Why
 
@@ -202,11 +202,11 @@ One statistics module serves the paired summary, the reference summary and `benc
 3. **CI:** the pull request's stored builds, the benchmark job switched to the runner, `run.py` and `summarize.py` deleted.
 4. **The rest of Python, and `bench-storage`'s and `bench`'s workloads as rows.**
 
-## For the user
+## Decided (the user, 2026-12-04)
 
-1. **The protocol's numbers:** W = 2 s windows, δ = 2% declared for every row, three pairs to start, nine at most, and an A/A pair at each end of a run. Approve, or give others.
-2. **The command:** `sittir tool paired-refs`, keeping the benchmark's existing name. The master reference is `scratchpad/wt-bench-master`, locked.
-3. **The order above:** the stability study first, on both machines.
+1. **The protocol's numbers:** W = 2 s windows, δ = 2% declared for every row, three pairs to start, nine at most, and an A/A pair at each end of a run. The stability study may justify a different δ for a row, and that comes back to the user.
+2. **Placement:** one runner, `sittir tool paired-refs` in `packages/tools`, grown from `bench-storage` (approach 1). The master reference is `scratchpad/wt-bench-master`, locked.
+3. **Order:** the stability study first, on both machines, as § Order gives it.
 
 ## Left to the builder
 
