@@ -315,8 +315,8 @@ Every line on master that branches on whether a node is an alias, or reaches its
 | `emitters/shared.ts:686` | `target.aliasStorageNode === undefined ? target.resolvedKindId : undefined` | `node.modelType === 'alias' ? undefined : target.resolvedKindId`, with `node` the value's node and `target = storageTargetOf(storageNodeOf(node), nodeMap)` |
 | `emitters/node-model.ts:264` | writes `aliasStorage` per node | deleted; `serializeNode`'s `alias` case writes the alias entry (Task 4) |
 | `bindings/derive.ts:287` (`resolveKind`) | re-routes an alias through `aliasStorage` by name | deleted |
-| `bindings/routes.ts:908` | `claims = envelope?.storage.kind ?? node.aliasStorage ?? kind` | `claims = envelope?.storage.kind ?? kind` |
-| `bindings/facts.ts:207`, `bindings/input.ts:61, 177` | `aliasStorage` on the resolved model node | deleted |
+| `bindings/routes.ts:908` | `claims = envelope?.storage.kind ?? node.aliasStorage ?? kind` | unchanged (12-04, from Task 4 Step 5's check): the bindings' claims are written on the storage kind, so which kind's claims an alias's slots take is shape, read through its storage. Dropping `aliasStorage` here broke 24 routes |
+| `bindings/facts.ts:207`, `bindings/input.ts:61, 177` | `aliasStorage` on the resolved model node | kept (`aliasStorage: string \| null`), resolved from the alias entry's `aliasStorage`, for the claims row above |
 | `compiler/model/reserved-wordsets.ts` `wordLeafKinds` (source patch) | `word.aliasDisplays` | `[word.kind, ...(aliasesByStorage(nodeMap).get(word.kindId!) ?? []).map((alias) => alias.kind)]` |
 
 - **The two bindings rows** can change what the bindings derive. Task 4 Step 5 checks that they don't. Any difference goes to brainstorm as an exception for the user (Stop rule 4).
@@ -1001,8 +1001,8 @@ interface SerializedAlias {
 	aliasStorage: string;
 	typeName: string;
 	irKey: string;
-	builderPath: string[];
-	builderPathAlternates?: string[][];
+	builderPath?: readonly string[];
+	builderPathAlternates?: readonly (readonly string[])[];
 	seated?: true;
 	renamedFrom?: string;
 	splitFrom?: string;
@@ -1016,7 +1016,7 @@ function serializeAlias(node: AssembledAlias, storage: StorageNode): SerializedA
 		aliasStorage: storage.kind,
 		typeName: node.typeName,
 		irKey: node.irKey,
-		builderPath: node.builderPath,
+		...(node.builderPath === undefined ? {} : { builderPath: node.builderPath }),
 		...(node.builderPathAlternates === undefined ? {} : { builderPathAlternates: node.builderPathAlternates }),
 		...(node.seated ? { seated: true } : {}),
 		...(node.renamedFrom === undefined ? {} : { renamedFrom: node.renamedFrom }),
