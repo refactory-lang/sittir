@@ -21,7 +21,8 @@ import {
 	type Decision,
 	type Range
 } from './paired-statistics.ts';
-import { WARMUP_MS, type WorkerKind, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
+import { KINDS, grammarsOf, selectedKinds, type WorkerKind } from './paired-kinds.ts';
+import { WARMUP_MS, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
 import { median } from './storage-common.ts';
 
 const execute = promisify(execFile);
@@ -29,7 +30,8 @@ const execute = promisify(execFile);
 export interface PairedOptions {
 	readonly versions: readonly string[];
 	readonly grammars?: readonly string[];
-	readonly kinds?: readonly WorkerKind[];
+	readonly kinds?: readonly string[];
+	readonly gc?: boolean;
 	readonly aa?: number;
 	readonly profile?: NativeProfile;
 	readonly output: string;
@@ -63,16 +65,21 @@ export interface Receipt {
 	readonly result: string;
 }
 
+export type RowDecision = Decision | 'larger' | 'smaller';
+
 export interface RowSummary {
 	readonly kind: WorkerKind;
 	readonly grammar: string;
 	readonly row: string;
 	readonly versus: string;
+	readonly unit: 'ms' | 'bytes';
+	readonly base: number | null;
+	readonly other: number | null;
 	readonly ratios: readonly number[];
 	readonly median: number | null;
 	readonly range: Range | null;
 	readonly delta: number;
-	readonly decision: Decision;
+	readonly decision: RowDecision;
 }
 
 export interface ControlSummary {
@@ -108,8 +115,20 @@ async function spawnWorker(request: WorkerRequest): Promise<WorkerResult> {
 	return JSON.parse(readFileSync(request.out, 'utf8')) as WorkerResult;
 }
 
-const ratiosOf = (base: WorkerResult, other: WorkerResult): Map<string, number> =>
-	new Map(Object.keys(base.rows).map((row) => [row, median(other.rows[row] ?? []) / median(base.rows[row]!)]));
+interface RowValues {
+	readonly base: number;
+	readonly other: number;
+}
+
+const valuesOf = (base: WorkerResult, other: WorkerResult): Map<string, RowValues> =>
+	new Map(Object.keys(base.rows).map((row) => [row, { base: median(base.rows[row]!), other: median(other.rows[row] ?? []) }]));
+
+const ratioOf = ({ base, other }: RowValues): number | null => (base > 0 && other > 0 ? other / base : null);
+
+const medianOrNull = (values: readonly number[]): number | null => (values.length ? median(values) : null);
+
+const worded = (kind: WorkerKind, decision: Decision): RowDecision =>
+	KINDS[kind].unit === 'ms' ? decision : decision === 'slower' ? 'larger' : decision === 'faster' ? 'smaller' : decision;
 
 export async function run(options: PairedOptions, seams: PairedSeams = {}): Promise<number> {
 	(seams.harness ?? (() => measureBuilt('paired-refs')))();
@@ -121,7 +140,11 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const others = options.aa === undefined ? versions.slice(1) : [];
 	if (options.aa === undefined && !others.length) throw new Error('an A/B run needs a second version; an A/A run takes --aa <pairs>');
 	const grammars = options.grammars?.length ? [...options.grammars] : [...stableGrammars()];
-	const kinds: readonly WorkerKind[] = options.kinds?.length ? options.kinds : ['corpus', 'built'];
+	const gc = options.gc ?? false;
+	const planned = selectedKinds(options.kinds, gc).flatMap((kind) => grammarsOf(kind, grammars).map((grammar) => ({ kind, grammar })));
+	const unmeasured = options.kinds?.length ? selectedKinds(options.kinds, gc).find((kind) => !grammarsOf(kind, grammars).length) : undefined;
+	if (unmeasured !== undefined) throw new Error(`${unmeasured} measures ${KINDS[unmeasured].grammar} alone, which --grammars leaves out`);
+	if (!planned.length) throw new Error('nothing to measure');
 	const profile = options.profile ?? (await builtProfile(base.tree, grammars[0]!));
 	const seed = options.seed ?? 1;
 	const out = options.output;
@@ -142,7 +165,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		const before = last ?? (await conditions());
 		const result = join(out, 'results', `${kind}-${grammar}-${label}-${pair}-${order}.json`);
 		const start = new Date().toISOString();
-		const measured = await spawn({ tree: version.tree, kind, grammar, storage: version.storage, warmupMs: WARMUP_MS, count, out: result });
+		const measured = await spawn({ tree: version.tree, kind, grammar, storage: version.storage, gc, warmupMs: WARMUP_MS, count, out: result });
 		const end = new Date().toISOString();
 		const after = await conditions();
 		last = after;
@@ -163,90 +186,105 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		const first = order === 0 ? await work(base, aa ? `${base.name}-a` : base.name, kind, grammar, count, pair, aa, 0) : undefined;
 		const second = await work(other, label, kind, grammar, count, pair, aa, order === 0 ? 1 : 0);
 		const baseRun = first ?? (await work(base, aa ? `${base.name}-a` : base.name, kind, grammar, count, pair, aa, 1));
-		return { ratios: ratiosOf(baseRun.measured, second.measured), reasons: [...new Set([...baseRun.reasons, ...second.reasons])] };
+		return { values: valuesOf(baseRun.measured, second.measured), reasons: [...new Set([...baseRun.reasons, ...second.reasons])] };
 	};
 
 	const rows: RowSummary[] = [];
 	const control: ControlSummary[] = [];
 	const contaminated: PairedSummary['contaminated'][number][] = [];
 	const controlRatios = new Map<string, { kind: WorkerKind; grammar: string; row: string; ratios: number[]; contaminatedRatios: number[] }>();
-	const addControl = (kind: WorkerKind, grammar: string, ratios: Map<string, number>, dirty: boolean) => {
-		for (const [row, ratio] of ratios) {
+	const addControl = (kind: WorkerKind, grammar: string, values: Map<string, RowValues>, dirty: boolean) => {
+		for (const [row, pairValues] of values) {
+			const ratio = ratioOf(pairValues);
+			if (ratio === null) continue;
 			const key = `${kind} ${grammar} ${row}`;
 			const entry = controlRatios.get(key) ?? { kind, grammar, row, ratios: [], contaminatedRatios: [] };
 			(dirty ? entry.contaminatedRatios : entry.ratios).push(ratio);
 			controlRatios.set(key, entry);
 		}
 	};
+	const series = async (kind: WorkerKind, grammar: string, other: Version, count: number): Promise<RowSummary[]> => {
+		const clean = new Map<string, { base: number[]; other: number[]; ratios: number[] }>();
+		const seenRows = new Set<string>();
+		const unrated = new Set<string>();
+		const decided = new Map<string, Decision>();
+		const delta = effectiveDelta(null);
+		let pairs = 0;
+		let target = PAIRS_START;
+		let dirty = 0;
+		let reasonsSeen: string[] = [];
+		let pair = 0;
+		while (pairs < target) {
+			const { values, reasons } = await pairOf(other, other.name, kind, grammar, count, pair++, false);
+			for (const row of values.keys()) seenRows.add(row);
+			if (reasons.length) {
+				reasonsSeen = [...new Set([...reasonsSeen, ...reasons])];
+				if (++dirty > 1) break;
+				continue;
+			}
+			pairs++;
+			for (const [row, pairValues] of values) {
+				const entry = clean.get(row) ?? { base: [], other: [], ratios: [] };
+				entry.base.push(pairValues.base);
+				entry.other.push(pairValues.other);
+				const ratio = ratioOf(pairValues);
+				if (ratio === null) unrated.add(row);
+				else entry.ratios.push(ratio);
+				clean.set(row, entry);
+			}
+			if (pairs < target) continue;
+			const rated = [...clean].filter(([row]) => !unrated.has(row));
+			for (const [row, { ratios }] of rated) if (!decided.has(row) && decidePairs(ratios, delta) !== 'inconclusive') decided.set(row, decidePairs(ratios, delta));
+			target += rated.some(([row]) => !decided.has(row)) ? morePairs(pairs, 'inconclusive') : 0;
+		}
+		if (dirty > 1) contaminated.push({ kind, grammar, versus: other.name, reasons: reasonsSeen });
+		return [...seenRows].map((row) => {
+			const entry = clean.get(row) ?? { base: [], other: [], ratios: [] };
+			const rated = !unrated.has(row) && entry.ratios.length > 0;
+			const final: Decision = !rated || pairs < PAIRS_MAX ? 'inconclusive' : decideFinal(entry.ratios, delta, seed);
+			return {
+				kind,
+				grammar,
+				row,
+				versus: other.name,
+				unit: KINDS[kind].unit,
+				base: medianOrNull(entry.base),
+				other: medianOrNull(entry.other),
+				ratios: entry.ratios,
+				median: medianOrNull(entry.ratios),
+				range: entry.ratios.length ? bootstrapMedianRange(entry.ratios, seed) : null,
+				delta,
+				decision: worded(kind, dirty > 1 ? 'contaminated' : unrated.has(row) ? 'inconclusive' : (decided.get(row) ?? final))
+			};
+		});
+	};
 	const aaLabel = `${base.name}-b`;
 	let hold: ReturnType<typeof holdPeerWork> extends Promise<infer H> ? H | undefined : never;
 	try {
 		if (options.holdPeers && process.platform === 'darwin') hold = await holdPeerWork({ exclusive: true });
 		const counts = new Map<string, number>();
-		for (const kind of kinds)
-			for (const grammar of grammars) counts.set(`${kind} ${grammar}`, (await work(base, base.name, kind, grammar, null, -1, false, 0)).measured.count);
-		const countOf = (kind: WorkerKind, grammar: string) => counts.get(`${kind} ${grammar}`)!;
+		for (const { kind, grammar } of planned)
+			if (KINDS[kind].calibrated) counts.set(`${kind} ${grammar}`, (await work(base, base.name, kind, grammar, null, -1, false, 0)).measured.count);
+		const countOf = (kind: WorkerKind, grammar: string) => counts.get(`${kind} ${grammar}`) ?? 1;
 
 		if (options.aa !== undefined) {
-			for (const kind of kinds)
-				for (const grammar of grammars)
-					for (let pair = 0; pair < options.aa; pair++) {
-						const { ratios, reasons } = await pairOf(base, aaLabel, kind, grammar, countOf(kind, grammar), pair, true);
-						addControl(kind, grammar, ratios, reasons.length > 0);
-					}
+			for (const { kind, grammar } of planned)
+				for (let pair = 0; pair < options.aa; pair++) {
+					const { values, reasons } = await pairOf(base, aaLabel, kind, grammar, countOf(kind, grammar), pair, true);
+					addControl(kind, grammar, values, reasons.length > 0);
+				}
 		} else {
 			let controlPair = 0;
 			const controlRun = async () => {
-				for (const kind of kinds) {
-					const { ratios, reasons } = await pairOf(base, aaLabel, kind, grammars[0]!, countOf(kind, grammars[0]!), controlPair, true);
-					addControl(kind, grammars[0]!, ratios, reasons.length > 0);
+				for (const { kind, grammar } of planned.filter((entry, at) => planned.findIndex((other) => other.kind === entry.kind) === at)) {
+					const { values, reasons } = await pairOf(base, aaLabel, kind, grammar, countOf(kind, grammar), controlPair, true);
+					addControl(kind, grammar, values, reasons.length > 0);
 				}
 				controlPair++;
 			};
 			await controlRun();
-			for (const kind of kinds)
-				for (const grammar of grammars)
-					for (const other of others) {
-						const series = new Map<string, number[]>();
-						const seenRows = new Set<string>();
-						const decided = new Map<string, Decision>();
-						const delta = effectiveDelta(null);
-						let clean = 0;
-						let target = PAIRS_START;
-						let dirty = 0;
-						let reasonsSeen: string[] = [];
-						let pair = 0;
-						while (clean < target) {
-							const { ratios, reasons } = await pairOf(other, other.name, kind, grammar, countOf(kind, grammar), pair++, false);
-							for (const row of ratios.keys()) seenRows.add(row);
-							if (reasons.length) {
-								reasonsSeen = [...new Set([...reasonsSeen, ...reasons])];
-								if (++dirty > 1) break;
-								continue;
-							}
-							clean++;
-							for (const [row, ratio] of ratios) series.set(row, [...(series.get(row) ?? []), ratio]);
-							if (clean < target) continue;
-							for (const [row, values] of series) if (!decided.has(row) && decidePairs(values, delta) !== 'inconclusive') decided.set(row, decidePairs(values, delta));
-							const open = [...series.keys()].some((row) => !decided.has(row));
-							target += open ? morePairs(clean, 'inconclusive') : 0;
-						}
-						if (dirty > 1) contaminated.push({ kind, grammar, versus: other.name, reasons: reasonsSeen });
-						for (const row of seenRows) {
-							const values = series.get(row) ?? [];
-							rows.push({
-								kind,
-								grammar,
-								row,
-								versus: other.name,
-								ratios: values,
-								median: values.length ? median(values) : null,
-								range: values.length ? bootstrapMedianRange(values, seed) : null,
-								delta,
-								decision: dirty > 1 ? 'contaminated' : (decided.get(row) ?? (clean >= PAIRS_MAX ? decideFinal(values, delta, seed) : 'inconclusive'))
-							});
-						}
-					}
+			for (const { kind, grammar } of planned)
+				for (const other of others) rows.push(...(await series(kind, grammar, other, countOf(kind, grammar))));
 			await controlRun();
 		}
 	} catch (error) {
@@ -288,6 +326,9 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 
 const percent = (ratio: number | null | undefined): string => (ratio == null ? '–' : `×${ratio.toFixed(3)}`);
 
+const amount = (value: number | null, unit: RowSummary['unit']): string =>
+	value === null ? '–' : unit === 'ms' ? `${value.toFixed(3)} ms` : `${(value / 2 ** 20).toFixed(3)} MiB`;
+
 export function summaryMarkdown(summary: PairedSummary): string {
 	const lines = [`# Paired run`, '', `${summary.cpu}, node ${summary.node}, V8 ${summary.v8}, ${summary.profile} builds.`, ''];
 	const references = summary.versions.filter((version) => version.commit !== undefined);
@@ -299,10 +340,10 @@ export function summaryMarkdown(summary: PairedSummary): string {
 		lines.push('');
 	}
 	if (summary.rows.length) {
-		lines.push('## Rows', '', '| grammar | row | versus | pairs | median | range | δ | decision |', '|---|---|---|---|---|---|---|---|');
+		lines.push('## Rows', '', '| grammar | row | versus | base | other | pairs | median | range | δ | decision |', '|---|---|---|---|---|---|---|---|---|---|');
 		for (const r of summary.rows)
 			lines.push(
-				`| ${r.grammar} | ${r.row} | ${r.versus} | ${r.ratios.map(percent).join(' ')} | ${percent(r.median)} | ${r.range ? `${percent(r.range.low)}–${percent(r.range.high)}` : '–'} | ${(r.delta * 100).toFixed(1)}% | ${r.decision} |`
+				`| ${r.grammar} | ${r.row} | ${r.versus} | ${amount(r.base, r.unit)} | ${amount(r.other, r.unit)} | ${r.ratios.map(percent).join(' ') || '–'} | ${percent(r.median)} | ${r.range ? `${percent(r.range.low)}–${percent(r.range.high)}` : '–'} | ${(r.delta * 100).toFixed(1)}% | ${r.decision} |`
 			);
 		lines.push('');
 	}

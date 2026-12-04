@@ -7,9 +7,14 @@
 // edit, recording each step's window so a GC can be put in the step it ran in.
 // A release ends with a call to the engine's arenaMemory, which crosses a
 // batched release to native first, so the release step holds that work.
+// The parsed long list (a list longer than three arena chunks, edited through
+// $with to hold one item of another parse, that edit rendered and released) and
+// the retained population (32000 function roots kept past forced GCs) are here
+// too, so every worker that measures them runs this code.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
+import v8 from 'node:v8';
 
 export const CASES = [2000, 8000].flatMap((n) => [
   { n, reuse: false, many: false, commented: false },
@@ -18,6 +23,11 @@ export const CASES = [2000, 8000].flatMap((n) => [
   { n, reuse: false, many: false, commented: true }
 ]);
 export const ROUNDS = 7;
+export const caseName = ({ n, reuse, many, commented }) => `${n} ${reuse ? 'reused name' : many ? 'many names' : commented ? 'commented' : 'distinct name'}`;
+export const LIST_ITEMS = 3 * 2 ** 14 + 1;
+export const LIST_WARMUP_BATCHES = 10;
+const RETAINED_BATCHES = 4;
+const RETAINED_ROOTS = 8000;
 const COMMENT = '// c';
 const nameOf = (many, i) => (many ? `x${i}` : 'x');
 const editedNameOf = (many, i) => (many ? `y${i}` : 'g');
@@ -96,4 +106,48 @@ export function gcBySample(samples, entries, kindName) {
     tally.n += 1;
     tally.ms += entry.duration;
   }
+}
+
+const heapOf = () => {
+  const heap = v8.getHeapStatistics();
+  return { used: heap.used_heap_size, total: heap.total_heap_size, external: heap.external_memory };
+};
+
+/** One edit of the parsed long list over `engine`, timed: its sample. `cases` is `constructionCases` over the same engine. */
+export function parsedList(engine, { rendered, release }) {
+  const listText = Array.from({ length: LIST_ITEMS }, (_, i) => `x${i};\n`).join('');
+  const arenaMemoryOf = () => engine.diagnostics.arenaMemory?.();
+  return function parsedListEdit() {
+    const before = { heap: heapOf(), arenaMemory: arenaMemoryOf() };
+    const root = engine.parse(listText);
+    const tail = engine.parse('tail;\n');
+    const items = root.statements();
+    let start = performance.now();
+    const changed = root.$with.statements(...items, tail.statements()[0]);
+    const editWindow = [start, performance.now()];
+    const editMs = editWindow[1] - start;
+    start = performance.now();
+    const edited = rendered([changed]);
+    const renderMs = performance.now() - start;
+    assert.equal(edited, `${listText}tail;\n`);
+    start = performance.now();
+    release([changed]);
+    const releaseMs = performance.now() - start;
+    release([root, tail]);
+    return { items: LIST_ITEMS, editMs, renderMs, releaseMs, renderSha256: sha(edited), before, editWindow };
+  };
+}
+
+/** The retained population over `cases`: 32000 function roots built after a forced GC and kept past two more, with the process memory before and after. The roots are returned so the caller holds them while it needs them. */
+export function retainedPopulation({ build, rendered }) {
+  assert.equal(typeof global.gc, 'function');
+  global.gc(); global.gc();
+  const baseline = process.memoryUsage();
+  const retained = Array.from({ length: RETAINED_BATCHES }, (_, i) => build(RETAINED_ROOTS, Boolean(i % 2)));
+  global.gc(); global.gc();
+  const after = process.memoryUsage();
+  let sink = 0;
+  for (const tree of retained) sink += rendered(tree.roots).length;
+  const sample = { retainedBatches: RETAINED_BATCHES, retainedFunctionRoots: RETAINED_BATCHES * RETAINED_ROOTS, baseline, after, delta: Object.fromEntries(Object.keys(after).map((key) => [key, after[key] - baseline[key]])) };
+  return { sample, retained, sink };
 }

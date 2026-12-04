@@ -4,6 +4,7 @@ import { performance } from 'node:perf_hooks';
 import os from 'node:os';
 import { cpuModel } from '../arena-benchmark-cpu.mjs';
 import { corpusBatch, hash, nonAsciiSources } from './corpus-batch.mjs';
+import { settle } from './held-trees.mjs';
 const [root, grammar, out, nodeStorage = 'object'] = process.argv.slice(2);
 const language = (await import(root + '/packages/' + grammar + '/dist/index.js')).default;
 const engine = await language.createEngine({ nodeStorage });
@@ -36,7 +37,7 @@ try {
   let warmupBatches = 0;
   do { batch(undefined); warmupBatches++; await new Promise(setImmediate); } while (performance.now() - warmupStart < 2000);
   for (let i = 0; i < 50; i++) { batch(samples); await new Promise(setImmediate); }
-  globalThis.gc(); await new Promise((resolve) => setTimeout(resolve, 50)); globalThis.gc(); await new Promise((resolve) => setTimeout(resolve, 50));
+  await settle();
   for (let i = 0; i < 50; i++) { batch(samplesMatched); await new Promise(setImmediate); }
   writeFileSync(out, JSON.stringify({ at: new Date().toISOString(), root, grammar, nodeStorage, buildProfile: engine.diagnostics.buildProfile, node: process.version, v8: process.versions.v8, cpu: cpuModel(), loadAverage: os.loadavg(), protocol: 'Public parse/render and same-value root edits over the identical complete corpus, each edit result released after the timed edit (releaseMs), then every descendant of each parsed root through $query (queryMs), then every entry read whole (depth: Infinity, wholeReadMs), and each leaf\'s text read over the whole trees; no validator code is loaded (the built side runs in built-worker.mjs); every parse adopts its source\'s style (adoptStyle), and each entry\'s edits render after an untimed adopting re-parse of that entry; at least two seconds of warmup, fifty timed batches; event-loop yield between batches; no forced GC. Then a full GC, a yield for finalizers, a second full GC and fifty more timed batches (samplesMatched), so every version starts that window just after its dead trees are reclaimed. Peak RSS over every batch. Hashes compared across all iterations and versions by runner; byEntry holds, from the first batch, each entry\'s render hash and its edit hash per member key.', warmupBatches, signature, byEntry, samples, samplesMatched, peakRssMB: peakRss / 2 ** 20, memory: process.memoryUsage(), sink }, null, 2) + '\n');
   console.log(JSON.stringify({ grammar, signature, samples: samples.length }));

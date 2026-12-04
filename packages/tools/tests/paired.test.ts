@@ -140,6 +140,31 @@ describe('the paired run', () => {
 		expect(control.floor).toBeNull();
 	});
 
+	it('calibrates no memory kind, and decides its rows as larger or smaller', async () => {
+		const h = harness({ time: (request) => (isFeature(request) ? 200 : 100) });
+		expect(await run(options(h.out, { kinds: ['memory' as const], grammars: ['rust'] }), h.seams)).toBe(0);
+		expect(h.requests.every((request) => request.count === 1)).toBe(true);
+		const row = h.summary().rows[0]!;
+		expect(row).toMatchObject({ decision: 'larger', unit: 'bytes', base: 100, other: 200 });
+	});
+
+	it('runs no more pairs for a row whose values give no ratio', async () => {
+		const h = harness({ time: (request) => (isFeature(request) ? -5 : 100) });
+		expect(await run(options(h.out, { kinds: ['held-dropped' as const] }), h.seams)).toBe(0);
+		expect(h.summary().rows[0]).toMatchObject({ decision: 'inconclusive', ratios: [], other: -5 });
+		expect(h.receipts().filter((r) => !r.aa)).toHaveLength(6);
+	});
+
+	it('measures the rust kinds on rust alone, and the forced-collection ones only when asked', async () => {
+		const h = harness({ time: () => 100 });
+		await run(options(h.out, { kinds: undefined, grammars: ['regex', 'rust'] }), h.seams);
+		const measured = new Set(h.receipts().map((r) => `${r.kind} ${r.grammar}`));
+		expect(measured.has('construction rust')).toBe(true);
+		expect(measured.has('construction regex')).toBe(false);
+		expect([...measured].some((key) => key.startsWith('held') || key.startsWith('memory'))).toBe(false);
+		expect(h.requests.every((request) => request.gc === false)).toBe(true);
+	});
+
 	it('records the commit of a version naming the master reference', async () => {
 		const h = harness({ time: () => 100 });
 		const seams: PairedSeams = { ...h.seams, reference: () => ({ tree: '/t/reference', commit: 'abc123' }) };

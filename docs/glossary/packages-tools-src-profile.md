@@ -238,10 +238,6 @@ Writes a tree's fingerprint (`arena-benchmark-report.mjs capture`, run in the tr
 
 Throws when two fingerprints of a tree differ (`arena-benchmark-report.mjs verify`).
 
-### `packages/tools/src/profile/paired-worker.ts::WorkerKind`
-
-The workload a paired worker times: `corpus`, the corpus batch (parse, render, edit, release, query, whole read and the leaf-text phases), or `built`, the built side's batch in a process of its own.
-
 ### `packages/tools/src/profile/paired-worker.ts::WINDOW_MS`
 
 The time a calibration fills, two seconds: a calibrating worker counts the batches that fit, and every later worker of that kind and grammar runs that count. A test may shorten it with `SITTIR_PAIRED_WINDOW_MS`.
@@ -252,15 +248,15 @@ The untimed warmup of every worker, two seconds of whole batches.
 
 ### `packages/tools/src/profile/paired-worker.ts::WorkerRequest`
 
-One worker's work: the tree and storage it measures, its kind and grammar, its warmup, the batch count (`null` to calibrate) and the file its result goes to.
+One worker's work: what its workload reads (`WorkloadRequest`), its warmup, the batch count (`null` to calibrate) and the file its result goes to.
 
 ### `packages/tools/src/profile/paired-worker.ts::WorkerResult`
 
-One worker's measurement: its batch count, each row's time per batch (keyed `<kind>.<phase>`), the process CPU time and wall time of the timed batches, the hash of its output identity, each corpus entry's render and edit hashes from the first batch, and the CPU, node, V8 and build profile it ran on.
+One worker's measurement: its batch count, each row's value per batch (keyed `<kind>.<phase>`, a time in milliseconds or a memory delta in bytes), the process CPU time and wall time of the timed batches, the hash of its output identity, each entry's render and edit hashes from the first batch, and the CPU, node, V8 and build profile it ran on.
 
 ### `packages/tools/src/profile/paired-worker.ts::measure`
 
-Loads the grammar from the measured tree's `dist`, warms up, then times the batches. Every batch must give the first batch's output identity, or it throws. Roots are released after each batch, untimed, and nothing forces a collection. The built kind first runs the built side's untimed check (`checkedBuiltText`). Run as a process, it reads its request as JSON from its argument and writes its result to the request's file.
+Loads the grammar from the measured tree's `dist` and runs its workload: warmup by time (and at least the workload's own batches), then the timed window, or one measurement for a kind that isn't calibrated, then any samples the workload takes after the window. Samples of one part must give that part's first output identity, or it throws. Releases are untimed. Run as a process, it reads its request as JSON from its argument and writes its result to the request's file.
 
 ### `packages/tools/src/profile/paired-conditions.ts::IDLE_MIN`
 
@@ -308,7 +304,7 @@ Reads the machine once: idle over one second (`idlePercent`), load, memory press
 
 ### `packages/tools/src/profile/paired.ts::PairedOptions`
 
-A paired run: its versions (the first is the base), grammars (every stable grammar unless named), worker kinds (both unless named), an A/A pair count for a run of the base alone, the addons' profile (the base's stamp unless named), the output directory, whether to hold peers on macOS, and the bootstrap seed.
+A paired run: its versions (the first is the base), grammars (every stable grammar unless named), worker kinds (every kind without forced collection unless named), whether to add the forced-collection work, an A/A pair count for a run of the base alone, the addons' profile (the base's stamp unless named), the output directory, whether to hold peers on macOS, and the bootstrap seed.
 
 ### `packages/tools/src/profile/paired.ts::PairedSeams`
 
@@ -320,7 +316,7 @@ One worker as run: version label, kind, grammar, pair (−1 for calibration), wh
 
 ### `packages/tools/src/profile/paired.ts::RowSummary`
 
-One row against one version: its clean pair ratios, their median and bootstrap range (none when no pair was clean), the band it was decided at and its decision.
+One row against one version: its unit, the median value each side held over the clean pairs, the clean pair ratios, their median and bootstrap range (none when no pair gave a ratio), the band it was decided at and its decision.
 
 ### `packages/tools/src/profile/paired.ts::ControlSummary`
 
@@ -332,7 +328,7 @@ A run's result: CPU, node, V8 and profile, the versions, every row, the A/A cont
 
 ### `packages/tools/src/profile/paired.ts::run`
 
-Measures built trees in interleaved pairs. It checks the runner is built, gates and fingerprints the trees, holds peers if asked, then calibrates each kind and grammar on the base. An A/A run times that many base-against-base pairs. An A/B run times one A/A control pair per kind on the first grammar, then each version against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's decision fixed at the first check that decides it, then a second control pair. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails ends the run with exit 2 and no summary. Exit 1 when a version's output differs from the base's or a tree changed during the run; else 0.
+Measures built trees in interleaved pairs. It checks the runner is built, gates and fingerprints the trees, holds peers if asked, then calibrates each calibrated kind and grammar on the base (a rust-only kind runs on rust, when rust is among the grammars; the other kinds take one measurement). An A/A run times that many base-against-base pairs. An A/B run times one A/A control pair per kind on the first grammar, then each version against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's decision fixed at the first check that decides it, then a second control pair. A row one of whose values is zero or below has no ratio: it stays inconclusive and asks for no more pairs. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails ends the run with exit 2 and no summary. Exit 1 when a version's output differs from the base's or a tree changed during the run; else 0.
 
 ### `packages/tools/src/profile/paired.ts::summaryMarkdown`
 
@@ -381,3 +377,67 @@ The reference as a version reads it: its tree and checked-out commit. Throws whe
 ### `packages/tools/src/profile/paired-reference.ts::updateReference`
 
 `sittir tool paired-reference`: runs the steps that prepare the reference, then builds the addons of the stable grammars the tree itself lists. It is the one place the runner builds anything, and never during a run.
+
+### `packages/tools/src/profile/paired.ts::RowDecision`
+
+A `Decision` as a row words it: a row measured in bytes says `larger` and `smaller` where a timed row says `slower` and `faster`.
+
+### `packages/tools/src/profile/paired-kinds.ts::WorkerKind`
+
+One workload a paired worker measures, in a process of its own: `corpus` (parse, render, edit, release, query, whole read and the leaf-text phases), `built` (the built side's batch), `construction` (the Rust construction cases, then the parsed long list after them), `list` (the parsed long list alone), `memory` (the retained population) and `held-read`, `held-unread`, `held-dropped` (every corpus entry parsed and held, read or not, or read and dropped).
+
+### `packages/tools/src/profile/paired-kinds.ts::HeldMode`
+
+How a held-tree kind holds its trees, as `held-trees.mjs` names the modes.
+
+### `packages/tools/src/profile/paired-kinds.ts::KindTraits`
+
+What the run loop needs to know of a kind: the one grammar it measures if it measures only one, whether it times a calibrated window of batches or takes one measurement, whether it forces collection (and so stays out of a run unless asked for), the unit of its rows and, for a held-tree kind, its mode.
+
+### `packages/tools/src/profile/paired-kinds.ts::KINDS`
+
+Every worker kind's traits, in the order a run takes them.
+
+### `packages/tools/src/profile/paired-kinds.ts::selectedKinds`
+
+The kinds a run names, refusing an unknown one, or with none named every kind that forces no collection, plus the others when forced collection is asked for.
+
+### `packages/tools/src/profile/paired-kinds.ts::grammarsOf`
+
+The grammars of a run a kind measures: all of them, or only its own when it has one.
+
+### `packages/tools/src/profile/paired-workloads.ts::EntryHashes`
+
+One entry's output: the hash of its render and of each edit's render, by member key.
+
+### `packages/tools/src/profile/paired-workloads.ts::Sample`
+
+One batch or measurement: each row's value, the output identity every sample of its part must repeat, the part it belongs to when it repeats the window's output, the entry hashes (computed only for the first sample of a part) and the release of what it holds.
+
+### `packages/tools/src/profile/paired-workloads.ts::Workload`
+
+How a kind is measured. A calibrated one has a warmup batch (its own sample unless it names one, with a least number of batches), the timed sample, and samples taken after the window. The others have a warmup, if any, and one measurement.
+
+### `packages/tools/src/profile/paired-workloads.ts::Engine`
+
+The engine surface a worker uses: parsing, disposal and the build profile it reports.
+
+### `packages/tools/src/profile/paired-workloads.ts::Engine::parse`
+
+Parses a source with the measured engine; the root is disposable.
+
+### `packages/tools/src/profile/paired-workloads.ts::Engine::dispose`
+
+Disposes the measured engine when the worker ends.
+
+### `packages/tools/src/profile/paired-workloads.ts::WorkloadRequest`
+
+What a workload reads: the measured tree, kind, grammar, node storage and whether forced-collection work was asked for.
+
+### `packages/tools/src/profile/paired-workloads.ts::scriptModule`
+
+A module of the runner's own tree imported by path, typed by the caller: the batch code the CI workers run is `.mjs`, outside the TypeScript build.
+
+### `packages/tools/src/profile/paired-workloads.ts::workload`
+
+The workload of a request's kind, over the batch code the CI workers run (`corpus-batch.mjs`, `built-text.mjs`, `construction-cases.mjs`, `held-trees.mjs`). The corpus kind with forced collection times the pipeline again, count batches after two settled GCs (`matchedPipelineMs`), so every version starts that window just after its dead trees are reclaimed. The construction kind times every case once a batch, in an order rotated by batch, then the long list after the cases (`longList.`); its entries are the cases and that list. Memory and held kinds report the heap-plus-external and resident-set deltas in bytes.

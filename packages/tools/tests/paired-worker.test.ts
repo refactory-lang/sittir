@@ -9,9 +9,9 @@ import type { WorkerRequest, WorkerResult } from '../src/profile/paired-worker.t
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const WORKER = join(ROOT, 'packages/tools/dist/profile/paired-worker.js');
 
-function run(request: Omit<WorkerRequest, 'out' | 'tree'>, env: NodeJS.ProcessEnv = {}): WorkerResult {
+function run(request: Omit<WorkerRequest, 'out' | 'tree' | 'gc'> & { readonly gc?: boolean }, env: NodeJS.ProcessEnv = {}): WorkerResult {
 	const out = join(mkdtempSync(join(tmpdir(), 'paired-worker-')), 'result.json');
-	execFileSync(process.execPath, ['--expose-gc', WORKER, JSON.stringify({ ...request, tree: ROOT, out })], {
+	execFileSync(process.execPath, ['--expose-gc', WORKER, JSON.stringify({ gc: false, ...request, tree: ROOT, out })], {
 		env: { ...process.env, NODE_ENV: 'production', ...env },
 		stdio: ['ignore', 'ignore', 'inherit']
 	});
@@ -40,6 +40,37 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		const object = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs: 0, count: 1 });
 		const arena = run({ kind: 'corpus', grammar: 'regex', storage: 'arena', warmupMs: 0, count: 1 });
 		expect(arena.signature).toBe(object.signature);
+	});
+
+	it('times the corpus pipeline again after forced collection only when asked', () => {
+		const plain = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs: 0, count: 2 });
+		const forced = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs: 0, count: 2, gc: true });
+		expect(plain.rows['corpus.matchedPipelineMs']).toBeUndefined();
+		expect(forced.rows['corpus.matchedPipelineMs']).toHaveLength(2);
+		expect(forced.signature).toBe(plain.signature);
+	});
+
+	it('times every construction case, then the long list after them', () => {
+		const result = run({ kind: 'construction', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
+		expect(result.rows['construction.2000 distinct name.buildMs']).toHaveLength(1);
+		expect(result.rows['construction.8000 commented.pipelineMs']).toHaveLength(1);
+		expect(result.rows['construction.longList.editMs']).toHaveLength(7);
+		expect(result.byEntry?.map((entry) => entry.name)).toContain('49153 parsed items after construction');
+		expect(result.byEntry).toHaveLength(9);
+	});
+
+	it('times the long list alone', () => {
+		const result = run({ kind: 'list', grammar: 'rust', storage: 'arena', warmupMs: 0, count: 2 });
+		expect(result.rows['list.editMs']).toHaveLength(2);
+		expect(result.byEntry?.map((entry) => entry.name)).toEqual(['49153 parsed items']);
+	});
+
+	it('measures retained and held memory once, in bytes', () => {
+		const retained = run({ kind: 'memory', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
+		expect(retained.rows['memory.heapPlusExternalBytes']![0]).toBeGreaterThan(0);
+		const held = run({ kind: 'held-unread', grammar: 'regex', storage: 'object', warmupMs: 0, count: 1 });
+		expect(held.rows['held-unread.heapPlusExternalBytes']).toHaveLength(1);
+		expect(held.rows['held-unread.rssBytes']).toHaveLength(1);
 	});
 
 	it('times the built side in its own kind', () => {

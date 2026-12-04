@@ -694,7 +694,8 @@ Time built trees in interleaved A/B process pairs under a fixed sampling policy,
 **Options**
 
 - `--grammars <grammars...>` — Defaults to all stable grammars
-- `--kinds <kinds...>` — Worker kinds: corpus, built (both unless named)
+- `--kinds <kinds...>` — Worker kinds: corpus, built, construction, list, memory, held-read, held-unread, held-dropped (the timed ones unless named; construction, list and memory measure rust alone)
+- `--gc` — Add the forced-collection work: the corpus pipeline again after forced GC, retained memory and the held-tree kinds
 - `--aa <pairs>` — An A/A run of the first version alone, with this many pairs per kind and grammar
 - `--profile <profile>` — The cargo profile every tree's addons were built under (the base's stamp unless named)
 - `--hold-peers` — On macOS, keep other sessions' work on the efficiency cores for the whole run
