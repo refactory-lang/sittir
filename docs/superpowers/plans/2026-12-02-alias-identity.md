@@ -1001,6 +1001,8 @@ interface SerializedAlias {
 	aliasStorage: string;
 	typeName: string;
 	irKey: string;
+	builderPath: string[];
+	builderPathAlternates?: string[][];
 	seated?: true;
 	renamedFrom?: string;
 	splitFrom?: string;
@@ -1014,6 +1016,8 @@ function serializeAlias(node: AssembledAlias, storage: StorageNode): SerializedA
 		aliasStorage: storage.kind,
 		typeName: node.typeName,
 		irKey: node.irKey,
+		builderPath: node.builderPath,
+		...(node.builderPathAlternates === undefined ? {} : { builderPathAlternates: node.builderPathAlternates }),
 		...(node.seated ? { seated: true } : {}),
 		...(node.renamedFrom === undefined ? {} : { renamedFrom: node.renamedFrom }),
 		...(node.splitFrom === undefined ? {} : { splitFrom: node.splitFrom }),
@@ -1022,6 +1026,7 @@ function serializeAlias(node: AssembledAlias, storage: StorageNode): SerializedA
 }
 ```
 
+  - **The builder path is identity** (12-04, from the run): an alias entry writes its own `builderPath` and `builderPathAlternates`, the display's builder route, and `resolvedModelNodes` takes every identity field from the alias entry, never from its storage, which supplies shape only. Without them the spread took the storage's (`method_declaration` → `["functionDefinition"]`), and `bindings-inventory --check` reported 24 routed members no interface declares. The types above are the shape implement confirms against `AssembledAlias`.
   - Add `| SerializedAlias` to `type SerializedNode`. `serializeNode`'s `alias` case (R1) returns `serializeAlias(n, n.storageNode)`.
   - `buildNodeModel` skips the factory-data fields for an alias entry: right after `serializeNode(...)`, write `if (serialized.modelType === 'alias') { nodes.push(serialized); continue; }`.
 - [ ] **Step 2: The reader helper** in `bindings/input.ts`:
