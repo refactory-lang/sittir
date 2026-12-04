@@ -21,6 +21,7 @@ import {
 	type Decision,
 	type Range
 } from './paired-statistics.ts';
+import { appendNoiseHistory, noiseHistoryPath, readNoiseHistory, rowFloor, type NoiseEntry } from './paired-history.ts';
 import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-identity.ts';
 import { parsePerf, pinnedCpus, thisHost, workerCommand, type Counters, type Host, type Launch } from './paired-launch.ts';
 import { KINDS, grammarsOf, selectedKinds, type WorkerKind } from './paired-kinds.ts';
@@ -47,6 +48,7 @@ export interface PairedOptions {
 export interface PairedSeams {
 	readonly spawnWorker?: (request: WorkerRequest, launch: Launch) => Promise<WorkerResult>;
 	readonly host?: Host;
+	readonly history?: string;
 	readonly readConditions?: () => Promise<Conditions>;
 	readonly gate?: (versions: readonly Version[], grammars: readonly string[], profile: NativeProfile) => Promise<void>;
 	readonly fingerprint?: (tree: string, into: string) => void;
@@ -85,6 +87,7 @@ export interface RowSummary {
 	readonly ratios: readonly number[];
 	readonly median: number | null;
 	readonly range: Range | null;
+	readonly floor: number | null;
 	readonly delta: number;
 	readonly decision: RowDecision;
 }
@@ -213,6 +216,9 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const rows: RowSummary[] = [];
 	const control: ControlSummary[] = [];
 	const contaminated: PairedSummary['contaminated'][number][] = [];
+	const historyPath = seams.history ?? noiseHistoryPath(out);
+	const earlier = readNoiseHistory(historyPath);
+	const measuredNoise: NoiseEntry[] = [];
 	const controlRatios = new Map<string, { kind: WorkerKind; grammar: string; row: string; ratios: number[]; contaminatedRatios: number[] }>();
 	const addControl = (kind: WorkerKind, grammar: string, values: Map<string, RowValues>, dirty: boolean) => {
 		for (const [row, pairValues] of values) {
@@ -221,6 +227,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			const key = `${kind} ${grammar} ${row}`;
 			const entry = controlRatios.get(key) ?? { kind, grammar, row, ratios: [], contaminatedRatios: [] };
 			(dirty ? entry.contaminatedRatios : entry.ratios).push(ratio);
+			if (!dirty) measuredNoise.push({ at: new Date().toISOString(), cpu: machine?.cpuModel ?? 'unknown', grammar, row, ratio });
 			controlRatios.set(key, entry);
 		}
 	};
@@ -229,7 +236,9 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		const seenRows = new Set<string>();
 		const unrated = new Set<string>();
 		const decided = new Map<string, Decision>();
-		const delta = effectiveDelta(null);
+		const history = [...earlier, ...measuredNoise];
+		const floorOf = (row: string) => rowFloor(history, grammar, row);
+		const deltaOf = (row: string) => effectiveDelta(floorOf(row));
 		let pairs = 0;
 		let target = PAIRS_START;
 		let dirty = 0;
@@ -255,14 +264,14 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			}
 			if (pairs < target) continue;
 			const rated = [...clean].filter(([row]) => !unrated.has(row));
-			for (const [row, { ratios }] of rated) if (!decided.has(row) && decidePairs(ratios, delta) !== 'inconclusive') decided.set(row, decidePairs(ratios, delta));
+			for (const [row, { ratios }] of rated) if (!decided.has(row) && decidePairs(ratios, deltaOf(row)) !== 'inconclusive') decided.set(row, decidePairs(ratios, deltaOf(row)));
 			target += rated.some(([row]) => !decided.has(row)) ? morePairs(pairs, 'inconclusive') : 0;
 		}
 		if (dirty > 1) contaminated.push({ kind, grammar, versus: other.name, reasons: reasonsSeen });
 		return [...seenRows].map((row) => {
 			const entry = clean.get(row) ?? { base: [], other: [], ratios: [] };
 			const rated = !unrated.has(row) && entry.ratios.length > 0;
-			const final: Decision = !rated || pairs < PAIRS_MAX ? 'inconclusive' : decideFinal(entry.ratios, delta, seed);
+			const final: Decision = !rated || pairs < PAIRS_MAX ? 'inconclusive' : decideFinal(entry.ratios, deltaOf(row), seed);
 			return {
 				kind,
 				grammar,
@@ -274,7 +283,8 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 				ratios: entry.ratios,
 				median: medianOrNull(entry.ratios),
 				range: entry.ratios.length ? bootstrapMedianRange(entry.ratios, seed) : null,
-				delta,
+				floor: floorOf(row),
+				delta: deltaOf(row),
 				decision: worded(kind, dirty > 1 ? 'contaminated' : unrated.has(row) ? 'inconclusive' : (decided.get(row) ?? final))
 			};
 		});
@@ -359,6 +369,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			moved.push(version.name);
 		}
 	}
+	if (!moved.includes(base.name)) appendNoiseHistory(historyPath, measuredNoise);
 	const { mismatches, ...verdict } = judgeIdentity(versions, identity, runs);
 	const summary: PairedSummary = {
 		cpu: machine?.cpuModel ?? 'unknown',
@@ -412,10 +423,10 @@ export function summaryMarkdown(summary: PairedSummary): string {
 		lines.push('');
 	}
 	if (summary.rows.length) {
-		lines.push('## Rows', '', '| grammar | row | versus | base | other | pairs | median | range | δ | decision |', '|---|---|---|---|---|---|---|---|---|---|');
+		lines.push('## Rows', '', '| grammar | row | versus | base | other | pairs | median | range | noise floor | δ | decision |', '|---|---|---|---|---|---|---|---|---|---|---|');
 		for (const r of summary.rows)
 			lines.push(
-				`| ${r.grammar} | ${r.row} | ${r.versus} | ${amount(r.base, r.unit)} | ${amount(r.other, r.unit)} | ${r.ratios.map(percent).join(' ') || '–'} | ${percent(r.median)} | ${r.range ? `${percent(r.range.low)}–${percent(r.range.high)}` : '–'} | ${(r.delta * 100).toFixed(1)}% | ${r.decision} |`
+				`| ${r.grammar} | ${r.row} | ${r.versus} | ${amount(r.base, r.unit)} | ${amount(r.other, r.unit)} | ${r.ratios.map(percent).join(' ') || '–'} | ${percent(r.median)} | ${r.range ? `${percent(r.range.low)}–${percent(r.range.high)}` : '–'} | ${r.floor === null ? '–' : `${(r.floor * 100).toFixed(1)}%`} | ${(r.delta * 100).toFixed(1)}% | ${r.decision} |`
 			);
 		lines.push('');
 	}

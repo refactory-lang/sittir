@@ -308,7 +308,7 @@ A paired run: its versions (the first is the base), grammars (every stable gramm
 
 ### `packages/tools/src/profile/paired.ts::PairedSeams`
 
-What a test may stand in for: spawning a worker, the host's platform and isolated cores, reading the machine, the gate, fingerprinting and its comparison, the check that the runner itself is built, and the master reference.
+What a test may stand in for: spawning a worker, the host's platform and isolated cores, the noise-floor history file, reading the machine, the gate, fingerprinting and its comparison, the check that the runner itself is built, and the master reference.
 
 ### `packages/tools/src/profile/paired.ts::Receipt`
 
@@ -316,7 +316,7 @@ One worker as run: version label, kind, grammar, pair (−1 for calibration), wh
 
 ### `packages/tools/src/profile/paired.ts::RowSummary`
 
-One row against one version: its unit, the median value each side held over the clean pairs, the clean pair ratios, their median and bootstrap range (none when no pair gave a ratio), the band it was decided at and its decision.
+One row against one version: its unit, the median value each side held over the clean pairs, the clean pair ratios, their median and bootstrap range (none when no pair gave a ratio), the noise floor of its history and the band it was decided at, and its decision.
 
 ### `packages/tools/src/profile/paired.ts::ControlSummary`
 
@@ -328,7 +328,7 @@ A run's result: CPU, node, V8, profile and pinned CPUs, the versions, every row,
 
 ### `packages/tools/src/profile/paired.ts::run`
 
-Measures built trees in interleaved pairs. It checks the runner is built, gates and fingerprints the trees, holds peers if asked, then calibrates each calibrated kind and grammar on the base (a rust-only kind runs on rust, when rust is among the grammars; the other kinds take one measurement). An A/A run times that many base-against-base pairs. An A/B run times one A/A control pair per kind on the first grammar, then each version against the base, pair order alternating, three pairs at first and more under the sampling policy, every worker pinned as `pinnedCpus` says, each row's decision fixed at the first check that decides it, then a second control pair. With diagnostic runs asked for, each kind and grammar then runs once more for each version; those runs join no receipt, row or identity check (`diagnostics.json` and the summary's own section). A row one of whose values is zero or below has no ratio: it stays inconclusive and asks for no more pairs. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails ends the run with exit 2 and no summary. Exit 1 when the identity rule finds a mismatch (`judgeIdentity` over every worker) or a tree changed during the run; else 0.
+Measures built trees in interleaved pairs. It checks the runner is built, gates and fingerprints the trees, holds peers if asked, then calibrates each calibrated kind and grammar on the base (a rust-only kind runs on rust, when rust is among the grammars; the other kinds take one measurement). An A/A run times that many base-against-base pairs. An A/B run times one A/A control pair per kind on the first grammar, then each version against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's band widened by its noise floor over the earlier history and this run's clean A/A pairs so far, which are appended to the history once the run ends with the base's tree unchanged, every worker pinned as `pinnedCpus` says, each row's decision fixed at the first check that decides it, then a second control pair. With diagnostic runs asked for, each kind and grammar then runs once more for each version; those runs join no receipt, row or identity check (`diagnostics.json` and the summary's own section). A row one of whose values is zero or below has no ratio: it stays inconclusive and asks for no more pairs. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails ends the run with exit 2 and no summary. Exit 1 when the identity rule finds a mismatch (`judgeIdentity` over every worker) or a tree changed during the run; else 0.
 
 ### `packages/tools/src/profile/paired.ts::summaryMarkdown`
 
@@ -505,3 +505,31 @@ The counters of `perf stat -x,` output: each event's counts summed over the PMUs
 ### `packages/tools/src/profile/paired.ts::Diagnostic`
 
 One diagnostic run: version, kind, grammar, batch count and pinned CPUs; its counters, whether they cover the whole process (under `perf stat`) or the timed window (`process.resourceUsage()` where there is no `perf`, which gives context switches alone), what was unsupported, and its result file (none when nothing ran).
+
+### `packages/tools/src/profile/hold-peers.ts::MAC_STATE_DIR`
+
+The tool's state directory on macOS, `~/Library/Caches/sittir`: the peer hold's ledger and the paired runner's noise-floor history live in it.
+
+### `packages/tools/src/profile/paired-history.ts::NoiseEntry`
+
+One clean A/A ratio of a row: when it was measured, on which CPU, for which grammar and row.
+
+### `packages/tools/src/profile/paired-history.ts::HISTORY_PAIRS`
+
+How many of a row's latest A/A ratios its noise floor is taken over, twenty.
+
+### `packages/tools/src/profile/paired-history.ts::noiseHistoryPath`
+
+The machine's noise-floor history, one JSON entry a line: beside the peer hold's ledger on macOS, in `~/.cache/sittir` elsewhere, and in the run's output directory in CI (`CI` set), where a host changes from job to job and only the run's own ratios mean anything.
+
+### `packages/tools/src/profile/paired-history.ts::readNoiseHistory`
+
+A history file's entries in the order written, empty when there is none.
+
+### `packages/tools/src/profile/paired-history.ts::appendNoiseHistory`
+
+Appends entries to a history file, creating its directory.
+
+### `packages/tools/src/profile/paired-history.ts::rowFloor`
+
+A row's noise floor over its last `HISTORY_PAIRS` ratios for a grammar, or `null` when the history holds none.

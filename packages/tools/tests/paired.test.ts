@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Conditions } from '../src/profile/paired-conditions.ts';
 import { run, type PairedSeams, type PairedSummary, type Receipt } from '../src/profile/paired.ts';
+import { appendNoiseHistory, readNoiseHistory } from '../src/profile/paired-history.ts';
 import type { Launch } from '../src/profile/paired-launch.ts';
 import type { WorkerRequest, WorkerResult } from '../src/profile/paired-worker.ts';
 
@@ -23,6 +24,7 @@ function harness(script: Script) {
 	let conditionsRead = 0;
 	const seams: PairedSeams = {
 		harness: () => {},
+		history: join(out, 'history.jsonl'),
 		gate: async () => {},
 		fingerprint: () => {},
 		sameFingerprint: () => {},
@@ -222,6 +224,36 @@ describe('the paired run', () => {
 		expect(await run(options(h.out, { diagnose: true }), h.seams)).toBe(0);
 		expect(h.summary().diagnostics[0]).toMatchObject({ instructions: null, contextSwitches: 5 });
 		expect(h.summary().diagnostics[0]!.unsupported[0]).toContain('instructions');
+	});
+
+	it("widens a row's band by the noise floor of its earlier A/A pairs", async () => {
+		const h = harness({ time: (request) => (isFeature(request) ? 105 : 100) });
+		appendNoiseHistory(h.seams.history!, Array.from({ length: 20 }, () => ({ at: '2000-01-01', cpu: 'test cpu', grammar: 'regex', row: 'corpus.parseMs', ratio: 1.2 })));
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		const row = h.summary().rows[0]!;
+		expect(row.decision).toBe('equal');
+		expect(row.floor).toBeCloseTo(0.2, 10);
+		expect(row.delta).toBeCloseTo(0.2, 10);
+	});
+
+	it("appends each run's clean A/A ratios, and none of a contaminated pair or a moved base", async () => {
+		const clean = harness({ time: () => 100 });
+		await run(options(clean.out), clean.seams);
+		expect(readNoiseHistory(clean.seams.history!).map((e) => [e.grammar, e.row, e.ratio])).toEqual([
+			['regex', 'corpus.parseMs', 1],
+			['regex', 'corpus.parseMs', 1]
+		]);
+		const busy = harness({ time: () => 100, busy: () => true });
+		await run(options(busy.out), busy.seams);
+		expect(readNoiseHistory(busy.seams.history!)).toEqual([]);
+		const moved = harness({ time: () => 100 });
+		await run(options(moved.out), {
+			...moved.seams,
+			sameFingerprint: () => {
+				throw new Error('moved');
+			}
+		});
+		expect(readNoiseHistory(moved.seams.history!)).toEqual([]);
 	});
 
 	it('records the commit of a version naming the master reference', async () => {
