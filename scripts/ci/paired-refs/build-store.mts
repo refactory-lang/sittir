@@ -54,7 +54,14 @@ const labelOf = (name: string): string => name.replace(/\.(tar\.gz|manifest\.jso
 const kindOf = (label: string): string => label.replace(/-[0-9a-f]{32}$/, '');
 
 function deleteAsset(asset: string, name: string): void {
-	gh(['api', '-X', 'DELETE', `repos/${process.env.GITHUB_REPOSITORY}/releases/assets/${asset}`]);
+	try {
+		gh(['api', '-X', 'DELETE', `repos/${process.env.GITHUB_REPOSITORY}/releases/assets/${asset}`]);
+	} catch (err) {
+		const stderr = err instanceof Error && 'stderr' in err ? String(err.stderr) : '';
+		if (!stderr.includes('HTTP 404')) throw err;
+		console.log(`already deleted ${name}`);
+		return;
+	}
 	console.log(`pruned ${name}`);
 }
 
