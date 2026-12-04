@@ -700,6 +700,7 @@ Time built trees in interleaved A/B process pairs under a fixed sampling policy,
 - `--aa <pairs>` — An A/A run of the first version alone, with this many pairs per kind and grammar
 - `--profile <profile>` — The cargo profile every tree's addons were built under (the base's stamp unless named)
 - `--hold-peers` — On macOS, keep other sessions' work on the efficiency cores for the whole run
+- `--cpus <list>` — On Linux, pin every worker to these CPUs with taskset (the isolated cores when the kernel has some and none is named)
 - `--seed <n>` — The bootstrap seed (default: `1`)
 - `--output <dir>` — Where receipts, raw samples and the summary are written
 

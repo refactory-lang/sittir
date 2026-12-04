@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Conditions } from '../src/profile/paired-conditions.ts';
 import { run, type PairedSeams, type PairedSummary, type Receipt } from '../src/profile/paired.ts';
+import type { Launch } from '../src/profile/paired-launch.ts';
 import type { WorkerRequest, WorkerResult } from '../src/profile/paired-worker.ts';
 
 const clean: Conditions = { idle: 95, load1: 0.5, memoryPressure: 'normal', thermal: 'nominal', busy: [] };
@@ -18,6 +19,7 @@ interface Script {
 function harness(script: Script) {
 	const out = mkdtempSync(join(tmpdir(), 'paired-run-'));
 	const requests: WorkerRequest[] = [];
+	const launches: Launch[] = [];
 	let conditionsRead = 0;
 	const seams: PairedSeams = {
 		harness: () => {},
@@ -25,7 +27,9 @@ function harness(script: Script) {
 		fingerprint: () => {},
 		sameFingerprint: () => {},
 		readConditions: async () => ({ ...clean, busy: script.busy?.(conditionsRead++) ? ['rustc --crate-name peer'] : [] }),
-		spawnWorker: async (request) => {
+		host: { platform: 'darwin', isolated: () => '' },
+		spawnWorker: async (request, launch) => {
+			launches.push(launch);
 			const call = requests.push(request);
 			if (script.fail?.(call)) throw new Error(`worker ${call} exited 1`);
 			const ms = script.time(request, call);
@@ -46,7 +50,7 @@ function harness(script: Script) {
 	};
 	const summary = (): PairedSummary => JSON.parse(readFileSync(join(out, 'summary.json'), 'utf8')) as PairedSummary;
 	const receipts = (): Receipt[] => JSON.parse(readFileSync(join(out, 'receipts.json'), 'utf8')) as Receipt[];
-	return { out, seams, requests, summary, receipts };
+	return { out, seams, requests, launches, summary, receipts };
 }
 
 const options = (out: string, extra: object = {}) => ({
@@ -174,6 +178,15 @@ describe('the paired run', () => {
 		expect(measured.has('construction regex')).toBe(false);
 		expect([...measured].some((key) => key.startsWith('held') || key.startsWith('memory'))).toBe(false);
 		expect(h.requests.every((request) => request.gc === false)).toBe(true);
+	});
+
+	it('pins every worker to the named CPUs on Linux, recording them', async () => {
+		const h = harness({ time: () => 100 });
+		const seams: PairedSeams = { ...h.seams, host: { platform: 'linux', isolated: () => '' } };
+		expect(await run(options(h.out, { cpus: '2-3' }), seams)).toBe(0);
+		expect(h.launches.every((launch) => launch.cpus === '2-3')).toBe(true);
+		expect(h.receipts().every((r) => r.cpus === '2-3')).toBe(true);
+		expect(h.summary().cpus).toBe('2-3');
 	});
 
 	it('records the commit of a version naming the master reference', async () => {

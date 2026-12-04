@@ -22,6 +22,7 @@ import {
 	type Range
 } from './paired-statistics.ts';
 import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-identity.ts';
+import { pinnedCpus, thisHost, workerCommand, type Host, type Launch } from './paired-launch.ts';
 import { KINDS, grammarsOf, selectedKinds, type WorkerKind } from './paired-kinds.ts';
 import { WARMUP_MS, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
 import { median } from './storage-common.ts';
@@ -38,11 +39,13 @@ export interface PairedOptions {
 	readonly profile?: NativeProfile;
 	readonly output: string;
 	readonly holdPeers?: boolean;
+	readonly cpus?: string;
 	readonly seed?: number;
 }
 
 export interface PairedSeams {
-	readonly spawnWorker?: (request: WorkerRequest) => Promise<WorkerResult>;
+	readonly spawnWorker?: (request: WorkerRequest, launch: Launch) => Promise<WorkerResult>;
+	readonly host?: Host;
 	readonly readConditions?: () => Promise<Conditions>;
 	readonly gate?: (versions: readonly Version[], grammars: readonly string[], profile: NativeProfile) => Promise<void>;
 	readonly fingerprint?: (tree: string, into: string) => void;
@@ -64,6 +67,7 @@ export interface Receipt {
 	readonly before: Conditions;
 	readonly after: Conditions;
 	readonly contaminated: readonly string[];
+	readonly cpus: string | null;
 	readonly result: string;
 }
 
@@ -98,6 +102,7 @@ export interface PairedSummary {
 	readonly node: string;
 	readonly v8: string;
 	readonly profile: NativeProfile;
+	readonly cpus: string | null;
 	readonly versions: readonly Version[];
 	readonly rows: readonly RowSummary[];
 	readonly control: readonly ControlSummary[];
@@ -109,8 +114,9 @@ export interface PairedSummary {
 
 const WORKER = fileURLToPath(new URL('./paired-worker.js', import.meta.url));
 
-async function spawnWorker(request: WorkerRequest): Promise<WorkerResult> {
-	await execute(process.execPath, ['--expose-gc', WORKER, JSON.stringify(request)], {
+async function spawnWorker(request: WorkerRequest, launch: Launch): Promise<WorkerResult> {
+	const { command, args } = workerCommand(process.execPath, ['--expose-gc', WORKER, JSON.stringify(request)], launch);
+	await execute(command, [...args], {
 		cwd: request.tree,
 		maxBuffer: 16 << 20,
 		env: { ...process.env, NODE_ENV: 'production' }
@@ -150,6 +156,8 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const unmeasured = options.kinds?.length ? selectedKinds(options.kinds, gc).find((kind) => !grammarsOf(kind, grammars).length) : undefined;
 	if (unmeasured !== undefined) throw new Error(`${unmeasured} measures ${KINDS[unmeasured].grammar} alone, which --grammars leaves out`);
 	if (!planned.length) throw new Error('nothing to measure');
+	const host = seams.host ?? thisHost;
+	const launch: Launch = { cpus: pinnedCpus(options.cpus, host) };
 	const profile = options.profile ?? (await builtProfile(base.tree, grammars[0]!));
 	const seed = options.seed ?? 1;
 	const out = options.output;
@@ -169,12 +177,12 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		const before = last ?? (await conditions());
 		const result = join(out, 'results', `${kind}-${grammar}-${label}-${pair}-${order}.json`);
 		const start = new Date().toISOString();
-		const measured = await spawn({ tree: version.tree, kind, grammar, storage: version.storage, gc, warmupMs: WARMUP_MS, count, out: result });
+		const measured = await spawn({ tree: version.tree, kind, grammar, storage: version.storage, gc, warmupMs: WARMUP_MS, count, out: result }, launch);
 		const end = new Date().toISOString();
 		const after = await conditions();
 		last = after;
 		const reasons = [...new Set([...contamination(before), ...contamination(after)])];
-		receipts.push({ version: label, kind, grammar, pair, aa, order, count: measured.count, start, end, before, after, contaminated: reasons, result });
+		receipts.push({ version: label, kind, grammar, pair, aa, order, count: measured.count, start, end, before, after, contaminated: reasons, cpus: launch.cpus, result });
 		writeFileSync(join(out, 'receipts.json'), JSON.stringify(receipts, null, 2) + '\n');
 		machine ??= measured;
 		runs.push({ version: version.name, kind, grammar, byEntry: measured.byEntry, facts: measured.facts });
@@ -312,6 +320,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		node: machine?.node ?? process.version,
 		v8: machine?.v8 ?? process.versions.v8,
 		profile,
+		cpus: launch.cpus,
 		versions,
 		rows,
 		control,
@@ -334,7 +343,8 @@ const amount = (value: number | null, unit: RowSummary['unit']): string =>
 	value === null ? '–' : unit === 'ms' ? `${value.toFixed(3)} ms` : `${(value / 2 ** 20).toFixed(3)} MiB`;
 
 export function summaryMarkdown(summary: PairedSummary): string {
-	const lines = [`# Paired run`, '', `${summary.cpu}, node ${summary.node}, V8 ${summary.v8}, ${summary.profile} builds.`, ''];
+	const pinned = summary.cpus === null ? '' : `, workers pinned to CPUs ${summary.cpus}`;
+	const lines = [`# Paired run`, '', `${summary.cpu}, node ${summary.node}, V8 ${summary.v8}, ${summary.profile} builds${pinned}.`, ''];
 	const references = summary.versions.filter((version) => version.commit !== undefined);
 	if (references.length) lines.push(...references.map((version) => `${version.name} is the master reference at ${version.commit}.`), '');
 	if (summary.mismatches.length || summary.moved.length) {
