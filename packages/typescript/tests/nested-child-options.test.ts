@@ -21,20 +21,20 @@ describe.each(['object', 'arena'] as const)('a nested config option reaches the 
 	it('gives a type parameter constraint its operator', async () => {
 		const ts = await engine;
 		const parameter = ts.build.typeParameter({
-			name: ts.kinds.TypeIdentifier,
-			constraint: { operator: ts.kinds.Colon, type: ts.kinds.TypeIdentifier }
+			name: ts.build.identifier('T'),
+			constraint: { operator: ts.kinds.Colon, type: ts.build.identifier('U') }
 		} as never) as unknown as { constraint(): { operator(): unknown } };
 		expect(parameter.constraint().operator()).toBe(ts.kinds.Colon);
 	});
 
 	it.each([
-		['method_definition_setter', 'methodDefinitionSetter', { name: 'PropertyIdentifier' }],
-		['method_signature_setter', 'methodSignatureSetter', { name: 'PropertyIdentifier' }],
-		['abstract_method_signature_setter', 'abstractMethodSignatureSetter', { name: 'PropertyIdentifier' }]
-	] as const)('renders the trailing comma a %s takes through its nested parameters config', async (_kind, builder, required) => {
+		['method_definition_setter', 'methodDefinitionSetter'],
+		['method_signature_setter', 'methodSignatureSetter'],
+		['abstract_method_signature_setter', 'abstractMethodSignatureSetter']
+	] as const)('renders the trailing comma a %s takes through its nested parameters config', async (_kind, builder) => {
 		const ts = await engine;
 		const config: Record<string, unknown> = {
-			name: ts.kinds[required.name as keyof typeof ts.kinds],
+			name: ts.build.identifier('a'),
 			parameters: { elements: { item: { pattern: ts.kinds.This }, trailingComma: ts.kinds.Comma } }
 		};
 		if (builder === 'methodDefinitionSetter') config['body'] = ts.build.statementBlock();
@@ -68,7 +68,7 @@ describe.each(['object', 'arena'] as const)('a nested config tagged with its kin
 		const ambient = ts.build.ambientDeclaration({
 			content: {
 				$type: ts.kinds.AmbientDeclarationModule,
-				name: ts.kinds.PropertyIdentifier,
+				name: ts.build.identifier('a'),
 				type: ts.kinds.Type,
 				terminator: ts.kinds.AutomaticSemicolon
 			}
@@ -105,8 +105,8 @@ describe.each(['object', 'arena'] as const)('an option split keeps the slots the
 
 	it('builds a constraint whose type is inherited and whose operator is its own', async () => {
 		const ts = await engine;
-		const constraint = Object.assign(Object.create({ type: ts.kinds.TypeIdentifier }), { operator: ts.kinds.Colon });
-		const parameter = ts.build.typeParameter({ name: ts.kinds.TypeIdentifier, constraint } as never) as unknown as {
+		const constraint = Object.assign(Object.create({ type: ts.build.identifier('U') }), { operator: ts.kinds.Colon });
+		const parameter = ts.build.typeParameter({ name: ts.build.identifier('T'), constraint } as never) as unknown as {
 			constraint(): { operator(): unknown; type(): unknown };
 		};
 		expect(parameter.constraint().operator()).toBe(ts.kinds.Colon);
@@ -115,11 +115,11 @@ describe.each(['object', 'arena'] as const)('an option split keeps the slots the
 
 	it('builds a tagged constraint whose type is inherited and whose operator is its own', async () => {
 		const ts = await engine;
-		const constraint = Object.assign(Object.create({ type: ts.kinds.TypeIdentifier }), {
+		const constraint = Object.assign(Object.create({ type: ts.build.identifier('U') }), {
 			$type: ts.kinds.Constraint,
 			operator: ts.kinds.Colon
 		});
-		const parameter = ts.build.typeParameter({ name: ts.kinds.TypeIdentifier, constraint } as never) as unknown as {
+		const parameter = ts.build.typeParameter({ name: ts.build.identifier('T'), constraint } as never) as unknown as {
 			constraint(): { operator(): unknown; type(): unknown };
 		};
 		expect(parameter.constraint().operator()).toBe(ts.kinds.Colon);
@@ -129,14 +129,14 @@ describe.each(['object', 'arena'] as const)('an option split keeps the slots the
 	it('reads a getter slot against the config it was written on', async () => {
 		const ts = await engine;
 		const colon = ts.kinds.Colon;
-		const identifier = ts.kinds.TypeIdentifier;
+		const identifier = ts.build.identifier('U');
 		const constraint = {
 			operator: colon,
 			get type() {
 				return this.operator === colon ? identifier : undefined;
 			}
 		};
-		const parameter = ts.build.typeParameter({ name: identifier, constraint } as never) as unknown as {
+		const parameter = ts.build.typeParameter({ name: ts.build.identifier('T'), constraint } as never) as unknown as {
 			constraint(): { operator(): unknown; type(): unknown };
 		};
 		expect(parameter.constraint().operator()).toBe(colon);
