@@ -1,7 +1,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
-import type { GrammarRule, SymbolRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
+import type { ReplacingFn } from '../codegen/src/dsl/transform/transform.ts';
 import { alias, enrich, field, preference, reauthored, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const TEXT_BLOCK_PRODUCTION = 'JLS TextBlock: `"""` {TextBlockWhiteSpace} LineTerminator {TextBlockCharacter} `"""`';
@@ -36,14 +36,16 @@ const QUALIFIED_SUPER_FIELD_WITNESSES = [
 const VOID_PRODUCTION =
 	'JLS 4.1, 8.4.5 and 15.8.2: `void` is no type. It stands only as a method\'s Result (UnannType | `void`) and in the class literal `void` `.` `class`';
 
-const VOID_TYPE_WITNESSES = [
-	'class C { void x; }\n',
-	'class C { void f() { void x; } }\n',
-	'class C { void[] a; }\n',
-	'class C { int f(Object o) { return switch (o) { case void s -> 1; default -> 0; }; } }\n'
-].map((text) => ({ text, form: [{ symbol: 'void_type' }], kind: '_unannotated_type', production: VOID_PRODUCTION }) as const);
+const voidTypeWitness = (text: string) => ({ text, form: [{ symbol: 'void_type' }], kind: '_unannotated_type', production: VOID_PRODUCTION }) as const;
 
-const orVoid = ($: Readonly<Record<string, SymbolRule<string>>>, type: GrammarRule) => choice(type, $.void_type);
+const VOID_TYPE_WITNESSES = [
+	voidTypeWitness('class C { void x; }\n'),
+	voidTypeWitness('class C { void f() { void x; } }\n'),
+	voidTypeWitness('class C { void[] a; }\n'),
+	voidTypeWitness('class C { int f(Object o) { return switch (o) { case void s -> 1; default -> 0; }; } }\n')
+] as const;
+
+const orVoid: ReplacingFn = ($, type) => choice(type, $.void_type);
 
 const WILDCARD_IMPORT_MEANING =
 	'JLS 7.5.2 and 7.5.4: an import-on-demand declaration imports every accessible member of the package or type it names, so `a.b.*` is one clause, the name with its wildcard, as Rust reads `use a::b::*`; upstream splits the name from the `*`.';
