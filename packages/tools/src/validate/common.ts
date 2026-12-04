@@ -70,6 +70,7 @@ import {
 	type FactoryEntry,
 	type Hydrate
 } from '../grammar-internals.ts';
+import { resolvedModelNodes, type NodeModelEntry } from '@sittir/codegen/bindings';
 import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE, REPO_ROOT, UPSTREAM_WASM, grammarPackageDir, grammarRequire, isGrammar, nodeModelPath, sittirDirOf, upstreamPackage } from '@sittir/codegen/grammars';
 import { CORPUS_ROOT, localCorpusPath, upstreamCorpusDir } from '../corpus/layout.ts';
 import type {
@@ -581,48 +582,50 @@ interface ParsedNodeModel {
 	displayUnions?: DisplayFamilies;
 	root?: string | null;
 	relaxes?: RelaxationFacts | null;
-	nodes?: ReadonlyArray<{
-		kind: string;
-		irKey?: string;
-		builderPath?: readonly string[];
-		builderPathAlternates?: readonly (readonly string[])[];
-		modelType?: string;
-		typeName?: string;
-		seated?: true;
-		unit?: true;
-		renamedFrom?: string;
-		splitFrom?: string;
-		slots?: ReadonlyArray<{
-			name: string;
-			accessor: string;
-			required?: boolean;
-			multiple?: boolean;
-			nonEmpty?: boolean;
-			storage?: string;
-			registered?: boolean;
-			optionDefault?: number | string;
-			separator?: { readonly default?: number };
-			delimiterRole?: DelimiterFacetRole;
-			values?: ReadonlyArray<ParsedSlotValue>;
-		}>;
-		elementSeats?: readonly Seat[];
-		elementKinds?: readonly string[];
-		factoryShape?: FactoryShape;
-		factoryFields?: readonly string[];
-		subtypes?: readonly string[];
-		bareAccepts?: readonly string[];
-		textLeavesThrough?: readonly string[];
-		forwardsTo?: string;
-	forwardsArguments?: true;
-		defaultDelimiter?: string;
-		separatorCandidates?: readonly string[];
-		leafPattern?: string;
-		fullForm?: ModelFullForm;
-		delimiterOf?: string;
-		preference?: { readonly name: string; readonly slot: string; readonly open: string; readonly default: string };
-	}>;
+	nodes?: ReadonlyArray<NodeModelEntry<ParsedModelNode>>;
 	fieldAliasMap?: Record<string, Record<string, string>>;
 	polymorphVariants?: PolymorphVariantMap;
+}
+
+interface ParsedModelNode {
+	kind: string;
+	irKey?: string;
+	builderPath?: readonly string[];
+	builderPathAlternates?: readonly (readonly string[])[];
+	modelType?: string;
+	typeName?: string;
+	seated?: true;
+	unit?: true;
+	renamedFrom?: string;
+	splitFrom?: string;
+	slots?: ReadonlyArray<{
+		name: string;
+		accessor: string;
+		required?: boolean;
+		multiple?: boolean;
+		nonEmpty?: boolean;
+		storage?: string;
+		registered?: boolean;
+		optionDefault?: number | string;
+		separator?: { readonly default?: number };
+		delimiterRole?: DelimiterFacetRole;
+		values?: ReadonlyArray<ParsedSlotValue>;
+	}>;
+	elementSeats?: readonly Seat[];
+	elementKinds?: readonly string[];
+	factoryShape?: FactoryShape;
+	factoryFields?: readonly string[];
+	subtypes?: readonly string[];
+	bareAccepts?: readonly string[];
+	textLeavesThrough?: readonly string[];
+	forwardsTo?: string;
+	forwardsArguments?: true;
+	defaultDelimiter?: string;
+	separatorCandidates?: readonly string[];
+	leafPattern?: string;
+	fullForm?: ModelFullForm;
+	delimiterOf?: string;
+	preference?: { readonly name: string; readonly slot: string; readonly open: string; readonly default: string };
 }
 
 interface ParsedSlotValue {
@@ -746,6 +749,7 @@ export async function loadBoundNameOf(grammar: string): Promise<(name: string) =
 
 export function parseNodeModel(text: string): LoadedNodeModel {
 	const model = JSON.parse(text) as ParsedNodeModel;
+	const nodes = resolvedModelNodes(model.nodes ?? []);
 	const renamedFrom: Record<string, string> = {};
 	const splitFrom: Record<string, string> = {};
 	const irKeys: Record<string, string> = {};
@@ -783,7 +787,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const delimiterFacets: Record<string, Readonly<Record<string, DelimiterFacet>>> = {};
 	const flagTokens: Record<string, FlagTokens> = {};
 	const factorySlots: Record<string, Record<string, FactorySlotMeta>> = {};
-	for (const node of model.nodes ?? []) {
+	for (const node of nodes) {
 		if (node.irKey !== undefined) irKeys[node.kind] = node.irKey;
 		if (node.builderPath !== undefined) builderPaths[node.kind] = node.builderPath;
 		if (node.builderPathAlternates !== undefined) builderPathAlternates[node.kind] = node.builderPathAlternates;

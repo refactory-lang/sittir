@@ -8,4 +8,12 @@ describe('loadNodeModel slot tables', () => {
 		expect(model.slotMultiple.argument).toEqual({ attributeItems: true, expression: false });
 		expect(model.slotRequired.argument).toEqual({ attributeItems: false, expression: true });
 	});
+
+	it("give an alias its storage's slots under the alias's own kind", async () => {
+		const model = await loadNodeModel('python');
+		expect(model.slotRequired.format_expression?.expression).toBe(true);
+		expect(Object.keys(model.factorySlots.method_declaration ?? {})).toContain('name');
+		expect(model.typeNames.method_declaration).toBe('MethodDeclaration');
+		expect(model.modelTypes.method_declaration).not.toBe('alias');
+	});
 });
