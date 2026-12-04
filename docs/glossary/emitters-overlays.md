@@ -467,10 +467,6 @@ A construct the pinned builders can't express: a pinned builder refused what the
 
 The pinned builders as the emitter calls them: every builder, at any depth, rethrows its own refusal as a `PinnedGap` naming the construct (`b.arrowFunction.callSignature`) and the pinned sha. An `Unfit` passes through unchanged.
 
-### `packages/codegen/src/emitters/overlays/portable/emit/build.ts::Merging`
-
-An arm that builds through a `merge` mount at one of its keys, as `mergingOf` finds it: the route that fills the key whole (`whole`), the routes that go on through the mount (`through`), and the one arm the table mounts there with its path (`path`, `arm`). `mergedBody` builds a node in `whole` through the holder's builder and a structure of `path` through `arm`'s builder. An arm with no route through a `merge` mount, or with more than one mount, whole route or mounted arm there, has none, and the other checks judge it.
-
 ### `packages/codegen/src/emitters/overlays/portable/covered.ts::FamilyCoverage`
 
 A kind that reads as a family path that builds none of the kind, with that path covered: every case its slots allow reads as one of the path's refinements, so no read of the kind returns the family path itself. It names the kind's test-less read entry of the path, the refinement paths among the kind's readable entries, how many cases were read, and each case that two entries neither of which refines the other both take.
