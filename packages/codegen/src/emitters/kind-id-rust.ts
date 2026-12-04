@@ -89,6 +89,16 @@ export function decidedKindOf(nodeMap: NodeMap, ctx: DecidedKindCtx): DecidedKin
 	};
 }
 
+function idPattern(ids: readonly number[]): string {
+	const runs: [number, number][] = [];
+	for (const id of ids) {
+		const run = runs.at(-1);
+		if (run !== undefined && id === run[1] + 1) run[1] = id;
+		else runs.push([id, id]);
+	}
+	return runs.flatMap(([from, to]) => (to - from > 1 ? [`${from}..=${to}`] : from === to ? [`${from}`] : [`${from}`, `${to}`])).join(' | ');
+}
+
 export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	const { grammar, nodeMap, generatedIdTables } = config;
 	const entries = collectKindEntries(nodeMap, generatedIdTables);
@@ -134,7 +144,6 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	lines.push(`pub const ROOT_KINDS: &[KindId] = &[${kindIds(rootKindIds(nodeMap))}];`);
 
 	const { claimed, relaxed } = decided;
-	const alternatives = (ids: readonly number[]): string => ids.map((id) => String(id)).join(' | ');
 	lines.push('');
 	lines.push(`/// The kind a node with this grammar id and display id stamps: the display id where the grammar claims the node by it, or where the node is a keyword token relaxed into its word rule, the grammar id everywhere else (\`ReadCtx::decided_kind\`).`);
 	lines.push(`#[must_use]`);
@@ -144,8 +153,8 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	} else {
 		lines.push(`pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {`);
 		lines.push(`    match (grammar.0, display.0) {`);
-		if (claimed.length > 0) lines.push(`        (_, ${alternatives(claimed)}) => display,`);
-		for (const { display, tokens } of relaxed) lines.push(`        (${alternatives(tokens)}, ${display}) => display,`);
+		if (claimed.length > 0) lines.push(`        (_, ${idPattern(claimed)}) => display,`);
+		for (const { display, tokens } of relaxed) lines.push(`        (${idPattern(tokens)}, ${display}) => display,`);
 		lines.push(`        _ => grammar,`);
 		lines.push(`    }`);
 	}

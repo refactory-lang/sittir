@@ -513,8 +513,8 @@ pub const ROOT_KINDS: &[KindId] = &[KindId(176)];
 #[must_use]
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
-        (_, 475 | 476 | 478 | 479 | 480) => display,
-        (32 | 50 | 51 | 52 | 58 | 59 | 60 | 61 | 62 | 63 | 64 | 65 | 66 | 67 | 68 | 69 | 70 | 71 | 72 | 73 | 74, 1) => display,
+        (_, 475 | 476 | 478..=480) => display,
+        (32 | 50..=52 | 58..=74, 1) => display,
         _ => grammar,
     }
 }
