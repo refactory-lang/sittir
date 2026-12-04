@@ -15209,6 +15209,13 @@
             }
           ],
           "flag": true
+        },
+        {
+          "name": "name",
+          "route": "kind",
+          "kind": "self",
+          "path": null,
+          "spelled": true
         }
       ]
     },

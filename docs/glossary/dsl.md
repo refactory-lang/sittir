@@ -1727,7 +1727,7 @@ The result also keeps the original's `fixedTokens`, joined with its own, through
 ```
 
 
-It also joins each absorbed rule's own `fixedTokens` onto the host (`withFixedTokens`). Every rewrite that builds a rule from other rules absorbs them, since their ids must survive it: a collapse or splice through `withAttrsFrom`, choice factoring through `absorbAlignedIds` and `factoredSeqOf`. So it is the one place `fixedTokens` compose, and two aliases of one text that factoring merges keep both kinds they parse as.
+It also joins each absorbed rule's own `fixedTokens` onto the host (`withFixedTokens`), and its own `spelledFields` (`withSpelledFields`). Every rewrite that builds a rule from other rules absorbs them, since their ids must survive it: a collapse or splice through `withAttrsFrom`, choice factoring through `absorbAlignedIds` and `factoredSeqOf`. So it is the one place `fixedTokens` compose, and two aliases of one text that factoring merges keep both kinds they parse as.
 ### `packages/codegen/src/dsl/rule-attrs.ts::withKindFacts`
 
 ```text
@@ -9300,6 +9300,14 @@ The grammar kinds the fixed tokens in `rule` parse as: its own `fixedTokens`, a 
 ### `packages/codegen/src/dsl/rule-attrs.ts::withFixedTokens`
 
 `rule` with `kinds` added to its `fixedTokens`, sorted and without repeats, or `rule` itself when it already holds them all. Link puts there the kind a literal parses as when it differs from the kind it shows as (`compiler/link.ts::resolveRule`). Simplify adds the kinds of the literals it strips from a sequence to that sequence (`compiler/simplify.ts::simplifySeqRule`), and `absorbIds` carries each absorbed rule's `fixedTokens` onto the rule that takes its place, so an arm's fixed tokens outlive the stripping and every merge. `fixedTokensWithin` reads them.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::withSpelledFields`
+
+`rule` with `fields` (field name → kind) added to its `spelledFields`, or `rule` itself when it already holds them all. Simplify stamps there the fields of the one-word members it strips from a sequence (`compiler/simplify.ts::simplifySeqRule`), and `absorbIds` carries each absorbed rule's `spelledFields` onto the rule that takes its place, as it does `fixedTokens`, so the field outlives the stripping and every merge. `spelledFieldsWithin` reads them.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::spelledFieldsWithin`
+
+The fields a rule's form spells as one fixed word, by the kind that spells each: its own `spelledFields` and those of each member of a sequence or choice. As in `fixedTokensWithin`, a rule with a field gives only its own: what lies under a field belongs to that slot's content, not to the kind. `compiler/model/node-map.ts::AbstractAssembledCompound` stamps the result on the node as `spelledFields`.
 
 ### `packages/codegen/src/dsl/rule-metadata.ts::aliasStorageOf`
 

@@ -24,7 +24,7 @@ export const triviaFacts = Object.freeze({
 	innerKinds: INNER_SITES,
 	rebuildWrappers: new Set<number>([
 		122, 123, 124, 125, 129, 130, 131, 132, 133, 134, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321,
-		322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 371
+		322, 323, 324, 325, 327, 328, 329, 330, 331, 332, 333, 334, 372
 	]),
 	listKinds: new Set<number>([311, 312, 313, 316]),
 	layout: new Set<number>([151, 152, 153, 154, 155, 156, 157, 158]),
@@ -45,7 +45,7 @@ export const triviaFacts = Object.freeze({
 		[277, ['_elements']],
 		[282, ['_elements']],
 		[287, ['_variable_initializers']],
-		[327, ['_receiver_parameter', '_element']]
+		[328, ['_receiver_parameter', '_element']]
 	]),
 	namedUnits: new Set<number>([5, 6, 16, 67, 109, 110, 115, 116]),
 	whitespace: Object.freeze({
@@ -532,34 +532,35 @@ export const querySlots: QuerySlots = Object.freeze({
 		['value', 4, undefined, '_value']
 	],
 	325: [['inits', 0, undefined, '_init']],
-	326: [['receiverParameter', 0, undefined, '_receiver_parameter']],
-	327: [
+	326: [['object', 0, undefined, '_object']],
+	327: [['receiverParameter', 0, undefined, '_receiver_parameter']],
+	328: [
 		['receiverParameter', 0, undefined, '_receiver_parameter'],
 		['elements', 1, undefined, '_element']
 	],
-	328: [['elements', 0, undefined, '_elements']],
-	329: [
+	329: [['elements', 0, undefined, '_elements']],
+	330: [
 		['whiteSpace', 0, undefined, '_white_space'],
 		['elements', 1, undefined, '_elements']
 	],
-	330: [
+	331: [
 		['body', 0, undefined, '_body'],
 		['catchClauses', 1, undefined, '_catch_clause']
 	],
-	331: [
+	332: [
 		['body', 0, undefined, '_body'],
 		['catchClauses', 1, undefined, '_catch_clause'],
 		['finallyClause', 2, undefined, '_finally_clause']
 	],
-	332: [
+	333: [
 		['expression', 0, undefined, '_expression'],
 		['operator', 1, undefined, '_operator']
 	],
-	333: [
+	334: [
 		['operator', 0, undefined, '_operator'],
 		['expression', 1, undefined, '_expression']
 	],
-	371: [['content', 0, undefined, '_content']]
+	372: [['content', 0, undefined, '_content']]
 });
 
 export const structure: StructureTable = Object.freeze({
@@ -895,7 +896,7 @@ export const structure: StructureTable = Object.freeze({
 				'_type',
 				'ArrayCreationExpression.type',
 				'a built SimpleType',
-				[102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 371]
+				[102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 372]
 			],
 			[
 				'_content',
@@ -970,7 +971,7 @@ export const structure: StructureTable = Object.freeze({
 				'_type',
 				'UnqualifiedObjectCreationExpression.type',
 				'a built SimpleType',
-				[102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 371]
+				[102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 372]
 			],
 			['_arguments', 'UnqualifiedObjectCreationExpression.arguments', 'a built ArgumentList', [193]],
 			['_class_body', 'UnqualifiedObjectCreationExpression.classBody', 'a built ClassBody', [267]]
@@ -999,8 +1000,8 @@ export const structure: StructureTable = Object.freeze({
 			['_property', 'FieldAccess.property']
 		],
 		nodeOnly: [
-			['_object', 'FieldAccess.object', 'a built PrimaryExpression', [116, 182]],
-			['_property', 'FieldAccess.property', 'buildIdentifier(…)', [1, 115, 116]]
+			['_object', 'FieldAccess.object', 'a built PrimaryExpression / QualifiedSuper', [116, 182, 326]],
+			['_property', 'FieldAccess.property', 'buildIdentifier(…)', [1, 115]]
 		],
 		config: ['object', 'property']
 	},
@@ -1070,7 +1071,12 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'MethodReference.name']
 		],
 		nodeOnly: [
-			['_content', 'MethodReference.content', 'a built Type / PrimaryExpression', [116, 182, 288]],
+			[
+				'_content',
+				'MethodReference.content',
+				'a built Type / PrimaryExpression / QualifiedSuper',
+				[116, 182, 288, 326]
+			],
 			['_type_arguments', 'MethodReference.typeArguments', 'a built TypeArguments', [195]],
 			['_name', 'MethodReference.name', 'buildIdentifier(…)', [1]]
 		],
@@ -1779,7 +1785,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'ClassDeclaration.body', 'a built ClassBody', [267]]
 		],
 		hoisted: [
-			['typeParameters', 'ClassDeclaration.typeParameters', 'a built TypeParameters', [1, 260, 261, 371]],
+			['typeParameters', 'ClassDeclaration.typeParameters', 'a built TypeParameters', [1, 260, 261, 372]],
 			['extends', 'ClassDeclaration.extends', 'a built Superclass', [263, 288]],
 			['implements', 'ClassDeclaration.implements', 'a built SuperInterfaces', [264, 265, 288]],
 			['permits', 'ClassDeclaration.permits', 'a built Permits', [265, 266, 288]]
@@ -1795,7 +1801,7 @@ export const structure: StructureTable = Object.freeze({
 	260: {
 		kind: 'type_parameters',
 		nonEmpty: [['_type_parameter', 'type_parameters.children']],
-		nodeOnly: [['_type_parameter', 'TypeParameters.typeParameters', 'a built TypeParameter', [261, 371]]],
+		nodeOnly: [['_type_parameter', 'TypeParameters.typeParameters', 'a built TypeParameter', [261, 372]]],
 		lists: [['typeParameters', false, 0]]
 	},
 	261: {
@@ -1807,7 +1813,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_annotations', 'TypeParameter.annotations', 'a built MarkerAnnotation / Annotation', [235, 236]],
-			['_type_identifier', 'TypeParameter.typeIdentifier', 'a built TypeIdentifier', [371]],
+			['_type_identifier', 'TypeParameter.typeIdentifier', 'a built TypeIdentifier', [372]],
 			['_bounds', 'TypeParameter.bounds', 'a built TypeBound', [262]]
 		],
 		hoisted: [['bounds', 'TypeParameter.bounds', 'a built TypeBound', [262, 288]]],
@@ -1893,7 +1899,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'ConstructorDeclaration.body', 'a built ConstructorBody', [271]]
 		],
 		hoisted: [
-			['typeParameters', 'ConstructorDeclaration.typeParameters', 'a built TypeParameters', [1, 260, 261, 371]],
+			['typeParameters', 'ConstructorDeclaration.typeParameters', 'a built TypeParameters', [1, 260, 261, 372]],
 			['throws', 'ConstructorDeclaration.throws', 'a built Throws', [288, 302]]
 		],
 		config: ['modifiers', 'typeParameters', 'name', 'parameters', 'throws', 'body']
@@ -1991,7 +1997,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'RecordDeclaration.body', 'a built ClassBody', [267]]
 		],
 		hoisted: [
-			['typeParameters', 'RecordDeclaration.typeParameters', 'a built TypeParameters', [1, 260, 261, 371]],
+			['typeParameters', 'RecordDeclaration.typeParameters', 'a built TypeParameters', [1, 260, 261, 372]],
 			['implements', 'RecordDeclaration.implements', 'a built SuperInterfaces', [264, 265, 288]]
 		],
 		config: ['modifiers', 'name', 'typeParameters', 'parameters', 'implements', 'body']
@@ -2076,7 +2082,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'InterfaceDeclaration.body', 'a built InterfaceBody', [282]]
 		],
 		hoisted: [
-			['typeParameters', 'InterfaceDeclaration.typeParameters', 'a built TypeParameters', [1, 260, 261, 371]],
+			['typeParameters', 'InterfaceDeclaration.typeParameters', 'a built TypeParameters', [1, 260, 261, 372]],
 			['extendsInterfaces', 'InterfaceDeclaration.extendsInterfaces', 'a built ExtendsInterfaces', [265, 281, 288]],
 			['permits', 'InterfaceDeclaration.permits', 'a built Permits', [265, 266, 288]]
 		],
@@ -2171,10 +2177,10 @@ export const structure: StructureTable = Object.freeze({
 				'_qualifier',
 				'ScopedTypeIdentifier.qualifier',
 				'a built TypeIdentifier / ScopedTypeIdentifier / GenericType',
-				[291, 292, 371]
+				[291, 292, 372]
 			],
 			['_annotations', 'ScopedTypeIdentifier.annotations', 'a built MarkerAnnotation / Annotation', [235, 236]],
-			['_name', 'ScopedTypeIdentifier.name', 'a built TypeIdentifier', [371]]
+			['_name', 'ScopedTypeIdentifier.name', 'a built TypeIdentifier', [372]]
 		],
 		config: ['qualifier', 'annotations', 'name'],
 		lists: [['annotations', false, 'key']]
@@ -2190,7 +2196,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type_arguments', 'GenericType.typeArguments']
 		],
 		nodeOnly: [
-			['_content', 'GenericType.content', 'a built TypeIdentifier / ScopedTypeIdentifier', [291, 371]],
+			['_content', 'GenericType.content', 'a built TypeIdentifier / ScopedTypeIdentifier', [291, 372]],
 			['_type_arguments', 'GenericType.typeArguments', 'a built TypeArguments', [195]]
 		],
 		hoisted: [['typeArguments', 'GenericType.typeArguments', 'a built TypeArguments', [195, 196, 288]]],
@@ -2318,7 +2324,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'MethodDeclaration.body', 'a built Block', [211]]
 		],
 		hoisted: [
-			['typeParameters', 'MethodDeclaration.typeParameters', 'a built TypeParameters', [1, 260, 261, 371]],
+			['typeParameters', 'MethodDeclaration.typeParameters', 'a built TypeParameters', [1, 260, 261, 372]],
 			['throws', 'MethodDeclaration.throws', 'a built Throws', [288, 302]]
 		],
 		config: [
@@ -2472,7 +2478,7 @@ export const structure: StructureTable = Object.freeze({
 				'_type',
 				'ObjectCreationExpressionArm.type',
 				'a built SimpleType',
-				[102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 371]
+				[102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 372]
 			],
 			['_arguments', 'ObjectCreationExpressionArm.arguments', 'a built ArgumentList', [193]],
 			['_class_body', 'ObjectCreationExpressionArm.classBody', 'a built ClassBody', [267]]
@@ -2514,7 +2520,7 @@ export const structure: StructureTable = Object.freeze({
 			['_property', 'MethodInvocationArm.property']
 		],
 		nodeOnly: [
-			['_object', 'MethodInvocationArm.object', 'a built PrimaryExpression', [116, 182]],
+			['_object', 'MethodInvocationArm.object', 'a built PrimaryExpression / QualifiedSuper', [116, 182, 326]],
 			['_type_arguments', 'MethodInvocationArm.typeArguments', 'a built TypeArguments', [195]],
 			['_property', 'MethodInvocationArm.property', 'buildIdentifier(…)', [1]]
 		],
@@ -2600,6 +2606,13 @@ export const structure: StructureTable = Object.freeze({
 		lists: [['inits', false, 0]]
 	},
 	326: {
+		kind: 'qualified_super',
+		required: [['_object', 'object']],
+		single: [['_object', 'QualifiedSuper.object']],
+		nodeOnly: [['_object', 'QualifiedSuper.object', 'a built PrimaryExpression', [182]]],
+		config: ['object']
+	},
+	327: {
 		kind: 'formal_parameters_receiver',
 		required: [['_receiver_parameter', 'receiverParameter']],
 		single: [['_receiver_parameter', 'FormalParametersReceiver.receiverParameter']],
@@ -2608,7 +2621,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		config: ['receiverParameter']
 	},
-	327: {
+	328: {
 		kind: 'formal_parameters_list',
 		single: [['_receiver_parameter', 'FormalParametersList.receiverParameter']],
 		nodeOnly: [
@@ -2618,12 +2631,12 @@ export const structure: StructureTable = Object.freeze({
 		config: ['receiverParameter', 'elements'],
 		lists: [['elements', false, 'key']]
 	},
-	328: {
+	329: {
 		kind: 'string_literal_line',
 		nodeOnly: [['_elements', 'StringLiteralLine.elements', 'buildStringFragment(…)', [10, 169, 171]]],
 		lists: [['elements', false, 0]]
 	},
-	329: {
+	330: {
 		kind: 'string_literal_text_block',
 		single: [['_white_space', 'StringLiteralTextBlock.whiteSpace']],
 		nodeOnly: [
@@ -2633,7 +2646,7 @@ export const structure: StructureTable = Object.freeze({
 		config: ['whiteSpace', 'elements'],
 		lists: [['elements', false, 'key']]
 	},
-	330: {
+	331: {
 		kind: 'try_statement_catches',
 		required: [['_body', 'body']],
 		single: [['_body', 'TryStatementCatches.body']],
@@ -2646,7 +2659,7 @@ export const structure: StructureTable = Object.freeze({
 		config: ['body', 'catchClauses'],
 		lists: [['catchClauses', false, 'key']]
 	},
-	331: {
+	332: {
 		kind: 'try_statement_finally',
 		required: [
 			['_body', 'body'],
@@ -2668,7 +2681,7 @@ export const structure: StructureTable = Object.freeze({
 		config: ['body', 'catchClauses', 'finallyClause'],
 		lists: [['catchClauses', false, 'key']]
 	},
-	332: {
+	333: {
 		kind: 'update_expression_postfix',
 		required: [
 			['_expression', 'expression'],
@@ -2679,7 +2692,7 @@ export const structure: StructureTable = Object.freeze({
 		kindIds: [['_operator', 'UpdateExpressionPostfix.operator', [149, 150]]],
 		config: ['expression', 'operator']
 	},
-	333: {
+	334: {
 		kind: 'update_expression_prefix',
 		required: [
 			['_operator', 'operator'],
@@ -2690,7 +2703,7 @@ export const structure: StructureTable = Object.freeze({
 		kindIds: [['_operator', 'UpdateExpressionPrefix.operator', [149, 150]]],
 		config: ['operator', 'expression']
 	},
-	371: {
+	372: {
 		kind: 'type_identifier',
 		required: [['_content', 'content']],
 		single: [['_content', 'TypeIdentifier.content']],

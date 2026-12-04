@@ -26649,7 +26649,11 @@ export const build: PortableBuildTable = {
 					},
 					when: [
 						{
-							absent: ['name'],
+							spelled: 'name',
+							value: 'self'
+						},
+						{
+							absent: [],
 							required: ['type']
 						}
 					],

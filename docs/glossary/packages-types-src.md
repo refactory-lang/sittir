@@ -1218,7 +1218,7 @@ The presets the step unsets, when it unsets any.
 
 ### `packages/types/src/portable-build.ts::PortablePickTest`
 
-A test that picks a build arm: absent, required, flag, set, member, kinds, text, literal, variant, value or default.
+A test that picks a build arm: absent, required, flag, set, member, kinds, text, literal, spelled, variant, value or default.
 
 ### `packages/types/src/portable-build.ts::PortablePickTest::absent`
 
@@ -1567,6 +1567,10 @@ Marks a flag whose presence makes the node's source text part of its value. Pyth
 ### `packages/types/src/portable-build.ts::PortableSeat::count`
 
 `true` on a seat that holds a count: how many times its slot repeats one fixed token. It is read and built as a number, never a list; the builder's count check refuses one below the slot's least.
+
+### `packages/types/src/portable-build.ts::PortablePickTest::spelled`
+
+The arm applies when this member holds its `value`, the one word the arm's kind spells in its own form. A read of the kind states the member with that text, and a build of it writes nothing for it: java's qualified super `A.super` is an `expression.member` whose `property` is `'super'`.
 
 ### `packages/types/src/vocabulary/features/range-expressions/expression.ts::Legacy`
 

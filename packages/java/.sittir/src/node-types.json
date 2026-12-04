@@ -2331,6 +2331,10 @@
             "named": true
           },
           {
+            "type": "qualified_super",
+            "named": true
+          },
+          {
             "type": "super",
             "named": true
           }
@@ -2342,10 +2346,6 @@
         "types": [
           {
             "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "super",
             "named": true
           },
           {
@@ -3169,6 +3169,10 @@
             "named": true
           },
           {
+            "type": "qualified_super",
+            "named": true
+          },
+          {
             "type": "super",
             "named": true
           }
@@ -3235,6 +3239,10 @@
         },
         {
           "type": "primary_expression",
+          "named": true
+        },
+        {
+          "type": "qualified_super",
           "named": true
         },
         {
@@ -3705,6 +3713,32 @@
           },
           {
             "type": "scoped_identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "qualified_super",
+    "named": true,
+    "fields": {
+      "field": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "super",
+            "named": true
+          }
+        ]
+      },
+      "object": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]

@@ -509,6 +509,25 @@
   },
   {
     "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "java",
+    "ownerKind": "method_reference",
+    "message": "the authored 'method_reference' changes its dynamic precedence from [] upstream to [1]",
+    "canProceed": true,
+    "details": {
+      "rule": "method_reference",
+      "upstream": [],
+      "landed": [
+        1
+      ],
+      "landedIn": [
+        "qualified_super"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
     "code": "unclassifiable-shape",
     "severity": "error",
     "grammar": "java",
@@ -2372,6 +2391,16 @@
     "ownerKind": "for_statement_arm",
     "slotName": "init",
     "message": "literal.number.float: nothing picks among decimal_floating_point_literal, hex_floating_point_literal in for_statement_arm's slot init"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "qualified_super",
+    "slotName": "object",
+    "message": "literal.number.float: nothing picks among decimal_floating_point_literal, hex_floating_point_literal in qualified_super's slot object"
   },
   {
     "scope": "grammar",

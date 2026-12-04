@@ -439,6 +439,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if ('flag' in test) return test.set ? flagged(value, test.flag) : t.unaryExpression({ operator: '!', argument: flagged(value, test.flag) });
 		if ('text' in test) return binary(dot(value, '$value'), '===', str(test.text));
 		if ('literal' in test) return call(id(uses('literalValueIs')), dot(value, '$value'), typeof test.literal === 'number' ? num(test.literal) : test.literal ? t.true : t.false);
+		if ('spelled' in test) return binary(statedValue(path, value, test.spelled), '===', str(test.value));
 		if ('variant' in test) return spelledBy(path, arm, value);
 		if (!statesName(path, test.slot)) return undefined;
 		const given = dot(value, test.slot);
@@ -1262,7 +1263,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 
 	const unroutedGuards = (path: string, arm: PortableBuildArm): Statement[] => {
-		const routed = new Set([...arm.slots.map((slot) => slot.name), ...arm.when.flatMap((test) => ('empty' in test ? test.empty : [])), ...ownedNames(path, arm)]);
+		const routed = new Set([...arm.slots.map((slot) => slot.name), ...arm.when.flatMap((test) => ('empty' in test ? test.empty : 'spelled' in test ? [test.spelled] : [])), ...ownedNames(path, arm)]);
 		const placed = new Set([...Object.keys(arm.flags), ...arm.when.flatMap((test) => ('flag' in test && test.set ? [test.flag] : [])), ...(arm.facts ?? []).flatMap((fact) => fact.flag ?? [])]);
 		return [
 			constant('unroutedSlot', call(id(uses('unroutedIn')), id(uses('input')), t.array(...[...routed].sort().map(str)))),

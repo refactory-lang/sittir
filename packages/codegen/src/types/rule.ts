@@ -74,6 +74,8 @@ export type RuleBase<Phase extends PhaseName = 'normalize'> = {
 	readonly lexed?: boolean;
 
 	readonly fixedTokens?: readonly number[];
+
+	readonly spelledFields?: Readonly<Record<string, string>>;
 } & (Phase extends NormalizedPhase
 	? {
 			readonly fieldName?: string;

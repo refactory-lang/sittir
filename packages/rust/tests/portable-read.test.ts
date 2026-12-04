@@ -296,3 +296,16 @@ describe('a wildcard import', () => {
 		expect(roundTrip(source)).toBe(source);
 	});
 });
+
+describe.each(['arena', 'object'] as const)('a receiver seat builds a parameter by the word its form spells, in %s storage', (nodeStorage) => {
+	it("builds `self` from a parameter named self, refuses one with no name, and builds the receiver path with none", async () => {
+		const runtime = await portableRuntime(await createEngine(rust, { api: 'strict', nodeStorage }));
+		const source = 'fn f(self: Box<Self>, x: u8) {}';
+		const fn = (runtime.read(runtime.engine.parse(`${source}\n`)) as { readonly statements: readonly Read[] }).statements[0]!;
+		const type = (fn.receiver as Read).type;
+		const built = (receiver: object): string => String(runtime.engine.render(runtime.build({ ...fn, receiver } as never) as never));
+		expect(built({ $path: 'declaration.parameter', name: 'self', type })).toBe(source);
+		expect(() => built({ $path: 'declaration.parameter', type })).toThrow();
+		expect(built({ $path: 'declaration.parameter.receiver', type })).toBe(source);
+	});
+});

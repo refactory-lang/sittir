@@ -655,6 +655,20 @@ export interface Routes<Table extends AnyTable> {
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'>>,
 		options?: OptionsArg<Table['buildMethodReference']>
 	) => ReturnType<Table['buildMethodReference']>;
+	readonly methodReference$qualifiedSuper: <
+		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
+			content: ArgsOf<Table['buildQualifiedSuper']>[0];
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
+					content: ArgsOf<Table['buildQualifiedSuper']>[0];
+				}
+			>,
+		options?: OptionsArg<Table['buildMethodReference']>
+	) => ReturnType<Table['buildMethodReference']>;
 	readonly methodReference$literal$decimalInteger: <
 		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & {
 			content: ArgsOf<Routes<Table>['decimalIntegerLiteral']>;
@@ -885,6 +899,7 @@ export interface Routes<Table extends AnyTable> {
 		};
 		readonly template: Routes<Table>['methodReference$template'];
 		readonly super: Routes<Table>['methodReference$super'];
+		readonly qualifiedSuper: Routes<Table>['methodReference$qualifiedSuper'];
 	};
 	readonly primaryExpression: {
 		readonly literal: Routes<Table>['literal'];
@@ -1184,6 +1199,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly elementValues: Table['buildElementValues'];
 	readonly enumConstants: Table['buildEnumConstants'];
 	readonly variableInitializers: Table['buildVariableInitializers'];
+	readonly qualifiedSuper: Table['buildQualifiedSuper'];
 	readonly formalParametersReceiver: Routes<Table>['formalParametersReceiver'];
 	readonly formalParametersList: Table['buildFormalParametersList'];
 	readonly stringLiteralLine: Table['buildStringLiteralLine'];
@@ -1687,6 +1703,8 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		$at('buildMethodReference'),
 		TSKindId.Super
 	);
+	const methodReference$qualifiedSuper: Routes<Table>['methodReference$qualifiedSuper'] =
+		K.methodReference$qualifiedSuper($at('buildMethodReference'), $at('buildQualifiedSuper'));
 	const methodReference$literal$decimalInteger: Routes<Table>['methodReference$literal$decimalInteger'] =
 		K.methodReference$literal$decimalInteger($at('buildMethodReference'), literal.decimalInteger);
 	const methodReference$literal$hexInteger: Routes<Table>['methodReference$literal$hexInteger'] =
@@ -1754,7 +1772,8 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 				} as const)
 			),
 			template: methodReference$template,
-			super: methodReference$super
+			super: methodReference$super,
+			qualifiedSuper: methodReference$qualifiedSuper
 		} as const)
 	);
 	const primaryExpression: Routes<Table>['primaryExpression'] = Object.freeze({
@@ -2037,6 +2056,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		elementValues: $at('buildElementValues'),
 		enumConstants: $at('buildEnumConstants'),
 		variableInitializers: $at('buildVariableInitializers'),
+		qualifiedSuper: $at('buildQualifiedSuper'),
 		formalParametersReceiver: formalParametersReceiver,
 		formalParametersList: $at('buildFormalParametersList'),
 		stringLiteralLine: $at('buildStringLiteralLine'),

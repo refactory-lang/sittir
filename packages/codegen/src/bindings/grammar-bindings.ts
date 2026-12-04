@@ -303,7 +303,7 @@ function sameShapeAs(
 	const supplied = (kind: string): string =>
 		[
 			...new Set([
-				...(routed.get(kind) ?? []).map((m) => m.name),
+				...(routed.get(kind) ?? []).map((m) => (m.route === 'kind' && m.spelled === true && m.flag !== true ? `${m.name}=${m.kind}` : m.name)),
 				...(model.get(kind)?.slots ?? []).flatMap((slot) => (slot.registered === true ? [slot.propertyName] : []))
 			])
 		]

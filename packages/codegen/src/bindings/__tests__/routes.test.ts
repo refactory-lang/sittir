@@ -206,6 +206,13 @@ const MODEL = [
 	node('inl_items_x', [slot('item', ['expr_x'], { multiple: true })], { modelType: 'list', elementKinds: ['expr_x'] })
 ];
 
+const vocabularySlot = (flag: boolean): VocabularySlot => ({ optional: true, flag });
+const vocabulary = (own: Readonly<Record<string, Readonly<Record<string, boolean>>>>): Vocabulary => {
+	const kinds = new Map(Object.entries(own).map(([path, slots]) => [path, { name: path, own: new Map(Object.entries(slots).map(([n, flag]) => [n, vocabularySlot(flag)])), parent: undefined, refines: undefined }]));
+	const built: Vocabulary = { kinds, namespaces: new Set(), aliases: [], shortened: new Set(), flags: new Set(Object.values(own).flatMap((m) => Object.entries(m).flatMap(([n, flag]) => (flag ? [n] : [])))), synonyms: { levels: new Map(), flags: new Map() }, slots: (path) => kinds.get(path)?.own ?? new Map(), featuresOf: () => new Set(), composedAs: () => built };
+	return built;
+};
+
 const grammar = async (bindings: string): Promise<GrammarInput> => ({
 	grammar: 'g',
 	bindings: await readBindings(bindings),
@@ -1632,12 +1639,6 @@ describe('flag captures', () => {
 		node('ref_expr_mut', [slot('value', ['identifier'])], { variantOf: 'ref_expr' }),
 		node('def', [slot('async', [], { required: false, storage: 'boolean', terminals: ['async'] }), slot('name', ['identifier'])])
 	];
-	const vocabularySlot = (flag: boolean): VocabularySlot => ({ optional: true, flag });
-	const vocabulary = (own: Readonly<Record<string, Readonly<Record<string, boolean>>>>): Vocabulary => {
-		const kinds = new Map(Object.entries(own).map(([path, slots]) => [path, { name: path, own: new Map(Object.entries(slots).map(([n, flag]) => [n, vocabularySlot(flag)])), parent: undefined, refines: undefined }]));
-		const built: Vocabulary = { kinds, namespaces: new Set(), aliases: [], shortened: new Set(), flags: new Set(Object.values(own).flatMap((m) => Object.entries(m).flatMap(([n, flag]) => (flag ? [n] : [])))), synonyms: { levels: new Map(), flags: new Map() }, slots: (path) => kinds.get(path)?.own ?? new Map(), featuresOf: () => new Set(), composedAs: () => built };
-		return built;
-	};
 	const VOCABULARY = vocabulary({
 		'declaration.method': { generator: true, privateName: true },
 		'declaration.method.getter': {},
@@ -2198,6 +2199,30 @@ describe('a claim on a kind its holder mounts', () => {
 describe('a selector no form of its owner holds', () => {
 	it('stops codegen at a slot capture, naming the owner, the capture and the field', async () => {
 		await expect(grammar('(binary missing: (_) @value) @expression.binary').then(resolveRoutes)).rejects.toThrow(/binary's @value captures the field missing, which no form of binary holds/);
+	});
+
+	describe('a field its form spells as one fixed word', () => {
+		const spelling = async (bindings: string, declared: Readonly<Record<string, Readonly<Record<string, boolean>>>> = { 'expression.member': { object: false, property: false } }): Promise<GrammarInput> => {
+			const input = await grammar(bindings);
+			const model = new Map(input.model);
+			model.set('qualified_x', node('qualified_x', [slot('object', ['identifier'])], { spelledFields: { field: 'super_x' } }));
+			model.set('super_x', node('super_x', [], { modelType: 'keyword', unit: true, text: 'super' }));
+			return { ...input, model, vocabulary: vocabulary(declared) };
+		};
+
+		it('routes a capture on it as a member of that kind, spelled by the form', async () => {
+			const routes = resolveRoutes(await spelling('(qualified_x) @expression.member\n(qualified_x field: (super_x) @property)'));
+			expect(routes.slots.get('qualified_x')?.find((r) => r.name === 'property')).toEqual({ route: 'kind', name: 'property', kind: 'super_x', path: undefined, spelled: true, list: false });
+		});
+
+		it('routes nothing for it where the path the kind reads as does not declare the member', async () => {
+			const routes = resolveRoutes(await spelling('(qualified_x) @expression.member\n(qualified_x field: (super_x) @property)', { 'expression.member': { object: false } }));
+			expect(routes.slots.get('qualified_x')?.find((r) => r.name === 'property')).toBeUndefined();
+		});
+
+		it('refuses a capture naming a kind the form does not spell there', async () => {
+			await expect(spelling('(qualified_x) @expression.member\n(qualified_x field: (identifier) @property)').then(resolveRoutes)).rejects.toThrow(/qualified_x's @property captures the field field, which no form of qualified_x holds/);
+		});
 	});
 
 	it('stops codegen at a container selector', async () => {

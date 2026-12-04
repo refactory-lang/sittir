@@ -3811,7 +3811,9 @@ The shell declares no file types (`NO_FILE_TYPES`) and no name: it stands in for
  * seqs are dropped; a spliceable bare seq member is spliced into this
  * seq's own member list. The kinds the stripped members' fixed tokens
  * parse as (`fixedTokensWithin`), and a spliced member's `fixedTokens`,
- * stay on the result's `fixedTokens` (composed by `withAttrsFrom`); a
+ * stay on the result's `fixedTokens` (composed by `withAttrsFrom`), and a
+ * stripped reference that held a field stays on its `spelledFields`, the
+ * field by the kind that spells it (`withSpelledFields`); a
  * folded STRING keeps the whole seq's. A single surviving member absorbs the seq
  * (`collapsedInto`: the seq's attrs, and its multiplicity composed with the
  * survivor's, so a survivor `optional` inside an `array` seq combines to

@@ -340,6 +340,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			if ('flag' in test) return (structure.$flags ?? []).includes(test.flag) === test.set;
 			if ('text' in test) return structure.$value === test.text;
 			if ('literal' in test) return literalValueIs(structure.$value, test.literal);
+			if ('spelled' in test) return structure[test.spelled] === test.value;
 			if ('variant' in test) return spelledBy(arm, structure);
 			const value = structure[test.slot];
 			if (value === undefined) return true;
@@ -745,7 +746,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const spelledFlags = (structure.$flags ?? []).flatMap((flag) => arm.flags[flag]?.template ?? []);
 			const holes = new Set([...(arm.template?.holes ?? []), ...spelledFlags.flatMap((template) => template.holes)]);
 			const owned = seat === undefined ? new Set<string>() : ownedBy(seat);
-			const emptied = new Set(arm.when.flatMap((test) => ('empty' in test ? test.empty : [])));
+			const emptied = new Set(arm.when.flatMap((test) => ('empty' in test ? test.empty : 'spelled' in test ? [test.spelled] : [])));
 			const values = new Map<string, unknown>(
 				slotKeys(structure).flatMap((name) => (holes.has(name) || owned.has(name) || emptied.has(name) || structure[name] === undefined ? [] : [[name, structure[name]] as const]))
 			);

@@ -24,6 +24,19 @@ describe.each(Object.entries(engines))('a qualified super reads as a member acce
 		expect(read).toEqual({ $path: 'expression.member', object: { $path: 'expression.member', object: 'A', property: keyword }, property: 'y' });
 		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(expression);
 	});
+
+	it("reads the super its form spells as a parsed super reads: the same text, the same leaf", async () => {
+		const runtime = await portableRuntime(engine);
+		const member = (expression: string) => {
+			const parsed = engine.parse(`class C { void f() { x = ${expression}; } }`);
+			return runtime.read([...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).FieldAccess as never)][0] as never) as Record<string, Record<string, unknown>>;
+		};
+		expect(member('A.super.y').object!.property).toStrictEqual(member('super.y').object);
+	});
+
+	it.each(['return A.super;', 'return foo().super;', 'x = A.super;'])('%s does not parse: a qualified super stands only before a member', (statement) => {
+		expect(engine.parse(`class C { Object f() { ${statement} } }`).$errors.length).toBeGreaterThan(0);
+	});
 });
 
 describe.each(Object.entries(engines))("a call reads its callee as its function, a member call's as a member access, in %s storage", (_, engine) => {

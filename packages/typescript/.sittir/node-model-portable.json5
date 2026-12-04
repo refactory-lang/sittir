@@ -12591,6 +12591,13 @@
               "slot": "value"
             }
           ]
+        },
+        {
+          "name": "name",
+          "route": "kind",
+          "kind": "this",
+          "path": null,
+          "spelled": true
         }
       ]
     },

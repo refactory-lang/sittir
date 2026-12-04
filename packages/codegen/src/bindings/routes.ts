@@ -182,7 +182,18 @@ function capturedSlot(model: SlotModel, capture: SlotCapture, form: string): Mod
 	return token === undefined ? slotFor(model, slots, capture) : slotHoldingText(model, slots, token);
 }
 
-export const holdsCapture = (model: SlotModel, capture: SlotCapture): boolean => heldForms(model, capture.owner).some((form) => capturedSlot(model, capture, form) !== undefined);
+export function spelledFieldOf(model: SlotModel, capture: SlotCapture, form: string): string | undefined {
+	if (capture.route !== 'rename' || capture.field === null) return undefined;
+	const kind = modelNode(model, form)?.spelledFields?.[capture.field];
+	return kind !== undefined && (capture.kind === null || capture.kind === WILDCARD || capture.kind === kind) ? kind : undefined;
+}
+
+export function spelledMemberText(model: SlotModel, route: SlotRoute): string | undefined {
+	return route.route === 'kind' && route.spelled === true && route.flag !== true ? (modelNode(model, route.kind)?.text ?? undefined) : undefined;
+}
+
+export const holdsCapture = (model: SlotModel, capture: SlotCapture): boolean =>
+	heldForms(model, capture.owner).some((form) => capturedSlot(model, capture, form) !== undefined || spelledFieldOf(model, capture, form) !== undefined);
 
 function droppedForms(model: SlotModel, fact: SlotCapture, slot: ModelSlot): readonly string[] {
 	if (fact.route !== 'dropped' || fact.field === null || fact.kind === null || fact.kind === WILDCARD) return [];
@@ -1116,6 +1127,12 @@ function slotsOf(
 	}
 	for (const [fact, slot] of flagSlots) routes.push(flagRouteOf(kind, fact, slot, pathTo(slot)));
 	routes.push(...spelledFlags);
+	for (const m of captures) {
+		const spelled = m.flag === true || !declares(entry.vocab, m.name) ? undefined : spelledFieldOf(input.model, m, kind);
+		if (spelled === undefined) continue;
+		if (!isFixedText(modelNode(input.model, spelled))) throw new Error(`bindings: ${kind}'s @${m.name} captures its ${m.field} field, which its form spells as ${spelled}, a kind with no one text`);
+		routes.push({ route: 'kind', name: camel(m.name), kind: spelled, path: undefined, spelled: true });
+	}
 	const ownPaths = [...reached].flatMap(([m, held]) => (m.claims?.includes(entry.index) === true ? held.flatMap((route) => (route.path === undefined ? [] : [route.path])) : []));
 	const beneathOwn = (route: SlotRoute): boolean =>
 		route.path !== undefined && ownPaths.some((path) => path.length > route.path!.length && stepPast(route.path, path) !== undefined);

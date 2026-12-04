@@ -1734,10 +1734,10 @@ export function wrapFieldAccess(data: T.FieldAccess, tree: TreeHandle): T.FieldA
 		...data,
 		$type: TSKindId.FieldAccess as const,
 		object() {
-			return hydrateSlot<T.PrimaryExpression | TSKindId.Super>(this, '_object', tree);
+			return hydrateSlot<T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, '_object', tree);
 		},
 		property() {
-			return hydrateSlot<T.Identifier | TSKindId.This | TSKindId.Super>(this, '_property', tree);
+			return hydrateSlot<T.Identifier | TSKindId.This>(this, '_property', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -2076,7 +2076,7 @@ export function wrapMethodReference(data: T.MethodReference, tree: TreeHandle): 
 		...data,
 		$type: TSKindId.MethodReference as const,
 		content() {
-			return hydrateSlot<T.Type | T.PrimaryExpression | TSKindId.Super>(this, '_content', tree);
+			return hydrateSlot<T.Type | T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, '_content', tree);
 		},
 		typeArguments() {
 			return hydrateSlot<T.TypeArguments | undefined>(this, '_type_arguments', tree);
@@ -12103,7 +12103,7 @@ export function wrapMethodInvocationArm(data: T.MethodInvocationArm, tree: TreeH
 		...data,
 		$type: TSKindId.MethodInvocationArm as const,
 		object() {
-			return hydrateSlot<T.PrimaryExpression | TSKindId.Super>(this, '_object', tree);
+			return hydrateSlot<T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, '_object', tree);
 		},
 		typeArguments() {
 			return hydrateSlot<T.TypeArguments | undefined>(this, '_type_arguments', tree);
@@ -12620,6 +12620,55 @@ function wrapForStatementArm$with(node: Held, setter: string, args: readonly unk
 }
 function wrapForStatementArm$with$inits(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapForStatementArm$with(receiverOf(this, '$with.inits'), 'inits', args);
+}
+
+export function wrapQualifiedSuper(data: T.QualifiedSuper, tree: TreeHandle): T.QualifiedSuper.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.QualifiedSuper as const,
+		object() {
+			return hydrateSlot<T.PrimaryExpression>(this, '_object', tree);
+		},
+		$with: undefined as unknown as object,
+		$render: () => renderText(handle, node),
+		toString: () => node.$render(),
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
+		$engine: handle && (() => handle.current),
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[READ_TREE]: tree,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { object: wrapQualifiedSuper$with$object, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.QualifiedSuper.Parsed;
+}
+function wrapQualifiedSuper$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.QualifiedSuper;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'object':
+			return applySetter(args, (v: NonNullable<T.QualifiedSuper['_object']>) =>
+				rebuilt(node, handle, () =>
+					wrapQualifiedSuper(
+						{ ...$edited(data), _object: admitSlot(handle, TSKindId.QualifiedSuper, 'object', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`qualified_super has no $with.${setter}`);
+}
+function wrapQualifiedSuper$with$object(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapQualifiedSuper$with(receiverOf(this, '$with.object'), 'object', args);
 }
 
 export function wrapFormalParametersReceiver(
@@ -14120,10 +14169,10 @@ function viewUnqualifiedObjectCreationExpression(
 }
 
 function viewFieldAccess$object(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression | TSKindId.Super>(this, 2, 4, 3, 2);
+	return viewSlot<T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2, 4, 3, 2);
 }
 function viewFieldAccess$property(this: RecordHandle) {
-	return viewSlot<T.Identifier | TSKindId.This | TSKindId.Super>(this, 6, 4, 3, 3);
+	return viewSlot<T.Identifier | TSKindId.This>(this, 6, 4, 3, 3);
 }
 function viewFieldAccess(data: RecordPosition, tree: TreeHandle): T.FieldAccess.Parsed {
 	const node = {
@@ -14291,7 +14340,7 @@ function viewArgumentList(data: RecordPosition, tree: TreeHandle): T.ArgumentLis
 }
 
 function viewMethodReference$content(this: RecordHandle) {
-	return viewSlot<T.Type | T.PrimaryExpression | TSKindId.Super>(this, 2, 4, 3, 2);
+	return viewSlot<T.Type | T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2, 4, 3, 2);
 }
 function viewMethodReference$typeArguments(this: RecordHandle) {
 	return viewSlot<T.TypeArguments | undefined>(this, 6, 3, 1, 3);
@@ -19098,7 +19147,7 @@ function viewObjectCreationExpressionArm(data: RecordPosition, tree: TreeHandle)
 }
 
 function viewMethodInvocationArm$object(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression | TSKindId.Super>(this, 2, 4, 3, 2);
+	return viewSlot<T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2, 4, 3, 2);
 }
 function viewMethodInvocationArm$typeArguments(this: RecordHandle) {
 	return viewSlot<T.TypeArguments | undefined>(this, 6, 3, 1, 3);
@@ -19345,6 +19394,34 @@ function viewForStatementArm(data: RecordPosition, tree: TreeHandle): T.ForState
 	node.$with = { inits: $with$inits, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ForStatementArm.Parsed;
+}
+
+function viewQualifiedSuper$object(this: RecordHandle) {
+	return viewSlot<T.PrimaryExpression>(this, 2, 4, 3, 2);
+}
+function viewQualifiedSuper(data: RecordPosition, tree: TreeHandle): T.QualifiedSuper.Parsed {
+	const node = {
+		$type: TSKindId.QualifiedSuper as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		object: viewQualifiedSuper$object,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { object: $with$object, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.QualifiedSuper.Parsed;
 }
 
 function viewFormalParametersReceiver$receiverParameter(this: RecordHandle) {
@@ -20184,6 +20261,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.AssertStatementArm]: (d, t) => wrapAssertStatementArm(d as unknown as T.AssertStatementArm, t),
 	[TSKindId.ResourceArm]: (d, t) => wrapResourceArm(d as unknown as T.ResourceArm, t),
 	[TSKindId.ForStatementArm]: (d, t) => wrapForStatementArm(d as unknown as T.ForStatementArm, t),
+	[TSKindId.QualifiedSuper]: (d, t) => wrapQualifiedSuper(d as unknown as T.QualifiedSuper, t),
 	[TSKindId.FormalParametersReceiver]: (d, t) =>
 		wrapFormalParametersReceiver(d as unknown as T.FormalParametersReceiver, t),
 	[TSKindId.FormalParametersList]: (d, t) => wrapFormalParametersList(d as unknown as T.FormalParametersList, t),
@@ -20360,6 +20438,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.AssertStatementArm]: viewAssertStatementArm,
 	[TSKindId.ResourceArm]: viewResourceArm,
 	[TSKindId.ForStatementArm]: viewForStatementArm,
+	[TSKindId.QualifiedSuper]: viewQualifiedSuper,
 	[TSKindId.FormalParametersReceiver]: viewFormalParametersReceiver,
 	[TSKindId.FormalParametersList]: viewFormalParametersList,
 	[TSKindId.StringLiteralLine]: viewStringLiteralLine,

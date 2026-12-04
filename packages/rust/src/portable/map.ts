@@ -15147,6 +15147,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -15181,6 +15182,7 @@ export interface RustMap extends V.GrammarMap {
 				| '..'
 				| '_'
 				| 'false'
+				| 'self'
 				| 'true'
 				| T.CapturedPattern.Parsed
 				| T.CharLiteralEscapedHex.Parsed
@@ -15259,7 +15261,10 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
 				| T.ScopedTypeIdentifier.Parsed;
-			readonly $forms: V.Form<'type', 'name'> | V.Form<'name', 'type'> | V.Form<'name' | 'type'>;
+			readonly $forms:
+				| V.Form<'type', never, { readonly name: 'self' }>
+				| V.Form<'name', 'type'>
+				| V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.parameter.receiver': {
 			readonly attributes: V.Read<RustMap, 'attribute'> | T.Attribute.Parsed;
@@ -52334,6 +52339,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';

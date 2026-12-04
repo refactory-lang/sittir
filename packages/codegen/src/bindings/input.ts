@@ -62,6 +62,7 @@ export interface NodeModelNode {
 	readonly textLeavesThrough?: readonly string[];
 	readonly interiorPart?: string;
 	readonly shownAs?: readonly string[];
+	readonly spelledFields?: Readonly<Record<string, string>>;
 	readonly trailingDelimiter?: ListDelimiter;
 	readonly singleElementNeedsTrailing?: true;
 	readonly separator?: string;
@@ -179,6 +180,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			textLeavesThrough: n.textLeavesThrough ?? [],
 			shownAs: n.shownAs ?? [],
 			spells: spells(n.kind),
+			...(n.spelledFields === undefined ? {} : { spelledFields: n.spelledFields }),
 			...(n.modelType === 'list' && n.trailingDelimiter !== undefined
 				? { list: { trailing: n.trailingDelimiter, ...(n.separator === undefined ? {} : { separator: n.separator }), ...(n.singleElementNeedsTrailing === true ? { singleElementNeedsTrailing: true as const } : {}) } }
 				: {})

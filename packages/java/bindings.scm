@@ -101,6 +101,8 @@
 (field_access field: (_) @property)
 (method_invocation_arm) @expression.member
 (method_invocation_arm name: (_) @property)
+(qualified_super) @expression.member
+(qualified_super field: (super) @property)
 (array_access) @expression.subscript
 (parenthesized_expression) @expression.parenthesized
 (lambda_expression) @expression.lambda

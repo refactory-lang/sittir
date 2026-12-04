@@ -6378,6 +6378,10 @@ A kind's slots by source rule id: each of a slot's `sourceRuleIds` maps to that 
 
 Whether a storage kind holds a repeated slot as one value: `boolean` (present or not), `count` (how many) and `bitflag` (which ones). The classifier stamps `FieldStorageInfo.collapsesMultiplicity` from it, and the readers of a written node-model record ask it of the record's storage name (`isWrittenListStorage`), so a repeated slot is a list on both sides exactly when its storage doesn't collapse it.
 
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::spelledFields`
+
+The fields the compound's form spells as one fixed word, by the kind that spells each: `dsl/rule-attrs.ts::spelledFieldsWithin` of its simplified rule. The node model writes it when there are any, and the bindings read it as `ModelNode.spelledFields`.
+
 ### `packages/codegen/src/compiler/model/render-rules.ts::hasArmEdgeSeams`
 
 Whether a render rule has a seam at the first or last edge of its arms.

@@ -10,3 +10,5 @@ import type { JavaMap } from '../src/portable/map.ts';
 type MisfitAt<K extends string> = Extract<V.Fits<JavaMap>, { readonly fitsNoDefault: K }>;
 
 export const aClassHoldsItsInterfaces: [MisfitAt<'declaration.type.class.implements'>] extends [never] ? true : false = true;
+
+export const aQualifiedSuperSpellsItsProperty: [MisfitAt<'expression.member.property'>] extends [never] ? true : false = true;

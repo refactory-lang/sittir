@@ -534,7 +534,7 @@ Leads: `deriveLeads` derives them from the same facts against the same grammar, 
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::sameShapeAs`
 
-The kinds one path names that the grammar bindings may merge under the path's name: the path's first kind and every further kind that supplies the same member names and has the same terminal/nonterminal class in the canonical predicted symbol catalog, where neither is read as a kind (a flag's kind). A terminal and a nonterminal cannot share a parser display union even when neither supplies portable members (Python's `escape_interpolation` and `escape_sequence`). A kind's members are its routed members (`GrammarBindingsInput.routedMembers`): its captures, renamed, and every other non-layout slot by its property name, so a slot no claim captures still tells two kinds apart (python's `assignment_typed` carries a `type` that `assignment_eq` lacks). A form restricted to a context is a legitimate merge: python's `lambda_within_for_in_clause` supplies `lambda`'s `parameters` and `body`, and differs only in what its body admits. It is the other face of injectivity: two kinds share a vocabulary leaf only where a holder's flag or a member's absence tells them apart, and a kind told apart that way keeps its own grammar kind so the reader and the builder can tell it. Containment is no distinction: a container member admitting both kinds does not keep them apart.
+The kinds one path names that the grammar bindings may merge under the path's name: the path's first kind and every further kind that supplies the same member names and has the same terminal/nonterminal class in the canonical predicted symbol catalog, where neither is read as a kind (a flag's kind). A terminal and a nonterminal cannot share a parser display union even when neither supplies portable members (Python's `escape_interpolation` and `escape_sequence`). A kind's members are its routed members (`GrammarBindingsInput.routedMembers`): its captures, renamed, and every other non-layout slot by its property name, so a slot no claim captures still tells two kinds apart (python's `assignment_typed` carries a `type` that `assignment_eq` lacks). A member the form spells as one word (a `spelled` kind route that is no flag) supplies that word, not an open slot, so it counts with its kind: java's `qualified_super` spells `property` as `super` and stays apart from `field_access`, whose `property` is a slot, though both supply `object` and `property`. A form restricted to a context is a legitimate merge: python's `lambda_within_for_in_clause` supplies `lambda`'s `parameters` and `body`, and differs only in what its body admits. It is the other face of injectivity: two kinds share a vocabulary leaf only where a holder's flag or a member's absence tells them apart, and a kind told apart that way keeps its own grammar kind so the reader and the builder can tell it. Containment is no distinction: a container member admitting both kinds does not keep them apart.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::grammarBindingsPatches`
 
@@ -1099,7 +1099,7 @@ A literal a claim fixes in a slot: a field literal, or a token the claim names t
 
 ### `packages/codegen/src/bindings/routes.ts::SlotRoute`
 
-Where a member of a claimed kind reads from: a `slot` of the kind; the `presence` of a token in a slot reached through the `via` kinds; the presence of a `kind` in the slot another member of the kind names (a flag, its `path` that slot's); the claimed node itself (`self`, its `path` empty); or a `nested` slot of a `parent` reached through the `via` kinds, found by its selector. A slot one of whose arms a deep member routes through keeps its other arms: its `slot` lists only those, and `except` the arms the deep members take; a slot every arm of which they take is left out. Where the arm a route of the same slot takes sits under a supertype, only the supertypes that hold it open: typescript's loop body keeps `declaration` and the statement supertype's other subtypes whole, and only `statement_block` leaves. `via` lists the kinds between the owner and the member nearest first, as the facts give them (the convention a claim's `within` follows). `path` is the build inverse: the slots, owner by owner, from the claimed kind to the member's slot. It is `undefined` when a step holds many nodes or a kind on the way has no slot for the next, since a single member cannot be built back through it, and for a flag the kind's own form spells; `slotsOf` refuses a `nested` route without one. `flag` marks a member that is a vocabulary flag (`SlotFact.flag`, or for an uncaptured slot its name in `BindingFacts.flagsByPath` at a path the kind is read under), so a consumer tells a flag from data without the vocabulary. `spelled` marks a flag the kind's own form spells, so it holds on every node of the kind: a presence member whose token no slot of its owner holds, or a capture on a variant form whose selector no slot of that form holds (`spelledFlagRouteOf`). It is stamped where the route is made, never inferred from a missing `path`. A `nested` route's `kinds` lists the kinds it captures where the captures of one slot at one path were joined (`oneRoutePerPath`); `capturedKinds` reads a nested route's kinds whether joined or not. `readOnly` marks a route the read takes and no build does: a form of a list slot that holds one node (`oneBuildPerSlot`). A `slot` route's `kinds` lists the kinds its captures name where it holds one node beside a form holding the list: it reads and seats only those, and builds the slot's only item when that item is one of them (`oneBuildPerSlot`).
+Where a member of a claimed kind reads from: a `slot` of the kind; the `presence` of a token in a slot reached through the `via` kinds; the presence of a `kind` in the slot another member of the kind names (a flag, its `path` that slot's); the claimed node itself (`self`, its `path` empty); or a `nested` slot of a `parent` reached through the `via` kinds, found by its selector. A slot one of whose arms a deep member routes through keeps its other arms: its `slot` lists only those, and `except` the arms the deep members take; a slot every arm of which they take is left out. Where the arm a route of the same slot takes sits under a supertype, only the supertypes that hold it open: typescript's loop body keeps `declaration` and the statement supertype's other subtypes whole, and only `statement_block` leaves. `via` lists the kinds between the owner and the member nearest first, as the facts give them (the convention a claim's `within` follows). `path` is the build inverse: the slots, owner by owner, from the claimed kind to the member's slot. It is `undefined` when a step holds many nodes or a kind on the way has no slot for the next, since a single member cannot be built back through it, and for a flag the kind's own form spells; `slotsOf` refuses a `nested` route without one. `flag` marks a member that is a vocabulary flag (`SlotFact.flag`, or for an uncaptured slot its name in `BindingFacts.flagsByPath` at a path the kind is read under), so a consumer tells a flag from data without the vocabulary. `spelled` marks a flag the kind's own form spells, so it holds on every node of the kind: a presence member whose token no slot of its owner holds, or a capture on a variant form whose selector no slot of that form holds (`spelledFlagRouteOf`). On a `kind` route that is no flag it marks a member the form spells as one word: a capture on a field the form spells (`spelledFieldOf`), where the entry's path declares the member, whose value is that kind's text (`spelledMemberText`), with no `path`. It is stamped where the route is made, never inferred from a missing `path`. A `nested` route's `kinds` lists the kinds it captures where the captures of one slot at one path were joined (`oneRoutePerPath`); `capturedKinds` reads a nested route's kinds whether joined or not. `readOnly` marks a route the read takes and no build does: a form of a list slot that holds one node (`oneBuildPerSlot`). A `slot` route's `kinds` lists the kinds its captures name where it holds one node beside a form holding the list: it reads and seats only those, and builds the slot's only item when that item is one of them (`oneBuildPerSlot`).
 
 ### `packages/codegen/src/bindings/routes.ts::ContainerUnwrap`
 
@@ -2016,6 +2016,10 @@ The separator token of the node's list, when the list has one.
 
 The trailing delimiter of the node's list: `mandatory`, `optional`, or `none`.
 
+### `packages/codegen/src/bindings/input.ts::NodeModelNode::spelledFields`
+
+The fields the node's form spells as one fixed word, by the kind that spells each, as the node model writes them.
+
 ### `packages/codegen/src/bindings/routes.ts::ContainerUnwrap::slot`
 
 The slot a container unwraps through.
@@ -2078,7 +2082,7 @@ Whether a path is guaranteed absent: the guarantee that no value sits at it.
 
 ### `packages/codegen/src/bindings/routes.ts::holdsCapture`
 
-Whether some form the capture's owner holds has the captured slot.
+Whether some form the capture's owner holds has the captured slot, or spells the captured field as one word (`spelledFieldOf`).
 
 ### `packages/codegen/src/bindings/routes.ts::holdsContainer`
 
@@ -2204,6 +2208,10 @@ Whether the capture is tested by the container's read.
 
 The wrapper chain the hoist reads the slot through, stamped from `wrapperChainOfSlot` when the node model is written: the wrappers' stored kinds (`storage`), each wrapper's one slot (`slots`), and `list` when the hoist reads the slot as a list (`chainReadsAsList`). Absent when the hoist does not hoist the slot. A capture through a list container reads this stamp to take the hoist's route (`slotNamedThroughContainer`), so the bindings and the hoisted surface agree on which slots read through which wrappers.
 
+### `packages/codegen/src/bindings/facts.ts::ModelNode::spelledFields`
+
+The fields the kind's form spells as one fixed word, by the kind that spells each: a field that holds no slot because simplify stripped its word. A capture on one routes as a spelled member (`routes.ts::spelledFieldOf`).
+
 ### `packages/codegen/src/bindings/routes.ts::readEntriesLookup`
 
 The read entries that claim a kind: the entries on the kind itself, else those of the nearest supertype that has any. The one lookup the typed reads, the exact slots and the build table ask, so no emitter keeps its own list of claimed kinds.
@@ -2243,6 +2251,14 @@ The concrete kinds a `@dropped` capture takes out of one grammar slot while the 
 ### `packages/codegen/src/bindings/routes.ts::Guaranteed::told`
 
 Whether the entry's own tests fix the whole node at a path, so the slot that reaches it routes no member for that entry: python's getter tests a lone `self` in its parameters, so it has no `parameters`, while a method on the same kind keeps them. A slot that holds one node is told by a test of that node; a list is told only by a test anchored at both ends of it, since an unanchored test fixes one item and leaves the others to read.
+
+### `packages/codegen/src/bindings/routes.ts::spelledFieldOf`
+
+The kind a capture's field holds where `form` spells that field as one fixed word (`ModelNode.spelledFields`), or undefined. Only a slot capture on a field counts, and its selector must name that kind or no kind (`_`): java's `(qualified_super field: (super) @property)` gives `super`, and a capture naming another kind there is still refused as a field no form holds. `holdsCapture` takes such a capture as held, and `slotsOf` routes it as a member of that kind, marked `spelled`, where the path the kind reads as declares the member: a receiver reads by `declaration.parameter.receiver`, which declares no `name`, so the `name` its parameter claim captures routes nothing there, while the base path's `declaration.parameter` entry reads it as `'self'` (rust) or `'this'` (typescript).
+
+### `packages/codegen/src/bindings/routes.ts::spelledMemberText`
+
+The text of a member the kind's own form spells: for a `kind` route marked `spelled` that is no flag, its kind's one text, else undefined. `slotsOf` makes such a route only for a fixed-text kind, so every one has a text. A read states it as the member's value and a build tests it, both from this one text: the build table's `{ spelled, value }` pick test (`emitters/overlays/portable/build.ts::portableBuildTable`) and the typed read's member (`emitters/overlays/portable/typed.ts`).
 
 ### `packages/codegen/src/bindings/vocabulary.ts::DeclaredAlias`
 

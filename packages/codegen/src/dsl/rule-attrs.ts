@@ -25,7 +25,10 @@ export function ownRuleIds(rule: { readonly id?: RuleId; readonly absorbedIds?: 
 }
 
 export function absorbIds<R extends AnyRule>(host: R, ...absorbed: readonly AnyRule[]): R {
-	return withFixedTokens(withAbsorbedIds(host, absorbed.flatMap(ownRuleIds)), absorbed.flatMap((rule) => rule.fixedTokens ?? []));
+	return withSpelledFields(
+		withFixedTokens(withAbsorbedIds(host, absorbed.flatMap(ownRuleIds)), absorbed.flatMap((rule) => rule.fixedTokens ?? [])),
+		Object.assign({}, ...absorbed.map((rule) => rule.spelledFields ?? {}))
+	);
 }
 
 export function absorbDroppedIds<R extends AnyRule>(result: R, ...inputs: readonly AnyRule[]): R {
@@ -227,4 +230,17 @@ export function withFixedTokens<R extends AnyRule>(rule: R, kinds: readonly numb
 	const own = rule.fixedTokens ?? [];
 	if (kinds.every((kind) => own.includes(kind))) return rule;
 	return { ...rule, fixedTokens: [...new Set([...own, ...kinds])].sort((a, b) => a - b) };
+}
+
+export function withSpelledFields<R extends AnyRule>(rule: R, fields: Readonly<Record<string, string>>): R {
+	const own = rule.spelledFields ?? {};
+	if (Object.entries(fields).every(([field, kind]) => own[field] === kind)) return rule;
+	return { ...rule, spelledFields: { ...own, ...fields } };
+}
+
+export function spelledFieldsWithin(rule: AnyRule): Readonly<Record<string, string>> {
+	const own = rule.spelledFields ?? {};
+	if ('fieldName' in rule && rule.fieldName !== undefined) return own;
+	const members = rule.type === SEQ || rule.type === CHOICE ? rule.members.map(spelledFieldsWithin) : [];
+	return Object.assign({}, own, ...members);
 }

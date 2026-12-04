@@ -194,7 +194,7 @@ export interface PortableFlagStep {
 	readonly carriesNode?: true;
 }
 
-/** A test a build arm passes for its input: a structure that states every `required` slot and none of the `absent` ones, the slots the path's other arms have and this one lacks (arms with fewer slots come first); a structure whose `empty` list slots are each left out or empty, for an arm whose kind holds only layout and reads with those lists empty; a flag stated or not; a slot's value of one of `kinds`; a fixed literal's text; the value a binding declares for a literal kind; or the form chosen at a supertype's variant site: the render options' choice at `<variant>/variant`, the `default` form when they make none. */
+/** A test a build arm passes for its input: a structure that states every `required` slot and none of the `absent` ones, the slots the path's other arms have and this one lacks (arms with fewer slots come first); a structure whose `empty` list slots are each left out or empty, for an arm whose kind holds only layout and reads with those lists empty; a flag stated or not; a slot's value of one of `kinds`; a fixed literal's text; the value a binding declares for a literal kind; a member `spelled` whose text is `value`, the one word the arm's kind spells in its own form, which a read of that kind states and a build of it writes nothing for; or the form chosen at a supertype's variant site: the render options' choice at `<variant>/variant`, the `default` form when they make none. */
 export type PortablePickTest =
 	| { readonly absent: readonly string[]; readonly required: readonly string[] }
 	| { readonly empty: readonly string[] }
@@ -202,6 +202,7 @@ export type PortablePickTest =
 	| { readonly slot: string; readonly kinds: readonly number[] }
 	| { readonly text: string }
 	| { readonly literal: boolean | number }
+	| { readonly spelled: string; readonly value: string }
 	| { readonly variant: string; readonly value: number; readonly default?: true };
 
 /** The slot a config builder takes each part of a number's decimal spelling through: its digits before and after the point, its exponent's digits, the exponent marker and the exponent's sign. */

@@ -20484,8 +20484,8 @@ export const build: PortableBuildTable = {
 							set: false
 						},
 						{
-							absent: ['name'],
-							required: []
+							spelled: 'name',
+							value: 'this'
 						}
 					],
 					holders: [[474, 'receiver']]
@@ -21285,8 +21285,8 @@ export const build: PortableBuildTable = {
 							set: false
 						},
 						{
-							absent: ['name'],
-							required: []
+							spelled: 'name',
+							value: 'this'
 						}
 					],
 					holders: [[474, 'receiver']]
@@ -22106,8 +22106,8 @@ export const build: PortableBuildTable = {
 							set: false
 						},
 						{
-							absent: ['name'],
-							required: []
+							spelled: 'name',
+							value: 'this'
 						}
 					],
 					holders: [[474, 'receiver']]
@@ -22927,8 +22927,8 @@ export const build: PortableBuildTable = {
 							set: false
 						},
 						{
-							absent: ['name'],
-							required: []
+							spelled: 'name',
+							value: 'this'
 						}
 					],
 					holders: [[474, 'receiver']]

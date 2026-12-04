@@ -3963,6 +3963,40 @@
 			"field": "provides_module_directive_after"
 		}
 	],
+	"qualified_super": [
+		{
+			"kind": "seam",
+			"field": "qualified_super_before"
+		},
+		{
+			"kind": "slot",
+			"name": "object"
+		},
+		{
+			"kind": "seam",
+			"field": "dot_before"
+		},
+		{
+			"kind": "text",
+			"text": "."
+		},
+		{
+			"kind": "seam",
+			"field": "dot_after"
+		},
+		{
+			"kind": "seam",
+			"field": "field_before"
+		},
+		{
+			"kind": "text",
+			"text": "super"
+		},
+		{
+			"kind": "seam",
+			"field": "qualified_super_after"
+		}
+	],
 	"receiver_parameter": [
 		{
 			"kind": "seam",

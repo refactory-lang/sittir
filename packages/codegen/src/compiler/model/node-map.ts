@@ -18,7 +18,7 @@ import type {
 } from '../../types/rule.ts';
 import type { SeamRole } from '../../types/spacing.ts';
 import { isBlank, isEnumChoiceRule, collectFixedLiteral } from '../../dsl/rule-patterns.ts';
-import { ownRuleIds } from '../../dsl/rule-attrs.ts';
+import { ownRuleIds, spelledFieldsWithin } from '../../dsl/rule-attrs.ts';
 import { patternDfa, uniqueShortestAccepted } from './pattern-automaton.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import {
@@ -1988,6 +1988,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 	delimiterPreference?: DelimiterPreference;
 	freeText?: FreeText;
 	delimiterOf?: string;
+	readonly spelledFields: Readonly<Record<string, string>>;
 
 	protected readonly _slots: readonly AssembledNonterminal[];
 
@@ -2005,6 +2006,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		this.simplifiedRule = simplifiedRule;
 		this.renderRule = renderRule;
 		this.variantChildKinds = opts.variantChildKinds ?? [];
+		this.spelledFields = spelledFieldsWithin(simplifiedRule);
 		if (opts.slots !== undefined) {
 			this._slots = Object.freeze([...opts.slots]);
 		} else {

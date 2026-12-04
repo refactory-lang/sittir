@@ -16093,7 +16093,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.LiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<never, 'name'> | V.Form<'name', 'default'>;
+			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
 		};
 		readonly 'declaration.parameter.private': {
 			readonly decorators:
@@ -16297,7 +16297,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.LiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<never, 'name'> | V.Form<'name', 'default'>;
+			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
 		};
 		readonly 'declaration.parameter.protected': {
 			readonly decorators:
@@ -16501,7 +16501,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.LiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<never, 'name'> | V.Form<'name', 'default'>;
+			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
 		};
 		readonly 'declaration.parameter.public': {
 			readonly decorators:
@@ -16705,7 +16705,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.LiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<never, 'name'> | V.Form<'name', 'default'>;
+			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
 		};
 		readonly 'declaration.parameter.receiver': {
 			readonly decorators:

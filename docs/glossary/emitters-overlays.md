@@ -385,7 +385,7 @@ What `mapFactsOf` returns: per path, each fact the path's arms spell and the tex
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapFormsOf`
 
-Each path's forms, one `V.Form` per build arm, from the arm's pick tests: the members it requires present or absent, the members a kinds test narrows, and the list members it requires to hold at least one item, those whose every route in the arm is `nonEmpty` where the arm has no `owners`. A path with an arm that has no form is left unformed, so its read and input stay as the vocabulary declares them. It also returns the slots a kinds test names that have no exact set.
+Each path's forms, one `V.Form` per build arm, from the arm's pick tests: the members it requires present or absent, the members a kinds test narrows, a member a `spelled` test states, typed as its text, and the list members it requires to hold at least one item, those whose every route in the arm is `nonEmpty` where the arm has no `owners`. A path with an arm that has no form is left unformed, so its read and input stay as the vocabulary declares them. It also returns the slots a kinds test names that have no exact set.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::tailsOf`
 

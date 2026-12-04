@@ -790,6 +790,15 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Super);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
+		it('qualifiedSuper builds the parent', () => {
+			const node = ir.methodReference.qualifiedSuper({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				content: TSKindId.This as never
+			});
+			expect(node.$type).toBe(TSKindId.MethodReference);
+			expect((node as any).content()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
 		it('class.voidType builds the parent', () => {
 			const node = ir.methodReference.class.voidType({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
@@ -3145,6 +3154,20 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.variableInitializers(...[TSKindId.This as never]);
 			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('qualified_super', () => {
+		it('factory produces correct type', () => {
+			const node = ir.qualifiedSuper(TSKindId.This as never);
+			expect(node.$type).toBe(TSKindId.QualifiedSuper);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.qualifiedSuper(TSKindId.This as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('this');
 		});
 	});
 

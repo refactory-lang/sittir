@@ -7,7 +7,7 @@ import { flatten } from './flatten.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { DedupedCollector } from './model/node-map.ts';
 import type { AttributeBuilder } from '../dsl/builders.ts';
-import { withAttrsFrom, withKindFacts, sharedArmAttrs, absorbIds, structuralKey, fixedTokensWithin, withFixedTokens } from '../dsl/rule-attrs.ts';
+import { withAttrsFrom, withKindFacts, sharedArmAttrs, absorbIds, structuralKey, fixedTokensWithin, withFixedTokens, withSpelledFields } from '../dsl/rule-attrs.ts';
 import { diagnoseSlotGrouping, type SlotGroupingDiagnostic } from './diagnostics/slot-grouping.ts';
 import { attributeBuilder, collapsedInto, isSlotPromotedLiteral, withWrapperMultiplicity } from '../dsl/builders.ts';
 import { BaseCtx, type BaseCtxInit } from './ctx.ts';
@@ -319,7 +319,11 @@ function simplifySeqRule(rule: SeqRule, ctx: SimplifyCtx = makeDefaultCtx()): Re
 	const kept = (m: RenderRule): boolean => m.nonterminal !== false && !(m.type === SEQ && (m.members.length === 0 || isAllTextRender(m)));
 	const filtered = rule.members.filter(kept);
 	const spliced = filtered.filter(isSpliceableBareMember);
-	const fixed = withFixedTokens(rule, [...rule.members.filter((m) => !kept(m)).flatMap(fixedTokensWithin), ...spliced.flatMap((m) => m.fixedTokens ?? [])]);
+	const stripped = rule.members.filter((m) => !kept(m));
+	const fixed = withSpelledFields(
+		withFixedTokens(rule, [...stripped.flatMap(fixedTokensWithin), ...spliced.flatMap((m) => m.fixedTokens ?? [])]),
+		Object.fromEntries(stripped.flatMap((m) => (m.type === SYMBOL && m.fieldName !== undefined ? [[m.fieldName, m.name] as const] : [])))
+	);
 	const members = filtered.flatMap((m) => (isSpliceableBareMember(m) ? m.members : [m]));
 	if (members.length === 0) return withAttrsFrom(fixed, { type: SEQ, members: [] });
 	if (members.length === 1) return collapsedInto(fixed, members[0]!);

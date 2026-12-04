@@ -6980,6 +6980,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexIntegerLiteral.Parsed
 				| T.OctalIntegerLiteral.Parsed
 				| T.ParenthesizedExpression.Parsed
+				| T.QualifiedSuper.Parsed
 				| T.StringLiteralLine.Parsed
 				| T.StringLiteralTextBlock.Parsed
 				| T.TemplateExpression.Parsed;
@@ -6989,7 +6990,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Text<JavaMap, 'identifier.super'>
 				| 'super'
 				| 'this';
-			readonly $forms: V.Form<'object' | 'property', 'typeArguments'> | V.Form<'object' | 'property'>;
+			readonly $forms:
+				| V.Form<'object', 'typeArguments', { readonly property: 'super' }>
+				| V.Form<'object' | 'property', 'typeArguments'>
+				| V.Form<'object' | 'property'>;
 		};
 		readonly 'expression.parenthesized': {
 			readonly expression:
@@ -8147,7 +8151,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'expression.conditional': TSKindId.TernaryExpression;
 			readonly 'expression.interpolation': TSKindId.StringInterpolation;
 			readonly 'expression.lambda': TSKindId.LambdaExpression;
-			readonly 'expression.member': TSKindId.FieldAccess | TSKindId.MethodInvocationArm;
+			readonly 'expression.member': TSKindId.FieldAccess | TSKindId.MethodInvocationArm | TSKindId.QualifiedSuper;
 			readonly 'expression.parenthesized': TSKindId.ParenthesizedExpression;
 			readonly 'expression.subscript': TSKindId.ArrayAccess;
 			readonly 'expression.unary.bitwise_not': TSKindId.UnaryExpression;

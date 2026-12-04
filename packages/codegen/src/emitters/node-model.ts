@@ -104,6 +104,7 @@ interface SerializedCompoundNode extends SerializedNodeBase {
 	fullForm?: FullForm;
 	interiorPart?: string;
 	delimiterOf?: string;
+	spelledFields?: Readonly<Record<string, string>>;
 	preference?: { readonly name: string; readonly slot: string; readonly open: string; readonly default: string };
 }
 
@@ -352,6 +353,7 @@ function serializeCompoundNode(
 	};
 	if (node.fullForm !== undefined) out.fullForm = node.fullForm;
 	if (node.delimiterOf !== undefined) out.delimiterOf = node.delimiterOf;
+	if (Object.keys(node.spelledFields).length > 0) out.spelledFields = node.spelledFields;
 	const preference = delimiterPreferenceOf(node);
 	if (preference !== undefined) out.preference = { name: preference.facet.propertyName, slot: preference.facet.name, open: preference.open.name, default: preference.facet.optionDefaultArm! };
 	const parts = interiorOf(node)?.slots ?? [];

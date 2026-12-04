@@ -2374,7 +2374,7 @@ export function buildFieldAccess(config: T.FieldAccess.Config): T.FieldAccess.Bo
 		kindIdStorage<NonNullable<T.FieldAccess['_property']>>(config.property),
 		'FieldAccess.property',
 		TSKindId.Identifier,
-		['this', 'super']
+		['this']
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_access', { object: _object, property: _property });
@@ -2396,7 +2396,7 @@ function buildFieldAccess$patch(source: object, config: T.FieldAccess.Config): T
 		kindIdStorage<NonNullable<T.FieldAccess['_property']>>(config.property),
 		'FieldAccess.property',
 		TSKindId.Identifier,
-		['this', 'super']
+		['this']
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_access', { object: _object, property: _property });
@@ -2441,7 +2441,7 @@ function buildFieldAccess$set(
 				kindIdStorage<NonNullable<T.FieldAccess['_property']>>(config.property),
 				'FieldAccess.property',
 				TSKindId.Identifier,
-				['this', 'super']
+				['this']
 			);
 			return setSlot(
 				source,
@@ -17784,6 +17784,47 @@ function withForStatementArm(node: object, setter: string, args: readonly unknow
 	throw new Error(`for_statement_arm has no $with.${setter}`);
 }
 
+export function buildQualifiedSuper<V extends Admit<T.PrimaryExpression>>(
+	value: V & RefuseUndeclared<V>
+): T.QualifiedSuper.Bound;
+export function buildQualifiedSuper(value: Admit<T.PrimaryExpression>): T.QualifiedSuper.Bound {
+	const _object = kindIdStorage<NonNullable<T.QualifiedSuper['_object']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'qualified_super', { object: _object });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.QualifiedSuper as const, { _object });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.QualifiedSuper as const);
+		storeCell(arena, record, 2, 2, _object);
+		const node = arena.view(record);
+		return node as unknown as T.QualifiedSuper.Bound;
+	});
+}
+
+function buildQualifiedSuper$patch(source: object, value: Admit<T.PrimaryExpression>): T.QualifiedSuper.Bound {
+	const _object = kindIdStorage<NonNullable<T.QualifiedSuper['_object']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'qualified_super', { object: _object });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.QualifiedSuper as const, { _object });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.QualifiedSuper as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'object', _object));
+		const node = arena.view(record);
+		return node as unknown as T.QualifiedSuper.Bound;
+	});
+}
+function withQualifiedSuper(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'object':
+			return applySetter(args, (value: Admit<NonNullable<T.PrimaryExpression>>) =>
+				rebuilt(node, handle, () => buildQualifiedSuper$patch(node, value))
+			);
+	}
+	throw new Error(`qualified_super has no $with.${setter}`);
+}
+
 export function buildTextBlockWhiteSpace(text: string): T.TextBlockWhiteSpace.Bound {
 	if (typeof text !== 'string')
 		throw new Error(`text_block_white_space: text must be a string: ${describeValue(text)}`);
@@ -18941,6 +18982,7 @@ export type FluentKindMap = {
 	assert_statement_arm: T.AssertStatementArm.Bound;
 	resource_arm: T.ResourceArm.Bound;
 	for_statement_arm: T.ForStatementArm.Bound;
+	qualified_super: T.QualifiedSuper.Bound;
 	text_block_white_space: T.TextBlockWhiteSpace;
 	formal_parameters_receiver: T.FormalParametersReceiver.Bound;
 	formal_parameters_list: T.FormalParametersList.Bound;
@@ -19130,6 +19172,7 @@ export const _factoryMap = {
 	assert_statement_arm: buildAssertStatementArm,
 	resource_arm: buildResourceArm,
 	for_statement_arm: buildForStatementArm,
+	qualified_super: buildQualifiedSuper,
 	text_block_white_space: buildTextBlockWhiteSpace,
 	formal_parameters_receiver: buildFormalParametersReceiver,
 	formal_parameters_list: buildFormalParametersList,
@@ -19304,15 +19347,16 @@ export const builtViews: BuiltViews = Object.freeze({
 		323: withAssertStatementArm,
 		324: withResourceArm,
 		325: withForStatementArm,
-		326: withFormalParametersReceiver,
-		327: withFormalParametersList,
-		328: withStringLiteralLine,
-		329: withStringLiteralTextBlock,
-		330: withTryStatementCatches,
-		331: withTryStatementFinally,
-		332: withUpdateExpressionPostfix,
-		333: withUpdateExpressionPrefix,
-		371: withTypeIdentifier
+		326: withQualifiedSuper,
+		327: withFormalParametersReceiver,
+		328: withFormalParametersList,
+		329: withStringLiteralLine,
+		330: withStringLiteralTextBlock,
+		331: withTryStatementCatches,
+		332: withTryStatementFinally,
+		333: withUpdateExpressionPostfix,
+		334: withUpdateExpressionPrefix,
+		372: withTypeIdentifier
 	}),
 	words: Object.freeze({
 		3: 6,
@@ -19467,14 +19511,15 @@ export const builtViews: BuiltViews = Object.freeze({
 		324: 7,
 		325: 3,
 		326: 3,
-		327: 4,
-		328: 3,
-		329: 4,
+		327: 3,
+		328: 4,
+		329: 3,
 		330: 4,
-		331: 5,
-		332: 4,
+		331: 4,
+		332: 5,
 		333: 4,
-		371: 3
+		334: 4,
+		372: 3
 	}),
 	cells: Object.freeze({
 		3: 2,
@@ -19636,7 +19681,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		331: 2,
 		332: 2,
 		333: 2,
-		371: 2
+		334: 2,
+		372: 2
 	}),
 	places: Object.freeze({
 		3: [
@@ -20128,34 +20174,35 @@ export const builtViews: BuiltViews = Object.freeze({
 			[16, 6, 4, 3, 0, '_value']
 		],
 		325: [[2, 2, 1, 3, 4, '_init']],
-		326: [[2, 2, 3, 1, 0, '_receiver_parameter']],
-		327: [
+		326: [[2, 2, 4, 3, 0, '_object']],
+		327: [[2, 2, 3, 1, 0, '_receiver_parameter']],
+		328: [
 			[2, 2, 3, 1, 0, '_receiver_parameter'],
 			[5, 3, 1, 1, 3, '_element']
 		],
-		328: [[2, 2, 1, 1, 3, '_elements']],
-		329: [
+		329: [[2, 2, 1, 1, 3, '_elements']],
+		330: [
 			[2, 2, 3, 1, 0, '_white_space'],
 			[5, 3, 1, 1, 3, '_elements']
 		],
-		330: [
+		331: [
 			[2, 2, 3, 1, 0, '_body'],
 			[5, 3, 1, 1, 3, '_catch_clause']
 		],
-		331: [
+		332: [
 			[2, 2, 3, 1, 0, '_body'],
 			[5, 3, 1, 1, 3, '_catch_clause'],
 			[6, 4, 3, 1, 0, '_finally_clause']
 		],
-		332: [
+		333: [
 			[2, 2, 4, 3, 0, '_expression'],
 			[6, 3, 1, 2, 0, '_operator']
 		],
-		333: [
+		334: [
 			[2, 2, 1, 2, 0, '_operator'],
 			[3, 3, 4, 3, 0, '_expression']
 		],
-		371: [[2, 2, 3, 1, 0, '_content']]
+		372: [[2, 2, 3, 1, 0, '_content']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,

@@ -4405,6 +4405,46 @@
         "list": true
       }
     },
+    "qualified_super": {
+      "vocab": "expression.member",
+      "read": [
+        {
+          "vocab": "expression.member",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "object",
+          "route": "slot",
+          "slot": "object",
+          "path": [
+            {
+              "owner": "qualified_super",
+              "slot": "object"
+            }
+          ]
+        },
+        {
+          "name": "property",
+          "route": "kind",
+          "kind": "super",
+          "path": null,
+          "spelled": true
+        }
+      ],
+      "container": {
+        "slot": "object",
+        "kinds": [
+          "primary_expression"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
     "receiver_parameter": {
       "vocab": "declaration.parameter.receiver",
       "read": [
@@ -5818,7 +5858,7 @@
                 "op": "eq",
                 "text": "++",
                 "slots": {
-                  "332": 1
+                  "333": 1
                 }
               }
             }
@@ -5843,7 +5883,7 @@
                 "op": "eq",
                 "text": "--",
                 "slots": {
-                  "332": 1
+                  "333": 1
                 }
               }
             }
@@ -5903,7 +5943,7 @@
                 "op": "eq",
                 "text": "++",
                 "slots": {
-                  "333": 0
+                  "334": 0
                 }
               }
             }
@@ -5928,7 +5968,7 @@
                 "op": "eq",
                 "text": "--",
                 "slots": {
-                  "333": 0
+                  "334": 0
                 }
               }
             }
@@ -6069,7 +6109,7 @@
       {
         "depth": 2,
         "paths": 55,
-        "kinds": 52,
+        "kinds": 53,
         "refinements": 5
       },
       {

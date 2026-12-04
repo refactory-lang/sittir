@@ -174,6 +174,7 @@ export {
 	buildAssertStatementArm,
 	buildResourceArm,
 	buildForStatementArm,
+	buildQualifiedSuper,
 	buildTextBlockWhiteSpace,
 	buildFormalParametersReceiver,
 	buildFormalParametersList,

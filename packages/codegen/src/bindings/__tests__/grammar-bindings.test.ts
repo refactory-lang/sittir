@@ -374,6 +374,15 @@ describe('deriveGrammarBindings', () => {
 			expect(report.residue.filter((r) => r.cause === 'claimed kinds not merged')).toEqual([]);
 		});
 
+		it('keeps the further kind apart when its form spells, as one fixed word, a member the first holds as a slot', () => {
+			const spelled: SlotRoute = { route: 'kind', name: 'callee', kind: 'super_kw', path: undefined, spelled: true };
+			const { bindings, report } = derive(sharing([]), new Map([['call', named('name', 'callee')], ['let_item', [...named('name'), spelled]]]));
+			expect(report.aliases).toEqual({});
+			expect(bindings.renames).toEqual({ call: 'call_expression' });
+			expect(report.residue).toContainEqual({ cause: 'kind kept apart by its shape', row: 'let_item → expression.call' });
+			expect(derive(sharing([]), new Map([['call', [...named('name'), spelled]], ['let_item', [...named('name'), spelled]]])).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
+		});
+
 		it('keeps a terminal and a nonterminal apart even when both supply no portable slots', () => {
 			const facts = {
 				...FACTS,

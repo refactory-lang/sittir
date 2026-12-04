@@ -305,6 +305,7 @@ export interface IsGuards {
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.MethodReference };
 		super<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.MethodReference };
+		qualifiedSuper<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.MethodReference };
 	};
 	typeArguments<T extends { readonly $type: number } | number>(
 		v: T
@@ -747,6 +748,9 @@ export interface IsGuards {
 	forStatementArm<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ForStatementArm };
+	qualifiedSuper<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.QualifiedSuper };
 	formalParametersReceiver<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.FormalParametersReceiver };
@@ -934,6 +938,7 @@ export interface IsGuards {
 				v: T
 			): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.MethodReference };
 			super<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.MethodReference };
+			qualifiedSuper<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.MethodReference };
 		};
 		readonly arrayCreation: {
 			<T extends { readonly $type: number } | number>(
@@ -1167,29 +1172,29 @@ export interface IsGuards {
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TextBlockWhiteSpace };
 }
 
-const _supertype_literal_ids = new Set<number>([163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 328, 329, 16]);
+const _supertype_literal_ids = new Set<number>([163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 329, 330, 16]);
 const _supertype_decimalIntegerLiteral_ids = new Set<number>([120, 121]);
-const _supertype_stringLiteral_ids = new Set<number>([328, 329]);
+const _supertype_stringLiteral_ids = new Set<number>([329, 330]);
 const _supertype_escapeSequence_ids = new Set<number>([130, 131, 132, 133, 134]);
 const _supertype_expression_ids = new Set<number>([
-	174, 175, 176, 177, 179, 332, 333, 163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 328, 329, 16, 186, 115, 1, 185, 187, 189,
+	174, 175, 176, 177, 179, 333, 334, 163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 329, 330, 16, 186, 115, 1, 185, 187, 189,
 	191, 192, 194, 183, 190, 180, 173, 199
 ]);
-const _supertype_updateExpression_ids = new Set<number>([332, 333]);
+const _supertype_updateExpression_ids = new Set<number>([333, 334]);
 const _supertype_primaryExpression_ids = new Set<number>([
-	163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 328, 329, 16, 186, 115, 1, 185, 187, 189, 191, 192, 194, 183, 190
+	163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 329, 330, 16, 186, 115, 1, 185, 187, 189, 191, 192, 194, 183, 190
 ]);
 const _supertype_statement_ids = new Set<number>([
 	242, 251, 252, 258, 275, 280, 276, 254, 212, 213, 230, 231, 232, 233, 211, 69, 214, 215, 216, 217, 218, 219, 199, 220,
-	303, 221, 330, 331, 227
+	303, 221, 331, 332, 227
 ]);
-const _supertype_tryStatement_ids = new Set<number>([330, 331]);
+const _supertype_tryStatement_ids = new Set<number>([331, 332]);
 const _supertype_declaration_ids = new Set<number>([242, 251, 252, 258, 275, 280, 276, 254]);
 const _supertype_moduleDirective_ids = new Set<number>([245, 247, 248, 249, 250]);
-const _supertype_type_ids = new Set<number>([371, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293, 290]);
-const _supertype_unannotatedType_ids = new Set<number>([371, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293]);
-const _supertype_simpleType_ids = new Set<number>([371, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292]);
-const _supertype_formalParameters_ids = new Set<number>([326, 327]);
+const _supertype_type_ids = new Set<number>([372, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293, 290]);
+const _supertype_unannotatedType_ids = new Set<number>([372, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293]);
+const _supertype_simpleType_ids = new Set<number>([372, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292]);
+const _supertype_formalParameters_ids = new Set<number>([327, 328]);
 const _supertype_decimalFloatingPointLiteralArm3_ids = new Set<number>([124, 125]);
 const _supertype_decimalFloatingPointLiteralArm4_ids = new Set<number>([126, 127]);
 const _supertype_layout_ids = new Set<number>([151, 152, 153, 154, 155, 156, 157, 158]);
@@ -1315,6 +1320,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_MethodInvocation_guard = _g(TSKindId.MethodInvocation);
 	const _kind_Super_guard = _mg(TSKindId.Super);
 	const _kind_MethodReference_guard = _g(TSKindId.MethodReference);
+	const _kind_QualifiedSuper_guard = _g(TSKindId.QualifiedSuper);
 	const _kind_ArrayCreationExpressionArm1_guard = _g(TSKindId.ArrayCreationExpressionArm1);
 	const _kind_ArrayCreationExpression_guard = _g(TSKindId.ArrayCreationExpression);
 	const _kind_ArrayCreationExpressionArm2_guard = _g(TSKindId.ArrayCreationExpressionArm2);
@@ -1476,7 +1482,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm: _at(_kind_MethodInvocation_guard, 'content', _kind_MethodInvocationArm_guard)
 	});
 	const _form_MethodReference_guard = _vg(_g(TSKindId.MethodReference), {
-		super: _at(_kind_MethodReference_guard, 'content', _kind_Super_guard)
+		super: _at(_kind_MethodReference_guard, 'content', _kind_Super_guard),
+		qualifiedSuper: _at(_kind_MethodReference_guard, 'content', _kind_QualifiedSuper_guard)
 	});
 	const _form_ArrayCreationExpression_guard = _vg(_g(TSKindId.ArrayCreationExpression), {
 		arm1: _at(_kind_ArrayCreationExpression_guard, 'content', _kind_ArrayCreationExpressionArm1_guard),
@@ -1822,6 +1829,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		assertStatementArm: _kind_AssertStatementArm_guard,
 		resourceArm: _kind_ResourceArm_guard,
 		forStatementArm: _kind_ForStatementArm_guard,
+		qualifiedSuper: _kind_QualifiedSuper_guard,
 		formalParametersReceiver: _kind_FormalParametersReceiver_guard,
 		formalParametersList: _kind_FormalParametersList_guard,
 		stringLiteralLine: _kind_StringLiteralLine_guard,

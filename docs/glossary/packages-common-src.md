@@ -1621,7 +1621,7 @@ The text of a value, or undefined.
 
 ### `packages/common/src/portable/read.ts::portableReader`
 
-Returns the portable reader that turns a node into a structure, given the read context. A list slot of a reading arm that holds nothing reads `[]`, except on an `emptyContainer` route, where it reads `[]` only when its container is present and is left absent when the container is.
+Returns the portable reader that turns a node into a structure, given the read context. A list slot of a reading arm that holds nothing reads `[]`, except on an `emptyContainer` route, where it reads `[]` only when its container is present and is left absent when the container is. A member a reading arm's `spelled` test names reads as that test's text.
 
 ### `packages/common/src/portable/read.ts::Hop`
 

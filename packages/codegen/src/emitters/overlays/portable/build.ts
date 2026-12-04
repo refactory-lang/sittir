@@ -25,7 +25,7 @@ import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics
 import { Delimiter } from '@sittir/common/delimiter';
 import { builtSlots, builtSteps, buildsOnlyItem, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry, SlotStep } from '../../../bindings/routes.ts';
-import { capturedKinds, concreteKinds, entryRoutes, guaranteedBy, heldSteps, modelNode, mountHoldersOf, portableClaims, reachedBy, shownSlots, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
+import { capturedKinds, concreteKinds, entryRoutes, guaranteedBy, heldSteps, modelNode, mountHoldersOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { portableSpelledFactOf } from './spelled-facts.ts';
 import type { Body } from '../../render-body.ts';
@@ -140,6 +140,7 @@ interface Arm {
 	readonly slotKinds: ReadonlyMap<string, ReadonlySet<number>>;
 	readonly required: ReadonlySet<string>;
 	readonly tested: ReadonlySet<string>;
+	readonly spelled: readonly Extract<PortablePickTest, { readonly spelled: string }>[];
 	readonly text: string | undefined;
 	readonly value: boolean | number | undefined;
 	readonly scalar: ArmScalar | undefined;
@@ -1044,6 +1045,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			const placed = placedFlag(route);
 			return placed === undefined ? [] : [{ ...placed, name: route.name }];
 		});
+		const spelledMembers = entryRoutes(entry).flatMap((route) => {
+			const text = spelledMemberText(model, route);
+			return text === undefined ? [] : [{ spelled: route.name, value: text }];
+		});
 		const tested = new Set<string>();
 		const spelledPaths = entry.claim.predicates.flatMap((predicate) => {
 			const [value, ...more] = predicate.arguments;
@@ -1284,6 +1289,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 					slotKinds,
 					required,
 					tested: new Set([...tested].filter((name) => survivors.some((fill) => fill.name === name))),
+					spelled: spelledMembers,
 					builds,
 					chosen: deepest.some((preset) => !claimedPresets.has(preset)),
 					text: fixedText.get(kind),
@@ -1472,6 +1478,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			return ordered.map((arm): Part => [{ variant: found.supertype.kind, value: arm.arm.kind, ...(variantOf(arm) === found.kind ? { default: true as const } : {}) }, [arm]]);
 		},
 		(group) => {
+			const spelling = group.filter((arm) => arm.spelled.length > 0);
+			return spelling.length === 0 || spelling.length === group.length ? undefined : [[undefined, spelling], [undefined, group.filter((arm) => arm.spelled.length === 0)]];
+		},
+		(group) => {
 			const names = (arm: Arm): string[] => builtSlots(arm.arm).map((m) => m.name).sort();
 			const parts = new Map<string, Arm[]>();
 			for (const arm of group) (parts.get(names(arm).join(',')) ?? parts.set(names(arm).join(','), []).get(names(arm).join(','))!).push(arm);
@@ -1579,13 +1589,13 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			return group;
 		};
 		const takesValue = (arm: Arm): boolean => textBuilt(builderShapes, arm.arm) || arm.scalar !== undefined || arm.value !== undefined;
-		const slotNames = (arm: Arm): readonly string[] => [...builtSlots(arm.arm).map((slot) => slot.name), ...(takesValue(arm) ? [VALUE] : [])];
+		const slotNames = (arm: Arm): readonly string[] => [...builtSlots(arm.arm).map((slot) => slot.name), ...arm.spelled.map((test) => test.spelled), ...(takesValue(arm) ? [VALUE] : [])];
 		const stated = new Set(arms.flatMap(slotNames));
 		const listed = new Set(arms.flatMap((arm) => arm.arm.slots.filter((slot) => slot.list ?? slot.multiple).map((slot) => slot.name)));
 		const missingOf = (arm: Arm): string[] => [...stated].filter((name) => !slotNames(arm).includes(name)).sort();
 		const emptyOf = (arm: Arm): string[] => (arm.text === undefined && arm.entry.empty === true ? missingOf(arm).filter((name) => listed.has(name)) : []);
 		const decidedOrder = decide(arms);
-		const shared = arms.filter((arm) => arm.site === undefined && admittedAt(arm).length > 1);
+		const shared = arms.filter((arm) => arm.site === undefined && arm.spelled.length === 0 && admittedAt(arm).length > 1);
 		if (!root && shared.length === 1 && arms.every((arm) => holders.has(arm))) {
 			holders.delete(shared[0]!);
 			root = true;
@@ -1617,7 +1627,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			const own = tests.get(arm)!;
 			const presence = own.find((test): test is Extract<PortablePickTest, { readonly absent: readonly string[] }> => 'absent' in test);
 			const required = [...new Set([...(presence === undefined ? [] : presence.required), ...arm.required, ...(textBuilt(builderShapes, arm.arm) || arm.scalar !== undefined ? [VALUE] : [])])].sort();
-			const kept = own.filter((test) => test !== presence);
+			const kept = [...own.filter((test) => test !== presence), ...arm.spelled];
 			const emptied = empty.length === 0 ? kept : [...kept, { empty }];
 			tests.set(arm, lacking.length === 0 && required.length === 0 ? emptied : [...emptied, { absent: lacking, required }]);
 		}

@@ -2549,8 +2549,15 @@
               {
                 "type": "SYMBOL",
                 "name": "super"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "qualified_super"
               }
             ]
+          },
+          "metadata": {
+            "fieldSource": "override"
           }
         },
         {
@@ -2574,10 +2581,6 @@
               {
                 "type": "SYMBOL",
                 "name": "this"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "super"
               }
             ]
           },
@@ -2745,6 +2748,14 @@
               "name": "super",
               "annotations": {
                 "variant": "super",
+                "variantOf": "method_reference"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "qualified_super",
+              "annotations": {
+                "variant": "qualified_super",
                 "variantOf": "method_reference"
               }
             }
@@ -9990,6 +10001,10 @@
               {
                 "type": "SYMBOL",
                 "name": "super"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "qualified_super"
               }
             ]
           }
@@ -10341,6 +10356,41 @@
     "_kw_semi": {
       "type": "STRING",
       "value": ";"
+    },
+    "qualified_super": {
+      "type": "PREC_DYNAMIC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "object",
+            "content": {
+              "type": "SYMBOL",
+              "name": "primary_expression"
+            },
+            "metadata": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "."
+          },
+          {
+            "type": "FIELD",
+            "name": "field",
+            "content": {
+              "type": "SYMBOL",
+              "name": "super"
+            },
+            "metadata": {
+              "fieldSource": "override"
+            }
+          }
+        ]
+      }
     },
     "text_block_white_space": {
       "type": "IMMEDIATE_TOKEN",

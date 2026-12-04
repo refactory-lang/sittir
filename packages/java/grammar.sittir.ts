@@ -2,7 +2,8 @@
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { ReplacingFn } from '../codegen/src/dsl/transform/transform.ts';
-import { alias, enrich, field, preference, reauthored, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import type { ChoiceRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
+import { alias, enrich, field, prec, preference, reauthored, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const TEXT_BLOCK_PRODUCTION = 'JLS TextBlock: `"""` {TextBlockWhiteSpace} LineTerminator {TextBlockCharacter} `"""`';
 
@@ -46,6 +47,8 @@ const VOID_TYPE_WITNESSES = [
 ] as const;
 
 const orVoid: ReplacingFn = ($, type) => choice(type, $.void_type);
+
+const orQualifiedSuper = ($: Parameters<ReplacingFn>[0], objects: Parameters<ReplacingFn>[1]) => choice(...(objects as ChoiceRule).members, $.qualified_super);
 
 const WILDCARD_IMPORT_MEANING =
 	'JLS 7.5.2 and 7.5.4: an import-on-demand declaration imports every accessible member of the package or type it names, so `a.b.*` is one clause, the name with its wildcard, as Rust reads `use a::b::*`; upstream splits the name from the `*`.';
@@ -140,8 +143,8 @@ export default grammar(enrich(base), wire({
 		assert_statement: { '0/1': field('condition'), '1/1': field('condition'), '1/3': field('message') },
 		class_literal: { 0: ($) => orVoid($, $._unannotated_type) },
 		formal_parameters: { '1/0': variant('receiver'), '1/1': variant('list') },
-		method_invocation_arm: { 2: blank() },
-		method_reference: { 3: field('name') },
+		method_invocation_arm: { '0/0': orQualifiedSuper, 2: blank() },
+		method_reference: { 0: orQualifiedSuper, 3: field('name') },
 		scoped_type_identifier: { 0: field('qualifier'), 3: field('name') },
 		string_literal: { 0: variant('line', { default: true }), 1: variant('text_block') },
 		try_statement: { '2/0': variant('catches'), '2/1': variant('finally') },
@@ -173,8 +176,9 @@ export default grammar(enrich(base), wire({
 		}),
 		field_access: reauthored('semantic-gap', QUALIFIED_SUPER_FIELD_WITNESSES, ($, original) => {
 			const [object, , dot, member] = original.members;
-			return seq(object, dot, field('field', choice(...member.content.members, $.super)));
+			return seq(field('object', orQualifiedSuper($, object.content)), dot, member);
 		}),
+		qualified_super: vocabulary(($) => prec.dynamic(1, seq(field('object', $.primary_expression), '.', field('field', $.super)))),
 		_simple_type: reauthored('accepts-invalid-syntax', VOID_TYPE_WITNESSES, ($, original) => {
 			const [, ...types] = original.members;
 			return choice(...types);

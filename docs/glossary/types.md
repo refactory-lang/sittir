@@ -1755,3 +1755,7 @@ The escape text of the string, when it has one.
 ### `packages/codegen/src/types/rule.ts::RuleBase::fixedTokens`
 
 Grammar kind ids of fixed tokens the rule writes that its literal members do not show. That is the kind a literal parses as when it differs from the kind it shows as (its `resolvedKindId`), and the kinds of the literals simplify stripped from under the rule. It is read only through `dsl/rule-attrs.ts::fixedTokensWithin`, and set through `withFixedTokens`.
+
+### `packages/codegen/src/types/rule.ts::RuleBase::spelledFields`
+
+The fields simplify stripped from under the rule because each held one fixed word beside a slot, by the kind that spells each (java's `qualified_super`: `{ field: 'super' }`). The field is no slot of the kind, so this is the one record that the form spells it. It is set through `dsl/rule-attrs.ts::withSpelledFields` and read through `spelledFieldsWithin`.
