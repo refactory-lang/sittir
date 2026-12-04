@@ -62,7 +62,6 @@ function measured(dir, held, sampleOf, builtOf, labelOf, queriedOf, { trees, bas
 						signature: { texts: held(version, grammar, 'built', 'leaf texts', round), leaves: 4 },
 						buildProfile: 'release',
 						samples: [builtOf(version)],
-						samplesMatched: [builtOf(version)],
 						peakRssMB: 100
 					});
 			}
