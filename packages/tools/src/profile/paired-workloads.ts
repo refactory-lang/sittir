@@ -14,6 +14,7 @@ export interface Sample {
 	readonly values: Readonly<Record<string, number>>;
 	readonly identity: unknown;
 	readonly part?: 'window';
+	readonly facts?: Readonly<Record<string, string>>;
 	readonly entries?: () => readonly EntryHashes[];
 	readonly release?: () => void;
 }
@@ -136,6 +137,7 @@ async function corpusWorkload(request: WorkloadRequest, engine: Engine): Promise
 				leaves: run.texts.length,
 				queried: run.queried
 			},
+			facts: { 'leaf texts': batches.hash(run.texts), leaves: String(run.texts.length), 'descendants queried': String(run.queried) },
 			entries: () => {
 				const hashes = entries.map((entry, at) => ({ name: entry.name, rendered: batches.hash(run.renders[at]), edits: {} as Record<string, string> }));
 				run.editLabels.forEach(({ entry, key }, at) => (hashes[entry]!.edits[key] = batches.hash(run.editedRenders[at])));
@@ -177,7 +179,12 @@ async function builtWorkload(request: WorkloadRequest, engine: Engine): Promise<
 		calibrated: true,
 		sample: () => {
 			const run = batches.builtBatch(engine, sources, nonAscii, built);
-			return { values: run.times, identity: { texts: batches.hash(run.texts), leaves: run.texts.length, built: run.counts } };
+			const texts = batches.hash(run.texts);
+			return {
+				values: run.times,
+				identity: { texts, leaves: run.texts.length, built: run.counts },
+				facts: { 'leaf texts': texts, leaves: String(run.texts.length), 'built counts': batches.hash(run.counts) }
+			};
 		}
 	};
 }
@@ -200,7 +207,8 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 			warmup,
 			measure: () => {
 				const { sample, sink } = construction.retainedPopulation(cases);
-				return { values: memoryValues(sample.delta), identity: { roots: sample.retainedFunctionRoots, sink } };
+				const facts = { 'function roots': String(sample.retainedFunctionRoots), 'rendered length': String(sink) };
+				return { values: memoryValues(sample.delta), identity: facts, facts };
 			}
 		};
 	const edit = construction.parsedList(engine, cases);
@@ -256,7 +264,8 @@ async function heldWorkload(request: WorkloadRequest, engine: Engine, mode: Held
 		calibrated: false,
 		measure: async () => {
 			const held = await heldTrees(engine, corpusEntries(request.grammar), mode);
-			return { values: memoryValues(held.delta), identity: { entries: held.entries, nodes: held.nodes, leaves: held.leaves }, release: () => held.release() };
+			const facts = { entries: String(held.entries), nodes: String(held.nodes), leaves: String(held.leaves) };
+			return { values: memoryValues(held.delta), identity: facts, facts, release: () => held.release() };
 		}
 	};
 }

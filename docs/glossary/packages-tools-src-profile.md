@@ -252,7 +252,7 @@ One worker's work: what its workload reads (`WorkloadRequest`), its warmup, the 
 
 ### `packages/tools/src/profile/paired-worker.ts::WorkerResult`
 
-One worker's measurement: its batch count, each row's value per batch (keyed `<kind>.<phase>`, a time in milliseconds or a memory delta in bytes), the process CPU time and wall time of the timed batches, the hash of its output identity, each entry's render and edit hashes from the first batch, and the CPU, node, V8 and build profile it ran on.
+One worker's measurement: its batch count, each row's value per batch (keyed `<kind>.<phase>`, a time in milliseconds or a memory delta in bytes), the process CPU time and wall time of the timed batches, the hash of its output identity, each entry's render and edit hashes and the batch's facts from the first sample of each part, and the CPU, node, V8 and build profile it ran on.
 
 ### `packages/tools/src/profile/paired-worker.ts::measure`
 
@@ -304,7 +304,7 @@ Reads the machine once: idle over one second (`idlePercent`), load, memory press
 
 ### `packages/tools/src/profile/paired.ts::PairedOptions`
 
-A paired run: its versions (the first is the base), grammars (every stable grammar unless named), worker kinds (every kind without forced collection unless named), whether to add the forced-collection work, an A/A pair count for a run of the base alone, the addons' profile (the base's stamp unless named), the output directory, whether to hold peers on macOS, and the bootstrap seed.
+A paired run: its versions (the first is the base), grammars (every stable grammar unless named), worker kinds (every kind without forced collection unless named), whether to add the forced-collection work, the identity version (the base unless named), an A/A pair count for a run of the base alone, the addons' profile (the base's stamp unless named), the output directory, whether to hold peers on macOS, and the bootstrap seed.
 
 ### `packages/tools/src/profile/paired.ts::PairedSeams`
 
@@ -324,15 +324,15 @@ One row's A/A ratios, clean and contaminated apart, and the noise floor of the c
 
 ### `packages/tools/src/profile/paired.ts::PairedSummary`
 
-A run's result: CPU, node, V8 and profile, the versions, every row, the A/A control, the contaminated series with their reasons, the versions whose output differed from the base's, and the trees that changed during the run.
+A run's result: CPU, node, V8 and profile, the versions, every row, the A/A control, the contaminated series with their reasons, the identity version with the entries where it differs from the base and what each version holds on them, the identity mismatches, and the trees that changed during the run.
 
 ### `packages/tools/src/profile/paired.ts::run`
 
-Measures built trees in interleaved pairs. It checks the runner is built, gates and fingerprints the trees, holds peers if asked, then calibrates each calibrated kind and grammar on the base (a rust-only kind runs on rust, when rust is among the grammars; the other kinds take one measurement). An A/A run times that many base-against-base pairs. An A/B run times one A/A control pair per kind on the first grammar, then each version against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's decision fixed at the first check that decides it, then a second control pair. A row one of whose values is zero or below has no ratio: it stays inconclusive and asks for no more pairs. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails ends the run with exit 2 and no summary. Exit 1 when a version's output differs from the base's or a tree changed during the run; else 0.
+Measures built trees in interleaved pairs. It checks the runner is built, gates and fingerprints the trees, holds peers if asked, then calibrates each calibrated kind and grammar on the base (a rust-only kind runs on rust, when rust is among the grammars; the other kinds take one measurement). An A/A run times that many base-against-base pairs. An A/B run times one A/A control pair per kind on the first grammar, then each version against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's decision fixed at the first check that decides it, then a second control pair. A row one of whose values is zero or below has no ratio: it stays inconclusive and asks for no more pairs. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails ends the run with exit 2 and no summary. Exit 1 when the identity rule finds a mismatch (`judgeIdentity` over every worker) or a tree changed during the run; else 0.
 
 ### `packages/tools/src/profile/paired.ts::summaryMarkdown`
 
-The run's summary as Markdown: CPU, builds and the master reference's commit first, a "Not like for like" section before any table when output differed or a tree changed, then the rows, the A/A control and the contaminated series.
+The run's summary as Markdown: CPU, builds and the master reference's commit first, a "Not like for like" section before any table when an identity mismatch was found or a tree changed, the entries where the identity version differs from the base when it does, then the rows, the A/A control and the contaminated series.
 
 ### `packages/tools/src/profile/paired-reference.ts::REFERENCE_LOCK`
 
@@ -412,7 +412,7 @@ One entry's output: the hash of its render and of each edit's render, by member 
 
 ### `packages/tools/src/profile/paired-workloads.ts::Sample`
 
-One batch or measurement: each row's value, the output identity every sample of its part must repeat, the part it belongs to when it repeats the window's output, the entry hashes (computed only for the first sample of a part) and the release of what it holds.
+One batch or measurement: each row's value, the output identity every sample of its part must repeat, the part it belongs to when it repeats the window's output, the facts of the whole batch that versions must agree on, the entry hashes (computed only for the first sample of a part) and the release of what it holds.
 
 ### `packages/tools/src/profile/paired-workloads.ts::Workload`
 
@@ -441,3 +441,31 @@ A module of the runner's own tree imported by path, typed by the caller: the bat
 ### `packages/tools/src/profile/paired-workloads.ts::workload`
 
 The workload of a request's kind, over the batch code the CI workers run (`corpus-batch.mjs`, `built-text.mjs`, `construction-cases.mjs`, `held-trees.mjs`). The corpus kind with forced collection times the pipeline again, count batches after two settled GCs (`matchedPipelineMs`), so every version starts that window just after its dead trees are reclaimed. The construction kind times every case once a batch, in an order rotated by batch, then the long list after the cases (`longList.`); its entries are the cases and that list. Memory and held kinds report the heap-plus-external and resident-set deltas in bytes.
+
+### `packages/tools/src/profile/paired-identity.ts::EntryKey`
+
+One held output: an entry (`#<position> <name>`, or `batch` for a fact of the whole batch) and its key (`render`, `edit <member>`, or the fact's name).
+
+### `packages/tools/src/profile/paired-identity.ts::IdentityRun`
+
+What one worker of a version held for a kind and grammar: its entry hashes and batch facts.
+
+### `packages/tools/src/profile/paired-identity.ts::IdentityMismatch`
+
+A version's keys of one kind and grammar that hold other values than they must, and what they were held against: the identity version, the version's own first run, or the same tree read in object storage.
+
+### `packages/tools/src/profile/paired-identity.ts::DifferingEntry`
+
+A key where the identity version differs from the base, with its kind and grammar.
+
+### `packages/tools/src/profile/paired-identity.ts::IdentityVerdict`
+
+The identity version, the keys where it differs from the base, how many of them each version holds at the identity version's value and at the base's, and the mismatches.
+
+### `packages/tools/src/profile/paired-identity.ts::FIRST_RUN`
+
+What a mismatch between runs of one version is held against.
+
+### `packages/tools/src/profile/paired-identity.ts::judgeIdentity`
+
+The output-identity gate over every worker of a run. Every run of a version must hold its first run's values. For each kind and grammar, every version must hold the identity version's value of every key, a missing key included, except that where the identity version differs from the base a version may hold the base's instead. A tree read in arena storage must also equal the same tree read in object storage on every key. Throws when the identity names no version.

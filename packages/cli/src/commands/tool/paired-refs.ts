@@ -9,6 +9,7 @@ export const pairedRefs: CommandModule = {
 			.option('--grammars <grammars...>', 'Defaults to all stable grammars')
 			.option('--kinds <kinds...>', 'Worker kinds: corpus, built, construction, list, memory, held-read, held-unread, held-dropped (the timed ones unless named; construction, list and memory measure rust alone)')
 			.option('--gc', 'Add the forced-collection work: the corpus pipeline again after forced GC, retained memory and the held-tree kinds')
+			.option('--identity <version>', 'The version whose renders and edits every version must hold (the base unless named); where it differs from the base, the base may be held')
 			.option('--aa <pairs>', 'An A/A run of the first version alone, with this many pairs per kind and grammar')
 			.option('--profile <profile>', "The cargo profile every tree's addons were built under (the base's stamp unless named)")
 			.option('--hold-peers', "On macOS, keep other sessions' work on the efficiency cores for the whole run")
@@ -17,7 +18,7 @@ export const pairedRefs: CommandModule = {
 			.action(
 				async (
 					versions: string[],
-					opts: { grammars?: string[]; kinds?: string[]; gc?: boolean; aa?: string; profile?: string; holdPeers?: boolean; seed: string; output: string }
+					opts: { grammars?: string[]; kinds?: string[]; gc?: boolean; identity?: string; aa?: string; profile?: string; holdPeers?: boolean; seed: string; output: string }
 				) => {
 					const { pairedRefs: run } = await import('@sittir/tools');
 					process.exitCode = await run({
@@ -25,6 +26,7 @@ export const pairedRefs: CommandModule = {
 						grammars: opts.grammars,
 						kinds: opts.kinds,
 						gc: opts.gc,
+						identity: opts.identity,
 						aa: opts.aa === undefined ? undefined : Number(opts.aa),
 						profile: opts.profile as Parameters<typeof run>[0]['profile'],
 						holdPeers: opts.holdPeers,

@@ -10,7 +10,7 @@ const clean: Conditions = { idle: 95, load1: 0.5, memoryPressure: 'normal', ther
 
 interface Script {
 	readonly time: (request: WorkerRequest, call: number) => number;
-	readonly signature?: (request: WorkerRequest) => string;
+	readonly rendered?: (request: WorkerRequest) => string;
 	readonly fail?: (call: number) => boolean;
 	readonly busy?: (call: number) => boolean;
 }
@@ -34,7 +34,9 @@ function harness(script: Script) {
 				rows: { [`${request.kind}.parseMs`]: [ms, ms, ms] },
 				cpu: { userMicros: 1, systemMicros: 1 },
 				wallMs: ms * 3,
-				signature: script.signature?.(request) ?? 'same',
+				signature: 'same',
+				byEntry: [{ name: 'alternation', rendered: script.rendered?.(request) ?? 'same', edits: {} }],
+				facts: {},
 				cpuModel: 'test cpu',
 				node: 'v24',
 				v8: '13',
@@ -102,11 +104,20 @@ describe('the paired run', () => {
 		expect(existsSync(join(h.out, 'summary.json'))).toBe(false);
 	});
 
-	it('exits 1 when a version gives other output, naming it', async () => {
-		const h = harness({ time: () => 100, signature: (request) => (isFeature(request) ? 'other' : 'same') });
+	it('exits 1 when a version gives other output, naming its entry and key', async () => {
+		const h = harness({ time: () => 100, rendered: (request) => (isFeature(request) ? 'other' : 'same') });
 		expect(await run(options(h.out), h.seams)).toBe(1);
-		expect(h.summary().mismatches).toEqual([{ kind: 'corpus', grammar: 'regex', version: 'feature' }]);
-		expect(readFileSync(join(h.out, 'summary.md'), 'utf8')).toContain('## Not like for like');
+		expect(h.summary().mismatches).toEqual([{ kind: 'corpus', grammar: 'regex', version: 'feature', against: 'master', apart: [{ entry: '#0 alternation', key: 'render' }] }]);
+		const markdown = readFileSync(join(h.out, 'summary.md'), 'utf8');
+		expect(markdown).toContain('## Not like for like');
+		expect(markdown).toContain('#0 alternation: render');
+	});
+
+	it('passes the base where the named identity differs from it, listing the entries', async () => {
+		const h = harness({ time: () => 100, rendered: (request) => (isFeature(request) ? 'new' : 'old') });
+		expect(await run(options(h.out, { identity: 'feature' }), h.seams)).toBe(0);
+		expect(h.summary().identity.differs).toEqual([{ kind: 'corpus', grammar: 'regex', entry: '#0 alternation', key: 'render' }]);
+		expect(readFileSync(join(h.out, 'summary.md'), 'utf8')).toContain('## Entries where feature differs from master');
 	});
 
 	it('exits 1 when a tree changes during the run, naming it', async () => {

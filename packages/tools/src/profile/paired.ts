@@ -21,6 +21,7 @@ import {
 	type Decision,
 	type Range
 } from './paired-statistics.ts';
+import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-identity.ts';
 import { KINDS, grammarsOf, selectedKinds, type WorkerKind } from './paired-kinds.ts';
 import { WARMUP_MS, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
 import { median } from './storage-common.ts';
@@ -33,6 +34,7 @@ export interface PairedOptions {
 	readonly kinds?: readonly string[];
 	readonly gc?: boolean;
 	readonly aa?: number;
+	readonly identity?: string;
 	readonly profile?: NativeProfile;
 	readonly output: string;
 	readonly holdPeers?: boolean;
@@ -100,7 +102,8 @@ export interface PairedSummary {
 	readonly rows: readonly RowSummary[];
 	readonly control: readonly ControlSummary[];
 	readonly contaminated: readonly { readonly kind: WorkerKind; readonly grammar: string; readonly versus: string; readonly reasons: readonly string[] }[];
-	readonly mismatches: readonly { readonly kind: WorkerKind; readonly grammar: string; readonly version: string }[];
+	readonly identity: Omit<IdentityVerdict, 'mismatches'>;
+	readonly mismatches: IdentityVerdict['mismatches'];
 	readonly moved: readonly string[];
 }
 
@@ -137,6 +140,8 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const names = new Set(versions.map((version) => version.name));
 	if (names.size !== versions.length) throw new Error('every version needs its own name');
 	const base = versions[0]!;
+	const identity = options.identity ?? base.name;
+	if (!(options.aa === undefined ? names.has(identity) : identity === base.name)) throw new Error(`--identity ${identity} names no measured version`);
 	const others = options.aa === undefined ? versions.slice(1) : [];
 	if (options.aa === undefined && !others.length) throw new Error('an A/B run needs a second version; an A/A run takes --aa <pairs>');
 	const grammars = options.grammars?.length ? [...options.grammars] : [...stableGrammars()];
@@ -156,10 +161,9 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const conditions = seams.readConditions ?? (() => readConditions());
 	const spawn = seams.spawnWorker ?? spawnWorker;
 	const receipts: Receipt[] = [];
-	const signatures = new Map<string, string>();
-	const mismatches: PairedSummary['mismatches'][number][] = [];
+	const runs: IdentityRun[] = [];
 	let last: Conditions | undefined;
-	let identity: Pick<WorkerResult, 'cpuModel' | 'node' | 'v8'> | undefined;
+	let machine: Pick<WorkerResult, 'cpuModel' | 'node' | 'v8'> | undefined;
 
 	const work = async (version: Version, label: string, kind: WorkerKind, grammar: string, count: number | null, pair: number, aa: boolean, order: 0 | 1) => {
 		const before = last ?? (await conditions());
@@ -172,12 +176,8 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		const reasons = [...new Set([...contamination(before), ...contamination(after)])];
 		receipts.push({ version: label, kind, grammar, pair, aa, order, count: measured.count, start, end, before, after, contaminated: reasons, result });
 		writeFileSync(join(out, 'receipts.json'), JSON.stringify(receipts, null, 2) + '\n');
-		identity ??= measured;
-		const key = `${kind} ${grammar}`;
-		const expected = signatures.get(key);
-		if (expected === undefined) signatures.set(key, measured.signature);
-		else if (measured.signature !== expected && !mismatches.some((m) => m.kind === kind && m.grammar === grammar && m.version === label))
-			mismatches.push({ kind, grammar, version: label });
+		machine ??= measured;
+		runs.push({ version: version.name, kind, grammar, byEntry: measured.byEntry, facts: measured.facts });
 		return { measured, reasons };
 	};
 
@@ -306,15 +306,17 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			moved.push(version.name);
 		}
 	}
+	const { mismatches, ...verdict } = judgeIdentity(versions, identity, runs);
 	const summary: PairedSummary = {
-		cpu: identity?.cpuModel ?? 'unknown',
-		node: identity?.node ?? process.version,
-		v8: identity?.v8 ?? process.versions.v8,
+		cpu: machine?.cpuModel ?? 'unknown',
+		node: machine?.node ?? process.version,
+		v8: machine?.v8 ?? process.versions.v8,
 		profile,
 		versions,
 		rows,
 		control,
 		contaminated,
+		identity: verdict,
 		mismatches,
 		moved
 	};
@@ -323,6 +325,8 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	for (const name of moved) process.stderr.write(`paired-refs: ${name}'s tree changed during the run\n`);
 	return mismatches.length || moved.length ? 1 : 0;
 }
+
+const SHOWN_APART = 10;
 
 const percent = (ratio: number | null | undefined): string => (ratio == null ? '–' : `×${ratio.toFixed(3)}`);
 
@@ -335,8 +339,20 @@ export function summaryMarkdown(summary: PairedSummary): string {
 	if (references.length) lines.push(...references.map((version) => `${version.name} is the master reference at ${version.commit}.`), '');
 	if (summary.mismatches.length || summary.moved.length) {
 		lines.push('## Not like for like', '');
-		for (const m of summary.mismatches) lines.push(`- ${m.version}: ${m.kind} ${m.grammar} gave other output than the base`);
+		for (const m of summary.mismatches) {
+			const shown = m.apart.slice(0, SHOWN_APART).map(({ entry, key }) => `${entry}: ${key}`);
+			if (m.apart.length > SHOWN_APART) shown.push(`and ${m.apart.length - SHOWN_APART} more`);
+			lines.push(`- ${m.version}: ${m.kind} ${m.grammar}, ${m.apart.length} apart from ${m.against}: ${shown.join('; ')}`);
+		}
 		for (const name of summary.moved) lines.push(`- ${name}: its tree changed during the run`);
+		lines.push('');
+	}
+	if (summary.identity.differs.length) {
+		const base = summary.versions[0]!.name;
+		lines.push(`## Entries where ${summary.identity.version} differs from ${base}`, '', `| version | at ${summary.identity.version} | at ${base} |`, '|---|---|---|');
+		for (const h of summary.identity.held) lines.push(`| ${h.version} | ${h.atIdentity} / ${summary.identity.differs.length} | ${h.atBase} / ${summary.identity.differs.length} |`);
+		lines.push('', '| grammar | kind | entry | key |', '|---|---|---|---|');
+		for (const d of summary.identity.differs) lines.push(`| ${d.grammar} | ${d.kind} | ${d.entry} | ${d.key} |`);
 		lines.push('');
 	}
 	if (summary.rows.length) {

@@ -21,6 +21,7 @@ export interface WorkerResult {
 	readonly wallMs: number;
 	readonly signature: string;
 	readonly byEntry?: readonly EntryHashes[];
+	readonly facts: Readonly<Record<string, string>>;
 	readonly cpuModel: string;
 	readonly node: string;
 	readonly v8: string;
@@ -33,17 +34,19 @@ function collector(request: WorkerRequest, hash: (value: unknown) => string) {
 	const rows: Record<string, number[]> = {};
 	const identities = new Map<string, string>();
 	const entries: EntryHashes[] = [];
+	const facts: Record<string, string> = {};
 	const take = (part: string, sample: Sample, record: boolean): void => {
 		const identity = hash(sample.identity);
 		const first = identities.get(part);
 		if (first === undefined) {
 			identities.set(part, identity);
 			entries.push(...(sample.entries?.() ?? []));
+			Object.assign(facts, sample.facts);
 		} else if (identity !== first) throw new Error(`${request.kind} ${request.grammar}: a batch gave other output than the first`);
 		if (record) for (const [key, value] of Object.entries(sample.values)) (rows[`${request.kind}.${key}`] ??= []).push(value);
 		sample.release?.();
 	};
-	return { rows, entries, take, signature: () => hash([identities.get('window'), identities.get('after') ?? null]) };
+	return { rows, entries, facts, take, signature: () => hash([identities.get('window'), identities.get('after') ?? null]) };
 }
 
 async function warmUp(request: WorkerRequest, load: Workload, take: (sample: Sample) => void): Promise<void> {
@@ -91,6 +94,7 @@ export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 			wallMs,
 			signature: collected.signature(),
 			...(collected.entries.length ? { byEntry: collected.entries } : {}),
+			facts: collected.facts,
 			cpuModel: cpuModel(),
 			node: process.version,
 			v8: process.versions.v8,
