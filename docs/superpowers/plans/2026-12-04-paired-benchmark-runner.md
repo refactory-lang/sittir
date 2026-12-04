@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build `sittir tool paired-refs`, one TypeScript runner that measures already-built trees in interleaved A/B process pairs under a fixed sampling policy, and run its A/A stability study on this Mac and on the CI ARM64 runner.
+**Goal:** Build `sittir tool paired-refs`, one TypeScript runner that measures already-built trees in interleaved A/B process pairs under a fixed sampling policy, locally and in CI, and retire the Python harness.
 
 **Architecture:** The runner lives in `packages/tools/src/profile/` beside `bench-storage`, as flat `paired-*.ts` files. It reuses the existing checks:
 - `staleBuilds` and `nativeBuildFreshness` for freshness;
@@ -17,10 +17,8 @@ Its worker imports the corpus and built batches from `scripts/ci/paired-refs/` b
 
 **Spec:** `docs/superpowers/specs/2026-12-04-paired-benchmark-runner-design.md` (approved by the user 2026-12-04).
 
-**Executor:** sittir-prototype, inline, once the view PR's narrowed CI rerun is dispatched.
-- Branch `feat/paired-runner` from master, in prototype's worktree, when the view PR branch has no uncommitted work. Ask before creating any other worktree.
-- If the view PR has merged by then, its split built rows come with master.
-- Tasks 1–8 are the spec's first stage (the stability study) and end at a user decision. Tasks 9–11 are outlines, detailed after that decision.
+**Executor:** sittir-brainstorm, inline (the user, 2026-12-04), on branch `feat/paired-runner` from origin/master in brainstorm's own locked tree, `scratchpad/wt-brainstorm`. The main checkout stays on master for doc commits.
+- There is no stability study (spec § Decided). Tasks 1–7 build the runner's core and its CI A/A job; Tasks 9–11 follow at once. The view PR's split built rows come with master once it merges.
 
 ## Global Constraints
 
@@ -249,7 +247,7 @@ Expected: FAIL, because the module doesn't exist.
 **Interfaces:**
 - Consumes: Tasks 1–4.
 - Produces:
-  - `export interface PairedOptions { readonly versions: readonly string[]; readonly grammars?: readonly GrammarName[]; readonly kinds?: readonly WorkerKind[]; readonly aa?: number; readonly profile?: NativeProfile; readonly output: string; readonly holdPeers?: boolean }`. `aa` set means an A/A study of the first version only, with that many pairs per kind and grammar.
+  - `export interface PairedOptions { readonly versions: readonly string[]; readonly grammars?: readonly GrammarName[]; readonly kinds?: readonly WorkerKind[]; readonly aa?: number; readonly profile?: NativeProfile; readonly output: string; readonly holdPeers?: boolean }`. `aa` set means an A/A run of the first version only, with that many pairs per kind and grammar.
   - `export async function run(options: PairedOptions): Promise<number>`: the exit code.
   - `export interface Receipt { readonly version: string; readonly kind: WorkerKind; readonly grammar: GrammarName; readonly pair: number; readonly aa: boolean; readonly order: 0 | 1; readonly count: number; readonly start: string; readonly end: string; readonly before: Conditions; readonly after: Conditions; readonly contaminated: readonly string[]; readonly result: string }`
   - It writes these into `output`:
@@ -338,37 +336,11 @@ Expected: exit 0. `summary.md` has an A/A table for `corpus` and `built` on rege
   Report the job's minutes.
 - [ ] **Step 3: Commit** the workflow files before the dispatch, with the message `ci(bench): an A/A job for the paired runner on master's stored builds`.
 
-### Task 8: The stability study
-
-**Files:**
-- Create: `docs/superpowers/probes/<run date>-paired-noise-floor/README.md` and its `runs/` (each run's `summary.json` and `receipts.json`)
-
-- [ ] **Step 1: The local quiet run.**
-  - Build this checkout in release (`pnpm run validate:native` builds the addons; check `nativeBuildFreshness(..., 'release')` passes).
-  - Run `--aa 9 --hold-peers` over every grammar, at a time maint reports every peer idle.
-- [ ] **Step 2: The local held run.** The same, while at least one peer runs a test suite or a cargo build. Record which in the README.
-- [ ] **Step 3: The CI run** is Task 7's artifact.
-- [ ] **Step 4: Write the README:**
-  - for each row, its noise floor in the three settings;
-  - the share of contaminated pairs in each;
-  - the run's minutes in each;
-  - whether the local held floor differs from the quiet floor beyond δ = 2%;
-  - CPU and node versions;
-  - every number traced to a run file.
-
-  A finding is stated as measured; anything inferred is marked as inference.
-- [ ] **Step 5: Commit the probe on the branch, then report to brainstorm and stop.** The user decides from it:
-  - whether local numbers are usable for iteration;
-  - whether any row's δ should differ from 2%;
-  - whether a held-peers run counts as clean.
-
-  Tasks 9–11 wait for that decision.
-
 ---
 
-## Outline: after the user's decision
+## Then, without a stop
 
-### Task 9: Local A/B (the spec's second stage)
+### Task 9: Local A/B
 
 - `sittir tool paired-refs reference --update [--commit <sha>]`:
   - creates or updates `scratchpad/wt-bench-master`, detached at master or `--commit`;
@@ -383,7 +355,7 @@ Expected: exit 0. `summary.md` has an A/A table for `corpus` and `built` on rege
 - Diagnostic runs: `--diagnose`. On Linux it runs each worker once under `perf stat -e instructions,context-switches`. On macOS it records context switches from `process.resourceUsage()` and reports instructions as unsupported. It is never mixed into a timed summary.
 - The noise-floor history feeds `effectiveDelta` per row, from the A/A pairs of earlier runs on the machine.
 
-### Task 10: CI from the build store (the third stage)
+### Task 10: CI from the build store
 
 - `ci.yml`'s ARM64 native job stores its compiled packages and addons under `build-store.mts`'s labels.
   - First check that its build path equals the benchmark's (`holdOnePath` over one restored tree of each). If not, align `ci.yml`'s flags with the benchmark's, so one build serves both.

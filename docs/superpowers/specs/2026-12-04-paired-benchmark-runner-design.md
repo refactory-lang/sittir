@@ -147,7 +147,7 @@ What happens to it:
 **Isolation:**
 
 - Locally on macOS, the runner takes `holdPeers({ exclusive: true })` for the whole run. Other sessions' work moves to the efficiency cores, and a second benchmark waits for this one to end.
-- Whether a held peer still moves the numbers is a question for the stability study, not an assumption.
+- Whether a held peer still moves the numbers shows in the A/A pairs of real runs, not as an assumption.
 - On Linux, `--cpus` pins workers with `sched_setaffinity` (or `taskset`), and isolated cores are used when the kernel has them. Neither is required.
 
 ### What is recorded
@@ -195,18 +195,16 @@ One statistics module serves the paired summary, the reference summary and `benc
 
 ## Order
 
-1. **The stability study, on the runner's core.** Build versions, the gate, the pair protocol, the A/A control and the receipts, for the corpus and built rows only.
-   - Run A/A pairs on this Mac, quiet and with peers held, and on the CI ARM64 runner against master's stored bundles. An A/A run needs only master.
-   - The report gives each row's noise floor in each setting. The user decides from it whether local numbers are usable, and at what δ.
+1. **The runner's core:** versions, the gate, the pair protocol, the A/A control and the receipts, for the corpus and built rows. There is no study stop (§ Decided).
 2. **Local A/B:** the master reference subcommand, every paired row, the sampling policy, the summary.
 3. **CI:** the pull request's stored builds, the benchmark job switched to the runner, `run.py` and `summarize.py` deleted.
 4. **The rest of Python, and `bench-storage`'s and `bench`'s workloads as rows.**
 
 ## Decided (the user, 2026-12-04)
 
-1. **The protocol's numbers:** W = 2 s windows, δ = 2% declared for every row, three pairs to start, nine at most, and an A/A pair at each end of a run. The stability study may justify a different δ for a row, and that comes back to the user.
+1. **The protocol's numbers:** W = 2 s windows, δ = 2% declared for every row, three pairs to start, nine at most, and an A/A pair at each end of a run. A different δ for a row comes back to the user.
 2. **Placement:** one runner, `sittir tool paired-refs` in `packages/tools`, grown from `bench-storage` (approach 1). The master reference is `scratchpad/wt-bench-master`, locked.
-3. **Order:** the stability study first, on both machines, as § Order gives it.
+3. **No stability study** (the user, later the same day: "no need to overthink no study just implement"). The runner is implemented through local A/B, the CI switch and the rest of Python without a study stop. The A/A control stays in every run, and its pairs build the noise-floor history that widens δ. That replaces § Order's first stage.
 
 ## Left to the builder
 
