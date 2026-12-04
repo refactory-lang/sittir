@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
 import { createEngine } from '@sittir/common';
+import grammar from '../.sittir/src/grammar.json' with { type: 'json' };
+
+const { reserved } = grammar;
 
 const ts = await createEngine(typescript);
 const tsStrict = await createEngine(typescript, { api: 'strict' });
@@ -30,6 +33,28 @@ describe('the reserved set in effect at a position', () => {
 		const member = ts.build.memberExpression({ object: 'Symbol', operator: '.', property: 'for' } as never);
 		expect(member.$render!()).toBe('Symbol.for');
 		expect(ts.parse('Symbol.for;').$render!().toString()).toBe('Symbol.for;');
+	});
+
+	it.each(reserved.global.map((word) => word.value))('refuses to build %s in each shorthand slot', (value) => {
+		const word = (tsStrict.build.identifier as (text: string) => never)(value);
+		const refusal = `'${value}' is a reserved word`;
+		expect(() => tsStrict.build.object(word as never)).toThrow(`Object.properties: ${refusal}`);
+		expect(() => tsStrict.build.objectPattern(word as never)).toThrow(`ObjectPattern.properties: ${refusal}`);
+		expect(() => tsStrict.build.objectAssignmentPattern({ left: word, right: (tsStrict.build.identifier as (text: string) => never)('a') } as never)).toThrow(`ObjectAssignmentPattern.left: ${refusal}`);
+	});
+
+	it.each(['x = { export, a };', '({ new } = o);', 'const { export } = o;', 'function f({ new = 1 }) {}'])('parses %s with an error', (src) => {
+		expect(ts.parse(src).$errors).not.toEqual([]);
+	});
+
+	it.each(['f({ break });', 'const { for: x, typeof } = o;', '({ class = 1 } = o);'])('parses %s, which the parser cannot refuse', (src) => {
+		expect(ts.parse(src).$errors).toEqual([]);
+	});
+
+	it.each(['f({ export: 1, new: 2 });', 'const { new: x } = o;'])('keeps export and new as keys: %s', (src) => {
+		const tree = ts.parse(src);
+		expect(tree.$errors).toEqual([]);
+		expect(tree.$render!().toString()).toBe(src);
 	});
 
 	it('still refuses the keyword in a slot under the global set', () => {

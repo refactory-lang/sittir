@@ -2785,259 +2785,236 @@
                       "type": "CHOICE",
                       "members": [
                         {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "pair"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "spread_element"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "method_definition"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "declare"
+                          "type": "RESERVED",
+                          "content": {
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "SYMBOL",
+                                "name": "pair"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "namespace"
+                              {
+                                "type": "SYMBOL",
+                                "name": "spread_element"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "type"
+                              {
+                                "type": "SYMBOL",
+                                "name": "method_definition"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "public"
+                              {
+                                "type": "SYMBOL",
+                                "name": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "private"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "declare"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "protected"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "namespace"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "override"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "type"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "readonly"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "public"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "module"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "private"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "any"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "protected"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "number"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "override"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "boolean"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "readonly"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "string"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "module"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "symbol"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "any"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "export"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "number"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "object"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "boolean"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "new"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "string"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "readonly"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "symbol"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "get"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "object"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "set"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "readonly"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "async"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "get"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "await"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "set"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "static"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "async"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "export"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "await"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "let"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "static"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "constructor"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "let"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            }
-                          ]
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "constructor"
+                                },
+                                "named": true,
+                                "value": "identifier"
+                              }
+                            ]
+                          },
+                          "context_name": "global"
                         },
                         {
                           "type": "BLANK"
@@ -3057,259 +3034,236 @@
                             "type": "CHOICE",
                             "members": [
                               {
-                                "type": "CHOICE",
-                                "members": [
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "pair"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "spread_element"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "method_definition"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "declare"
+                                "type": "RESERVED",
+                                "content": {
+                                  "type": "CHOICE",
+                                  "members": [
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "pair"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "namespace"
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "spread_element"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "type"
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "method_definition"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "public"
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "private"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "declare"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "protected"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "namespace"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "override"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "type"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "readonly"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "public"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "module"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "private"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "any"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "protected"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "number"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "override"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "boolean"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "readonly"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "string"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "module"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "symbol"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "any"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "export"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "number"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "object"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "boolean"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "new"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "string"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "readonly"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "symbol"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "get"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "object"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "set"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "readonly"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "async"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "get"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "await"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "set"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "static"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "async"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "export"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "await"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "let"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "static"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "constructor"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "let"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  }
-                                ]
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "constructor"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
+                                    }
+                                  ]
+                                },
+                                "context_name": "global"
                               },
                               {
                                 "type": "BLANK"
@@ -3360,259 +3314,236 @@
                       "type": "CHOICE",
                       "members": [
                         {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "pair_pattern"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "rest_pattern"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "object_assignment_pattern"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "declare"
+                          "type": "RESERVED",
+                          "content": {
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "SYMBOL",
+                                "name": "pair_pattern"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "namespace"
+                              {
+                                "type": "SYMBOL",
+                                "name": "rest_pattern"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "type"
+                              {
+                                "type": "SYMBOL",
+                                "name": "object_assignment_pattern"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "public"
+                              {
+                                "type": "SYMBOL",
+                                "name": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "private"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "declare"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "protected"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "namespace"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "override"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "type"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "readonly"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "public"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "module"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "private"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "any"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "protected"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "number"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "override"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "boolean"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "readonly"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "string"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "module"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "symbol"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "any"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "export"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "number"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "object"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "boolean"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "new"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "string"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "readonly"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "symbol"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "get"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "object"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "set"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "readonly"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "async"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "get"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "await"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "set"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "static"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "async"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "export"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "await"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "let"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "static"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "constructor"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "let"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "identifier"
-                            }
-                          ]
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "constructor"
+                                },
+                                "named": true,
+                                "value": "identifier"
+                              }
+                            ]
+                          },
+                          "context_name": "global"
                         },
                         {
                           "type": "BLANK"
@@ -3632,259 +3563,236 @@
                             "type": "CHOICE",
                             "members": [
                               {
-                                "type": "CHOICE",
-                                "members": [
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "pair_pattern"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "rest_pattern"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "object_assignment_pattern"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "declare"
+                                "type": "RESERVED",
+                                "content": {
+                                  "type": "CHOICE",
+                                  "members": [
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "pair_pattern"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "namespace"
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "rest_pattern"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "type"
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "object_assignment_pattern"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "public"
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "private"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "declare"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "protected"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "namespace"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "override"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "type"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "readonly"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "public"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "module"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "private"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "any"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "protected"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "number"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "override"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "boolean"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "readonly"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "string"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "module"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "symbol"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "any"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "export"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "number"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "object"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "boolean"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "new"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "string"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "readonly"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "symbol"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "get"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "object"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "set"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "readonly"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "async"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "get"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "await"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "set"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "static"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "async"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "export"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "await"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "let"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "static"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "constructor"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "let"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "identifier"
-                                  }
-                                ]
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "constructor"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
+                                    }
+                                  ]
+                                },
+                                "context_name": "global"
                               },
                               {
                                 "type": "BLANK"
@@ -3944,251 +3852,228 @@
           "type": "FIELD",
           "name": "left",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "declare"
+            "type": "RESERVED",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "declare"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "namespace"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "namespace"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "type"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "type"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "public"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "public"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "private"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "private"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "protected"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "protected"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "override"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "override"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "readonly"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "readonly"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "module"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "module"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "any"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "any"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "number"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "number"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "boolean"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "boolean"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "string"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "string"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "symbol"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "symbol"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "export"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "object"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "object"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "readonly"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "new"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "get"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "readonly"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "set"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "get"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "async"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "set"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "await"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "async"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "static"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "await"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "let"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "static"
+                {
+                  "type": "SYMBOL",
+                  "name": "identifier"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "export"
+                {
+                  "type": "SYMBOL",
+                  "name": "_destructuring_pattern"
                 },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "let"
-                },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_destructuring_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "constructor"
-                },
-                "named": true,
-                "value": "identifier"
-              }
-            ]
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "constructor"
+                  },
+                  "named": true,
+                  "value": "identifier"
+                }
+              ]
+            },
+            "context_name": "global"
           }
         },
         {
@@ -19766,11 +19651,6 @@
     [
       "object",
       "object_type"
-    ],
-    [
-      "object_assignment_pattern",
-      "_lhs_expression",
-      "export_statement_equals_export"
     ],
     [
       "object_assignment_pattern",

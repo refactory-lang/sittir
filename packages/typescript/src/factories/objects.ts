@@ -3082,7 +3082,7 @@ export function buildObject(
 		admitHoles(children, 'Object.properties'),
 		'Object.properties',
 		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object', { properties: _properties });
@@ -3133,7 +3133,7 @@ export function buildObjectPattern(
 		admitHoles(children, 'ObjectPattern.properties'),
 		'ObjectPattern.properties',
 		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object_pattern', { properties: _properties });
@@ -3249,7 +3249,7 @@ export function buildObjectAssignmentPattern(
 		config.left,
 		'ObjectAssignmentPattern.left',
 		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
+		_reservedWordset_global
 	);
 	const _right = rejectReservedText(
 		kindIdStorage<NonNullable<T.ObjectAssignmentPattern['_right']>>(config.right),

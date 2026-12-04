@@ -76,6 +76,34 @@ const USING_IDENTIFIER_WITNESSES = [
 	{ text: 'f(using);\n', form: ['using'], kind: 'primary_expression' },
 	{ text: 'x = using.y;\n', form: ['using'], kind: 'primary_expression' }
 ] as const;
+const RESERVED_SHORTHAND = 'ECMAScript 13.2.5 PropertyDefinition: the shorthand is an IdentifierReference, which excludes every ReservedWord';
+const RESERVED_BINDING = 'ECMAScript 14.3.3 BindingProperty: the shorthand is a SingleNameBinding, whose BindingIdentifier excludes every ReservedWord';
+const OBJECT_SHORTHAND_WITNESSES = [
+	{ text: 'x({ export });\n', form: ['{', 'export', '}'], kind: 'object', production: RESERVED_SHORTHAND },
+	{ text: 'x({ new });\n', form: ['{', 'new', '}'], kind: 'object', production: RESERVED_SHORTHAND },
+	{ text: 'x = { export, a };\n', form: ['{', 'export', ',', { symbol: 'identifier' }, '}'], kind: 'object', production: RESERVED_SHORTHAND },
+	{ text: 'x = { new, a };\n', form: ['{', 'new', ',', { symbol: 'identifier' }, '}'], kind: 'object', production: RESERVED_SHORTHAND },
+] as const;
+const OBJECT_PATTERN_SHORTHAND_WITNESSES = [
+	{ text: 'const { export } = o;\n', form: ['{', 'export', '}'], kind: 'object_pattern', production: RESERVED_BINDING },
+	{ text: '({ export } = o);\n', form: ['{', 'export', '}'], kind: 'object_pattern', production: RESERVED_BINDING },
+	{ text: 'const { new } = o;\n', form: ['{', 'new', '}'], kind: 'object_pattern', production: RESERVED_BINDING },
+	{ text: '({ new } = o);\n', form: ['{', 'new', '}'], kind: 'object_pattern', production: RESERVED_BINDING },
+] as const;
+const OBJECT_ASSIGNMENT_PATTERN_WITNESSES = [
+	{ text: '({ export = 1 } = o);\n', form: ['export', '=', { symbol: 'number' }], kind: 'object_assignment_pattern', production: RESERVED_BINDING },
+	{ text: 'function f({ export = 1 }) {}\n', form: ['export', '=', { symbol: 'number' }], kind: 'object_assignment_pattern', production: RESERVED_BINDING },
+	{ text: '({ new = 1 } = o);\n', form: ['new', '=', { symbol: 'number' }], kind: 'object_assignment_pattern', production: RESERVED_BINDING },
+	{ text: 'function f({ new = 1 }) {}\n', form: ['new', '=', { symbol: 'number' }], kind: 'object_assignment_pattern', production: RESERVED_BINDING },
+] as const;
+
+const withoutExportAndNewArms = (rule: any): any => {
+	if (Array.isArray(rule.members)) return { ...rule, members: rule.members.filter((arm: any) => !(arm.type === 'ALIAS' && (arm.content.value === 'export' || arm.content.value === 'new'))).map(withoutExportAndNewArms) };
+	return rule.content === undefined ? rule : { ...rule, content: withoutExportAndNewArms(rule.content) };
+};
+
+const reservedShorthand = ($: unknown, member: any): any => reserved('global', member);
+
 const USING_ASSIGNMENT = 'TypeScript using declaration: `using` opens a declaration statement, never an assignment target or an expression prefix (tsc TS1123)';
 const USING_ASSIGNMENT_WITNESSES = [
 	{ text: 'x = using y = 1;\n', form: ['using', { symbol: '_lhs_expression' }, '=', { symbol: 'expression' }], kind: 'assignment_expression', production: USING_ASSIGNMENT }
@@ -347,12 +375,15 @@ export default grammar(enrich(base), wire({
 			24: variant('in'),
 			'*': variant('', { default: true })
 		},
-		object: {
-			1: field('properties')
-		},
-		object_pattern: {
-			1: field('properties')
-		},
+		object: [
+			{ 1: field('properties') },
+			{ '1/properties:/0/0/0': reservedShorthand, '1/properties:/0/1/0/1/0': reservedShorthand }
+		],
+		object_pattern: [
+			{ 1: field('properties') },
+			{ '1/properties:/0/0/0': reservedShorthand, '1/properties:/0/1/0/1/0': reservedShorthand }
+		],
+		object_assignment_pattern: { '0/left:': reservedShorthand },
 		switch_body: {
 			1: field('cases')
 		},
@@ -851,6 +882,10 @@ export default grammar(enrich(base), wire({
 					)
 				)
 		),
+
+		object: reauthored('accepts-invalid-syntax', OBJECT_SHORTHAND_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
+		object_pattern: reauthored('accepts-invalid-syntax', OBJECT_PATTERN_SHORTHAND_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
+		object_assignment_pattern: reauthored('accepts-invalid-syntax', OBJECT_ASSIGNMENT_PATTERN_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
 
 		export_statement: reauthored(
 			'rejects-valid-syntax',
