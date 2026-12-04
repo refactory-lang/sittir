@@ -2,7 +2,7 @@
 import * as F from './raw.js';
 import * as K from './combinators.js';
 import { delegate } from '@sittir/common/utils';
-import type { ArgsOf, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
+import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { TSKindId } from '../types.js';
 import type * as LooseTable from './loose.js';
 import type * as StrictTable from './strict.js';
@@ -39,25 +39,25 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['sourceFile$seated']>;
 	readonly sourceFile$functionDeclaration: <
 		const V extends OmitEach<ArgsOf<Table['sourceFile$seated']>[0], 'topLevelDeclaration'> &
-			ArgsOf<Table['buildFunctionDeclaration']>[0]
+			ConfigObject<ArgsOf<Table['buildFunctionDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['sourceFile$seated']>[0], 'topLevelDeclaration'> &
-					ArgsOf<Table['buildFunctionDeclaration']>[0]
+					ConfigObject<ArgsOf<Table['buildFunctionDeclaration']>[0]>
 			>,
 		options?: OptionsArg<Table['sourceFile$seated']>
 	) => ReturnType<Table['sourceFile$seated']>;
 	readonly sourceFile$methodDeclaration: <
 		const V extends OmitEach<ArgsOf<Table['sourceFile$seated']>[0], 'topLevelDeclaration'> &
-			ArgsOf<Table['buildMethodDeclaration']>[0]
+			ConfigObject<ArgsOf<Table['buildMethodDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['sourceFile$seated']>[0], 'topLevelDeclaration'> &
-					ArgsOf<Table['buildMethodDeclaration']>[0]
+					ConfigObject<ArgsOf<Table['buildMethodDeclaration']>[0]>
 			>,
 		options?: OptionsArg<Table['sourceFile$seated']>
 	) => ReturnType<Table['sourceFile$seated']>;
@@ -126,10 +126,14 @@ export interface Routes<Table extends AnyTable> {
 		readonly arm: Routes<Table>['constDeclaration$arm'];
 	};
 	readonly varSpec$arm: <
-		const V extends OmitEach<ArgsOf<Table['buildVarSpec']>[0], 'content'> & ArgsOf<Table['buildVarSpecArm']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildVarSpec']>[0], 'content'> &
+			ConfigObject<ArgsOf<Table['buildVarSpecArm']>[0]>
 	>(
 		config: V &
-			RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildVarSpec']>[0], 'content'> & ArgsOf<Table['buildVarSpecArm']>[0]>,
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Table['buildVarSpec']>[0], 'content'> & ConfigObject<ArgsOf<Table['buildVarSpecArm']>[0]>
+			>,
 		options?: OptionsArg<Table['buildVarSpec']>
 	) => ReturnType<Table['buildVarSpec']>;
 	readonly varSpec: Table['buildVarSpec'] & { readonly arm: Routes<Table>['varSpec$arm'] };
@@ -209,13 +213,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildStatementListArm']>;
 	readonly statementListArm$statementListGroup: <
 		const V extends OmitEach<ArgsOf<Table['buildStatementListArm']>[0], 'statementListGroup'> &
-			ArgsOf<Table['buildStatementListGroup']>[0]
+			ConfigObject<ArgsOf<Table['buildStatementListGroup']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildStatementListArm']>[0], 'statementListGroup'> &
-					ArgsOf<Table['buildStatementListGroup']>[0]
+					ConfigObject<ArgsOf<Table['buildStatementListGroup']>[0]>
 			>,
 		options?: OptionsArg<Table['buildStatementListArm']>
 	) => ReturnType<Table['buildStatementListArm']>;
@@ -263,13 +267,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildStatementListArm']>;
 	readonly statementListArm$statementsstatementListGroup: <
 		const V extends OmitEach<ArgsOf<Routes<Table>['statementListArm$statements$applied']>[0], 'statementListGroup'> &
-			ArgsOf<Table['buildStatementListGroup']>[0]
+			ConfigObject<ArgsOf<Table['buildStatementListGroup']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Routes<Table>['statementListArm$statements$applied']>[0], 'statementListGroup'> &
-					ArgsOf<Table['buildStatementListGroup']>[0]
+					ConfigObject<ArgsOf<Table['buildStatementListGroup']>[0]>
 			>,
 		options?: OptionsArg<Routes<Table>['statementListArm$statements$applied']>
 	) => ReturnType<Routes<Table>['statementListArm$statements$applied']>;
@@ -388,13 +392,13 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly receiveStatement$group: <
 		const V extends OmitEach<ArgsOf<Table['buildReceiveStatement']>[0], 'receiveStatementGroup'> &
-			ArgsOf<Table['buildReceiveStatementGroup']>[0]
+			ConfigObject<ArgsOf<Table['buildReceiveStatementGroup']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildReceiveStatement']>[0], 'receiveStatementGroup'> &
-					ArgsOf<Table['buildReceiveStatementGroup']>[0]
+					ConfigObject<ArgsOf<Table['buildReceiveStatementGroup']>[0]>
 			>,
 		options?: OptionsArg<Table['buildReceiveStatement']>
 	) => ReturnType<Table['buildReceiveStatement']>;
@@ -434,13 +438,13 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly rangeClause$receiveStatementGroup: <
 		const V extends OmitEach<ArgsOf<Table['buildRangeClause']>[0], 'receiveStatementGroup'> &
-			ArgsOf<Table['buildReceiveStatementGroup']>[0]
+			ConfigObject<ArgsOf<Table['buildReceiveStatementGroup']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRangeClause']>[0], 'receiveStatementGroup'> &
-					ArgsOf<Table['buildReceiveStatementGroup']>[0]
+					ConfigObject<ArgsOf<Table['buildReceiveStatementGroup']>[0]>
 			>,
 		options?: OptionsArg<Table['buildRangeClause']>
 	) => ReturnType<Table['buildRangeClause']>;
@@ -479,22 +483,24 @@ export interface Routes<Table extends AnyTable> {
 		};
 	};
 	readonly forStatement$forClause: <
-		const V extends OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & ArgsOf<Table['buildForClause']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> &
+			ConfigObject<ArgsOf<Table['buildForClause']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & ArgsOf<Table['buildForClause']>[0]
+				OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & ConfigObject<ArgsOf<Table['buildForClause']>[0]>
 			>,
 		options?: OptionsArg<Table['buildForStatement']>
 	) => ReturnType<Table['buildForStatement']>;
 	readonly forStatement$rangeClause: <
-		const V extends OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & ArgsOf<Table['buildRangeClause']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> &
+			ConfigObject<ArgsOf<Table['buildRangeClause']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & ArgsOf<Table['buildRangeClause']>[0]
+				OmitEach<ArgsOf<Table['buildForStatement']>[0], 'content'> & ConfigObject<ArgsOf<Table['buildRangeClause']>[0]>
 			>,
 		options?: OptionsArg<Table['buildForStatement']>
 	) => ReturnType<Table['buildForStatement']>;

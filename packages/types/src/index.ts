@@ -300,6 +300,11 @@ export type ElementsOf<F> = F extends (...args: infer A extends readonly unknown
 
 export type OmitEach<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 /**
+ * The config objects among `C`: each member that is an object and not a built node. Loose text, a number and a built
+ * node are dropped.
+ */
+export type ConfigObject<C> = C extends { readonly $type: number } ? never : C extends object ? C : never;
+/**
  * OmitLeadingOption<Args, K> — a positional builder's argument tuples with `K`
  * taken out of the options object a tuple leads with. A tuple whose options keep
  * no other key goes; a tuple that leads with a child stays as it is.

@@ -2,7 +2,7 @@
 import * as F from './raw.js';
 import * as K from './combinators.js';
 import { delegate } from '@sittir/common/utils';
-import type { ArgsOf, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
+import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { TSKindId } from '../types.js';
 import type * as LooseTable from './loose.js';
 import type * as StrictTable from './strict.js';
@@ -72,12 +72,13 @@ export interface Routes<Table extends AnyTable> {
 	readonly rawStringLiteral: Table['rawStringLiteral$seated'];
 	readonly attributeInput: Table['attributeInput$seated'];
 	readonly attribute$input: <
-		const V extends OmitEach<ArgsOf<Table['buildAttribute']>[0], 'input'> & ArgsOf<Routes<Table>['attributeInput']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildAttribute']>[0], 'input'> &
+			ConfigObject<ArgsOf<Routes<Table>['attributeInput']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildAttribute']>[0], 'input'> & ArgsOf<Routes<Table>['attributeInput']>[0]
+				OmitEach<ArgsOf<Table['buildAttribute']>[0], 'input'> & ConfigObject<ArgsOf<Routes<Table>['attributeInput']>[0]>
 			>,
 		options?: OptionsArg<Table['buildAttribute']>
 	) => ReturnType<Table['buildAttribute']>;

@@ -2,7 +2,7 @@
 import * as F from './raw.js';
 import * as K from './combinators.js';
 import { delegate } from '@sittir/common/utils';
-import type { ArgsOf, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
+import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { TSKindId } from '../types.js';
 import type * as LooseTable from './loose.js';
 import type * as StrictTable from './strict.js';
@@ -141,12 +141,13 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildTermGroup']>
 	) => ReturnType<Table['buildTermGroup']>;
 	readonly termGroup$characterClass: <
-		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & ArgsOf<Table['buildCharacterClass']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
+			ConfigObject<ArgsOf<Table['buildCharacterClass']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & ArgsOf<Table['buildCharacterClass']>[0]
+				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & ConfigObject<ArgsOf<Table['buildCharacterClass']>[0]>
 			>,
 		options?: OptionsArg<Table['buildTermGroup']>
 	) => ReturnType<Table['buildTermGroup']>;
@@ -274,12 +275,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildTermGroup']>;
 	readonly termGroup$namedCapturingGroup: <
 		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
-			ArgsOf<Table['buildNamedCapturingGroup']>[0]
+			ConfigObject<ArgsOf<Table['buildNamedCapturingGroup']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & ArgsOf<Table['buildNamedCapturingGroup']>[0]
+				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildNamedCapturingGroup']>[0]>
 			>,
 		options?: OptionsArg<Table['buildTermGroup']>
 	) => ReturnType<Table['buildTermGroup']>;
@@ -299,34 +301,37 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildTermGroup']>;
 	readonly termGroup$enable: <
 		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
-			ArgsOf<Table['buildInlineFlagsGroupEnable']>[0]
+			ConfigObject<ArgsOf<Table['buildInlineFlagsGroupEnable']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & ArgsOf<Table['buildInlineFlagsGroupEnable']>[0]
+				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildInlineFlagsGroupEnable']>[0]>
 			>,
 		options?: OptionsArg<Table['buildTermGroup']>
 	) => ReturnType<Table['buildTermGroup']>;
 	readonly termGroup$toggle: <
 		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
-			ArgsOf<Table['buildInlineFlagsGroupToggle']>[0]
+			ConfigObject<ArgsOf<Table['buildInlineFlagsGroupToggle']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & ArgsOf<Table['buildInlineFlagsGroupToggle']>[0]
+				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildInlineFlagsGroupToggle']>[0]>
 			>,
 		options?: OptionsArg<Table['buildTermGroup']>
 	) => ReturnType<Table['buildTermGroup']>;
 	readonly termGroup$disable: <
 		const V extends OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
-			ArgsOf<Table['buildInlineFlagsGroupDisable']>[0]
+			ConfigObject<ArgsOf<Table['buildInlineFlagsGroupDisable']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> & ArgsOf<Table['buildInlineFlagsGroupDisable']>[0]
+				OmitEach<ArgsOf<Table['buildTermGroup']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildInlineFlagsGroupDisable']>[0]>
 			>,
 		options?: OptionsArg<Table['buildTermGroup']>
 	) => ReturnType<Table['buildTermGroup']>;
@@ -555,12 +560,13 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly countQuantifier$arm: <
 		const V extends OmitEach<ArgsOf<Table['buildCountQuantifier']>[0], 'content'> &
-			ArgsOf<Table['buildCountQuantifierArm']>[0]
+			ConfigObject<ArgsOf<Table['buildCountQuantifierArm']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildCountQuantifier']>[0], 'content'> & ArgsOf<Table['buildCountQuantifierArm']>[0]
+				OmitEach<ArgsOf<Table['buildCountQuantifier']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildCountQuantifierArm']>[0]>
 			>,
 		options?: OptionsArg<Table['buildCountQuantifier']>
 	) => ReturnType<Table['buildCountQuantifier']>;

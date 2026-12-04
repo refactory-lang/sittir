@@ -12062,8 +12062,10 @@ A wire set's seat emissions, flatten first, then element seats, then tuple seats
 The method text and parameter type of one sub-factory arm, chosen by what the
 arm supplies. A value arm stamps its literal into the slot. A node arm with no
 residual keys forwards the child's own arguments. A node arm whose child merges
-its keys into the parent's config reads that config. A node arm whose child is
-`parameterless` has no argument to receive: it takes only the parent's
+its keys into the parent's config reads that config, joined with only the
+child's config objects (`ConfigObject`): the merge partitions the config's own
+keys, so the child's text and built-node arguments have no form there. A node
+arm whose child is `parameterless` has no argument to receive: it takes only the parent's
 remaining keys and stamps `child()` into the slot the way a value arm stamps
 its literal, so a keyword arm or an arm holding only fixed text
 (`attribute.self`, `exceptClause.empty`) takes the parent's config alone. That

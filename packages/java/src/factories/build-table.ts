@@ -2,7 +2,7 @@
 import * as F from './raw.js';
 import * as K from './combinators.js';
 import { delegate } from '@sittir/common/utils';
-import type { ArgsOf, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
+import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { TSKindId } from '../types.js';
 import type * as LooseTable from './loose.js';
 import type * as StrictTable from './strict.js';
@@ -74,13 +74,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildArrayCreationExpression']>;
 	readonly arrayCreationExpression$arm2: <
 		const V extends OmitEach<ArgsOf<Table['buildArrayCreationExpression']>[0], 'content'> &
-			ArgsOf<Table['buildArrayCreationExpressionArm2']>[0]
+			ConfigObject<ArgsOf<Table['buildArrayCreationExpressionArm2']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildArrayCreationExpression']>[0], 'content'> &
-					ArgsOf<Table['buildArrayCreationExpressionArm2']>[0]
+					ConfigObject<ArgsOf<Table['buildArrayCreationExpressionArm2']>[0]>
 			>,
 		options?: OptionsArg<Table['buildArrayCreationExpression']>
 	) => ReturnType<Table['buildArrayCreationExpression']>;
@@ -108,12 +108,13 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly methodInvocation$arm: <
 		const V extends OmitEach<ArgsOf<Table['buildMethodInvocation']>[0], 'content'> &
-			ArgsOf<Table['buildMethodInvocationArm']>[0]
+			ConfigObject<ArgsOf<Table['buildMethodInvocationArm']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodInvocation']>[0], 'content'> & ArgsOf<Table['buildMethodInvocationArm']>[0]
+				OmitEach<ArgsOf<Table['buildMethodInvocation']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildMethodInvocationArm']>[0]>
 			>,
 		options?: OptionsArg<Table['buildMethodInvocation']>
 	) => ReturnType<Table['buildMethodInvocation']>;
@@ -204,12 +205,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildGenericType']>;
 	readonly genericType$scopedTypeIdentifier: <
 		const V extends OmitEach<ArgsOf<Table['buildGenericType']>[0], 'content'> &
-			ArgsOf<Table['buildScopedTypeIdentifier']>[0]
+			ConfigObject<ArgsOf<Table['buildScopedTypeIdentifier']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildGenericType']>[0], 'content'> & ArgsOf<Table['buildScopedTypeIdentifier']>[0]
+				OmitEach<ArgsOf<Table['buildGenericType']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildScopedTypeIdentifier']>[0]>
 			>,
 		options?: OptionsArg<Table['buildGenericType']>
 	) => ReturnType<Table['buildGenericType']>;
@@ -230,12 +232,13 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildRecordPattern']>
 	) => ReturnType<Table['buildRecordPattern']>;
 	readonly recordPattern$genericType: <
-		const V extends OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> & ArgsOf<Table['buildGenericType']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> &
+			ConfigObject<ArgsOf<Table['buildGenericType']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> & ArgsOf<Table['buildGenericType']>[0]
+				OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> & ConfigObject<ArgsOf<Table['buildGenericType']>[0]>
 			>,
 		options?: OptionsArg<Table['buildRecordPattern']>
 	) => ReturnType<Table['buildRecordPattern']>;
@@ -388,12 +391,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildPackageDeclaration']>;
 	readonly packageDeclaration$scopedIdentifier: <
 		const V extends OmitEach<ArgsOf<Table['buildPackageDeclaration']>[0], 'name'> &
-			ArgsOf<Table['buildScopedIdentifier']>[0]
+			ConfigObject<ArgsOf<Table['buildScopedIdentifier']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildPackageDeclaration']>[0], 'name'> & ArgsOf<Table['buildScopedIdentifier']>[0]
+				OmitEach<ArgsOf<Table['buildPackageDeclaration']>[0], 'name'> &
+					ConfigObject<ArgsOf<Table['buildScopedIdentifier']>[0]>
 			>,
 		options?: OptionsArg<Table['buildPackageDeclaration']>
 	) => ReturnType<Table['buildPackageDeclaration']>;
@@ -404,25 +408,25 @@ export interface Routes<Table extends AnyTable> {
 	readonly enumBody: Table['enumBody$seated'];
 	readonly explicitConstructorInvocation$arm1: <
 		const V extends OmitEach<ArgsOf<Table['buildExplicitConstructorInvocation']>[0], 'content'> &
-			ArgsOf<Table['buildExplicitConstructorInvocationArm1']>[0]
+			ConfigObject<ArgsOf<Table['buildExplicitConstructorInvocationArm1']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExplicitConstructorInvocation']>[0], 'content'> &
-					ArgsOf<Table['buildExplicitConstructorInvocationArm1']>[0]
+					ConfigObject<ArgsOf<Table['buildExplicitConstructorInvocationArm1']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExplicitConstructorInvocation']>
 	) => ReturnType<Table['buildExplicitConstructorInvocation']>;
 	readonly explicitConstructorInvocation$arm2: <
 		const V extends OmitEach<ArgsOf<Table['buildExplicitConstructorInvocation']>[0], 'content'> &
-			ArgsOf<Table['buildExplicitConstructorInvocationArm2']>[0]
+			ConfigObject<ArgsOf<Table['buildExplicitConstructorInvocationArm2']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExplicitConstructorInvocation']>[0], 'content'> &
-					ArgsOf<Table['buildExplicitConstructorInvocationArm2']>[0]
+					ConfigObject<ArgsOf<Table['buildExplicitConstructorInvocationArm2']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExplicitConstructorInvocation']>
 	) => ReturnType<Table['buildExplicitConstructorInvocation']>;
@@ -505,12 +509,13 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly methodReference$annotated: <
 		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-			ArgsOf<Table['buildAnnotatedType']>[0]
+			ConfigObject<ArgsOf<Table['buildAnnotatedType']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & ArgsOf<Table['buildAnnotatedType']>[0]
+				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildAnnotatedType']>[0]>
 			>,
 		options?: OptionsArg<Table['buildMethodReference']>
 	) => ReturnType<Table['buildMethodReference']>;
@@ -573,33 +578,38 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildMethodReference']>
 	) => ReturnType<Table['buildMethodReference']>;
 	readonly methodReference$fieldAccess: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & ArgsOf<Table['buildFieldAccess']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
+			ConfigObject<ArgsOf<Table['buildFieldAccess']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & ArgsOf<Table['buildFieldAccess']>[0]
+				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildFieldAccess']>[0]>
 			>,
 		options?: OptionsArg<Table['buildMethodReference']>
 	) => ReturnType<Table['buildMethodReference']>;
 	readonly methodReference$arrayAccess: <
-		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & ArgsOf<Table['buildArrayAccess']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
+			ConfigObject<ArgsOf<Table['buildArrayAccess']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & ArgsOf<Table['buildArrayAccess']>[0]
+				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildArrayAccess']>[0]>
 			>,
 		options?: OptionsArg<Table['buildMethodReference']>
 	) => ReturnType<Table['buildMethodReference']>;
 	readonly methodReference$methodInvocation: <
 		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-			ArgsOf<Table['buildMethodInvocation']>[0]
+			ConfigObject<ArgsOf<Table['buildMethodInvocation']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & ArgsOf<Table['buildMethodInvocation']>[0]
+				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildMethodInvocation']>[0]>
 			>,
 		options?: OptionsArg<Table['buildMethodReference']>
 	) => ReturnType<Table['buildMethodReference']>;
@@ -619,23 +629,25 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildMethodReference']>;
 	readonly methodReference$arrayCreation: <
 		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-			ArgsOf<Table['buildArrayCreationExpression']>[0]
+			ConfigObject<ArgsOf<Table['buildArrayCreationExpression']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & ArgsOf<Table['buildArrayCreationExpression']>[0]
+				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildArrayCreationExpression']>[0]>
 			>,
 		options?: OptionsArg<Table['buildMethodReference']>
 	) => ReturnType<Table['buildMethodReference']>;
 	readonly methodReference$template: <
 		const V extends OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
-			ArgsOf<Table['buildTemplateExpression']>[0]
+			ConfigObject<ArgsOf<Table['buildTemplateExpression']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> & ArgsOf<Table['buildTemplateExpression']>[0]
+				OmitEach<ArgsOf<Table['buildMethodReference']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildTemplateExpression']>[0]>
 			>,
 		options?: OptionsArg<Table['buildMethodReference']>
 	) => ReturnType<Table['buildMethodReference']>;

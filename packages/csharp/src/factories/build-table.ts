@@ -2,7 +2,7 @@
 import * as F from './raw.js';
 import * as K from './combinators.js';
 import { delegate } from '@sittir/common/utils';
-import type { ArgsOf, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
+import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { TSKindId } from '../types.js';
 import type * as LooseTable from './loose.js';
 import type * as StrictTable from './strict.js';
@@ -32,12 +32,13 @@ export interface Routes<Table extends AnyTable> {
 	readonly yieldStatement: Table['yieldStatement$seated'];
 	readonly usingStatement$usingVariableDeclaration: <
 		const V extends OmitEach<ArgsOf<Table['buildUsingStatement']>[0], 'content'> &
-			ArgsOf<Table['buildUsingVariableDeclaration']>[0]
+			ConfigObject<ArgsOf<Table['buildUsingVariableDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildUsingStatement']>[0], 'content'> & ArgsOf<Table['buildUsingVariableDeclaration']>[0]
+				OmitEach<ArgsOf<Table['buildUsingStatement']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildUsingVariableDeclaration']>[0]>
 			>,
 		options?: OptionsArg<Table['buildUsingStatement']>
 	) => ReturnType<Table['buildUsingStatement']>;
@@ -46,13 +47,13 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly foreachStatement$initializerArm: <
 		const V extends OmitEach<ArgsOf<Table['buildForeachStatement']>[0], 'content'> &
-			ArgsOf<Table['buildForeachStatementInitializerArm']>[0]
+			ConfigObject<ArgsOf<Table['buildForeachStatementInitializerArm']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildForeachStatement']>[0], 'content'> &
-					ArgsOf<Table['buildForeachStatementInitializerArm']>[0]
+					ConfigObject<ArgsOf<Table['buildForeachStatementInitializerArm']>[0]>
 			>,
 		options?: OptionsArg<Table['buildForeachStatement']>
 	) => ReturnType<Table['buildForeachStatement']>;
@@ -74,12 +75,13 @@ export interface Routes<Table extends AnyTable> {
 	readonly localFunctionStatement: Table['localFunctionStatement$seated'];
 	readonly usingDirective$alias: <
 		const V extends OmitEach<ArgsOf<Table['buildUsingDirective']>[0], 'content'> &
-			ArgsOf<Table['buildUsingDirectiveAlias']>[0]
+			ConfigObject<ArgsOf<Table['buildUsingDirectiveAlias']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildUsingDirective']>[0], 'content'> & ArgsOf<Table['buildUsingDirectiveAlias']>[0]
+				OmitEach<ArgsOf<Table['buildUsingDirective']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildUsingDirectiveAlias']>[0]>
 			>,
 		options?: OptionsArg<Table['buildUsingDirective']>
 	) => ReturnType<Table['buildUsingDirective']>;
@@ -114,13 +116,13 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly attributeArgument$arm: <
 		const V extends OmitEach<ArgsOf<Table['buildAttributeArgument']>[0], 'attributeArgumentArm'> &
-			ArgsOf<Table['buildAttributeArgumentArm']>[0]
+			ConfigObject<ArgsOf<Table['buildAttributeArgumentArm']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildAttributeArgument']>[0], 'attributeArgumentArm'> &
-					ArgsOf<Table['buildAttributeArgumentArm']>[0]
+					ConfigObject<ArgsOf<Table['buildAttributeArgumentArm']>[0]>
 			>,
 		options?: OptionsArg<Table['buildAttributeArgument']>
 	) => ReturnType<Table['buildAttributeArgument']>;
@@ -183,13 +185,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildRecordDeclaration']>;
 	readonly recordDeclaration$primaryConstructor: <
 		const V extends OmitEach<ArgsOf<Table['buildRecordDeclaration']>[0], 'recordBase'> &
-			ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]
+			ConfigObject<ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRecordDeclaration']>[0], 'recordBase'> &
-					ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]
+					ConfigObject<ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]>
 			>,
 		options?: OptionsArg<Table['buildRecordDeclaration']>
 	) => ReturnType<Table['buildRecordDeclaration']>;
@@ -215,13 +217,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Routes<Table>['recordDeclaration$class$applied']>;
 	readonly recordDeclaration$classprimaryConstructor: <
 		const V extends OmitEach<ArgsOf<Routes<Table>['recordDeclaration$class$applied']>[0], 'recordBase'> &
-			ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]
+			ConfigObject<ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Routes<Table>['recordDeclaration$class$applied']>[0], 'recordBase'> &
-					ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]
+					ConfigObject<ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]>
 			>,
 		options?: OptionsArg<Routes<Table>['recordDeclaration$class$applied']>
 	) => ReturnType<Routes<Table>['recordDeclaration$class$applied']>;
@@ -247,13 +249,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Routes<Table>['recordDeclaration$struct$applied']>;
 	readonly recordDeclaration$structprimaryConstructor: <
 		const V extends OmitEach<ArgsOf<Routes<Table>['recordDeclaration$struct$applied']>[0], 'recordBase'> &
-			ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]
+			ConfigObject<ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Routes<Table>['recordDeclaration$struct$applied']>[0], 'recordBase'> &
-					ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]
+					ConfigObject<ArgsOf<Table['buildRecordBasePrimaryConstructor']>[0]>
 			>,
 		options?: OptionsArg<Routes<Table>['recordDeclaration$struct$applied']>
 	) => ReturnType<Routes<Table>['recordDeclaration$struct$applied']>;
@@ -306,13 +308,13 @@ export interface Routes<Table extends AnyTable> {
 	readonly indexerDeclaration: Table['indexerDeclaration$seated'];
 	readonly propertyDeclaration$arm: <
 		const V extends OmitEach<ArgsOf<Table['buildPropertyDeclaration']>[0], 'content'> &
-			ArgsOf<Table['buildPropertyDeclarationArm']>[0]
+			ConfigObject<ArgsOf<Table['buildPropertyDeclarationArm']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildPropertyDeclaration']>[0], 'content'> &
-					ArgsOf<Table['buildPropertyDeclarationArm']>[0]
+					ConfigObject<ArgsOf<Table['buildPropertyDeclarationArm']>[0]>
 			>,
 		options?: OptionsArg<Table['buildPropertyDeclaration']>
 	) => ReturnType<Table['buildPropertyDeclaration']>;
@@ -617,12 +619,13 @@ export interface Routes<Table extends AnyTable> {
 	readonly subpatternArm: Table['subpatternArm$seated'];
 	readonly subpattern$arm: <
 		const V extends OmitEach<ArgsOf<Table['buildSubpattern']>[0], 'subpatternArm'> &
-			ArgsOf<Routes<Table>['subpatternArm']>[0]
+			ConfigObject<ArgsOf<Routes<Table>['subpatternArm']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildSubpattern']>[0], 'subpatternArm'> & ArgsOf<Routes<Table>['subpatternArm']>[0]
+				OmitEach<ArgsOf<Table['buildSubpattern']>[0], 'subpatternArm'> &
+					ConfigObject<ArgsOf<Routes<Table>['subpatternArm']>[0]>
 			>,
 		options?: OptionsArg<Table['buildSubpattern']>
 	) => ReturnType<Table['buildSubpattern']>;
@@ -761,22 +764,26 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildPreprocLine']>
 	) => ReturnType<Table['buildPreprocLine']>;
 	readonly preprocLine$arm1: <
-		const V extends OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> & ArgsOf<Table['buildPreprocLineArm1']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> &
+			ConfigObject<ArgsOf<Table['buildPreprocLineArm1']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> & ArgsOf<Table['buildPreprocLineArm1']>[0]
+				OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildPreprocLineArm1']>[0]>
 			>,
 		options?: OptionsArg<Table['buildPreprocLine']>
 	) => ReturnType<Table['buildPreprocLine']>;
 	readonly preprocLine$arm2: <
-		const V extends OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> & ArgsOf<Table['buildPreprocLineArm2']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> &
+			ConfigObject<ArgsOf<Table['buildPreprocLineArm2']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> & ArgsOf<Table['buildPreprocLineArm2']>[0]
+				OmitEach<ArgsOf<Table['buildPreprocLine']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildPreprocLineArm2']>[0]>
 			>,
 		options?: OptionsArg<Table['buildPreprocLine']>
 	) => ReturnType<Table['buildPreprocLine']>;
@@ -850,23 +857,25 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly preprocPragma$arm1: <
 		const V extends OmitEach<ArgsOf<Table['buildPreprocPragma']>[0], 'content'> &
-			ArgsOf<Table['buildPreprocPragmaArm1']>[0]
+			ConfigObject<ArgsOf<Table['buildPreprocPragmaArm1']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildPreprocPragma']>[0], 'content'> & ArgsOf<Table['buildPreprocPragmaArm1']>[0]
+				OmitEach<ArgsOf<Table['buildPreprocPragma']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildPreprocPragmaArm1']>[0]>
 			>,
 		options?: OptionsArg<Table['buildPreprocPragma']>
 	) => ReturnType<Table['buildPreprocPragma']>;
 	readonly preprocPragma$arm2: <
 		const V extends OmitEach<ArgsOf<Table['buildPreprocPragma']>[0], 'content'> &
-			ArgsOf<Table['buildPreprocPragmaArm2']>[0]
+			ConfigObject<ArgsOf<Table['buildPreprocPragmaArm2']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildPreprocPragma']>[0], 'content'> & ArgsOf<Table['buildPreprocPragmaArm2']>[0]
+				OmitEach<ArgsOf<Table['buildPreprocPragma']>[0], 'content'> &
+					ConfigObject<ArgsOf<Table['buildPreprocPragmaArm2']>[0]>
 			>,
 		options?: OptionsArg<Table['buildPreprocPragma']>
 	) => ReturnType<Table['buildPreprocPragma']>;
@@ -1352,12 +1361,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$declaration: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
-			ArgsOf<Table['buildDeclarationPattern']>[0]
+			ConfigObject<ArgsOf<Table['buildDeclarationPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & ArgsOf<Table['buildDeclarationPattern']>[0]
+				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Table['buildDeclarationPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
@@ -1367,12 +1377,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$recursive: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
-			ArgsOf<Routes<Table>['recursivePattern']>[0]
+			ConfigObject<ArgsOf<Routes<Table>['recursivePattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & ArgsOf<Routes<Table>['recursivePattern']>[0]
+				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Routes<Table>['recursivePattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
@@ -1406,13 +1417,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$parenthesizedWithDesignation: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
-			ArgsOf<Table['buildParenthesizedPatternWithDesignation']>[0]
+			ConfigObject<ArgsOf<Table['buildParenthesizedPatternWithDesignation']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
-					ArgsOf<Table['buildParenthesizedPatternWithDesignation']>[0]
+					ConfigObject<ArgsOf<Table['buildParenthesizedPatternWithDesignation']>[0]>
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
@@ -1432,44 +1443,49 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$relational: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
-			ArgsOf<Table['buildRelationalPattern']>[0]
+			ConfigObject<ArgsOf<Table['buildRelationalPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & ArgsOf<Table['buildRelationalPattern']>[0]
+				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Table['buildRelationalPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$or: <
-		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & ArgsOf<Table['buildOrPattern']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
+			ConfigObject<ArgsOf<Table['buildOrPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & ArgsOf<Table['buildOrPattern']>[0]
+				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Table['buildOrPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$and: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
-			ArgsOf<Table['buildAndPattern']>[0]
+			ConfigObject<ArgsOf<Table['buildAndPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & ArgsOf<Table['buildAndPattern']>[0]
+				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Table['buildAndPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
 	readonly switchSectionArm1$list: <
 		const V extends OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
-			ArgsOf<Routes<Table>['listPattern']>[0]
+			ConfigObject<ArgsOf<Routes<Table>['listPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> & ArgsOf<Routes<Table>['listPattern']>[0]
+				OmitEach<ArgsOf<Table['buildSwitchSectionArm1']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Routes<Table>['listPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildSwitchSectionArm1']>
 	) => ReturnType<Table['buildSwitchSectionArm1']>;
