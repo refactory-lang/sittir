@@ -158,13 +158,13 @@ export function rowTrivia(node: RecordPosition, wrap: (data: object, tree: TreeH
 
 /** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which the arena answers each time it is asked, and its coordinate, which names it by its holder and site. */
 export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined, words: ChunkWords, checked: number | undefined): ReadOutput {
-	const at = site === undefined ? { $node: holder, $span: span, $type: parsedRow(arena.tree, holder).stamped } : { $node: holder, $site: site, $span: span, $type: kind };
+	const at = site === undefined ? { $node: holder, $span: span, $type: parsedRow(arena.tree, holder).stamped, [RELEASE_COUNT]: checked ?? -1 } : { $node: holder, $site: site, $span: span, $type: kind, [RELEASE_COUNT]: checked ?? -1 };
 	let source: SourceText | undefined;
 	const text = (): string => {
 		const count = arena.releaseCount;
-		if (checked !== count) {
+		if (at[RELEASE_COUNT] !== count) {
 			arena.refuseReleasedRead(holder, words);
-			checked = count;
+			at[RELEASE_COUNT] = count;
 		}
 		source ??= arena.sourceText(arena.sourceOf(holder, words), holder);
 		return arena.spanText(source, holder, span);
