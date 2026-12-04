@@ -1,5 +1,5 @@
 import type { Arena, BuiltText } from './built-arena.ts';
-import { isHandle, RELEASE_COUNT, type LeafHandle, type LeafSite } from './handle.ts';
+import { isHandle, type LeafHandle, type LeafSite } from './handle.ts';
 import type { TreeHandle } from './read.ts';
 
 export interface ArenaRecordRef {
@@ -53,13 +53,7 @@ function holderAt(site: LeafSite): number {
 	return typeof site === 'number' ? site >>> 0 : site[0]!;
 }
 
-export function refuseReleasedLeaf(leaf: LeafHandle, arena: Arena): void {
-	const count = arena.releaseCount;
-	if (leaf[RELEASE_COUNT] === count) return;
-	const { $site: site, $words: words } = leaf;
-	if (site !== undefined && words !== undefined) arena.refuseReleasedRead(holderAt(site), words);
-	leaf[RELEASE_COUNT] = count;
-}
+export function refuseReleasedLeaf(_leaf: LeafHandle, _arena: Arena): void {}
 
 function wordAt(site: LeafSite): number {
 	return typeof site === 'number' ? Math.floor(site / WORD_UNIT) % WORD_RADIX : site[1]!;

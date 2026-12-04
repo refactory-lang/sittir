@@ -1546,7 +1546,7 @@ export class Arena {
 	leafAt(kind: number, at: number, holder: number, word: number, item: number, words: ChunkWords): object {
 		const maker = this.#views.leaves[kind];
 		if (maker === undefined) throw new Error(`no builder writes leaves of kind ${kind}, so the arena has no leaf handle for one`);
-		return keepExemplar(this.#exemplars, maker(this.tree, this.entryAt(at).entry, packSite(holder, word, item), words, this.#releaseCount));
+		return keepExemplar(this.#exemplars, maker(this.tree, this.entryAt(at).entry, packSite(holder, word, item), words));
 	}
 
 	textNode(entry: { readonly $type: number; readonly $text: string }): object {
