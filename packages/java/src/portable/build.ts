@@ -42,6 +42,25 @@ const seated = <
 			readonly $type: T[number];
 	  }
 > => kinds.includes(typeof value === 'number' ? value : value.$type);
+const listed = <V>(
+	value: V
+): value is [
+	Exclude<
+		Extract<V, readonly unknown[]>,
+		| number
+		| {
+				readonly $type: number;
+		  }
+	>
+] extends [never]
+	? V & readonly never[]
+	: Exclude<
+			Extract<V, readonly unknown[]>,
+			| number
+			| {
+					readonly $type: number;
+			  }
+		> => Array.isArray(value);
 const unseated = (
 	owner: string,
 	value:
@@ -51,6 +70,9 @@ const unseated = (
 		  }
 ): never => {
 	throw new Error(owner + ' has no seat for kind ' + (typeof value === 'number' ? value : value.$type));
+};
+const untexted = (owner: string, value: string): never => {
+	throw new Error(owner + ' has no route that seats the text "' + value + '"');
 };
 const unnumbered = (owner: string, scalar: string): never => {
 	throw new Error(owner + ' builds no ' + scalar + ' number');
@@ -690,13 +712,13 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 			return unbuilt('expression.assignment.compound.add.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.assignment.compound.add.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.assignment.compound.add.right', value);
@@ -1200,13 +1222,13 @@ const expression_assignment_compound_bitwise_and$174_right = (
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
@@ -1710,13 +1732,13 @@ const expression_assignment_compound_bitwise_or$174_right = (
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
@@ -2220,13 +2242,13 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
@@ -2725,13 +2747,13 @@ const expression_assignment_compound_divide$174_right = (
 			return unbuilt('expression.assignment.compound.divide.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.assignment.compound.divide.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.assignment.compound.divide.right', value);
@@ -3230,13 +3252,13 @@ const expression_assignment_compound_modulo$174_right = (
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.assignment.compound.modulo.right', value);
@@ -3740,13 +3762,13 @@ const expression_assignment_compound_multiply$174_right = (
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.assignment.compound.multiply.right', value);
@@ -4250,13 +4272,13 @@ const expression_assignment_compound_shift_left$174_right = (
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
@@ -4760,13 +4782,13 @@ const expression_assignment_compound_shift_right$174_right = (
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
@@ -5270,13 +5292,13 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
@@ -5780,13 +5802,13 @@ const expression_assignment_compound_subtract$174_right = (
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.assignment.compound.subtract.right', value);
@@ -6248,13 +6270,13 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.arithmetic.add.left', value);
@@ -6716,13 +6738,13 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.arithmetic.add.right', value);
@@ -7184,13 +7206,13 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
@@ -7652,13 +7674,13 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
@@ -8120,13 +8142,13 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
@@ -8588,13 +8610,13 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
@@ -9056,13 +9078,13 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
@@ -9526,13 +9548,13 @@ const expression_binary_arithmetic_multiply$175_right = (
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
@@ -9994,13 +10016,13 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
@@ -10464,13 +10486,13 @@ const expression_binary_arithmetic_subtract$175_right = (
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
@@ -10932,13 +10954,13 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.and.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.bitwise.and.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.bitwise.and.left', value);
@@ -11400,13 +11422,13 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 			return unbuilt('expression.binary.bitwise.and.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.bitwise.and.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.bitwise.and.right', value);
@@ -11868,13 +11890,13 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 			return unbuilt('expression.binary.bitwise.or.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.bitwise.or.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.bitwise.or.left', value);
@@ -12336,13 +12358,13 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.or.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.bitwise.or.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.bitwise.or.right', value);
@@ -12804,13 +12826,13 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.bitwise.xor.left', value);
@@ -13272,13 +13294,13 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.bitwise.xor.right', value);
@@ -13740,13 +13762,13 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 			return unbuilt('expression.binary.comparison.equal.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.comparison.equal.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.comparison.equal.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.comparison.equal.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.comparison.equal.left', value);
@@ -14208,13 +14230,13 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 			return unbuilt('expression.binary.comparison.equal.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.comparison.equal.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.comparison.equal.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.comparison.equal.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.comparison.equal.right', value);
@@ -14676,13 +14698,13 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 			return unbuilt('expression.binary.comparison.greater.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.comparison.greater.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.comparison.greater.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.comparison.greater.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.comparison.greater.left', value);
@@ -15144,13 +15166,13 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 			return unbuilt('expression.binary.comparison.greater.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.comparison.greater.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.comparison.greater.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.comparison.greater.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.comparison.greater.right', value);
@@ -15614,13 +15636,13 @@ const expression_binary_comparison_greater_equal$175_left = (
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
@@ -16084,13 +16106,13 @@ const expression_binary_comparison_greater_equal$175_right = (
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
@@ -16552,13 +16574,13 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 			return unbuilt('expression.binary.comparison.less.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.comparison.less.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.comparison.less.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.comparison.less.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.comparison.less.left', value);
@@ -17020,13 +17042,13 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 			return unbuilt('expression.binary.comparison.less.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.comparison.less.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.comparison.less.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.comparison.less.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.comparison.less.right', value);
@@ -17490,13 +17512,13 @@ const expression_binary_comparison_less_equal$175_left = (
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
@@ -17960,13 +17982,13 @@ const expression_binary_comparison_less_equal$175_right = (
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
@@ -18430,13 +18452,13 @@ const expression_binary_comparison_not_equal$175_left = (
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
@@ -18900,13 +18922,13 @@ const expression_binary_comparison_not_equal$175_right = (
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
@@ -19368,13 +19390,13 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 			return unbuilt('expression.binary.logical.and.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.logical.and.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.logical.and.left', value);
@@ -19836,13 +19858,13 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 			return unbuilt('expression.binary.logical.and.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.logical.and.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.logical.and.right', value);
@@ -20304,13 +20326,13 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 			return unbuilt('expression.binary.logical.or.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.logical.or.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.logical.or.left', value);
@@ -20772,13 +20794,13 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 			return unbuilt('expression.binary.logical.or.right', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.logical.or.right', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.logical.or.right', value);
@@ -21242,13 +21264,13 @@ const expression_binary_membership_instanceof$176_left = (
 			return unbuilt('expression.binary.membership.instanceof.left', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.binary.membership.instanceof.left', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.binary.membership.instanceof.left', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.binary.membership.instanceof.left', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.binary.membership.instanceof.left', value);
@@ -21442,6 +21464,1926 @@ const expression_binary_membership_instanceof$176_right = (
 		default:
 			return unbuilt('expression.binary.membership.instanceof.right', value);
 	}
+};
+type expression_call$192_arguments$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| 'this'
+	| 'void'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.integer'>
+	| Text<JavaMap, 'literal.number.integer.hex'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| Text<JavaMap, 'type.primitive.void'>
+	| number
+	| BuildInput<JavaMap, 'expression.assignment'>
+	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
+	| JavaMap['nodes']['expression.assignment']
+	| BuildInput<JavaMap, 'expression.assignment.compound.add'>
+	| TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>
+	| JavaMap['nodes']['expression.assignment.compound.add']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| BuildInput<JavaMap, 'expression.assignment.compound.divide'>
+	| TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>
+	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| BuildInput<JavaMap, 'expression.assignment.compound.modulo'>
+	| TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
+	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| BuildInput<JavaMap, 'expression.assignment.compound.multiply'>
+	| TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
+	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| BuildInput<JavaMap, 'expression.assignment.compound.subtract'>
+	| TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
+	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.add'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
+	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
+	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
+	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
+	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
+	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.and'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>
+	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.or'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>
+	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.xor'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>
+	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| BuildInput<JavaMap, 'expression.binary.comparison.equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>
+	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.greater'>
+	| TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>
+	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.less'>
+	| TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>
+	| JavaMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<JavaMap, 'expression.binary.logical.and'>
+	| TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>
+	| JavaMap['nodes']['expression.binary.logical.and']
+	| BuildInput<JavaMap, 'expression.binary.logical.or'>
+	| TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>
+	| JavaMap['nodes']['expression.binary.logical.or']
+	| BuildInput<JavaMap, 'expression.binary.membership.instanceof'>
+	| TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>
+	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| BuildInput<JavaMap, 'expression.binary.shift.left'>
+	| TailInput<JavaMap, 'expression.binary.shift.left', 'left'>
+	| JavaMap['nodes']['expression.binary.shift.left']
+	| BuildInput<JavaMap, 'expression.binary.shift.right'>
+	| TailInput<JavaMap, 'expression.binary.shift.right', 'right'>
+	| JavaMap['nodes']['expression.binary.shift.right']
+	| BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>
+	| TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>
+	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| BuildInput<JavaMap, 'expression.call'>
+	| TailInput<JavaMap, 'expression.call', 'call'>
+	| JavaMap['nodes']['expression.call']
+	| BuildInput<JavaMap, 'expression.call.construct'>
+	| TailInput<JavaMap, 'expression.call.construct', 'construct'>
+	| JavaMap['nodes']['expression.call.construct']
+	| BuildInput<JavaMap, 'expression.call.member'>
+	| TailInput<JavaMap, 'expression.call.member', 'call.member'>
+	| JavaMap['nodes']['expression.call.member']
+	| BuildInput<JavaMap, 'expression.call.template'>
+	| TailInput<JavaMap, 'expression.call.template', 'template'>
+	| JavaMap['nodes']['expression.call.template']
+	| BuildInput<JavaMap, 'expression.cast'>
+	| TailInput<JavaMap, 'expression.cast', 'cast'>
+	| JavaMap['nodes']['expression.cast']
+	| BuildInput<JavaMap, 'expression.collection.list'>
+	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| JavaMap['nodes']['expression.collection.list']
+	| BuildInput<JavaMap, 'expression.conditional'>
+	| TailInput<JavaMap, 'expression.conditional', 'conditional'>
+	| JavaMap['nodes']['expression.conditional']
+	| BuildInput<JavaMap, 'expression.lambda'>
+	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| JavaMap['nodes']['expression.lambda']
+	| BuildInput<JavaMap, 'expression.member'>
+	| JavaMap['nodes']['expression.member']
+	| BuildInput<JavaMap, 'expression.parenthesized'>
+	| TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>
+	| JavaMap['nodes']['expression.parenthesized']
+	| BuildInput<JavaMap, 'expression.subscript'>
+	| TailInput<JavaMap, 'expression.subscript', 'subscript'>
+	| JavaMap['nodes']['expression.subscript']
+	| BuildInput<JavaMap, 'expression.unary.bitwise_not'>
+	| TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>
+	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| BuildInput<JavaMap, 'expression.unary.negation'>
+	| TailInput<JavaMap, 'expression.unary.negation', 'negation'>
+	| JavaMap['nodes']['expression.unary.negation']
+	| BuildInput<JavaMap, 'expression.unary.not'>
+	| TailInput<JavaMap, 'expression.unary.not', 'not'>
+	| JavaMap['nodes']['expression.unary.not']
+	| BuildInput<JavaMap, 'expression.unary.plus'>
+	| TailInput<JavaMap, 'expression.unary.plus', 'plus'>
+	| JavaMap['nodes']['expression.unary.plus']
+	| BuildInput<JavaMap, 'expression.update.decrement'>
+	| TailInput<JavaMap, 'expression.update.decrement', 'decrement'>
+	| JavaMap['nodes']['expression.update.decrement']
+	| BuildInput<JavaMap, 'expression.update.increment'>
+	| TailInput<JavaMap, 'expression.update.increment', 'increment'>
+	| JavaMap['nodes']['expression.update.increment']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'literal.boolean.false'>
+	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
+	| JavaMap['nodes']['literal.boolean.false']
+	| BuildInput<JavaMap, 'literal.boolean.true'>
+	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
+	| JavaMap['nodes']['literal.boolean.true']
+	| BuildInput<JavaMap, 'literal.character'>
+	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.null'>
+	| TailInput<JavaMap, 'literal.null', 'null'>
+	| JavaMap['nodes']['literal.null']
+	| BuildInput<JavaMap, 'literal.number.float'>
+	| TailInput<JavaMap, 'literal.number.float', 'float'>
+	| JavaMap['nodes']['literal.number.float']
+	| BuildInput<JavaMap, 'literal.number.integer'>
+	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
+	| JavaMap['nodes']['literal.number.integer']
+	| BuildInput<JavaMap, 'literal.number.integer.binary'>
+	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
+	| JavaMap['nodes']['literal.number.integer.binary']
+	| BuildInput<JavaMap, 'literal.number.integer.hex'>
+	| TailInput<JavaMap, 'literal.number.integer.hex', 'hex'>
+	| JavaMap['nodes']['literal.number.integer.hex']
+	| BuildInput<JavaMap, 'literal.number.integer.octal'>
+	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
+	| JavaMap['nodes']['literal.number.integer.octal']
+	| BuildInput<JavaMap, 'literal.string'>
+	| TailInput<JavaMap, 'literal.string', 'string'>
+	| JavaMap['nodes']['literal.string']
+	| BuildInput<JavaMap, 'literal.string.multiline'>
+	| TailInput<JavaMap, 'literal.string.multiline', 'multiline'>
+	| JavaMap['nodes']['literal.string.multiline']
+	| BuildInput<JavaMap, 'statement.switch'>
+	| TailInput<JavaMap, 'statement.switch', 'switch'>
+	| JavaMap['nodes']['statement.switch']
+	| BuildInput<JavaMap, 'type.array'>
+	| TailInput<JavaMap, 'type.array', 'array'>
+	| JavaMap['nodes']['type.array']
+	| BuildInput<JavaMap, 'type.generic'>
+	| TailInput<JavaMap, 'type.generic', 'generic'>
+	| JavaMap['nodes']['type.generic']
+	| Unmapped<'java:method_reference'>;
+const expression_call$192_arguments = (value: expression_call$192_arguments$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'this':
+				return b.argumentList(115);
+			case 'boolean':
+				return b.argumentList(b.classLiteral(109));
+			case 'byte':
+				return b.argumentList(b.classLiteral(102));
+			case 'char':
+				return b.argumentList(b.classLiteral(106));
+			case 'double':
+				return b.argumentList(b.classLiteral(108));
+			case 'float':
+				return b.argumentList(b.classLiteral(107));
+			case 'int':
+				return b.argumentList(b.classLiteral(104));
+			case 'long':
+				return b.argumentList(b.classLiteral(105));
+			case 'short':
+				return b.argumentList(b.classLiteral(103));
+			case 'void':
+				return b.argumentList(b.classLiteral(110));
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.argumentList(b.identifier(value));
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.argumentList(b.classLiteral(b.identifier(value)));
+				return b.argumentList(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.argumentList(literal_number_integer$121({ $path: 'literal.number.integer', $value: value }));
+		}
+		return unnumbered('expression.call.arguments', 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
+				]
+			)
+		)
+			return b.argumentList(value);
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
+			return b.argumentList(b.classLiteral(value));
+		return unseated('expression.call.arguments', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return unbuilt('expression.call.arguments', value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return b.argumentList(expression_assignment_compound_add$174(value));
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return b.argumentList(expression_assignment_compound_bitwise_and$174(value));
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return b.argumentList(expression_assignment_compound_bitwise_or$174(value));
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return b.argumentList(expression_assignment_compound_bitwise_xor$174(value));
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return b.argumentList(expression_assignment_compound_divide$174(value));
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return b.argumentList(expression_assignment_compound_modulo$174(value));
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return b.argumentList(expression_assignment_compound_multiply$174(value));
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return b.argumentList(expression_assignment_compound_shift_left$174(value));
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return b.argumentList(expression_assignment_compound_shift_right$174(value));
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return b.argumentList(expression_assignment_compound_shift_right_unsigned$174(value));
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return b.argumentList(expression_assignment_compound_subtract$174(value));
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return b.argumentList(expression_binary_arithmetic_add$175(value));
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.argumentList(expression_binary_arithmetic_divide$175(value));
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.argumentList(expression_binary_arithmetic_modulo$175(value));
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.argumentList(expression_binary_arithmetic_multiply$175(value));
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.argumentList(expression_binary_arithmetic_subtract$175(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.argumentList(expression_binary_bitwise_and$175(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.argumentList(expression_binary_bitwise_or$175(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.argumentList(expression_binary_bitwise_xor$175(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return b.argumentList(expression_binary_comparison_equal$175(value));
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return b.argumentList(expression_binary_comparison_greater$175(value));
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return b.argumentList(expression_binary_comparison_greater_equal$175(value));
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return b.argumentList(expression_binary_comparison_less$175(value));
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return b.argumentList(expression_binary_comparison_less_equal$175(value));
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return b.argumentList(expression_binary_comparison_not_equal$175(value));
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.argumentList(expression_binary_logical_and$175(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.argumentList(expression_binary_logical_or$175(value));
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return b.argumentList(expression_binary_membership_instanceof$176(value));
+		case 'left':
+		case 'expression.binary.shift.left':
+			return unbuilt('expression.call.arguments', value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return unbuilt('expression.call.arguments', value);
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return unbuilt('expression.call.arguments', value);
+		case 'call':
+		case 'expression.call':
+			return b.argumentList(expression_call$192(value));
+		case 'construct':
+		case 'expression.call.construct':
+			return unbuilt('expression.call.arguments', value);
+		case 'call.member':
+		case 'expression.call.member':
+			return b.argumentList(expression_call_member$192(value));
+		case 'template':
+		case 'expression.call.template':
+			return unbuilt('expression.call.arguments', value);
+		case 'cast':
+		case 'expression.cast':
+			return unbuilt('expression.call.arguments', value);
+		case 'list':
+		case 'expression.collection.list':
+			return unbuilt('expression.call.arguments', value);
+		case 'conditional':
+		case 'expression.conditional':
+			return b.argumentList(expression_conditional$179(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return unbuilt('expression.call.arguments', value);
+		case 'expression.member':
+			return unbuilt('expression.call.arguments', value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.argumentList(expression_parenthesized$185(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return unbuilt('expression.call.arguments', value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return unbuilt('expression.call.arguments', value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return unbuilt('expression.call.arguments', value);
+		case 'not':
+		case 'expression.unary.not':
+			return unbuilt('expression.call.arguments', value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return unbuilt('expression.call.arguments', value);
+		case 'decrement':
+		case 'expression.update.decrement':
+			return unbuilt('expression.call.arguments', value);
+		case 'increment':
+		case 'expression.update.increment':
+			return unbuilt('expression.call.arguments', value);
+		case 'identifier':
+			return unbuilt('expression.call.arguments', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('expression.call.arguments', value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.argumentList(literal_boolean_false$6(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.argumentList(literal_boolean_true$5(value));
+		case 'literal.character':
+			return b.argumentList(literal_character$7(value));
+		case 'null':
+		case 'literal.null':
+			return b.argumentList(literal_null$16(value));
+		case 'float':
+		case 'literal.number.float':
+			return unbuilt('expression.call.arguments', value);
+		case 'integer':
+		case 'literal.number.integer':
+			return b.argumentList(literal_number_integer$121(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.argumentList(literal_number_integer_binary$4(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.argumentList(literal_number_integer_hex$2(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.argumentList(literal_number_integer_octal$3(value));
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+				return b.argumentList(literal_string$328(value));
+			return b.argumentList(literal_string$329(value));
+		case 'multiline':
+		case 'literal.string.multiline':
+			return b.argumentList(literal_string_multiline$329(value));
+		case 'switch':
+		case 'statement.switch':
+			return unbuilt('expression.call.arguments', value);
+		case 'array':
+		case 'type.array':
+			return unbuilt('expression.call.arguments', value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('expression.call.arguments', value);
+		default:
+			return unbuilt('expression.call.arguments', value);
+	}
+};
+type expression_call$192_arguments$item$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| 'this'
+	| 'void'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.integer'>
+	| Text<JavaMap, 'literal.number.integer.hex'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| Text<JavaMap, 'type.primitive.void'>
+	| number
+	| BuildInput<JavaMap, 'expression.assignment'>
+	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
+	| JavaMap['nodes']['expression.assignment']
+	| BuildInput<JavaMap, 'expression.assignment.compound.add'>
+	| TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>
+	| JavaMap['nodes']['expression.assignment.compound.add']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| BuildInput<JavaMap, 'expression.assignment.compound.divide'>
+	| TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>
+	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| BuildInput<JavaMap, 'expression.assignment.compound.modulo'>
+	| TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
+	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| BuildInput<JavaMap, 'expression.assignment.compound.multiply'>
+	| TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
+	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| BuildInput<JavaMap, 'expression.assignment.compound.subtract'>
+	| TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
+	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.add'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
+	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
+	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
+	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
+	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
+	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.and'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>
+	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.or'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>
+	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.xor'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>
+	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| BuildInput<JavaMap, 'expression.binary.comparison.equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>
+	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.greater'>
+	| TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>
+	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.less'>
+	| TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>
+	| JavaMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<JavaMap, 'expression.binary.logical.and'>
+	| TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>
+	| JavaMap['nodes']['expression.binary.logical.and']
+	| BuildInput<JavaMap, 'expression.binary.logical.or'>
+	| TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>
+	| JavaMap['nodes']['expression.binary.logical.or']
+	| BuildInput<JavaMap, 'expression.binary.membership.instanceof'>
+	| TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>
+	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| BuildInput<JavaMap, 'expression.binary.shift.left'>
+	| TailInput<JavaMap, 'expression.binary.shift.left', 'left'>
+	| JavaMap['nodes']['expression.binary.shift.left']
+	| BuildInput<JavaMap, 'expression.binary.shift.right'>
+	| TailInput<JavaMap, 'expression.binary.shift.right', 'right'>
+	| JavaMap['nodes']['expression.binary.shift.right']
+	| BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>
+	| TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>
+	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| BuildInput<JavaMap, 'expression.call'>
+	| TailInput<JavaMap, 'expression.call', 'call'>
+	| JavaMap['nodes']['expression.call']
+	| BuildInput<JavaMap, 'expression.call.construct'>
+	| TailInput<JavaMap, 'expression.call.construct', 'construct'>
+	| JavaMap['nodes']['expression.call.construct']
+	| BuildInput<JavaMap, 'expression.call.member'>
+	| TailInput<JavaMap, 'expression.call.member', 'call.member'>
+	| JavaMap['nodes']['expression.call.member']
+	| BuildInput<JavaMap, 'expression.call.template'>
+	| TailInput<JavaMap, 'expression.call.template', 'template'>
+	| JavaMap['nodes']['expression.call.template']
+	| BuildInput<JavaMap, 'expression.cast'>
+	| TailInput<JavaMap, 'expression.cast', 'cast'>
+	| JavaMap['nodes']['expression.cast']
+	| BuildInput<JavaMap, 'expression.collection.list'>
+	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| JavaMap['nodes']['expression.collection.list']
+	| BuildInput<JavaMap, 'expression.conditional'>
+	| TailInput<JavaMap, 'expression.conditional', 'conditional'>
+	| JavaMap['nodes']['expression.conditional']
+	| BuildInput<JavaMap, 'expression.lambda'>
+	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| JavaMap['nodes']['expression.lambda']
+	| BuildInput<JavaMap, 'expression.member'>
+	| JavaMap['nodes']['expression.member']
+	| BuildInput<JavaMap, 'expression.parenthesized'>
+	| TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>
+	| JavaMap['nodes']['expression.parenthesized']
+	| BuildInput<JavaMap, 'expression.subscript'>
+	| TailInput<JavaMap, 'expression.subscript', 'subscript'>
+	| JavaMap['nodes']['expression.subscript']
+	| BuildInput<JavaMap, 'expression.unary.bitwise_not'>
+	| TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>
+	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| BuildInput<JavaMap, 'expression.unary.negation'>
+	| TailInput<JavaMap, 'expression.unary.negation', 'negation'>
+	| JavaMap['nodes']['expression.unary.negation']
+	| BuildInput<JavaMap, 'expression.unary.not'>
+	| TailInput<JavaMap, 'expression.unary.not', 'not'>
+	| JavaMap['nodes']['expression.unary.not']
+	| BuildInput<JavaMap, 'expression.unary.plus'>
+	| TailInput<JavaMap, 'expression.unary.plus', 'plus'>
+	| JavaMap['nodes']['expression.unary.plus']
+	| BuildInput<JavaMap, 'expression.update.decrement'>
+	| TailInput<JavaMap, 'expression.update.decrement', 'decrement'>
+	| JavaMap['nodes']['expression.update.decrement']
+	| BuildInput<JavaMap, 'expression.update.increment'>
+	| TailInput<JavaMap, 'expression.update.increment', 'increment'>
+	| JavaMap['nodes']['expression.update.increment']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'literal.boolean.false'>
+	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
+	| JavaMap['nodes']['literal.boolean.false']
+	| BuildInput<JavaMap, 'literal.boolean.true'>
+	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
+	| JavaMap['nodes']['literal.boolean.true']
+	| BuildInput<JavaMap, 'literal.character'>
+	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.null'>
+	| TailInput<JavaMap, 'literal.null', 'null'>
+	| JavaMap['nodes']['literal.null']
+	| BuildInput<JavaMap, 'literal.number.float'>
+	| TailInput<JavaMap, 'literal.number.float', 'float'>
+	| JavaMap['nodes']['literal.number.float']
+	| BuildInput<JavaMap, 'literal.number.integer'>
+	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
+	| JavaMap['nodes']['literal.number.integer']
+	| BuildInput<JavaMap, 'literal.number.integer.binary'>
+	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
+	| JavaMap['nodes']['literal.number.integer.binary']
+	| BuildInput<JavaMap, 'literal.number.integer.hex'>
+	| TailInput<JavaMap, 'literal.number.integer.hex', 'hex'>
+	| JavaMap['nodes']['literal.number.integer.hex']
+	| BuildInput<JavaMap, 'literal.number.integer.octal'>
+	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
+	| JavaMap['nodes']['literal.number.integer.octal']
+	| BuildInput<JavaMap, 'literal.string'>
+	| TailInput<JavaMap, 'literal.string', 'string'>
+	| JavaMap['nodes']['literal.string']
+	| BuildInput<JavaMap, 'literal.string.multiline'>
+	| TailInput<JavaMap, 'literal.string.multiline', 'multiline'>
+	| JavaMap['nodes']['literal.string.multiline']
+	| BuildInput<JavaMap, 'statement.switch'>
+	| TailInput<JavaMap, 'statement.switch', 'switch'>
+	| JavaMap['nodes']['statement.switch']
+	| BuildInput<JavaMap, 'type.array'>
+	| TailInput<JavaMap, 'type.array', 'array'>
+	| JavaMap['nodes']['type.array']
+	| BuildInput<JavaMap, 'type.generic'>
+	| TailInput<JavaMap, 'type.generic', 'generic'>
+	| JavaMap['nodes']['type.generic']
+	| Unmapped<'java:method_reference'>;
+const expression_call$192_arguments$item = (value: expression_call$192_arguments$item$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'this':
+				return 115;
+			case 'boolean':
+				return b.classLiteral(109);
+			case 'byte':
+				return b.classLiteral(102);
+			case 'char':
+				return b.classLiteral(106);
+			case 'double':
+				return b.classLiteral(108);
+			case 'float':
+				return b.classLiteral(107);
+			case 'int':
+				return b.classLiteral(104);
+			case 'long':
+				return b.classLiteral(105);
+			case 'short':
+				return b.classLiteral(103);
+			case 'void':
+				return b.classLiteral(110);
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.classLiteral(b.identifier(value));
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.call.arguments', 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
+				]
+			)
+		)
+			return value;
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
+			return b.classLiteral(value);
+		return unseated('expression.call.arguments', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return unbuilt('expression.call.arguments', value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$174(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$174(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$174(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$174(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$174(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$174(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$174(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$174(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$174(value);
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return expression_assignment_compound_shift_right_unsigned$174(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$174(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$175(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$175(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$175(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$175(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$175(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$175(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$175(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$175(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$175(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$175(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$175(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$175(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$175(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$175(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$175(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$175(value);
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return expression_binary_membership_instanceof$176(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return unbuilt('expression.call.arguments', value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return unbuilt('expression.call.arguments', value);
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return unbuilt('expression.call.arguments', value);
+		case 'call':
+		case 'expression.call':
+			return expression_call$192(value);
+		case 'construct':
+		case 'expression.call.construct':
+			return unbuilt('expression.call.arguments', value);
+		case 'call.member':
+		case 'expression.call.member':
+			return expression_call_member$192(value);
+		case 'template':
+		case 'expression.call.template':
+			return unbuilt('expression.call.arguments', value);
+		case 'cast':
+		case 'expression.cast':
+			return unbuilt('expression.call.arguments', value);
+		case 'list':
+		case 'expression.collection.list':
+			return unbuilt('expression.call.arguments', value);
+		case 'conditional':
+		case 'expression.conditional':
+			return expression_conditional$179(value);
+		case 'lambda':
+		case 'expression.lambda':
+			return unbuilt('expression.call.arguments', value);
+		case 'expression.member':
+			return unbuilt('expression.call.arguments', value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$185(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return unbuilt('expression.call.arguments', value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return unbuilt('expression.call.arguments', value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return unbuilt('expression.call.arguments', value);
+		case 'not':
+		case 'expression.unary.not':
+			return unbuilt('expression.call.arguments', value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return unbuilt('expression.call.arguments', value);
+		case 'decrement':
+		case 'expression.update.decrement':
+			return unbuilt('expression.call.arguments', value);
+		case 'increment':
+		case 'expression.update.increment':
+			return unbuilt('expression.call.arguments', value);
+		case 'identifier':
+			return unbuilt('expression.call.arguments', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('expression.call.arguments', value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$6(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$5(value);
+		case 'literal.character':
+			return literal_character$7(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$16(value);
+		case 'float':
+		case 'literal.number.float':
+			return unbuilt('expression.call.arguments', value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$121(value);
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$4(value);
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$2(value);
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$3(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+				return literal_string$328(value);
+			return literal_string$329(value);
+		case 'multiline':
+		case 'literal.string.multiline':
+			return literal_string_multiline$329(value);
+		case 'switch':
+		case 'statement.switch':
+			return unbuilt('expression.call.arguments', value);
+		case 'array':
+		case 'type.array':
+			return unbuilt('expression.call.arguments', value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('expression.call.arguments', value);
+		default:
+			return unbuilt('expression.call.arguments', value);
+	}
+};
+type expression_call$192_function$Item =
+	| Text<JavaMap, 'identifier'>
+	| PathInput<JavaMap, 'expression.member'>
+	| TailInput<JavaMap, 'expression.member', 'member'>
+	| JavaMap['nodes']['expression.member']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier'];
+const expression_call$192_function = (value: expression_call$192_function$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.call.function', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('expression.call.function', value);
+	}
+	switch (value.$path) {
+		case undefined:
+		case 'member':
+		case 'expression.member':
+			return unbuilt('expression.call.function', value);
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('expression.call.function', value);
+	}
+};
+type expression_call_member$192_arguments$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| 'this'
+	| 'void'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.integer'>
+	| Text<JavaMap, 'literal.number.integer.hex'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| Text<JavaMap, 'type.primitive.void'>
+	| number
+	| BuildInput<JavaMap, 'expression.assignment'>
+	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
+	| JavaMap['nodes']['expression.assignment']
+	| BuildInput<JavaMap, 'expression.assignment.compound.add'>
+	| TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>
+	| JavaMap['nodes']['expression.assignment.compound.add']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| BuildInput<JavaMap, 'expression.assignment.compound.divide'>
+	| TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>
+	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| BuildInput<JavaMap, 'expression.assignment.compound.modulo'>
+	| TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
+	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| BuildInput<JavaMap, 'expression.assignment.compound.multiply'>
+	| TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
+	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| BuildInput<JavaMap, 'expression.assignment.compound.subtract'>
+	| TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
+	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.add'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
+	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
+	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
+	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
+	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
+	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.and'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>
+	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.or'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>
+	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.xor'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>
+	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| BuildInput<JavaMap, 'expression.binary.comparison.equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>
+	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.greater'>
+	| TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>
+	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.less'>
+	| TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>
+	| JavaMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<JavaMap, 'expression.binary.logical.and'>
+	| TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>
+	| JavaMap['nodes']['expression.binary.logical.and']
+	| BuildInput<JavaMap, 'expression.binary.logical.or'>
+	| TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>
+	| JavaMap['nodes']['expression.binary.logical.or']
+	| BuildInput<JavaMap, 'expression.binary.membership.instanceof'>
+	| TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>
+	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| BuildInput<JavaMap, 'expression.binary.shift.left'>
+	| TailInput<JavaMap, 'expression.binary.shift.left', 'left'>
+	| JavaMap['nodes']['expression.binary.shift.left']
+	| BuildInput<JavaMap, 'expression.binary.shift.right'>
+	| TailInput<JavaMap, 'expression.binary.shift.right', 'right'>
+	| JavaMap['nodes']['expression.binary.shift.right']
+	| BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>
+	| TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>
+	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| BuildInput<JavaMap, 'expression.call'>
+	| TailInput<JavaMap, 'expression.call', 'call'>
+	| JavaMap['nodes']['expression.call']
+	| BuildInput<JavaMap, 'expression.call.construct'>
+	| TailInput<JavaMap, 'expression.call.construct', 'construct'>
+	| JavaMap['nodes']['expression.call.construct']
+	| BuildInput<JavaMap, 'expression.call.member'>
+	| TailInput<JavaMap, 'expression.call.member', 'call.member'>
+	| JavaMap['nodes']['expression.call.member']
+	| BuildInput<JavaMap, 'expression.call.template'>
+	| TailInput<JavaMap, 'expression.call.template', 'template'>
+	| JavaMap['nodes']['expression.call.template']
+	| BuildInput<JavaMap, 'expression.cast'>
+	| TailInput<JavaMap, 'expression.cast', 'cast'>
+	| JavaMap['nodes']['expression.cast']
+	| BuildInput<JavaMap, 'expression.collection.list'>
+	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| JavaMap['nodes']['expression.collection.list']
+	| BuildInput<JavaMap, 'expression.conditional'>
+	| TailInput<JavaMap, 'expression.conditional', 'conditional'>
+	| JavaMap['nodes']['expression.conditional']
+	| BuildInput<JavaMap, 'expression.lambda'>
+	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| JavaMap['nodes']['expression.lambda']
+	| BuildInput<JavaMap, 'expression.member'>
+	| JavaMap['nodes']['expression.member']
+	| BuildInput<JavaMap, 'expression.parenthesized'>
+	| TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>
+	| JavaMap['nodes']['expression.parenthesized']
+	| BuildInput<JavaMap, 'expression.subscript'>
+	| TailInput<JavaMap, 'expression.subscript', 'subscript'>
+	| JavaMap['nodes']['expression.subscript']
+	| BuildInput<JavaMap, 'expression.unary.bitwise_not'>
+	| TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>
+	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| BuildInput<JavaMap, 'expression.unary.negation'>
+	| TailInput<JavaMap, 'expression.unary.negation', 'negation'>
+	| JavaMap['nodes']['expression.unary.negation']
+	| BuildInput<JavaMap, 'expression.unary.not'>
+	| TailInput<JavaMap, 'expression.unary.not', 'not'>
+	| JavaMap['nodes']['expression.unary.not']
+	| BuildInput<JavaMap, 'expression.unary.plus'>
+	| TailInput<JavaMap, 'expression.unary.plus', 'plus'>
+	| JavaMap['nodes']['expression.unary.plus']
+	| BuildInput<JavaMap, 'expression.update.decrement'>
+	| TailInput<JavaMap, 'expression.update.decrement', 'decrement'>
+	| JavaMap['nodes']['expression.update.decrement']
+	| BuildInput<JavaMap, 'expression.update.increment'>
+	| TailInput<JavaMap, 'expression.update.increment', 'increment'>
+	| JavaMap['nodes']['expression.update.increment']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'literal.boolean.false'>
+	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
+	| JavaMap['nodes']['literal.boolean.false']
+	| BuildInput<JavaMap, 'literal.boolean.true'>
+	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
+	| JavaMap['nodes']['literal.boolean.true']
+	| BuildInput<JavaMap, 'literal.character'>
+	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.null'>
+	| TailInput<JavaMap, 'literal.null', 'null'>
+	| JavaMap['nodes']['literal.null']
+	| BuildInput<JavaMap, 'literal.number.float'>
+	| TailInput<JavaMap, 'literal.number.float', 'float'>
+	| JavaMap['nodes']['literal.number.float']
+	| BuildInput<JavaMap, 'literal.number.integer'>
+	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
+	| JavaMap['nodes']['literal.number.integer']
+	| BuildInput<JavaMap, 'literal.number.integer.binary'>
+	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
+	| JavaMap['nodes']['literal.number.integer.binary']
+	| BuildInput<JavaMap, 'literal.number.integer.hex'>
+	| TailInput<JavaMap, 'literal.number.integer.hex', 'hex'>
+	| JavaMap['nodes']['literal.number.integer.hex']
+	| BuildInput<JavaMap, 'literal.number.integer.octal'>
+	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
+	| JavaMap['nodes']['literal.number.integer.octal']
+	| BuildInput<JavaMap, 'literal.string'>
+	| TailInput<JavaMap, 'literal.string', 'string'>
+	| JavaMap['nodes']['literal.string']
+	| BuildInput<JavaMap, 'literal.string.multiline'>
+	| TailInput<JavaMap, 'literal.string.multiline', 'multiline'>
+	| JavaMap['nodes']['literal.string.multiline']
+	| BuildInput<JavaMap, 'statement.switch'>
+	| TailInput<JavaMap, 'statement.switch', 'switch'>
+	| JavaMap['nodes']['statement.switch']
+	| BuildInput<JavaMap, 'type.array'>
+	| TailInput<JavaMap, 'type.array', 'array'>
+	| JavaMap['nodes']['type.array']
+	| BuildInput<JavaMap, 'type.generic'>
+	| TailInput<JavaMap, 'type.generic', 'generic'>
+	| JavaMap['nodes']['type.generic']
+	| Unmapped<'java:method_reference'>;
+const expression_call_member$192_arguments = (value: expression_call_member$192_arguments$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'this':
+				return b.argumentList(115);
+			case 'boolean':
+				return b.argumentList(b.classLiteral(109));
+			case 'byte':
+				return b.argumentList(b.classLiteral(102));
+			case 'char':
+				return b.argumentList(b.classLiteral(106));
+			case 'double':
+				return b.argumentList(b.classLiteral(108));
+			case 'float':
+				return b.argumentList(b.classLiteral(107));
+			case 'int':
+				return b.argumentList(b.classLiteral(104));
+			case 'long':
+				return b.argumentList(b.classLiteral(105));
+			case 'short':
+				return b.argumentList(b.classLiteral(103));
+			case 'void':
+				return b.argumentList(b.classLiteral(110));
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.argumentList(b.identifier(value));
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.argumentList(b.classLiteral(b.identifier(value)));
+				return b.argumentList(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.argumentList(literal_number_integer$121({ $path: 'literal.number.integer', $value: value }));
+		}
+		return unnumbered('expression.call.member.arguments', 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
+				]
+			)
+		)
+			return b.argumentList(value);
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
+			return b.argumentList(b.classLiteral(value));
+		return unseated('expression.call.member.arguments', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return b.argumentList(expression_assignment_compound_add$174(value));
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return b.argumentList(expression_assignment_compound_bitwise_and$174(value));
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return b.argumentList(expression_assignment_compound_bitwise_or$174(value));
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return b.argumentList(expression_assignment_compound_bitwise_xor$174(value));
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return b.argumentList(expression_assignment_compound_divide$174(value));
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return b.argumentList(expression_assignment_compound_modulo$174(value));
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return b.argumentList(expression_assignment_compound_multiply$174(value));
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return b.argumentList(expression_assignment_compound_shift_left$174(value));
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return b.argumentList(expression_assignment_compound_shift_right$174(value));
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return b.argumentList(expression_assignment_compound_shift_right_unsigned$174(value));
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return b.argumentList(expression_assignment_compound_subtract$174(value));
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return b.argumentList(expression_binary_arithmetic_add$175(value));
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.argumentList(expression_binary_arithmetic_divide$175(value));
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.argumentList(expression_binary_arithmetic_modulo$175(value));
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.argumentList(expression_binary_arithmetic_multiply$175(value));
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.argumentList(expression_binary_arithmetic_subtract$175(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.argumentList(expression_binary_bitwise_and$175(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.argumentList(expression_binary_bitwise_or$175(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.argumentList(expression_binary_bitwise_xor$175(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return b.argumentList(expression_binary_comparison_equal$175(value));
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return b.argumentList(expression_binary_comparison_greater$175(value));
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return b.argumentList(expression_binary_comparison_greater_equal$175(value));
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return b.argumentList(expression_binary_comparison_less$175(value));
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return b.argumentList(expression_binary_comparison_less_equal$175(value));
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return b.argumentList(expression_binary_comparison_not_equal$175(value));
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.argumentList(expression_binary_logical_and$175(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.argumentList(expression_binary_logical_or$175(value));
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return b.argumentList(expression_binary_membership_instanceof$176(value));
+		case 'left':
+		case 'expression.binary.shift.left':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'call':
+		case 'expression.call':
+			return b.argumentList(expression_call$192(value));
+		case 'construct':
+		case 'expression.call.construct':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'call.member':
+		case 'expression.call.member':
+			return b.argumentList(expression_call_member$192(value));
+		case 'template':
+		case 'expression.call.template':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'cast':
+		case 'expression.cast':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'list':
+		case 'expression.collection.list':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'conditional':
+		case 'expression.conditional':
+			return b.argumentList(expression_conditional$179(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'expression.member':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.argumentList(expression_parenthesized$185(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'not':
+		case 'expression.unary.not':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'decrement':
+		case 'expression.update.decrement':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'increment':
+		case 'expression.update.increment':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'identifier':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.argumentList(literal_boolean_false$6(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.argumentList(literal_boolean_true$5(value));
+		case 'literal.character':
+			return b.argumentList(literal_character$7(value));
+		case 'null':
+		case 'literal.null':
+			return b.argumentList(literal_null$16(value));
+		case 'float':
+		case 'literal.number.float':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'integer':
+		case 'literal.number.integer':
+			return b.argumentList(literal_number_integer$121(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.argumentList(literal_number_integer_binary$4(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.argumentList(literal_number_integer_hex$2(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.argumentList(literal_number_integer_octal$3(value));
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+				return b.argumentList(literal_string$328(value));
+			return b.argumentList(literal_string$329(value));
+		case 'multiline':
+		case 'literal.string.multiline':
+			return b.argumentList(literal_string_multiline$329(value));
+		case 'switch':
+		case 'statement.switch':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'array':
+		case 'type.array':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('expression.call.member.arguments', value);
+		default:
+			return unbuilt('expression.call.member.arguments', value);
+	}
+};
+type expression_call_member$192_arguments$item$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| 'this'
+	| 'void'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.integer'>
+	| Text<JavaMap, 'literal.number.integer.hex'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| Text<JavaMap, 'type.primitive.void'>
+	| number
+	| BuildInput<JavaMap, 'expression.assignment'>
+	| TailInput<JavaMap, 'expression.assignment', 'assignment'>
+	| JavaMap['nodes']['expression.assignment']
+	| BuildInput<JavaMap, 'expression.assignment.compound.add'>
+	| TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>
+	| JavaMap['nodes']['expression.assignment.compound.add']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+	| TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
+	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| BuildInput<JavaMap, 'expression.assignment.compound.divide'>
+	| TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>
+	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| BuildInput<JavaMap, 'expression.assignment.compound.modulo'>
+	| TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
+	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| BuildInput<JavaMap, 'expression.assignment.compound.multiply'>
+	| TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
+	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+	| TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>
+	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| BuildInput<JavaMap, 'expression.assignment.compound.subtract'>
+	| TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
+	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.add'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
+	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
+	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
+	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
+	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>
+	| TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
+	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.and'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>
+	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.or'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>
+	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| BuildInput<JavaMap, 'expression.binary.bitwise.xor'>
+	| TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>
+	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| BuildInput<JavaMap, 'expression.binary.comparison.equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>
+	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.greater'>
+	| TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>
+	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.less'>
+	| TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>
+	| JavaMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<JavaMap, 'expression.binary.logical.and'>
+	| TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>
+	| JavaMap['nodes']['expression.binary.logical.and']
+	| BuildInput<JavaMap, 'expression.binary.logical.or'>
+	| TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>
+	| JavaMap['nodes']['expression.binary.logical.or']
+	| BuildInput<JavaMap, 'expression.binary.membership.instanceof'>
+	| TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>
+	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| BuildInput<JavaMap, 'expression.binary.shift.left'>
+	| TailInput<JavaMap, 'expression.binary.shift.left', 'left'>
+	| JavaMap['nodes']['expression.binary.shift.left']
+	| BuildInput<JavaMap, 'expression.binary.shift.right'>
+	| TailInput<JavaMap, 'expression.binary.shift.right', 'right'>
+	| JavaMap['nodes']['expression.binary.shift.right']
+	| BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>
+	| TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>
+	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| BuildInput<JavaMap, 'expression.call'>
+	| TailInput<JavaMap, 'expression.call', 'call'>
+	| JavaMap['nodes']['expression.call']
+	| BuildInput<JavaMap, 'expression.call.construct'>
+	| TailInput<JavaMap, 'expression.call.construct', 'construct'>
+	| JavaMap['nodes']['expression.call.construct']
+	| BuildInput<JavaMap, 'expression.call.member'>
+	| TailInput<JavaMap, 'expression.call.member', 'call.member'>
+	| JavaMap['nodes']['expression.call.member']
+	| BuildInput<JavaMap, 'expression.call.template'>
+	| TailInput<JavaMap, 'expression.call.template', 'template'>
+	| JavaMap['nodes']['expression.call.template']
+	| BuildInput<JavaMap, 'expression.cast'>
+	| TailInput<JavaMap, 'expression.cast', 'cast'>
+	| JavaMap['nodes']['expression.cast']
+	| BuildInput<JavaMap, 'expression.collection.list'>
+	| TailInput<JavaMap, 'expression.collection.list', 'list'>
+	| JavaMap['nodes']['expression.collection.list']
+	| BuildInput<JavaMap, 'expression.conditional'>
+	| TailInput<JavaMap, 'expression.conditional', 'conditional'>
+	| JavaMap['nodes']['expression.conditional']
+	| BuildInput<JavaMap, 'expression.lambda'>
+	| TailInput<JavaMap, 'expression.lambda', 'lambda'>
+	| JavaMap['nodes']['expression.lambda']
+	| BuildInput<JavaMap, 'expression.member'>
+	| JavaMap['nodes']['expression.member']
+	| BuildInput<JavaMap, 'expression.parenthesized'>
+	| TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>
+	| JavaMap['nodes']['expression.parenthesized']
+	| BuildInput<JavaMap, 'expression.subscript'>
+	| TailInput<JavaMap, 'expression.subscript', 'subscript'>
+	| JavaMap['nodes']['expression.subscript']
+	| BuildInput<JavaMap, 'expression.unary.bitwise_not'>
+	| TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>
+	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| BuildInput<JavaMap, 'expression.unary.negation'>
+	| TailInput<JavaMap, 'expression.unary.negation', 'negation'>
+	| JavaMap['nodes']['expression.unary.negation']
+	| BuildInput<JavaMap, 'expression.unary.not'>
+	| TailInput<JavaMap, 'expression.unary.not', 'not'>
+	| JavaMap['nodes']['expression.unary.not']
+	| BuildInput<JavaMap, 'expression.unary.plus'>
+	| TailInput<JavaMap, 'expression.unary.plus', 'plus'>
+	| JavaMap['nodes']['expression.unary.plus']
+	| BuildInput<JavaMap, 'expression.update.decrement'>
+	| TailInput<JavaMap, 'expression.update.decrement', 'decrement'>
+	| JavaMap['nodes']['expression.update.decrement']
+	| BuildInput<JavaMap, 'expression.update.increment'>
+	| TailInput<JavaMap, 'expression.update.increment', 'increment'>
+	| JavaMap['nodes']['expression.update.increment']
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'literal.boolean.false'>
+	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
+	| JavaMap['nodes']['literal.boolean.false']
+	| BuildInput<JavaMap, 'literal.boolean.true'>
+	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
+	| JavaMap['nodes']['literal.boolean.true']
+	| BuildInput<JavaMap, 'literal.character'>
+	| JavaMap['nodes']['literal.character']
+	| BuildInput<JavaMap, 'literal.null'>
+	| TailInput<JavaMap, 'literal.null', 'null'>
+	| JavaMap['nodes']['literal.null']
+	| BuildInput<JavaMap, 'literal.number.float'>
+	| TailInput<JavaMap, 'literal.number.float', 'float'>
+	| JavaMap['nodes']['literal.number.float']
+	| BuildInput<JavaMap, 'literal.number.integer'>
+	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
+	| JavaMap['nodes']['literal.number.integer']
+	| BuildInput<JavaMap, 'literal.number.integer.binary'>
+	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
+	| JavaMap['nodes']['literal.number.integer.binary']
+	| BuildInput<JavaMap, 'literal.number.integer.hex'>
+	| TailInput<JavaMap, 'literal.number.integer.hex', 'hex'>
+	| JavaMap['nodes']['literal.number.integer.hex']
+	| BuildInput<JavaMap, 'literal.number.integer.octal'>
+	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
+	| JavaMap['nodes']['literal.number.integer.octal']
+	| BuildInput<JavaMap, 'literal.string'>
+	| TailInput<JavaMap, 'literal.string', 'string'>
+	| JavaMap['nodes']['literal.string']
+	| BuildInput<JavaMap, 'literal.string.multiline'>
+	| TailInput<JavaMap, 'literal.string.multiline', 'multiline'>
+	| JavaMap['nodes']['literal.string.multiline']
+	| BuildInput<JavaMap, 'statement.switch'>
+	| TailInput<JavaMap, 'statement.switch', 'switch'>
+	| JavaMap['nodes']['statement.switch']
+	| BuildInput<JavaMap, 'type.array'>
+	| TailInput<JavaMap, 'type.array', 'array'>
+	| JavaMap['nodes']['type.array']
+	| BuildInput<JavaMap, 'type.generic'>
+	| TailInput<JavaMap, 'type.generic', 'generic'>
+	| JavaMap['nodes']['type.generic']
+	| Unmapped<'java:method_reference'>;
+const expression_call_member$192_arguments$item = (value: expression_call_member$192_arguments$item$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'this':
+				return 115;
+			case 'boolean':
+				return b.classLiteral(109);
+			case 'byte':
+				return b.classLiteral(102);
+			case 'char':
+				return b.classLiteral(106);
+			case 'double':
+				return b.classLiteral(108);
+			case 'float':
+				return b.classLiteral(107);
+			case 'int':
+				return b.classLiteral(104);
+			case 'long':
+				return b.classLiteral(105);
+			case 'short':
+				return b.classLiteral(103);
+			case 'void':
+				return b.classLiteral(110);
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+					return b.classLiteral(b.identifier(value));
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$121({ $path: 'literal.number.integer', $value: value });
+		}
+		return unnumbered('expression.call.member.arguments', 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
+					182, 183, 185, 187, 189, 190, 191, 192, 194, 199, 328, 329, 332, 333
+				]
+			)
+		)
+			return value;
+		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371]))
+			return b.classLiteral(value);
+		return unseated('expression.call.member.arguments', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$174(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$174(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$174(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$174(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$174(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$174(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$174(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$174(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$174(value);
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return expression_assignment_compound_shift_right_unsigned$174(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$174(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$175(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$175(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$175(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$175(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$175(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$175(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$175(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$175(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$175(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$175(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$175(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$175(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$175(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$175(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$175(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$175(value);
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return expression_binary_membership_instanceof$176(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'call':
+		case 'expression.call':
+			return expression_call$192(value);
+		case 'construct':
+		case 'expression.call.construct':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'call.member':
+		case 'expression.call.member':
+			return expression_call_member$192(value);
+		case 'template':
+		case 'expression.call.template':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'cast':
+		case 'expression.cast':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'list':
+		case 'expression.collection.list':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'conditional':
+		case 'expression.conditional':
+			return expression_conditional$179(value);
+		case 'lambda':
+		case 'expression.lambda':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'expression.member':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$185(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'not':
+		case 'expression.unary.not':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'decrement':
+		case 'expression.update.decrement':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'increment':
+		case 'expression.update.increment':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'identifier':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$6(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$5(value);
+		case 'literal.character':
+			return literal_character$7(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$16(value);
+		case 'float':
+		case 'literal.number.float':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$121(value);
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$4(value);
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$2(value);
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$3(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)))
+				return literal_string$328(value);
+			return literal_string$329(value);
+		case 'multiline':
+		case 'literal.string.multiline':
+			return literal_string_multiline$329(value);
+		case 'switch':
+		case 'statement.switch':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'array':
+		case 'type.array':
+			return unbuilt('expression.call.member.arguments', value);
+		case 'generic':
+		case 'type.generic':
+			return unbuilt('expression.call.member.arguments', value);
+		default:
+			return unbuilt('expression.call.member.arguments', value);
+	}
+};
+type expression_call_member$192_function$Item =
+	| PathInput<JavaMap, 'expression.member'>
+	| JavaMap['nodes']['expression.member'];
+const expression_call_member$192_function = (value: expression_call_member$192_function$Item) => {
+	if (typeof value === 'string') {
+		return untexted('expression.call.member.function', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.call.member.function', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [319])) return value;
+		return unseated('expression.call.member.function', value);
+	}
+	return unbuilt('expression.call.member.function', value);
 };
 type expression_conditional$179_alternative$Item =
 	| 'boolean'
@@ -21811,13 +23753,13 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 			return unbuilt('expression.conditional.alternative', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.conditional.alternative', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.conditional.alternative', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.conditional.alternative', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.conditional.alternative', value);
@@ -22279,13 +24221,13 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 			return unbuilt('expression.conditional.condition', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.conditional.condition', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.conditional.condition', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.conditional.condition', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.conditional.condition', value);
@@ -22747,13 +24689,13 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 			return unbuilt('expression.conditional.consequence', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.conditional.consequence', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.conditional.consequence', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.conditional.consequence', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.conditional.consequence', value);
@@ -23215,13 +25157,13 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 			return unbuilt('expression.interpolation.expression', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.interpolation.expression', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.interpolation.expression', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.interpolation.expression', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.interpolation.expression', value);
@@ -23683,13 +25625,13 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 			return unbuilt('expression.parenthesized.expression', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('expression.parenthesized.expression', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('expression.parenthesized.expression', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.parenthesized.expression', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('expression.parenthesized.expression', value);
@@ -24474,13 +26416,13 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 			return unbuilt('statement.block.statements', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('statement.block.statements', value);
+			return b.expressionStatement(expression_call$192(value));
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('statement.block.statements', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('statement.block.statements', value);
+			return b.expressionStatement(expression_call_member$192(value));
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('statement.block.statements', value);
@@ -25068,13 +27010,13 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 			return unbuilt('statement.return.expression', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('statement.return.expression', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('statement.return.expression', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('statement.return.expression', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('statement.return.expression', value);
@@ -25536,13 +27478,13 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 			return unbuilt('statement.throw.expression', value);
 		case 'call':
 		case 'expression.call':
-			return unbuilt('statement.throw.expression', value);
+			return expression_call$192(value);
 		case 'construct':
 		case 'expression.call.construct':
 			return unbuilt('statement.throw.expression', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('statement.throw.expression', value);
+			return expression_call_member$192(value);
 		case 'template':
 		case 'expression.call.template':
 			return unbuilt('statement.throw.expression', value);
@@ -26101,6 +28043,47 @@ const expression_binary_membership_instanceof$176 = (
 				: expression_binary_membership_instanceof$176_right(input.right)
 	});
 };
+const expression_call$192 = (
+	input: PathInput<JavaMap, 'expression.call', 'call'>
+): ReturnType<typeof b.methodInvocation> => {
+	const unroutedSlot = unroutedIn(input, ['arguments', 'function']);
+	if (unroutedSlot !== undefined) return unrouted('expression.call', unroutedSlot);
+	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
+	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
+	return b.methodInvocation({
+		content:
+			input.function === undefined ? missing('expression.call.function') : expression_call$192_function(input.function),
+		arguments: listed(input.arguments)
+			? arguments$first === undefined
+				? b.argumentList()
+				: b.argumentList(
+						expression_call$192_arguments$item(arguments$first),
+						...arguments$rest.map(expression_call$192_arguments$item)
+					)
+			: input.arguments === undefined
+				? missing('expression.call.arguments')
+				: expression_call$192_arguments(input.arguments)
+	});
+};
+const expression_call_member$192 = (
+	input: PathInput<JavaMap, 'expression.call.member', 'call.member'>
+): ReturnType<typeof b.methodInvocation> => {
+	const unroutedSlot = unroutedIn(input, ['arguments', 'function']);
+	if (unroutedSlot !== undefined) return unrouted('expression.call.member', unroutedSlot);
+	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
+	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
+	return b.methodInvocation({
+		content: expression_call_member$192_function(input.function),
+		arguments: listed(input.arguments)
+			? arguments$first === undefined
+				? b.argumentList()
+				: b.argumentList(
+						expression_call_member$192_arguments$item(arguments$first),
+						...arguments$rest.map(expression_call_member$192_arguments$item)
+					)
+			: expression_call_member$192_arguments(input.arguments)
+	});
+};
 const expression_conditional$179 = (
 	input: PathInput<JavaMap, 'expression.conditional', 'conditional'>
 ): ReturnType<typeof b.ternaryExpression> => {
@@ -26449,6 +28432,12 @@ const expression_binary_membership_instanceof = (
 ) => {
 	return expression_binary_membership_instanceof$176(input);
 };
+const expression_call = (input: PathInput<JavaMap, 'expression.call'>) => {
+	return expression_call$192(input);
+};
+const expression_call_member = (input: PathInput<JavaMap, 'expression.call.member'>) => {
+	return expression_call_member$192(input);
+};
 const expression_conditional = (input: PathInput<JavaMap, 'expression.conditional'>) => {
 	return expression_conditional$179(input);
 };
@@ -26571,6 +28560,7 @@ export const portableBuild = {
 			logical: { and: expression_binary_logical_and, or: expression_binary_logical_or },
 			membership: { instanceof: expression_binary_membership_instanceof }
 		},
+		call: Object.assign(expression_call, { member: expression_call_member }),
 		conditional: expression_conditional,
 		interpolation: expression_interpolation,
 		parenthesized: expression_parenthesized

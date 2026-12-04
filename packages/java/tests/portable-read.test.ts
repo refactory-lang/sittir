@@ -26,6 +26,26 @@ describe.each(Object.entries(engines))('a qualified super reads as a member acce
 	});
 });
 
+describe.each(Object.entries(engines))("a call reads its callee as its function, a member call's as a member access, in %s storage", (_, engine) => {
+	const member = (object: unknown, field: string) => ({ $path: 'expression.member', object, field });
+	it.each([
+		['m()', { $path: 'expression.call', function: 'm', arguments: [] }],
+		['m(1)', { $path: 'expression.call', function: 'm', arguments: [{ $path: 'literal.number.integer', $value: 1 }] }],
+		['a.b.m()', { $path: 'expression.call.member', function: member(member('a', 'b'), 'm'), arguments: [] }],
+		['super.m()', { $path: 'expression.call.member', function: member('super', 'm'), arguments: [] }],
+		['A.super.m()', { $path: 'expression.call.member', function: member(member('A', 'super'), 'm'), arguments: [] }],
+		['B.super.m(1)', { $path: 'expression.call.member', function: member(member('B', 'super'), 'm'), arguments: [{ $path: 'literal.number.integer', $value: 1 }] }]
+	])('%s reads and builds back', async (call, expected) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(`class C { void f() { ${call}; } }`);
+		expect(parsed.$errors).toHaveLength(0);
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).MethodInvocation as never)][0];
+		const read = runtime.read(node as never) as Record<string, unknown>;
+		expect(read).toEqual(expected);
+		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(call));
+	});
+});
+
 describe.each(Object.entries(engines))('a final field reads with the readonly flag, in %s storage', (_, engine) => {
 	it.each([
 		['final int x = 1;', ['readonly'], 'int x = 1;'],

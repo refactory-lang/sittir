@@ -158,6 +158,7 @@ export interface PortableIds {
 		| TSKindId.InstanceofExpression
 		| TSKindId.LambdaExpression
 		| TSKindId.MethodInvocation
+		| TSKindId.MethodInvocationArm
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
 		| TSKindId.ObjectCreationExpression
@@ -271,7 +272,7 @@ export interface PortableIds {
 		| TSKindId.EnhancedForStatement
 		| TSKindId.ForStatement
 		| TSKindId.WhileStatement;
-	'expression.member': TSKindId.FieldAccess;
+	'expression.member': TSKindId.FieldAccess | TSKindId.MethodInvocationArm;
 	'expression.parenthesized': TSKindId.ParenthesizedExpression;
 	'expression.return': TSKindId.ReturnStatement;
 	'expression.subscript': TSKindId.ArrayAccess;
@@ -374,6 +375,7 @@ export interface PortableIds {
 		| TSKindId.HexFloatingPointLiteral
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.Identifier
+		| TSKindId.MethodInvocationArm
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
 		| TSKindId.OctalIntegerLiteral
@@ -418,7 +420,7 @@ export interface PortableIds {
 		| TSKindId.StringLiteralLine
 		| TSKindId.StringLiteralTextBlock
 		| TSKindId.True;
-	'pattern.member': TSKindId.FieldAccess;
+	'pattern.member': TSKindId.FieldAccess | TSKindId.MethodInvocationArm;
 	'pattern.struct': TSKindId.RecordPattern | TSKindId.RecordPatternComponent;
 	'pattern.struct.field': TSKindId.RecordPatternComponent;
 	'pattern.subscript': TSKindId.ArrayAccess;
@@ -472,6 +474,7 @@ export interface PortableIds {
 		| TSKindId.MarkerAnnotation
 		| TSKindId.MethodDeclaration
 		| TSKindId.MethodInvocation
+		| TSKindId.MethodInvocationArm
 		| TSKindId.ModuleDeclaration
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
@@ -571,6 +574,7 @@ export interface PortableIds {
 		| TSKindId.InstanceofExpression
 		| TSKindId.LambdaExpression
 		| TSKindId.MethodInvocation
+		| TSKindId.MethodInvocationArm
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
 		| TSKindId.ObjectCreationExpression
@@ -652,6 +656,7 @@ export interface PortableIds {
 		| TSKindId.LambdaExpression
 		| TSKindId.LongKeyword
 		| TSKindId.MethodInvocation
+		| TSKindId.MethodInvocationArm
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
 		| TSKindId.ObjectCreationExpression
@@ -710,6 +715,7 @@ export interface PortableIds {
 		| TSKindId.InstanceofExpression
 		| TSKindId.LambdaExpression
 		| TSKindId.MethodInvocation
+		| TSKindId.MethodInvocationArm
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
 		| TSKindId.ObjectCreationExpression
@@ -2893,6 +2899,7 @@ const table: PortableTable = {
 				TSKindId.InstanceofExpression,
 				TSKindId.LambdaExpression,
 				TSKindId.MethodInvocation,
+				TSKindId.MethodInvocationArm,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
 				TSKindId.ObjectCreationExpression,
@@ -3036,7 +3043,7 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['statement.loop']
 		},
-		'expression.member': { ids: [TSKindId.FieldAccess], exact: true },
+		'expression.member': { ids: [TSKindId.FieldAccess, TSKindId.MethodInvocationArm], exact: true },
 		'expression.parenthesized': { ids: [TSKindId.ParenthesizedExpression], exact: true },
 		'expression.return': { ids: [TSKindId.ReturnStatement], exact: true, targets: ['statement.return'] },
 		'expression.subscript': { ids: [TSKindId.ArrayAccess], exact: true },
@@ -3173,6 +3180,7 @@ const table: PortableTable = {
 				TSKindId.HexFloatingPointLiteral,
 				TSKindId.HexIntegerLiteral,
 				TSKindId.Identifier,
+				TSKindId.MethodInvocationArm,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
 				TSKindId.OctalIntegerLiteral,
@@ -3231,7 +3239,11 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['literal']
 		},
-		'pattern.member': { ids: [TSKindId.FieldAccess], exact: true, targets: ['expression.member'] },
+		'pattern.member': {
+			ids: [TSKindId.FieldAccess, TSKindId.MethodInvocationArm],
+			exact: true,
+			targets: ['expression.member']
+		},
 		'pattern.struct': { ids: [TSKindId.RecordPattern, TSKindId.RecordPatternComponent], exact: true },
 		'pattern.struct.field': { ids: [TSKindId.RecordPatternComponent], exact: true },
 		'pattern.subscript': { ids: [TSKindId.ArrayAccess], exact: true, targets: ['expression.subscript'] },
@@ -3286,6 +3298,7 @@ const table: PortableTable = {
 				TSKindId.MarkerAnnotation,
 				TSKindId.MethodDeclaration,
 				TSKindId.MethodInvocation,
+				TSKindId.MethodInvocationArm,
 				TSKindId.ModuleDeclaration,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
@@ -3412,6 +3425,7 @@ const table: PortableTable = {
 				TSKindId.InstanceofExpression,
 				TSKindId.LambdaExpression,
 				TSKindId.MethodInvocation,
+				TSKindId.MethodInvocationArm,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
 				TSKindId.ObjectCreationExpression,
@@ -3507,6 +3521,7 @@ const table: PortableTable = {
 				TSKindId.LambdaExpression,
 				TSKindId.LongKeyword,
 				TSKindId.MethodInvocation,
+				TSKindId.MethodInvocationArm,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
 				TSKindId.ObjectCreationExpression,
@@ -3580,6 +3595,7 @@ const table: PortableTable = {
 				TSKindId.InstanceofExpression,
 				TSKindId.LambdaExpression,
 				TSKindId.MethodInvocation,
+				TSKindId.MethodInvocationArm,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
 				TSKindId.ObjectCreationExpression,
@@ -4052,6 +4068,7 @@ const table: PortableTable = {
 			},
 			{ path: 'expression.call', within: [], test: [] }
 		],
+		[TSKindId.MethodInvocationArm]: [{ path: 'expression.member', within: [], test: [] }],
 		[TSKindId.Modifiers]: [{ path: 'modifier', within: [], test: [] }],
 		[TSKindId.ModuleDeclaration]: [{ path: 'declaration.module', within: [], test: [] }],
 		[TSKindId.MultilineStringFragment]: [{ path: 'literal.string.text', within: [], test: [] }],

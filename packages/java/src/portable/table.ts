@@ -10555,13 +10555,14 @@ export const build: PortableBuildTable = {
 					builder: 'methodInvocation',
 					slots: [
 						{
-							name: 'content',
+							name: 'function',
 							steps: [
 								{
 									key: 'content'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [192, 'content'],
@@ -10573,8 +10574,7 @@ export const build: PortableBuildTable = {
 										flags: 'u'
 									}
 								}
-							],
-							reads: [1]
+							]
 						},
 						{
 							name: 'arguments',
@@ -10657,7 +10657,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'content']
+							required: ['arguments', 'function']
 						}
 					]
 				}
@@ -10970,20 +10970,20 @@ export const build: PortableBuildTable = {
 					builder: 'methodInvocation',
 					slots: [
 						{
-							name: 'content',
+							name: 'function',
 							steps: [
 								{
 									key: 'content'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [192, 'content'],
 									kinds: [319]
 								}
-							],
-							reads: [1]
+							]
 						},
 						{
 							name: 'arguments',
@@ -11061,25 +11061,12 @@ export const build: PortableBuildTable = {
 							}
 						}
 					],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'content',
-									builder: 'methodInvocation.arm',
-									mounted: {
-										call: 'merge',
-										key: 'content'
-									}
-								}
-							]
-						}
-					],
+					presets: [],
 					flags: {},
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'content']
+							required: ['arguments', 'function']
 						}
 					]
 				}
@@ -12015,10 +12002,155 @@ export const build: PortableBuildTable = {
 					flags: {},
 					when: [
 						{
-							absent: [],
+							absent: ['typeArguments'],
 							required: ['field', 'object']
 						}
 					]
+				},
+				{
+					kind: 319,
+					builder: 'methodInvocation.arm',
+					mounted: {
+						call: 'merge',
+						key: 'content',
+						holder: 192
+					},
+					slots: [
+						{
+							name: 'object',
+							steps: [
+								{
+									key: 'object'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [319, 'object'],
+									kinds: [
+										1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 161, 162, 163, 164, 165, 182, 183, 185, 187, 189, 190,
+										191, 192, 194, 328, 329
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										super: 116,
+										this: 115
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								},
+								{
+									at: [186, 'content'],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 371],
+									leaf: 'identifier',
+									texts: [1, 371],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'classLiteral',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
+						},
+						{
+							name: 'typeArguments',
+							steps: [
+								{
+									key: 'typeArguments',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							seats: [
+								{
+									at: [319, 'typeArguments'],
+									kinds: []
+								},
+								{
+									at: [195, 'elements'],
+									kinds: [102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295, 371],
+									leaf: 'identifier',
+									texts: [1, 371],
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'elements',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'field',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [319, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['field', 'object']
+						}
+					],
+					holders: [[192, 'content']]
 				}
 			],
 			flags: ['privateName', 'optionalChain']

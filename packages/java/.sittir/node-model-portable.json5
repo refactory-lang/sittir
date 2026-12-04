@@ -4009,12 +4009,9 @@
       ],
       "slots": [
         {
-          "name": "content",
+          "name": "function",
           "route": "slot",
           "slot": "content",
-          "except": [
-            "method_invocation_arm"
-          ],
           "path": [
             {
               "owner": "method_invocation",
@@ -4032,29 +4029,51 @@
               "slot": "arguments"
             }
           ]
+        }
+      ]
+    },
+    "method_invocation_arm": {
+      "vocab": "expression.member",
+      "read": [
+        {
+          "vocab": "expression.member",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "object",
+          "route": "slot",
+          "slot": "object",
+          "path": [
+            {
+              "owner": "method_invocation_arm",
+              "slot": "object"
+            }
+          ]
         },
         {
           "name": "typeArguments",
-          "route": "nested",
-          "via": [
-            {
-              "field": null,
-              "kind": "method_invocation_arm",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "method_invocation_arm",
+          "route": "slot",
           "slot": "type_arguments",
-          "multiple": false,
           "path": [
-            {
-              "owner": "method_invocation",
-              "slot": "content"
-            },
             {
               "owner": "method_invocation_arm",
               "slot": "type_arguments"
+            }
+          ]
+        },
+        {
+          "name": "field",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "method_invocation_arm",
+              "slot": "name"
             }
           ]
         }
@@ -6050,7 +6069,7 @@
       {
         "depth": 2,
         "paths": 55,
-        "kinds": 51,
+        "kinds": 52,
         "refinements": 5
       },
       {

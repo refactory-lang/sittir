@@ -94,9 +94,12 @@
 
 ; ── expression ─────────────────────────────────────────────────────────────────
 (method_invocation) @expression.call
+(method_invocation (identifier) @function)
 (method_invocation (method_invocation_arm object: (_))) @expression.call.member
-(method_invocation (method_invocation_arm type_arguments: (_) @typeArguments))
+(method_invocation (method_invocation_arm) @function)
 (field_access) @expression.member
+(method_invocation_arm) @expression.member
+(method_invocation_arm name: (_) @field)
 (array_access) @expression.subscript
 (parenthesized_expression) @expression.parenthesized
 (lambda_expression) @expression.lambda
