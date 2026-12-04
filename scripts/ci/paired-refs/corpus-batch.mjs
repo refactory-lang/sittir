@@ -56,7 +56,7 @@ export function editRenders(engine, sources, changed, labels) {
 
 const NON_ASCII = /[\u0080-￿]/;
 const REPEAT = 400;
-const REREADS = 10;
+export const REREADS = 10;
 const SYNTHETIC = {
   rust: (i) => `fn é${i}() { let s = "日本🎉 pöop"; }\n`,
   python: (i) => `def é${i}():\n    s = "日本🎉 pöop"\n`,
@@ -142,11 +142,40 @@ export function corpusBatch(engine, sources, nonAscii = []) {
 // (builtTextReadMs, builtTextRereadMs, builtNonAsciiTextReadMs,
 // builtNonAsciiTextRereadMs). The whole trees are released before it returns.
 export function builtBatch(engine, sources, nonAscii, built) {
+  const split = leafSplitOf(engine, sources, nonAscii, built);
   const wholes = sources.map((source) => engine.parse(source, { ...ADOPT, depth: Infinity }));
   const foreign = nonAscii.map((source) => engine.parse(source, { ...ADOPT, depth: Infinity }));
   const ascii = built.phase(wholes);
   const others = built.phase(foreign);
   for (const node of [...wholes, ...foreign]) node[Symbol.dispose]?.();
-  const times = { builtTextReadMs: ascii.readMs, builtTextRereadMs: ascii.rereadMs, builtNonAsciiTextReadMs: others.readMs, builtNonAsciiTextRereadMs: others.rereadMs };
-  return { times, texts: [...ascii.texts, ...others.texts], counts: { ascii: ascii.counts, nonAscii: others.counts } };
+  const times = { builtTextReadMs: ascii.readMs, builtTextRereadMs: ascii.rereadMs, builtNonAsciiTextReadMs: others.readMs, builtNonAsciiTextRereadMs: others.rereadMs, ...split.times };
+  return { times, texts: [...ascii.texts, ...others.texts], counts: { ascii: ascii.counts, nonAscii: others.counts, split: split.counts } };
+}
+
+const LEAF_KINDS = ['literal', 'placed', 'parsed', 'linked'];
+const LEAF_STEPS = [['acquireMs', 'AcquireMs'], ['firstMs', 'FirstTextMs'], ['againMs', 'TextAgainMs']];
+const leafRowName = (corpus, kind) => (corpus === '' ? kind : `${corpus}${kind[0].toUpperCase()}${kind.slice(1)}`);
+
+// The leaf split's rows (built-text.mjs, leafSplit): per kind of leaf, the
+// time to get the leaves, their first $text and REREADS more, over the corpus
+// and over the non-ASCII sources (nonAscii...).
+export const LEAF_SPLIT_PHASES = ['', 'nonAscii'].flatMap((corpus) => LEAF_KINDS.flatMap((kind) => LEAF_STEPS.map(([, step]) => `${leafRowName(corpus, kind)}${step}`)));
+
+// The leaf split over whole reads of `sources` and of `nonAscii` made for it
+// alone and released before it returns: each row's time, and each kind's leaf
+// count and text length, which every batch must repeat.
+function leafSplitOf(engine, sources, nonAscii, built) {
+  const times = {};
+  const counts = {};
+  for (const [corpus, texts] of [['', sources], ['nonAscii', nonAscii]]) {
+    const roots = texts.map((source) => engine.parse(source, { ...ADOPT, depth: Infinity }));
+    const rows = built.leafSplit(roots);
+    for (const node of roots) node[Symbol.dispose]?.();
+    for (const kind of LEAF_KINDS) {
+      const name = leafRowName(corpus, kind);
+      for (const [field, step] of LEAF_STEPS) times[`${name}${step}`] = rows[kind][field];
+      counts[name] = [rows[kind].count, rows[kind].length];
+    }
+  }
+  return { times, counts };
 }

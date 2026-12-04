@@ -3,6 +3,7 @@
 # <out-dir>/runs, each tree's fingerprint (<out-dir>/before-<tree>.json) and
 # the build path every tree was built on (build-path.mjs place and check).
 # Each grammar's built-text rows come from its built worker (built-worker.mjs),
+# every time its samples hold, in their order (the leaf split's included), and
 # its other corpus rows from its corpus worker.
 # The versions are base, master, feature and each candidate in object storage
 # and, when they ran, <tree>-arena (that tree in arena storage). Base is left
@@ -94,7 +95,7 @@ def phase(sample, ph):
     return sample[ph]
 
 
-BUILT_PHASES = ['builtTextReadMs', 'builtTextRereadMs', 'builtNonAsciiTextReadMs', 'builtNonAsciiTextRereadMs']
+BUILT_PHASES = [ph for ph in read(f'built-{GRAMMARS[0]}-{VERSIONS[0]}-0.json')['samples'][0] if ph.endswith('Ms')]
 CORPUS_PHASES = ['pipelineMs', 'matchedPipelineMs', 'parseMs', 'renderMs', 'editMs', 'releaseMs', 'editReleaseMs', 'queryMs', 'wholeReadMs', 'textReadMs', 'textRereadMs', 'nonAsciiTextReadMs', 'nonAsciiTextRereadMs'] + BUILT_PHASES
 samplesOf = lambda x, ph: x['samplesMatched'] if ph == 'matchedPipelineMs' else x['samples']
 CONSTRUCTION_PHASES = ['pipelineMs', 'buildMs', 'renderMs', 'editMs', 'releaseMs', 'editReleaseMs']

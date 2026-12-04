@@ -15,13 +15,37 @@
 // kind's builder, except a text the builder refuses on its own, which only its
 // parent's form takes (a raw string's content). A version whose tree lacks one
 // of the exports the rebuild needs fails, naming it.
-import { timedReads } from './corpus-batch.mjs';
+//
+// The leaf split (`leafSplit`) times each kind of leaf on its own, in three
+// steps: getting the leaves (acquire), their first `$text` (first text) and
+// REREADS more (text again). The kinds: an unplaced literal (a leaf builder's
+// result), a placed built leaf (a rebuilt tree's leaf slot), a parsed leaf (a
+// read tree's leaf slot) and a linked leaf (the leaf slot of the record a
+// same-value edit of that slot made, which holds the read's leaf). A leaf slot
+// is an accessor of a kind that returned a leaf, and only a leaf, over the
+// trees `classify` was given; the split never calls one before its timed
+// acquire, and finds a tree's leaf slots through the records' other accessors.
+// Each kind's loops are compiled on their own (`kindLoops`), so a loop's call
+// sites see that kind's leaves alone.
+import { performance } from 'node:perf_hooks';
+import { REREADS, timedReads } from './corpus-batch.mjs';
 
 async function exportOf(file, name) {
   const module = await import(file);
   if (module[name] === undefined) throw new Error(`built text: ${file} has no export ${name}`);
   return module[name];
 }
+
+const isLeaf = (value) => value !== null && typeof value === 'object' && typeof value.$text === 'function';
+const isNode = (value) => value !== null && typeof value === 'object' && typeof value.$type === 'number';
+
+const LOOPS = `return {
+  acquire(pairs) { const leaves = new Array(pairs.length); for (let i = 0; i < pairs.length; i++) leaves[i] = pairs[i][0][pairs[i][1]](); return leaves; },
+  build(builders, texts) { const leaves = new Array(texts.length); for (let i = 0; i < texts.length; i++) leaves[i] = builders[i](texts[i]); return leaves; },
+  first(leaves) { let length = 0; for (let i = 0; i < leaves.length; i++) length += leaves[i].$text().length; return length; },
+  again(leaves, passes) { let length = 0; for (let pass = 0; pass < passes; pass++) for (let i = 0; i < leaves.length; i++) length += leaves[i].$text().length; return length; }
+};`;
+const kindLoops = () => new Function(LOOPS)();
 
 const builderName = (kind) => kind.replace(/^_/, '').replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
 
@@ -143,5 +167,121 @@ export async function builtText(root, grammar, engine, nodeStorage) {
     return [...kinds].sort();
   }
 
-  return { phase, check, shallow: () => Object.fromEntries([...shallow].sort()) };
+  /** Each record under `roots`, `roots` included, once: reached through every accessor whose key `skip` does not name. */
+  function recordsUnder(roots, visit, skip) {
+    const pending = [...roots];
+    const visited = new Set();
+    while (pending.length > 0) {
+      const node = pending.pop();
+      if (visited.has(node)) continue;
+      visited.add(node);
+      for (const accessor of accessorsOf(node)) {
+        const key = `${node.$type} ${accessor}`;
+        if (skip?.has(key)) {
+          visit(node, accessor, undefined);
+          continue;
+        }
+        let value;
+        try {
+          value = node[accessor]();
+        } catch {
+          continue;
+        }
+        visit(node, accessor, value);
+        for (const child of Array.isArray(value) ? value : [value]) if (isNode(child) && !isLeaf(child)) pending.push(child);
+      }
+    }
+  }
+
+  /** The accessors of a kind that returned a leaf, and only a leaf, over `roots` and every record under them. */
+  function leafSlotsOf(roots) {
+    const seen = new Map();
+    recordsUnder(roots, (node, accessor, value) => {
+      if (value === undefined || value === null) return;
+      const key = `${node.$type} ${accessor}`;
+      const tally = seen.get(key) ?? { leaf: 0, other: 0 };
+      seen.set(key, tally);
+      if (isLeaf(value)) tally.leaf++;
+      else tally.other++;
+    });
+    return new Set([...seen].filter(([, { leaf, other }]) => leaf > 0 && other === 0).map(([key]) => key));
+  }
+
+  /** Each leaf slot under `roots` as its record and accessor; no leaf slot is called. */
+  function leafPairs(roots, slots) {
+    const pairs = [];
+    recordsUnder(roots, (node, accessor) => {
+      if (slots.has(`${node.$type} ${accessor}`)) pairs.push([node, accessor]);
+    }, slots);
+    return pairs;
+  }
+
+  let parsedSlots;
+  let builtSlots;
+  /** The leaf slots the split reads, from trees no timed batch reads: `roots`, read whole, and their rebuilds; the count of each. */
+  function classify(roots) {
+    parsedSlots = leafSlotsOf(roots);
+    const trees = roots.flatMap((node) => rebuilt(node, [])).map(({ built }) => built);
+    builtSlots = leafSlotsOf(trees);
+    release(trees);
+    return { parsed: parsedSlots.size, built: builtSlots.size };
+  }
+
+  const loops = { literal: kindLoops(), placed: kindLoops(), parsed: kindLoops(), linked: kindLoops() };
+  /** One kind's three steps: `acquire` gets the values of the slots (an absent optional slot's is nothing), then the leaves' first text and REREADS more, each timed; the values, and the row with the leaf count and the text length read. */
+  function steps(loop, acquire) {
+    let start = performance.now();
+    const values = acquire();
+    const acquireMs = performance.now() - start;
+    const leaves = values.filter(isLeaf);
+    if (values.some((value) => value !== undefined && value !== null && !isLeaf(value))) throw new Error('built text: a leaf slot gave a value that is not a leaf');
+    start = performance.now();
+    const length = loop.first(leaves);
+    const firstMs = performance.now() - start;
+    start = performance.now();
+    const again = loop.again(leaves, REREADS);
+    const againMs = performance.now() - start;
+    if (again !== REREADS * length) throw new Error('built text: a leaf read again gave other text');
+    return { values, leaves, row: { acquireMs, firstMs, againMs, count: leaves.length, length } };
+  }
+
+  /** The leaf split over the read trees `roots`, whose leaf slots no read has called: their parsed leaves, the linked leaves of a same-value edit of each slot, then the placed leaves of their rebuilds and each one's text built again as a literal. */
+  function leafSplit(roots) {
+    if (parsedSlots === undefined) throw new Error('built text: the leaf split runs only after classify');
+    const parsedPairs = leafPairs(roots, parsedSlots);
+    const parsed = steps(loops.parsed, () => loops.parsed.acquire(parsedPairs));
+    const edits = [];
+    parsedPairs.forEach(([node, accessor], at) => {
+      const setter = node.$with?.[accessor];
+      const leaf = parsed.values[at];
+      if (typeof setter !== 'function' || !isLeaf(leaf)) return;
+      try {
+        edits.push([setter.call(node.$with, leaf), accessor]);
+      } catch {
+        // a slot whose same-value edit is refused gives no linked leaf
+      }
+    });
+    const linked = steps(loops.linked, () => loops.linked.acquire(edits));
+    release(edits.map(([edit]) => edit));
+    const trees = roots.flatMap((node) => rebuilt(node, [])).map(({ built }) => built);
+    const placed = steps(loops.placed, () => loops.placed.acquire(leafPairs(trees, builtSlots)));
+    const sources = placed.leaves.flatMap((leaf) => {
+      const builder = engine.build[builderName(kindNameFromId(leaf.$type))];
+      if (typeof builder !== 'function') return [];
+      const text = leaf.$text();
+      try {
+        builder(text)[Symbol.dispose]?.();
+        return [[builder, text]];
+      } catch {
+        return [];
+      }
+    });
+    const builders = sources.map(([builder]) => builder);
+    const texts = sources.map(([, text]) => text);
+    const literal = steps(loops.literal, () => loops.literal.build(builders, texts));
+    release([...literal.leaves, ...trees]);
+    return { literal: literal.row, placed: placed.row, parsed: parsed.row, linked: linked.row };
+  }
+
+  return { phase, check, classify, leafSplit, shallow: () => Object.fromEntries([...shallow].sort()) };
 }

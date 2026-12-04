@@ -342,6 +342,17 @@ test("the built-text rows are read from the built worker's own results, and the 
 	}
 });
 
+test("every row the built worker times is a row of the summary, the leaf split's included", () => {
+	const split = { ...BUILT_SAMPLE, placedFirstTextMs: 0.05, nonAsciiLinkedTextAgainMs: 0.08 };
+	const { status, summary } = summarize(outputOf, 'feature', () => SAMPLE, () => split);
+	assert.equal(status, 0);
+	for (const row of summary.corpus) {
+		assert.equal(row.ms['feature-arena'].placedFirstTextMs, 0.05, row.grammar);
+		assert.equal(row.ms['base-arena'].nonAsciiLinkedTextAgainMs, 0.08, row.grammar);
+		assert.equal(row.pairs['feature-arena/base-arena'].placedFirstTextMs.ratio, 1, row.grammar);
+	}
+});
+
 for (const kind of ['corpus', 'built']) {
 	test(`a ${kind} result whose leaf texts differ from the identity tree's is named`, () => {
 		const held = (version, grammar, entry, key, _round) =>
