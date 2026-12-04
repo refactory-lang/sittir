@@ -17,6 +17,13 @@
 # Every worker runs under a cap of half the machine's memory (rss_cap.py): one
 # whose resident set passes it is killed, and the run stops naming the worker
 # and the size it reached. Each receipt records the worker's peak resident set.
+# With ROWS naming rows (summarize.py --rows takes the same names: corpus and
+# built rows by name, construction rows as construction:<row>), the corpus and
+# built-text workers run only for corpus or built rows and the Rust
+# construction timing worker only for construction rows; no long list,
+# retained-memory or held-tree worker runs, and the corpus worker skips the
+# renders and edits none of the named rows times (corpus-batch.mjs,
+# corpusPhasesOf).
 import datetime, json, os, sys
 from pathlib import Path
 from rss_cap import half_of_memory, run_capped
@@ -37,6 +44,9 @@ out.mkdir(parents=True, exist_ok=True)
 receipts = []
 start = datetime.datetime.now(datetime.timezone.utc).isoformat()
 CAP = half_of_memory()
+ROWS = os.environ.get('ROWS', '').split()
+CORPUS_TIMED = not ROWS or any(not row.startswith('construction:') for row in ROWS)
+CONSTRUCTION_TIMED = not ROWS or any(row.startswith('construction:') for row in ROWS)
 
 
 def now():
@@ -77,20 +87,20 @@ def worker(name, phase, index, grammar=None, mode=None):
 
 for index in range(5):
     order = orderOf(index)
-    for grammar in GRAMMARS:
+    for grammar in GRAMMARS if CORPUS_TIMED else []:
         for name in order:
             worker(name, 'corpus', index, grammar)
         for name in order:
             worker(name, 'built', index, grammar)
-    for name in order:
+    for name in order if CONSTRUCTION_TIMED else []:
         worker(name, 'timing', index)
-for index in range(5):
+for index in range(0 if ROWS else 5):
     for name in orderOf(index):
         worker(name, 'list', index)
-for index in range(3):
+for index in range(0 if ROWS else 3):
     for name in orderOf(index):
         worker(name, 'memory', index)
-for index in range(3):
+for index in range(0 if ROWS else 3):
     for mode in HELD_MODES:
         for grammar in GRAMMARS:
             for name in orderOf(index):

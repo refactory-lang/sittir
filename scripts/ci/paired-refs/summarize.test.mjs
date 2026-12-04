@@ -26,7 +26,7 @@ const NAMINGS = [
 
 const labelled = (kind, version, grammar) => ({ grammar, nodeStorage: version.endsWith('-arena') ? 'arena' : 'object' });
 
-function measured(dir, held, sampleOf, builtOf, labelOf, queriedOf, { trees, baseCodeEqualsMaster }) {
+function measured(dir, held, sampleOf, builtOf, labelOf, queriedOf, { trees, baseCodeEqualsMaster, rows }) {
 	const runs = join(dir, 'runs');
 	mkdirSync(runs, { recursive: true });
 	const json = (name, value) => writeFileSync(join(dir, name), JSON.stringify(value));
@@ -35,7 +35,7 @@ function measured(dir, held, sampleOf, builtOf, labelOf, queriedOf, { trees, bas
 		for (let round = 0; round < 5; round++) {
 			receipts.push({ version, load1: 1 });
 			for (const grammar of GRAMMARS) {
-				const byEntry = [0, 1, 2, 3].map((at) => ({
+				const byEntry = rows !== undefined ? [] : [0, 1, 2, 3].map((at) => ({
 					name: `${grammar} entry ${at}`,
 					rendered: held(version, grammar, at, 'render', round),
 					edits: Object.fromEntries(['body', 'items'].map((key) => [key, held(version, grammar, at, key, round)]))
@@ -83,7 +83,7 @@ function measured(dir, held, sampleOf, builtOf, labelOf, queriedOf, { trees, bas
 				releaseMs: 0,
 				renderSha256: held(version, 'long list', 49153, 'edited', round)
 			}));
-			json(`runs/timing-rust-${version}-${round}.json`, { buildProfile: 'release', samples, longList });
+			if (rows === undefined || rows.some((row) => row.startsWith('construction:'))) json(`runs/timing-rust-${version}-${round}.json`, { buildProfile: 'release', samples, longList });
 			const alone = Array.from({ length: 7 }, () => ({
 				items: 49153,
 				editMs: version.endsWith('-arena') ? 3 : 1,
@@ -91,9 +91,9 @@ function measured(dir, held, sampleOf, builtOf, labelOf, queriedOf, { trees, bas
 				releaseMs: 0,
 				renderSha256: held(version, 'long list', 49153, 'edited in its own process', round)
 			}));
-			json(`runs/list-rust-${version}-${round}.json`, { buildProfile: 'release', longList: alone });
+			if (rows === undefined) json(`runs/list-rust-${version}-${round}.json`, { buildProfile: 'release', longList: alone });
 		}
-		for (let round = 0; round < 3; round++) {
+		for (let round = 0; round < (rows === undefined ? 3 : 0); round++) {
 			json(`runs/memory-rust-${version}-${round}.json`, {
 				buildProfile: 'release',
 				samples: [{ delta: { heapUsed: 1, external: 1, arrayBuffers: 1, rss: 1 } }],
@@ -140,10 +140,12 @@ function summarize(held, identity, sampleOf = () => SAMPLE, builtOf = () => BUIL
 	try {
 		measured(dir, held, sampleOf, builtOf, labelOf, queriedOf, measuring);
 		const { GITHUB_STEP_SUMMARY: _, ...env } = process.env;
-		const run = spawnSync('python3', [SUMMARIZE, dir, EARLIER, '--identity', identity], { encoding: 'utf8', env });
+		const filter = measuring.rows === undefined ? [] : ['--rows', measuring.rows.join(' ')];
+		const run = spawnSync('python3', [SUMMARIZE, dir, EARLIER, '--identity', identity, ...filter], { encoding: 'utf8', env });
 		const written = join(dir, 'summary.json');
 		const summary = existsSync(written) ? JSON.parse(readFileSync(written, 'utf8')) : undefined;
-		return { status: run.status, stdout: run.stdout, stderr: run.stderr, summary };
+		const markdown = existsSync(join(dir, 'summary.md')) ? readFileSync(join(dir, 'summary.md'), 'utf8') : undefined;
+		return { status: run.status, stdout: run.stdout, stderr: run.stderr, summary, markdown };
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
@@ -350,6 +352,41 @@ test("every row the built worker times is a row of the summary, the leaf split's
 		assert.equal(row.ms['feature-arena'].placedFirstTextMs, 0.05, row.grammar);
 		assert.equal(row.ms['base-arena'].nonAsciiLinkedTextAgainMs, 0.08, row.grammar);
 		assert.equal(row.pairs['feature-arena/base-arena'].placedFirstTextMs.ratio, 1, row.grammar);
+	}
+});
+
+test('a run filtered to rows summarizes those rows alone and reads no worker the rows leave out', () => {
+	const rows = ['queryMs', 'textRereadMs', 'builtTextRereadMs', 'placedTextAgainMs', 'construction:buildMs', 'construction:editMs'];
+	const corpusRows = rows.filter((row) => !row.startsWith('construction:'));
+	const unrendered = { parseMs: 1, queryMs: 0.6, wholeReadMs: 1.5, textReadMs: 0.4, textRereadMs: 0.2, nonAsciiTextReadMs: 0.3, nonAsciiTextRereadMs: 0.1 };
+	const split = { ...BUILT_SAMPLE, placedTextAgainMs: 0.05 };
+	const { status, stderr, summary, markdown } = summarize(outputOf, 'feature', () => unrendered, () => split, labelled, () => 10, { trees: TREES, baseCodeEqualsMaster: false, rows });
+	assert.equal(status, 0, stderr);
+	assert.deepEqual(summary.rows, rows);
+	for (const row of summary.corpus) for (const version of VERSIONS) assert.deepEqual(Object.keys(row.ms[version]), corpusRows, `${row.grammar} ${version}`);
+	assert.equal(summary.construction.length, 8);
+	for (const row of summary.construction) for (const version of VERSIONS) assert.deepEqual(Object.keys(row.ms[version]), ['buildMs', 'editMs'], `${row.functionRoots} ${version}`);
+	assert.deepEqual([summary.longList, summary.longListAlone, summary.memory, summary.heldTrees], [null, null, {}, {}]);
+	const corpusTable = markdown.split('### Corpus')[1].split('###')[0];
+	const phases = corpusTable.split('\n').filter((line) => line.startsWith('| python |')).map((line) => line.split(' | ')[1]);
+	assert.deepEqual(phases, ['descendants query', 'leaf text read again', 'built text read again', 'placedTextAgain']);
+	const constructionTable = markdown.split('### Rust construction')[1].split('###')[0];
+	assert.deepEqual([...new Set(constructionTable.split('\n').filter((line) => line.startsWith('| 2000 |')).map((line) => line.split(' | ')[2]))], ['build', 'edit']);
+	assert.ok(!markdown.includes('### Rust parsed long list') && !markdown.includes('### Retained memory') && !markdown.includes('### Every corpus entry parsed'));
+});
+
+test('a run filtered to construction rows alone reads no corpus or built worker', () => {
+	const dir = mkdtempSync(join(tmpdir(), 'paired-refs-summary-'));
+	try {
+		measured(dir, outputOf, () => SAMPLE, () => BUILT_SAMPLE, labelled, () => 10, { trees: TREES, baseCodeEqualsMaster: false, rows: ['construction:buildMs'] });
+		for (const grammar of GRAMMARS) for (const version of VERSIONS) for (let round = 0; round < 5; round++) for (const kind of ['corpus', 'built']) rmSync(join(dir, `runs/${kind}-${grammar}-${version}-${round}.json`));
+		const { GITHUB_STEP_SUMMARY: _, ...env } = process.env;
+		const run = spawnSync('python3', [SUMMARIZE, dir, EARLIER, '--identity', 'feature', '--rows', 'construction:buildMs'], { encoding: 'utf8', env });
+		assert.equal(run.status, 0, run.stderr);
+		const summary = JSON.parse(readFileSync(join(dir, 'summary.json'), 'utf8'));
+		assert.deepEqual([summary.corpus, summary.construction.length, Object.keys(summary.construction[0].ms.feature)], [[], 8, ['buildMs']]);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
 	}
 });
 

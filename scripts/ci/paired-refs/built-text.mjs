@@ -25,8 +25,11 @@
 // is an accessor of a kind that returned a leaf, and only a leaf, over the
 // trees `classify` was given; the split never calls one before its timed
 // acquire, and finds a tree's leaf slots through the records' other accessors.
-// Each kind's loops are compiled on their own (`kindLoops`), so a loop's call
-// sites see that kind's leaves alone.
+// The kinds a read gave, parsed and linked leaves, are also each asked for a
+// query facet ($query), which resolves the leaf by its coordinate, as a
+// query's where step does for every item it visits. Each kind's loops are
+// compiled on their own (`kindLoops`), so a loop's call sites see that kind's
+// leaves alone.
 import { performance } from 'node:perf_hooks';
 import { REREADS, timedReads } from './corpus-batch.mjs';
 
@@ -43,7 +46,8 @@ const LOOPS = `return {
   acquire(pairs) { const leaves = new Array(pairs.length); for (let i = 0; i < pairs.length; i++) leaves[i] = pairs[i][0][pairs[i][1]](); return leaves; },
   build(builders, texts) { const leaves = new Array(texts.length); for (let i = 0; i < texts.length; i++) leaves[i] = builders[i](texts[i]); return leaves; },
   first(leaves) { let length = 0; for (let i = 0; i < leaves.length; i++) length += leaves[i].$text().length; return length; },
-  again(leaves, passes) { let length = 0; for (let pass = 0; pass < passes; pass++) for (let i = 0; i < leaves.length; i++) length += leaves[i].$text().length; return length; }
+  again(leaves, passes) { let length = 0; for (let pass = 0; pass < passes; pass++) for (let i = 0; i < leaves.length; i++) length += leaves[i].$text().length; return length; },
+  query(leaves) { let facets = 0; for (let i = 0; i < leaves.length; i++) if (leaves[i].$query() !== undefined) facets++; return facets; }
 };`;
 const kindLoops = () => new Function(LOOPS)();
 
@@ -228,8 +232,8 @@ export async function builtText(root, grammar, engine, nodeStorage) {
   }
 
   const loops = { literal: kindLoops(), placed: kindLoops(), parsed: kindLoops(), linked: kindLoops() };
-  /** One kind's three steps: `acquire` gets the values of the slots (an absent optional slot's is nothing), then the leaves' first text and REREADS more, each timed; the values, and the row with the leaf count and the text length read. */
-  function steps(loop, acquire) {
+  /** One kind's steps: `acquire` gets the values of the slots (an absent optional slot's is nothing), then the leaves' first text and REREADS more, and with `coordinates` a query facet of each, each timed; the values, and the row with the leaf count and the text length read. */
+  function steps(loop, acquire, coordinates = false) {
     let start = performance.now();
     const values = acquire();
     const acquireMs = performance.now() - start;
@@ -242,14 +246,19 @@ export async function builtText(root, grammar, engine, nodeStorage) {
     const again = loop.again(leaves, REREADS);
     const againMs = performance.now() - start;
     if (again !== REREADS * length) throw new Error('built text: a leaf read again gave other text');
-    return { values, leaves, row: { acquireMs, firstMs, againMs, count: leaves.length, length } };
+    if (!coordinates) return { values, leaves, row: { acquireMs, firstMs, againMs, count: leaves.length, length } };
+    start = performance.now();
+    const facets = loop.query(leaves);
+    const queryMs = performance.now() - start;
+    if (facets !== leaves.length) throw new Error('built text: a leaf a read gave answered no query facet');
+    return { values, leaves, row: { acquireMs, firstMs, againMs, queryMs, count: leaves.length, length } };
   }
 
   /** The leaf split over the read trees `roots`, whose leaf slots no read has called: their parsed leaves, the linked leaves of a same-value edit of each slot, then the placed leaves of their rebuilds and each one's text built again as a literal. */
   function leafSplit(roots) {
     if (parsedSlots === undefined) throw new Error('built text: the leaf split runs only after classify');
     const parsedPairs = leafPairs(roots, parsedSlots);
-    const parsed = steps(loops.parsed, () => loops.parsed.acquire(parsedPairs));
+    const parsed = steps(loops.parsed, () => loops.parsed.acquire(parsedPairs), true);
     const edits = [];
     parsedPairs.forEach(([node, accessor], at) => {
       const setter = node.$with?.[accessor];
@@ -261,7 +270,7 @@ export async function builtText(root, grammar, engine, nodeStorage) {
         // a slot whose same-value edit is refused gives no linked leaf
       }
     });
-    const linked = steps(loops.linked, () => loops.linked.acquire(edits));
+    const linked = steps(loops.linked, () => loops.linked.acquire(edits), true);
     release(edits.map(([edit]) => edit));
     const trees = roots.flatMap((node) => rebuilt(node, [])).map(({ built }) => built);
     const placed = steps(loops.placed, () => loops.placed.acquire(leafPairs(trees, builtSlots)));

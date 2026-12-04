@@ -1,4 +1,4 @@
-# Usage: python3 summarize.py <out-dir> <earlier-summary.json> [<bar>] [--identity <tree>]
+# Usage: python3 summarize.py <out-dir> <earlier-summary.json> [<bar>] [--identity <tree>] [--rows '<row> ...']
 # Reads <out-dir>/refs.json (resolve-refs.sh), the workers' results under
 # <out-dir>/runs, each tree's fingerprint (<out-dir>/before-<tree>.json) and
 # the build path every tree was built on (build-path.mjs place and check).
@@ -26,7 +26,12 @@
 # hold its round 0's hashes, so round 0's counts stand for every round.
 # Writes summary.json and summary.md into <out-dir>, appends the Markdown to
 # $GITHUB_STEP_SUMMARY when it is set, and exits 1 when any version holds
-# another value, naming its entries and keys.
+# another value, naming its entries and keys. With --rows naming rows (a
+# run whose ROWS named them, run.py): corpus and built rows by their names,
+# construction rows as construction:<row>, the summary holds those rows
+# alone, in the order the workers time them, reads the construction worker
+# only for construction rows and no long list, retained-memory or held-tree
+# worker, and does not compare renders and edits the corpus worker skipped.
 import argparse, json, os, random, statistics, sys
 from pathlib import Path
 
@@ -35,12 +40,14 @@ parser.add_argument('out')
 parser.add_argument('earlier')
 parser.add_argument('bar', nargs='?', type=float, default=1.10)
 parser.add_argument('--identity', default='base')
+parser.add_argument('--rows', default='')
 args = parser.parse_args()
 out = Path(args.out).resolve()
 runs = out / 'runs'
 earlier = json.loads(Path(args.earlier).read_text())
 BAR = args.bar
 IDENTITY = args.identity
+ROWS = args.rows.split()
 refs = json.loads((out / 'refs.json').read_text())
 median = statistics.median
 read = lambda name: json.loads((runs / name).read_text())
@@ -95,12 +102,19 @@ def phase(sample, ph):
     return sample[ph]
 
 
-BUILT_PHASES = [ph for ph in read(f'built-{GRAMMARS[0]}-{VERSIONS[0]}-0.json')['samples'][0] if ph.endswith('Ms')]
+CORPUS_TIMED = not ROWS or any(not ph.startswith('construction:') for ph in ROWS)
+BUILT_PHASES = [ph for ph in read(f'built-{GRAMMARS[0]}-{VERSIONS[0]}-0.json')['samples'][0] if ph.endswith('Ms')] if CORPUS_TIMED else []
 CORPUS_PHASES = ['pipelineMs', 'matchedPipelineMs', 'parseMs', 'renderMs', 'editMs', 'releaseMs', 'editReleaseMs', 'queryMs', 'wholeReadMs', 'textReadMs', 'textRereadMs', 'nonAsciiTextReadMs', 'nonAsciiTextRereadMs'] + BUILT_PHASES
 samplesOf = lambda x, ph: x['samplesMatched'] if ph == 'matchedPipelineMs' else x['samples']
 CONSTRUCTION_PHASES = ['pipelineMs', 'buildMs', 'renderMs', 'editMs', 'releaseMs', 'editReleaseMs']
 LONG_LIST_PHASES = ['editMs', 'renderMs', 'releaseMs', 'editReleaseMs']
 LONG_LIST_PAIRS = [(a, b) for a, b in dict.fromkeys(PAIRS + [(f'{t}-arena', t) for t in TREES] + [('feature-arena', 'master-arena')]) if a in VERSIONS and b in VERSIONS]
+CONSTRUCTION_ROW = 'construction:'
+if ROWS:
+    unknown = [ph for ph in ROWS if ph not in CORPUS_PHASES and ph.removeprefix(CONSTRUCTION_ROW) not in (CONSTRUCTION_PHASES if ph.startswith(CONSTRUCTION_ROW) else [])]
+    assert not unknown, f"--rows names no corpus, built or construction row: {', '.join(unknown)}"
+    CORPUS_PHASES = [ph for ph in CORPUS_PHASES if ph in ROWS]
+    CONSTRUCTION_PHASES = [ph for ph in CONSTRUCTION_PHASES if CONSTRUCTION_ROW + ph in ROWS]
 
 
 def entryHashes(g, x):
@@ -153,7 +167,7 @@ def workerResult(kind, g, v, r):
     return x
 
 
-for g in GRAMMARS:
+for g in GRAMMARS if CORPUS_TIMED else []:
     results = {v: [workerResult('corpus', g, v, r) for r in range(ROUNDS)] for v in VERSIONS}
     builtResults = {v: [workerResult('built', g, v, r) for r in range(ROUNDS)] for v in VERSIONS}
     signature = results[IDENTITY][0]['signature']
@@ -167,7 +181,7 @@ for g in GRAMMARS:
     corpus.append({'grammar': g, 'signature': signature, 'ms': {v: {ph: median(xs) for ph, xs in med[v].items()} for v in VERSIONS}, 'peakRssMB': peakRss, 'pairs': pairs(med)})
 construction = []
 NAMING = {(False, False, False): 'distinct name', (True, False, False): 'reused name', (False, True, False): 'many names', (False, False, True): 'commented'}
-for n in [2000, 8000]:
+for n in [] if ROWS and not CONSTRUCTION_PHASES else [2000, 8000]:
     for reuse, many, commented in NAMING:
         data = {}
         for v in VERSIONS:
@@ -200,11 +214,11 @@ def listOf(worker, edited):
             'pairs': {f'{a}/{b}': {ph: ratio(med[a][ph], med[b][ph]) for ph in LONG_LIST_PHASES if ph != 'releaseMs'} for a, b in LONG_LIST_PAIRS}}
 
 
-longList = listOf('timing', 'edited')
-longListAlone = listOf('list', 'edited in its own process')
-listItems = longList['items']
+longList = None if ROWS else listOf('timing', 'edited')
+longListAlone = None if ROWS else listOf('list', 'edited in its own process')
+listItems = None if ROWS else longList['items']
 memory = {}
-for v in VERSIONS:
+for v in [] if ROWS else VERSIONS:
     ds = [read(f'memory-rust-{v}-{r}.json') for r in range(3)]
     profiles.update(d['buildProfile'] for d in ds)
     memory[v] = {'medianDeltaHeapPlusExternalBytes': median(d['samples'][0]['delta']['heapUsed'] + d['samples'][0]['delta']['external'] for d in ds),
@@ -212,7 +226,7 @@ for v in VERSIONS:
                  'arenaMemory': [d.get('arenaMemory') for d in ds]}
 HELD_MODES = {'read': 'kept and fully read', 'unread': 'kept unread', 'dropped': 'read, then dropped without a release'}
 heldTrees = {}
-for mode in HELD_MODES:
+for mode in {} if ROWS else HELD_MODES:
     heldTrees[mode] = {}
     for g in GRAMMARS:
         heldTrees[mode][g] = {}
@@ -254,13 +268,13 @@ for t in TREES:
     assert trees[t]['commit'] == commitOf(t), f'{t}: measured {trees[t]["commit"]}, expected {commitOf(t)}'
 load = [r['load1'] for r in receipts]
 machine, runner = trees['feature']['machine'], trees['feature']['runner']
-over = [f"{row['grammar']} {a} ×{row['pairs'][f'{a}/{b}']['pipelineMs']['ratio']:.3f}" for row in corpus for a, b in AGAINST_BASE if row['pairs'][f'{a}/{b}']['pipelineMs']['ratio'] > BAR]
+over = [f"{row['grammar']} {a} ×{row['pairs'][f'{a}/{b}']['pipelineMs']['ratio']:.3f}" for row in corpus for a, b in AGAINST_BASE if row['pairs'][f'{a}/{b}']['pipelineMs']['ratio'] > BAR] if 'pipelineMs' in CORPUS_PHASES else []
 result = {'refs': refs, 'versions': {v: {'tree': treeOf(v), 'nodeStorage': storageOf(v)} for v in VERSIONS}, 'bar': BAR, 'overBar': over, 'identity': IDENTITY, 'mismatches': mismatches,
           'differFromBase': [{'grammar': key[0], 'entry': entryOf(key), 'key': key[3] or 'render and edit'} for key in fromBase], 'heldOnDifferencesFromBase': heldOnFromBase,
           'buildProfiles': sorted(profiles), 'processes': len(receipts), 'meanLoad1': statistics.mean(load), 'maxLoad1': max(load), 'machine': machine, 'runner': runner,
           'trees': {t: {'commit': x['commit'], 'workingTreeDiffSha256': x['workingTreeDiffSha256'], 'sections': {k: {'files': s['files'], 'sha256': s['sha256']} for k, s in x['sections'].items()}} for t, x in trees.items()},
           'buildPath': {'path': refs.get('buildPath'), 'trees': {t: json.loads((out / f'build-path-{t}.json').read_text()) for t in TREES}},
-          'corpus': corpus, 'construction': construction, 'longList': longList, 'longListAlone': longListAlone, 'memory': memory, 'heldTrees': heldTrees}
+          'corpus': corpus, 'construction': construction, 'longList': longList, 'longListAlone': longListAlone, 'memory': memory, 'heldTrees': heldTrees, **({'rows': ROWS} if ROWS else {})}
 (out / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
 
 old = {r['grammar']: r['timings'] for r in earlier['corpus']}
@@ -280,7 +294,8 @@ lines = [
     f"Runner: {runner['os']} {runner['arch']} image {runner['image']} {runner['imageVersion']}, {machine['cpu']}, {machine['cores']} cores, {machine['memory'] / 2**30:.1f} GiB{caches_line(machine)}.",
     f"{len(receipts)} fresh processes, no idle gate; load1 mean {statistics.mean(load):.2f}, max {max(load):.2f}.", '',
     'Each ratio is the median over five rounds of the ratio of process medians, with a bootstrap 95% range. Every edit result and built root is released after its timed edit; release is its own time (ms only, since a version without counted release releases nothing) and edit+release is what a caller pays under explicit release. The 10-29 column is feature/master in object storage from docs/reviews/2026-10-29-paired-backends.md (a local macOS run against master 7471447a2).', '',
-    f"Pipeline (parse + render) against {BASE} above ×{BAR:.2f}: {', '.join(over) if over else 'none'}.",
+    *([f"Rows: {', '.join(ROWS)}, and no others (--rows). No long list, retained-memory or held-tree worker ran{'' if construction else ', nor the construction worker'}, and the corpus worker skipped the renders and edits none of these rows times, so those are not compared.", ''] if ROWS else []),
+    f"Pipeline (parse + render) against {BASE} above ×{BAR:.2f}: {', '.join(over) if over else 'none'}." if 'pipelineMs' in CORPUS_PHASES else 'Pipeline (parse + render): not timed in this run.',
     f"Renders and edits that differ from the identity tree, {IDENTITY}: {'; '.join(mismatches) if mismatches else 'none'}.",
     *([f"Entries where {IDENTITY} differs from {BASE}: {len(fromBase)}" + (f" ({', '.join(f'{g} {sum(k[0] == g for k in fromBase)}' for g in GRAMMARS + ['construction', 'long list'] if any(k[0] == g for k in fromBase))})." if fromBase else '.')] if IDENTITY != BASE else []), '',
     '### Corpus', '',
@@ -295,31 +310,33 @@ for row in corpus:
 lines += ['', '### Peak RSS per corpus worker (MiB, median over rounds)', '', '| grammar | ' + ' | '.join(VERSIONS) + ' |', '|' + '---|' * (1 + len(VERSIONS))]
 for row in corpus:
     lines.append(f"| {row['grammar']} | " + ' | '.join(f"{row['peakRssMB'][v]:.0f}" for v in VERSIONS) + ' |')
-lines += ['', '### Rust construction (function items)', '',
-          f'| roots | naming | phase | 10-29 f/m | {heads} | {msHeads} |',
-          '|' + '---|' * (4 + len(PAIRS) + len(VERSIONS))]
-for row in construction:
-    o = {} if row['manyNames'] or row['commented'] else oldConstruction[(row['functionRoots'], row['reusedName'])]
-    for ph in CONSTRUCTION_PHASES:
-        lines.append(f"| {row['functionRoots']} | {NAMING[row['reusedName'], row['manyNames'], row['commented']]} | {NAMES.get(ph, ph[:-2])} | {earlierCell(o, ph)} | {ratios(ph, row)} | {ms(ph, row)} |")
-listHeads = ' | '.join(f'{a}/{b}' + (' (cross-storage)' if storageOf(a) != storageOf(b) else '') for a, b in LONG_LIST_PAIRS)
-for title, rows in [('after the construction batches, in their process', longList), ('alone in its own process', longListAlone)]:
-    lines += ['', f'### Rust parsed long list ({listItems} items, edited to hold them and one more, then rendered), {title}', '',
-              f'| phase | {listHeads} | {msHeads} |',
-              '|' + '---|' * (1 + len(LONG_LIST_PAIRS) + len(VERSIONS))]
-    for ph in LONG_LIST_PHASES:
-        listCells = ' | '.join(cell(f'{a}/{b}', ph, rows) for a, b in LONG_LIST_PAIRS)
-        listMs = ' | '.join(f"{rows['ms'][v][ph]:.3f}" for v in VERSIONS)
-        lines.append(f"| {NAMES.get(ph, ph[:-2])} | {listCells} | {listMs} |")
-lines += ['', '### Retained memory (32,000 function roots, forced GC)', '','| version | heap + external MiB | rss MiB | 10-29 heap + external MiB |', '|---|---|---|---|']
-for v in VERSIONS:
-    before = earlier['memory'].get(v)
-    lines.append(f"| {v} | {memory[v]['medianDeltaHeapPlusExternalBytes'] / 2**20:.3f} | {memory[v]['medianDeltaBytes']['rss'] / 2**20:.3f} | " + (f"{before['medianDeltaHeapPlusExternalBytes'] / 2**20:.3f}" if before else '-') + ' |')
-for mode, title in HELD_MODES.items():
-    lines += ['', f'### Every corpus entry parsed, {title} (forced GC; heap + external / rss MiB, median over rounds)', '', '| grammar | entries | ' + ' | '.join(VERSIONS) + ' |', '|' + '---|' * (2 + len(VERSIONS))]
-    for g in GRAMMARS:
-        row = heldTrees[mode][g]
-        lines.append(f"| {g} | {row[VERSIONS[0]]['entries']} | " + ' | '.join(f"{row[v]['medianDeltaHeapPlusExternalBytes'] / 2**20:.3f} / {row[v]['medianDeltaRssBytes'] / 2**20:.3f}" for v in VERSIONS) + ' |')
+if construction:
+    lines += ['', '### Rust construction (function items)', '',
+              f'| roots | naming | phase | 10-29 f/m | {heads} | {msHeads} |',
+              '|' + '---|' * (4 + len(PAIRS) + len(VERSIONS))]
+    for row in construction:
+        o = {} if row['manyNames'] or row['commented'] else oldConstruction[(row['functionRoots'], row['reusedName'])]
+        for ph in CONSTRUCTION_PHASES:
+            lines.append(f"| {row['functionRoots']} | {NAMING[row['reusedName'], row['manyNames'], row['commented']]} | {NAMES.get(ph, ph[:-2])} | {earlierCell(o, ph)} | {ratios(ph, row)} | {ms(ph, row)} |")
+if not ROWS:
+    listHeads = ' | '.join(f'{a}/{b}' + (' (cross-storage)' if storageOf(a) != storageOf(b) else '') for a, b in LONG_LIST_PAIRS)
+    for title, rows in [('after the construction batches, in their process', longList), ('alone in its own process', longListAlone)]:
+        lines += ['', f'### Rust parsed long list ({listItems} items, edited to hold them and one more, then rendered), {title}', '',
+                  f'| phase | {listHeads} | {msHeads} |',
+                  '|' + '---|' * (1 + len(LONG_LIST_PAIRS) + len(VERSIONS))]
+        for ph in LONG_LIST_PHASES:
+            listCells = ' | '.join(cell(f'{a}/{b}', ph, rows) for a, b in LONG_LIST_PAIRS)
+            listMs = ' | '.join(f"{rows['ms'][v][ph]:.3f}" for v in VERSIONS)
+            lines.append(f"| {NAMES.get(ph, ph[:-2])} | {listCells} | {listMs} |")
+    lines += ['', '### Retained memory (32,000 function roots, forced GC)', '','| version | heap + external MiB | rss MiB | 10-29 heap + external MiB |', '|---|---|---|---|']
+    for v in VERSIONS:
+        before = earlier['memory'].get(v)
+        lines.append(f"| {v} | {memory[v]['medianDeltaHeapPlusExternalBytes'] / 2**20:.3f} | {memory[v]['medianDeltaBytes']['rss'] / 2**20:.3f} | " + (f"{before['medianDeltaHeapPlusExternalBytes'] / 2**20:.3f}" if before else '-') + ' |')
+    for mode, title in HELD_MODES.items():
+        lines += ['', f'### Every corpus entry parsed, {title} (forced GC; heap + external / rss MiB, median over rounds)', '', '| grammar | entries | ' + ' | '.join(VERSIONS) + ' |', '|' + '---|' * (2 + len(VERSIONS))]
+        for g in GRAMMARS:
+            row = heldTrees[mode][g]
+            lines.append(f"| {g} | {row[VERSIONS[0]]['entries']} | " + ' | '.join(f"{row[v]['medianDeltaHeapPlusExternalBytes'] / 2**20:.3f} / {row[v]['medianDeltaRssBytes'] / 2**20:.3f}" for v in VERSIONS) + ' |')
 if fromBase:
     lines += ['', f'### Entries where {IDENTITY} differs from {BASE}', '', '| version | at ' + IDENTITY + f' | at {BASE} |', '|---|---|---|']
     for v in VERSIONS:

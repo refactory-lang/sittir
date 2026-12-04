@@ -19,7 +19,9 @@
 // phases are exported on their own, so a probe of one phase runs the code this
 // pass times. The edit phase pushes each edit's entry index and member key into
 // `labels` when it is given, in the same walk that decides which members it
-// edits.
+// edits. A batch given `{ renders: false }` or `{ edits: false }` skips that
+// phase and times no row of it (corpusPhasesOf: the phases a run filtered to
+// rows needs).
 import { createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
 
@@ -106,16 +108,23 @@ export function timedReads(leaves, slots = []) {
 // Every leaf's `$text` under `roots`, through `timedReads`.
 export const textPhase = (roots) => timedReads(leavesOf(roots));
 
-export function corpusBatch(engine, sources, nonAscii = []) {
+const RENDER_ROWS = ['pipelineMs', 'matchedPipelineMs', 'renderMs'];
+const EDIT_ROWS = ['editMs', 'releaseMs', 'editReleaseMs'];
+
+// The corpus phases a run filtered to `rows` needs: renders and edits only
+// when a row times them; every phase when no rows are named.
+export const corpusPhasesOf = (rows) => (rows.length === 0 ? { renders: true, edits: true } : { renders: rows.some((row) => RENDER_ROWS.includes(row)), edits: rows.some((row) => EDIT_ROWS.includes(row)) });
+
+export function corpusBatch(engine, sources, nonAscii = [], { renders: rendering = true, edits: editing = true } = {}) {
   let start = performance.now();
   const roots = parsePhase(engine, sources);
   const parseMs = performance.now() - start;
   start = performance.now();
-  const renders = renderPhase(engine, roots);
+  const renders = rendering ? renderPhase(engine, roots) : [];
   const renderMs = performance.now() - start;
   const editLabels = [];
   start = performance.now();
-  const changed = editPhase(roots, editLabels);
+  const changed = editing ? editPhase(roots, editLabels) : [];
   const editMs = performance.now() - start;
   const editedRenders = editRenders(engine, sources, changed, editLabels);
   start = performance.now();
@@ -131,7 +140,7 @@ export function corpusBatch(engine, sources, nonAscii = []) {
   const foreign = nonAscii.map((source) => engine.parse(source, { ...ADOPT, depth: Infinity }));
   const nonAsciiText = textPhase(foreign);
   for (const node of foreign) node[Symbol.dispose]?.();
-  const times = { parseMs, renderMs, editMs, releaseMs, queryMs, wholeReadMs, pipelineMs: parseMs + renderMs, textReadMs: text.readMs, textRereadMs: text.rereadMs, nonAsciiTextReadMs: nonAsciiText.readMs, nonAsciiTextRereadMs: nonAsciiText.rereadMs };
+  const times = { parseMs, ...(rendering && { renderMs }), ...(editing && { editMs, releaseMs }), queryMs, wholeReadMs, ...(rendering && { pipelineMs: parseMs + renderMs }), textReadMs: text.readMs, textRereadMs: text.rereadMs, nonAsciiTextReadMs: nonAsciiText.readMs, nonAsciiTextRereadMs: nonAsciiText.rereadMs };
   const texts = [...text.texts, ...nonAsciiText.texts];
   return { times, queried, roots, renders, editedRenders, editLabels, wholes, texts };
 }
@@ -153,13 +162,16 @@ export function builtBatch(engine, sources, nonAscii, built) {
 }
 
 const LEAF_KINDS = ['literal', 'placed', 'parsed', 'linked'];
-const LEAF_STEPS = [['acquireMs', 'AcquireMs'], ['firstMs', 'FirstTextMs'], ['againMs', 'TextAgainMs']];
+const LEAF_STEPS = [['acquireMs', 'AcquireMs'], ['firstMs', 'FirstTextMs'], ['againMs', 'TextAgainMs'], ['queryMs', 'QueryMs']];
+const COORDINATE_KINDS = ['parsed', 'linked'];
+const leafStepsOf = (kind) => LEAF_STEPS.filter(([field]) => field !== 'queryMs' || COORDINATE_KINDS.includes(kind));
 const leafRowName = (corpus, kind) => (corpus === '' ? kind : `${corpus}${kind[0].toUpperCase()}${kind.slice(1)}`);
 
 // The leaf split's rows (built-text.mjs, leafSplit): per kind of leaf, the
-// time to get the leaves, their first $text and REREADS more, over the corpus
-// and over the non-ASCII sources (nonAscii...).
-export const LEAF_SPLIT_PHASES = ['', 'nonAscii'].flatMap((corpus) => LEAF_KINDS.flatMap((kind) => LEAF_STEPS.map(([, step]) => `${leafRowName(corpus, kind)}${step}`)));
+// time to get the leaves, their first $text and REREADS more, and for the
+// kinds a read gave a query facet of each, over the corpus and over the
+// non-ASCII sources (nonAscii...).
+export const LEAF_SPLIT_PHASES = ['', 'nonAscii'].flatMap((corpus) => LEAF_KINDS.flatMap((kind) => leafStepsOf(kind).map(([, step]) => `${leafRowName(corpus, kind)}${step}`)));
 
 // The leaf split over whole reads of `sources` and of `nonAscii` made for it
 // alone and released before it returns: each row's time, and each kind's leaf
@@ -173,7 +185,7 @@ function leafSplitOf(engine, sources, nonAscii, built) {
     for (const node of roots) node[Symbol.dispose]?.();
     for (const kind of LEAF_KINDS) {
       const name = leafRowName(corpus, kind);
-      for (const [field, step] of LEAF_STEPS) times[`${name}${step}`] = rows[kind][field];
+      for (const [field, step] of leafStepsOf(kind)) times[`${name}${step}`] = rows[kind][field];
       counts[name] = [rows[kind].count, rows[kind].length];
     }
   }

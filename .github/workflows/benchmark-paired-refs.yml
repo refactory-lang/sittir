@@ -40,6 +40,11 @@ on:
         type: string
         required: false
         default: ''
+      rows:
+        description: The corpus and built-text rows to time and summarize, space-separated; only the corpus and built-text workers run (run.py ROWS, summarize.py --rows). Empty times every row
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -114,6 +119,7 @@ jobs:
         env:
           ARENA: ${{ inputs.arena }}
           BUILT_PROFILE: ${{ inputs.built-profile }}
+          ROWS: ${{ inputs.rows }}
         run: |
           versions=()
           for tree in $REF_TREES; do versions+=("$tree=$RUNNER_TEMP/trees/$tree"); done
@@ -134,7 +140,8 @@ jobs:
         shell: bash
         env:
           IDENTITY: ${{ inputs.identity }}
-        run: python3 scripts/ci/paired-refs/summarize.py "$RUNNER_TEMP/paired-refs" docs/reviews/2026-10-29-paired-backends/benchmarks/object-benchmark-summary.json --identity "$IDENTITY"
+          ROWS: ${{ inputs.rows }}
+        run: python3 scripts/ci/paired-refs/summarize.py "$RUNNER_TEMP/paired-refs" docs/reviews/2026-10-29-paired-backends/benchmarks/object-benchmark-summary.json --identity "$IDENTITY" --rows "$ROWS"
       - name: Upload raw samples, fingerprints and summary
         if: always()
         uses: actions/upload-artifact@v4

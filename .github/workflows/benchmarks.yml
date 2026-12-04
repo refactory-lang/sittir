@@ -68,6 +68,10 @@ on:
         description: paired-refs. Grammars, space-separated, whose built-text worker runs once more for every version under the CPU profiler, after every timed round; the profiles join the artifact under profiles/. Empty profiles none.
         type: string
         default: ''
+      rows:
+        description: paired-refs. The corpus and built-text rows to time and summarize, space-separated (for example queryMs textRereadMs placedTextAgainMs); only the corpus and built-text workers run, and the corpus worker skips renders and edits no named row times. Empty times every row.
+        type: string
+        default: ''
       runner:
         description: The runner label every benchmark job runs on.
         type: string
@@ -165,6 +169,7 @@ jobs:
       rustflags: ${{ inputs.rustflags }}
       identity: ${{ inputs.identity }}
       built-profile: ${{ inputs.built-profile }}
+      rows: ${{ inputs.rows }}
   oxc-reference:
     permissions:
       contents: write
