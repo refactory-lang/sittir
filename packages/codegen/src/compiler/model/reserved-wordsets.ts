@@ -2,11 +2,28 @@ import type { NodeMap } from '../types.ts';
 import { reservedWordsAdmittedIn } from '../../dsl/symbol-table.ts';
 import type { KindEnumEntry } from '../../emitters/kind-discriminant.ts';
 import { expandAndDedupeContentTypes, slotKindNames } from '../../emitters/shared.ts';
-import { storageNodeOf, aliasesByStorage, type AssembledNonterminal } from './node-map.ts';
+import { storageNodeOf, storageKindOfRef, aliasesByStorage, isNodeRef, AssembledSupertype, type AssembledNonterminal, type NodeOrTerminal } from './node-map.ts';
 
 export function wordLeafKinds(nodeMap: NodeMap): readonly string[] {
 	const word = nodeMap.word ? nodeMap.nodes.get(nodeMap.word) : undefined;
 	return word === undefined ? [] : [word.kind, ...(aliasesByStorage(nodeMap).get(word.kindId!) ?? []).map((alias) => alias.kind)];
+}
+
+function reachedRelaxedKeywords(values: readonly NodeOrTerminal[], nodeMap: NodeMap): ReadonlySet<string> {
+	const texts = new Set<string>();
+	const visited = new Set<string>();
+	function visit(value: NodeOrTerminal): void {
+		for (const text of value.relaxedKeywords ?? []) texts.add(text);
+		if (!isNodeRef(value)) return;
+		const kind = storageKindOfRef(value.node);
+		if (visited.has(kind)) return;
+		visited.add(kind);
+		const node = nodeMap.nodes.get(kind);
+		const storage = node === undefined ? undefined : storageNodeOf(node);
+		if (storage instanceof AssembledSupertype) storage.subtypes.forEach(visit);
+	}
+	values.forEach(visit);
+	return texts;
 }
 
 export function relaxedKeywordsOf(nodeMap: NodeMap): readonly string[] {
@@ -35,9 +52,13 @@ export function stampReservedWordsets(nodeMap: NodeMap, kindEntries: readonly Ki
 	const leafIds = [...holderIds].sort();
 	const relaxed = new Set(relaxedKeywordsOf(nodeMap));
 	nodeMap.wordLeafReserved = reservedWordsAdmittedIn(nodeMap.reserved, leafIds, kindEntries).filter((text) => !relaxed.has(text));
+	const leaf = new Set(nodeMap.wordLeafReserved);
 	for (const node of nodeMap.nodes.values()) {
 		for (const slot of storageNodeOf(node).slots) {
-			slot.checksReserved = holdsWord(slot, nodeMap) && [...slot.effectiveWordsets!].sort().join('\0') !== leafIds.join('\0');
+			if (!holdsWord(slot, nodeMap)) continue;
+			const admitted = reachedRelaxedKeywords(slot.values, nodeMap);
+			const words = reservedWordsAdmittedIn(nodeMap.reserved, slot.effectiveWordsets!, kindEntries).filter((text) => !admitted.has(text));
+			slot.reservedWords = words.every((text) => leaf.has(text)) ? undefined : words;
 		}
 	}
 }

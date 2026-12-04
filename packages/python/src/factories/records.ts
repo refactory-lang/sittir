@@ -42,6 +42,7 @@ import {
 	orDefault,
 	preferredFacet,
 	rejectKeywordText,
+	rejectReservedText,
 	strictBooleanStorage,
 	unaffixed,
 	engineArenaOf,
@@ -74,6 +75,7 @@ import {
 	_reservedWordList_buildIdentifier,
 	type _ReservedWord_buildIdentifier,
 	_reservedWords_buildIdentifier,
+	_reservedWordset_global,
 	_leafRe_buildImportPrefix,
 	_leafRe_buildTypeConversion,
 	_leafRe_buildIdentifier,
@@ -766,7 +768,12 @@ export function buildAliasedImport<
 export function buildAliasedImport(config: T.AliasedImport.Config): T.AliasedImport.Bound {
 	currentHandle()?.admit?.(TSKindId.AliasedImport, [config]);
 	const _name = config.name;
-	const _rename = config.rename;
+	const _rename = rejectReservedText(
+		config.rename,
+		'AliasedImport.rename',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'aliased_import', { name: _name, rename: _rename });
 	const arena = engineArenaOf(handle);
@@ -783,7 +790,12 @@ export function buildAliasedImport(config: T.AliasedImport.Config): T.AliasedImp
 function buildAliasedImport$patch(source: object, config: T.AliasedImport.Config): T.AliasedImport.Bound {
 	currentHandle()?.admit?.(TSKindId.AliasedImport, [config]);
 	const _name = config.name;
-	const _rename = config.rename;
+	const _rename = rejectReservedText(
+		config.rename,
+		'AliasedImport.rename',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'aliased_import', { name: _name, rename: _rename });
 	const arena = engineArenaOf(handle);
@@ -823,7 +835,12 @@ function buildAliasedImport$set(
 		}
 		case 'rename': {
 			const config = input;
-			const _rename = config.rename;
+			const _rename = rejectReservedText(
+				config.rename,
+				'AliasedImport.rename',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.AliasedImport as const,
@@ -2886,7 +2903,12 @@ export function buildFunctionDefinition<
 export function buildFunctionDefinition(config: T.FunctionDefinition.Config): T.FunctionDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionDefinition, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _name = config.name;
+	const _name = rejectReservedText(
+		config.name,
+		'FunctionDefinition.name',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -2946,7 +2968,12 @@ function buildFunctionDefinition$patch(
 ): T.FunctionDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionDefinition, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _name = config.name;
+	const _name = rejectReservedText(
+		config.name,
+		'FunctionDefinition.name',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -3036,7 +3063,12 @@ function buildFunctionDefinition$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = config.name;
+			const _name = rejectReservedText(
+				config.name,
+				'FunctionDefinition.name',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.FunctionDefinition as const,
@@ -3508,7 +3540,7 @@ export function buildGlobalStatement<A extends NonEmptyArray<Admit<T.Identifier>
 ): T.GlobalStatement.Bound;
 export function buildGlobalStatement(...children: NonEmptyArray<Admit<T.Identifier>>): T.GlobalStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.GlobalStatement, children);
-	const _names = children;
+	const _names = rejectReservedText(children, 'GlobalStatement.names', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'global_statement', { names: _names });
 	const arena = engineArenaOf(handle);
@@ -3526,7 +3558,7 @@ function buildGlobalStatement$patch(
 	...children: NonEmptyArray<Admit<T.Identifier>>
 ): T.GlobalStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.GlobalStatement, children);
-	const _names = children;
+	const _names = rejectReservedText(children, 'GlobalStatement.names', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'global_statement', { names: _names });
 	const arena = engineArenaOf(handle);
@@ -3554,7 +3586,7 @@ export function buildNonlocalStatement<A extends NonEmptyArray<Admit<T.Identifie
 ): T.NonlocalStatement.Bound;
 export function buildNonlocalStatement(...children: NonEmptyArray<Admit<T.Identifier>>): T.NonlocalStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.NonlocalStatement, children);
-	const _names = children;
+	const _names = rejectReservedText(children, 'NonlocalStatement.names', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'nonlocal_statement', { names: _names });
 	const arena = engineArenaOf(handle);
@@ -3572,7 +3604,7 @@ function buildNonlocalStatement$patch(
 	...children: NonEmptyArray<Admit<T.Identifier>>
 ): T.NonlocalStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.NonlocalStatement, children);
-	const _names = children;
+	const _names = rejectReservedText(children, 'NonlocalStatement.names', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'nonlocal_statement', { names: _names });
 	const arena = engineArenaOf(handle);
@@ -3601,7 +3633,7 @@ export function buildExecStatement<
 >(config: RefusingConfig<T.ExecStatement.Config, { code: CodeSlot; inClauses: InClausesSlot }>): T.ExecStatement.Bound;
 export function buildExecStatement(config: T.ExecStatement.Config): T.ExecStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ExecStatement, [config]);
-	const _code = config.code;
+	const _code = rejectReservedText(config.code, 'ExecStatement.code', TSKindId.Identifier, _reservedWordset_global);
 	const _in_clause = listStorage<NonNullable<T.ExecStatement['_in_clause']>>(config.inClauses ?? [], kindIdStorage);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'exec_statement', { code: _code, inClauses: _in_clause });
@@ -3618,7 +3650,7 @@ export function buildExecStatement(config: T.ExecStatement.Config): T.ExecStatem
 
 function buildExecStatement$patch(source: object, config: T.ExecStatement.Config): T.ExecStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ExecStatement, [config]);
-	const _code = config.code;
+	const _code = rejectReservedText(config.code, 'ExecStatement.code', TSKindId.Identifier, _reservedWordset_global);
 	const _in_clause = listStorage<NonNullable<T.ExecStatement['_in_clause']>>(config.inClauses ?? [], kindIdStorage);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'exec_statement', { code: _code, inClauses: _in_clause });
@@ -3647,7 +3679,7 @@ function buildExecStatement$set(
 	switch (slot) {
 		case 'code': {
 			const config = input;
-			const _code = config.code;
+			const _code = rejectReservedText(config.code, 'ExecStatement.code', TSKindId.Identifier, _reservedWordset_global);
 			return setSlot(
 				source,
 				TSKindId.ExecStatement as const,
@@ -3706,7 +3738,12 @@ export function buildTypeAliasStatement<
 ): T.TypeAliasStatement.Bound;
 export function buildTypeAliasStatement(config: T.TypeAliasStatement.Config): T.TypeAliasStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeAliasStatement, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(
+		config.name,
+		'TypeAliasStatement.name',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -3736,7 +3773,12 @@ function buildTypeAliasStatement$patch(
 	config: T.TypeAliasStatement.Config
 ): T.TypeAliasStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeAliasStatement, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(
+		config.name,
+		'TypeAliasStatement.name',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -3779,7 +3821,12 @@ function buildTypeAliasStatement$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = config.name;
+			const _name = rejectReservedText(
+				config.name,
+				'TypeAliasStatement.name',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.TypeAliasStatement as const,
@@ -3896,7 +3943,7 @@ export function buildClassDefinition<
 ): T.ClassDefinition.Bound;
 export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassDefinition, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'ClassDefinition.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -3930,7 +3977,7 @@ export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassD
 
 function buildClassDefinition$patch(source: object, config: T.ClassDefinition.Config): T.ClassDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassDefinition, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'ClassDefinition.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -3982,7 +4029,12 @@ function buildClassDefinition$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = config.name;
+			const _name = rejectReservedText(
+				config.name,
+				'ClassDefinition.name',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.ClassDefinition as const,
@@ -4664,7 +4716,7 @@ export function buildDottedName<
 export function buildDottedName(config: T.DottedName.Config): T.DottedName.Bound {
 	currentHandle()?.admit?.(TSKindId.DottedName, [config]);
 	const _qualifier = config.qualifier;
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'DottedName.name', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dotted_name', { qualifier: _qualifier, name: _name });
 	const arena = engineArenaOf(handle);
@@ -4681,7 +4733,7 @@ export function buildDottedName(config: T.DottedName.Config): T.DottedName.Bound
 function buildDottedName$patch(source: object, config: T.DottedName.Config): T.DottedName.Bound {
 	currentHandle()?.admit?.(TSKindId.DottedName, [config]);
 	const _qualifier = config.qualifier;
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'DottedName.name', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dotted_name', { qualifier: _qualifier, name: _name });
 	const arena = engineArenaOf(handle);
@@ -4721,7 +4773,7 @@ function buildDottedName$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = config.name;
+			const _name = rejectReservedText(config.name, 'DottedName.name', TSKindId.Identifier, _reservedWordset_global);
 			return setSlot(
 				source,
 				TSKindId.DottedName as const,
@@ -4926,7 +4978,12 @@ export function buildCaseAsPattern<
 export function buildCaseAsPattern(config: T.CaseAsPattern.Config): T.CaseAsPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.CaseAsPattern, [config]);
 	const _case_pattern = wrapHoisted(config.casePattern, (v: never) => buildCasePattern(v), TSKindId.CasePattern);
-	const _identifier = config.identifier;
+	const _identifier = rejectReservedText(
+		config.identifier,
+		'CaseAsPattern.identifier',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'case_as_pattern', { casePattern: _case_pattern, identifier: _identifier });
@@ -4944,7 +5001,12 @@ export function buildCaseAsPattern(config: T.CaseAsPattern.Config): T.CaseAsPatt
 function buildCaseAsPattern$patch(source: object, config: T.CaseAsPattern.Config): T.CaseAsPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.CaseAsPattern, [config]);
 	const _case_pattern = wrapHoisted(config.casePattern, (v: never) => buildCasePattern(v), TSKindId.CasePattern);
-	const _identifier = config.identifier;
+	const _identifier = rejectReservedText(
+		config.identifier,
+		'CaseAsPattern.identifier',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'case_as_pattern', { casePattern: _case_pattern, identifier: _identifier });
@@ -4985,7 +5047,12 @@ function buildCaseAsPattern$set(
 		}
 		case 'identifier': {
 			const config = input;
-			const _identifier = config.identifier;
+			const _identifier = rejectReservedText(
+				config.identifier,
+				'CaseAsPattern.identifier',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.CaseAsPattern as const,
@@ -5397,7 +5464,7 @@ export function buildKeywordPattern(
 	config: WidenSlots<T.KeywordPattern.Config, { pattern: Admit<T.SimplePattern> }>
 ): T.KeywordPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordPattern, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'KeywordPattern.name', TSKindId.Identifier, _reservedWordset_global);
 	const _pattern = admitSplicedEnvelope(
 		kindIdStorage<NonNullable<T.KeywordPattern['_pattern']>>(config.pattern),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
@@ -5421,7 +5488,7 @@ function buildKeywordPattern$patch(
 	config: WidenSlots<T.KeywordPattern.Config, { pattern: Admit<T.SimplePattern> }>
 ): T.KeywordPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordPattern, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'KeywordPattern.name', TSKindId.Identifier, _reservedWordset_global);
 	const _pattern = admitSplicedEnvelope(
 		kindIdStorage<NonNullable<T.KeywordPattern['_pattern']>>(config.pattern),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
@@ -5454,7 +5521,12 @@ function buildKeywordPattern$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = config.name;
+			const _name = rejectReservedText(
+				config.name,
+				'KeywordPattern.name',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.KeywordPattern as const,
@@ -6234,7 +6306,7 @@ export function buildDefaultParameter<
 ): T.DefaultParameter.Bound;
 export function buildDefaultParameter(config: T.DefaultParameter.Config): T.DefaultParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.DefaultParameter, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'DefaultParameter.name', TSKindId.Identifier, _reservedWordset_global);
 	const _default = kindIdStorage<NonNullable<T.DefaultParameter['_default']>>(config.default);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'default_parameter', { name: _name, default: _default });
@@ -6251,7 +6323,7 @@ export function buildDefaultParameter(config: T.DefaultParameter.Config): T.Defa
 
 function buildDefaultParameter$patch(source: object, config: T.DefaultParameter.Config): T.DefaultParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.DefaultParameter, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'DefaultParameter.name', TSKindId.Identifier, _reservedWordset_global);
 	const _default = kindIdStorage<NonNullable<T.DefaultParameter['_default']>>(config.default);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'default_parameter', { name: _name, default: _default });
@@ -6280,7 +6352,12 @@ function buildDefaultParameter$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = config.name;
+			const _name = rejectReservedText(
+				config.name,
+				'DefaultParameter.name',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.DefaultParameter as const,
@@ -6328,7 +6405,12 @@ export function buildTypedDefaultParameter<
 ): T.TypedDefaultParameter.Bound;
 export function buildTypedDefaultParameter(config: T.TypedDefaultParameter.Config): T.TypedDefaultParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypedDefaultParameter, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(
+		config.name,
+		'TypedDefaultParameter.name',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
 	const _default = kindIdStorage<NonNullable<T.TypedDefaultParameter['_default']>>(config.default);
 	const handle = currentHandle();
@@ -6351,7 +6433,12 @@ function buildTypedDefaultParameter$patch(
 	config: T.TypedDefaultParameter.Config
 ): T.TypedDefaultParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypedDefaultParameter, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(
+		config.name,
+		'TypedDefaultParameter.name',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
 	const _default = kindIdStorage<NonNullable<T.TypedDefaultParameter['_default']>>(config.default);
 	const handle = currentHandle();
@@ -6390,7 +6477,12 @@ function buildTypedDefaultParameter$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = config.name;
+			const _name = rejectReservedText(
+				config.name,
+				'TypedDefaultParameter.name',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.TypedDefaultParameter as const,
@@ -7696,7 +7788,12 @@ export function buildAttribute<
 export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 	currentHandle()?.admit?.(TSKindId.Attribute, [config]);
 	const _object = kindIdStorage<NonNullable<T.Attribute['_object']>>(config.object);
-	const _property = config.property;
+	const _property = rejectReservedText(
+		config.property,
+		'Attribute.property',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'attribute', { object: _object, property: _property });
 	const arena = engineArenaOf(handle);
@@ -7713,7 +7810,12 @@ export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 function buildAttribute$patch(source: object, config: T.Attribute.Config): T.Attribute.Bound {
 	currentHandle()?.admit?.(TSKindId.Attribute, [config]);
 	const _object = kindIdStorage<NonNullable<T.Attribute['_object']>>(config.object);
-	const _property = config.property;
+	const _property = rejectReservedText(
+		config.property,
+		'Attribute.property',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'attribute', { object: _object, property: _property });
 	const arena = engineArenaOf(handle);
@@ -7753,7 +7855,12 @@ function buildAttribute$set(
 		}
 		case 'property': {
 			const config = input;
-			const _property = config.property;
+			const _property = rejectReservedText(
+				config.property,
+				'Attribute.property',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.Attribute as const,
@@ -8103,7 +8210,7 @@ export function buildTypedParameter<
 >(config: RefusingConfig<T.TypedParameter.Config, { name: NameSlot; type: TypeSlot }>): T.TypedParameter.Bound;
 export function buildTypedParameter(config: T.TypedParameter.Config): T.TypedParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypedParameter, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'TypedParameter.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'typed_parameter', { name: _name, type: _type });
@@ -8120,7 +8227,7 @@ export function buildTypedParameter(config: T.TypedParameter.Config): T.TypedPar
 
 function buildTypedParameter$patch(source: object, config: T.TypedParameter.Config): T.TypedParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypedParameter, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'TypedParameter.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'typed_parameter', { name: _name, type: _type });
@@ -8149,7 +8256,12 @@ function buildTypedParameter$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = config.name;
+			const _name = rejectReservedText(
+				config.name,
+				'TypedParameter.name',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.TypedParameter as const,
@@ -8257,7 +8369,7 @@ export function buildSplatType<V extends Admit<T.Identifier | T.GenericType>>(
 	value: V & RefuseUndeclared<V>
 ): T.SplatType.Bound;
 export function buildSplatType(value: Admit<T.Identifier | T.GenericType>): T.SplatType.Bound {
-	const _type = value;
+	const _type = rejectReservedText(value, 'SplatType.type', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'splat_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -8271,7 +8383,7 @@ export function buildSplatType(value: Admit<T.Identifier | T.GenericType>): T.Sp
 }
 
 function buildSplatType$patch(source: object, value: Admit<T.Identifier | T.GenericType>): T.SplatType.Bound {
-	const _type = value;
+	const _type = rejectReservedText(value, 'SplatType.type', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'splat_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -8302,7 +8414,7 @@ export function buildGenericType<
 ): T.GenericType.Bound;
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'GenericType.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type_parameter = wrapHoisted(
 		config.typeParameter,
 		(v: readonly never[]) =>
@@ -8328,7 +8440,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 
 function buildGenericType$patch(source: object, config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'GenericType.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type_parameter = wrapHoisted(
 		config.typeParameter,
 		(v: readonly never[]) =>
@@ -8366,7 +8478,7 @@ function buildGenericType$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = config.name;
+			const _name = rejectReservedText(config.name, 'GenericType.name', TSKindId.Identifier, _reservedWordset_global);
 			return setSlot(
 				source,
 				TSKindId.GenericType as const,
@@ -8684,7 +8796,7 @@ export function buildMemberType<
 export function buildMemberType(config: T.MemberType.Config): T.MemberType.Bound {
 	currentHandle()?.admit?.(TSKindId.MemberType, [config]);
 	const _qualifier = wrapHoisted(config.qualifier, (v: never) => buildType(v), TSKindId.Type);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'MemberType.name', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'member_type', { qualifier: _qualifier, name: _name });
 	const arena = engineArenaOf(handle);
@@ -8701,7 +8813,7 @@ export function buildMemberType(config: T.MemberType.Config): T.MemberType.Bound
 function buildMemberType$patch(source: object, config: T.MemberType.Config): T.MemberType.Bound {
 	currentHandle()?.admit?.(TSKindId.MemberType, [config]);
 	const _qualifier = wrapHoisted(config.qualifier, (v: never) => buildType(v), TSKindId.Type);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'MemberType.name', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'member_type', { qualifier: _qualifier, name: _name });
 	const arena = engineArenaOf(handle);
@@ -8741,7 +8853,7 @@ function buildMemberType$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = config.name;
+			const _name = rejectReservedText(config.name, 'MemberType.name', TSKindId.Identifier, _reservedWordset_global);
 			return setSlot(
 				source,
 				TSKindId.MemberType as const,
@@ -16557,11 +16669,16 @@ export function buildSplatPatternList<V extends Admit<T.Identifier | TSKindId.Un
 	value: V & RefuseUndeclared<V>
 ): T.SplatPatternList.Bound;
 export function buildSplatPatternList(value: Admit<T.Identifier | TSKindId.Underscore>): T.SplatPatternList.Bound {
-	const _pattern = rejectKeywordText(
-		kindIdStorage<NonNullable<T.SplatPatternList['_pattern']>>(value),
+	const _pattern = rejectReservedText(
+		rejectKeywordText(
+			kindIdStorage<NonNullable<T.SplatPatternList['_pattern']>>(value),
+			'SplatPatternList.pattern',
+			TSKindId.Identifier,
+			['_']
+		),
 		'SplatPatternList.pattern',
 		TSKindId.Identifier,
-		['_']
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'splat_pattern_list', { pattern: _pattern });
@@ -16579,11 +16696,16 @@ function buildSplatPatternList$patch(
 	source: object,
 	value: Admit<T.Identifier | TSKindId.Underscore>
 ): T.SplatPatternList.Bound {
-	const _pattern = rejectKeywordText(
-		kindIdStorage<NonNullable<T.SplatPatternList['_pattern']>>(value),
+	const _pattern = rejectReservedText(
+		rejectKeywordText(
+			kindIdStorage<NonNullable<T.SplatPatternList['_pattern']>>(value),
+			'SplatPatternList.pattern',
+			TSKindId.Identifier,
+			['_']
+		),
 		'SplatPatternList.pattern',
 		TSKindId.Identifier,
-		['_']
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'splat_pattern_list', { pattern: _pattern });
@@ -16613,11 +16735,16 @@ export function buildSplatPatternDictionary<V extends Admit<T.Identifier | TSKin
 export function buildSplatPatternDictionary(
 	value: Admit<T.Identifier | TSKindId.Underscore>
 ): T.SplatPatternDictionary.Bound {
-	const _pattern = rejectKeywordText(
-		kindIdStorage<NonNullable<T.SplatPatternDictionary['_pattern']>>(value),
+	const _pattern = rejectReservedText(
+		rejectKeywordText(
+			kindIdStorage<NonNullable<T.SplatPatternDictionary['_pattern']>>(value),
+			'SplatPatternDictionary.pattern',
+			TSKindId.Identifier,
+			['_']
+		),
 		'SplatPatternDictionary.pattern',
 		TSKindId.Identifier,
-		['_']
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'splat_pattern_dictionary', { pattern: _pattern });
@@ -16635,11 +16762,16 @@ function buildSplatPatternDictionary$patch(
 	source: object,
 	value: Admit<T.Identifier | TSKindId.Underscore>
 ): T.SplatPatternDictionary.Bound {
-	const _pattern = rejectKeywordText(
-		kindIdStorage<NonNullable<T.SplatPatternDictionary['_pattern']>>(value),
+	const _pattern = rejectReservedText(
+		rejectKeywordText(
+			kindIdStorage<NonNullable<T.SplatPatternDictionary['_pattern']>>(value),
+			'SplatPatternDictionary.pattern',
+			TSKindId.Identifier,
+			['_']
+		),
 		'SplatPatternDictionary.pattern',
 		TSKindId.Identifier,
-		['_']
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'splat_pattern_dictionary', { pattern: _pattern });
@@ -17807,7 +17939,7 @@ export function buildTypeParamTypeVar<
 >(config: RefusingConfig<T.TypeParamTypeVar.Config, { name: NameSlot; bounds: BoundsSlot }>): T.TypeParamTypeVar.Bound;
 export function buildTypeParamTypeVar(config: T.TypeParamTypeVar.Config): T.TypeParamTypeVar.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamTypeVar, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'TypeParamTypeVar.name', TSKindId.Identifier, _reservedWordset_global);
 	const _bounds = wrapHoisted(config.bounds, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_param_type_var', { name: _name, bounds: _bounds });
@@ -17824,7 +17956,7 @@ export function buildTypeParamTypeVar(config: T.TypeParamTypeVar.Config): T.Type
 
 function buildTypeParamTypeVar$patch(source: object, config: T.TypeParamTypeVar.Config): T.TypeParamTypeVar.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamTypeVar, [config]);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'TypeParamTypeVar.name', TSKindId.Identifier, _reservedWordset_global);
 	const _bounds = wrapHoisted(config.bounds, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_param_type_var', { name: _name, bounds: _bounds });
@@ -17853,7 +17985,12 @@ function buildTypeParamTypeVar$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = config.name;
+			const _name = rejectReservedText(
+				config.name,
+				'TypeParamTypeVar.name',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.TypeParamTypeVar as const,
@@ -17910,7 +18047,7 @@ export function buildTypeParamTypeVarTuple<V extends Admit<T.Identifier>>(
 	value: V & RefuseUndeclared<V>
 ): T.TypeParamTypeVarTuple.Bound;
 export function buildTypeParamTypeVarTuple(value: Admit<T.Identifier>): T.TypeParamTypeVarTuple.Bound {
-	const _name = value;
+	const _name = rejectReservedText(value, 'TypeParamTypeVarTuple.name', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_param_type_var_tuple', { name: _name });
 	const arena = engineArenaOf(handle);
@@ -17924,7 +18061,7 @@ export function buildTypeParamTypeVarTuple(value: Admit<T.Identifier>): T.TypePa
 }
 
 function buildTypeParamTypeVarTuple$patch(source: object, value: Admit<T.Identifier>): T.TypeParamTypeVarTuple.Bound {
-	const _name = value;
+	const _name = rejectReservedText(value, 'TypeParamTypeVarTuple.name', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_param_type_var_tuple', { name: _name });
 	const arena = engineArenaOf(handle);
@@ -17951,7 +18088,7 @@ export function buildTypeParamParamSpec<V extends Admit<T.Identifier>>(
 	value: V & RefuseUndeclared<V>
 ): T.TypeParamParamSpec.Bound;
 export function buildTypeParamParamSpec(value: Admit<T.Identifier>): T.TypeParamParamSpec.Bound {
-	const _name = value;
+	const _name = rejectReservedText(value, 'TypeParamParamSpec.name', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_param_param_spec', { name: _name });
 	const arena = engineArenaOf(handle);
@@ -17965,7 +18102,7 @@ export function buildTypeParamParamSpec(value: Admit<T.Identifier>): T.TypeParam
 }
 
 function buildTypeParamParamSpec$patch(source: object, value: Admit<T.Identifier>): T.TypeParamParamSpec.Bound {
-	const _name = value;
+	const _name = rejectReservedText(value, 'TypeParamParamSpec.name', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_param_param_spec', { name: _name });
 	const arena = engineArenaOf(handle);
@@ -19280,7 +19417,7 @@ export function buildMethodDeclaration<
 export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.MethodDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodDeclaration, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'MethodDeclaration.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -19337,7 +19474,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 function buildMethodDeclaration$patch(source: object, config: T.MethodDeclaration.Config): T.MethodDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodDeclaration, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _name = config.name;
+	const _name = rejectReservedText(config.name, 'MethodDeclaration.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -19427,7 +19564,12 @@ function buildMethodDeclaration$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = config.name;
+			const _name = rejectReservedText(
+				config.name,
+				'MethodDeclaration.name',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.MethodDeclaration as const,

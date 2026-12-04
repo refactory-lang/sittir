@@ -79,8 +79,78 @@ import {
 	unaffixed
 } from '@sittir/common/utils';
 
-export const _reservedWords_buildIdentifier: ReadonlySet<string> = new Set<string>([]);
-export const _reservedWordset_properties: ReadonlySet<string> = new Set<string>([]);
+export const _reservedWordset_global: ReadonlySet<string> = new Set<string>([
+	'break',
+	'case',
+	'catch',
+	'class',
+	'const',
+	'continue',
+	'debugger',
+	'default',
+	'delete',
+	'do',
+	'else',
+	'export',
+	'extends',
+	'false',
+	'finally',
+	'for',
+	'function',
+	'if',
+	'import',
+	'in',
+	'instanceof',
+	'new',
+	'null',
+	'return',
+	'super',
+	'switch',
+	'this',
+	'throw',
+	'true',
+	'try',
+	'typeof',
+	'var',
+	'void',
+	'while',
+	'with'
+]);
+export const _reservedWordset_global_without_export_new: ReadonlySet<string> = new Set<string>([
+	'break',
+	'case',
+	'catch',
+	'class',
+	'const',
+	'continue',
+	'debugger',
+	'default',
+	'delete',
+	'do',
+	'else',
+	'extends',
+	'false',
+	'finally',
+	'for',
+	'function',
+	'if',
+	'import',
+	'in',
+	'instanceof',
+	'null',
+	'return',
+	'super',
+	'switch',
+	'this',
+	'throw',
+	'true',
+	'try',
+	'typeof',
+	'var',
+	'void',
+	'while',
+	'with'
+]);
 export const _leafRe_buildUnescapedDoubleStringFragment = /^(?:(?:[^"\\\r\n]+))$/u;
 export const _leafRe_buildUnescapedSingleStringFragment = /^(?:(?:[^'\\\r\n]+))$/u;
 export const _leafRe_buildRegexPattern =
@@ -261,7 +331,7 @@ export function buildNamespaceExport(
 		),
 		'NamespaceExport.moduleExportName',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'namespace_export', { moduleExportName: _module_export_name });
@@ -460,7 +530,7 @@ export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.Export
 		),
 		'ExportSpecifier.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _alias = rejectReservedText(
 		rejectKeywordText(
@@ -471,7 +541,7 @@ export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.Export
 		),
 		'ExportSpecifier.alias',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -688,7 +758,7 @@ export function buildNamespaceImport<V extends Admit<T.Identifier>>(
 	value: V & RefuseUndeclared<V>
 ): T.NamespaceImport.Bound;
 export function buildNamespaceImport(value: Admit<T.Identifier>): T.NamespaceImport.Bound {
-	const _name = rejectReservedText(value, 'NamespaceImport.name', TSKindId.Identifier, _reservedWords_buildIdentifier);
+	const _name = rejectReservedText(value, 'NamespaceImport.name', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'namespace_import', { name: _name });
 	const node = {
@@ -962,7 +1032,7 @@ export function buildExpressionStatement(
 		kindIdStorage<NonNullable<T.ExpressionStatement['_expression']>>(value),
 		'ExpressionStatement.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ExpressionStatement['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
@@ -1761,19 +1831,19 @@ export function buildForStatement(config: T.ForStatement.Config): T.ForStatement
 		kindIdStorage<NonNullable<T.ForStatement['_initializer']>>(config.initializer),
 		'ForStatement.initializer',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _condition = rejectReservedText(
 		kindIdStorage<NonNullable<T.ForStatement['_condition']>>(config.condition),
 		'ForStatement.condition',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _increment = rejectReservedText(
 		kindIdStorage<NonNullable<T.ForStatement['_increment']>>(config.increment),
 		'ForStatement.increment',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _body = kindIdStorage<NonNullable<T.ForStatement['_body']>>(config.body);
 	const handle = currentHandle();
@@ -2219,7 +2289,7 @@ export function buildBreakStatement(
 	value?: Admit<T.Identifier>,
 	options?: T.BreakStatement.Options
 ): T.BreakStatement.Bound {
-	const _label = rejectReservedText(value, 'BreakStatement.label', TSKindId.Identifier, _reservedWords_buildIdentifier);
+	const _label = rejectReservedText(value, 'BreakStatement.label', TSKindId.Identifier, _reservedWordset_global);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.BreakStatement['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
 		[';', TSKindId.Semi] as const
@@ -2285,12 +2355,7 @@ export function buildContinueStatement(
 	value?: Admit<T.Identifier>,
 	options?: T.ContinueStatement.Options
 ): T.ContinueStatement.Bound {
-	const _label = rejectReservedText(
-		value,
-		'ContinueStatement.label',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _label = rejectReservedText(value, 'ContinueStatement.label', TSKindId.Identifier, _reservedWordset_global);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ContinueStatement['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
 		[';', TSKindId.Semi] as const
@@ -2410,7 +2475,7 @@ export function buildReturnStatement(
 		kindIdStorage<NonNullable<T.ReturnStatement['_expression']>>(value),
 		'ReturnStatement.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ReturnStatement['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
@@ -2483,7 +2548,7 @@ export function buildThrowStatement(
 		kindIdStorage<NonNullable<T.ThrowStatement['_expression']>>(value),
 		'ThrowStatement.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ThrowStatement['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
@@ -2556,7 +2621,7 @@ export function buildLabeledStatement(config: T.LabeledStatement.Config): T.Labe
 		config.label,
 		'LabeledStatement.label',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _body = kindIdStorage<NonNullable<T.LabeledStatement['_body']>>(config.body);
 	const handle = currentHandle();
@@ -2661,7 +2726,7 @@ export function buildSwitchCase(config: T.SwitchCase.Config): T.SwitchCase.Bound
 		kindIdStorage<NonNullable<T.SwitchCase['_value']>>(config.value),
 		'SwitchCase.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _statements = listStorage<NonNullable<T.SwitchCase['_statements']>>(config.statements ?? [], kindIdStorage);
 	const handle = currentHandle();
@@ -2966,7 +3031,7 @@ export function buildYieldExpression(value?: Admit<T.YieldExpressionDelegate | T
 		kindIdStorage<NonNullable<T.YieldExpression['_expression']>>(value),
 		'YieldExpression.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'yield_expression', { expression: _expression });
@@ -3017,7 +3082,7 @@ export function buildObject(
 		admitHoles(children, 'Object.properties'),
 		'Object.properties',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object', { properties: _properties });
@@ -3068,7 +3133,7 @@ export function buildObjectPattern(
 		admitHoles(children, 'ObjectPattern.properties'),
 		'ObjectPattern.properties',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object_pattern', { properties: _properties });
@@ -3120,7 +3185,7 @@ export function buildAssignmentPattern(config: T.AssignmentPattern.Config): T.As
 		kindIdStorage<NonNullable<T.AssignmentPattern['_right']>>(config.right),
 		'AssignmentPattern.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'assignment_pattern', { left: _left, right: _right });
@@ -3184,13 +3249,13 @@ export function buildObjectAssignmentPattern(
 		config.left,
 		'ObjectAssignmentPattern.left',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _right = rejectReservedText(
 		kindIdStorage<NonNullable<T.ObjectAssignmentPattern['_right']>>(config.right),
 		'ObjectAssignmentPattern.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object_assignment_pattern', { left: _left, right: _right });
@@ -3254,7 +3319,7 @@ export function buildArray(...children: Admit<((T.Expression | T.SpreadElement) 
 		admitHoles(children, 'Array.elements'),
 		'Array.elements',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array', { elements: _elements });
@@ -3351,14 +3416,9 @@ export function buildNestedIdentifier(config: T.NestedIdentifier.Config): T.Nest
 		config.qualifier,
 		'NestedIdentifier.qualifier',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
-	const _name = rejectReservedText(
-		config.name,
-		'NestedIdentifier.name',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _name = rejectReservedText(config.name, 'NestedIdentifier.name', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'nested_identifier', { qualifier: _qualifier, name: _name });
 	const node = {
@@ -3434,7 +3494,7 @@ export function buildClass(config: Partial<T.Class.Config> = {}): T.Class.Bound 
 	const _decorator = listStorage<NonNullable<T.Class['_decorator']>>(
 		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
-	const _name = rejectReservedText(config.name, 'Class.name', TSKindId.Identifier, _reservedWords_buildIdentifier);
+	const _name = rejectReservedText(config.name, 'Class.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -3662,12 +3722,7 @@ export function buildClassDeclaration(
 	const _decorator = listStorage<NonNullable<T.ClassDeclaration['_decorator']>>(
 		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
-	const _name = rejectReservedText(
-		config.name,
-		'ClassDeclaration.name',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _name = rejectReservedText(config.name, 'ClassDeclaration.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -3957,7 +4012,7 @@ export function buildFunctionExpression(config: Partial<T.FunctionExpression.Con
 		config.name,
 		'FunctionExpression.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -4170,7 +4225,7 @@ export function buildFunctionDeclaration(
 		config.name,
 		'FunctionDeclaration.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -4392,12 +4447,7 @@ export function buildGeneratorFunction<
 export function buildGeneratorFunction(config: Partial<T.GeneratorFunction.Config> = {}): T.GeneratorFunction.Bound {
 	currentHandle()?.admit?.(TSKindId.GeneratorFunction, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _name = rejectReservedText(
-		config.name,
-		'GeneratorFunction.name',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _name = rejectReservedText(config.name, 'GeneratorFunction.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -4609,7 +4659,7 @@ export function buildGeneratorFunctionDeclaration(
 		config.name,
 		'GeneratorFunctionDeclaration.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -4824,7 +4874,7 @@ export function buildArrowFunction(config: T.ArrowFunction.Config): T.ArrowFunct
 		kindIdStorage<NonNullable<T.ArrowFunction['_body']>>(config.body),
 		'ArrowFunction.body',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'arrow_function', { async: _async, content: _content, body: _body });
@@ -4906,7 +4956,7 @@ export function buildNewExpression(config: T.NewExpression.Config): T.NewExpress
 		kindIdStorage<NonNullable<T.NewExpression['_function']>>(config.function),
 		'NewExpression.function',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
@@ -5019,7 +5069,7 @@ export function buildAwaitExpression(value: Admit<T.Expression>): T.AwaitExpress
 		kindIdStorage<NonNullable<T.AwaitExpression['_expression']>>(value),
 		'AwaitExpression.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'await_expression', { expression: _expression });
@@ -5078,18 +5128,13 @@ export function buildMemberExpression(
 		kindIdStorage<NonNullable<T.MemberExpression['_object']>>(config.object),
 		'MemberExpression.object',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _operator =
 		_pinned.operator === undefined
 			? (TSKindId.Dot as const)
 			: kindIdStorage<NonNullable<T.MemberExpression['_operator']>>(_pinned.operator);
-	const _property = rejectReservedText(
-		config.property,
-		'MemberExpression.property',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _property = config.property;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'member_expression', { object: _object, operator: _operator, property: _property });
@@ -5157,15 +5202,10 @@ export function buildMemberExpressionDot(config: T.MemberExpression.Dot.Config):
 		kindIdStorage<NonNullable<T.MemberExpression['_object']>>(config.object),
 		'MemberExpression.object',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _operator = TSKindId.Dot as const;
-	const _property = rejectReservedText(
-		config.property,
-		'MemberExpression.property',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _property = config.property;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'member_expression', { object: _object, operator: _operator, property: _property });
@@ -5235,15 +5275,10 @@ export function buildMemberExpressionOptional(
 		kindIdStorage<NonNullable<T.MemberExpression['_object']>>(config.object),
 		'MemberExpression.object',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _operator = TSKindId.OptionalChain as const;
-	const _property = rejectReservedText(
-		config.property,
-		'MemberExpression.property',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _property = config.property;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'member_expression', { object: _object, operator: _operator, property: _property });
@@ -5311,14 +5346,14 @@ export function buildSubscriptExpression(config: T.SubscriptExpression.Config): 
 		kindIdStorage<NonNullable<T.SubscriptExpression['_object']>>(config.object),
 		'SubscriptExpression.object',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _optional_chain = strictBooleanStorage(config.optionalChain);
 	const _index = rejectReservedText(
 		kindIdStorage<NonNullable<T.SubscriptExpression['_index']>>(config.index),
 		'SubscriptExpression.index',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -5414,7 +5449,7 @@ export function buildLhsExpression(
 		),
 		'LhsExpression.content',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, '_lhs_expression', { content: _content });
@@ -5479,7 +5514,7 @@ export function buildAssignmentExpression(config: T.AssignmentExpression.Config)
 		kindIdStorage<NonNullable<T.AssignmentExpression['_right']>>(config.right),
 		'AssignmentExpression.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'assignment_expression', { left: _left, right: _right });
@@ -5547,14 +5582,14 @@ export function buildAugmentedAssignmentExpression(
 		config.left,
 		'AugmentedAssignmentExpression.left',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _operator = kindIdStorage<NonNullable<T.AugmentedAssignmentExpression['_operator']>>(config.operator);
 	const _right = rejectReservedText(
 		kindIdStorage<NonNullable<T.AugmentedAssignmentExpression['_right']>>(config.right),
 		'AugmentedAssignmentExpression.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -5632,7 +5667,7 @@ export function buildSpreadElement(value: Admit<T.Expression>): T.SpreadElement.
 		kindIdStorage<NonNullable<T.SpreadElement['_expression']>>(value),
 		'SpreadElement.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'spread_element', { expression: _expression });
@@ -5687,19 +5722,19 @@ export function buildTernaryExpression(config: T.TernaryExpression.Config): T.Te
 		kindIdStorage<NonNullable<T.TernaryExpression['_condition']>>(config.condition),
 		'TernaryExpression.condition',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _consequence = rejectReservedText(
 		kindIdStorage<NonNullable<T.TernaryExpression['_consequence']>>(config.consequence),
 		'TernaryExpression.consequence',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _alternative = rejectReservedText(
 		kindIdStorage<NonNullable<T.TernaryExpression['_alternative']>>(config.alternative),
 		'TernaryExpression.alternative',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -5778,7 +5813,7 @@ export function buildUnaryExpression(config: T.UnaryExpression.Config): T.UnaryE
 		kindIdStorage<NonNullable<T.UnaryExpression['_argument']>>(config.argument),
 		'UnaryExpression.argument',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'unary_expression', { operator: _operator, argument: _argument });
@@ -5841,7 +5876,7 @@ export function buildSequenceExpression(...children: NonEmptyArray<Admit<T.Expre
 		children,
 		'SequenceExpression.expressions',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'sequence_expression', { expressions: _expression });
@@ -6039,7 +6074,7 @@ export function buildTemplateSubstitution(
 		kindIdStorage<NonNullable<T.TemplateSubstitution['_expression']>>(value),
 		'TemplateSubstitution.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'template_substitution', { expression: _expression });
@@ -6281,7 +6316,7 @@ export function buildArguments(...children: Admit<((T.Expression | T.SpreadEleme
 		admitHoles(children, 'Arguments.elements'),
 		'Arguments.elements',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'arguments', { elements: _elements });
@@ -6330,12 +6365,7 @@ export function buildDecorator(
 		T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 	>
 ): T.Decorator.Bound {
-	const _expression = rejectReservedText(
-		value,
-		'Decorator.expression',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _expression = rejectReservedText(value, 'Decorator.expression', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'decorator', { expression: _expression });
 	const node = {
@@ -6397,13 +6427,13 @@ export function buildDecoratorMemberExpression(
 		),
 		'DecoratorMemberExpression.object',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _property = rejectReservedText(
 		config.property,
 		'DecoratorMemberExpression.property',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -6476,7 +6506,7 @@ export function buildDecoratorCallExpression(
 		config.function,
 		'DecoratorCallExpression.function',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
@@ -6835,7 +6865,7 @@ export function buildRestPattern(
 		),
 		'RestPattern.lhsExpression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'rest_pattern', { lhsExpression: _lhs_expression });
@@ -6895,12 +6925,12 @@ export function buildPair<KeySlot extends T.Pair.Config['key'], ValueSlot extend
 ): T.Pair.Bound;
 export function buildPair(config: T.Pair.Config): T.Pair.Bound {
 	currentHandle()?.admit?.(TSKindId.Pair, [config]);
-	const _key = rejectReservedText(config.key, 'Pair.key', TSKindId.Identifier, _reservedWordset_properties);
+	const _key = config.key;
 	const _value = rejectReservedText(
 		kindIdStorage<NonNullable<T.Pair['_value']>>(config.value),
 		'Pair.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pair', { key: _key, value: _value });
@@ -6958,7 +6988,7 @@ export function buildPairPattern<
 >(config: RefusingConfig<T.PairPattern.Config, { key: KeySlot; value: ValueSlot }>): T.PairPattern.Bound;
 export function buildPairPattern(config: T.PairPattern.Config): T.PairPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.PairPattern, [config]);
-	const _key = rejectReservedText(config.key, 'PairPattern.key', TSKindId.Identifier, _reservedWordset_properties);
+	const _key = config.key;
 	const _value = config.value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pair_pattern', { key: _key, value: _value });
@@ -7018,7 +7048,7 @@ export function buildComputedPropertyName(value: Admit<T.Expression>): T.Compute
 		kindIdStorage<NonNullable<T.ComputedPropertyName['_expression']>>(value),
 		'ComputedPropertyName.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'computed_property_name', { expression: _expression });
@@ -7065,7 +7095,7 @@ export function buildNonNullExpression(value: Admit<T.Expression>): T.NonNullExp
 		kindIdStorage<NonNullable<T.NonNullExpression['_expression']>>(value),
 		'NonNullExpression.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'non_null_expression', { expression: _expression });
@@ -7122,12 +7152,7 @@ export function buildFunctionSignature(
 ): T.FunctionSignature.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionSignature, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _name = rejectReservedText(
-		config.name,
-		'FunctionSignature.name',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _name = rejectReservedText(config.name, 'FunctionSignature.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -7328,7 +7353,7 @@ export function buildDecoratorParenthesizedExpression(
 		value,
 		'DecoratorParenthesizedExpression.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'decorator_parenthesized_expression', { expression: _expression });
@@ -7385,7 +7410,7 @@ export function buildTypeAssertion(config: T.TypeAssertion.Config): T.TypeAssert
 		kindIdStorage<NonNullable<T.TypeAssertion['_expression']>>(config.expression),
 		'TypeAssertion.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -7475,13 +7500,13 @@ export function buildAsExpression(config: T.AsExpression.Config): T.AsExpression
 		kindIdStorage<NonNullable<T.AsExpression['_expression']>>(config.expression),
 		'AsExpression.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _type = rejectReservedText(
 		kindIdStorage<NonNullable<T.AsExpression['_type']>>(config.type),
 		'AsExpression.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'as_expression', { expression: _expression, type: _type });
@@ -7543,13 +7568,13 @@ export function buildSatisfiesExpression(config: T.SatisfiesExpression.Config): 
 		kindIdStorage<NonNullable<T.SatisfiesExpression['_expression']>>(config.expression),
 		'SatisfiesExpression.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _type = rejectReservedText(
 		kindIdStorage<NonNullable<T.SatisfiesExpression['_type']>>(config.type),
 		'SatisfiesExpression.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'satisfies_expression', { expression: _expression, type: _type });
@@ -7617,7 +7642,7 @@ export function buildInstantiationExpression(
 		kindIdStorage<NonNullable<T.InstantiationExpression['_function']>>(config.function),
 		'InstantiationExpression.function',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
@@ -7715,7 +7740,7 @@ export function buildImportRequireClause(config: T.ImportRequireClause.Config): 
 		config.name,
 		'ImportRequireClause.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _source = config.source;
 	const handle = currentHandle();
@@ -7825,7 +7850,7 @@ export function buildExtendsClauseSingle(config: T.ExtendsClauseSingle.Config): 
 		kindIdStorage<NonNullable<T.ExtendsClauseSingle['_value']>>(config.value),
 		'ExtendsClauseSingle.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
@@ -7920,12 +7945,7 @@ export function buildImplementsClause<A extends NonEmptyArray<Admit<T.Type>>>(
 ): T.ImplementsClause.Bound;
 export function buildImplementsClause(...children: NonEmptyArray<Admit<T.Type>>): T.ImplementsClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ImplementsClause, children);
-	const _type = rejectReservedText(
-		children,
-		'ImplementsClause.types',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _type = rejectReservedText(children, 'ImplementsClause.types', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'implements_clause', { types: _type });
 	const node = {
@@ -8038,7 +8058,7 @@ export function buildAbstractClassDeclaration(
 		config.name,
 		'AbstractClassDeclaration.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -8251,7 +8271,7 @@ export function buildModule<NameSlot extends T.Module.Config['name'], BodySlot e
 ): T.Module.Bound;
 export function buildModule(config: T.Module.Config): T.Module.Bound {
 	currentHandle()?.admit?.(TSKindId.Module, [config]);
-	const _name = rejectReservedText(config.name, 'Module.name', TSKindId.Identifier, _reservedWords_buildIdentifier);
+	const _name = rejectReservedText(config.name, 'Module.name', TSKindId.Identifier, _reservedWordset_global);
 	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'module', { name: _name, body: _body });
@@ -8307,12 +8327,7 @@ export function buildInternalModule<
 >(config: RefusingConfig<T.InternalModule.Config, { name: NameSlot; body: BodySlot }>): T.InternalModule.Bound;
 export function buildInternalModule(config: T.InternalModule.Config): T.InternalModule.Bound {
 	currentHandle()?.admit?.(TSKindId.InternalModule, [config]);
-	const _name = rejectReservedText(
-		config.name,
-		'InternalModule.name',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _name = rejectReservedText(config.name, 'InternalModule.name', TSKindId.Identifier, _reservedWordset_global);
 	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'internal_module', { name: _name, body: _body });
@@ -8371,18 +8386,8 @@ export function buildImportAlias<
 ): T.ImportAlias.Bound;
 export function buildImportAlias(config: T.ImportAlias.Config, options?: T.ImportAlias.Options): T.ImportAlias.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAlias, [config]);
-	const _name = rejectReservedText(
-		config.name,
-		'ImportAlias.name',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
-	const _value = rejectReservedText(
-		config.value,
-		'ImportAlias.value',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _name = rejectReservedText(config.name, 'ImportAlias.name', TSKindId.Identifier, _reservedWordset_global);
+	const _value = rejectReservedText(config.value, 'ImportAlias.value', TSKindId.Identifier, _reservedWordset_global);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAlias['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
 		[';', TSKindId.Semi] as const
@@ -8464,13 +8469,13 @@ export function buildNestedTypeIdentifier(config: T.NestedTypeIdentifier.Config)
 		config.qualifier,
 		'NestedTypeIdentifier.qualifier',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _name = rejectReservedText(
 		config.name,
 		'NestedTypeIdentifier.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'nested_type_identifier', { qualifier: _qualifier, name: _name });
@@ -8541,7 +8546,7 @@ export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config)
 		config.name,
 		'InterfaceDeclaration.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -8701,12 +8706,7 @@ export function buildExtendsTypeClause(
 	...children: NonEmptyArray<Admit<T.Identifier | T.NestedTypeIdentifier | T.GenericType>>
 ): T.ExtendsTypeClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ExtendsTypeClause, children);
-	const _type = rejectReservedText(
-		children,
-		'ExtendsTypeClause.types',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _type = rejectReservedText(children, 'ExtendsTypeClause.types', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'extends_type_clause', { types: _type });
 	const node = {
@@ -8751,12 +8751,7 @@ export function buildEnumDeclaration<
 export function buildEnumDeclaration(config: T.EnumDeclaration.Config): T.EnumDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumDeclaration, [config]);
 	const _const = strictBooleanStorage(config.const);
-	const _name = rejectReservedText(
-		config.name,
-		'EnumDeclaration.name',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _name = rejectReservedText(config.name, 'EnumDeclaration.name', TSKindId.Identifier, _reservedWordset_global);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -9000,17 +8995,12 @@ export function buildEnumAssignment<
 >(config: RefusingConfig<T.EnumAssignment.Config, { name: NameSlot; value: ValueSlot }>): T.EnumAssignment.Bound;
 export function buildEnumAssignment(config: T.EnumAssignment.Config): T.EnumAssignment.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumAssignment, [config]);
-	const _name = rejectReservedText(
-		config.name,
-		'EnumAssignment.name',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _name = config.name;
 	const _value = rejectReservedText(
 		kindIdStorage<NonNullable<T.EnumAssignment['_value']>>(config.value),
 		'EnumAssignment.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_assignment', { name: _name, value: _value });
@@ -9082,7 +9072,7 @@ export function buildTypeAliasDeclaration(
 		config.name,
 		'TypeAliasDeclaration.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -9098,7 +9088,7 @@ export function buildTypeAliasDeclaration(
 		kindIdStorage<NonNullable<T.TypeAliasDeclaration['_value']>>(config.value),
 		'TypeAliasDeclaration.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.TypeAliasDeclaration['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
@@ -9247,7 +9237,7 @@ export function buildRequiredParameter(config: T.RequiredParameter.Config): T.Re
 		kindIdStorage<NonNullable<T.RequiredParameter['_value']>>(config.value),
 		'RequiredParameter.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -9429,7 +9419,7 @@ export function buildOptionalParameter(config: T.OptionalParameter.Config): T.Op
 		kindIdStorage<NonNullable<T.OptionalParameter['_value']>>(config.value),
 		'OptionalParameter.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -9592,7 +9582,7 @@ export function buildOmittingTypeAnnotation(value: Admit<T.Type>): T.OmittingTyp
 		kindIdStorage<NonNullable<T.OmittingTypeAnnotation['_type']>>(value),
 		'OmittingTypeAnnotation.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'omitting_type_annotation', { type: _type });
@@ -9639,7 +9629,7 @@ export function buildAddingTypeAnnotation(value: Admit<T.Type>): T.AddingTypeAnn
 		kindIdStorage<NonNullable<T.AddingTypeAnnotation['_type']>>(value),
 		'AddingTypeAnnotation.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'adding_type_annotation', { type: _type });
@@ -9686,7 +9676,7 @@ export function buildOptingTypeAnnotation(value: Admit<T.Type>): T.OptingTypeAnn
 		kindIdStorage<NonNullable<T.OptingTypeAnnotation['_type']>>(value),
 		'OptingTypeAnnotation.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'opting_type_annotation', { type: _type });
@@ -9731,7 +9721,7 @@ export function buildTypeAnnotation(value: Admit<T.Type>): T.TypeAnnotation.Boun
 		kindIdStorage<NonNullable<T.TypeAnnotation['_type']>>(value),
 		'TypeAnnotation.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_annotation', { type: _type });
@@ -9788,7 +9778,7 @@ export function buildTypeQueryMemberExpressionInTypeAnnotation(
 		config.property,
 		'TypeQueryMemberExpressionInTypeAnnotation.property',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -9973,7 +9963,7 @@ export function buildAsserts(value: Admit<T.TypePredicate | T.Identifier | TSKin
 		]),
 		'Asserts.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'asserts', { value: _value });
@@ -10103,12 +10093,7 @@ export function buildTupleParameter<
 >(config: RefusingConfig<T.TupleParameter.Config, { name: NameSlot; type: TypeSlot }>): T.TupleParameter.Bound;
 export function buildTupleParameter(config: T.TupleParameter.Config): T.TupleParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleParameter, [config]);
-	const _name = rejectReservedText(
-		config.name,
-		'TupleParameter.name',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _name = rejectReservedText(config.name, 'TupleParameter.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_parameter', { name: _name, type: _type });
@@ -10185,7 +10170,7 @@ export function buildOptionalTupleParameter(config: T.OptionalTupleParameter.Con
 		config.name,
 		'OptionalTupleParameter.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const handle = currentHandle();
@@ -10261,7 +10246,7 @@ export function buildOptionalType(value: Admit<T.Type>): T.OptionalType.Bound {
 		kindIdStorage<NonNullable<T.OptionalType['_type']>>(value),
 		'OptionalType.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'optional_type', { type: _type });
@@ -10306,7 +10291,7 @@ export function buildRestType(value: Admit<T.Type>): T.RestType.Bound {
 		kindIdStorage<NonNullable<T.RestType['_type']>>(value),
 		'RestType.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'rest_type', { type: _type });
@@ -10376,7 +10361,7 @@ export function buildConstructorType(config: T.ConstructorType.Config): T.Constr
 		kindIdStorage<NonNullable<T.ConstructorType['_type']>>(config.type),
 		'ConstructorType.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -10530,7 +10515,7 @@ export function buildTemplateType(value: Admit<T.PrimaryType | T.InferType>): T.
 		kindIdStorage<NonNullable<T.TemplateType['_type']>>(value),
 		'TemplateType.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'template_type', { type: _type });
@@ -10620,12 +10605,12 @@ export function buildInferType<
 >(config: RefusingConfig<T.InferType.Config, { name: NameSlot; type: TypeSlot }>): T.InferType.Bound;
 export function buildInferType(config: T.InferType.Config): T.InferType.Bound {
 	currentHandle()?.admit?.(TSKindId.InferType, [config]);
-	const _name = rejectReservedText(config.name, 'InferType.name', TSKindId.Identifier, _reservedWords_buildIdentifier);
+	const _name = rejectReservedText(config.name, 'InferType.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type = rejectReservedText(
 		kindIdStorage<NonNullable<T.InferType['_type']>>(config.type),
 		'InferType.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'infer_type', { name: _name, type: _type });
@@ -10692,25 +10677,25 @@ export function buildConditionalType(config: T.ConditionalType.Config): T.Condit
 		kindIdStorage<NonNullable<T.ConditionalType['_left']>>(config.left),
 		'ConditionalType.left',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _right = rejectReservedText(
 		kindIdStorage<NonNullable<T.ConditionalType['_right']>>(config.right),
 		'ConditionalType.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _consequence = rejectReservedText(
 		kindIdStorage<NonNullable<T.ConditionalType['_consequence']>>(config.consequence),
 		'ConditionalType.consequence',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _alternative = rejectReservedText(
 		kindIdStorage<NonNullable<T.ConditionalType['_alternative']>>(config.alternative),
 		'ConditionalType.alternative',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -10798,12 +10783,7 @@ export function buildGenericType<
 ): T.GenericType.Bound;
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = rejectReservedText(
-		config.name,
-		'GenericType.name',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _name = rejectReservedText(config.name, 'GenericType.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -10902,13 +10882,13 @@ export function buildTypePredicate(config: T.TypePredicate.Config): T.TypePredic
 		),
 		'TypePredicate.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type = rejectReservedText(
 		kindIdStorage<NonNullable<T.TypePredicate['_type']>>(config.type),
 		'TypePredicate.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_predicate', { name: _name, type: _type });
@@ -11055,14 +11035,14 @@ export function buildTypeQueryMemberExpression(
 		),
 		'TypeQueryMemberExpression.object',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _operator = kindIdStorage<NonNullable<T.TypeQueryMemberExpression['_operator']>>(config.operator);
 	const _property = rejectReservedText(
 		config.property,
 		'TypeQueryMemberExpression.property',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -11150,7 +11130,7 @@ export function buildTypeQuerySubscriptExpression(
 		),
 		'TypeQuerySubscriptExpression.object',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _optional_chain = strictBooleanStorage(config.optionalChain);
 	const _index = kindIdStorage<NonNullable<T.TypeQuerySubscriptExpression['_index']>>(config.index);
@@ -11342,7 +11322,7 @@ export function buildTypeQueryInstantiationExpression(
 		),
 		'TypeQueryInstantiationExpression.function',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
@@ -11460,7 +11440,7 @@ export function buildTypeQuery(
 		),
 		'TypeQuery.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_query', { expression: _expression });
@@ -11519,7 +11499,7 @@ export function buildIndexTypeQuery(value: Admit<T.PrimaryType>): T.IndexTypeQue
 		kindIdStorage<NonNullable<T.IndexTypeQuery['_type']>>(value),
 		'IndexTypeQuery.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'index_type_query', { type: _type });
@@ -11568,13 +11548,13 @@ export function buildLookupType(config: T.LookupType.Config): T.LookupType.Bound
 		kindIdStorage<NonNullable<T.LookupType['_type']>>(config.type),
 		'LookupType.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _index_type = rejectReservedText(
 		kindIdStorage<NonNullable<T.LookupType['_index_type']>>(config.indexType),
 		'LookupType.indexType',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lookup_type', { type: _type, indexType: _index_type });
@@ -11633,23 +11613,18 @@ export function buildMappedTypeClause<
 ): T.MappedTypeClause.Bound;
 export function buildMappedTypeClause(config: T.MappedTypeClause.Config): T.MappedTypeClause.Bound {
 	currentHandle()?.admit?.(TSKindId.MappedTypeClause, [config]);
-	const _name = rejectReservedText(
-		config.name,
-		'MappedTypeClause.name',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _name = rejectReservedText(config.name, 'MappedTypeClause.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type = rejectReservedText(
 		kindIdStorage<NonNullable<T.MappedTypeClause['_type']>>(config.type),
 		'MappedTypeClause.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _alias = rejectReservedText(
 		kindIdStorage<NonNullable<T.MappedTypeClause['_alias']>>(config.alias),
 		'MappedTypeClause.alias',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'mapped_type_clause', { name: _name, type: _type, alias: _alias });
@@ -11796,7 +11771,7 @@ export function buildFlowMaybeType(value: Admit<T.PrimaryType>): T.FlowMaybeType
 		kindIdStorage<NonNullable<T.FlowMaybeType['_type']>>(value),
 		'FlowMaybeType.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'flow_maybe_type', { type: _type });
@@ -11843,7 +11818,7 @@ export function buildParenthesizedType(value: Admit<T.Type>): T.ParenthesizedTyp
 		kindIdStorage<NonNullable<T.ParenthesizedType['_type']>>(value),
 		'ParenthesizedType.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parenthesized_type', { type: _type });
@@ -12447,12 +12422,7 @@ export function buildPropertySignature(config: T.PropertySignature.Config): T.Pr
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
 	const _readonly = strictBooleanStorage(config.readonly);
-	const _name = rejectReservedText(
-		config.name,
-		'PropertySignature.name',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _name = config.name;
 	const _optional = strictBooleanStorage(config.optional);
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const handle = currentHandle();
@@ -12733,12 +12703,7 @@ export function buildTypeParameter<
 export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameter, [config]);
 	const _const = strictBooleanStorage(config.const);
-	const _name = rejectReservedText(
-		config.name,
-		'TypeParameter.name',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _name = rejectReservedText(config.name, 'TypeParameter.name', TSKindId.Identifier, _reservedWordset_global);
 	const _constraint = config.constraint;
 	const _default = wrapHoisted(config.default, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
 	const handle = currentHandle();
@@ -12835,7 +12800,7 @@ export function buildDefaultType(value: Admit<T.Type>): T.DefaultType.Bound {
 		kindIdStorage<NonNullable<T.DefaultType['_type']>>(value),
 		'DefaultType.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'default_type', { type: _type });
@@ -12887,7 +12852,7 @@ export function buildConstraint(value: Admit<T.Type>, options?: T.Constraint.Opt
 		kindIdStorage<NonNullable<T.Constraint['_type']>>(value),
 		'Constraint.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'constraint', { operator: _operator, type: _type });
@@ -13132,7 +13097,7 @@ export function buildArrayType(value: Admit<T.PrimaryType>): T.ArrayType.Bound {
 		kindIdStorage<NonNullable<T.ArrayType['_type']>>(value),
 		'ArrayType.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_type', { type: _type });
@@ -13316,7 +13281,7 @@ export function buildReadonlyType(value: Admit<T.Type>): T.ReadonlyType.Bound {
 		kindIdStorage<NonNullable<T.ReadonlyType['_type']>>(value),
 		'ReadonlyType.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'readonly_type', { type: _type });
@@ -13365,13 +13330,13 @@ export function buildUnionType(config: T.UnionType.Config): T.UnionType.Bound {
 		kindIdStorage<NonNullable<T.UnionType['_left']>>(config.left),
 		'UnionType.left',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _right = rejectReservedText(
 		kindIdStorage<NonNullable<T.UnionType['_right']>>(config.right),
 		'UnionType.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'union_type', { left: _left, right: _right });
@@ -13431,13 +13396,13 @@ export function buildIntersectionType(config: T.IntersectionType.Config): T.Inte
 		kindIdStorage<NonNullable<T.IntersectionType['_left']>>(config.left),
 		'IntersectionType.left',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _right = rejectReservedText(
 		kindIdStorage<NonNullable<T.IntersectionType['_right']>>(config.right),
 		'IntersectionType.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'intersection_type', { left: _left, right: _right });
@@ -13517,7 +13482,7 @@ export function buildFunctionType(config: T.FunctionType.Config): T.FunctionType
 		kindIdStorage<NonNullable<T.FunctionType['_return_type']>>(config.returnType),
 		'FunctionType.returnType',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -14038,7 +14003,7 @@ export function buildEnumBodyElementName<
 export function buildEnumBodyElementName(
 	value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>
 ): T.EnumBodyElementName.Bound {
-	const _name = rejectReservedText(value, 'EnumBodyElementName.name', TSKindId.Identifier, _reservedWordset_properties);
+	const _name = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_body_element_name', { name: _name });
 	const node = {
@@ -14626,7 +14591,7 @@ export function buildCatchClauseGroup(config: T.CatchClauseGroup.Config): T.Catc
 		config.parameter,
 		'CatchClauseGroup.parameter',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const handle = currentHandle();
@@ -14845,13 +14810,13 @@ export function buildAmbientDeclarationModule(
 		config.name,
 		'AmbientDeclarationModule.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type = rejectReservedText(
 		kindIdStorage<NonNullable<T.AmbientDeclarationModule['_type']>>(config.type),
 		'AmbientDeclarationModule.type',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.AmbientDeclarationModule['_terminator']>>(
 		blankArmStored(options?.terminator),
@@ -16228,13 +16193,13 @@ export function buildBinaryExpressionIn(config: T.BinaryExpressionIn.Config): T.
 		kindIdStorage<NonNullable<T.BinaryExpressionIn['_left']>>(config.left),
 		'BinaryExpressionIn.left',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _right = rejectReservedText(
 		kindIdStorage<NonNullable<T.BinaryExpressionIn['_right']>>(config.right),
 		'BinaryExpressionIn.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'binary_expression_in', { left: _left, right: _right });
@@ -16298,14 +16263,14 @@ export function buildBinaryExpressionDefault(
 		kindIdStorage<NonNullable<T.BinaryExpressionDefault['_left']>>(config.left),
 		'BinaryExpressionDefault.left',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _operator = kindIdStorage<NonNullable<T.BinaryExpressionDefault['_operator']>>(config.operator);
 	const _right = rejectReservedText(
 		kindIdStorage<NonNullable<T.BinaryExpressionDefault['_right']>>(config.right),
 		'BinaryExpressionDefault.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -16648,13 +16613,13 @@ export function buildIndexSignatureColon(config: T.IndexSignatureColon.Config): 
 		config.name,
 		'IndexSignatureColon.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _index_type = rejectReservedText(
 		kindIdStorage<NonNullable<T.IndexSignatureColon['_index_type']>>(config.indexType),
 		'IndexSignatureColon.indexType',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type = config.type;
 	const handle = currentHandle();
@@ -16950,7 +16915,7 @@ export function buildYieldExpressionDelegate(value: Admit<T.Expression>): T.Yiel
 		kindIdStorage<NonNullable<T.YieldExpressionDelegate['_expression']>>(value),
 		'YieldExpressionDelegate.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'yield_expression_delegate', { expression: _expression });
@@ -17001,7 +16966,7 @@ export function buildImportSpecifierName(config: T.ImportSpecifierName.Config): 
 		config.name,
 		'ImportSpecifierName.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_specifier_name', { typeKeyword: _type_keyword, name: _name });
@@ -17071,13 +17036,13 @@ export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.Im
 		),
 		'ImportSpecifierAs.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _alias = rejectReservedText(
 		config.alias,
 		'ImportSpecifierAs.alias',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -17156,7 +17121,7 @@ export function buildParenthesizedExpressionTyped(
 		kindIdStorage<NonNullable<T.ParenthesizedExpressionTyped['_expression']>>(config.expression),
 		'ParenthesizedExpressionTyped.expression',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const handle = currentHandle();
@@ -17344,7 +17309,7 @@ export function buildExportStatementEqualsExport(
 		kindIdStorage<NonNullable<T.ExportStatementEqualsExport['_value']>>(value),
 		'ExportStatementEqualsExport.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementEqualsExport['_terminator']>>(
 		options?.terminator,
@@ -17417,7 +17382,7 @@ export function buildExportStatementNamespaceExport(
 		value,
 		'ExportStatementNamespaceExport.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementNamespaceExport['_terminator']>>(
 		options?.terminator,
@@ -17494,7 +17459,7 @@ export function buildCallExpressionCall(config: T.CallExpressionCall.Config): T.
 		kindIdStorage<NonNullable<T.CallExpressionCall['_function']>>(config.function),
 		'CallExpressionCall.function',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
@@ -17642,7 +17607,7 @@ export function buildCallExpressionTemplateCall(
 		kindIdStorage<NonNullable<T.CallExpressionTemplateCall['_function']>>(config.function),
 		'CallExpressionTemplateCall.function',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _arguments = orDefault(
 		wrapHoisted(
@@ -17743,7 +17708,7 @@ export function buildCallExpressionMember(config: T.CallExpressionMember.Config)
 		kindIdStorage<NonNullable<T.CallExpressionMember['_function']>>(config.function),
 		'CallExpressionMember.function',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
@@ -17978,7 +17943,7 @@ export function buildUpdateExpressionPostfix(
 		kindIdStorage<NonNullable<T.UpdateExpressionPostfix['_argument']>>(config.argument),
 		'UpdateExpressionPostfix.argument',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _operator = kindIdStorage<NonNullable<T.UpdateExpressionPostfix['_operator']>>(config.operator);
 	const handle = currentHandle();
@@ -18044,7 +18009,7 @@ export function buildUpdateExpressionPrefix(config: T.UpdateExpressionPrefix.Con
 		kindIdStorage<NonNullable<T.UpdateExpressionPrefix['_argument']>>(config.argument),
 		'UpdateExpressionPrefix.argument',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -18107,7 +18072,7 @@ export function buildArrowFunctionParameter(value: Admit<T.Identifier>): T.Arrow
 		value,
 		'ArrowFunctionParameter.parameter',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'arrow_function_parameter', { parameter: _parameter });
@@ -18284,7 +18249,7 @@ export function buildImportClauseDefaultImport(
 		config.identifier,
 		'ImportClauseDefaultImport.identifier',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _import_clause_group = wrapHoisted(
 		config.importClauseGroup,
@@ -18864,7 +18829,7 @@ export function buildExportStatementDefaultDeclarationDefaultKwValue(
 		kindIdStorage<NonNullable<T.ExportStatementDefaultDeclarationDefaultKwValue['_value']>>(value),
 		'ExportStatementDefaultDeclarationDefaultKwValue.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _automatic_semicolon = coerceKindEnumStorage<
 		NonNullable<T.ExportStatementDefaultDeclarationDefaultKwValue['_automatic_semicolon']>
@@ -18958,14 +18923,14 @@ export function buildVariableDeclaratorPlain(
 		config.name,
 		'VariableDeclaratorPlain.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const _value = rejectReservedText(
 		kindIdStorage<NonNullable<T.VariableDeclaratorPlain['_value']>>(config.value),
 		'VariableDeclaratorPlain.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -19059,7 +19024,7 @@ export function buildVariableDeclaratorDefinite(
 		config.name,
 		'VariableDeclaratorDefinite.name',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const handle = currentHandle();
@@ -19145,7 +19110,7 @@ export function buildForHeaderLhs(config: T.ForHeaderLhs.Config): T.ForHeaderLhs
 		kindIdStorage<NonNullable<T.ForHeaderLhs['_right']>>(config.right),
 		'ForHeaderLhs.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -19219,24 +19184,19 @@ export function buildForHeaderVarKind<
 ): T.ForHeaderVarKind.Bound;
 export function buildForHeaderVarKind(config: T.ForHeaderVarKind.Config): T.ForHeaderVarKind.Bound {
 	currentHandle()?.admit?.(TSKindId.ForHeaderVarKind, [config]);
-	const _left = rejectReservedText(
-		config.left,
-		'ForHeaderVarKind.left',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
+	const _left = rejectReservedText(config.left, 'ForHeaderVarKind.left', TSKindId.Identifier, _reservedWordset_global);
 	const _value = rejectReservedText(
 		kindIdStorage<NonNullable<T.ForHeaderVarKind['_value']>>(config.value),
 		'ForHeaderVarKind.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const _operator = kindIdStorage<NonNullable<T.ForHeaderVarKind['_operator']>>(config.operator);
 	const _right = rejectReservedText(
 		kindIdStorage<NonNullable<T.ForHeaderVarKind['_right']>>(config.right),
 		'ForHeaderVarKind.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -19328,7 +19288,7 @@ export function buildForHeaderLetConstKind(
 		config.left,
 		'ForHeaderLetConstKind.left',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderLetConstKind['_terminator']>>(
 		blankArmStored(options?.terminator),
@@ -19339,7 +19299,7 @@ export function buildForHeaderLetConstKind(
 		kindIdStorage<NonNullable<T.ForHeaderLetConstKind['_right']>>(config.right),
 		'ForHeaderLetConstKind.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -19459,7 +19419,7 @@ export function buildForHeaderUsingKind(
 		config.left,
 		'ForHeaderUsingKind.left',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderUsingKind['_terminator']>>(
 		blankArmStored(options?.terminator),
@@ -19470,7 +19430,7 @@ export function buildForHeaderUsingKind(
 		kindIdStorage<NonNullable<T.ForHeaderUsingKind['_right']>>(config.right),
 		'ForHeaderUsingKind.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -19576,7 +19536,7 @@ export function buildForHeaderUsingKindPlain(
 		config.left,
 		'ForHeaderUsingKind.left',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderUsingKind['_terminator']>>(
 		blankArmStored(options?.terminator),
@@ -19587,7 +19547,7 @@ export function buildForHeaderUsingKindPlain(
 		kindIdStorage<NonNullable<T.ForHeaderUsingKind['_right']>>(config.right),
 		'ForHeaderUsingKind.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -19689,7 +19649,7 @@ export function buildForHeaderUsingKindAwait(
 		config.left,
 		'ForHeaderUsingKind.left',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global
 	);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderUsingKind['_terminator']>>(
 		blankArmStored(options?.terminator),
@@ -19700,7 +19660,7 @@ export function buildForHeaderUsingKindAwait(
 		kindIdStorage<NonNullable<T.ForHeaderUsingKind['_right']>>(config.right),
 		'ForHeaderUsingKind.right',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -20379,12 +20339,7 @@ export function buildMethodDefinitionPlain(config: T.MethodDefinitionPlain.Confi
 	const _readonly = strictBooleanStorage(config.readonly);
 	const _async = strictBooleanStorage(config.async);
 	const _generator = strictBooleanStorage(config.generator);
-	const _name = rejectReservedText(
-		config.name,
-		'MethodDefinitionPlain.name',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _name = config.name;
 	const _optional = strictBooleanStorage(config.optional);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -20654,12 +20609,7 @@ export function buildMethodDefinitionGetter(config: T.MethodDefinitionGetter.Con
 	);
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
-	const _name = rejectReservedText(
-		config.name,
-		'MethodDefinitionGetter.name',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _name = config.name;
 	const _type = config.type;
 	const _body = orDefault(config.body, () => buildStatementBlock());
 	const handle = currentHandle();
@@ -20785,12 +20735,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 	);
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
-	const _name = rejectReservedText(
-		config.name,
-		'MethodDefinitionSetter.name',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _name = config.name;
 	const _parameters = wrapHoisted(
 		config.parameters,
 		(v: never) => buildFormalParametersSetAccessorSignature(v),
@@ -20946,12 +20891,7 @@ export function buildMethodSignaturePlain(config: T.MethodSignaturePlain.Config)
 	const _readonly = strictBooleanStorage(config.readonly);
 	const _async = strictBooleanStorage(config.async);
 	const _generator = strictBooleanStorage(config.generator);
-	const _name = rejectReservedText(
-		config.name,
-		'MethodSignaturePlain.name',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _name = config.name;
 	const _optional = strictBooleanStorage(config.optional);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -21204,12 +21144,7 @@ export function buildMethodSignatureGetter(config: T.MethodSignatureGetter.Confi
 	);
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
-	const _name = rejectReservedText(
-		config.name,
-		'MethodSignatureGetter.name',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _name = config.name;
 	const _type = config.type;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -21319,12 +21254,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 	);
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
-	const _name = rejectReservedText(
-		config.name,
-		'MethodSignatureSetter.name',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _name = config.name;
 	const _parameters = wrapHoisted(
 		config.parameters,
 		(v: never) => buildFormalParametersSetAccessorSignature(v),
@@ -21467,12 +21397,7 @@ export function buildAbstractMethodSignaturePlain(
 	);
 	const _override = strictBooleanStorage(config.override);
 	const _generator = strictBooleanStorage(config.generator);
-	const _name = rejectReservedText(
-		config.name,
-		'AbstractMethodSignaturePlain.name',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _name = config.name;
 	const _optional = strictBooleanStorage(config.optional);
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -21702,12 +21627,7 @@ export function buildAbstractMethodSignatureGetter(
 		NonNullable<T.AbstractMethodSignatureGetter['_accessibility_modifier']>
 	>(config.accessibilityModifier);
 	const _override = strictBooleanStorage(config.override);
-	const _name = rejectReservedText(
-		config.name,
-		'AbstractMethodSignatureGetter.name',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _name = config.name;
 	const _type = config.type;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -21812,12 +21732,7 @@ export function buildAbstractMethodSignatureSetter(
 		NonNullable<T.AbstractMethodSignatureSetter['_accessibility_modifier']>
 	>(config.accessibilityModifier);
 	const _override = strictBooleanStorage(config.override);
-	const _name = rejectReservedText(
-		config.name,
-		'AbstractMethodSignatureSetter.name',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _name = config.name;
 	const _parameters = wrapHoisted(
 		config.parameters,
 		(v: never) => buildFormalParametersSetAccessorSignature(v),
@@ -21960,19 +21875,14 @@ export function buildPublicFieldDefinitionPlain(
 	const _abstract = strictBooleanStorage(config.abstract);
 	const _override = strictBooleanStorage(config.override);
 	const _readonly = strictBooleanStorage(config.readonly);
-	const _name = rejectReservedText(
-		config.name,
-		'PublicFieldDefinitionPlain.name',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _name = config.name;
 	const _optionality = kindIdStorage<NonNullable<T.PublicFieldDefinitionPlain['_optionality']>>(config.optionality);
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const _value = rejectReservedText(
 		kindIdStorage<NonNullable<T.PublicFieldDefinitionPlain['_value']>>(config.value),
 		'PublicFieldDefinitionPlain.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -22203,18 +22113,13 @@ export function buildPublicFieldDefinitionAccessor(
 	const _static = strictBooleanStorage(config.static);
 	const _abstract = strictBooleanStorage(config.abstract);
 	const _override = strictBooleanStorage(config.override);
-	const _name = rejectReservedText(
-		config.name,
-		'PublicFieldDefinitionAccessor.name',
-		TSKindId.Identifier,
-		_reservedWordset_properties
-	);
+	const _name = config.name;
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const _value = rejectReservedText(
 		kindIdStorage<NonNullable<T.PublicFieldDefinitionAccessor['_value']>>(config.value),
 		'PublicFieldDefinitionAccessor.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -22629,7 +22534,7 @@ export function buildReceiverParameterDeclaration(
 		kindIdStorage<NonNullable<T.ReceiverParameterDeclaration['_value']>>(config.value),
 		'ReceiverParameterDeclaration.value',
 		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)

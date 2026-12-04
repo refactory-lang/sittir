@@ -436,6 +436,10 @@ function kindShapeMismatch(kind: string, expected: string, found: string): Assem
 	};
 }
 
+function relaxedFactsOf(rule: { readonly relaxedKeywords?: readonly string[] }): Pick<SubtypeRef, 'relaxedKeywords'> {
+	return rule.relaxedKeywords === undefined ? {} : { relaxedKeywords: rule.relaxedKeywords };
+}
+
 function resolveSupertypeSubtypes(
 	rule: SupertypeRule | ChoiceRule,
 	ctx: AssembleCtx,
@@ -446,7 +450,7 @@ function resolveSupertypeSubtypes(
 		const display = aliasEnvelopeOf(s, compoundCtx);
 		return display !== undefined
 			? { name: display, storageKindId: s.aliasedToId, ...armFactsOf(s, compoundCtx) }
-			: { name: s.name, storageKindId: s.kindId, ...armFactsOf(s, compoundCtx) };
+			: { name: s.name, storageKindId: s.kindId, ...relaxedFactsOf(s), ...armFactsOf(s, compoundCtx) };
 	};
 	const subtypes: SubtypeRef[] =
 		rule.type === SUPERTYPE
@@ -546,8 +550,14 @@ function resolveHiddenSubtypes(
 	const { normalizedRules: rules, topLevelAliasBodies } = ctx;
 	const out: SubtypeRef[] = [];
 	const seen = new Set<string>();
+	const relaxed = new Map<string, Set<string>>();
+	function noteRelaxed(ref: SubtypeRef): void {
+		if (ref.relaxedKeywords === undefined) return;
+		relaxed.set(ref.name, new Set([...(relaxed.get(ref.name) ?? []), ...ref.relaxedKeywords]));
+	}
 	const visit = (ref: SubtypeRef): void => {
 		const name = ref.name;
+		noteRelaxed(ref);
 		if (seen.has(name)) return;
 		seen.add(name);
 		if (!isHiddenRule(name, rules)) {
@@ -574,6 +584,7 @@ function resolveHiddenSubtypes(
 				}
 				const sub = subRef.name;
 				const subStamp = subRef.kindId;
+				noteRelaxed({ name: sub, ...relaxedFactsOf(subRef) });
 				const parseName = nestedParseNames[sub];
 				const subRule = isHiddenRule(sub, rules) ? rules[sub] : undefined;
 				if (parseName !== undefined && subRule?.type === SUPERTYPE) {
@@ -589,7 +600,7 @@ function resolveHiddenSubtypes(
 				}
 				if (!seen.has(sub)) {
 					seen.add(sub);
-					out.push({ name: sub, storageKindId: subStamp });
+					out.push({ name: sub, storageKindId: subStamp, ...relaxedFactsOf(subRef) });
 				}
 			}
 			return;
@@ -601,6 +612,7 @@ function resolveHiddenSubtypes(
 			return;
 		}
 		for (const r of resolved) {
+			noteRelaxed(r);
 			if (isHiddenRule(r.name, rules)) {
 				visit(r);
 				continue;
@@ -612,7 +624,11 @@ function resolveHiddenSubtypes(
 		}
 	};
 	for (const n of names) visit(n);
-	return includeAliasMemberKinds(out, ctx, kindEntries, ownerName);
+	const merged = out.map((ref) => {
+		const texts = relaxed.get(ref.name);
+		return texts === undefined ? ref : { ...ref, relaxedKeywords: [...texts] };
+	});
+	return includeAliasMemberKinds(merged, ctx, kindEntries, ownerName);
 }
 
 function includeAliasMemberKinds(
@@ -694,7 +710,7 @@ function resolveHiddenRuleContent(
 			const refName = rule.name;
 			const refStamp = rule.kindId;
 			if (rule.literal !== undefined || !isHiddenRule(refName, rules)) {
-				return [{ name: refName, storageKindId: refStamp }];
+				return [{ name: refName, storageKindId: refStamp, ...relaxedFactsOf(rule) }];
 			}
 			if (seen.has(refName)) return [];
 			seen.add(refName);
@@ -706,7 +722,7 @@ function resolveHiddenRuleContent(
 				const sStamp = symbolRef.kindId;
 				if (seen.has(s)) return [];
 				seen.add(s);
-				if (!isHiddenRule(s, rules)) return [{ name: s, storageKindId: sStamp }];
+				if (!isHiddenRule(s, rules)) return [{ name: s, storageKindId: sStamp, ...relaxedFactsOf(symbolRef) }];
 				return resolveHiddenRuleContent(rules[s]!, seen, ctx, kindEntries);
 			});
 		case CHOICE:

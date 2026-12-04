@@ -19,9 +19,9 @@ describe('the wordsets a slot is stamped with', () => {
 		expect(nodeMap.wordLeafReserved).toEqual([]);
 	});
 
-	it('checks reserved text at a slot whose set differs from the leaf set, and only there', () => {
-		expect(slotOf('nested_identifier', 'name').checksReserved).toBe(true);
-		expect(slotOf('member_expression', 'property').checksReserved).toBe(true);
-		expect(slotOf('program', 'statements').checksReserved).toBe(false);
+	it('stamps the words a slot refuses beyond the leaf guard, and only there', () => {
+		expect(slotOf('nested_identifier', 'name').reservedWords).toContain('for');
+		expect(slotOf('member_expression', 'property').reservedWords).toBeUndefined();
+		expect(slotOf('program', 'statements').reservedWords).toBeUndefined();
 	});
 });

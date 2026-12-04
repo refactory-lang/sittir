@@ -7,7 +7,6 @@ import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
 import { withHoists, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerViewParts, seatedSetters, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
 	type StoredHoist } from './node-members.ts';
 import { findOwnKindEntry, reservedWordset, reservedWordsAdmittedIn } from '../dsl/symbol-table.ts';
-import { GLOBAL_WORDSET } from '../dsl/rule-metadata.ts';
 import type { AssembledAlias, AuthoredCompound, ModelType, StorageNode } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, isHiddenPresenceMarker, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf } from '../compiler/model/node-map.ts';
@@ -179,7 +178,7 @@ function collectStorageCoercionImports(nodeMap: NodeMap, kindEntries: readonly K
 			if (isListStorage(slot, nodeMap)) imports.add('listStorage');
 			if (!isMultiple(slot) && emptyDefaultOf(slot, nodeMap, kindEntries)) imports.add('orDefault');
 			if (seatedKeywordTexts(slot, nodeMap, kindEntries).length > 0) imports.add('rejectKeywordText');
-			if (slot.checksReserved === true) imports.add('rejectReservedText');
+			if (slot.reservedWords !== undefined) imports.add('rejectReservedText');
 			if (isMultiple(slot) && hasOptionalElements(slot)) imports.add('admitHoles');
 			if (slotAliases(slot, nodeMap).length > 0) imports.add('admitAliasContent');
 			if (splicedEnvelopeOf(slot, nodeMap) !== undefined) imports.add('admitSplicedEnvelope');
@@ -342,7 +341,6 @@ function buildLeafReConsts(
 		const globalConst = `_reservedWords_${word.rawFactoryName}`;
 		const typeName = `_ReservedWord_${word.rawFactoryName}`;
 		const sameAsGlobal = leafReserved.length === reserved.length && leafReserved.every((text) => reserved.includes(text));
-		const globalChecked = checkedSlotWordsets(nodeMap).some((ids) => ids.length === 1 && ids[0] === GLOBAL_WORDSET);
 		const emitGuard = (listName: string, constName: string, words: readonly string[]): void => {
 			for (const kind of wordLeafKinds(nodeMap)) {
 				leafReConsts.set(reservedGuardKey(kind), constName);
@@ -352,22 +350,12 @@ function buildLeafReConsts(
 			lines.push(`export type ${typeName} = (typeof ${listName})[number];`);
 			lines.push(`export const ${constName}: ReadonlySet<string> = new Set(${listName});`);
 		};
-		if (leafReserved.length > 0 && sameAsGlobal) {
-			emitGuard(`_reservedWordList_${word.rawFactoryName}`, globalConst, reserved);
-		} else {
-			if (reserved.length > 0 || globalChecked) {
-				lines.push(`export const ${globalConst}: ReadonlySet<string> = new Set<string>(${JSON.stringify(reserved)});`);
-			}
-			if (leafReserved.length > 0) {
-				emitGuard(`_reservedLeafWordList_${word.rawFactoryName}`, `_reservedLeafWords_${word.rawFactoryName}`, leafReserved);
-			}
+		if (leafReserved.length > 0) {
+			if (sameAsGlobal) emitGuard(`_reservedWordList_${word.rawFactoryName}`, `_reservedWords_${word.rawFactoryName}`, reserved);
+			else emitGuard(`_reservedLeafWordList_${word.rawFactoryName}`, `_reservedLeafWords_${word.rawFactoryName}`, leafReserved);
 		}
-	}
-	if (word?.rawFactoryName) {
-		for (const ids of checkedSlotWordsets(nodeMap)) {
-			if (ids.length === 1 && ids[0] === GLOBAL_WORDSET) continue;
-			const words = reservedWordsAdmittedIn(nodeMap.reserved, ids, kindEntries);
-			lines.push(`export const ${wordsetConstName(ids, nodeMap)}: ReadonlySet<string> = new Set<string>(${JSON.stringify(words)});`);
+		for (const [constName, words] of slotReservedLists(nodeMap, kindEntries)) {
+			lines.push(`export const ${constName}: ReadonlySet<string> = new Set<string>(${JSON.stringify(words)});`);
 		}
 	}
 	const declared = new Map<string, string>();
@@ -452,30 +440,21 @@ function keywordTextRejection(
 	const word = !nodeMap.word ? undefined : kindDiscriminantExpr(nodeMap.word, nodeMap, kindEntries);
 	const keywordChecked =
 		keywords.length === 0 ? expr : `rejectKeywordText(${expr}, '${typeName}.${f.propertyName}', ${word!}, ${JSON.stringify(keywords)})`;
-	if (word === undefined || f.checksReserved !== true) return keywordChecked;
-	return `rejectReservedText(${keywordChecked}, '${typeName}.${f.propertyName}', ${word}, ${wordsetConstName(slotWordsetIds(f), nodeMap)})`;
+	if (word === undefined || f.reservedWords === undefined) return keywordChecked;
+	return `rejectReservedText(${keywordChecked}, '${typeName}.${f.propertyName}', ${word}, ${slotReservedConstName(f, nodeMap, kindEntries)})`;
 }
 
-function wordsetConstName(ids: readonly string[], nodeMap: NodeMap): string {
-	if (ids.length === 1 && ids[0] === GLOBAL_WORDSET) return `_reservedWords_${nodeMap.nodes.get(nodeMap.word!)!.rawFactoryName}`;
-	return `_reservedWordset_${ids.join('_')}`;
+function slotReservedConstName(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+	const ids = f.effectiveWordsets;
+	if (ids === undefined || f.reservedWords === undefined) throw new Error(`factories: slot '${f.name}' has no stamped reserved words`);
+	const words = new Set(f.reservedWords);
+	const relaxed = reservedWordsAdmittedIn(nodeMap.reserved, ids, kindEntries).filter((text) => !words.has(text));
+	return [`_reservedWordset_${ids.join('_')}`, ...(relaxed.length === 0 ? [] : ['without', ...relaxed])].join('_');
 }
 
-function slotWordsetIds(f: AssembledNonterminal): readonly string[] {
-	if (f.effectiveWordsets === undefined) throw new Error(`factories: slot '${f.name}' has no stamped wordsets`);
-	return f.effectiveWordsets;
-}
-
-function checkedSlotWordsets(nodeMap: NodeMap): string[][] {
-	const found = new Map<string, string[]>();
-	for (const node of nodeMap.nodes.values()) {
-		for (const slot of storageNodeOf(node).slots) {
-			if (slot.checksReserved !== true) continue;
-			const ids = slotWordsetIds(slot);
-			found.set(ids.join('\0'), [...ids]);
-		}
-	}
-	return [...found.values()];
+function slotReservedLists(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<string, readonly string[]> {
+	const slots = [...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots.filter((slot) => slot.reservedWords !== undefined));
+	return new Map(slots.map((slot) => [slotReservedConstName(slot, nodeMap, kindEntries), slot.reservedWords!]));
 }
 
 export function seatedKeywordTexts(

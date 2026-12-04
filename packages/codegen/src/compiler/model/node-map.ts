@@ -253,6 +253,7 @@ export type NodeOrTerminal = NodeRef;
 export interface SubtypeRef extends ArmFacts {
 	readonly name: string;
 	readonly storageKindId?: number;
+	readonly relaxedKeywords?: readonly string[];
 }
 
 export type NodeBackedRef = NodeRef & { node: AssembledNode | UnresolvedRef };
@@ -1357,7 +1358,7 @@ export class AssembledNonterminal {
 	delimiterRole?: DelimiterFacetRole;
 	contentLeaf?: string;
 	effectiveWordsets?: readonly string[];
-	checksReserved?: boolean;
+	reservedWords?: readonly string[];
 	splicedEnvelope?: string;
 
 	get storageName(): string {
