@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** 2026-12-04. Tasks 1–7 and 9 are done on `feat/paired-runner` (3eb756f41, then fd8c3a46e through 5b0774fcb). Task 8's first A/A run (47395794451) stopped at the gate: the restore stamped each file with its own extraction time, so `cli` and `codegen` looked older than `common`. ad776bfdf restores every file with one time, and the rerun is 47404111786. Tasks 10 and 11 wait for the view PR to merge, because it changes `run.py`, `summarize.py`, `corpus-batch.mjs` and `built-text.mjs`.
+**Status:** 2026-12-04. Tasks 1–7 and 9 are done on `feat/paired-runner` (3eb756f41, then fd8c3a46e through 5b0774fcb). Task 8's first A/A run (47395794451) stopped at the gate: the restore stamped each file with its own extraction time, so `cli` and `codegen` looked older than `common`. ad776bfdf restores every file with one time, and the rerun (47404111786) passed in 29 minutes. Its findings are under Task 8. Tasks 10 and 11 wait for the view PR to merge, because it changes `run.py`, `summarize.py`, `corpus-batch.mjs` and `built-text.mjs`.
 
 **Goal:** Build `sittir tool paired-refs`, one TypeScript runner that measures already-built trees in interleaved A/B process pairs under a fixed sampling policy, locally and in CI, and retire the Python harness.
 
@@ -329,14 +329,20 @@ Expected: exit 0. `summary.md` has an A/A table for `corpus` and `built` on rege
 5. `node --expose-gc packages/cli/dist/cli.js tool paired-refs master="$RUNNER_TEMP/trees/master" --aa 9 --output "$RUNNER_TEMP/paired-aa"`.
 6. Upload the output directory, and append `summary.md` to the step summary.
 
-- [ ] **Step 1: Run `actionlint`** on both workflow files (if installed; otherwise skip and say so). Push the branch, and dispatch `benchmarks.yml` with `benchmark: paired-aa`, `runner: ubuntu-24.04-arm`.
-- [ ] **Step 2: Expected:**
+- [x] **Step 1: Run `actionlint`** on both workflow files (if installed; otherwise skip and say so). Push the branch, and dispatch `benchmarks.yml` with `benchmark: paired-aa`, `runner: ubuntu-24.04-arm`. Skipped: `actionlint` isn't installed on the Mac that ran this. GitHub's own workflow parse accepted both files.
+- [x] **Step 2: Expected:**
   - the restore step logs restored bundles, not builds;
   - the job ends green;
   - the artifact has 2 kinds × 5 grammars × 9 A/A pairs.
 
   Report the job's minutes.
-- [ ] **Step 3: Commit** the workflow files before the dispatch, with the message `ci(bench): an A/A job for the paired runner on master's stored builds`.
+
+  Result, run 47404111786 (Neoverse-N2, release): it restored master from the store, ran 29 minutes in all, and wrote 228 receipts. Only 2 were contaminated, both at 74% idle. The noise floors over 9 pairs:
+  - **Core rows** (parse, pipeline, query, whole read): 1.2–3.5% for python, regex and scm, and 5.6–6.6% for rust and typescript, except rust's whole read at 15%.
+  - **Short rows** (release, text read and reread, non-ASCII, the built reads): 5–114%.
+
+  A row's band widens to its floor. The declared 2% decides only the core rows of python, regex and scm. The ×1.10 bar decides every core row, but not the short ones on every grammar.
+- [x] **Step 3: Commit** the workflow files before the dispatch, with the message `ci(bench): an A/A job for the paired runner on master's stored builds`.
 
 ---
 
