@@ -36,7 +36,7 @@ export async function setup() {
 	// index.d.ts nondeterminism bug; that root cause is fixed at
 	// `rust/crates/sittir-core/build.rs` — see its doc comment.)
 	// Local dev runs are unaffected and keep rebuilding here as before.
-	if (!process.env.CI && process.env.SITTIR_SKIP_TS_BUILD) {
+	if (!process.env.CI && process.env.SITTIR_SKIP_TS_BUILD === '1') {
 		console.warn('[vitest-setup] SITTIR_SKIP_TS_BUILD set — not rebuilding packages/** dist');
 	} else if (!process.env.CI) {
 		const t0 = Date.now();
