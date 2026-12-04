@@ -30,6 +30,8 @@ export interface CommandRow {
 
 const BUSY = /\b(cargo|rustc|tsrs|vitest)\b|paired-worker\.js|(corpus|built|construction|held)-worker\.mjs/;
 
+const LANGUAGE_SERVER = /\s--lsp\b/;
+
 export function parseMemoryPressure(platform: NodeJS.Platform, text: string): MemoryPressure {
 	if (platform === 'darwin') return ({ 1: 'normal', 2: 'warn', 4: 'critical' } as const)[Number(text.trim()) as 1 | 2 | 4] ?? 'unknown';
 	if (platform !== 'linux') return 'unknown';
@@ -73,7 +75,7 @@ export function busyProcesses(rows: readonly CommandRow[], self: number): string
 		for (let up: number | undefined = pid, depth = 0; up !== undefined && up > 1 && depth < 64; up = parent.get(up), depth++) if (up === self) return true;
 		return false;
 	};
-	return rows.filter((row) => !row.background && !related.has(row.pid) && !descends(row.pid) && BUSY.test(row.args)).map((row) => (row.args.length > 120 ? `${row.args.slice(0, 117)}...` : row.args));
+	return rows.filter((row) => !row.background && !related.has(row.pid) && !descends(row.pid) && BUSY.test(row.args) && !LANGUAGE_SERVER.test(row.args)).map((row) => (row.args.length > 120 ? `${row.args.slice(0, 117)}...` : row.args));
 }
 
 export function contamination(conditions: Conditions): string[] {

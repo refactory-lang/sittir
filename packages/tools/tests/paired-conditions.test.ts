@@ -64,7 +64,8 @@ describe('busy processes', () => {
 			'  301     1   4 /Users/x/.rustup/toolchains/stable/bin/rustc --crate-name held_peer',
 			'  400     1  31 node /repo/node_modules/vitest/vitest.mjs run',
 			'  500     1  31 node --expose-gc packages/tools/dist/profile/paired-worker.js {}',
-			'  600     1  31 /usr/bin/infigraph daemon'
+			'  600     1  31 /usr/bin/infigraph daemon',
+			'  700     1  31 /repo/node_modules/@tsrs/darwin-arm64/bin/tsrs --lsp --stdio'
 		].join('\n')
 	);
 

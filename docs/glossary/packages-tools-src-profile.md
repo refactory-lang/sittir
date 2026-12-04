@@ -292,7 +292,7 @@ Reads `ps -axo pid=,ppid=,pri=,args=`. The background class is read only on macO
 
 ### `packages/tools/src/profile/paired-conditions.ts::busyProcesses`
 
-The cargo, rustc, tsrs, vitest and benchmark-worker processes that are not in the background class, not the run itself, an ancestor of it or one of its workers, each command cut to 120 characters.
+The cargo, rustc, tsrs, vitest and benchmark-worker processes that are not in the background class, not a language server (`--lsp`, which an open editor keeps running between requests), not the run itself, an ancestor of it or one of its workers, each command cut to 120 characters.
 
 ### `packages/tools/src/profile/paired-conditions.ts::contamination`
 
