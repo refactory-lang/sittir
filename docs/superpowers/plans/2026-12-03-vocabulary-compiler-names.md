@@ -19,7 +19,7 @@
 
 **Base:** master after builders plan Task 9 merges. The implementer is named then.
 
-**Status:** Drafted 2026-12-03 by sittir-design; every open item was ruled the same day. The sub-grammar answers (2026-12-03) add § S and Task 2, and move N11 to M1. The mirror ruling and its census answers (2026-12-03) add § H, and the C# pass settles H17 and C3's member. Nothing is open before handoff. The plan goes to an implementer after builders plan Task 9. W4 and W9's equal forms were checked on rustc 1.100.
+**Status:** Drafted 2026-12-03 by sittir-design; every open item was ruled the same day. The sub-grammar answers (2026-12-03) add § S and Task 2, and move N11 to M1. The mirror ruling and its census answers (2026-12-03) add § H, and the C# pass settles H17 and C3's member. engine-api's census adds N29. Nothing is open before handoff. The plan goes to an implementer after builders plan Task 9. W4 and W9's equal forms were checked on rustc 1.100.
 
 **History of the design (2026-12-03):**
 - **The where-fold premise was wrong.** The user first ruled that a where bound folds into its type parameter, with its place an option on the bound. The table that ruling rested on hadn't checked that the read could join a predicate to the parameter it names. Bindings have no join, and the spec's "No claim is placed" rule forbids it. rustc_ast and syn keep the two apart anyway. The user then ruled (b).
@@ -97,6 +97,7 @@ Stop, keep the tree as it is, and send sittir-design (copy sittir-brainstorm) th
 | N24 | ts `clause.import.attribute` | `… assert { type: 'json' }` | `attributeKind` goes. The `assert` form is refinement `clause.import.attribute.legacy` | grammar: the layer's `field('attribute_kind')` goes. Bindings: `(import_attribute "assert") @clause.import.attribute.legacy` |
 | N25 | ts `statement.import` | `import j from 'a' with {…}` | `importAttribute` → `attributes` | `(import_statement import_attribute: (_) @attributes)` |
 | N26 | python `declaration.member.constructor` | `def __init__(self):` with a docstring | `name` goes; `doc` joins the contract. The path says `__init__`, and tsc's `ConstructorDeclaration` has no name. A docstring is `doc`, as on `declaration.member.method` and `declaration.function` | bindings line 30: `@name` becomes `@_name` and `#eq? @_name "__init__"` follows, as the `@_n` capture at line 292 does. The constructor's interface (`features/methods/classes/declaration.ts`) gains `doc?`, and python's docstring capture (lines 16 and 22) is added for `constructor_declaration` and the `__init__` method |
+| N29 | ts `declaration.member.property` | `accessor x = 1` | the layer's `accessor` field is unread, and the census reports it → the field goes, since the claim states the fact (r5): `accessor x` reads `declaration.member.property`, a plain `x` reads `declaration.member.field`, and the portable path builds only the accessor arm (`map.ts`: `TSKindId.PublicFieldDefinitionAccessor`). The spec's feature table gives `accessors` typescript's auto-accessor; tsc keeps it as its own type (`AutoAccessorPropertyDeclaration`), and TC39 gives a decorator on it the kind `"accessor"` | grammar line 770: `field('accessor', 'accessor')` becomes `'accessor'`, and the `accessor` variant still names the arm. **Expected:** the generated diff is typescript's accessor arm only |
 
 ### U: one meaning, one name
 
@@ -170,7 +171,7 @@ Each is a member-level grammar edit that removes the arm. A local corpus entry r
 
 ### L: the fields sittir's grammar layers author
 
-Every one is a row above: ts `from_clause` (C8), `header` (C4), `attribute_kind` (N24), `optionality` (U5), `opening`/`closing` (V1), `value` on `asserts` (C12), `type` on `lookup_type` (N18), `left`/`right` on `union_type` and `intersection_type` (C10); rust `trait_clause` (C17), `left`/`right` on `or_pattern` (C10); python `in_clause` (N3), `sign` (N8), and `union_pattern`'s `left`/`right` (C10). Rust's `_let_chain` `left`/`right` stay: the chain stays binary.
+Every one is a row above: ts `from_clause` (C8), `header` (C4), `attribute_kind` (N24), `optionality` (U5), `accessor` (N29), `opening`/`closing` (V1), `value` on `asserts` (C12), `type` on `lookup_type` (N18), `left`/`right` on `union_type` and `intersection_type` (C10); rust `trait_clause` (C17), `left`/`right` on `or_pattern` (C10); python `in_clause` (N3), `sign` (N8), and `union_pattern`'s `left`/`right` (C10). Rust's `_let_chain` `left`/`right` stay: the chain stays binary.
 
 ### S: sub-grammars (ruled 2026-12-03; the bindings spec §3.5)
 
@@ -311,7 +312,7 @@ Flow's `*` (`type.existential`) and `?T` (`type.maybe`) are syntax tsc rejects, 
   - Python's `if`/`elif` entries nest, which is C1. Unions, intersections and or-patterns of three or more operands are flat, which is C10.
   - The V entries now carry tsc's refusal as an ERROR.
   - Anything else is stop 2.
-- [ ] **Step 2:** The member-level edits: N3, N5, N8, N18, N24, U5, C1 (python), C4, C8, C10 (python), C12, C17, C18's two aliases, V1, V2 and E1's fields. Then C10's three reauthors (ts `union_type`, `intersection_type`, rust `or_pattern`), each with its witnesses: one source of two operands and one of three, with tsc's or syn's reading as `read`. Then M5's `kleene`, M8's patch with its witnesses, X1–X3's site names, and V3 and V4.
+- [ ] **Step 2:** The member-level edits: N3, N5, N8, N18, N24, N29, U5, C1 (python), C4, C8, C10 (python), C12, C17, C18's two aliases, V1, V2 and E1's fields. Then C10's three reauthors (ts `union_type`, `intersection_type`, rust `or_pattern`), each with its witnesses: one source of two operands and one of three, with tsc's or syn's reading as `read`. Then M5's `kleene`, M8's patch with its witnesses, X1–X3's site names, and V3 and V4.
 - [ ] **Step 3:** `pnpm run regen:all`, then Step 1's check passes.
 
 ### Task 4: Bindings and the vocabulary
