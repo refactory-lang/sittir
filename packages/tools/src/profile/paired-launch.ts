@@ -1,12 +1,20 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 
 export interface Host {
 	readonly platform: NodeJS.Platform;
 	readonly isolated: () => string;
+	readonly perf: () => string | null;
 }
 
 export interface Launch {
 	readonly cpus: string | null;
+	readonly perfOutput?: string;
+}
+
+export interface Counters {
+	readonly instructions: number | null;
+	readonly contextSwitches: number | null;
 }
 
 export interface Command {
@@ -16,10 +24,22 @@ export interface Command {
 
 const ISOLATED = '/sys/devices/system/cpu/isolated';
 const CPU_LIST = /^\d+(-\d+)?(,\d+(-\d+)?)*$/;
+const PERF_STAT = ['stat', '-e', 'instructions,context-switches', '-x,'];
+
+function perfFailure(): string | null {
+	try {
+		execFileSync('perf', [...PERF_STAT, '--', 'true'], { stdio: ['ignore', 'ignore', 'pipe'] });
+		return null;
+	} catch (error) {
+		const { code, stderr } = error as { code?: string; stderr?: Buffer };
+		return code === 'ENOENT' ? 'perf is not installed' : `perf stat cannot run: ${stderr?.toString().trim().split('\n')[0] ?? String(error)}`;
+	}
+}
 
 export const thisHost: Host = {
 	platform: process.platform,
-	isolated: () => (existsSync(ISOLATED) ? readFileSync(ISOLATED, 'utf8') : '')
+	isolated: () => (existsSync(ISOLATED) ? readFileSync(ISOLATED, 'utf8') : ''),
+	perf: perfFailure
 };
 
 export function pinnedCpus(named: string | undefined, host: Host = thisHost): string | null {
@@ -33,5 +53,19 @@ export function pinnedCpus(named: string | undefined, host: Host = thisHost): st
 }
 
 export function workerCommand(node: string, args: readonly string[], launch: Launch): Command {
-	return launch.cpus === null ? { command: node, args } : { command: 'taskset', args: ['-c', launch.cpus, node, ...args] };
+	const pinned: Command = launch.cpus === null ? { command: node, args } : { command: 'taskset', args: ['-c', launch.cpus, node, ...args] };
+	if (launch.perfOutput === undefined) return pinned;
+	return { command: 'perf', args: [...PERF_STAT, '-o', launch.perfOutput, '--', pinned.command, ...pinned.args] };
+}
+
+export function parsePerf(text: string): Counters {
+	const total = (event: string): number | null => {
+		const counts = text.split('\n').flatMap((line) => {
+			const [value, , name = ''] = line.split(',');
+			const counted = Number(value);
+			return new RegExp(`(^|/)${event}(/|:|$)`).test(name) && value !== '' && Number.isFinite(counted) ? [counted] : [];
+		});
+		return counts.length ? counts.reduce((sum, count) => sum + count, 0) : null;
+	};
+	return { instructions: total('instructions'), contextSwitches: total('context-switches') };
 }

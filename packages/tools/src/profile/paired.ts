@@ -22,7 +22,7 @@ import {
 	type Range
 } from './paired-statistics.ts';
 import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-identity.ts';
-import { pinnedCpus, thisHost, workerCommand, type Host, type Launch } from './paired-launch.ts';
+import { parsePerf, pinnedCpus, thisHost, workerCommand, type Counters, type Host, type Launch } from './paired-launch.ts';
 import { KINDS, grammarsOf, selectedKinds, type WorkerKind } from './paired-kinds.ts';
 import { WARMUP_MS, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
 import { median } from './storage-common.ts';
@@ -40,6 +40,7 @@ export interface PairedOptions {
 	readonly output: string;
 	readonly holdPeers?: boolean;
 	readonly cpus?: string;
+	readonly diagnose?: boolean;
 	readonly seed?: number;
 }
 
@@ -97,6 +98,17 @@ export interface ControlSummary {
 	readonly floor: number | null;
 }
 
+export interface Diagnostic extends Counters {
+	readonly version: string;
+	readonly kind: WorkerKind;
+	readonly grammar: string;
+	readonly count: number;
+	readonly cpus: string | null;
+	readonly over: 'process' | 'window';
+	readonly unsupported: readonly string[];
+	readonly result: string | null;
+}
+
 export interface PairedSummary {
 	readonly cpu: string;
 	readonly node: string;
@@ -109,6 +121,7 @@ export interface PairedSummary {
 	readonly contaminated: readonly { readonly kind: WorkerKind; readonly grammar: string; readonly versus: string; readonly reasons: readonly string[] }[];
 	readonly identity: Omit<IdentityVerdict, 'mismatches'>;
 	readonly mismatches: IdentityVerdict['mismatches'];
+	readonly diagnostics: readonly Diagnostic[];
 	readonly moved: readonly string[];
 }
 
@@ -266,6 +279,32 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			};
 		});
 	};
+	const diagnostics: Diagnostic[] = [];
+	const diagnose = async (version: Version, kind: WorkerKind, grammar: string, count: number): Promise<Diagnostic> => {
+		const at = join(out, 'results', `diagnose-${kind}-${grammar}-${version.name}`);
+		const entry = { version: version.name, kind, grammar, count, cpus: launch.cpus };
+		const request = { tree: version.tree, kind, grammar, storage: version.storage, gc, warmupMs: WARMUP_MS, count, out: `${at}.json` };
+		if (host.platform !== 'linux') {
+			const { contextSwitches } = await spawn(request, launch);
+			return {
+				...entry,
+				over: 'window',
+				instructions: null,
+				contextSwitches: contextSwitches.voluntary + contextSwitches.involuntary,
+				unsupported: ['instructions retired need root here'],
+				result: request.out
+			};
+		}
+		const failure = host.perf();
+		if (failure !== null) return { ...entry, over: 'process', instructions: null, contextSwitches: null, unsupported: [failure], result: null };
+		const perfOutput = `${at}.perf.csv`;
+		await spawn(request, { ...launch, perfOutput });
+		const counters = parsePerf(readFileSync(perfOutput, 'utf8'));
+		const unsupported = Object.entries(counters)
+			.filter(([, value]) => value === null)
+			.map(([name]) => `perf counted no ${name}`);
+		return { ...entry, over: 'process', ...counters, unsupported, result: request.out };
+	};
 	const aaLabel = `${base.name}-b`;
 	let hold: ReturnType<typeof holdPeerWork> extends Promise<infer H> ? H | undefined : never;
 	try {
@@ -295,6 +334,12 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 				for (const other of others) rows.push(...(await series(kind, grammar, other, countOf(kind, grammar))));
 			await controlRun();
 		}
+		if (options.diagnose)
+			for (const { kind, grammar } of planned)
+				for (const version of [base, ...others]) {
+					diagnostics.push(await diagnose(version, kind, grammar, countOf(kind, grammar)));
+					writeFileSync(join(out, 'diagnostics.json'), JSON.stringify(diagnostics, null, 2) + '\n');
+				}
 	} catch (error) {
 		process.stderr.write(`paired-refs: ${error instanceof Error ? error.message : String(error)}\n`);
 		return 2;
@@ -327,6 +372,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		contaminated,
 		identity: verdict,
 		mismatches,
+		diagnostics,
 		moved
 	};
 	writeFileSync(join(out, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
@@ -384,6 +430,12 @@ export function summaryMarkdown(summary: PairedSummary): string {
 	if (summary.contaminated.length) {
 		lines.push('## Contaminated', '');
 		for (const c of summary.contaminated) lines.push(`- ${c.kind} ${c.grammar} against ${c.versus}: ${c.reasons.join('; ')}`);
+		lines.push('');
+	}
+	if (summary.diagnostics.length) {
+		lines.push('## Diagnostic runs', '', 'One more run of each worker, apart from the timed pairs.', '', '| grammar | kind | version | instructions | context switches | counted over | unsupported |', '|---|---|---|---|---|---|---|');
+		for (const d of summary.diagnostics)
+			lines.push(`| ${d.grammar} | ${d.kind} | ${d.version} | ${d.instructions ?? '–'} | ${d.contextSwitches ?? '–'} | ${d.over === 'process' ? 'the whole process' : 'the timed window'} | ${d.unsupported.join('; ') || '–'} |`);
 		lines.push('');
 	}
 	return lines.join('\n');

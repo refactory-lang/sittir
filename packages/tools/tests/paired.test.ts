@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -27,9 +27,10 @@ function harness(script: Script) {
 		fingerprint: () => {},
 		sameFingerprint: () => {},
 		readConditions: async () => ({ ...clean, busy: script.busy?.(conditionsRead++) ? ['rustc --crate-name peer'] : [] }),
-		host: { platform: 'darwin', isolated: () => '' },
+		host: { platform: 'darwin', isolated: () => '', perf: () => null },
 		spawnWorker: async (request, launch) => {
 			launches.push(launch);
+			if (launch.perfOutput) writeFileSync(launch.perfOutput, '4000,,instructions,1,100.00,,\n7,,context-switches,1,100.00,,\n');
 			const call = requests.push(request);
 			if (script.fail?.(call)) throw new Error(`worker ${call} exited 1`);
 			const ms = script.time(request, call);
@@ -37,6 +38,7 @@ function harness(script: Script) {
 				count: request.count ?? 4,
 				rows: { [`${request.kind}.parseMs`]: [ms, ms, ms] },
 				cpu: { userMicros: 1, systemMicros: 1 },
+				contextSwitches: { voluntary: 2, involuntary: 3 },
 				wallMs: ms * 3,
 				signature: 'same',
 				byEntry: [{ name: 'alternation', rendered: script.rendered?.(request) ?? 'same', edits: {} }],
@@ -182,11 +184,44 @@ describe('the paired run', () => {
 
 	it('pins every worker to the named CPUs on Linux, recording them', async () => {
 		const h = harness({ time: () => 100 });
-		const seams: PairedSeams = { ...h.seams, host: { platform: 'linux', isolated: () => '' } };
+		const seams: PairedSeams = { ...h.seams, host: { platform: 'linux', isolated: () => '', perf: () => null } };
 		expect(await run(options(h.out, { cpus: '2-3' }), seams)).toBe(0);
 		expect(h.launches.every((launch) => launch.cpus === '2-3')).toBe(true);
 		expect(h.receipts().every((r) => r.cpus === '2-3')).toBe(true);
 		expect(h.summary().cpus).toBe('2-3');
+	});
+
+	it('runs each worker once more under perf on Linux, apart from the timed rows', async () => {
+		const h = harness({ time: () => 100 });
+		const seams: PairedSeams = { ...h.seams, host: { platform: 'linux', isolated: () => '', perf: () => null } };
+		await run(options(h.out), seams);
+		const timed = h.requests.length;
+		const again = harness({ time: () => 100 });
+		expect(await run(options(again.out, { diagnose: true }), { ...again.seams, host: seams.host })).toBe(0);
+		expect(again.requests).toHaveLength(timed + 2);
+		expect(again.receipts()).toHaveLength(timed);
+		expect(again.summary().rows).toEqual(h.summary().rows);
+		expect(again.summary().diagnostics.map((d) => [d.version, d.instructions, d.contextSwitches, d.unsupported])).toEqual([
+			['master', 4000, 7, []],
+			['feature', 4000, 7, []]
+		]);
+		expect(readFileSync(join(again.out, 'summary.md'), 'utf8')).toContain('## Diagnostic runs');
+	});
+
+	it('reports diagnostics unsupported where perf cannot run, running nothing more', async () => {
+		const h = harness({ time: () => 100 });
+		const seams: PairedSeams = { ...h.seams, host: { platform: 'linux', isolated: () => '', perf: () => 'perf is not installed' } };
+		expect(await run(options(h.out, { diagnose: true }), seams)).toBe(0);
+		expect(h.launches.some((launch) => launch.perfOutput)).toBe(false);
+		expect(h.requests).toHaveLength(h.receipts().length);
+		expect(h.summary().diagnostics[0]).toMatchObject({ instructions: null, contextSwitches: null, unsupported: ['perf is not installed'] });
+	});
+
+	it('counts context switches from the worker on macOS, instructions unsupported', async () => {
+		const h = harness({ time: () => 100 });
+		expect(await run(options(h.out, { diagnose: true }), h.seams)).toBe(0);
+		expect(h.summary().diagnostics[0]).toMatchObject({ instructions: null, contextSwitches: 5 });
+		expect(h.summary().diagnostics[0]!.unsupported[0]).toContain('instructions');
 	});
 
 	it('records the commit of a version naming the master reference', async () => {

@@ -18,6 +18,7 @@ export interface WorkerResult {
 	readonly count: number;
 	readonly rows: Readonly<Record<string, readonly number[]>>;
 	readonly cpu: { readonly userMicros: number; readonly systemMicros: number };
+	readonly contextSwitches: { readonly voluntary: number; readonly involuntary: number };
 	readonly wallMs: number;
 	readonly signature: string;
 	readonly byEntry?: readonly EntryHashes[];
@@ -91,6 +92,10 @@ export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 			count,
 			rows: collected.rows,
 			cpu: { userMicros: after.userCPUTime - usage.userCPUTime, systemMicros: after.systemCPUTime - usage.systemCPUTime },
+			contextSwitches: {
+				voluntary: after.voluntaryContextSwitches - usage.voluntaryContextSwitches,
+				involuntary: after.involuntaryContextSwitches - usage.involuntaryContextSwitches
+			},
 			wallMs,
 			signature: collected.signature(),
 			...(collected.entries.length ? { byEntry: collected.entries } : {}),
