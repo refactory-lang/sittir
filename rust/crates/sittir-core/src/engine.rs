@@ -379,6 +379,18 @@ pub struct ReadCaches {
     items: std::sync::Mutex<crate::heap::CountedMap<NodeIndex, Arc<Option<crate::read::Routed>>>>,
 }
 
+/// The id `holder`'s read stores `kid` as a unit by, when it stores it as
+/// one, and the route a `holder` that routes its children gives `kid`. A
+/// child routed to a slot takes that slot's id (`SlotUnit`); a flag's
+/// keyword, whose slot has none, and any other node take
+/// `EngineGrammar::unit_id`.
+pub fn unit_under<G: EngineGrammar>(grammar: G, nodes: &mut dyn Nodes<'_>, holder: &Kid, kid: &Kid) -> (Option<KindId>, Option<Result<crate::read::Route, crate::read::ReadError>>) {
+    let Some(crate::read::Router::Children(route, slot_unit, _)) = grammar.router(holder.grammar, holder.display) else { return (grammar.unit_id(nodes, kid), None) };
+    let routed = route(kid);
+    let in_slot = if let Ok(crate::read::Route::Slot { slot, .. }) = &routed { slot_unit(*slot, nodes, kid) } else { None };
+    (in_slot.or_else(|| grammar.unit_id(nodes, kid)), Some(routed))
+}
+
 /// What a call reads a parsed node through: a parsed tree in object
 /// storage, the records a read left of one source in arena storage. Every
 /// rule of reading a node is written once here, over what a backer answers.
@@ -789,10 +801,8 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// (every one when `kinds` is empty) and that satisfy `plan`, and the
     /// path to resume after the last, when the walk stopped at `limit`. A
     /// node's stored id is the id its read stores: its unit id when the read
-    /// stores it as a unit, which the walk yields in place of the node, and
-    /// otherwise its stamp. A unit its holder's read routes to a slot takes
-    /// that slot's id (`SlotUnit`); a flag's keyword, whose slot has none, and
-    /// any other node take `EngineGrammar::unit_id`.
+    /// stores it as a unit (`unit_under`), which the walk yields in place of
+    /// the node, and otherwise its stamp.
     /// `resume` is the path of
     /// child indices, from the node at `index`, of the last node an earlier
     /// batch visited; the walk continues after it. `depth` bounds the levels
@@ -848,21 +858,13 @@ pub trait Backing<G: EngineGrammar>: Sized {
                 continue;
             }
             let holder = levels.len().checked_sub(2).map_or(start, |above| levels[above].0[levels[above].1]);
-            let unit = match (held_unit, router(&holder)) {
-                (true, _) => Some(kid.grammar),
-                (false, Some(crate::read::Router::Children(route, slot_unit, _))) => match route(&kid) {
-                    Ok(crate::read::Route::Slot { slot, .. }) => slot_unit(slot, nodes, &kid).or_else(|| self.grammar().unit_id(nodes, &kid)),
-                    routed => {
-                        let unit = self.grammar().unit_id(nodes, &kid);
-                        let written_by_holder = if unit.is_some() { matches!(routed, Ok(crate::read::Route::Layout | crate::read::Route::Separator { .. })) } else { !kid.error() };
-                        if written_by_holder {
-                            continue;
-                        }
-                        unit
-                    }
-                },
-                (false, _) => self.grammar().unit_id(nodes, &kid),
-            };
+            let (unit, routed) = if held_unit { (Some(kid.grammar), None) } else { unit_under(self.grammar(), nodes, &holder, &kid) };
+            if let Some(routed) = routed.filter(|routed| !matches!(routed, Ok(crate::read::Route::Slot { .. }))) {
+                let written_by_holder = if unit.is_some() { matches!(routed, Ok(crate::read::Route::Layout | crate::read::Route::Separator { .. })) } else { !kid.error() };
+                if written_by_holder {
+                    continue;
+                }
+            }
             if (kinds.is_empty() || kinds.contains(&unit.unwrap_or_else(|| ctx.stamped_kind(kid.grammar, kid.display)))) && plan.is_none_or(|plan| plan.holds(nodes, &kid, &query)) {
                 items.push(unit.map_or(Descendant::Node(kid), Descendant::Unit));
                 if crate::types::narrow(items.len()) >= limit {
@@ -2680,7 +2682,8 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         f(crate::render::EdgeLevel { stamp: at.stamp.unwrap_or(kid.grammar), grammar: kid.grammar, display: kid.display, field: None });
         let (ctx, options) = (self.tree.read_ctx(), self.tree.options());
         let holder = Kid { start: at.span.start, end: at.span.end, ..kid };
-        crate::nodes::for_each_edge_part(&mut self.nodes, &holder, side, &|grammar, display| ctx.stamped_kind(grammar, display), &|kind| options.separator_of(kind), f);
+        let grammar = self.tree.grammar();
+        crate::nodes::for_each_edge_part(&mut self.nodes, &holder, side, &|grammar, display| ctx.stamped_kind(grammar, display), &|nodes, holder, child| unit_under(grammar, nodes, holder, child).0, &|kind| options.separator_of(kind), f);
     }
 
     fn spelled_end_kind(&mut self, at: Named) -> Option<KindId> {

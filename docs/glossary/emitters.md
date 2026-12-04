@@ -2291,6 +2291,28 @@ Every kind with a parser id that a kind id alone renders as text (`compiler/mode
  */
 ```
 
+### `packages/codegen/src/emitters/kind-id-rust.ts::decidedKindOf`
+
+The kind a node with a grammar id and a display id stamps, as codegen's one
+fact for it: the display id where the grammar claims the node by it
+(`displayClaimedIds`), or where the node is a keyword token relaxed into its
+word rule (`relaxationTable`), and the grammar id everywhere else. The
+`decided_kind` match in each grammar's `kind_ids.rs` prints these arm sets,
+and the boundary arms are keyed by `of`.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKindCtx`
+
+What `decidedKindOf` reads besides the node map: the grammar's kind entries.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKinds`
+
+The arm sets of `decided_kind` and the function they encode: `claimed`
+display ids, the `relaxed` keyword tokens by display, and `of`.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKinds::of`
+
+The kind a node with `grammar` and `display` ids stamps.
+
 ### `packages/codegen/src/emitters/kind-id-rust.ts::emitKindIdRust`
 
 ```text

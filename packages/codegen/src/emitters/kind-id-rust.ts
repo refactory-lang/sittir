@@ -75,6 +75,29 @@ export function relaxationTable(nodeMap: NodeMap, entries: readonly KindEnumEntr
 	};
 }
 
+export interface DecidedKindCtx {
+	readonly entries: readonly KindEnumEntry[];
+}
+
+export interface DecidedKinds {
+	readonly claimed: readonly number[];
+	readonly relaxed: readonly { readonly display: number; readonly tokens: readonly number[] }[];
+	of(grammar: number, display: number): number;
+}
+
+export function decidedKindOf(nodeMap: NodeMap, ctx: DecidedKindCtx): DecidedKinds {
+	const ascending = (ids: Iterable<number>): number[] => [...new Set(ids)].sort((x, y) => x - y);
+	const claimed = ascending(displayClaimedIds(nodeMap));
+	const claims = new Set(claimed);
+	const { word } = relaxationTable(nodeMap, ctx.entries);
+	const relaxed = word === undefined || claims.has(word.display) || word.tokens.length === 0 ? [] : [{ display: word.display, tokens: ascending(word.tokens) }];
+	return {
+		claimed,
+		relaxed,
+		of: (grammar, display) => (claims.has(display) || relaxed.some((arm) => arm.display === display && arm.tokens.includes(grammar)) ? display : grammar)
+	};
+}
+
 export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	const { grammar, nodeMap, generatedIdTables } = config;
 	const entries = collectKindEntries(nodeMap, generatedIdTables);
@@ -116,24 +139,19 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	lines.push(`/// The grammar's root kinds: a render whose root is one of them is a document.`);
 	lines.push(`pub const ROOT_KINDS: &[KindId] = &[${kindIds(rootKindIds(nodeMap))}];`);
 
-	const table = relaxationTable(nodeMap, entries);
-	const claimed = [...displayClaimedIds(nodeMap)].sort((x, y) => x - y);
-	const claimedSet = new Set(claimed);
+	const { claimed, relaxed } = decidedKindOf(nodeMap, { entries });
 	const alternatives = (ids: readonly number[]): string => ids.map((id) => String(id)).join(' | ');
-	const relaxedArms = [
-		...(table.word === undefined || claimedSet.has(table.word.display) ? [] : [{ display: table.word.display, tokens: table.word.tokens }])
-	].filter(({ tokens }) => tokens.length > 0);
 	lines.push('');
 	lines.push(`/// The kind a node with this grammar id and display id stamps: the display id where the grammar claims the node by it, or where the node is a keyword token relaxed into its word rule, the grammar id everywhere else (\`ReadCtx::decided_kind\`).`);
 	lines.push(`#[must_use]`);
-	if (claimed.length === 0 && relaxedArms.length === 0) {
+	if (claimed.length === 0 && relaxed.length === 0) {
 		lines.push(`pub fn decided_kind(grammar: KindId, _display: KindId) -> KindId {`);
 		lines.push(`    grammar`);
 	} else {
 		lines.push(`pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {`);
 		lines.push(`    match (grammar.0, display.0) {`);
 		if (claimed.length > 0) lines.push(`        (_, ${alternatives(claimed)}) => display,`);
-		for (const { display, tokens } of relaxedArms) lines.push(`        (${alternatives([...new Set(tokens)].sort((x, y) => x - y))}, ${display}) => display,`);
+		for (const { display, tokens } of relaxed) lines.push(`        (${alternatives(tokens)}, ${display}) => display,`);
 		lines.push(`        _ => grammar,`);
 		lines.push(`    }`);
 	}

@@ -1,5 +1,5 @@
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
-import { relaxedKeywordIds } from './kind-id-rust.ts';
+import { relaxedKeywordIds, decidedKindOf, type DecidedKinds } from './kind-id-rust.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 import { ERROR_KIND_ID } from '@sittir/common/error-kind';
@@ -1215,6 +1215,7 @@ interface BoundaryFacts {
 	readonly nodeMap: NodeMap;
 	readonly plan: RenderPlan;
 	readonly read: ReadPrint;
+	readonly decided: DecidedKinds;
 	readonly siteId: (site: SpacingSite) => number;
 	readonly idByKind: ReadonlyMap<string, number>;
 	readonly fieldIds: ReadonlyMap<string, number>;
@@ -1236,6 +1237,7 @@ function boundaryTableFor(
 		nodeMap,
 		plan,
 		read,
+		decided: decidedKindOf(nodeMap, { entries: kindEntries }),
 		siteId: (site) => siteIds.get(site)!,
 		idByKind: buildKindIdByKind(kindEntries),
 		fieldIds: new Map(generatedFieldIds(generatedIdTables).map(({ name, id }) => [name, id])),
@@ -1357,7 +1359,7 @@ function boundaryElementsOf(slot: AssembledNonterminal, facts: BoundaryFacts): B
 		return [
 			{
 				...(kind === undefined ? { text } : { kind }),
-				...(value.parseKindId === undefined ? {} : { id: value.parseKindId }),
+				...(value.parseKindId === undefined ? {} : { id: facts.decided.of(value.storageKindId ?? value.parseKindId, value.parseKindId) }),
 				...(parse === undefined ? {} : { hidden: isSurfaceHiddenIn(parse, facts.nodeMap) })
 			}
 		];

@@ -9,6 +9,8 @@ use sittir_core::layout::SlotLayout;
 use sittir_core::options::ResolvedOptions;
 use sittir_core::render::SourceTable as _;
 use sittir_core::slot::{ChangedEdges, NodeIdOrCoordinate};
+use sittir_core::render::RenderSink as _;
+use sittir_core::spacing::{SpacingWriter, WordMatcher};
 use sittir_core::trivia_table::TriviaSide;
 use sittir_core::types::{Delimiter, KindId, NodeIndex, Span};
 use sittir_parity_tests::{edge_chains, edge_sources, fixture_sources, named_fixed_pairs, out_of_order_units, parsed, read_fixtures, read_kids, same_nodes, with_layout, MIXED_LISTS};
@@ -480,4 +482,50 @@ fn a_comment_beside_a_unit_keeps_its_side_through_the_units_site() {
     assert_eq!(rendered::<_, N>(grammar, options, source), source);
     let (_, placed) = placed_sides::<_, N>(grammar, options, source);
     assert!(placed.iter().any(|one| matches!(one.site, NodeSite::Unit(_))), "a side is keyed to the unit's site: {placed:?}");
+}
+
+/// The node of kind `kind` spanning `text` in `source`, written where a
+/// template writes a child's coordinate (`write_between_edges`) and followed
+/// by `,`, over the tree and over its records.
+fn written_before_a_comma<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str, kind: KindId, text: &str) -> (String, String) {
+    let mut written = (String::new(), String::new());
+    over_tree_and_records::<G, N>(grammar, options, source, |tree, records| {
+        let (own, held) = same_nodes::<G, _>(tree, records).into_iter().find(|(one, _)| one.grammar == kind && &source[Span { start: one.start, end: one.end }.range()] == text).expect("the node");
+        let kind = Some(tree.read_ctx().stamped_kind(own.grammar, own.display));
+        let coordinate = sittir_core::slot::NodeCoordinate { kind, ..sittir_core::slot::NodeCoordinate::new(tree.tree_id(), own.index, NodeIndex::new(own.index.get() + own.count), own.span()) };
+        let id = records.node_names().and_then(|names| names.name(held.index)).expect("a named record");
+        let write = |sources: &dyn sittir_core::render::SourceTable, at: NodeIdOrCoordinate<'_>| {
+            let options = options();
+            let mut out = String::new();
+            let mut writer = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(grammar.whitespace().0).with_indent(&options.indent).with_sources(sources).with_options(&options);
+            at.write_between_edges(&mut writer, false).expect("the slice");
+            writer.text(",").expect("the comma");
+            writer.finish().expect("the render");
+            out
+        };
+        written = (write(&tree.seating(), (&coordinate).into()), write(&records.seating(), NodeIdOrCoordinate::of(id)));
+    });
+    written
+}
+
+#[test]
+fn a_boundary_arm_keyed_by_a_union_member_places_its_flank_in_both_storages() {
+    use sittir_rust::render::{kind_ids, options};
+    fn flank() -> ResolvedOptions {
+        let serde_json::Value::Object(settings) = serde_json::json!({"traitBounds": {"bounds": {"end": kind_ids::_NEWLINE.0}}}) else { unreachable!() };
+        options::Options::read(&settings).expect("the settings read").resolve(&options::defaults()).expect("the flank admits a newline")
+    }
+    let (tree, records) = written_before_a_comma::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, flank, "trait G { type N: fmt::Display; }", kind_ids::TRAIT_BOUNDS, ": fmt::Display");
+    assert_eq!((tree.as_str(), records.as_str()), (": fmt::Display\n,", ": fmt::Display\n,"));
+}
+
+#[test]
+fn a_boundary_arm_keyed_by_a_spelled_enum_member_places_its_site_in_both_storages() {
+    use sittir_typescript::render::{kind_ids, options};
+    fn after() -> ResolvedOptions {
+        let serde_json::Value::Object(settings) = serde_json::json!({"predefinedType": {"unique": {"after": kind_ids::_NEWLINE.0}}}) else { unreachable!() };
+        options::Options::read(&settings).expect("the settings read").resolve(&options::defaults()).expect("the site admits a newline")
+    }
+    let (tree, records) = written_before_a_comma::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, after, "let a: unique symbol;", kind_ids::TYPE_ANNOTATION, ": unique symbol");
+    assert_eq!((tree.as_str(), records.as_str()), (": unique symbol\n,", ": unique symbol\n,"));
 }

@@ -4,7 +4,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::{HydrateNode, RecordCells, RecordGrammar};
-use sittir_core::engine::{Backing as _, Engine};
+use sittir_core::engine::Engine;
 use sittir_core::options::ResolvedOptions;
 use sittir_parity_tests::{read_fixtures, with_errors};
 
