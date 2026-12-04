@@ -18,7 +18,7 @@
   - 2026-12-03, the rule-library plan's Status: the eight vocabulary extensions, Go's variadic variance, Java's labels and the `Fits` gap go to this follow-up;
   - 2026-12-03, items 1–9 of the extensions (§ E), with item 7 reversing the 12-02 read of a Java type pattern;
   - 2026-12-03, sub-grammar kinds mirror the host's namespace (`type.expression.unary.keyof`), with the user's census answers (the spec §3.5; § Mirror);
-  - 2026-12-04: "if things are fixed by new vocab/bindings, rule rewrites (I.e. things supported with the existing tooling let's just fix them in place - the only time we have to consider a separate PR is when the tooling has to be changed". Applied: the rule-library branch takes every row the existing tooling supports, and the renames plan's C1 (§ Where each row lands).
+  - 2026-12-04: "if things are fixed by new vocab/bindings, rule rewrites (I.e. things supported with the existing tooling let's just fix them in place - the only time we have to consider a separate PR is when the tooling has to be changed". Applied: the rule-library branch takes every row the existing tooling supports, and the renames-plan rows Go's and Java's reads need (§ Where each row lands).
 
 **Home:** the rule-library branch (`feat/rule-library`), which brings Go and Java. engine-api executes this plan there, in place. A follow-up PR takes only the tooling rows. The vocabulary-names PR (`plans/2026-12-03-vocabulary-compiler-names.md`, "the renames PR") lands after the branch, so each name a row writes follows § Names.
 
@@ -40,10 +40,14 @@ go/ast, javac and the JLS are from memory and were not checked. "After" and "Edi
 **In place, on the rule-library branch (engine-api):**
 - § E: E1–E9 (E5 is already under way there);
 - § G: G1–G46;
-- § J: J1–J45, except J39's label alias. J39's `body` capture stays in place;
+- § J: J1–J45, except J39's label alias. J39's `label` and `body` captures stay in place;
 - § Open: O1–O23, through their G and J rows (O23's `expression.member_reference` is already there);
 - § R, § K and § V;
-- the renames plan's C1, with its typescript, python and rust reads. G22 and J38 need it: Go and Java have no else node to claim as `clause.else`, which is what `statement.if.alternative` holds today. C1 reshapes `statement.if` only: python's loop and `try` `else` (`alternative: clause.else`) are outside it and stay;
+- the renames-plan rows Go's and Java's reads need, with their typescript, python and rust reads (the renames plan's § On the rule-library branch says why each is needed):
+  - C1, with python's `for`, `while` and `try` `else` (typescript, python, rust). `clause.else` goes in every grammar;
+  - C2 (typescript, python), C3 (python), C4 (typescript), C10 (typescript, python, rust), C18 (typescript);
+  - N5 (python), N23 (python, rust), V1 (typescript), Y7 (rust);
+  - H17, whole (python, rust);
 - Tasks 2–6, as amended below.
 
 **Follow-up, a separate PR (tooling):**
@@ -51,23 +55,16 @@ go/ast, javac and the JLS are from memory and were not checked. "After" and "Edi
 - J39's label alias, `alias($.identifier, $.label_name)`, which needs a derive fix in codegen;
 - any row that hits stop 7 or 8 because it needs a codegen or bindings-machinery change. It moves here, as J39 did. Not checked: whether E1's alias needs J39's fix (it also aliases a visible rule).
 
-The follow-up's base is master after the renames PR. Until then, Go and Java leave unread the members that PR removes, which the contracts still require: for example `clause.case.switch.value`, `statement.assert.expressions`, `statement.resource.withClause`, `type.union.right`, and `type.object`'s `opening` and `closing`. Task 1's second check would report them.
+The follow-up's base is master after the renames PR, whose N9 and N26 clear python's last misfits (Task 1 Step 5).
 
 ## Names on the rule-library branch
 
-**The rule:** a row writes a path or member the vocabulary already has under today's spelling, and one it lacks under its ruled name (§ Mirror, § Open, or the row's After). The renames PR then renames what exists in every grammar, Go and Java included. It finds what this branch added already named, so nothing the branch adds is renamed twice. Where the vocabulary has a member whose shape can't hold the row's read, the renames-plan row that reshapes it comes onto the branch. That happens only for C1.
+**The rule:** a row writes a path or member the vocabulary already has under today's spelling, and one it lacks under its ruled name (§ Mirror, § Open, or the row's After). The renames PR then renames what exists in every grammar, Go and Java included. It finds what this branch added already named, so nothing the branch adds is renamed twice. The renames-plan rows Go's and Java's reads need land on the branch (§ Where each row lands), so the rows read those members as written.
 
 Read against the branch's vocabulary at `89ec051e2`, the rule gives:
-- **Paths kept as today's:** `type.function`, `type.union`, `type.intersection`, `type.object`, `type.array`, `type.generic`, `pattern.struct`, `pattern.wildcard`, and `type.reference` for Go's `*T` (§ Mirror's third column).
-- **Paths under their ruled names:** `pattern.declaration.variable` and `.constant` (E7), `type.expression.unary.underlying` (E8), `type.declaration.interface`, `type.expression.collection.map` and `type.channel` (O10), `type.element.attributed` (O23), and every path § Open adds.
-- **Members kept as today's:** `statement.try.finalizer` holds a `clause.finally`, so J7 reads `statement.try{finalizer: clause.finally{statements}}`. J8's `handlers?` and `finalizer?` take `statement.try`'s shapes, and C2 reshapes both `finalizer`s later. `type.generic.name` (G44, J45) and `attribute.path` (J1) already have today's spelling.
-- **Members added under their ruled names, gated on Go or Java (r4):**
-  - `types` on `type.union` and `type.intersection` (G8, O2, J6, J26; C10 moves the others later);
-  - `labels` on `clause.case.switch`, with `clause.case.switch.rule` and the `clause.case.label` kinds (G19, G20, J5, O17; C18 moves typescript's cases later);
-  - `target` and `iterable` on `statement.loop.for_each` (G26, J42; N23 and C4 later);
-  - `resources` on `statement.resource` (J8; C3 later);
-  - `condition` and `message` on `statement.assert` (J37; N5 later);
-  - `arguments` on `attribute` (J1; Y7 later) and on `pattern.struct` (J36; H17 later).
+- **Paths kept as today's:** `type.function`, `type.union`, `type.intersection`, `type.object`, `type.array`, `type.generic`, `pattern.wildcard`, and `type.reference` for Go's `*T` (§ Mirror's third column).
+- **Paths under their ruled names:** `pattern.declaration.variable` and `.constant` (E7), `type.expression.unary.underlying` (E8), `type.declaration.interface`, `type.expression.collection.map` and `type.channel` (O10), `type.element.attributed` (O23), `pattern.expression.call.construct` (H17, on the branch whole), and every path § Open adds.
+- **Members the moved rows bring, for every language:** `alternative: [statement]` (C1), `finalizer: [statement]` (C2), `resources` (C3), `target` and `iterable` (N23, C4), `types` (C10), `labels` with `clause.case.switch.rule` and the `clause.case.label` kinds (C18), `condition` and `message` (N5), `arguments` (Y7, H17). J8's `handlers?` and `finalizer?` take `statement.try`'s shapes. `type.generic.name` (G44, J45) and `attribute.path` (J1) already have today's spelling.
 
 ## Open before handoff, and the shapes ruled
 
@@ -93,7 +90,7 @@ These are shapes and names that items 1–9 don't cover. Writing the rows turned
 | O14 | `{ … L: }` (a label at a block's end) | `empty_labeled_statement`, unclaimed | `statement.labeled{label: L}`, with `body?` optional for Go (go/ast's implicit `EmptyStmt`) | `{$path: 'statement.labeled', label: 'L'}` | — |
 | O15 | `final synchronized void f(final int x)` | `modifiers` | flags named for javac's `Flags`: `final` on methods and classes; `synchronized`, `native`, `transient`, `volatile`, `strictfp`, `sealed`, `nonSealed`, gated on Java. Annotations go in `attributes`. `final` on a parameter, a catch parameter or a for-each variable is the refinement `.constant`, as 12-02 reads `final` locals (`declaration.parameter.constant`). A field's `final` stays `readonly` (bindings line 32) | `{…, final: true, synchronized: true, parameters: [{$path: 'declaration.parameter.constant', …}]}` | — |
 | O16 | `int[][] a`; `int a[]`; `int f()[]`; `new int[3][4]` | `dimensions` | **(a)** `type.array` nests once per `[]`, as javac's `JCArrayTypeTree` does. That's a reauthor of `array_type` (`misreads-valid-syntax`): tree-sitter reads flat what javac nests. A `[]` after a name can't join the type (bindings have no join), so it stays a gated `dimensions` count. `new int[3][4]` is `expression.collection.list{type: int, lengths: [3, 4]}` (javac `JCNewArray.dims`) | `{$path: 'type.array', element: {$path: 'type.array', element: 'int'}}` | (b) flat `type.array{element, dimensions}` |
-| O17 | `case 1 ->`; `case Circle c when c.r > 0 ->`; `case 1: case 2:`; `default:` | `clause.case.match` for every arrow, and `clause.case.switch` for every colon | ruled (the C# pass): a case holds its labels, as javac's `JCCase.labels` and Roslyn's `SwitchSectionSyntax.Labels` do. `clause.case.switch{labels: [clause.case.label.value{value} \| clause.case.label.pattern{pattern, guard?} \| clause.case.label.default], statements \| body}`, and an arrow case is `clause.case.switch.rule` (javac `CaseTree.CaseKind.RULE`). `case 1: case 2:` is one case with two labels. Go's and Java's labels land on the rule-library branch (§ Names), and typescript's cases join with the renames plan's C18 | `{$path: 'clause.case.switch.rule', labels: [{$path: 'clause.case.label.pattern', pattern: …, guard: …}], body: …}` | not taken: the labels deciding the case's path |
+| O17 | `case 1 ->`; `case Circle c when c.r > 0 ->`; `case 1: case 2:`; `default:` | `clause.case.match` for every arrow, and `clause.case.switch` for every colon | ruled (the C# pass): a case holds its labels, as javac's `JCCase.labels` and Roslyn's `SwitchSectionSyntax.Labels` do. `clause.case.switch{labels: [clause.case.label.value{value} \| clause.case.label.pattern{pattern, guard?} \| clause.case.label.default], statements \| body}`, and an arrow case is `clause.case.switch.rule` (javac `CaseTree.CaseKind.RULE`). `case 1: case 2:` is one case with two labels. The vocabulary lands with the renames plan's C18, on the rule-library branch, where typescript's cases join | `{$path: 'clause.case.switch.rule', labels: [{$path: 'clause.case.label.pattern', pattern: …, guard: …}], body: …}` | not taken: the labels deciding the case's path |
 | O18 | `try (var r = open(); s) { … } catch (E e) { … } finally { … }` | `statement.resource{body, catchClauses, finallyClause, resources}` | ruled (the C# pass, the user's refinement): `statement.resource{resources: [declaration.variable{…}, s], statements, handlers?, finalizer?}`. JLS §14.20.3.2 defines the form with a catch or a finally as a basic try-with-resources inside an ordinary try, so the resource scope is the construct. `handlers` and `finalizer` are gated on Java and named as `statement.try`'s. `resources` is the member in every language: python's `with` (the renames plan's C3) and C#'s `using` too | `{$path: 'statement.resource', resources: [{$path: 'declaration.variable', name: 'r', value: …}, 's'], statements: […], handlers: […]}` | not taken: `statement.try{resources}` |
 | O19 | `void f() throws E`; `sealed class A permits B` | `throws`, `permits` | `thrown: [type]` (javac `JCMethodDecl.thrown`) on methods and constructors; `permitting: [type]` (javac `JCClassDecl.permitting`) on classes and interfaces | `{…, thrown: ['E']}` | the source keywords, `throws` and `permits` |
 | O20 | `enum E { A(1) { void f() {} } }` | `arguments`, `body`, `modifiers` | `declaration.member.enum_member{name: A, arguments: [1], members: [...]}` (javac `JCNewClass{args, def}`) | `{…, arguments: ['1'], members: […]}` | — |
@@ -121,7 +118,7 @@ The user's mirror ruling and census answers (2026-12-03; the bindings spec §3.5
 | G44, J45 | `type.generic` | `type.generic` | `type.expression.instantiation` | A |
 | O23 | `type.annotated` | `type.element.attributed` | the same | A |
 | G16, G17 | `pattern.wildcard` | unchanged, beneath the root | the same | B3 |
-| J36 | `pattern.struct` | `pattern.struct{type, arguments}`; line 157 stays | `pattern.expression.call.construct` | CS8 |
+| J36 | `pattern.struct` | `pattern.expression.call.construct` (H17 lands on the branch whole; J36 reads it) | the same | CS8 |
 | Go's `*T` (no row; `pointer_type` claims `type.pointer` today) | `type.pointer` | `type.reference{type}`, today's plain reference: Go's `&x` is a plain `expression.reference` (Go's bindings line 129), and go/ast has one pointer kind. Rust's `*const T` stays `type.pointer`. Edit: line 146 becomes `(pointer_type) @type.reference`, `(pointer_type type: (_) @type)` | `type.expression.reference{type}`; rust's `type.pointer` becomes `.raw` | B4.5's reason, the user, 2026-12-03 |
 
 ## Global Constraints
@@ -144,9 +141,9 @@ The user's mirror ruling and census answers (2026-12-03; the bindings spec §3.5
 - **Glossary, not comments.** No explanatory comments in `packages/{codegen,common,tools,types}/src`. Glossary edits go through `mcp__infigraph__doc_entry`, and a new exported declaration gets its entry in the same commit.
 - **Naming.** No spec, plan, PR or task numbers in code, comments or docs, and no new jargon. Every new name is a row here.
 - **Tooling.** Use `tsrs` for type checks. grep inside a Bash command is blocked: use Infigraph `search` (`regex=true`), or python.
-- **API.** Every row is an API change. The rule-library PR's body lists them all, source → before → after. Two change existing reads, and the body says so first:
+- **API.** Every row is an API change. The rule-library PR's body lists them all, source → before → after. Some change existing reads, and the body says so first:
   - **E2 changes typescript's and Java's** (`statement.switch.value` holds the expression inside the parentheses);
-  - **C1 changes typescript's, python's and rust's** `statement.if` (`clause.elif`, the else-if path and the `clause.else` under an `if` go).
+  - **the renames-plan rows on the branch change typescript's, python's and rust's**, each in the grammars § Where each row lands names.
 - **A failed gate stops the work.** Keep the failing state, with no revert, and report to sittir-design and sittir-brainstorm.
 - **The PR.** No merge and no arming without the user's word. The rows go in the rule-library PR, whose owner is engine-api.
 
@@ -277,10 +274,10 @@ engine-api's census sorts the Go and Java gaps into five rules. Each row names i
 | J33 | `literal.number.float` (R7) | `1.5e3` | `content` (a raw arm) → the literal's text | claim each `decimal_floating_point_literal_arm*` `@literal.number.float`, or read the supertype as text (Task 2 picks the one `node-model.json5` allows) |
 | J34 | `modifier` (O15) | `public static final` | `modifier{elements}` → flags, refinements and `attributes` on the holder | line 177 goes; the modifiers recipe (O15) on every holder with a `modifiers` field |
 | J35 | `pattern` | `case Circle c ->` | `pattern{content}`, which declares no members → transparent | line 156 becomes `(pattern (_) @element)` |
-| J36 | `pattern.struct`, `pattern.struct.field` (r2, R6) | `P(int c, Q(var d))` | `content`, `recordPatternBody`; `fields`, `name` unread → `pattern.struct{type: P, arguments: [pattern.declaration.variable{type: int, name: c}, pattern.struct{…}]}` (javac `JCRecordPattern{deconstructor, nested}`; the C# pass's CS8). The renames PR's H17 renames it `pattern.expression.call.construct` (§ Names). The component claim goes | line 157 stays; `(record_pattern (_) @type record_pattern_body: (record_pattern_body element: (_) @arguments))`; line 160 goes |
+| J36 | `pattern.struct`, `pattern.struct.field` (r2, R6) | `P(int c, Q(var d))` | `content`, `recordPatternBody`; `fields`, `name` unread → `pattern.expression.call.construct{type: P, arguments: [pattern.declaration.variable{type: int, name: c}, pattern.expression.call.construct{…}]}` (javac `JCRecordPattern{deconstructor, nested}`; the C# pass's CS8; H17 lands on the branch). The component claim goes | line 157 becomes `(record_pattern) @pattern.expression.call.construct`; `(record_pattern (_) @type record_pattern_body: (record_pattern_body element: (_) @arguments))`; line 160 goes |
 | J37 | `statement.assert` (R7; the renames plan's N5) | `assert x > 0 : "m";` | `content` → `condition`, `message?` | `(assert_statement (assert_statement_arm condition: (_) @condition message: (_) @message))` |
 | J38 | `statement.if` (r2, the renames plan's C1) | `if (c) { a(); } else b();` | `consequence` → `statements`, `alternative: [statement]` | as typescript's lines 202–203: `(if_statement consequence: (block statements: (_) @statements))`, `(if_statement consequence: (_) @statements)`; the alternative the same way into `@alternative` |
-| J39 | `statement.labeled`, `statement.break`, `statement.continue` (r1; Java's labels) | `l: for (;;) { break l; }` | `identifier`, `statement`; `label` reads a plain `identifier`, which `Identifier.Label` refuses → `label: identifier.label`, `body` | grammar (the follow-up's: § Where each row lands): the label `identifier` of `labeled_statement`, `break_statement` and `continue_statement` is `alias($.identifier, $.label_name)`, tree-sitter-go's word, so the site decides. Bindings: `(label_name) @identifier.label` (the follow-up's); `(labeled_statement statement: (_) @body)` (in place) |
+| J39 | `statement.labeled`, `statement.break`, `statement.continue` (r1; Java's labels) | `l: for (;;) { break l; }` | `identifier`, `statement`; `label` reads a plain `identifier`, which `Identifier.Label` refuses → `label: identifier.label`, `body` | grammar (the follow-up's: § Where each row lands): the label `identifier` of `labeled_statement`, `break_statement` and `continue_statement` is `alias($.identifier, $.label_name)`, tree-sitter-go's word, so the site decides. Bindings: `(label_name) @identifier.label` (the follow-up's); `(labeled_statement identifier: (_) @label)` and `(labeled_statement statement: (_) @body)` (in place), so `label` is read on the branch. Until the alias lands, `label` holds a plain `identifier`, which `Identifier.Label` refuses: a misfit the ratchet keeps. Not checked: whether the alias-identity branch's label typing (`V.Identifier<G> \| V.Identifier.Label<G>`) admits it first |
 | J40 | `statement.loop.counted` (r1, r2, O22) | `for (int i = 0; i < n; i++) { … }` | `body`, `content`, `updates`; `initializer` unread → `initializers`, `condition`, `increments`, `statements` | `(for_statement init: (_) @initializers)`, `(for_statement (for_statement_arm init: (_) @initializers))`, `(for_statement update: (_) @increments)`; the body as J38 |
 | J41 | `statement.loop.do_while`, `.while` (r2) | `while (c) { … }` | `body` → `statements` | as J38 |
 | J42 | `statement.loop.for_each` (r2; a reauthor; the renames plan's N23 and C4) | `for (final String s : xs) { … }` | `body`, `dimensions`, `modifiers`, `name`, `type`, `value` → `target: declaration.variable.constant{type: String, name: s}`, `iterable: xs`, `statements` (javac `JCEnhancedForLoop{var: JCVariableDecl}`) | grammar: `enhanced_for_statement`'s modifiers, type, name and dimensions members are reauthored as an aliased `enhanced_for_variable` (`misreads-valid-syntax`: javac nests a variable). Bindings: `(enhanced_for_variable) @declaration.variable`, `((enhanced_for_variable (modifiers "final")) @declaration.variable.constant)`, `(enhanced_for_statement (enhanced_for_variable) @target value: (_) @iterable)` |
@@ -318,7 +315,7 @@ A flattened slot (R1, J15, J38) holds kinds that read raw today: Go's `go_statem
 - `packages/go/**` and `packages/java/**`: `src/*`, `.sittir/*` and `grammar.bindings.ts`;
 - `packages/types/src/vocabulary/augment.ts` and `features/index.ts`;
 - typescript's `src/portable/*`: E2's switch read;
-- C1: `packages/{typescript,python,rust}/**` at `statement.if`, `clause.else`, `clause.elif` and the else-if path, and python's `.sittir/*` and native crate for its `if_statement` and `elif_clause` edits.
+- the renames-plan rows on the branch: `packages/{typescript,python,rust}/**` and their native crates, at those rows' kinds and at the parse-tree fields of their grammar edits.
 
 The follow-up's Task 1 adds `reads` to every grammar's `src/portable/map.ts`.
 
@@ -367,7 +364,7 @@ Anything else is stop 5.
 ### Task 3: The vocabulary
 
 - [ ] **Step 1:** Name each path and member by § Names: today's spelling where the vocabulary has it, the ruled name where it doesn't.
-- [ ] **Step 2:** Author each new path, member and flag in its owning feature folder, gated on the Go or Java feature the row names: § E, the r4 rows, the members § Names adds, and § Open as ruled. E2 changes `Statement.Switch` for every language; E4 widens `Expression.Function.parameters`; E6 adds the alias; E7's `V.Expression.AnyWithPattern<G>` follows the spec's §4.5 entry. C1 makes `Statement.If.alternative` a statement list for every language, and `clause.elif` and the else-if path go.
+- [ ] **Step 2:** Author each new path, member and flag in its owning feature folder, gated on the Go or Java feature the row names: § E, the r4 rows, the members § Names adds, and § Open as ruled. E2 changes `Statement.Switch` for every language; E4 widens `Expression.Function.parameters`; E6 adds the alias; E7's `V.Expression.AnyWithPattern<G>` follows the spec's §4.5 entry. The renames-plan rows on the branch author their vocabulary as that plan states them; `clause.else` goes with C1.
 - [ ] **Step 3:** `pnpm exec tsx packages/cli/src/cli.ts tool vocabulary-features --write`, then `--check`. Expected: no finding (stop 9).
 - [ ] **Step 4:** Commit (`feat(types): the Go and Java vocabulary extensions`).
 
@@ -382,7 +379,7 @@ Anything else is stop 5.
 ### Task 5: Java
 
 - [ ] **Step 1:** The grammar edits in `packages/java/grammar.sittir.ts`: J23's and J42's reauthors, R6's alias and O16's `array_type` reauthor (O16 is ruled (a)). J39's label alias is the follow-up's.
-- [ ] **Step 2:** The bindings rows: § E's Java rows, § J (J39's `body` capture, not its label), R5–R7, the O15 modifiers recipe and § K's Java kinds.
+- [ ] **Step 2:** The bindings rows: § E's Java rows, § J (J39's `label` and `body` captures, not its alias), R5–R7, the O15 modifiers recipe and § K's Java kinds.
 - [ ] **Step 3:** As Task 4 Step 3, for Java.
 - [ ] **Step 4:** `pnpm exec vitest run packages/java/tests`, with one read per row group added to `packages/java/tests/portable-read.test.ts`. Expected: green.
 - [ ] **Step 5:** Commit by pathspec (`feat(java): Java reads what its contracts declare`).
@@ -390,7 +387,7 @@ Anything else is stop 5.
 ### Task 6: The other languages, the gates and the PR body
 
 - [ ] **Step 1:** E2 in `packages/typescript/bindings.scm`; regen. Expected: typescript's portable round trip unchanged in pass count, and its switch reads hold the inner expression.
-- [ ] **Step 1b:** C1, as the renames plan's row and its python grammar edits state: typescript's and rust's bindings, python's `if_statement` and `elif_clause` member edits and bindings; regen. Parse every python upstream and local corpus entry against the base's parser (the renames plan's Task 3 Step 1 check, for python's grammar only). Expected: the S-expressions are equal once the renamed fields are mapped, except that `if`/`elif` entries nest (stop 4); each language's if reads hold `alternative: [statement]`.
+- [ ] **Step 1b:** The renames-plan rows on the branch, as that plan states them: their bindings, and their grammar edits with witnesses (C1's python `if`/`elif`, C4's layer field, C10's three reauthors (ts `union_type`, `intersection_type`, rust `or_pattern`, each witnessed by one source of two operands and one of three, with tsc's or syn's reading as `read`) and python's pair edit, C18's two aliases, N5's `assert`, V1's flow arm with its local corpus entry); regen. Then that plan's Task 3 Step 1 parse check over the grammars they edit, and its Task 4 tests for their sources. Expected: the S-expressions are equal once the renamed fields are mapped, except that python's `if`/`elif` entries nest, unions, intersections and or-patterns of three or more operands are flat, and V1's entry carries tsc's refusal as an ERROR (stop 4); each row's source reads its After in each grammar it names.
 - [ ] **Step 2:** The three-way verification: targeted reads (Tasks 4 and 5); `sittir validate history` across every stable grammar, numbers compared (typescript, rust and python +0 −0; Go's and Java's counts recorded beside the rule-library plan's); the full unit suite, with any new failure isolated before it's accepted.
 - [ ] **Step 3:** The workspace type check (`pnpm run type-check`) and the misfit ratchet. Expected: 0 type errors; Go's and Java's misfit lists keep only the follow-up's entries, and their ceilings are lowered to match.
-- [ ] **Step 4:** The rule-library PR's body lists E2's and C1's changes to existing reads first, then every row's API change, source → before → after.
+- [ ] **Step 4:** The rule-library PR's body lists E2's and the renames-plan rows' changes to existing reads first, then every row's API change, source → before → after.
