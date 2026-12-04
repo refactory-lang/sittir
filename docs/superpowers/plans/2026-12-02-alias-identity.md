@@ -879,7 +879,7 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
   - It joins `UNEXPECTABLE_CODES` in `compiler/diagnostics/grammar-diagnostics.ts`, beside `literal-split-not-keyword`.
   - **Cost:** one comparison per placed claim, at derive time only.
   - **Today it refuses nothing.** No grammar with bindings has a placed claim on its word once the consumers table's edits are made: rust, typescript and python on master, go and java on the rule library.
-- **What stays.** `wordDisplaysOf` has one caller, `unaliasWordDisplays`, the first thing enrich runs (Step 3). `AssembledAlias` covers the 10 flat displays only; the 8 never reach `aliasEnvelopeStorages`. The sweep's work stands.
+- **What stays.** `wordDisplaysOf` has one caller, `unaliasWordDisplays`, the first thing enrich runs (Step 3). `AssembledAlias` covers the 10 flat displays only; the 8 never reach `aliasEnvelopeStorages` after enrich. The raw stage (the base grammar, before enrich) still diagnoses them there, so `alias-envelopes.ts` keeps its skip of an envelope whose refs include the word (12-04, from the run: without it, typescript's raw stage raised `alias-envelope-storage-count` for `statement_identifier` and returned no rule catalog). The sweep's other work stands.
 
 **Parser ids.** Tree-sitter numbers alias symbols last, in name order, so dropping the 8 renumbers only the aliases after them. Every other id is unchanged.
 
