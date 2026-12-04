@@ -485,9 +485,9 @@ fn a_comment_beside_a_unit_keeps_its_side_through_the_units_site() {
 }
 
 /// The node of kind `kind` spanning `text` in `source`, written where a
-/// template writes a child's coordinate (`write_between_edges`) and followed
-/// by `,`, over the tree and over its records.
-fn written_before_a_comma<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str, kind: KindId, text: &str) -> (String, String) {
+/// template writes a child's coordinate (`write_between_edges`) between two
+/// `,`, over the tree and over its records.
+fn written_between_commas<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str, kind: KindId, text: &str) -> (String, String) {
     let mut written = (String::new(), String::new());
     over_tree_and_records::<G, N>(grammar, options, source, |tree, records| {
         let (own, held) = same_nodes::<G, _>(tree, records).into_iter().find(|(one, _)| one.grammar == kind && &source[Span { start: one.start, end: one.end }.range()] == text).expect("the node");
@@ -498,6 +498,7 @@ fn written_before_a_comma<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, o
             let options = options();
             let mut out = String::new();
             let mut writer = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(grammar.whitespace().0).with_indent(&options.indent).with_sources(sources).with_options(&options);
+            writer.text(",").expect("the comma");
             at.write_between_edges(&mut writer, false).expect("the slice");
             writer.text(",").expect("the comma");
             writer.finish().expect("the render");
@@ -515,8 +516,55 @@ fn a_boundary_arm_keyed_by_a_union_member_places_its_flank_in_both_storages() {
         let serde_json::Value::Object(settings) = serde_json::json!({"traitBounds": {"bounds": {"end": kind_ids::_NEWLINE.0}}}) else { unreachable!() };
         options::Options::read(&settings).expect("the settings read").resolve(&options::defaults()).expect("the flank admits a newline")
     }
-    let (tree, records) = written_before_a_comma::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, flank, "trait G { type N: fmt::Display; }", kind_ids::TRAIT_BOUNDS, ": fmt::Display");
-    assert_eq!((tree.as_str(), records.as_str()), (": fmt::Display\n,", ": fmt::Display\n,"));
+    let (tree, records) = written_between_commas::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, flank, "trait G { type N: fmt::Display; }", kind_ids::TRAIT_BOUNDS, ": fmt::Display");
+    assert_eq!((tree.as_str(), records.as_str()), (",: fmt::Display\n,", ",: fmt::Display\n,"));
+}
+
+#[test]
+fn a_rust_types_flank_keyed_by_a_union_member_places_both_edges_in_both_storages() {
+    use sittir_rust::render::{kind_ids, options};
+    fn flanks() -> ResolvedOptions {
+        let newline = kind_ids::_NEWLINE.0;
+        let serde_json::Value::Object(settings) = serde_json::json!({"types": {"item": {"start": newline, "end": newline}}}) else { unreachable!() };
+        options::Options::read(&settings).expect("the settings read").resolve(&options::defaults()).expect("the flanks admit a newline")
+    }
+    let (tree, records) = written_between_commas::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, flanks, "fn f(x: (fmt::Display, fmt::Debug)) {}", kind_ids::TYPES, "fmt::Display, fmt::Debug");
+    assert_eq!((tree.as_str(), records.as_str()), (",\nfmt::Display, fmt::Debug\n,", ",\nfmt::Display, fmt::Debug\n,"));
+}
+
+#[test]
+fn a_typescript_implements_flank_keyed_by_a_union_member_places_its_end_in_both_storages() {
+    use sittir_typescript::render::{kind_ids, options};
+    fn flank() -> ResolvedOptions {
+        let serde_json::Value::Object(settings) = serde_json::json!({"implementsClause": {"type": {"end": kind_ids::_NEWLINE.0}}}) else { unreachable!() };
+        options::Options::read(&settings).expect("the settings read").resolve(&options::defaults()).expect("the flank admits a newline")
+    }
+    let (tree, records) = written_between_commas::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, flank, "class C implements ns.B {}", kind_ids::IMPLEMENTS_CLAUSE, "implements ns.B");
+    assert_eq!((tree.as_str(), records.as_str()), (",implements ns.B\n,", ",implements ns.B\n,"));
+}
+
+#[test]
+fn a_typescript_types_flank_keyed_by_a_union_member_places_both_edges_in_both_storages() {
+    use sittir_typescript::render::{kind_ids, options};
+    fn flanks() -> ResolvedOptions {
+        let newline = kind_ids::_NEWLINE.0;
+        let serde_json::Value::Object(settings) = serde_json::json!({"types": {"item": {"start": newline, "end": newline}}}) else { unreachable!() };
+        options::Options::read(&settings).expect("the settings read").resolve(&options::defaults()).expect("the flanks admit a newline")
+    }
+    let (tree, records) = written_between_commas::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, flanks, "let x: A<ns.B, ns.C>;", kind_ids::TYPES, "ns.B, ns.C");
+    assert_eq!((tree.as_str(), records.as_str()), (",\nns.B, ns.C\n,", ",\nns.B, ns.C\n,"));
+}
+
+#[test]
+fn a_typescript_tuple_member_flank_keyed_by_a_union_member_places_both_edges_in_both_storages() {
+    use sittir_typescript::render::{kind_ids, options};
+    fn flanks() -> ResolvedOptions {
+        let newline = kind_ids::_NEWLINE.0;
+        let serde_json::Value::Object(settings) = serde_json::json!({"tupleTypeMembers": {"item": {"start": newline, "end": newline}}}) else { unreachable!() };
+        options::Options::read(&settings).expect("the settings read").resolve(&options::defaults()).expect("the flanks admit a newline")
+    }
+    let (tree, records) = written_between_commas::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, flanks, "let x: [ns.B, ns.C];", kind_ids::TUPLE_TYPE_MEMBERS, "ns.B, ns.C");
+    assert_eq!((tree.as_str(), records.as_str()), (",\nns.B, ns.C\n,", ",\nns.B, ns.C\n,"));
 }
 
 #[test]
@@ -526,6 +574,6 @@ fn a_boundary_arm_keyed_by_a_spelled_enum_member_places_its_site_in_both_storage
         let serde_json::Value::Object(settings) = serde_json::json!({"predefinedType": {"unique": {"after": kind_ids::_NEWLINE.0}}}) else { unreachable!() };
         options::Options::read(&settings).expect("the settings read").resolve(&options::defaults()).expect("the site admits a newline")
     }
-    let (tree, records) = written_before_a_comma::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, after, "let a: unique symbol;", kind_ids::TYPE_ANNOTATION, ": unique symbol");
-    assert_eq!((tree.as_str(), records.as_str()), (": unique symbol\n,", ": unique symbol\n,"));
+    let (tree, records) = written_between_commas::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, after, "let a: unique symbol;", kind_ids::TYPE_ANNOTATION, ": unique symbol");
+    assert_eq!((tree.as_str(), records.as_str()), (",: unique symbol\n,", ",: unique symbol\n,"));
 }
