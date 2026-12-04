@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { grammarPackage } from '../../grammars.ts';
 import { compileGrammar } from '../compile.ts';
+import { loadPackageIdTables } from '../generated-metadata.ts';
+import { buildNodeModel } from '../../emitters/node-model.ts';
+import { resolvedModelNodes } from '../../bindings/input.ts';
 import { AssembledAlias, aliasesByStorage, storageNodeOf } from '../model/node-map.ts';
 
-const { nodeMap } = await compileGrammar({ package: grammarPackage('typescript') });
+const generatedIdTables = await loadPackageIdTables(grammarPackage('typescript'));
+const { nodeMap } = await compileGrammar({ package: grammarPackage('typescript'), generatedIdTables });
 
 describe('an alias over a visible kind is an AssembledAlias', () => {
 	const alias = nodeMap.nodes.get('interface_body')!;
@@ -51,5 +55,19 @@ describe('the lazy storage node', () => {
 	it('throws alias-storage-missing when no node has its storage kind id', () => {
 		const alias = new AssembledAlias(identity as never, -1, new Map());
 		expect(() => alias.storageNode).toThrow(/alias-storage-missing|no node has its storage kind id -1/);
+	});
+});
+
+describe('an alias in the node model', () => {
+	const model = buildNodeModel(nodeMap, generatedIdTables);
+
+	it('writes its own builder route, and resolves with it over its storage', () => {
+		const entry = model.nodes.find((node) => node.kind === 'interface_body')!;
+		expect(entry).toMatchObject({ modelType: 'alias', aliasStorage: 'object_type', builderPath: ['interfaceBody'] });
+		const resolved = resolvedModelNodes(model.nodes as never) as readonly { kind: string; builderPath?: readonly string[]; builderPathAlternates?: unknown }[];
+		const body = resolved.find((node) => node.kind === 'interface_body')!;
+		expect(body.builderPath).toEqual(['interfaceBody']);
+		expect(body.builderPathAlternates).toBeUndefined();
+		expect(resolved.find((node) => node.kind === 'object_type')!.builderPathAlternates).toEqual([['primaryType', 'object']]);
 	});
 });

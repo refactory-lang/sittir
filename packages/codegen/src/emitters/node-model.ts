@@ -149,6 +149,8 @@ interface SerializedAlias {
 	aliasStorage: string;
 	typeName: string;
 	irKey: string;
+	builderPath?: readonly string[];
+	builderPathAlternates?: readonly (readonly string[])[];
 	seated?: true;
 	renamedFrom?: string;
 	splitFrom?: string;
@@ -271,6 +273,8 @@ function serializeAlias(node: AssembledAlias<StorageNode>, storage: StorageNode)
 		aliasStorage: storage.kind,
 		typeName: node.typeName,
 		irKey: node.irKey,
+		...(node.builderPath === undefined ? {} : { builderPath: node.builderPath }),
+		...(node.builderPathAlternates === undefined ? {} : { builderPathAlternates: node.builderPathAlternates }),
 		...(node.seated ? { seated: true as const } : {}),
 		...(node.renamedFrom === undefined ? {} : { renamedFrom: node.renamedFrom }),
 		...(node.splitFrom === undefined ? {} : { splitFrom: node.splitFrom }),

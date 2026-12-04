@@ -72,6 +72,8 @@ export interface NodeModelAlias {
 	readonly aliasStorage: string;
 	readonly typeName: string;
 	readonly irKey: string;
+	readonly builderPath?: readonly string[];
+	readonly builderPathAlternates?: readonly (readonly string[])[];
 	readonly seated?: true;
 	readonly renamedFrom?: string;
 	readonly splitFrom?: string;
@@ -88,7 +90,7 @@ export function resolvedModelNodes<N extends { readonly kind: string; readonly m
 		const storage = byKind.get(alias.aliasStorage);
 		if (storage === undefined) throw new Error(`node model: alias '${alias.kind}' names storage '${alias.aliasStorage}', which has no entry`);
 		const { modelType: _alias, aliasStorage: _storage, ...identity } = alias;
-		return { ...storage, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, ...identity };
+		return { ...storage, builderPath: undefined, builderPathAlternates: undefined, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, ...identity };
 	});
 }
 
