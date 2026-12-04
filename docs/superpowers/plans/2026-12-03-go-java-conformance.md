@@ -51,6 +51,7 @@ go/ast, javac and the JLS are from memory and were not checked. "After" and "Edi
   - C2 (typescript, python), C3 (python), C4 (typescript), C10 (typescript, python, rust), C18 (typescript);
   - N5 (python), N23 (python, rust), V1 (typescript), Y7 (rust);
   - H17, whole (python, rust);
+  - X7 (python), in Task 3's commit: E8's and O10's `type.expression.*` paths make `type.expression` a namespace, which python's alias blocks. Python's 17 annotation slots take `V.Type.AnyWithExpression<G>`; no python read changes kind, and Task 6 Step 2's python +0 −0 holds it;
 - Tasks 2–6, as amended below.
 
 **Follow-up, a separate PR (tooling):**
