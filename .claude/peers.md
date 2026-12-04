@@ -16,11 +16,18 @@ For every peer:
 7. **Before proposing or costing a change, look the fact up where the architecture already holds it.** Search the glossary and the docs through Infigraph (`search` with `scope="docs"`, `get_doc_context` on the symbol) and read the generated artifacts, before deriving a fact by hand or re-deriving it in a proposal. A fact about a grammar's nodes is in that grammar's `packages/<lang>/.sittir/node-model.json5` (which kinds are leaves whose text varies, which are fixed tokens, hidden kinds, supertypes); what the parser itself saw is `.sittir/src/grammar.json`; the phases and the two-pipeline model are in `docs/compiler-phase-glossary.md` and `.claude/architecture.md`. A proposal names the artifact or glossary entry each such fact came from. A count of "every token" or "every leaf" that the model splits (fixed text against variable text) is given split.
 8. **No invented concepts, principles or terms.** A report, proposal or spec uses the words the architecture, the specs, the glossary and the code already use, with the meaning they give them, and classifies a thing by the role the architecture gives it. A token of a parse is slot content (a node, a leaf whose text varies, or a unit whose kind id is the slot's value), or trivia (an extra), or a fixed token (the rule's own literal text, which no slot holds and the template writes): "fixed token is what isn't a slot or trivia or a leaf". A model, a category or a label a peer makes up for a costing ("model L", "zero-width fixed rows") is marked as its own shorthand where it is introduced, tied to the existing terms it is made of, and never carried into a spec or relayed as if the architecture held it. Where no existing term fits, say so and ask; a new term enters through the spec it is defined in.
 
+9. **Performance is developed and gated on ARM64** (the user, 2026-12-04). ARM64 is the reference architecture for performance work and acceptance gates.
+   - An implementation iteration runs its paired benchmarks on ARM64 only, not on both architectures.
+   - Correctness validation still runs on both.
+   - x64 performance validation runs at major architectural milestones and releases, or when there is evidence of architecture-dependent behaviour.
+   - There are no architecture-specific optimization paths. Optimize the representation, allocations, crossings and computational work, rather than chasing each timing variation on each CPU.
+   - A small, quantified overhead that correctness requires is an acceptable trade-off, subject to the user's approval. Report it, with its measured cost, rather than redesigning again and again to remove it.
+
 For `sittir-brainstorm`:
 
-9. **A ruling goes into the spec first,** and the plan task if it changes the work. The message to a peer then cites the path and section; it doesn't carry the ruling as its only copy.
-10. **A new design that changes an existing spec** amends that spec, or is linked from it with the superseded sentences named.
-11. **This table changes with the work.** A row is updated in the same commit that hands a peer a new task.
+10. **A ruling goes into the spec first,** and the plan task if it changes the work. The message to a peer then cites the path and section; it doesn't carry the ruling as its only copy.
+11. **A new design that changes an existing spec** amends that spec, or is linked from it with the superseded sentences named.
+12. **This table changes with the work.** A row is updated in the same commit that hands a peer a new task.
 
 ## Bindings
 

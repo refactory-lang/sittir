@@ -166,7 +166,7 @@ export function storageNodeOf<T extends StorageNode>(node: T | AssembledAlias<T>
 }
 
 // on AssembledNodeBase, inherited by every node class:
-static [Symbol.hasInstance]<V>(value: unknown extends V ? V : AssembledAlias extends V ? never : V): boolean {
+static [Symbol.hasInstance]<V>(value: unknown extends V ? V : [Extract<V, { modelType: 'alias' }>] extends [never] ? V : never): boolean {
 	return Function.prototype[Symbol.hasInstance].call(this, value);
 }
 
@@ -315,8 +315,8 @@ Every line on master that branches on whether a node is an alias, or reaches its
 | `emitters/shared.ts:686` | `target.aliasStorageNode === undefined ? target.resolvedKindId : undefined` | `node.modelType === 'alias' ? undefined : target.resolvedKindId`, with `node` the value's node and `target = storageTargetOf(storageNodeOf(node), nodeMap)` |
 | `emitters/node-model.ts:264` | writes `aliasStorage` per node | deleted; `serializeNode`'s `alias` case writes the alias entry (Task 4) |
 | `bindings/derive.ts:287` (`resolveKind`) | re-routes an alias through `aliasStorage` by name | deleted |
-| `bindings/routes.ts:908` | `claims = envelope?.storage.kind ?? node.aliasStorage ?? kind` | `claims = envelope?.storage.kind ?? kind` |
-| `bindings/facts.ts:207`, `bindings/input.ts:61, 177` | `aliasStorage` on the resolved model node | deleted |
+| `bindings/routes.ts:908` | `claims = envelope?.storage.kind ?? node.aliasStorage ?? kind` | unchanged (12-04, from Task 4 Step 5's check): the bindings' claims are written on the storage kind, so which kind's claims an alias's slots take is shape, read through its storage. Dropping `aliasStorage` here broke 24 routes |
+| `bindings/facts.ts:207`, `bindings/input.ts:61, 177` | `aliasStorage` on the resolved model node | kept (`aliasStorage: string \| null`), resolved from the alias entry's `aliasStorage`, for the claims row above |
 | `compiler/model/reserved-wordsets.ts` `wordLeafKinds` (source patch) | `word.aliasDisplays` | `[word.kind, ...(aliasesByStorage(nodeMap).get(word.kindId!) ?? []).map((alias) => alias.kind)]` |
 
 - **The two bindings rows** can change what the bindings derive. Task 4 Step 5 checks that they don't. Any difference goes to brainstorm as an exception for the user (Stop rule 4).
@@ -604,15 +604,13 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
   - A fold of a keyword onto the word (typescript 1 ← 54, python 1 ← 120) is a relaxation, which `decided_kind`'s relaxation arm decides, not a union.
   - Go's 159 ← 268 and csharp's 233 ← 234, 235 and 238 ← 239 are on the rule-library branch. Their crates follow the same code once both PRs merge.
   - **The presence keyword (regex).** `node-projection.ts::presenceKeyword` keys an aliased presence keyword by its `parseKindId`. Regex `dash` (#14, shown as #20) is one, in `character_class`'s `leading` and `trailing` and `class_range`'s `start` and `end`. List every run-time test of that id (the generated `presence = …` attributes and the macro's `presence_check`), each with whether it tests the tree's `(grammar, display)` at read or a row's kind over records. A test over records is Stop rule 6.
-    - **Answered (12-03): `class_range`'s `start` and `end` gates.** `render_class_range` places the dash's sites around a slot that holds the `Dash` arm, under `start.kind_in(&*w, &[KindId(14)])`.
+    - **Found 12-04: the trivia side lists (`SurfaceKinds::holds_inner` / `places_inner`, `trivia_table.rs`).** They test `inner.contains(kind) || inner.contains(display)`. Typescript's `SURFACE_KINDS.inner` holds 289 (`formal_parameters`) but not 452 and 453 (the get and set accessor signatures' members, shown as 289), and the row now holds the member, so `interface I { set x(/* c */) }` loses its comment's Inner place over records. The fix is at codegen: the side lists are written over decided kinds, each union member whose shown kind holds a side joining the list from `decidedKindOf`'s fact, so the run-time test is unchanged. Red: the setter source, placed Inner, in both storages. Any reader found in this audit that tests a shown id the same way joins the fix.
+    - **Answered (12-03), corrected 12-04 by run-time instrumentation: `class_range`'s `start` and `end` gates hold.** `render_class_range` places the dash's sites around a slot that holds the `Dash` arm, under `start.kind_in(&*w, &[KindId(14)])`.
       - The ids are the arm's (`#[kind(kind::DASH)]`), and a built `Dash` passes.
-      - A parsed dash is a `SlotCell::Parsed` cell, and `RecordSlot::kind_in` answers with the cell's kind. Implement reports that kind as 20, the shown id, before and after Step 3. So over records the gate is never true, and a parsed `[--/]` places different sites from a built one.
-      - This is a latent defect on master. Not checked: whether any option sits at those sites, so whether any row moves.
-      - **The fix is the cell, not the gate.** The kind a parsed cell answers a gate with is the read's decided kind, `decided_kind(14, 20)`. Regex's `decided_kind` has no arm for 20, so that kind is 14: the arm's own id, the one the builder writes.
-      - Find where the read writes a slot leaf's cell kind (`Cell::NamedLeaf`, `NamedUnit`), and write the decided kind there, the one value Step 3 writes into the row. Step 2's `row_kind.rs` then has to cover a slot's leaf. If a reader needs the shown id in that cell, that is Stop rule 6 again.
-      - The tree path asks `RenderSink::kind_of`, which must answer the same decided kind. Implement checks this and fixes it in the same way if it doesn't.
-      - **Every gate of this shape.** List every generated `kind_in(&[…])` gate in the five crates whose ids include a grammar id the parser shows as another: the unions in the table below and the alias displays. Each gets the test.
-      - **Test,** in arena and object storage and for the built node: in `[--/]` the `start` gate is true, and in `[a-z]` it is false. Not checked: that tree-sitter reads `[--/]` with a dash `start`. If it doesn't, use a regex corpus entry that does.
+      - A parsed dash in `start` or `end` is a unit cell, not a `SlotCell::Parsed` cell, so `RecordSlot::kind_in` answers from the variant's constant, 14, and the gate is true. The kind-20 parsed cells are real `class_character`s (`/`, `a`, `z`), and for them the gate is correctly false. The earlier answer, that over records the gate is never true, rested on a static reading that wasn't checked, and it was wrong.
+      - No cell change and no `kind_of` change. A test pins it: `[--/]` renders alike from the tree and from records with `dash`/`before` set to a newline (`"[\n-\n-/]"`), and forcing the unit gate false changes the record render to `"[-\n-/]"`.
+      - **Every gate of this shape:** a census of the gates whose ids include a folded member of the union table below finds only `render_class_range`'s `start` and `end`. Gates on alias displays are not enumerated.
+      - Not checked: the built node on its own (it is the same unit variant, constant 14); and `[a-z]`'s false answer, which rests on the instrumentation, since `class_character` admits no newline before it and its render can't tell true from false.
 
   The audit also confirms that no row id is reachable through `createEngine`: no API rows. The audit table goes in the PR body.
 - [ ] **Step 2: Write the failing test.** `rust/crates/sittir-parity-tests/tests/row_kind.rs` reads the paired corpora of all five grammars in arena storage. For every parsed leaf and every `MISSING` unit, the kind its cell holds equals the row's second id. It fails today on the union members (for example typescript `string_double`'s fragments: cell #99, row #176).
@@ -658,6 +656,9 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
     - Every `EdgeLevel` carries `stamp` on both paths: `nodes::for_each_edge_part` computes it for each level with `ReadCtx::stamped_kind`, and `Lookups::edge_levels`' top level uses `at.stamp`. So no per-level work is added; only the key changes.
     - Object storage renders through the tree (`ParsedTree`) and arena storage through records. Both reach `boundary_marks`, so this one change covers both.
     - `EdgeLevel`'s doc says the boundary arm names a level by its stamp, not by its shown id.
+    - **A spelled enum ends the chain at its member, on both paths** (12-04, from the run). A unit read from a token's text, such as typescript's `unique symbol` (records: unit #125, the member), is the last level on records, while the tree went one level further, to the token (stamp #44 `symbol`, shown #125). Keyed by stamp, the two paths then pick different arms (`PREDEFINED_TYPE_SYMBOL_KEYWORD_AFTER` against `PREDEFINED_TYPE_UNIQUE_AFTER`). The tree's chain ends where records' does, at the member, its level taken from the same unit function as Step 7's (one derivation). A lookup that tries two keys, and a decided kind for anonymous aliases, stay out.
+      - Census every spelled enum an edge chain reaches, in all five grammars, before the code. The rows that move are the spelled enums' only.
+      - **Test with teeth:** a render with a non-default flank at a member-keyed boundary and at `unique symbol`, in both storages. `placed`, the test helper, mirrors the lookup, so the edge tests alone don't exercise it.
   - **Codegen.** `render-module.ts::boundaryElementsOf` keys each element by `decidedKindOf(its storage's grammar id, its parseKindId)`. An element with no `parseKindId` keeps its own id, which is already its decided kind.
   - **Expected `options.rs` diff:**
     - An arm keyed by a union's shown id splits by its elements' storages. An element stored as the shown id keeps that key, and an element stored as a member is keyed by the member's id. The arms keyed by a shown id today:
@@ -697,7 +698,7 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
     - `predict-id-tables.test.ts` pins the predicted folds equal to parser.c's for every grammar it covers, beside the rows it pins already. A mismatch the rule doesn't explain is Stop rule 6.
   - **The readers, listed before the stamp.** List every reader of an entry's `parseId`, with Infigraph `search` for `\.parseId\b` and `regex=true`. Then list, per grammar, the entries whose `parseId` the union stamp changes. Expected: typescript #99 and #100 only. This is not checked; every other slot value already agrees with the map, but entries no slot reads may not. Each reader is one of three kinds:
     - **It reads the shown id.** These are `parseId ?? id` as a parse kind or an accepted id: `deriveValuesForRule`'s `parseKindId`s, `render-module.ts`'s two, `wrap.ts`, `assemble.ts` and `link.ts::stampAliasTargetId`. They get the public id, as intended.
-    - **It reads the id as a storage id.** `link.ts` stamps a symbol reference's `kindId` from `parseId ?? id` in `stampSymbolRefKindIds`, `canonicalizeRuleLiterals`, `memberRef` and the literal visit. `deriveValuesForRule` then takes `storageKindId` from `rule.kindId`. A storage id that moves is Stop rule 6, not a hunk to keep.
+    - **It reads the id as a storage id.** `link.ts` stamps a symbol reference's `kindId` from `parseId ?? id` in `stampSymbolRefKindIds`, `canonicalizeRuleLiterals`, `memberRef` and the literal visit. One exception: `canonicalizeRuleLiterals`'s site for an `ALIAS` rule reads the shown id, since an `ALIAS` node's `kindId` is the alias's own shown id. It keeps `entry.parseId ?? entry.id` (12-03, implement's regen then matches the expected diff exactly). `deriveValuesForRule` then takes `storageKindId` from `rule.kindId`. A storage id that moves is Stop rule 6, not a hunk to keep.
       - **Answered (12-03), regex 19.** With the union stamp, `stampSymbolRefKindIds` moved a reference to `bslash_dash` from kind 19 to 37. Regex `node.rs` then dropped `BSLASH_DASH` from `CharacterClassClassAtomsNodeSlot` and `TermGroupContentNodeSlot`.
       - A member's storage is its own id. Only its shown id is the public one. So these four readers take a stamped member's `kindId` from `entry.id`, and keep `parseId ?? id` for an alias row.
       - A stamped member has a `parseId` and no `parseName`; an alias row has both (checked over every grammar's tables before the stamp). That is the one test: one named predicate in `symbol-table.ts`, which the four readers and `isDissolvedHiddenRef` share.
@@ -746,6 +747,7 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
     - So the one derivation of a unit's kind is the slot's unit function at the child's position. The read, the parsed arena and built records all use it; only the parsed-tree walk departs from it.
   - **The fix, in `sittir-core/src/engine.rs::descendants_under`.**
     - Take a kid that is not a held unit, whose holder routes `Router::Children(route, slot_unit, _)`, and whose `route(&kid)` is `Route::Slot { slot, .. }`. It is listed with `unit = slot_unit(slot, nodes, &kid)`.
+    - **A presence flag's slot has no unit** (12-04, from the run): `slot_unit` answers `None` there, and the walk then lists the keyword as a node where records list a unit. A corpus walk of all five grammars shows every `Slot`-routed kid with no slot unit and an `AnyNode` unit is a presence flag: rust `mutable_specifier`; regex `dash`, `bslash_dash`, `_negation`, `_lazy`; scm `_anchor`; typescript `override_modifier`, `optional_chain`, `_optional_chain_marker`. So the unit is `slot_unit(slot, nodes, &kid).or_else(|| AnyNode::unit_id(&kid))`. By the same walk, the only rows where the slot's unit differs from `AnyNode`'s are rust `crate` (476 against 126) and `self` (479 against 124), the intended ones. A macro change giving flag slots a unit id stays out (no macro change).
     - The walk already calls `router(&holder)` and `route(&kid)` for each such kid to decide `written_by_holder`. The unit is now taken after the route instead of before it.
     - A holder with no `Children` router (`Envelope`, `Interior`, or none) keeps `AnyNode::unit_id`.
     - No macro, codegen or generated change. The `unitKindIdsOf` edit stays reverted.
@@ -865,8 +867,15 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
 - **The readers read the reference.** Each reads the two lists from the word reference its slot holds:
   - `compiler/model/reserved-wordsets.ts::stampReservedWordsets` becomes a read. A slot's `effectiveWordsets` is its word reference's `reservedWordsets`, and `checksReserved` and `wordLeafReserved` read them. Its `placedUnder` pass and its `AssembledAlias` branch go: they existed because a display was a node with slots of its own.
   - `factories.ts` (~183, ~335, ~448 `rejectKeywordText`) and `render-module.ts::foldsWithRelaxed` read the slot's lists.
+  - **A slot that reaches the word through supertypes** (12-04, from the run). Not every checked slot holds a word reference. In typescript, 60 expression slots reach the word only through `primary_expression`, which relaxes `export` and `new`, and 38 type slots reach it through supertypes that relax nothing.
+    - A slot's relaxed set is the union of `relaxedKeywords` over every word reference it reaches, directly or through its supertypes. Link stamps the supertype reference's `relaxedKeywords` once (`SubtypeRef`), and no reader walks the supertypes again.
+    - The slot's reserved list is its wordsets' words minus that set.
+    - **No grammar-wide subtraction remains.** With the displays dissolved, typescript's grammar-wide union covers all 35 global reserved words, because `member_expression.property` relaxes every one. Subtracting it would leave strict builders refusing nothing.
+    - **Delta from base:** a slot that reaches no relaxing reference also refuses `export` and `new`, as the parser does there. That covers the word slots that relax nothing (a class name, a break label, `nested_identifier`) and the type slots. Expression slots are as base. The delta is listed in the PR body's behaviour changes.
+    - **Witness:** probe the parser at one site of each kind of slot: a word slot that relaxes nothing, one that relaxes two words, an expression slot, a type slot, and any slot under a `RESERVED` wrapper that reaches the word through a supertype. Each probe fills the slot with every word in its computed list and with each relaxed word. The strict builder refuses exactly what the parser refuses.
   - `kind-id-rust.ts`: `decided_kind`'s relaxation arm is `(<keyword ids>, <word id>) => display`, where the keyword ids are the union over the word references' `relaxedKeywords`, sorted. There are no word-display arms and no `wordDisplayIds`. `relaxationTable`, `relaxedKeywordIds` and `relaxedDisplayIds` go.
   - `node-model.ts`: the grammar-level `relaxes` table goes. A slot whose value is the word gains its reference's `relaxedKeywords` and `reservedWordsets`. `tools/src/validate/common.ts::relaxesOf` reads those.
+    - **The fixed word names stay a grammar-level fact** (12-04, from the run). `NodeMap.fixedNameLiterals` (python `__init__`, typescript `constructor`) are fixed tokens in templates, held by no word slot, and today both `decided_kind`'s arm and the `relaxes` table include them. So node-model writes a grammar-level `fixedNameLiterals` where `relaxes` was; `decided_kind`'s relaxation arm is the word references' `relaxedKeywords` together with the fixed word names, and its output is unchanged; and `relaxesOf` reads the same union through one helper. Without it the validator loses `__init__`'s identity.
   - `bindings/grammar-bindings.ts`: `relaxedTexts` and `relaxedFamilyOf` stop re-deriving relaxation from the rules (and `deriveGrammarBindings` stops calling `wordDisplaysOf`); they read the node model's slot lists.
   - `NodeMap.relaxedLiterals` and `relaxedDisplayLiterals` go, with every phase that carries them.
 - **The derive refuses a placed claim on the grammar's word.** In `deriveGrammarBindings`, a claim with a placement (`within` not empty) whose kind is the grammar's `word` fails with the grammar diagnostic `placed-claim-on-word` (`severity: 'fail'`, `canProceed: false`), and the derive makes no split for it.
@@ -878,7 +887,7 @@ The user chose "Grammar layer, in enrich" (spec master `44654a0dc`, A.6 "The wor
   - It joins `UNEXPECTABLE_CODES` in `compiler/diagnostics/grammar-diagnostics.ts`, beside `literal-split-not-keyword`.
   - **Cost:** one comparison per placed claim, at derive time only.
   - **Today it refuses nothing.** No grammar with bindings has a placed claim on its word once the consumers table's edits are made: rust, typescript and python on master, go and java on the rule library.
-- **What stays.** `wordDisplaysOf` has one caller, `unaliasWordDisplays`, the first thing enrich runs (Step 3). `AssembledAlias` covers the 10 flat displays only; the 8 never reach `aliasEnvelopeStorages`. The sweep's work stands.
+- **What stays.** `wordDisplaysOf` has one caller, `unaliasWordDisplays`, the first thing enrich runs (Step 3). `AssembledAlias` covers the 10 flat displays only; the 8 never reach `aliasEnvelopeStorages` after enrich. The raw stage (the base grammar, before enrich) still diagnoses them there, so `alias-envelopes.ts` keeps its skip of an envelope whose refs include the word (12-04, from the run: without it, typescript's raw stage raised `alias-envelope-storage-count` for `statement_identifier` and returned no rule catalog). The sweep's other work stands.
 
 **Parser ids.** Tree-sitter numbers alias symbols last, in name order, so dropping the 8 renumbers only the aliases after them. Every other id is unchanged.
 
@@ -1000,6 +1009,8 @@ interface SerializedAlias {
 	aliasStorage: string;
 	typeName: string;
 	irKey: string;
+	builderPath?: readonly string[];
+	builderPathAlternates?: readonly (readonly string[])[];
 	seated?: true;
 	renamedFrom?: string;
 	splitFrom?: string;
@@ -1013,6 +1024,8 @@ function serializeAlias(node: AssembledAlias, storage: StorageNode): SerializedA
 		aliasStorage: storage.kind,
 		typeName: node.typeName,
 		irKey: node.irKey,
+		...(node.builderPath === undefined ? {} : { builderPath: node.builderPath }),
+		...(node.builderPathAlternates === undefined ? {} : { builderPathAlternates: node.builderPathAlternates }),
 		...(node.seated ? { seated: true } : {}),
 		...(node.renamedFrom === undefined ? {} : { renamedFrom: node.renamedFrom }),
 		...(node.splitFrom === undefined ? {} : { splitFrom: node.splitFrom }),
@@ -1021,6 +1034,7 @@ function serializeAlias(node: AssembledAlias, storage: StorageNode): SerializedA
 }
 ```
 
+  - **The builder path is identity** (12-04, from the run): an alias entry writes its own `builderPath` and `builderPathAlternates`, the display's builder route, and `resolvedModelNodes` takes every identity field from the alias entry, never from its storage, which supplies shape only. Without them the spread took the storage's (`method_declaration` → `["functionDefinition"]`), and `bindings-inventory --check` reported 24 routed members no interface declares. The types above are the shape implement confirms against `AssembledAlias`.
   - Add `| SerializedAlias` to `type SerializedNode`. `serializeNode`'s `alias` case (R1) returns `serializeAlias(n, n.storageNode)`.
   - `buildNodeModel` skips the factory-data fields for an alias entry: right after `serializeNode(...)`, write `if (serialized.modelType === 'alias') { nodes.push(serialized); continue; }`.
 - [ ] **Step 2: The reader helper** in `bindings/input.ts`:

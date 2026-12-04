@@ -1,0 +1,214 @@
+# Paired benchmark runner: one runner over built trees, locally and in CI
+
+**Status:** Approved by the user, 2026-12-04 (§ Decided). Written by sittir-brainstorm. The requirements are the user's (§ Requirements).
+
+## Why
+
+A question about one release check cost two ARM64 runs of about 3.5 hours each. Each run:
+
+- checked out, installed and built every version (32 minutes on the arm runner);
+- then timed five rotating rounds of the whole suite for about eight versions, one after another on one runner;
+- spent most of that time on rows the candidates couldn't move.
+
+Iterating on performance needs answers in minutes. They should come from builds that already exist, under a protocol that bounds noise by measuring it, not by repeating everything.
+
+## Requirements (the user, 2026-12-04)
+
+**Building and benchmarking are separate.**
+
+- The runner consumes two or more already-built distributions. It never clones, installs, regenerates or rebuilds a tree.
+- Locally it reads the development tree's own builds and a standing, prebuilt master reference.
+- It reuses the normal development build, with incremental TypeScript and Rust. A TypeScript-only change needs no native rebuild.
+- Reference builds are cached by commit, toolchain and build configuration.
+- Compatibility and freshness are verified before measuring. A stale or incompatible build is refused, never silently rebuilt.
+- Native local execution is the default. Docker is optional, for Linux-specific reproduction only.
+- Uncommitted working-tree changes can be measured without experimental commits, branches or pushes. The source fingerprint is recorded with the results.
+- The same runner runs in CI from the build store.
+
+**The protocol.**
+
+- Reduce repetition rather than overcoming environmental variability through exhaustive repetition.
+- Default to three independent, interleaved A/B process pairs with calibrated, time-based measurement windows. More pairs are added only under a predefined sampling policy, when the first result is inconclusive.
+- Forced-GC workloads are selectable separately.
+- Process CPU time is recorded beside wall-clock time.
+- Where supported, instructions retired and context switches are collected in separate diagnostic runs.
+- System load, memory pressure and thermal conditions are monitored, and contaminated runs are flagged by predetermined criteria.
+- A lightweight periodic A/A control establishes the machine's noise floor.
+- Raw samples are kept. No measurement is discarded merely because it shows a regression.
+- No builds or other benchmark workers run during timed measurement.
+- CPU affinity and isolated cores are supported on Linux. Neither Docker nor a dedicated machine is required for ordinary local development.
+- The first step is establishing whether native local measurements are stable enough.
+- The goal is reliable, minute-scale feedback, not maximum statistical precision on every experiment.
+
+**No Python harness.** The runner and its summary are TypeScript, run with plain `node` from built output.
+
+## Constraints
+
+- **The ARM64 reference.** Performance is developed and gated on ARM64 (.claude/peers.md).
+  - Local Apple Silicon results are for iteration.
+  - A landing gate is a CI ARM64 run of a pushed commit.
+  - Every report names its CPU.
+- **Like for like.** Every version in a run is built with the same profile, RUSTFLAGS, toolchain and build path, or the runner refuses. One harness, the runner's own tree, measures every version. A tree's own copy of the harness never measures it.
+- **Benchmarks run built output.** Workers run with plain `node` on `dist`, never through tsx, which forces `keepNames` and adds a `defineProperty` per generated function.
+- **The output-identity gate stays.** A version whose renders or edits differ from the identity tree fails the run, and its timing tables are read only after each differing entry is explained.
+- **One fact, one derivation.** The runner reuses the checks and fingerprints below and does not copy them (§ What exists).
+- **A failed gate stops the work for review.** Nothing is reverted or discarded.
+
+## What exists
+
+| need | existing piece | gap |
+|---|---|---|
+| measure built trees by path | `scripts/ci/paired-refs/run.py` takes `name=<tree>[@storage]`. `sittir tool bench-storage --baseline <tree>` compares the running tree with another built tree | two harnesses with two protocols |
+| refuse stale TypeScript output | `packages/tools/src/built.ts::staleBuilds` (`tsrs --build --dry`), and `measureBuilt` | reads only the runner's own tree; needs a tree argument |
+| refuse a stale or mismatched addon | `native-binary-freshness.ts::nativeBuildFreshness`: binary against native inputs, toolchain, build configuration (RUSTFLAGS among it), profile | none |
+| one build path for every version | `scripts/ci/paired-refs/build-path.mjs check` over the stamps in `node_modules/.cache/sittir/native-build` | none |
+| source fingerprint, uncommitted changes included | `scripts/ci/arena-benchmark-report.mjs::capture`: content digests of tracked source, compiled output, addons and wasm, plus `workingTreeDiffSha256`. `verify` compares before and after | tracked files only; an untracked source file is missed |
+| reference builds cached by commit, toolchain and configuration | `scripts/ci/paired-refs/build-store.mts`: addons labelled by platform, native fingerprint, toolchain and configuration; compiled packages by content hash. `benchmark-builds.yml` stores master's on every master push, on `ubuntu-24.04-arm` | no darwin bundles; a pull request's own builds aren't stored |
+| idle gate | `scripts/ci/arena-benchmark-idle.mjs::waitForIdle` (at least 75% idle, no live Infigraph watcher on the tree) | none |
+| peers kept off the measured cores (macOS) | `packages/tools/src/profile/hold-peers.ts::holdPeers`: other sessions' processes move to the efficiency cores through `taskpolicy`; a shared ledger; an `exclusive` hold that makes a second benchmark wait | macOS only, by design |
+| CPU identity | `scripts/ci/arena-benchmark-cpu.mjs::cpu` | none |
+| statistics | median of per-round ratios with a seeded bootstrap range, written twice in Python (`paired-refs/summarize.py`, `paired-refs/reference/summarize.py`); `median` again in `packages/tools/src/profile/storage-common.ts` | three copies |
+| workers | `corpus-worker.mjs`, `built-worker.mjs`, `construction-worker.mjs`, `held-worker.mjs`, about 1,300 lines of Node | fixed counts (2 s warmup, 50 + 50 batches); CPU time not recorded |
+| row selection | the row filter on the paired summary (the view PR) | none |
+
+## Approaches
+
+1. **One runner in `packages/tools`, grown from `bench-storage` (recommended).**
+   - `sittir tool paired-refs` owns versions, pairs, gates and the summary. The paired workers move beside `bench-storage`'s, and `bench-storage`'s and `bench`'s workloads become rows of the same runner.
+   - It already has the built-code refusal, the peer hold and the TypeScript statistics.
+   - Cost: every exported declaration gets a glossary entry, and the code carries no explanatory comments.
+2. **Port in place under `scripts/ci/paired-refs`.** `run.py` and `summarize.py` become `.mjs`, with a local entry script beside them.
+   - Less to move, and no glossary work.
+   - It keeps two harnesses (paired-refs and bench-storage) with two protocols, so the fact "how we time a version" has two sources.
+3. **Keep Python and add local wiring.** Refused by the requirements.
+
+## Design
+
+### Versions and where their builds come from
+
+A **version** is a built tree plus a node storage (object unless named), as in `run.py`. A run names two or more versions, and the first is the base each ratio is taken against.
+
+- **A local tree** is a path. The runner reads it as it is, uncommitted changes included.
+- **The local master reference** is a standing worktree, `scratchpad/wt-bench-master`, detached at a master commit and built in release.
+  - An explicit subcommand updates it: check out, install, `pnpm build`, build the addons. It's the one place a build happens, and never during a run.
+  - It is `git worktree lock`ed, because `infigraph worktree clean` takes any clean, unlocked tree contained in master, and this one would qualify.
+  - Its cargo target stays inside it and is reused across updates, so an update is incremental.
+- **A CI version** is restored from the build store (§ CI).
+
+### The gate before measuring
+
+For every version, in order, refusing with the first reason:
+
+1. `staleBuilds(tree)`: no TypeScript project is older than its sources.
+2. `nativeBuildFreshness(tree, grammar, profile)` for each grammar measured, with the profile the run names, else the profile the base tree's addons were stamped with.
+3. Every version's stamps agree on profile, toolchain, configuration and build path (`build-path.mjs check`).
+4. `capture()` fingerprints each tree, untracked non-ignored files included. The fingerprint goes in the receipt.
+
+After the last sample, `capture()` runs again. A tree whose fingerprint moved during the run fails the run.
+
+### The protocol
+
+- **A row** is one workload measured one way (corpus parse, a split built-text row, construction, a held-tree mode, …). Rows are named and selected by name or by named sets. The default set holds the timed rows without forced GC.
+- **A pair** is one fresh process of the base version and one of the other version, for one row, run back to back. The order alternates by pair, and the row order rotates by pair. With more than two versions, each non-base version pairs with the base in turn, so every ratio comes from adjacent processes.
+- **The window:**
+  - A worker warms up for a fixed time, then runs a fixed number of batches.
+  - The count is calibrated once per row, on the base version at the start of the run, so the window lasts about W seconds. Both versions then run that same count, so both do the same work and the identity hashes cover the same batches.
+  - The calibrated count goes in the receipt.
+- **A pair's ratio** is the other version's median batch time over the base's.
+- **The sampling policy, fixed before any run:**
+  - Start with three pairs per row.
+  - **Conclusive:**
+    - all pair ratios fall on the same side of the band [1/(1+δ), 1+δ] and outside it, which is a difference;
+    - or all fall inside it, which is no difference larger than δ.
+  - **Inconclusive:** two more pairs, up to nine in all. Then the row is decided by the median pair ratio and its seeded bootstrap range against the band. A range that straddles a band edge is reported inconclusive at δ, never resolved by more runs.
+  - δ for a row is the larger of the row's declared δ and the machine's current noise floor for that row (below).
+- **The A/A control:**
+  - A run starts and ends with one A/A pair (the base against itself) for one row of each worker kind: corpus, built, construction, held.
+  - Its ratios go in the run's receipts and in a noise-floor history kept per machine, under the tool's state directory locally and the run's artifact in CI.
+  - The noise floor of a row kind is the 95th percentile of |log ratio| over that history's last N A/A pairs.
+- **Forced GC:** rows whose worker forces collection (the corpus worker's matched window, the retained-memory worker, the held-tree modes) form their own set. The default set leaves them out, and a run includes them by naming the set.
+
+### Contamination
+
+These criteria are fixed in the tool, not chosen per run. A sample is **contaminated** when, at the start or end of its window:
+
+- the machine is less than 75% idle (`waitForIdle`'s threshold);
+- a build or test process outside the hold is running (cargo, rustc, tsrs, vitest, another benchmark worker);
+- memory pressure is above normal (macOS `kern.memorystatus_vm_pressure_level`; Linux PSI `memory some avg10`);
+- the thermal state isn't nominal (macOS `pmset -g therm`; Linux thermal zones and frequency caps where readable).
+
+What happens to it:
+
+- Each reading goes in the sample's receipt, contaminated or not.
+- A contaminated pair is kept and flagged. It doesn't count toward the sampling policy and is replaced once.
+- A row with more than one contaminated pair is reported contaminated.
+- Nothing is dropped, for contamination or for its result.
+
+**Isolation:**
+
+- Locally on macOS, the runner takes `holdPeers({ exclusive: true })` for the whole run. Other sessions' work moves to the efficiency cores, and a second benchmark waits for this one to end.
+- Whether a held peer still moves the numbers shows in the A/A pairs of real runs, not as an assumption.
+- On Linux, `--cpus` pins workers with `sched_setaffinity` (or `taskset`), and isolated cores are used when the kernel has them. Neither is required.
+
+### What is recorded
+
+**Per process:**
+- version, row, pair, order, calibrated count, start and end;
+- wall time per batch;
+- process CPU time (user and system, `process.resourceUsage()` around the window);
+- idle percentage, load, memory pressure, thermal state, peers held;
+- fingerprint, CPU identity, node and V8 versions.
+
+**Per row:** the pair ratios, the decision under the policy, δ and the noise floor used.
+
+Raw samples and receipts are kept as files beside the summary.
+
+**Diagnostic runs** are separate from timed ones and never mixed into their ratios:
+- **Linux:** `perf stat` with instructions retired and context switches.
+- **macOS:** context switches from `getrusage`. Instructions retired need root there, so they're reported as unsupported.
+
+### CI
+
+- **The benchmark job restores and measures.** It never builds.
+- **Master's bundles** come from `benchmark-builds.yml`, as today.
+- **A pull request's ARM64 build** stores its compiled packages and addons under the store's labels.
+  - Not checked: whether `ci.yml`'s release addons share the benchmark's build path. If they don't, `ci.yml`'s build takes the benchmark's flags, so one build serves CI and the benchmark.
+- **A candidate** whose native fingerprint equals feature's restores feature's addon, so only its compiled packages differ.
+- **Trust:**
+  - only master pushes write master's bundles;
+  - a bundle a pull request wrote serves only runs of that pull request;
+  - a restored addon passes `nativeBuildFreshness` like any other.
+- **Protocol:** the same as locally: three pairs, the sampling policy, and an A/A pair at each end of the job. A CI host changes from job to job, so the in-job A/A floor says whether this host was quiet.
+- **Not checked:** whether a restored tree still needs `pnpm install`, or whether the compiled-packages bundle can carry what the workers load.
+
+### Leaving Python
+
+| script | fate |
+|---|---|
+| `paired-refs/run.py`, `paired-refs/summarize.py` | replaced by the runner and its summary |
+| `paired-refs/probes/run-phase-time.py` | a row selection of the runner (one phase, no profiler) |
+| `paired-refs/probes/run-profile.py`, `run-phase-profile.py`, `run-phase-flat.py`, `run-parse-profile.py` | diagnostic modes of the runner |
+| `paired-refs/probes/run-probe.py`, `run-waiting.py`, `phase_trees.py` | not read; each is ported or retired when its workflow input moves to the runner |
+| `paired-refs/reference/run.py`, `summarize.py`, `profile.py`, `fetch-corpora.py` | the oxc reference harness; ported last, on the shared statistics module |
+
+One statistics module serves the paired summary, the reference summary and `bench-storage`.
+
+## Order
+
+1. **The runner's core:** versions, the gate, the pair protocol, the A/A control and the receipts, for the corpus and built rows. There is no study stop (§ Decided).
+2. **Local A/B:** the master reference subcommand, every paired row, the sampling policy, the summary.
+3. **CI:** the pull request's stored builds, the benchmark job switched to the runner, `run.py` and `summarize.py` deleted.
+4. **The rest of Python, and `bench-storage`'s and `bench`'s workloads as rows.**
+
+## Decided (the user, 2026-12-04)
+
+1. **The protocol's numbers:** W = 2 s windows, δ = 2% declared for every row, three pairs to start, nine at most, and an A/A pair at each end of a run. A different δ for a row comes back to the user.
+2. **Placement:** one runner, `sittir tool paired-refs` in `packages/tools`, grown from `bench-storage` (approach 1). The master reference is `scratchpad/wt-bench-master`, locked.
+3. **No stability study** (the user, later the same day: "no need to overthink no study just implement"). The runner is implemented through local A/B, the CI switch and the rest of Python without a study stop. The A/A control stays in every run, and its pairs build the noise-floor history that widens δ. That replaces § Order's first stage.
+
+## Left to the builder
+
+- How the calibration picks the count (one timed probe batch, or a short doubling search).
+- How the noise-floor history is stored and how long it's kept.
+- The subcommand and flag names beyond the command itself.
+- The receipt and summary file layout, kept close to today's so earlier runs stay comparable where the protocol allows.
