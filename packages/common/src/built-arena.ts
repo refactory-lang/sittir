@@ -1643,7 +1643,6 @@ export class Arena {
 	}
 
 	spanText(source: SourceText, words: ArrayLike<number>, node: number, span: { readonly start: number; readonly end: number }): string {
-		if (!source.live || words.length === 0) throw new Error(releasedRecord(node));
 		const text = source.text ?? this.#wholeText(source, node);
 		const { start, end } = span;
 		if (!(start <= end && end <= source.length)) throw new Error(`${start}..${end} is not a span of the source of the record at ${node}`);
