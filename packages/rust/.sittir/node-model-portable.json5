@@ -12700,17 +12700,6 @@
       ],
       "slots": [
         {
-          "name": "functionModifiers",
-          "route": "slot",
-          "slot": "function_modifiers",
-          "path": [
-            {
-              "owner": "method_declaration",
-              "slot": "function_modifiers"
-            }
-          ]
-        },
-        {
           "name": "name",
           "route": "slot",
           "slot": "name",
@@ -12755,13 +12744,123 @@
           ]
         },
         {
-          "name": "body",
-          "route": "slot",
-          "slot": "body",
+          "name": "async",
+          "route": "presence",
+          "via": [
+            {
+              "field": null,
+              "kind": "function_modifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "token": "async",
           "path": [
             {
               "owner": "method_declaration",
-              "slot": "body"
+              "slot": "function_modifiers"
+            },
+            {
+              "owner": "function_modifiers",
+              "slot": "modifier"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "const",
+          "route": "presence",
+          "via": [
+            {
+              "field": null,
+              "kind": "function_modifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "token": "const",
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "function_modifiers"
+            },
+            {
+              "owner": "function_modifiers",
+              "slot": "modifier"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "unsafe",
+          "route": "presence",
+          "via": [
+            {
+              "field": null,
+              "kind": "function_modifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "token": "unsafe",
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "function_modifiers"
+            },
+            {
+              "owner": "function_modifiers",
+              "slot": "modifier"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "default",
+          "route": "presence",
+          "via": [
+            {
+              "field": null,
+              "kind": "function_modifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "token": "default",
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "function_modifiers"
+            },
+            {
+              "owner": "function_modifiers",
+              "slot": "modifier"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "extern",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "function_modifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "function_modifiers",
+          "slot": "modifier",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "function_modifiers"
+            },
+            {
+              "owner": "function_modifiers",
+              "slot": "modifier"
             }
           ]
         },
@@ -12852,6 +12951,146 @@
             {
               "owner": "visibility_modifier_pub_scope_in_path",
               "slot": "path"
+            }
+          ]
+        },
+        {
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameters_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "parameters",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameters_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameters",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": "elements",
+              "kind": "parameters_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "parameters_elements_receiver_group",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "parameters_elements_receiver",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "parameters",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameters_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameters",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements_receiver",
+              "slot": "parameters_elements_receiver_group"
+            },
+            {
+              "owner": "parameters_elements_receiver_group",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "statements",
+          "route": "nested",
+          "via": [
+            {
+              "field": "body",
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block",
+          "slot": "statements",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "body"
+            },
+            {
+              "owner": "block",
+              "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "trailingExpression",
+          "route": "nested",
+          "via": [
+            {
+              "field": "body",
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block",
+          "slot": "trailing_expression",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "body"
+            },
+            {
+              "owner": "block",
+              "slot": "trailing_expression"
             }
           ]
         }
@@ -16102,17 +16341,6 @@
       ],
       "slots": [
         {
-          "name": "functionModifiers",
-          "route": "slot",
-          "slot": "function_modifiers",
-          "path": [
-            {
-              "owner": "signature_method_declaration",
-              "slot": "function_modifiers"
-            }
-          ]
-        },
-        {
           "name": "name",
           "route": "slot",
           "slot": "name",
@@ -16135,17 +16363,6 @@
           ]
         },
         {
-          "name": "parameters",
-          "route": "slot",
-          "slot": "parameters",
-          "path": [
-            {
-              "owner": "signature_method_declaration",
-              "slot": "parameters"
-            }
-          ]
-        },
-        {
           "name": "returnType",
           "route": "slot",
           "slot": "return_type",
@@ -16164,6 +16381,127 @@
             {
               "owner": "signature_method_declaration",
               "slot": "where_clause"
+            }
+          ]
+        },
+        {
+          "name": "async",
+          "route": "presence",
+          "via": [
+            {
+              "field": null,
+              "kind": "function_modifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "token": "async",
+          "path": [
+            {
+              "owner": "signature_method_declaration",
+              "slot": "function_modifiers"
+            },
+            {
+              "owner": "function_modifiers",
+              "slot": "modifier"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "const",
+          "route": "presence",
+          "via": [
+            {
+              "field": null,
+              "kind": "function_modifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "token": "const",
+          "path": [
+            {
+              "owner": "signature_method_declaration",
+              "slot": "function_modifiers"
+            },
+            {
+              "owner": "function_modifiers",
+              "slot": "modifier"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "unsafe",
+          "route": "presence",
+          "via": [
+            {
+              "field": null,
+              "kind": "function_modifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "token": "unsafe",
+          "path": [
+            {
+              "owner": "signature_method_declaration",
+              "slot": "function_modifiers"
+            },
+            {
+              "owner": "function_modifiers",
+              "slot": "modifier"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "default",
+          "route": "presence",
+          "via": [
+            {
+              "field": null,
+              "kind": "function_modifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "token": "default",
+          "path": [
+            {
+              "owner": "signature_method_declaration",
+              "slot": "function_modifiers"
+            },
+            {
+              "owner": "function_modifiers",
+              "slot": "modifier"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "extern",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "function_modifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "function_modifiers",
+          "slot": "modifier",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "signature_method_declaration",
+              "slot": "function_modifiers"
+            },
+            {
+              "owner": "function_modifiers",
+              "slot": "modifier"
             }
           ]
         },
@@ -16219,6 +16557,131 @@
             {
               "owner": "visibility_modifier_pub_scope_in_path",
               "slot": "path"
+            }
+          ]
+        },
+        {
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameters_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "parameters",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameters_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "signature_method_declaration",
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameters",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": "elements",
+              "kind": "parameters_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "parameters_elements_receiver_group",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "parameters_elements_receiver",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "parameters",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameters_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "signature_method_declaration",
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameters",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements_receiver",
+              "slot": "parameters_elements_receiver_group"
+            },
+            {
+              "owner": "parameters_elements_receiver_group",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "receiver",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameters_elements_receiver",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "parameters",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameters_elements_receiver",
+          "slot": "receiver",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "signature_method_declaration",
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameters",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements_receiver",
+              "slot": "receiver"
             }
           ]
         }

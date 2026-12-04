@@ -9614,6 +9614,10 @@ export const queryFlags: QueryFlags = Object.freeze({
 	[TSKindId.ImplItemSemi]: { unsafe: { op: 'present', slots: { '378': 0 } } },
 	[TSKindId.LetDeclaration]: { mutable: { op: 'present', slots: { '223': 0 } } },
 	[TSKindId.MethodDeclaration]: {
+		async: { op: 'child', slots: { '478': 1 }, of: { op: 'eq', text: 'async', slots: { '210': 0 } } },
+		const: { op: 'child', slots: { '478': 1 }, of: { op: 'eq', text: 'const', slots: { '210': 0 } } },
+		unsafe: { op: 'child', slots: { '478': 1 }, of: { op: 'eq', text: 'unsafe', slots: { '210': 0 } } },
+		default: { op: 'child', slots: { '478': 1 }, of: { op: 'eq', text: 'default', slots: { '210': 0 } } },
 		static: { op: 'child', slots: { '478': 4 }, of: { op: 'not', of: { op: 'is', types: [440], slots: { '230': 0 } } } }
 	},
 	[TSKindId.Parameter]: { mutable: { op: 'is', types: [57], slots: { '233': 0 } } },
@@ -9629,6 +9633,10 @@ export const queryFlags: QueryFlags = Object.freeze({
 		mutable: { op: 'is', types: [57], slots: { '231': 2 } }
 	},
 	[TSKindId.SignatureMethodDeclaration]: {
+		async: { op: 'child', slots: { '480': 1 }, of: { op: 'eq', text: 'async', slots: { '210': 0 } } },
+		const: { op: 'child', slots: { '480': 1 }, of: { op: 'eq', text: 'const', slots: { '210': 0 } } },
+		unsafe: { op: 'child', slots: { '480': 1 }, of: { op: 'eq', text: 'unsafe', slots: { '210': 0 } } },
+		default: { op: 'child', slots: { '480': 1 }, of: { op: 'eq', text: 'default', slots: { '210': 0 } } },
 		static: { op: 'child', slots: { '480': 4 }, of: { op: 'not', of: { op: 'is', types: [440], slots: { '230': 0 } } } }
 	},
 	[TSKindId.StaticItem]: {
@@ -10555,21 +10563,24 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	436: {
 		declarations: {
+			async: { types: [], kinds: [478, 480] },
 			byReference: { types: [], kinds: [206] },
+			const: { types: [], kinds: [478, 480] },
+			default: { types: [], kinds: [478, 480] },
 			mutable: { types: [], kinds: [206, 223] },
 			static: { types: [206], kinds: [478, 480] },
-			unsafe: { types: [], kinds: [214, 377, 378, 395, 396] }
+			unsafe: { types: [], kinds: [214, 377, 378, 395, 396, 478, 480] }
 		}
 	},
 	437: {
 		declarations: {
-			async: { types: [], kinds: [209] },
+			async: { types: [], kinds: [209, 478] },
 			byReference: { types: [], kinds: [206] },
-			const: { types: [], kinds: [209] },
-			default: { types: [], kinds: [209] },
+			const: { types: [], kinds: [209, 478] },
+			default: { types: [], kinds: [209, 478] },
 			mutable: { types: [], kinds: [206, 223] },
 			static: { types: [206], kinds: [478] },
-			unsafe: { types: [], kinds: [209, 214, 377, 378, 395, 396] }
+			unsafe: { types: [], kinds: [209, 214, 377, 378, 395, 396, 478] }
 		}
 	},
 	438: {
@@ -10660,7 +10671,7 @@ declare module '../types.js' {
 		readonly __flags__?: 'mutable';
 	}
 	interface MethodDeclaration {
-		readonly __flags__?: 'static';
+		readonly __flags__?: 'async' | 'const' | 'unsafe' | 'default' | 'static';
 	}
 	interface Parameter {
 		readonly __flags__?: 'mutable';
@@ -10690,7 +10701,7 @@ declare module '../types.js' {
 		readonly __flags__?: 'reference' | 'mutable';
 	}
 	interface SignatureMethodDeclaration {
-		readonly __flags__?: 'static';
+		readonly __flags__?: 'async' | 'const' | 'unsafe' | 'default' | 'static';
 	}
 	interface StaticItem {
 		readonly __flags__?: 'mutable' | 'byReference' | 'static';
@@ -11104,7 +11115,9 @@ declare module '../types.js' {
 		};
 	}
 	interface TraitInterfaceDeclarationBody {
-		readonly __slotFlags__?: { readonly declarations: 'byReference' | 'mutable' | 'static' | 'unsafe' };
+		readonly __slotFlags__?: {
+			readonly declarations: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'static' | 'unsafe';
+		};
 	}
 	interface ExtensionDeclarationBody {
 		readonly __slotFlags__?: {

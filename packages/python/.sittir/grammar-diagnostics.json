@@ -667,7 +667,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: body has no exact set"
+    "message": "declaration.member.method: flag privateName spells text, a delimiter of a list in a slot or an unset preset"
   },
   {
     "scope": "grammar",
@@ -676,22 +676,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.member.method.special: a template-spelled slot (name)"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.property.getter: body has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.property.setter: body has no exact set"
   },
   {
     "scope": "grammar",

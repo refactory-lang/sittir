@@ -30,6 +30,7 @@ const node = (kind: string, slots: readonly ModelSlot[] = [], extra: Partial<Mod
 	pattern: null,
 	variantOf: null,
 	splitFrom: null,
+	aliasStorage: null,
 	interiorPart: null,
 	textLeavesThrough: [],
 	shownAs: [],
@@ -289,6 +290,16 @@ describe("a base's claim on its clones", () => {
 		const routes = resolveRoutes(await cloned(['(function_definition) @declaration.function', '(constructor_declaration !modifiers) @declaration.constructor']));
 		expect(routes.stopped).toEqual([]);
 		expect(routes.readEntries.get('constructor_declaration')?.map((e) => e.vocab)).toContain('declaration.function');
+	});
+});
+
+describe("an alias's slots", () => {
+	it("take the claimed names written on its storage kind", async () => {
+		const input = await grammar(['(function_definition body: (_) @content) @declaration.function', '(method_declaration) @declaration.method'].join('\n'));
+		const model = new Map(input.model);
+		model.set('method_declaration', { ...input.model.get('function_definition')!, kind: 'method_declaration', aliasStorage: 'function_definition' });
+		const routes = resolveRoutes({ ...input, model });
+		expect(routes.slots.get('method_declaration')?.map((route) => route.name)).toContain('content');
 	});
 });
 

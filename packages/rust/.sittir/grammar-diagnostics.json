@@ -1178,7 +1178,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: functionModifiers has no exact set"
+    "message": "declaration.member.method: arm 478 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1186,7 +1186,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: functionModifiers has no exact set"
+    "message": "declaration.member.method.private: arm 478 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1194,7 +1194,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: functionModifiers has no exact set"
+    "message": "declaration.member.method.public: arm 478 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1202,7 +1202,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.internal: functionModifiers has no exact set"
+    "message": "declaration.member.method.public.internal: arm 478 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1210,7 +1210,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.parent: functionModifiers has no exact set"
+    "message": "declaration.member.method.public.parent: arm 478 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1218,7 +1218,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.restricted: functionModifiers has no exact set"
+    "message": "declaration.member.method.public.restricted: arm 478 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1226,7 +1226,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: functionModifiers has no exact set"
+    "message": "declaration.member.method.signature: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1234,7 +1234,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: functionModifiers has no exact set"
+    "message": "declaration.member.method.signature.private: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1242,7 +1242,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: functionModifiers has no exact set"
+    "message": "declaration.member.method.signature.public: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1250,7 +1250,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.internal: functionModifiers has no exact set"
+    "message": "declaration.member.method.signature.public.internal: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1258,7 +1258,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.parent: functionModifiers has no exact set"
+    "message": "declaration.member.method.signature.public.parent: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1266,7 +1266,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.restricted: functionModifiers has no exact set"
+    "message": "declaration.member.method.signature.public.restricted: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",

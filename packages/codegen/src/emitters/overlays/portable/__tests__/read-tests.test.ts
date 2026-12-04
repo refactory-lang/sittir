@@ -30,6 +30,7 @@ const node = (kind: string, slots: readonly ModelSlot[] = []): ModelNode => ({
 	pattern: null,
 	variantOf: null,
 	splitFrom: null,
+	aliasStorage: null,
 	interiorPart: null,
 	textLeavesThrough: [],
 	shownAs: [],

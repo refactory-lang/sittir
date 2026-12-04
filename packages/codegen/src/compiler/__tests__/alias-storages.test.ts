@@ -68,6 +68,7 @@ describe('an alias in the node model', () => {
 		const body = resolved.find((node) => node.kind === 'interface_body')!;
 		expect(body.builderPath).toEqual(['interfaceBody']);
 		expect(body.builderPathAlternates).toBeUndefined();
+		expect((body as { aliasStorage?: string }).aliasStorage).toBe('object_type');
 		expect(resolved.find((node) => node.kind === 'object_type')!.builderPathAlternates).toEqual([['primaryType', 'object']]);
 	});
 });

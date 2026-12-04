@@ -58,6 +58,7 @@ export interface NodeModelNode {
 	readonly pattern?: string;
 	readonly variantOf?: string;
 	readonly splitFrom?: string;
+	readonly aliasStorage?: string;
 	readonly textLeavesThrough?: readonly string[];
 	readonly interiorPart?: string;
 	readonly shownAs?: readonly string[];
@@ -89,7 +90,7 @@ export function resolvedModelNodes<N extends { readonly kind: string; readonly m
 		const alias = entry as NodeModelAlias;
 		const storage = byKind.get(alias.aliasStorage);
 		if (storage === undefined) throw new Error(`node model: alias '${alias.kind}' names storage '${alias.aliasStorage}', which has no entry`);
-		const { modelType: _alias, aliasStorage: _storage, ...identity } = alias;
+		const { modelType: _alias, ...identity } = alias;
 		return { ...storage, builderPath: undefined, builderPathAlternates: undefined, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, ...identity };
 	});
 }
@@ -201,6 +202,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			pattern: n.pattern ?? null,
 			variantOf: n.variantOf ?? null,
 			splitFrom: n.splitFrom ?? null,
+			aliasStorage: n.aliasStorage ?? null,
 			interiorPart: n.interiorPart ?? null,
 			textLeavesThrough: n.textLeavesThrough ?? [],
 			shownAs: n.shownAs ?? [],

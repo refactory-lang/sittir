@@ -901,7 +901,7 @@ function slotsOf(
 	}
 	const envelope = envelopeStorage(input.model, kind);
 	const holder = envelope?.storage.kind ?? kind;
-	const claims = envelope?.storage.kind ?? kind;
+	const claims = envelope?.storage.kind ?? node.aliasStorage ?? kind;
 	const slots = envelope?.storage.slots ?? node.slots;
 	const through: readonly SlotStep[] = envelope === undefined ? [] : [{ owner: kind, slot: envelope.content.name }];
 	const pathTo = (slot: ModelSlot): readonly SlotStep[] => [...through, { owner: holder, slot: slot.name }];

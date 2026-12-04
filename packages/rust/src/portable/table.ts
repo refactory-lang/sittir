@@ -17037,39 +17037,6 @@ export const build: PortableBuildTable = {
 					builder: 'methodDeclaration',
 					slots: [
 						{
-							name: 'functionModifiers',
-							steps: [
-								{
-									key: 'functionModifiers',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [478, 'functionModifiers'],
-									kinds: []
-								},
-								{
-									at: [210, 'modifiers'],
-									kinds: [35, 50, 111, 112, 234],
-									tokens: {
-										async: 112,
-										const: 35,
-										default: 50,
-										unsafe: 111
-									},
-									within: [
-										{
-											builder: 'functionModifiers',
-											key: 'modifiers'
-										}
-									],
-									many: true
-								}
-							]
-						},
-						{
 							name: 'name',
 							steps: [
 								{
@@ -17235,19 +17202,33 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'body',
+							name: 'extern',
 							steps: [
 								{
-									key: 'body'
+									key: 'functionModifiers',
+									builder: 'functionModifiers',
+									optional: true
+								},
+								{
+									key: 'modifiers'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [478, 'body'],
-									kinds: [313]
+									at: [210, 'modifiers'],
+									kinds: [35, 50, 111, 112, 234],
+									tokens: {
+										async: 112,
+										const: 35,
+										default: 50,
+										unsafe: 111
+									},
+									many: true
 								}
-							]
+							],
+							reads: [234]
 						},
 						{
 							name: 'receiver',
@@ -17315,14 +17296,436 @@ export const build: PortableBuildTable = {
 									]
 								}
 							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [349]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [313, 'statements'],
+									kinds: [
+										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 213, 214, 215, 223, 224, 259,
+										377, 378, 384, 385, 395, 396, 416, 417, 418, 422, 423, 424
+									],
+									tokens: {
+										';': 178
+									},
+									many: true
+								},
+								{
+									at: [179, 'content'],
+									kinds: [287, 292, 297, 298, 299, 300, 309, 310, 311, 312, 313],
+									within: [
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [394, 'expression'],
+									kinds: [
+										1, 116, 117, 124, 127, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263,
+										266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 292, 297, 298,
+										299, 300, 301, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 367,
+										369, 370, 371, 372, 373, 374, 390, 391, 392, 393, 434, 435
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 281,
+										self: 124
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'expressionStatement.withSemi',
+											key: 'expression',
+											through: ['content'],
+											sets: {
+												kind: 394,
+												flags: ['terminated'],
+												elements: [259]
+											}
+										}
+									]
+								},
+								{
+									at: [190, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'attributeItem',
+											key: 'attribute'
+										}
+									]
+								},
+								{
+									at: [191, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'innerAttributeItem',
+											key: 'attribute',
+											sets: {
+												kind: 191,
+												flags: ['inner']
+											}
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'trailingExpression',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'trailingExpression',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [313, 'trailingExpression'],
+									kinds: [
+										1, 116, 117, 124, 127, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263,
+										266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 292, 297, 298,
+										299, 300, 301, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 367,
+										369, 370, 371, 372, 373, 374, 390, 391, 392, 393, 434, 435
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 281,
+										self: 124
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
 						}
 					],
+					owners: [
+						[0, 1, 2, 3, 4, 5, 7, 8, 9],
+						[0, 1, 2, 3, 4, 6, 8, 9]
+					],
 					presets: [],
-					flags: {},
+					flags: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 112
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 35
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 111
+								}
+							]
+						},
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 50
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
-							required: ['body', 'name']
+							required: ['name']
 						}
 					]
 				}
@@ -17337,39 +17740,6 @@ export const build: PortableBuildTable = {
 					builder: 'methodDeclaration',
 					slots: [
 						{
-							name: 'functionModifiers',
-							steps: [
-								{
-									key: 'functionModifiers',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [478, 'functionModifiers'],
-									kinds: []
-								},
-								{
-									at: [210, 'modifiers'],
-									kinds: [35, 50, 111, 112, 234],
-									tokens: {
-										async: 112,
-										const: 35,
-										default: 50,
-										unsafe: 111
-									},
-									within: [
-										{
-											builder: 'functionModifiers',
-											key: 'modifiers'
-										}
-									],
-									many: true
-								}
-							]
-						},
-						{
 							name: 'name',
 							steps: [
 								{
@@ -17535,19 +17905,33 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'body',
+							name: 'extern',
 							steps: [
 								{
-									key: 'body'
+									key: 'functionModifiers',
+									builder: 'functionModifiers',
+									optional: true
+								},
+								{
+									key: 'modifiers'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [478, 'body'],
-									kinds: [313]
+									at: [210, 'modifiers'],
+									kinds: [35, 50, 111, 112, 234],
+									tokens: {
+										async: 112,
+										const: 35,
+										default: 50,
+										unsafe: 111
+									},
+									many: true
 								}
-							]
+							],
+							reads: [234]
 						},
 						{
 							name: 'receiver',
@@ -17615,7 +17999,360 @@ export const build: PortableBuildTable = {
 									]
 								}
 							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [349]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [313, 'statements'],
+									kinds: [
+										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 213, 214, 215, 223, 224, 259,
+										377, 378, 384, 385, 395, 396, 416, 417, 418, 422, 423, 424
+									],
+									tokens: {
+										';': 178
+									},
+									many: true
+								},
+								{
+									at: [179, 'content'],
+									kinds: [287, 292, 297, 298, 299, 300, 309, 310, 311, 312, 313],
+									within: [
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [394, 'expression'],
+									kinds: [
+										1, 116, 117, 124, 127, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263,
+										266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 292, 297, 298,
+										299, 300, 301, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 367,
+										369, 370, 371, 372, 373, 374, 390, 391, 392, 393, 434, 435
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 281,
+										self: 124
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'expressionStatement.withSemi',
+											key: 'expression',
+											through: ['content'],
+											sets: {
+												kind: 394,
+												flags: ['terminated'],
+												elements: [259]
+											}
+										}
+									]
+								},
+								{
+									at: [190, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'attributeItem',
+											key: 'attribute'
+										}
+									]
+								},
+								{
+									at: [191, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'innerAttributeItem',
+											key: 'attribute',
+											sets: {
+												kind: 191,
+												flags: ['inner']
+											}
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'trailingExpression',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'trailingExpression',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [313, 'trailingExpression'],
+									kinds: [
+										1, 116, 117, 124, 127, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263,
+										266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 292, 297, 298,
+										299, 300, 301, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 367,
+										369, 370, 371, 372, 373, 374, 390, 391, 392, 393, 434, 435
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 281,
+										self: 124
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
 						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 5, 7, 8, 9],
+						[0, 1, 2, 3, 4, 6, 8, 9]
 					],
 					presets: [
 						{
@@ -17652,11 +18389,80 @@ export const build: PortableBuildTable = {
 							kind: 479
 						}
 					],
-					flags: {},
+					flags: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 112
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 35
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 111
+								}
+							]
+						},
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 50
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
-							required: ['body', 'name']
+							required: ['name']
 						}
 					]
 				}
@@ -17671,39 +18477,6 @@ export const build: PortableBuildTable = {
 					builder: 'methodDeclaration',
 					slots: [
 						{
-							name: 'functionModifiers',
-							steps: [
-								{
-									key: 'functionModifiers',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [478, 'functionModifiers'],
-									kinds: []
-								},
-								{
-									at: [210, 'modifiers'],
-									kinds: [35, 50, 111, 112, 234],
-									tokens: {
-										async: 112,
-										const: 35,
-										default: 50,
-										unsafe: 111
-									},
-									within: [
-										{
-											builder: 'functionModifiers',
-											key: 'modifiers'
-										}
-									],
-									many: true
-								}
-							]
-						},
-						{
 							name: 'name',
 							steps: [
 								{
@@ -17869,19 +18642,33 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'body',
+							name: 'extern',
 							steps: [
 								{
-									key: 'body'
+									key: 'functionModifiers',
+									builder: 'functionModifiers',
+									optional: true
+								},
+								{
+									key: 'modifiers'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [478, 'body'],
-									kinds: [313]
+									at: [210, 'modifiers'],
+									kinds: [35, 50, 111, 112, 234],
+									tokens: {
+										async: 112,
+										const: 35,
+										default: 50,
+										unsafe: 111
+									},
+									many: true
 								}
-							]
+							],
+							reads: [234]
 						},
 						{
 							name: 'receiver',
@@ -17949,7 +18736,360 @@ export const build: PortableBuildTable = {
 									]
 								}
 							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [349]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [313, 'statements'],
+									kinds: [
+										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 213, 214, 215, 223, 224, 259,
+										377, 378, 384, 385, 395, 396, 416, 417, 418, 422, 423, 424
+									],
+									tokens: {
+										';': 178
+									},
+									many: true
+								},
+								{
+									at: [179, 'content'],
+									kinds: [287, 292, 297, 298, 299, 300, 309, 310, 311, 312, 313],
+									within: [
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [394, 'expression'],
+									kinds: [
+										1, 116, 117, 124, 127, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263,
+										266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 292, 297, 298,
+										299, 300, 301, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 367,
+										369, 370, 371, 372, 373, 374, 390, 391, 392, 393, 434, 435
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 281,
+										self: 124
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'expressionStatement.withSemi',
+											key: 'expression',
+											through: ['content'],
+											sets: {
+												kind: 394,
+												flags: ['terminated'],
+												elements: [259]
+											}
+										}
+									]
+								},
+								{
+									at: [190, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'attributeItem',
+											key: 'attribute'
+										}
+									]
+								},
+								{
+									at: [191, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'innerAttributeItem',
+											key: 'attribute',
+											sets: {
+												kind: 191,
+												flags: ['inner']
+											}
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'trailingExpression',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'trailingExpression',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [313, 'trailingExpression'],
+									kinds: [
+										1, 116, 117, 124, 127, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263,
+										266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 292, 297, 298,
+										299, 300, 301, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 367,
+										369, 370, 371, 372, 373, 374, 390, 391, 392, 393, 434, 435
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 281,
+										self: 124
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
 						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 5, 7, 8, 9],
+						[0, 1, 2, 3, 4, 6, 8, 9]
 					],
 					presets: [
 						{
@@ -17971,11 +19111,80 @@ export const build: PortableBuildTable = {
 							]
 						}
 					],
-					flags: {},
+					flags: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 112
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 35
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 111
+								}
+							]
+						},
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 50
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
-							required: ['body', 'name']
+							required: ['name']
 						}
 					]
 				}
@@ -17989,39 +19198,6 @@ export const build: PortableBuildTable = {
 					kind: 478,
 					builder: 'methodDeclaration',
 					slots: [
-						{
-							name: 'functionModifiers',
-							steps: [
-								{
-									key: 'functionModifiers',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [478, 'functionModifiers'],
-									kinds: []
-								},
-								{
-									at: [210, 'modifiers'],
-									kinds: [35, 50, 111, 112, 234],
-									tokens: {
-										async: 112,
-										const: 35,
-										default: 50,
-										unsafe: 111
-									},
-									within: [
-										{
-											builder: 'functionModifiers',
-											key: 'modifiers'
-										}
-									],
-									many: true
-								}
-							]
-						},
 						{
 							name: 'name',
 							steps: [
@@ -18188,19 +19364,33 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'body',
+							name: 'extern',
 							steps: [
 								{
-									key: 'body'
+									key: 'functionModifiers',
+									builder: 'functionModifiers',
+									optional: true
+								},
+								{
+									key: 'modifiers'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [478, 'body'],
-									kinds: [313]
+									at: [210, 'modifiers'],
+									kinds: [35, 50, 111, 112, 234],
+									tokens: {
+										async: 112,
+										const: 35,
+										default: 50,
+										unsafe: 111
+									},
+									many: true
 								}
-							]
+							],
+							reads: [234]
 						},
 						{
 							name: 'receiver',
@@ -18268,7 +19458,360 @@ export const build: PortableBuildTable = {
 									]
 								}
 							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [349]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [313, 'statements'],
+									kinds: [
+										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 213, 214, 215, 223, 224, 259,
+										377, 378, 384, 385, 395, 396, 416, 417, 418, 422, 423, 424
+									],
+									tokens: {
+										';': 178
+									},
+									many: true
+								},
+								{
+									at: [179, 'content'],
+									kinds: [287, 292, 297, 298, 299, 300, 309, 310, 311, 312, 313],
+									within: [
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [394, 'expression'],
+									kinds: [
+										1, 116, 117, 124, 127, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263,
+										266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 292, 297, 298,
+										299, 300, 301, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 367,
+										369, 370, 371, 372, 373, 374, 390, 391, 392, 393, 434, 435
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 281,
+										self: 124
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'expressionStatement.withSemi',
+											key: 'expression',
+											through: ['content'],
+											sets: {
+												kind: 394,
+												flags: ['terminated'],
+												elements: [259]
+											}
+										}
+									]
+								},
+								{
+									at: [190, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'attributeItem',
+											key: 'attribute'
+										}
+									]
+								},
+								{
+									at: [191, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'innerAttributeItem',
+											key: 'attribute',
+											sets: {
+												kind: 191,
+												flags: ['inner']
+											}
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'trailingExpression',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'trailingExpression',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [313, 'trailingExpression'],
+									kinds: [
+										1, 116, 117, 124, 127, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263,
+										266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 292, 297, 298,
+										299, 300, 301, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 367,
+										369, 370, 371, 372, 373, 374, 390, 391, 392, 393, 434, 435
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 281,
+										self: 124
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
 						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 5, 7, 8, 9],
+						[0, 1, 2, 3, 4, 6, 8, 9]
 					],
 					presets: [
 						{
@@ -18305,11 +19848,80 @@ export const build: PortableBuildTable = {
 							kind: 126
 						}
 					],
-					flags: {},
+					flags: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 112
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 35
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 111
+								}
+							]
+						},
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 50
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
-							required: ['body', 'name']
+							required: ['name']
 						}
 					]
 				}
@@ -18323,39 +19935,6 @@ export const build: PortableBuildTable = {
 					kind: 478,
 					builder: 'methodDeclaration',
 					slots: [
-						{
-							name: 'functionModifiers',
-							steps: [
-								{
-									key: 'functionModifiers',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [478, 'functionModifiers'],
-									kinds: []
-								},
-								{
-									at: [210, 'modifiers'],
-									kinds: [35, 50, 111, 112, 234],
-									tokens: {
-										async: 112,
-										const: 35,
-										default: 50,
-										unsafe: 111
-									},
-									within: [
-										{
-											builder: 'functionModifiers',
-											key: 'modifiers'
-										}
-									],
-									many: true
-								}
-							]
-						},
 						{
 							name: 'name',
 							steps: [
@@ -18522,19 +20101,33 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'body',
+							name: 'extern',
 							steps: [
 								{
-									key: 'body'
+									key: 'functionModifiers',
+									builder: 'functionModifiers',
+									optional: true
+								},
+								{
+									key: 'modifiers'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [478, 'body'],
-									kinds: [313]
+									at: [210, 'modifiers'],
+									kinds: [35, 50, 111, 112, 234],
+									tokens: {
+										async: 112,
+										const: 35,
+										default: 50,
+										unsafe: 111
+									},
+									many: true
 								}
-							]
+							],
+							reads: [234]
 						},
 						{
 							name: 'receiver',
@@ -18602,7 +20195,360 @@ export const build: PortableBuildTable = {
 									]
 								}
 							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [349]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [313, 'statements'],
+									kinds: [
+										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 213, 214, 215, 223, 224, 259,
+										377, 378, 384, 385, 395, 396, 416, 417, 418, 422, 423, 424
+									],
+									tokens: {
+										';': 178
+									},
+									many: true
+								},
+								{
+									at: [179, 'content'],
+									kinds: [287, 292, 297, 298, 299, 300, 309, 310, 311, 312, 313],
+									within: [
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [394, 'expression'],
+									kinds: [
+										1, 116, 117, 124, 127, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263,
+										266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 292, 297, 298,
+										299, 300, 301, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 367,
+										369, 370, 371, 372, 373, 374, 390, 391, 392, 393, 434, 435
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 281,
+										self: 124
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'expressionStatement.withSemi',
+											key: 'expression',
+											through: ['content'],
+											sets: {
+												kind: 394,
+												flags: ['terminated'],
+												elements: [259]
+											}
+										}
+									]
+								},
+								{
+									at: [190, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'attributeItem',
+											key: 'attribute'
+										}
+									]
+								},
+								{
+									at: [191, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'innerAttributeItem',
+											key: 'attribute',
+											sets: {
+												kind: 191,
+												flags: ['inner']
+											}
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'trailingExpression',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'trailingExpression',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [313, 'trailingExpression'],
+									kinds: [
+										1, 116, 117, 124, 127, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263,
+										266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 292, 297, 298,
+										299, 300, 301, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 367,
+										369, 370, 371, 372, 373, 374, 390, 391, 392, 393, 434, 435
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 281,
+										self: 124
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
 						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 5, 7, 8, 9],
+						[0, 1, 2, 3, 4, 6, 8, 9]
 					],
 					presets: [
 						{
@@ -18639,11 +20585,80 @@ export const build: PortableBuildTable = {
 							kind: 125
 						}
 					],
-					flags: {},
+					flags: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 112
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 35
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 111
+								}
+							]
+						},
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 50
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
-							required: ['body', 'name']
+							required: ['name']
 						}
 					]
 				}
@@ -18657,39 +20672,6 @@ export const build: PortableBuildTable = {
 					kind: 478,
 					builder: 'methodDeclaration',
 					slots: [
-						{
-							name: 'functionModifiers',
-							steps: [
-								{
-									key: 'functionModifiers',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [478, 'functionModifiers'],
-									kinds: []
-								},
-								{
-									at: [210, 'modifiers'],
-									kinds: [35, 50, 111, 112, 234],
-									tokens: {
-										async: 112,
-										const: 35,
-										default: 50,
-										unsafe: 111
-									},
-									within: [
-										{
-											builder: 'functionModifiers',
-											key: 'modifiers'
-										}
-									],
-									many: true
-								}
-							]
-						},
 						{
 							name: 'name',
 							steps: [
@@ -18856,19 +20838,33 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'body',
+							name: 'extern',
 							steps: [
 								{
-									key: 'body'
+									key: 'functionModifiers',
+									builder: 'functionModifiers',
+									optional: true
+								},
+								{
+									key: 'modifiers'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [478, 'body'],
-									kinds: [313]
+									at: [210, 'modifiers'],
+									kinds: [35, 50, 111, 112, 234],
+									tokens: {
+										async: 112,
+										const: 35,
+										default: 50,
+										unsafe: 111
+									},
+									many: true
 								}
-							]
+							],
+							reads: [234]
 						},
 						{
 							name: 'receiver',
@@ -18995,7 +20991,360 @@ export const build: PortableBuildTable = {
 									}
 								}
 							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [349]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [313, 'statements'],
+									kinds: [
+										177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 213, 214, 215, 223, 224, 259,
+										377, 378, 384, 385, 395, 396, 416, 417, 418, 422, 423, 424
+									],
+									tokens: {
+										';': 178
+									},
+									many: true
+								},
+								{
+									at: [179, 'content'],
+									kinds: [287, 292, 297, 298, 299, 300, 309, 310, 311, 312, 313],
+									within: [
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [394, 'expression'],
+									kinds: [
+										1, 116, 117, 124, 127, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263,
+										266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 292, 297, 298,
+										299, 300, 301, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 367,
+										369, 370, 371, 372, 373, 374, 390, 391, 392, 393, 434, 435
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 281,
+										self: 124
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'expressionStatement.withSemi',
+											key: 'expression',
+											through: ['content'],
+											sets: {
+												kind: 394,
+												flags: ['terminated'],
+												elements: [259]
+											}
+										}
+									]
+								},
+								{
+									at: [190, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'attributeItem',
+											key: 'attribute'
+										}
+									]
+								},
+								{
+									at: [191, 'attribute'],
+									kinds: [192],
+									within: [
+										{
+											builder: 'innerAttributeItem',
+											key: 'attribute',
+											sets: {
+												kind: 191,
+												flags: ['inner']
+											}
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'trailingExpression',
+							steps: [
+								{
+									key: 'body',
+									builder: 'block'
+								},
+								{
+									key: 'trailingExpression',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [313, 'trailingExpression'],
+									kinds: [
+										1, 116, 117, 124, 127, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263,
+										266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 292, 297, 298,
+										299, 300, 301, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 367,
+										369, 370, 371, 372, 373, 374, 390, 391, 392, 393, 434, 435
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'()': 281,
+										self: 124
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
 						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 5, 6, 8, 9, 10],
+						[0, 1, 2, 3, 4, 6, 7, 9, 10]
 					],
 					presets: [
 						{
@@ -19036,11 +21385,80 @@ export const build: PortableBuildTable = {
 							]
 						}
 					],
-					flags: {},
+					flags: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 112
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 35
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 111
+								}
+							]
+						},
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 50
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
-							required: ['body', 'name', 'scope']
+							required: ['name', 'scope']
 						}
 					]
 				}
@@ -19055,39 +21473,6 @@ export const build: PortableBuildTable = {
 					builder: 'signatureMethodDeclaration',
 					slots: [
 						{
-							name: 'functionModifiers',
-							steps: [
-								{
-									key: 'functionModifiers',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [480, 'functionModifiers'],
-									kinds: []
-								},
-								{
-									at: [210, 'modifiers'],
-									kinds: [35, 50, 111, 112, 234],
-									tokens: {
-										async: 112,
-										const: 35,
-										default: 50,
-										unsafe: 111
-									},
-									within: [
-										{
-											builder: 'functionModifiers',
-											key: 'modifiers'
-										}
-									],
-									many: true
-								}
-							]
-						},
-						{
 							name: 'name',
 							steps: [
 								{
@@ -19190,22 +21575,6 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'parameters',
-							steps: [
-								{
-									key: 'parameters'
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [480, 'parameters'],
-									kinds: [230]
-								}
-							]
-						},
-						{
 							name: 'returnType',
 							steps: [
 								{
@@ -19268,14 +21637,391 @@ export const build: PortableBuildTable = {
 									kinds: [211]
 								}
 							]
+						},
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'functionModifiers',
+									builder: 'functionModifiers',
+									optional: true
+								},
+								{
+									key: 'modifiers'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [210, 'modifiers'],
+									kinds: [35, 50, 111, 112, 234],
+									tokens: {
+										async: 112,
+										const: 35,
+										default: 50,
+										unsafe: 111
+									},
+									many: true
+								}
+							],
+							reads: [234]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [349]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [440, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [439, 'content'],
+									kinds: [231, 438],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [439, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
 						}
 					],
+					owners: [
+						[0, 1, 2, 3, 4, 5],
+						[0, 1, 2, 3, 4, 6, 7]
+					],
 					presets: [],
-					flags: {},
+					flags: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 112
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 35
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 111
+								}
+							]
+						},
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 50
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
-							required: ['name', 'parameters']
+							required: ['name']
 						}
 					]
 				}
@@ -19290,39 +22036,6 @@ export const build: PortableBuildTable = {
 					builder: 'signatureMethodDeclaration',
 					slots: [
 						{
-							name: 'functionModifiers',
-							steps: [
-								{
-									key: 'functionModifiers',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [480, 'functionModifiers'],
-									kinds: []
-								},
-								{
-									at: [210, 'modifiers'],
-									kinds: [35, 50, 111, 112, 234],
-									tokens: {
-										async: 112,
-										const: 35,
-										default: 50,
-										unsafe: 111
-									},
-									within: [
-										{
-											builder: 'functionModifiers',
-											key: 'modifiers'
-										}
-									],
-									many: true
-								}
-							]
-						},
-						{
 							name: 'name',
 							steps: [
 								{
@@ -19425,22 +22138,6 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'parameters',
-							steps: [
-								{
-									key: 'parameters'
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [480, 'parameters'],
-									kinds: [230]
-								}
-							]
-						},
-						{
 							name: 'returnType',
 							steps: [
 								{
@@ -19503,7 +22200,315 @@ export const build: PortableBuildTable = {
 									kinds: [211]
 								}
 							]
+						},
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'functionModifiers',
+									builder: 'functionModifiers',
+									optional: true
+								},
+								{
+									key: 'modifiers'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [210, 'modifiers'],
+									kinds: [35, 50, 111, 112, 234],
+									tokens: {
+										async: 112,
+										const: 35,
+										default: 50,
+										unsafe: 111
+									},
+									many: true
+								}
+							],
+							reads: [234]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [349]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [440, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [439, 'content'],
+									kinds: [231, 438],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [439, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
 						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 5],
+						[0, 1, 2, 3, 4, 6, 7]
 					],
 					presets: [
 						{
@@ -19540,11 +22545,80 @@ export const build: PortableBuildTable = {
 							kind: 479
 						}
 					],
-					flags: {},
+					flags: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 112
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 35
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 111
+								}
+							]
+						},
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 50
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
-							required: ['name', 'parameters']
+							required: ['name']
 						}
 					]
 				}
@@ -19558,39 +22632,6 @@ export const build: PortableBuildTable = {
 					kind: 480,
 					builder: 'signatureMethodDeclaration',
 					slots: [
-						{
-							name: 'functionModifiers',
-							steps: [
-								{
-									key: 'functionModifiers',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [480, 'functionModifiers'],
-									kinds: []
-								},
-								{
-									at: [210, 'modifiers'],
-									kinds: [35, 50, 111, 112, 234],
-									tokens: {
-										async: 112,
-										const: 35,
-										default: 50,
-										unsafe: 111
-									},
-									within: [
-										{
-											builder: 'functionModifiers',
-											key: 'modifiers'
-										}
-									],
-									many: true
-								}
-							]
-						},
 						{
 							name: 'name',
 							steps: [
@@ -19694,22 +22735,6 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'parameters',
-							steps: [
-								{
-									key: 'parameters'
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [480, 'parameters'],
-									kinds: [230]
-								}
-							]
-						},
-						{
 							name: 'returnType',
 							steps: [
 								{
@@ -19772,7 +22797,315 @@ export const build: PortableBuildTable = {
 									kinds: [211]
 								}
 							]
+						},
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'functionModifiers',
+									builder: 'functionModifiers',
+									optional: true
+								},
+								{
+									key: 'modifiers'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [210, 'modifiers'],
+									kinds: [35, 50, 111, 112, 234],
+									tokens: {
+										async: 112,
+										const: 35,
+										default: 50,
+										unsafe: 111
+									},
+									many: true
+								}
+							],
+							reads: [234]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [349]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [440, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [439, 'content'],
+									kinds: [231, 438],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [439, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
 						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 5],
+						[0, 1, 2, 3, 4, 6, 7]
 					],
 					presets: [
 						{
@@ -19794,11 +23127,80 @@ export const build: PortableBuildTable = {
 							]
 						}
 					],
-					flags: {},
+					flags: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 112
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 35
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 111
+								}
+							]
+						},
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 50
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
-							required: ['name', 'parameters']
+							required: ['name']
 						}
 					]
 				}
@@ -19812,39 +23214,6 @@ export const build: PortableBuildTable = {
 					kind: 480,
 					builder: 'signatureMethodDeclaration',
 					slots: [
-						{
-							name: 'functionModifiers',
-							steps: [
-								{
-									key: 'functionModifiers',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [480, 'functionModifiers'],
-									kinds: []
-								},
-								{
-									at: [210, 'modifiers'],
-									kinds: [35, 50, 111, 112, 234],
-									tokens: {
-										async: 112,
-										const: 35,
-										default: 50,
-										unsafe: 111
-									},
-									within: [
-										{
-											builder: 'functionModifiers',
-											key: 'modifiers'
-										}
-									],
-									many: true
-								}
-							]
-						},
 						{
 							name: 'name',
 							steps: [
@@ -19948,22 +23317,6 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'parameters',
-							steps: [
-								{
-									key: 'parameters'
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [480, 'parameters'],
-									kinds: [230]
-								}
-							]
-						},
-						{
 							name: 'returnType',
 							steps: [
 								{
@@ -20026,7 +23379,315 @@ export const build: PortableBuildTable = {
 									kinds: [211]
 								}
 							]
+						},
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'functionModifiers',
+									builder: 'functionModifiers',
+									optional: true
+								},
+								{
+									key: 'modifiers'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [210, 'modifiers'],
+									kinds: [35, 50, 111, 112, 234],
+									tokens: {
+										async: 112,
+										const: 35,
+										default: 50,
+										unsafe: 111
+									},
+									many: true
+								}
+							],
+							reads: [234]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [349]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [440, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [439, 'content'],
+									kinds: [231, 438],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [439, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
 						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 5],
+						[0, 1, 2, 3, 4, 6, 7]
 					],
 					presets: [
 						{
@@ -20063,11 +23724,80 @@ export const build: PortableBuildTable = {
 							kind: 126
 						}
 					],
-					flags: {},
+					flags: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 112
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 35
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 111
+								}
+							]
+						},
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 50
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
-							required: ['name', 'parameters']
+							required: ['name']
 						}
 					]
 				}
@@ -20081,39 +23811,6 @@ export const build: PortableBuildTable = {
 					kind: 480,
 					builder: 'signatureMethodDeclaration',
 					slots: [
-						{
-							name: 'functionModifiers',
-							steps: [
-								{
-									key: 'functionModifiers',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [480, 'functionModifiers'],
-									kinds: []
-								},
-								{
-									at: [210, 'modifiers'],
-									kinds: [35, 50, 111, 112, 234],
-									tokens: {
-										async: 112,
-										const: 35,
-										default: 50,
-										unsafe: 111
-									},
-									within: [
-										{
-											builder: 'functionModifiers',
-											key: 'modifiers'
-										}
-									],
-									many: true
-								}
-							]
-						},
 						{
 							name: 'name',
 							steps: [
@@ -20217,22 +23914,6 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'parameters',
-							steps: [
-								{
-									key: 'parameters'
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [480, 'parameters'],
-									kinds: [230]
-								}
-							]
-						},
-						{
 							name: 'returnType',
 							steps: [
 								{
@@ -20295,7 +23976,315 @@ export const build: PortableBuildTable = {
 									kinds: [211]
 								}
 							]
+						},
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'functionModifiers',
+									builder: 'functionModifiers',
+									optional: true
+								},
+								{
+									key: 'modifiers'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [210, 'modifiers'],
+									kinds: [35, 50, 111, 112, 234],
+									tokens: {
+										async: 112,
+										const: 35,
+										default: 50,
+										unsafe: 111
+									},
+									many: true
+								}
+							],
+							reads: [234]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [349]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [440, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [439, 'content'],
+									kinds: [231, 438],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [439, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
 						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 5],
+						[0, 1, 2, 3, 4, 6, 7]
 					],
 					presets: [
 						{
@@ -20332,11 +24321,80 @@ export const build: PortableBuildTable = {
 							kind: 125
 						}
 					],
-					flags: {},
+					flags: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 112
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 35
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 111
+								}
+							]
+						},
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 50
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
-							required: ['name', 'parameters']
+							required: ['name']
 						}
 					]
 				}
@@ -20350,39 +24408,6 @@ export const build: PortableBuildTable = {
 					kind: 480,
 					builder: 'signatureMethodDeclaration',
 					slots: [
-						{
-							name: 'functionModifiers',
-							steps: [
-								{
-									key: 'functionModifiers',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [480, 'functionModifiers'],
-									kinds: []
-								},
-								{
-									at: [210, 'modifiers'],
-									kinds: [35, 50, 111, 112, 234],
-									tokens: {
-										async: 112,
-										const: 35,
-										default: 50,
-										unsafe: 111
-									},
-									within: [
-										{
-											builder: 'functionModifiers',
-											key: 'modifiers'
-										}
-									],
-									many: true
-								}
-							]
-						},
 						{
 							name: 'name',
 							steps: [
@@ -20486,22 +24511,6 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'parameters',
-							steps: [
-								{
-									key: 'parameters'
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [480, 'parameters'],
-									kinds: [230]
-								}
-							]
-						},
-						{
 							name: 'returnType',
 							steps: [
 								{
@@ -20564,6 +24573,35 @@ export const build: PortableBuildTable = {
 									kinds: [211]
 								}
 							]
+						},
+						{
+							name: 'extern',
+							steps: [
+								{
+									key: 'functionModifiers',
+									builder: 'functionModifiers',
+									optional: true
+								},
+								{
+									key: 'modifiers'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [210, 'modifiers'],
+									kinds: [35, 50, 111, 112, 234],
+									tokens: {
+										async: 112,
+										const: 35,
+										default: 50,
+										unsafe: 111
+									},
+									many: true
+								}
+							],
+							reads: [234]
 						},
 						{
 							name: 'scope',
@@ -20623,7 +24661,286 @@ export const build: PortableBuildTable = {
 									}
 								}
 							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElements',
+									optional: true,
+									kinds: [349]
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'parametersElementsReceiverGroup',
+									optional: true,
+									seated: 'forwarded'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [349, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [428, 'content'],
+									kinds: [
+										1, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 127, 136, 218, 232, 233, 236,
+										240, 242, 243, 244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 382, 383, 388, 389
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 254,
+										'()': 244,
+										_: 136,
+										bool: 72,
+										char: 74,
+										f32: 70,
+										f64: 71,
+										i128: 67,
+										i16: 61,
+										i32: 63,
+										i64: 65,
+										i8: 59,
+										isize: 68,
+										str: 73,
+										u128: 66,
+										u16: 60,
+										u32: 62,
+										u64: 64,
+										u8: 58,
+										usize: 69
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											key: 'content',
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [428, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							],
+							requires: [['receiver']]
+						},
+						{
+							name: 'receiver',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									builder: 'parametersElementsReceiver',
+									optional: true,
+									kinds: [440]
+								},
+								{
+									key: 'receiver'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [440, 'receiver'],
+									kinds: []
+								},
+								{
+									at: [439, 'content'],
+									kinds: [231, 438],
+									within: [
+										{
+											key: 'content',
+											flatten: true,
+											slots: [
+												{
+													name: 'attributes',
+													steps: [
+														{
+															key: 'attributeItem',
+															stored: '_attribute_item',
+															optional: true
+														}
+													],
+													multiple: false,
+													list: true,
+													seats: [
+														{
+															at: [439, 'attributeItem'],
+															kinds: []
+														},
+														{
+															at: [190, 'attribute'],
+															kinds: [192],
+															within: [
+																{
+																	builder: 'attributeItem',
+																	key: 'attribute'
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
 						}
+					],
+					owners: [
+						[0, 1, 2, 3, 4, 5, 6],
+						[0, 1, 2, 3, 4, 5, 7, 8]
 					],
 					presets: [
 						{
@@ -20664,11 +24981,80 @@ export const build: PortableBuildTable = {
 							]
 						}
 					],
-					flags: {},
+					flags: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 112
+								}
+							]
+						},
+						const: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 35
+								}
+							]
+						},
+						unsafe: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 111
+								}
+							]
+						},
+						default: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'functionModifiers',
+											builder: 'functionModifiers',
+											optional: true
+										},
+										{
+											key: 'modifiers'
+										}
+									],
+									kind: 50
+								}
+							]
+						}
+					},
 					when: [
 						{
 							absent: [],
-							required: ['name', 'parameters', 'scope']
+							required: ['name', 'scope']
 						}
 					]
 				}
