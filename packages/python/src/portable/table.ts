@@ -3693,6 +3693,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -3723,7 +3724,8 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters'
+									key: 'parameters',
+									stored: '_parameters'
 								}
 							],
 							multiple: false,
@@ -3766,6 +3768,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'returnType',
+									stored: '_return_type',
 									optional: true
 								}
 							],
@@ -3902,6 +3905,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -3932,7 +3936,8 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters'
+									key: 'parameters',
+									stored: '_parameters'
 								}
 							],
 							multiple: false,
@@ -3975,6 +3980,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'returnType',
+									stored: '_return_type',
 									optional: true
 								}
 							],
@@ -4148,6 +4154,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -4178,7 +4185,8 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters'
+									key: 'parameters',
+									stored: '_parameters'
 								}
 							],
 							multiple: false,
@@ -4221,6 +4229,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'returnType',
+									stored: '_return_type',
 									optional: true
 								}
 							],
@@ -4391,6 +4400,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -4423,6 +4433,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'returnType',
+									stored: '_return_type',
 									optional: true
 								}
 							],
@@ -4493,6 +4504,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'parameters',
+									stored: '_parameters',
 									builder: 'parameters'
 								},
 								{
@@ -4606,6 +4618,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -4637,7 +4650,8 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters'
+									key: 'parameters',
+									stored: '_parameters'
 								}
 							],
 							multiple: false,
@@ -4680,6 +4694,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'returnType',
+									stored: '_return_type',
 									optional: true
 								}
 							],

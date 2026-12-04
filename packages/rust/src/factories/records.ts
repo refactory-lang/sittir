@@ -29159,10 +29159,25 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'visibilityModifier':
-			return applySetter(args, (value?: Admit<NonNullable<T.MethodDeclaration.Config>['visibilityModifier']>) =>
-				rebuilt(node, handle, () =>
-					buildMethodDeclaration$set(node, 'visibilityModifier', { visibilityModifier: value })
-				)
+			return hoistedWith(
+				node,
+				'visibilityModifier',
+				'_visibility_modifier',
+				'content',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.MethodDeclaration.Config>['visibilityModifier']>) =>
+						rebuilt(node, handle, () =>
+							buildMethodDeclaration$set(node, 'visibilityModifier', { visibilityModifier: value })
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
+				TSKindId.VisibilityModifier
 			);
 		case 'functionModifiers':
 			return applySetter(args, (value?: Admit<T.FunctionModifiers>) =>
@@ -29173,28 +29188,85 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'name', { name: value }))
 			);
 		case 'typeParameters':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{
-							kind: TSKindId.TypeParameters as const,
-							optional: true,
-							make: buildTypeParameters,
-							element: {
-								keys: ['attributeItems', 'content'],
-								make: buildAttributedTypeParameter,
-								wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
-							}
-						},
-						(value?: Admit<NonNullable<T.MethodDeclaration.Config>['typeParameters']>) =>
-							buildMethodDeclaration$set(node, 'typeParameters', { typeParameters: value })
-					)
-				)
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'elements',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.TypeParameters as const,
+									optional: true,
+									make: buildTypeParameters,
+									element: {
+										keys: ['attributeItems', 'content'],
+										make: buildAttributedTypeParameter,
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
+									}
+								},
+								(value?: Admit<NonNullable<T.MethodDeclaration.Config>['typeParameters']>) =>
+									buildMethodDeclaration$set(node, 'typeParameters', { typeParameters: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildTypeParameters(
+									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.TypeParameters
 			);
 		case 'parameters':
-			return applySetter(args, (value: Admit<NonNullable<T.MethodDeclaration.Config>['parameters']>) =>
-				rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'parameters', { parameters: value }))
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				{
+					kind: TSKindId.ParametersElements as const,
+					optional: false,
+					make: buildParametersElements,
+					element: {
+						keys: ['attributeItem', 'content'],
+						make: buildAttributedParameter,
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
+					},
+					forms: [TSKindId.ParametersElementsReceiver]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.MethodDeclaration.Config>['parameters']>) =>
+								rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'parameters', { parameters: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.MethodDeclaration.Config>['parameters']>) =>
+										buildMethodDeclaration$set(node, 'parameters', { parameters: value }))(
+										(list === undefined ? undefined : buildParameters(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.MethodDeclaration.Config>['parameters']>) =>
+						rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'parameters', { parameters: value }))
+					),
+				undefined,
+				TSKindId.Parameters
 			);
 		case 'returnType':
 			return applySetter(args, (value?: Admit<NonNullable<T.MethodDeclaration.Config>['returnType']>) =>
@@ -29498,12 +29570,25 @@ function withSignatureMethodDeclaration(node: object, setter: string, args: read
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'visibilityModifier':
-			return applySetter(
+			return hoistedWith(
+				node,
+				'visibilityModifier',
+				'_visibility_modifier',
+				'content',
+				true,
+				undefined,
+				handle,
 				args,
-				(value?: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['visibilityModifier']>) =>
-					rebuilt(node, handle, () =>
-						buildSignatureMethodDeclaration$set(node, 'visibilityModifier', { visibilityModifier: value })
-					)
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['visibilityModifier']>) =>
+						rebuilt(node, handle, () =>
+							buildSignatureMethodDeclaration$set(node, 'visibilityModifier', { visibilityModifier: value })
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
+				TSKindId.VisibilityModifier
 			);
 		case 'functionModifiers':
 			return applySetter(args, (value?: Admit<T.FunctionModifiers>) =>
@@ -29516,28 +29601,87 @@ function withSignatureMethodDeclaration(node: object, setter: string, args: read
 				rebuilt(node, handle, () => buildSignatureMethodDeclaration$set(node, 'name', { name: value }))
 			);
 		case 'typeParameters':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{
-							kind: TSKindId.TypeParameters as const,
-							optional: true,
-							make: buildTypeParameters,
-							element: {
-								keys: ['attributeItems', 'content'],
-								make: buildAttributedTypeParameter,
-								wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
-							}
-						},
-						(value?: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['typeParameters']>) =>
-							buildSignatureMethodDeclaration$set(node, 'typeParameters', { typeParameters: value })
-					)
-				)
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'elements',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.TypeParameters as const,
+									optional: true,
+									make: buildTypeParameters,
+									element: {
+										keys: ['attributeItems', 'content'],
+										make: buildAttributedTypeParameter,
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
+									}
+								},
+								(value?: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['typeParameters']>) =>
+									buildSignatureMethodDeclaration$set(node, 'typeParameters', { typeParameters: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildTypeParameters(
+									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.TypeParameters
 			);
 		case 'parameters':
-			return applySetter(args, (value: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['parameters']>) =>
-				rebuilt(node, handle, () => buildSignatureMethodDeclaration$set(node, 'parameters', { parameters: value }))
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				{
+					kind: TSKindId.ParametersElements as const,
+					optional: false,
+					make: buildParametersElements,
+					element: {
+						keys: ['attributeItem', 'content'],
+						make: buildAttributedParameter,
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
+					},
+					forms: [TSKindId.ParametersElementsReceiver]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['parameters']>) =>
+								rebuilt(node, handle, () =>
+									buildSignatureMethodDeclaration$set(node, 'parameters', { parameters: value })
+								)
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['parameters']>) =>
+										buildSignatureMethodDeclaration$set(node, 'parameters', { parameters: value }))(
+										(list === undefined ? undefined : buildParameters(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['parameters']>) =>
+						rebuilt(node, handle, () => buildSignatureMethodDeclaration$set(node, 'parameters', { parameters: value }))
+					),
+				undefined,
+				TSKindId.Parameters
 			);
 		case 'returnType':
 			return applySetter(args, (value?: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['returnType']>) =>

@@ -15154,17 +15154,14 @@ function wrapNames$with(node: Held, setter: string, args: readonly unknown[]): u
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'names':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ImportList['_name']>[number]>) =>
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Names['_name']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapImportList(
-						{ ...$edited(data), _name: admitSlot(handle, 'import_list', 'names', restItems('names', v)) },
-						tree
-					)
+					wrapNames({ ...$edited(data), _name: admitSlot(handle, 'names', 'names', restItems('names', v)) }, tree)
 				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapImportList({ ...$edited(data), _delimiter: v }, tree))
+				rebuilt(node, handle, () => wrapNames({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`names has no $with.${setter}`);
@@ -15274,34 +15271,34 @@ function wrapFormatExpression$with(node: Held, setter: string, args: readonly un
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'expression':
-			return applySetter(args, (v: NonNullable<T.Interpolation['_expression']>) =>
+			return applySetter(args, (v: NonNullable<T.FormatExpression['_expression']>) =>
 				rebuilt(node, handle, () =>
-					wrapInterpolation(
-						{ ...$edited(data), _expression: admitSlot(handle, 'interpolation', 'expression', v) },
+					wrapFormatExpression(
+						{ ...$edited(data), _expression: admitSlot(handle, 'format_expression', 'expression', v) },
 						tree
 					)
 				)
 			);
 		case 'debug':
-			return applySetter(args, (v: NonNullable<T.Interpolation['_debug']>) =>
+			return applySetter(args, (v: NonNullable<T.FormatExpression['_debug']>) =>
 				rebuilt(node, handle, () =>
-					wrapInterpolation({ ...$edited(data), _debug: admitSlot(handle, 'interpolation', 'debug', v) }, tree)
+					wrapFormatExpression({ ...$edited(data), _debug: admitSlot(handle, 'format_expression', 'debug', v) }, tree)
 				)
 			);
 		case 'typeConversion':
-			return applySetter(args, (v: NonNullable<T.Interpolation['_type_conversion']>) =>
+			return applySetter(args, (v: NonNullable<T.FormatExpression['_type_conversion']>) =>
 				rebuilt(node, handle, () =>
-					wrapInterpolation(
-						{ ...$edited(data), _type_conversion: admitSlot(handle, 'interpolation', 'typeConversion', v) },
+					wrapFormatExpression(
+						{ ...$edited(data), _type_conversion: admitSlot(handle, 'format_expression', 'typeConversion', v) },
 						tree
 					)
 				)
 			);
 		case 'formatSpecifier':
-			return applySetter(args, (v: NonNullable<T.Interpolation['_format_specifier']>) =>
+			return applySetter(args, (v: NonNullable<T.FormatExpression['_format_specifier']>) =>
 				rebuilt(node, handle, () =>
-					wrapInterpolation(
-						{ ...$edited(data), _format_specifier: admitSlot(handle, 'interpolation', 'formatSpecifier', v) },
+					wrapFormatExpression(
+						{ ...$edited(data), _format_specifier: admitSlot(handle, 'format_expression', 'formatSpecifier', v) },
 						tree
 					)
 				)
@@ -15334,13 +15331,31 @@ export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandl
 			return hydrateSlot<T.Identifier>(this, '_name', tree);
 		},
 		typeParameters() {
-			return hydrateSlot<T.TypeParams | undefined>(this, '_type_parameters', tree);
+			return hoistRead(
+				hydrateSlot<T.TypeParams | undefined>(this, '_type_parameters', tree),
+				[listElementsHop('items', 'items')],
+				true
+			);
 		},
 		parameters() {
-			return hydrateSlot<T.Parameters>(this, '_parameters', tree);
+			return hoistRead(
+				hydrateSlot<T.Parameters>(this, '_parameters', tree),
+				[listElementsHop('elements', 'items')],
+				true
+			);
 		},
 		returnType() {
-			return hydrateSlot<T.Type | undefined>(this, '_return_type', tree);
+			return hoistRead(
+				hydrateSlot<T.Type | undefined>(this, '_return_type', tree),
+				[
+					function (this: object) {
+						return hydrateSlot<
+							T.Expression | T.SplatType | T.GenericType | T.UnionType | T.ConstrainedType | T.MemberType
+						>(this, '_content', tree);
+					}
+				],
+				false
+			);
 		},
 		body() {
 			return hydrateSlot<T.Suite>(this, '_body', tree);
@@ -15379,61 +15394,117 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'async':
-			return applySetter(args, (v: NonNullable<T.FunctionDefinition['_async']>) =>
+			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_async']>) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionDefinition(
-						{ ...$edited(data), _async: admitSlot(handle, 'function_definition', 'async', v) },
-						tree
-					)
+					wrapMethodDeclaration({ ...$edited(data), _async: admitSlot(handle, 'method_declaration', 'async', v) }, tree)
 				)
 			);
 		case 'name':
-			return applySetter(args, (v: NonNullable<T.FunctionDefinition['_name']>) =>
+			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionDefinition({ ...$edited(data), _name: admitSlot(handle, 'function_definition', 'name', v) }, tree)
+					wrapMethodDeclaration({ ...$edited(data), _name: admitSlot(handle, 'method_declaration', 'name', v) }, tree)
 				)
 			);
 		case 'typeParameters':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.TypeParams as const, optional: true, make: RAW.buildTypeParams },
-						(v: NonNullable<T.FunctionDefinition['_type_parameters']>) =>
-							wrapFunctionDefinition(
-								{ ...$edited(data), _type_parameters: admitSlot(handle, 'function_definition', 'typeParameters', v) },
-								tree
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'items',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.TypeParams as const, optional: true, make: RAW.buildTypeParams },
+								(v: NonNullable<T.MethodDeclaration['_type_parameters']>) =>
+									wrapMethodDeclaration(
+										{
+											...$edited(data),
+											_type_parameters: admitSlot(handle, 'method_declaration', 'typeParameters', v)
+										},
+										tree
+									)
 							)
-					)
-				)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: RAW.buildTypeParams(
+									(RAW.buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.TypeParams
 			);
 		case 'parameters':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.Parameters as const, optional: false, make: RAW.buildParameters },
-						(v: NonNullable<T.FunctionDefinition['_parameters']>) =>
-							wrapFunctionDefinition(
-								{ ...$edited(data), _parameters: admitSlot(handle, 'function_definition', 'parameters', v) },
-								tree
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.Parameters as const, optional: false, make: RAW.buildParameters },
+								(v: NonNullable<T.MethodDeclaration['_parameters']>) =>
+									wrapMethodDeclaration(
+										{ ...$edited(data), _parameters: admitSlot(handle, 'method_declaration', 'parameters', v) },
+										tree
+									)
 							)
-					)
-				)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? RAW.buildParameters()
+							: RAW.buildParameters(
+									(RAW.buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.Parameters
 			);
 		case 'returnType':
-			return applySetter(args, (v: NonNullable<T.FunctionDefinition['_return_type']>) =>
-				rebuilt(node, handle, () =>
-					wrapFunctionDefinition(
-						{ ...$edited(data), _return_type: admitSlot(handle, 'function_definition', 'returnType', v) },
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'returnType',
+				'_return_type',
+				'content',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.MethodDeclaration['_return_type']>) =>
+						rebuilt(node, handle, () =>
+							wrapMethodDeclaration(
+								{ ...$edited(data), _return_type: admitSlot(handle, 'method_declaration', 'returnType', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => RAW.buildType(v), TSKindId.Type)),
+				TSKindId.Type
 			);
 		case 'body':
-			return applySetter(args, (v: NonNullable<T.FunctionDefinition['_body']>) =>
+			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_body']>) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionDefinition({ ...$edited(data), _body: admitSlot(handle, 'function_definition', 'body', v) }, tree)
+					wrapMethodDeclaration({ ...$edited(data), _body: admitSlot(handle, 'method_declaration', 'body', v) }, tree)
 				)
 			);
 	}
@@ -15456,6 +15527,21 @@ function wrapMethodDeclaration$with$returnType(this: Received<Held>, ...args: un
 }
 function wrapMethodDeclaration$with$body(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapMethodDeclaration$with(receiverOf(this, '$with.body'), 'body', args);
+}
+
+function wrapMethodDeclaration$typeParameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.TypeParams | undefined>(this, '_type_parameters', tree);
+}
+
+function wrapMethodDeclaration$parameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.Parameters>(this, '_parameters', tree);
+}
+
+function wrapMethodDeclaration$returnType$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.Type | undefined>(this, '_return_type', tree);
 }
 
 function viewModule$statements(this: RecordHandle) {
@@ -23615,6 +23701,9 @@ function viewDecoratedDefinitionClassDeclaration(
 function viewNames$names(this: RecordHandle) {
 	return viewSlots<T.DottedName | T.AliasedImport>(this, 2, 1, 3, 1, 2);
 }
+function viewNames$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'names'), undefined);
+}
 function viewNames(data: RecordPosition, tree: TreeHandle): T.Names.Parsed {
 	const node = {
 		$type: TSKindId.Names as const,
@@ -23624,6 +23713,36 @@ function viewNames(data: RecordPosition, tree: TreeHandle): T.Names.Parsed {
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		names: viewNames$names,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -23633,10 +23752,15 @@ function viewNames(data: RecordPosition, tree: TreeHandle): T.Names.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { names: $with$names, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.length = recordLength(node, 2, 1, 3, 1, 2);
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewNames$listRead);
 	return node as unknown as T.Names.Parsed;
 }
 
@@ -23721,16 +23845,39 @@ function viewMethodDeclaration$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 3, 3, 1, 3);
 }
 function viewMethodDeclaration$typeParameters(this: RecordHandle) {
-	return viewSlot<T.TypeParams | undefined>(this, 6, 3, 1, 4);
+	return hoistRead(viewSlot<T.TypeParams | undefined>(this, 6, 3, 1, 4), [listElementsHop('items', 'items')], true);
 }
 function viewMethodDeclaration$parameters(this: RecordHandle) {
-	return viewSlot<T.Parameters>(this, 9, 3, 1, 5);
+	return hoistRead(viewSlot<T.Parameters>(this, 9, 3, 1, 5), [listElementsHop('elements', 'items')], true);
 }
 function viewMethodDeclaration$returnType(this: RecordHandle) {
-	return viewSlot<T.Type | undefined>(this, 12, 3, 1, 6);
+	return hoistRead(
+		viewSlot<T.Type | undefined>(this, 12, 3, 1, 6),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.Expression | T.SplatType | T.GenericType | T.UnionType | T.ConstrainedType | T.MemberType>(
+					this,
+					2,
+					4,
+					3,
+					2
+				);
+			}
+		],
+		false
+	);
 }
 function viewMethodDeclaration$body(this: RecordHandle) {
 	return viewSlot<T.Suite>(this, 15, 3, 1, 7);
+}
+function viewMethodDeclaration$typeParameters$native(this: RecordHandle) {
+	return viewSlot<T.TypeParams | undefined>(this, 6, 3, 1, 4);
+}
+function viewMethodDeclaration$parameters$native(this: RecordHandle) {
+	return viewSlot<T.Parameters>(this, 9, 3, 1, 5);
+}
+function viewMethodDeclaration$returnType$native(this: RecordHandle) {
+	return viewSlot<T.Type | undefined>(this, 12, 3, 1, 6);
 }
 function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.MethodDeclaration.Parsed {
 	const node = {
@@ -24947,6 +25094,23 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewDecoratedDefinitionClassDeclaration$decorators$native.call(this as unknown as RecordHandle)
 				: wrapDecoratedDefinitionClassDeclaration$decorators$native.call(this);
+		}
+	}),
+	[TSKindId.MethodDeclaration]: Object.freeze({
+		typeParameters(this: object) {
+			return isRecordPosition(this)
+				? viewMethodDeclaration$typeParameters$native.call(this as unknown as RecordHandle)
+				: wrapMethodDeclaration$typeParameters$native.call(this);
+		},
+		parameters(this: object) {
+			return isRecordPosition(this)
+				? viewMethodDeclaration$parameters$native.call(this as unknown as RecordHandle)
+				: wrapMethodDeclaration$parameters$native.call(this);
+		},
+		returnType(this: object) {
+			return isRecordPosition(this)
+				? viewMethodDeclaration$returnType$native.call(this as unknown as RecordHandle)
+				: wrapMethodDeclaration$returnType$native.call(this);
 		}
 	})
 });

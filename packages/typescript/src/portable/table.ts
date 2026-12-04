@@ -24282,6 +24282,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									key: 'members',
+									stored: '_members',
 									builder: 'objectTypeContent',
 									optional: true
 								},

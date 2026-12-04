@@ -8935,18 +8935,24 @@ export function resolveMethodDeclaration_name(
 export function resolveMethodDeclaration_typeParameters(
 	value: T.MethodDeclaration.LooseConfig['typeParameters']
 ): T.MethodDeclaration.Config['typeParameters'] {
-	return _resolveOneBranch<T.TypeParams>(
-		value,
-		'type_params',
-		undefined,
-		true
-	) as unknown as T.MethodDeclaration.Config['typeParameters'];
+	return (Array.isArray(value) && value.length > 0
+		? F.buildTypeParams(coerceToTypeParamsItems(...(value as unknown as Parameters<typeof coerceToTypeParamsItems>)))
+		: _resolveOneBranch<T.TypeParams>(
+				value,
+				'type_params',
+				undefined,
+				true
+			)) as unknown as T.MethodDeclaration.Config['typeParameters'];
 }
 
 export function resolveMethodDeclaration_parameters(
 	value: T.MethodDeclaration.LooseConfig['parameters']
 ): T.MethodDeclaration.Config['parameters'] {
-	return _resolveOneBranch<T.Parameters>(value, 'parameters') as unknown as T.MethodDeclaration.Config['parameters'];
+	return (Array.isArray(value) && value.length > 0
+		? F.buildParameters(
+				coerceToParametersElements(...(value as unknown as Parameters<typeof coerceToParametersElements>))
+			)
+		: _resolveOneBranch<T.Parameters>(value, 'parameters')) as unknown as T.MethodDeclaration.Config['parameters'];
 }
 
 export function resolveMethodDeclaration_returnType(

@@ -250,7 +250,7 @@ function emitBranchTest(
 		return;
 	}
 
-	const { typeConfigArg, renderConfigArg, registeredOptionsArg } = factoryCallArgs(nodeStorage, nodeMap, kindEntries);
+	const { typeConfigArg, renderConfigArg, registeredOptionsArg } = factoryCallArgs(node as AuthoredCompound | AssembledAlias<AuthoredCompound>, nodeMap, kindEntries);
 	const typeCallArgs = callArgsOf(typeConfigArg, registeredOptionsArg);
 	lines.push(`describe('${kind}', () => {`);
 	lines.push(`  it('factory produces correct type', () => {`);
@@ -291,21 +291,21 @@ function pushRenderTest(
 }
 
 function factoryCallArgs(
-	node: AuthoredCompound,
+	node: AuthoredCompound | AssembledAlias<AuthoredCompound>,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
 	strict = false,
 	at: DummyAt = TOP,
 	options?: DummyOptions
 ): { typeConfigArg: string; renderConfigArg: string; registeredOptionsArg: string | undefined } {
-	const registeredSet = new Set(registeredSlots(node));
-	const firstArm = exclusiveArmsOf(node, node.slots)?.arms[0];
+	const registeredSet = new Set(registeredSlots(storageNodeOf(node)));
+	const firstArm = exclusiveArmsOf(node, storageNodeOf(node).slots)?.arms[0];
 	const inFirstArm = (f: AssembledNonterminal): boolean => firstArm === undefined || firstArm.keys.includes(f.propertyName);
 	const seated = (f: AssembledNonterminal): boolean =>
 		isRequired(f) || firstArm?.needed.includes(f.propertyName) === true || (options?.populateOptional === true && !isMultiple(f) && inFirstArm(f));
 	const inner: DummyOptions | undefined = options?.texts === undefined ? undefined : { texts: options.texts };
 	const typeConfigParts: string[] = [];
-	for (const f of node.slots) {
+	for (const f of storageNodeOf(node).slots) {
 		if (registeredSet.has(f)) continue;
 		if (seated(f)) typeConfigParts.push(...fieldDummyParts(f, nodeMap, kindEntries, strict, at, inner));
 	}
@@ -947,7 +947,7 @@ function textSampleOf(kind: string, nodeMap: NodeMap, kindEntries: readonly Kind
 			builtFromText(nodeMap, kindEntries).flatMap((entry): [string, string | null][] => {
 				switch (entry.form) {
 					case 'stored':
-						return [[entry.kind, delimiterSample(entry.kind, nodeMap) ?? pickSampleForPattern(entry.node.textPattern)]];
+						return [[entry.kind, delimiterSample(entry.kind, nodeMap) ?? pickSampleForPattern(storageNodeOf(entry.node).textPattern)]];
 					case 'interior':
 						return [[entry.kind, pickSampleForPattern(entry.interior.regex)]];
 					case 'fixed':

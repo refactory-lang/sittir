@@ -11490,6 +11490,9 @@ export interface MethodDeclaration {
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
+		readonly visibility_modifier?: TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
+		readonly type_parameters?: readonly AttributedTypeParameter[] | undefined;
+		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 		readonly return_type?:
 			| KindEnum<
 					| '!'
@@ -11531,10 +11534,15 @@ export interface MethodDeclaration {
 			  >
 			| Type;
 	};
+	readonly __wrapperHints__?: {
+		readonly visibility_modifier: VisibilityModifier;
+		readonly type_parameters: TypeParameters;
+		readonly parameters: Parameters;
+	};
 	readonly __looseHints__?: {
 		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
 		readonly function_modifiers?: NonEmptyArray<'async' | 'default' | 'const' | 'unsafe' | ExternModifier>;
-		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter>;
+		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
@@ -11553,14 +11561,19 @@ export interface MethodDeclaration {
 				{ delimiter?: Delimiter.None | Delimiter.Trailing },
 				T.AttributedTypeParameter.Config
 			>;
+			readonly parameters: ListSlotHint<
+				T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing },
+				T.AttributedParameter.Config
+			>;
 			readonly whereClause: ListSlotHint<T.WherePredicate, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
-	readonly visibilityModifier: () => VisibilityModifier | undefined;
+	readonly visibilityModifier: () => TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
 	readonly functionModifiers: () => FunctionModifiers | undefined;
 	readonly name: () => Identifier | Metavariable;
-	readonly typeParameters: () => TypeParameters | undefined;
-	readonly parameters: () => Parameters;
+	readonly typeParameters: () => readonly AttributedTypeParameter[] | undefined;
+	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 	readonly returnType: () => Type | undefined;
 	readonly whereClause: () => WhereClause | undefined;
 	readonly body: () => Block;
@@ -11585,6 +11598,9 @@ export interface SignatureMethodDeclaration {
 		readonly _where_clause: 'whereClause';
 	};
 	readonly __inputHints__?: {
+		readonly visibility_modifier?: TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
+		readonly type_parameters?: readonly AttributedTypeParameter[] | undefined;
+		readonly parameters: ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 		readonly return_type?:
 			| KindEnum<
 					| '!'
@@ -11626,10 +11642,15 @@ export interface SignatureMethodDeclaration {
 			  >
 			| Type;
 	};
+	readonly __wrapperHints__?: {
+		readonly visibility_modifier: VisibilityModifier;
+		readonly type_parameters: TypeParameters;
+		readonly parameters: Parameters;
+	};
 	readonly __looseHints__?: {
 		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
 		readonly function_modifiers?: NonEmptyArray<'async' | 'default' | 'const' | 'unsafe' | ExternModifier>;
-		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter>;
+		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
@@ -11647,14 +11668,19 @@ export interface SignatureMethodDeclaration {
 				{ delimiter?: Delimiter.None | Delimiter.Trailing },
 				T.AttributedTypeParameter.Config
 			>;
+			readonly parameters: ListSlotHint<
+				T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing },
+				T.AttributedParameter.Config
+			>;
 			readonly whereClause: ListSlotHint<T.WherePredicate, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
-	readonly visibilityModifier: () => VisibilityModifier | undefined;
+	readonly visibilityModifier: () => TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
 	readonly functionModifiers: () => FunctionModifiers | undefined;
 	readonly name: () => Identifier | Metavariable;
-	readonly typeParameters: () => TypeParameters | undefined;
-	readonly parameters: () => Parameters;
+	readonly typeParameters: () => readonly AttributedTypeParameter[] | undefined;
+	readonly parameters: () => ParametersElements | ParametersElementsReceiver | readonly never[] | undefined;
 	readonly returnType: () => Type | undefined;
 	readonly whereClause: () => WhereClause | undefined;
 }

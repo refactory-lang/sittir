@@ -140,7 +140,7 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 		values: ['\n'],
 		factory: () => F.buildFunctionSignatureAutomaticSemicolon
 	},
-	this_type: { values: ['this'], factory: () => F.buildThis }
+	this_type: { values: ['this'], factory: () => F.buildThisType }
 };
 const _AFFIXED_KINDS: ReadonlySet<string> = new Set([
 	'hash_bang_line',
@@ -12201,12 +12201,14 @@ export function resolveInterfaceBody_opening(
 export function resolveInterfaceBody_members(
 	value: T.InterfaceBody.LooseConfig['members']
 ): T.InterfaceBody.Config['members'] {
-	return _resolveOneBranch<T.ObjectTypeContent>(
-		value,
-		'object_type_content',
-		undefined,
-		true
-	) as unknown as T.InterfaceBody.Config['members'];
+	return (Array.isArray(value) && value.length > 0
+		? coerceToObjectTypeContent(...(value as unknown as Parameters<typeof coerceToObjectTypeContent>))
+		: _resolveOneBranch<T.ObjectTypeContent>(
+				value,
+				'object_type_content',
+				undefined,
+				true
+			)) as unknown as T.InterfaceBody.Config['members'];
 }
 
 export function resolveInterfaceBody_closing(

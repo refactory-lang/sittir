@@ -23125,7 +23125,7 @@ export function buildInterfaceBody(
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		opening: () => _opening,
-		members: () => hydrateStoredSlot(node, '_members'),
+		members: () => hoistRead(hydrateStoredSlot(node, '_members'), [listElementsHop(undefined, 'items')], true),
 		closing: () => _closing,
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
@@ -23148,15 +23148,34 @@ function buildInterfaceBody$with(node: Held, setter: string, args: readonly unkn
 	const config = node[INPUT] as ConfigOf<T.InterfaceBody>;
 	switch (setter) {
 		case 'members':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.ObjectTypeContent as const, optional: true, make: buildObjectTypeContent },
-						(value?: Admit<NonNullable<ConfigOf<T.InterfaceBody>>['members']>) =>
-							buildInterfaceBody({ ...config, members: value })
-					)
-				)
+			return hoistedWith(
+				node,
+				'members',
+				'_members',
+				'items',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ObjectTypeContent as const, optional: true, make: buildObjectTypeContent },
+								(value?: Admit<NonNullable<ConfigOf<T.InterfaceBody>>['members']>) =>
+									buildInterfaceBody({ ...config, members: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ObjectTypeContent
 			);
 	}
 	throw new Error(`interface_body has no $with.${setter}`);
@@ -23191,7 +23210,7 @@ export function buildInterfaceBodyCurly(config?: T.InterfaceBody.Curly.Config): 
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		opening: () => _opening,
-		members: () => hydrateStoredSlot(node, '_members'),
+		members: () => hoistRead(hydrateStoredSlot(node, '_members'), [listElementsHop(undefined, 'items')], true),
 		closing: () => _closing,
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
@@ -23214,8 +23233,27 @@ function buildInterfaceBodyCurly$with(node: Held, setter: string, args: readonly
 	const config = node[INPUT] as T.InterfaceBody.Curly.Config;
 	switch (setter) {
 		case 'members':
-			return applySetter(args, (value?: Admit<NonNullable<T.InterfaceBody.Curly.Config>['members']>) =>
-				rebuilt(node, handle, () => buildInterfaceBodyCurly({ ...config, members: value }))
+			return hoistedWith(
+				node,
+				'members',
+				'_members',
+				'items',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.InterfaceBody.Curly.Config>['members']>) =>
+						rebuilt(node, handle, () => buildInterfaceBodyCurly({ ...config, members: value }))
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ObjectTypeContent
 			);
 	}
 	throw new Error(`interface_body has no $with.${setter}`);
@@ -23250,7 +23288,7 @@ export function buildInterfaceBodyFlow(config?: T.InterfaceBody.Flow.Config): T.
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		opening: () => _opening,
-		members: () => hydrateStoredSlot(node, '_members'),
+		members: () => hoistRead(hydrateStoredSlot(node, '_members'), [listElementsHop(undefined, 'items')], true),
 		closing: () => _closing,
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
@@ -23273,8 +23311,27 @@ function buildInterfaceBodyFlow$with(node: Held, setter: string, args: readonly 
 	const config = node[INPUT] as T.InterfaceBody.Flow.Config;
 	switch (setter) {
 		case 'members':
-			return applySetter(args, (value?: Admit<NonNullable<T.InterfaceBody.Flow.Config>['members']>) =>
-				rebuilt(node, handle, () => buildInterfaceBodyFlow({ ...config, members: value }))
+			return hoistedWith(
+				node,
+				'members',
+				'_members',
+				'items',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.InterfaceBody.Flow.Config>['members']>) =>
+						rebuilt(node, handle, () => buildInterfaceBodyFlow({ ...config, members: value }))
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ObjectTypeContent
 			);
 	}
 	throw new Error(`interface_body has no $with.${setter}`);

@@ -1080,7 +1080,7 @@ function emitInterface(
 				lines.push(`  readonly ${f.storageKey}${opt}: ${storageType};`);
 			}
 		}
-		if (node instanceof AssembledList) lines.push(...listOptionStorageMembers(separatedListSurface(node, nodeMap, kindEntries)));
+		if (storageNodeOf(node) instanceof AssembledList) lines.push(...listOptionStorageMembers(separatedListSurface(node as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries)));
 		lines.push('  readonly __slotNames__?: {');
 		for (const f of slots) lines.push(`    readonly ${f.storageKey}: ${JSON.stringify(f.propertyName)};`);
 		lines.push('  };');

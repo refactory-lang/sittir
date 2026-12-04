@@ -127,7 +127,7 @@ function armTargetAt(start: AssembledNode, path: readonly string[], wires: Polym
 function isConstantLeafArm(sub: SubFactory, wires: PolymorphWires): boolean {
 	if (sub.arm.via !== 'node' || sub.arm.path.length === 0) return false;
 	const target = armTargetAt(sub.arm.child, sub.arm.path, wires);
-	return target !== undefined && isKindIdStored(target) && !(target instanceof AssembledEnum);
+	return target !== undefined && isKindIdStored(target) && !(storageNodeOf(target) instanceof AssembledEnum);
 }
 
 function isNestedNamespaceArm(sub: SubFactory, wires: PolymorphWires): boolean {

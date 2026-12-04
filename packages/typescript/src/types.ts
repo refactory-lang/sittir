@@ -11075,12 +11075,27 @@ export interface InterfaceBody {
 	};
 	readonly __inputHints__?: {
 		readonly opening: KindEnum<'{' | '{|', TSKindId.Lbrace | TSKindId.LbracePipe>;
+		readonly members?:
+			| readonly (
+					| ExportStatement
+					| PropertySignature
+					| CallSignature
+					| ConstructSignature
+					| IndexSignature
+					| MethodSignature
+			  )[]
+			| undefined;
 		readonly closing: KindEnum<'}' | '|}', TSKindId.Rbrace | TSKindId.PipeRbrace>;
 	};
+	readonly __wrapperHints__?: {
+		readonly members: ObjectTypeContent;
+	};
 	readonly __looseHints__?: {
-		readonly members?: NonEmptyArray<
-			ExportStatement | PropertySignature | CallSignature | ConstructSignature | IndexSignature | MethodSignature
-		>;
+		readonly members?:
+			| NonEmptyArray<
+					ExportStatement | PropertySignature | CallSignature | ConstructSignature | IndexSignature | MethodSignature
+			  >
+			| ObjectTypeContent;
 	};
 	readonly __slotHints__?: {
 		readonly members: SlotHint<NonNullable<ConfigOf<T.InterfaceBody>>['members'], true>;
@@ -11100,7 +11115,16 @@ export interface InterfaceBody {
 		};
 	};
 	readonly opening: () => TSKindId.Lbrace | TSKindId.LbracePipe;
-	readonly members: () => ObjectTypeContent | undefined;
+	readonly members: () =>
+		| readonly (
+				| ExportStatement
+				| PropertySignature
+				| CallSignature
+				| ConstructSignature
+				| IndexSignature
+				| MethodSignature
+		  )[]
+		| undefined;
 	readonly closing: () => TSKindId.Rbrace | TSKindId.PipeRbrace;
 }
 

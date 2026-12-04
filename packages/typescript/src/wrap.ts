@@ -22254,7 +22254,11 @@ export function wrapInterfaceBody(data: T.InterfaceBody, tree: TreeHandle): T.In
 			return this._opening;
 		},
 		members() {
-			return hydrateSlot<T.ObjectTypeContent | undefined>(this, '_members', tree);
+			return hoistRead(
+				hydrateSlot<T.ObjectTypeContent | undefined>(this, '_members', tree),
+				[listElementsHop(undefined, 'items')],
+				true
+			);
 		},
 		closing() {
 			return this._closing;
@@ -22285,21 +22289,48 @@ function wrapInterfaceBody$with(node: Held, setter: string, args: readonly unkno
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'members':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.ObjectTypeContent as const, optional: true, make: RAW.buildObjectTypeContent },
-						(v: NonNullable<T.ObjectType['_members']>) =>
-							wrapObjectType({ ...$edited(data), _members: admitSlot(handle, 'object_type', 'members', v) }, tree)
-					)
-				)
+			return hoistedWith(
+				node,
+				'members',
+				'_members',
+				'items',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ObjectTypeContent as const, optional: true, make: RAW.buildObjectTypeContent },
+								(v: NonNullable<T.InterfaceBody['_members']>) =>
+									wrapInterfaceBody(
+										{ ...$edited(data), _members: admitSlot(handle, 'interface_body', 'members', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ObjectTypeContent
 			);
 	}
 	throw new Error(`interface_body has no $with.${setter}`);
 }
 function wrapInterfaceBody$with$members(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapInterfaceBody$with(receiverOf(this, '$with.members'), 'members', args);
+}
+
+function wrapInterfaceBody$members$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ObjectTypeContent | undefined>(this, '_members', tree);
 }
 
 function viewProgram$shebang(this: RecordHandle) {
@@ -32467,10 +32498,17 @@ function viewInterfaceBody$opening(this: RecordHandle) {
 	return childSlot(this, 2, 1, 2, 2);
 }
 function viewInterfaceBody$members(this: RecordHandle) {
-	return viewSlot<T.ObjectTypeContent | undefined>(this, 3, 3, 1, 3);
+	return hoistRead(
+		viewSlot<T.ObjectTypeContent | undefined>(this, 3, 3, 1, 3),
+		[listElementsHop(undefined, 'items')],
+		true
+	);
 }
 function viewInterfaceBody$closing(this: RecordHandle) {
 	return childSlot(this, 6, 1, 2, 4);
+}
+function viewInterfaceBody$members$native(this: RecordHandle) {
+	return viewSlot<T.ObjectTypeContent | undefined>(this, 3, 3, 1, 3);
 }
 function viewInterfaceBody(data: RecordPosition, tree: TreeHandle): T.InterfaceBody.Parsed {
 	const node = {
@@ -34059,6 +34097,13 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewFormalParametersElementsReceiverGroup$elements$native.call(this as unknown as RecordHandle)
 				: wrapFormalParametersElementsReceiverGroup$elements$native.call(this);
+		}
+	}),
+	[TSKindId.InterfaceBody]: Object.freeze({
+		members(this: object) {
+			return isRecordPosition(this)
+				? viewInterfaceBody$members$native.call(this as unknown as RecordHandle)
+				: wrapInterfaceBody$members$native.call(this);
 		}
 	})
 });

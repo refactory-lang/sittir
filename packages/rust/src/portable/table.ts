@@ -17096,6 +17096,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -17253,6 +17254,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'parameters',
+									stored: '_parameters',
 									builder: 'parameters'
 								},
 								{
@@ -17394,6 +17396,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -17551,6 +17554,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'parameters',
+									stored: '_parameters',
 									builder: 'parameters'
 								},
 								{
@@ -17618,6 +17622,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
 									builder: 'visibilityModifier',
 									optional: true
 								},
@@ -17725,6 +17730,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -17882,6 +17888,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'parameters',
+									stored: '_parameters',
 									builder: 'parameters'
 								},
 								{
@@ -17949,6 +17956,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
 									builder: 'visibilityModifier',
 									optional: true
 								},
@@ -18041,6 +18049,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -18198,6 +18207,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'parameters',
+									stored: '_parameters',
 									builder: 'parameters'
 								},
 								{
@@ -18265,6 +18275,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
 									builder: 'visibilityModifier',
 									optional: true
 								},
@@ -18372,6 +18383,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -18529,6 +18541,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'parameters',
+									stored: '_parameters',
 									builder: 'parameters'
 								},
 								{
@@ -18596,6 +18609,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
 									builder: 'visibilityModifier',
 									optional: true
 								},
@@ -18703,6 +18717,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -18860,6 +18875,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'parameters',
+									stored: '_parameters',
 									builder: 'parameters'
 								},
 								{
@@ -18926,6 +18942,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
 									builder: 'visibilityModifier'
 								},
 								{
@@ -18985,6 +19002,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
 									builder: 'visibilityModifier',
 									optional: true
 								},
@@ -19096,6 +19114,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -19330,6 +19349,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -19490,6 +19510,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
 									builder: 'visibilityModifier',
 									optional: true
 								},
@@ -19597,6 +19618,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -19757,6 +19779,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
 									builder: 'visibilityModifier',
 									optional: true
 								},
@@ -19849,6 +19872,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -20009,6 +20033,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
 									builder: 'visibilityModifier',
 									optional: true
 								},
@@ -20116,6 +20141,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -20276,6 +20302,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
 									builder: 'visibilityModifier',
 									optional: true
 								},
@@ -20383,6 +20410,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'typeParameters',
+									stored: '_type_parameters',
 									optional: true
 								}
 							],
@@ -20542,6 +20570,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
 									builder: 'visibilityModifier'
 								},
 								{
@@ -20601,6 +20630,7 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
 									builder: 'visibilityModifier',
 									optional: true
 								},

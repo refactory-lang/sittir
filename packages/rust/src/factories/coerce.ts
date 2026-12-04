@@ -129,8 +129,8 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 	inner_doc_comment_marker: { values: ['!'], factory: () => F.buildInnerDocCommentMarker },
 	doc_comment: { pattern: F._leafRe_buildDocComment, factory: F.buildDocComment },
 	_block_comment_content: { pattern: F._leafRe_buildBlockCommentContent, factory: F.buildBlockCommentContent },
-	self_module: { values: ['self'], factory: () => F.buildSelf },
-	crate_visibility_modifier: { values: ['crate'], factory: () => F.buildCrate }
+	self_module: { values: ['self'], factory: () => F.buildSelfModule },
+	crate_visibility_modifier: { values: ['crate'], factory: () => F.buildCrateVisibilityModifier }
 };
 const _AFFIXED_KINDS: ReadonlySet<string> = new Set([
 	'shebang',
@@ -11964,18 +11964,26 @@ export function resolveMethodDeclaration_name(
 export function resolveMethodDeclaration_typeParameters(
 	value: T.MethodDeclaration.LooseConfig['typeParameters']
 ): T.MethodDeclaration.Config['typeParameters'] {
-	return _resolveOneBranch<T.TypeParameters>(
-		value,
-		'type_parameters',
-		undefined,
-		true
-	) as unknown as T.MethodDeclaration.Config['typeParameters'];
+	return (Array.isArray(value) && value.length > 0
+		? F.buildTypeParameters(
+				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
+			)
+		: _resolveOneBranch<T.TypeParameters>(
+				value,
+				'type_parameters',
+				undefined,
+				true
+			)) as unknown as T.MethodDeclaration.Config['typeParameters'];
 }
 
 export function resolveMethodDeclaration_parameters(
 	value: T.MethodDeclaration.LooseConfig['parameters']
 ): T.MethodDeclaration.Config['parameters'] {
-	return _resolveOneBranch<T.Parameters>(value, 'parameters') as unknown as T.MethodDeclaration.Config['parameters'];
+	return (Array.isArray(value) && value.length > 0
+		? F.buildParameters(
+				coerceToParametersElements(...(value as unknown as Parameters<typeof coerceToParametersElements>))
+			)
+		: _resolveOneBranch<T.Parameters>(value, 'parameters')) as unknown as T.MethodDeclaration.Config['parameters'];
 }
 
 export function resolveMethodDeclaration_returnType(
@@ -12044,21 +12052,29 @@ export function resolveSignatureMethodDeclaration_name(
 export function resolveSignatureMethodDeclaration_typeParameters(
 	value: T.SignatureMethodDeclaration.LooseConfig['typeParameters']
 ): T.SignatureMethodDeclaration.Config['typeParameters'] {
-	return _resolveOneBranch<T.TypeParameters>(
-		value,
-		'type_parameters',
-		undefined,
-		true
-	) as unknown as T.SignatureMethodDeclaration.Config['typeParameters'];
+	return (Array.isArray(value) && value.length > 0
+		? F.buildTypeParameters(
+				coerceToTypeParametersElements(...(value as unknown as Parameters<typeof coerceToTypeParametersElements>))
+			)
+		: _resolveOneBranch<T.TypeParameters>(
+				value,
+				'type_parameters',
+				undefined,
+				true
+			)) as unknown as T.SignatureMethodDeclaration.Config['typeParameters'];
 }
 
 export function resolveSignatureMethodDeclaration_parameters(
 	value: T.SignatureMethodDeclaration.LooseConfig['parameters']
 ): T.SignatureMethodDeclaration.Config['parameters'] {
-	return _resolveOneBranch<T.Parameters>(
-		value,
-		'parameters'
-	) as unknown as T.SignatureMethodDeclaration.Config['parameters'];
+	return (Array.isArray(value) && value.length > 0
+		? F.buildParameters(
+				coerceToParametersElements(...(value as unknown as Parameters<typeof coerceToParametersElements>))
+			)
+		: _resolveOneBranch<T.Parameters>(
+				value,
+				'parameters'
+			)) as unknown as T.SignatureMethodDeclaration.Config['parameters'];
 }
 
 export function resolveSignatureMethodDeclaration_returnType(

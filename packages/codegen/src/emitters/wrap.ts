@@ -3,7 +3,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { continuationTriviaKinds, depthTriviaKinds, emptyForms, layoutTriviaKinds, triviaKinds, whitespaceTriviaKinds } from '../compiler/model/trivia.ts';
 import type { AssembledAlias, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { AbstractAssembledCompound, AssembledSupertypeEnvelope, AssembledList, AssembledNonterminal, isNodeRef, spelledReadOf, storageKindOfRef, storageNodeOf, storesNodes } from '../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledSupertypeEnvelope, AssembledList, AssembledNonterminal, isAuthoredCompound, isNodeRef, spelledReadOf, storageKindOfRef, storageNodeOf, storesNodes } from '../compiler/model/node-map.ts';
 import { envelopeListOf, envelopesOverList } from './node-projection.ts';
 import type { AssembledNode } from '../compiler/model/node-map.ts';
 import { storedTextKinds } from './built-from-text.ts';
@@ -331,7 +331,7 @@ function accessorSlotsOf(node: AuthoredCompound | AssembledList | AssembledAlias
 
 function settersOf(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], plan: SeatPlan): SetterEntry[] {
 	const nodeStorage = storageNodeOf(node);
-	const own = nodeStorage instanceof AssembledList ? [...inlineSetters(nodeStorage, nodeMap, kindEntries), ...listOptionSetters(nodeStorage, nodeMap, kindEntries)] : inlineSetters(nodeStorage, nodeMap, kindEntries);
+	const own = nodeStorage instanceof AssembledList ? [...inlineSetters(node, nodeMap, kindEntries), ...listOptionSetters(node as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries)] : inlineSetters(node, nodeMap, kindEntries);
 	return delimitedSetters(node, seatedSetters(withHoists(own, node, nodeMap, kindEntries, 'RAW.'), plan));
 }
 
@@ -374,7 +374,7 @@ function emitSeparatedListWrap(node: AssembledList | AssembledAlias<AssembledLis
 	const canonical = canonicalSeparatedListField(storageNodeOf(node));
 	const parsedType = declaredParsedType(node, kindEntries);
 	const plan = seatPlanOf(node, nodeMap, kindEntries, 'RAW.');
-	const view = listSelfViewParts(listSelfViewPlan(storageNodeOf(node), nodeMap, kindEntries), { elements: dataAccessExpr('data', canonical.storageKey) }, canonical.propertyName, 'wrap', `wrap${node.typeName}`);
+	const view = listSelfViewParts(listSelfViewPlan(node, nodeMap, kindEntries), { elements: dataAccessExpr('data', canonical.storageKey) }, canonical.propertyName, 'wrap', `wrap${node.typeName}`);
 	const members = nodeMemberParts({
 		setters: { kind: node.kind, prefix: `wrap${node.typeName}`, entries: settersOf(node, nodeMap, kindEntries, plan), held: wrapHeld(node) },
 		accessors: [],
@@ -503,8 +503,8 @@ function listWrapperOf(view: ListViewPlan, prefix: string): string {
 	return view.wrapper === undefined ? 'undefined' : `${prefix}$wrapper`;
 }
 
-function selfListParts(node: AssembledList, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap, places: RecordPlaces, prefix: string): HandleListParts {
-	const self = canonicalSeparatedListField(node);
+function selfListParts(node: AssembledList | AssembledAlias<AssembledList>, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap, places: RecordPlaces, prefix: string): HandleListParts {
+	const self = canonicalSeparatedListField(storageNodeOf(node));
 	const view = listSelfViewPlan(node, nodeMap, kindEntries);
 	return listSurface(
 		view,
@@ -541,7 +541,7 @@ function ownerListParts(view: ListViewPlan, owner: NonNullable<ListViewPlan['own
 }
 
 function handleListParts(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, plan: SeatPlan, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap, places: RecordPlaces, prefix: string): HandleListParts {
-	if (node instanceof AssembledList) return selfListParts(node, kindEntries, nodeMap, places, prefix);
+	if (storageNodeOf(node) instanceof AssembledList) return selfListParts(node as AssembledList | AssembledAlias<AssembledList>, kindEntries, nodeMap, places, prefix);
 	const owner = plan.viewPlan?.owner;
 	return plan.viewPlan === undefined || owner === undefined ? NO_LIST : ownerListParts(plan.viewPlan, owner, places, prefix);
 }
@@ -635,7 +635,8 @@ function admittedSlot(kind: string, slot: string, value: string): string {
 	return `admitSlot(handle, ${JSON.stringify(kind)}, ${JSON.stringify(slot)}, ${value})`;
 }
 
-function inlineSetters(node: AuthoredCompound | AssembledList, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): SetterEntry[] {
+function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): SetterEntry[] {
+	const nodeStorage = storageNodeOf(node);
 	const wrapFn = `wrap${node.typeName}`;
 	const restSlots = new Set(
 		(builtTypeSurfaceOf(nodeMap.nodes.get(node.kind)!, nodeMap, kindEntries)?.setters ?? [])
@@ -644,11 +645,11 @@ function inlineSetters(node: AuthoredCompound | AssembledList, nodeMap: NodeMap,
 	);
 	const formDefined = formDefinedProperties(nodeMap, node.kind);
 	const branch = coOptionalBranchOfNode(node);
-	return node.slots.filter((f) => !formDefined.has(f.propertyName)).map((f) => {
+	return nodeStorage.slots.filter((f) => !formDefined.has(f.propertyName)).map((f) => {
 		const method = f.propertyName;
 		const envelopeType = splicedEnvelopeType(f, nodeMap);
 		const admitted = envelopeType === undefined ? '' : ` | ${envelopeType}`;
-		const crossed = node instanceof AssembledList ? [] : armCrossingClears(node, node.slots, f);
+		const crossed = isAuthoredCompound(node) ? armCrossingClears(node, nodeStorage.slots, f) : [];
 		const clearedKeys = crossed.map((other) => `${other.storageKey}: undefined, `).join('');
 		if (isMultiple(f) && restSlots.has(method)) {
 			const storageList = `NonNullable<T.${node.typeName}['${f.storageKey}']>`;
@@ -664,7 +665,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList, nodeMap: NodeMap,
 		const setterValueType = `NonNullable<T.${node.typeName}['${f.storageKey}']>${admitted}${hasBlankArm(f) ? ' | null' : ''}`;
 		const joinsBranch = branch?.needed.includes(method) === true;
 		const branchDefaults = joinsBranch
-			? node.slots
+			? nodeStorage.slots
 					.filter((option) => branch!.options.includes(option.propertyName) && option.optionDefaultArm !== undefined)
 					.map((option) => `, ${option.storageKey}: data.${option.storageKey} ?? ${JSON.stringify(option.optionDefaultArm)}`)
 					.join('')
@@ -686,7 +687,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList, nodeMap: NodeMap,
 	});
 }
 
-function listOptionSetters(node: AssembledList, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): SetterEntry[] {
+function listOptionSetters(node: AssembledList | AssembledAlias<AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): SetterEntry[] {
 	const surface = separatedListSurface(node, nodeMap, kindEntries);
 	return listOptionKeys(surface).map((key) => ({
 		name: key,

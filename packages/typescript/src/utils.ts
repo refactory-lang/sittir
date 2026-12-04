@@ -4355,6 +4355,14 @@ export const structure: StructureTable = Object.freeze({
 			['_opening', 'InterfaceBody.opening', [5, 130]],
 			['_closing', 'InterfaceBody.closing', [6, 131]]
 		],
+		hoisted: [
+			[
+				'members',
+				'InterfaceBody.members',
+				'a built ObjectTypeContent',
+				[1, 109, 191, 273, 277, 289, 297, 301, 370, 371, 376, 377, 402]
+			]
+		],
 		config: ['opening', 'members', 'closing']
 	}
 });

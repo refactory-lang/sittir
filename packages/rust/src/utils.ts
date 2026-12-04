@@ -3845,6 +3845,21 @@ export const structure: StructureTable = Object.freeze({
 			['_where_clause', 'MethodDeclaration.whereClause', 'a built WhereClause', [211]],
 			['_body', 'MethodDeclaration.body', 'a built Block', [313]]
 		],
+		hoisted: [
+			['visibilityModifier', 'MethodDeclaration.visibilityModifier', 'a built VisibilityModifier', [235, 381]],
+			[
+				'typeParameters',
+				'MethodDeclaration.typeParameters',
+				'a built TypeParameters',
+				[1, 127, 219, 220, 221, 222, 239, 347, 429]
+			],
+			[
+				'parameters',
+				'MethodDeclaration.parameters',
+				'a built Parameters',
+				[230, 231, 232, 233, 236, 349, 428, 438, 439, 440]
+			]
+		],
 		config: [
 			'visibilityModifier',
 			'functionModifiers',
@@ -3879,6 +3894,21 @@ export const structure: StructureTable = Object.freeze({
 			['_parameters', 'SignatureMethodDeclaration.parameters', 'a built Parameters', [230]],
 			['_return_type', 'SignatureMethodDeclaration.returnType', 'a built Type', [236]],
 			['_where_clause', 'SignatureMethodDeclaration.whereClause', 'a built WhereClause', [211]]
+		],
+		hoisted: [
+			['visibilityModifier', 'SignatureMethodDeclaration.visibilityModifier', 'a built VisibilityModifier', [235, 381]],
+			[
+				'typeParameters',
+				'SignatureMethodDeclaration.typeParameters',
+				'a built TypeParameters',
+				[1, 127, 219, 220, 221, 222, 239, 347, 429]
+			],
+			[
+				'parameters',
+				'SignatureMethodDeclaration.parameters',
+				'a built Parameters',
+				[230, 231, 232, 233, 236, 349, 428, 438, 439, 440]
+			]
 		],
 		config: [
 			'visibilityModifier',

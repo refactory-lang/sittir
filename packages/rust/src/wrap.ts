@@ -21385,7 +21385,15 @@ export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandl
 		...data,
 		$type: TSKindId.MethodDeclaration as const,
 		visibilityModifier() {
-			return hydrateSlot<T.VisibilityModifier | undefined>(this, '_visibility_modifier', tree);
+			return hoistRead(
+				hydrateSlot<T.VisibilityModifier | undefined>(this, '_visibility_modifier', tree),
+				[
+					function (this: object) {
+						return hydrateSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, '_content', tree);
+					}
+				],
+				false
+			);
 		},
 		functionModifiers() {
 			return hydrateSlot<T.FunctionModifiers | undefined>(this, '_function_modifiers', tree);
@@ -21394,10 +21402,26 @@ export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandl
 			return hydrateSlot<T.Identifier | T.Metavariable>(this, '_name', tree);
 		},
 		typeParameters() {
-			return hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree);
+			return hoistRead(
+				hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree),
+				[listElementsHop('elements', 'items')],
+				true
+			);
 		},
 		parameters() {
-			return hydrateSlot<T.Parameters>(this, '_parameters', tree);
+			return hoistRead(
+				hydrateSlot<T.Parameters>(this, '_parameters', tree),
+				[
+					function (this: object) {
+						return hydrateSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(
+							this,
+							'_elements',
+							tree
+						);
+					}
+				],
+				true
+			);
 		},
 		returnType() {
 			return hydrateSlot<T.Type | undefined>(this, '_return_type', tree);
@@ -21444,63 +21468,150 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'visibilityModifier':
-			return applySetter(args, (v: NonNullable<T.FunctionItem['_visibility_modifier']>) =>
-				rebuilt(node, handle, () =>
-					wrapFunctionItem(
-						{ ...$edited(data), _visibility_modifier: admitSlot(handle, 'function_item', 'visibilityModifier', v) },
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'visibilityModifier',
+				'_visibility_modifier',
+				'content',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.MethodDeclaration['_visibility_modifier']>) =>
+						rebuilt(node, handle, () =>
+							wrapMethodDeclaration(
+								{
+									...$edited(data),
+									_visibility_modifier: admitSlot(handle, 'method_declaration', 'visibilityModifier', v)
+								},
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
+				TSKindId.VisibilityModifier
 			);
 		case 'functionModifiers':
-			return applySetter(args, (v: NonNullable<T.FunctionItem['_function_modifiers']>) =>
+			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_function_modifiers']>) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionItem(
-						{ ...$edited(data), _function_modifiers: admitSlot(handle, 'function_item', 'functionModifiers', v) },
+					wrapMethodDeclaration(
+						{ ...$edited(data), _function_modifiers: admitSlot(handle, 'method_declaration', 'functionModifiers', v) },
 						tree
 					)
 				)
 			);
 		case 'name':
-			return applySetter(args, (v: NonNullable<T.FunctionItem['_name']>) =>
+			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionItem({ ...$edited(data), _name: admitSlot(handle, 'function_item', 'name', v) }, tree)
+					wrapMethodDeclaration({ ...$edited(data), _name: admitSlot(handle, 'method_declaration', 'name', v) }, tree)
 				)
 			);
 		case 'typeParameters':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{
-							kind: TSKindId.TypeParameters as const,
-							optional: true,
-							make: RAW.buildTypeParameters,
-							element: {
-								keys: ['attributeItems', 'content'],
-								make: RAW.buildAttributedTypeParameter,
-								wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
-							}
-						},
-						(v: NonNullable<T.FunctionItem['_type_parameters']>) =>
-							wrapFunctionItem(
-								{ ...$edited(data), _type_parameters: admitSlot(handle, 'function_item', 'typeParameters', v) },
-								tree
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'elements',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.TypeParameters as const,
+									optional: true,
+									make: RAW.buildTypeParameters,
+									element: {
+										keys: ['attributeItems', 'content'],
+										make: RAW.buildAttributedTypeParameter,
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
+									}
+								},
+								(v: NonNullable<T.MethodDeclaration['_type_parameters']>) =>
+									wrapMethodDeclaration(
+										{
+											...$edited(data),
+											_type_parameters: admitSlot(handle, 'method_declaration', 'typeParameters', v)
+										},
+										tree
+									)
 							)
-					)
-				)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: RAW.buildTypeParameters(
+									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.TypeParameters
 			);
 		case 'parameters':
-			return applySetter(args, (v: NonNullable<T.FunctionItem['_parameters']>) =>
-				rebuilt(node, handle, () =>
-					wrapFunctionItem({ ...$edited(data), _parameters: admitSlot(handle, 'function_item', 'parameters', v) }, tree)
-				)
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				{
+					kind: TSKindId.ParametersElements as const,
+					optional: false,
+					make: RAW.buildParametersElements,
+					element: {
+						keys: ['attributeItem', 'content'],
+						make: RAW.buildAttributedParameter,
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
+					},
+					forms: [TSKindId.ParametersElementsReceiver]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (v: NonNullable<T.MethodDeclaration['_parameters']>) =>
+								rebuilt(node, handle, () =>
+									wrapMethodDeclaration(
+										{ ...$edited(data), _parameters: admitSlot(handle, 'method_declaration', 'parameters', v) },
+										tree
+									)
+								)
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((v: NonNullable<T.MethodDeclaration['_parameters']>) =>
+										wrapMethodDeclaration(
+											{ ...$edited(data), _parameters: admitSlot(handle, 'method_declaration', 'parameters', v) },
+											tree
+										))((list === undefined ? undefined : RAW.buildParameters(list)) as never)
+								)
+							),
+				(value) =>
+					applySetter([value], (v: NonNullable<T.MethodDeclaration['_parameters']>) =>
+						rebuilt(node, handle, () =>
+							wrapMethodDeclaration(
+								{ ...$edited(data), _parameters: admitSlot(handle, 'method_declaration', 'parameters', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				TSKindId.Parameters
 			);
 		case 'returnType':
-			return applySetter(args, (v: NonNullable<T.FunctionItem['_return_type']>) =>
+			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_return_type']>) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionItem(
-						{ ...$edited(data), _return_type: admitSlot(handle, 'function_item', 'returnType', v) },
+					wrapMethodDeclaration(
+						{ ...$edited(data), _return_type: admitSlot(handle, 'method_declaration', 'returnType', v) },
 						tree
 					)
 				)
@@ -21511,18 +21622,18 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 					listSlotWith(
 						args,
 						{ kind: TSKindId.WhereClause as const, optional: true, make: RAW.buildWhereClause },
-						(v: NonNullable<T.FunctionItem['_where_clause']>) =>
-							wrapFunctionItem(
-								{ ...$edited(data), _where_clause: admitSlot(handle, 'function_item', 'whereClause', v) },
+						(v: NonNullable<T.MethodDeclaration['_where_clause']>) =>
+							wrapMethodDeclaration(
+								{ ...$edited(data), _where_clause: admitSlot(handle, 'method_declaration', 'whereClause', v) },
 								tree
 							)
 					)
 				)
 			);
 		case 'body':
-			return applySetter(args, (v: NonNullable<T.FunctionItem['_body']>) =>
+			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_body']>) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionItem({ ...$edited(data), _body: admitSlot(handle, 'function_item', 'body', v) }, tree)
+					wrapMethodDeclaration({ ...$edited(data), _body: admitSlot(handle, 'method_declaration', 'body', v) }, tree)
 				)
 			);
 	}
@@ -21553,6 +21664,21 @@ function wrapMethodDeclaration$with$body(this: Received<Held>, ...args: unknown[
 	return wrapMethodDeclaration$with(receiverOf(this, '$with.body'), 'body', args);
 }
 
+function wrapMethodDeclaration$visibilityModifier$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.VisibilityModifier | undefined>(this, '_visibility_modifier', tree);
+}
+
+function wrapMethodDeclaration$typeParameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree);
+}
+
+function wrapMethodDeclaration$parameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.Parameters>(this, '_parameters', tree);
+}
+
 export function wrapSignatureMethodDeclaration(
 	data: T.SignatureMethodDeclaration,
 	tree: TreeHandle
@@ -21562,7 +21688,15 @@ export function wrapSignatureMethodDeclaration(
 		...data,
 		$type: TSKindId.SignatureMethodDeclaration as const,
 		visibilityModifier() {
-			return hydrateSlot<T.VisibilityModifier | undefined>(this, '_visibility_modifier', tree);
+			return hoistRead(
+				hydrateSlot<T.VisibilityModifier | undefined>(this, '_visibility_modifier', tree),
+				[
+					function (this: object) {
+						return hydrateSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, '_content', tree);
+					}
+				],
+				false
+			);
 		},
 		functionModifiers() {
 			return hydrateSlot<T.FunctionModifiers | undefined>(this, '_function_modifiers', tree);
@@ -21571,10 +21705,26 @@ export function wrapSignatureMethodDeclaration(
 			return hydrateSlot<T.Identifier | T.Metavariable>(this, '_name', tree);
 		},
 		typeParameters() {
-			return hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree);
+			return hoistRead(
+				hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree),
+				[listElementsHop('elements', 'items')],
+				true
+			);
 		},
 		parameters() {
-			return hydrateSlot<T.Parameters>(this, '_parameters', tree);
+			return hoistRead(
+				hydrateSlot<T.Parameters>(this, '_parameters', tree),
+				[
+					function (this: object) {
+						return hydrateSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(
+							this,
+							'_elements',
+							tree
+						);
+					}
+				],
+				true
+			);
 		},
 		returnType() {
 			return hydrateSlot<T.Type | undefined>(this, '_return_type', tree);
@@ -21617,78 +21767,162 @@ function wrapSignatureMethodDeclaration$with(node: Held, setter: string, args: r
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'visibilityModifier':
-			return applySetter(args, (v: NonNullable<T.FunctionSignatureItem['_visibility_modifier']>) =>
-				rebuilt(node, handle, () =>
-					wrapFunctionSignatureItem(
-						{
-							...$edited(data),
-							_visibility_modifier: admitSlot(handle, 'function_signature_item', 'visibilityModifier', v)
-						},
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'visibilityModifier',
+				'_visibility_modifier',
+				'content',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.SignatureMethodDeclaration['_visibility_modifier']>) =>
+						rebuilt(node, handle, () =>
+							wrapSignatureMethodDeclaration(
+								{
+									...$edited(data),
+									_visibility_modifier: admitSlot(handle, 'signature_method_declaration', 'visibilityModifier', v)
+								},
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
+				TSKindId.VisibilityModifier
 			);
 		case 'functionModifiers':
-			return applySetter(args, (v: NonNullable<T.FunctionSignatureItem['_function_modifiers']>) =>
+			return applySetter(args, (v: NonNullable<T.SignatureMethodDeclaration['_function_modifiers']>) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionSignatureItem(
+					wrapSignatureMethodDeclaration(
 						{
 							...$edited(data),
-							_function_modifiers: admitSlot(handle, 'function_signature_item', 'functionModifiers', v)
+							_function_modifiers: admitSlot(handle, 'signature_method_declaration', 'functionModifiers', v)
 						},
 						tree
 					)
 				)
 			);
 		case 'name':
-			return applySetter(args, (v: NonNullable<T.FunctionSignatureItem['_name']>) =>
+			return applySetter(args, (v: NonNullable<T.SignatureMethodDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionSignatureItem(
-						{ ...$edited(data), _name: admitSlot(handle, 'function_signature_item', 'name', v) },
+					wrapSignatureMethodDeclaration(
+						{ ...$edited(data), _name: admitSlot(handle, 'signature_method_declaration', 'name', v) },
 						tree
 					)
 				)
 			);
 		case 'typeParameters':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{
-							kind: TSKindId.TypeParameters as const,
-							optional: true,
-							make: RAW.buildTypeParameters,
-							element: {
-								keys: ['attributeItems', 'content'],
-								make: RAW.buildAttributedTypeParameter,
-								wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
-							}
-						},
-						(v: NonNullable<T.FunctionSignatureItem['_type_parameters']>) =>
-							wrapFunctionSignatureItem(
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'elements',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
 								{
-									...$edited(data),
-									_type_parameters: admitSlot(handle, 'function_signature_item', 'typeParameters', v)
+									kind: TSKindId.TypeParameters as const,
+									optional: true,
+									make: RAW.buildTypeParameters,
+									element: {
+										keys: ['attributeItems', 'content'],
+										make: RAW.buildAttributedTypeParameter,
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
+									}
 								},
-								tree
+								(v: NonNullable<T.SignatureMethodDeclaration['_type_parameters']>) =>
+									wrapSignatureMethodDeclaration(
+										{
+											...$edited(data),
+											_type_parameters: admitSlot(handle, 'signature_method_declaration', 'typeParameters', v)
+										},
+										tree
+									)
 							)
-					)
-				)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: RAW.buildTypeParameters(
+									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.TypeParameters
 			);
 		case 'parameters':
-			return applySetter(args, (v: NonNullable<T.FunctionSignatureItem['_parameters']>) =>
-				rebuilt(node, handle, () =>
-					wrapFunctionSignatureItem(
-						{ ...$edited(data), _parameters: admitSlot(handle, 'function_signature_item', 'parameters', v) },
-						tree
-					)
-				)
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				{
+					kind: TSKindId.ParametersElements as const,
+					optional: false,
+					make: RAW.buildParametersElements,
+					element: {
+						keys: ['attributeItem', 'content'],
+						make: RAW.buildAttributedParameter,
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content' }
+					},
+					forms: [TSKindId.ParametersElementsReceiver]
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (v: NonNullable<T.SignatureMethodDeclaration['_parameters']>) =>
+								rebuilt(node, handle, () =>
+									wrapSignatureMethodDeclaration(
+										{
+											...$edited(data),
+											_parameters: admitSlot(handle, 'signature_method_declaration', 'parameters', v)
+										},
+										tree
+									)
+								)
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((v: NonNullable<T.SignatureMethodDeclaration['_parameters']>) =>
+										wrapSignatureMethodDeclaration(
+											{
+												...$edited(data),
+												_parameters: admitSlot(handle, 'signature_method_declaration', 'parameters', v)
+											},
+											tree
+										))((list === undefined ? undefined : RAW.buildParameters(list)) as never)
+								)
+							),
+				(value) =>
+					applySetter([value], (v: NonNullable<T.SignatureMethodDeclaration['_parameters']>) =>
+						rebuilt(node, handle, () =>
+							wrapSignatureMethodDeclaration(
+								{ ...$edited(data), _parameters: admitSlot(handle, 'signature_method_declaration', 'parameters', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				TSKindId.Parameters
 			);
 		case 'returnType':
-			return applySetter(args, (v: NonNullable<T.FunctionSignatureItem['_return_type']>) =>
+			return applySetter(args, (v: NonNullable<T.SignatureMethodDeclaration['_return_type']>) =>
 				rebuilt(node, handle, () =>
-					wrapFunctionSignatureItem(
-						{ ...$edited(data), _return_type: admitSlot(handle, 'function_signature_item', 'returnType', v) },
+					wrapSignatureMethodDeclaration(
+						{ ...$edited(data), _return_type: admitSlot(handle, 'signature_method_declaration', 'returnType', v) },
 						tree
 					)
 				)
@@ -21699,9 +21933,12 @@ function wrapSignatureMethodDeclaration$with(node: Held, setter: string, args: r
 					listSlotWith(
 						args,
 						{ kind: TSKindId.WhereClause as const, optional: true, make: RAW.buildWhereClause },
-						(v: NonNullable<T.FunctionSignatureItem['_where_clause']>) =>
-							wrapFunctionSignatureItem(
-								{ ...$edited(data), _where_clause: admitSlot(handle, 'function_signature_item', 'whereClause', v) },
+						(v: NonNullable<T.SignatureMethodDeclaration['_where_clause']>) =>
+							wrapSignatureMethodDeclaration(
+								{
+									...$edited(data),
+									_where_clause: admitSlot(handle, 'signature_method_declaration', 'whereClause', v)
+								},
 								tree
 							)
 					)
@@ -21730,6 +21967,21 @@ function wrapSignatureMethodDeclaration$with$returnType(this: Received<Held>, ..
 }
 function wrapSignatureMethodDeclaration$with$whereClause(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapSignatureMethodDeclaration$with(receiverOf(this, '$with.whereClause'), 'whereClause', args);
+}
+
+function wrapSignatureMethodDeclaration$visibilityModifier$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.VisibilityModifier | undefined>(this, '_visibility_modifier', tree);
+}
+
+function wrapSignatureMethodDeclaration$typeParameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree);
+}
+
+function wrapSignatureMethodDeclaration$parameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.Parameters>(this, '_parameters', tree);
 }
 
 function viewSourceFile$shebang(this: RecordHandle) {
@@ -32109,7 +32361,15 @@ function viewClosureParameter(data: RecordPosition, tree: TreeHandle): T.Closure
 }
 
 function viewMethodDeclaration$visibilityModifier(this: RecordHandle) {
-	return viewSlot<T.VisibilityModifier | undefined>(this, 2, 3, 1, 2);
+	return hoistRead(
+		viewSlot<T.VisibilityModifier | undefined>(this, 2, 3, 1, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2, 4, 3, 2);
+			}
+		],
+		false
+	);
 }
 function viewMethodDeclaration$functionModifiers(this: RecordHandle) {
 	return viewSlot<T.FunctionModifiers | undefined>(this, 5, 3, 1, 3);
@@ -32118,10 +32378,22 @@ function viewMethodDeclaration$name(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.Metavariable>(this, 8, 3, 1, 4);
 }
 function viewMethodDeclaration$typeParameters(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 11, 3, 1, 5);
+	return hoistRead(
+		viewSlot<T.TypeParameters | undefined>(this, 11, 3, 1, 5),
+		[listElementsHop('elements', 'items')],
+		true
+	);
 }
 function viewMethodDeclaration$parameters(this: RecordHandle) {
-	return viewSlot<T.Parameters>(this, 14, 3, 1, 6);
+	return hoistRead(
+		viewSlot<T.Parameters>(this, 14, 3, 1, 6),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(this, 2, 3, 1, 2);
+			}
+		],
+		true
+	);
 }
 function viewMethodDeclaration$returnType(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 17, 4, 3, 7);
@@ -32131,6 +32403,15 @@ function viewMethodDeclaration$whereClause(this: RecordHandle) {
 }
 function viewMethodDeclaration$body(this: RecordHandle) {
 	return viewSlot<T.Block>(this, 24, 3, 1, 9);
+}
+function viewMethodDeclaration$visibilityModifier$native(this: RecordHandle) {
+	return viewSlot<T.VisibilityModifier | undefined>(this, 2, 3, 1, 2);
+}
+function viewMethodDeclaration$typeParameters$native(this: RecordHandle) {
+	return viewSlot<T.TypeParameters | undefined>(this, 11, 3, 1, 5);
+}
+function viewMethodDeclaration$parameters$native(this: RecordHandle) {
+	return viewSlot<T.Parameters>(this, 14, 3, 1, 6);
 }
 function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.MethodDeclaration.Parsed {
 	const node = {
@@ -32175,7 +32456,15 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 }
 
 function viewSignatureMethodDeclaration$visibilityModifier(this: RecordHandle) {
-	return viewSlot<T.VisibilityModifier | undefined>(this, 2, 3, 1, 2);
+	return hoistRead(
+		viewSlot<T.VisibilityModifier | undefined>(this, 2, 3, 1, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<TSKindId.CrateVisibilityModifier | T.VisibilityModifierPub>(this, 2, 4, 3, 2);
+			}
+		],
+		false
+	);
 }
 function viewSignatureMethodDeclaration$functionModifiers(this: RecordHandle) {
 	return viewSlot<T.FunctionModifiers | undefined>(this, 5, 3, 1, 3);
@@ -32184,16 +32473,37 @@ function viewSignatureMethodDeclaration$name(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.Metavariable>(this, 8, 3, 1, 4);
 }
 function viewSignatureMethodDeclaration$typeParameters(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 11, 3, 1, 5);
+	return hoistRead(
+		viewSlot<T.TypeParameters | undefined>(this, 11, 3, 1, 5),
+		[listElementsHop('elements', 'items')],
+		true
+	);
 }
 function viewSignatureMethodDeclaration$parameters(this: RecordHandle) {
-	return viewSlot<T.Parameters>(this, 14, 3, 1, 6);
+	return hoistRead(
+		viewSlot<T.Parameters>(this, 14, 3, 1, 6),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.ParametersElements | T.ParametersElementsReceiver | undefined>(this, 2, 3, 1, 2);
+			}
+		],
+		true
+	);
 }
 function viewSignatureMethodDeclaration$returnType(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 17, 4, 3, 7);
 }
 function viewSignatureMethodDeclaration$whereClause(this: RecordHandle) {
 	return viewSlot<T.WhereClause | undefined>(this, 21, 3, 1, 8);
+}
+function viewSignatureMethodDeclaration$visibilityModifier$native(this: RecordHandle) {
+	return viewSlot<T.VisibilityModifier | undefined>(this, 2, 3, 1, 2);
+}
+function viewSignatureMethodDeclaration$typeParameters$native(this: RecordHandle) {
+	return viewSlot<T.TypeParameters | undefined>(this, 11, 3, 1, 5);
+}
+function viewSignatureMethodDeclaration$parameters$native(this: RecordHandle) {
+	return viewSlot<T.Parameters>(this, 14, 3, 1, 6);
 }
 function viewSignatureMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.SignatureMethodDeclaration.Parsed {
 	const node = {
@@ -33761,6 +34071,40 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewParametersElementsReceiverGroup$elements$native.call(this as unknown as RecordHandle)
 				: wrapParametersElementsReceiverGroup$elements$native.call(this);
+		}
+	}),
+	[TSKindId.MethodDeclaration]: Object.freeze({
+		visibilityModifier(this: object) {
+			return isRecordPosition(this)
+				? viewMethodDeclaration$visibilityModifier$native.call(this as unknown as RecordHandle)
+				: wrapMethodDeclaration$visibilityModifier$native.call(this);
+		},
+		typeParameters(this: object) {
+			return isRecordPosition(this)
+				? viewMethodDeclaration$typeParameters$native.call(this as unknown as RecordHandle)
+				: wrapMethodDeclaration$typeParameters$native.call(this);
+		},
+		parameters(this: object) {
+			return isRecordPosition(this)
+				? viewMethodDeclaration$parameters$native.call(this as unknown as RecordHandle)
+				: wrapMethodDeclaration$parameters$native.call(this);
+		}
+	}),
+	[TSKindId.SignatureMethodDeclaration]: Object.freeze({
+		visibilityModifier(this: object) {
+			return isRecordPosition(this)
+				? viewSignatureMethodDeclaration$visibilityModifier$native.call(this as unknown as RecordHandle)
+				: wrapSignatureMethodDeclaration$visibilityModifier$native.call(this);
+		},
+		typeParameters(this: object) {
+			return isRecordPosition(this)
+				? viewSignatureMethodDeclaration$typeParameters$native.call(this as unknown as RecordHandle)
+				: wrapSignatureMethodDeclaration$typeParameters$native.call(this);
+		},
+		parameters(this: object) {
+			return isRecordPosition(this)
+				? viewSignatureMethodDeclaration$parameters$native.call(this as unknown as RecordHandle)
+				: wrapSignatureMethodDeclaration$parameters$native.call(this);
 		}
 	})
 });

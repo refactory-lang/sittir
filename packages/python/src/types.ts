@@ -6362,6 +6362,7 @@ export interface DecoratedDefinitionClassDeclaration {
 export interface Names {
 	readonly $type: TSKindId.Names;
 	readonly _name: NonEmptyArray<DottedName | AliasedImport>;
+	readonly _delimiter?: Delimiter;
 	readonly __slotNames__?: {
 		readonly _name: 'names';
 	};
@@ -6448,10 +6449,18 @@ export interface MethodDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly async?: BaseBooleanKeyword<'async'>;
+		readonly type_parameters?: readonly TypeParam[] | undefined;
+		readonly parameters: readonly Parameter[];
+		readonly return_type?: Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType | undefined;
+	};
+	readonly __wrapperHints__?: {
+		readonly type_parameters: TypeParams;
+		readonly parameters: Parameters;
+		readonly return_type: Type;
 	};
 	readonly __looseHints__?: {
-		readonly type_parameters?: NonEmptyArray<TypeParam>;
-		readonly parameters: NonEmptyArray<Parameter>;
+		readonly type_parameters?: NonEmptyArray<TypeParam> | TypeParamsItems;
+		readonly parameters: NonEmptyArray<Parameter> | ParametersElements;
 		readonly return_type?: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
 	};
 	readonly __slotHints__?: {
@@ -6468,9 +6477,16 @@ export interface MethodDeclaration {
 	};
 	readonly async: () => boolean;
 	readonly name: () => Identifier;
-	readonly typeParameters: () => TypeParams | undefined;
-	readonly parameters: () => Parameters;
-	readonly returnType: () => Type | undefined;
+	readonly typeParameters: () => readonly TypeParam[] | undefined;
+	readonly parameters: () => readonly Parameter[];
+	readonly returnType: () =>
+		| Expression
+		| SplatType
+		| GenericType
+		| UnionType
+		| ConstrainedType
+		| MemberType
+		| undefined;
 	readonly body: () => Suite;
 }
 
@@ -18204,12 +18220,12 @@ export namespace DecoratedDefinitionClassDeclaration {
 }
 export namespace Names {
 	export type Config = ConfigFor<TSKindId.Names>;
-	export interface Bound extends BoundOf<T.ImportList, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ImportList['$type'];
+	export interface Bound extends BoundOf<T.Names, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.Names['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ImportList, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ImportList['$type'];
+	export interface Parsed extends ParsedOf<T.Names, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.Names['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -18218,7 +18234,7 @@ export namespace Names {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.ImportList['$type']>;
+		readonly $snapshot: () => Snapshot<T.Names['$type']>;
 	}
 	export type Loose = LooseFor<TSKindId.Names>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Names>;
@@ -18232,20 +18248,20 @@ export namespace Names {
 	export type LooseArgs =
 		| [
 				element:
-					| T.ImportList.Loose
+					| T.Names.Loose
 					| LooseValue<T.DottedName | T.AliasedImport, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
 				...elements: (
-					| T.ImportList.Loose
+					| T.Names.Loose
 					| LooseValue<T.DottedName | T.AliasedImport, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				)[]
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 				element:
-					| T.ImportList.Loose
+					| T.Names.Loose
 					| LooseValue<T.DottedName | T.AliasedImport, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
 				...elements: (
-					| T.ImportList.Loose
+					| T.Names.Loose
 					| LooseValue<T.DottedName | T.AliasedImport, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				)[]
 		  ];

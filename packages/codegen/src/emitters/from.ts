@@ -393,13 +393,13 @@ function refuseSiblingLeadExpr(interior: string, siblings: readonly TriviaSiblin
 }
 
 function spelledOptionSlots(
-	node: FormChildForFrom,
+	node: FormChildForFrom | AssembledAlias<FormChildForFrom>,
 	fullForm: FullForm
 ): readonly (readonly ['open' | 'close', AssembledNonterminal])[] {
 	return (['open', 'close'] as const).flatMap((side) => {
 		const field = fullForm[side].slot;
 		if (field === undefined) return [];
-		const slot = node.slots.find((candidate) => candidate.fieldName === field);
+		const slot = storageNodeOf(node).slots.find((candidate) => candidate.fieldName === field);
 		if (slot?.registeredOption === undefined) {
 			throw emitShapeFailure({
 				code: 'full-form-slot-not-option',
@@ -459,7 +459,7 @@ function emitBranchFrom(
 	kindEntries: readonly KindEnumEntry[]
 ): string {
 	const nodeStorage = storageNodeOf(node);
-	if (fromEmitsChildrenCoercer(nodeStorage, nodeMap)) {
+	if (fromEmitsChildrenCoercer(node, nodeMap)) {
 		return emitChildrenFrom(
 			{
 				kind: node.kind,
@@ -467,7 +467,7 @@ function emitBranchFrom(
 				rawFactoryName: node.rawFactoryName,
 				fromFunctionName: node.fromFunctionName,
 				slots: nodeStorage.slots,
-				childSlotFacts: soleSlotFacts(nodeStorage, nodeMap),
+				childSlotFacts: soleSlotFacts(node, nodeMap),
 				leadingOptions: leadingOptionsOf(node, nodeMap)
 			},
 			kindEntries,
@@ -480,7 +480,7 @@ function emitBranchFrom(
 	const factory = `F.${node.rawFactoryName!}`;
 	const slots = nodeStorage.configSlots;
 	const spellingType = spellingTypeOf(nodeStorage, nodeMap, kindEntries);
-	const forwardedTarget = spellingType === undefined ? forwardedOptionsTarget(nodeStorage, nodeMap) : undefined;
+	const forwardedTarget = spellingType === undefined ? forwardedOptionsTarget(node, nodeMap) : undefined;
 	const optionsParam =
 		spellingType !== undefined
 			? `, options?: T.${node.typeName}.Options`
@@ -496,8 +496,8 @@ function emitBranchFrom(
 	const typeName = node.typeName;
 	const lines: string[] = [];
 	const returnType = factoryReturnTypeExpr(factory);
-	const soleField = resolveSingleFieldFactorySlot(nodeStorage, nodeMap);
-	const canDirectFactoryCall = soleField && fromBareInput(nodeStorage, nodeMap) === 'value';
+	const soleField = resolveSingleFieldFactorySlot(node, nodeMap);
+	const canDirectFactoryCall = soleField && fromBareInput(node, nodeMap) === 'value';
 	const { inputType, inputOptional } = buildBranchSignatureParts(node, factory, opt);
 	const resolverSlots = slots;
 	for (const f of resolverSlots) {
@@ -539,7 +539,7 @@ function emitBranchFrom(
 			? `${fieldResolverName(typeName, f)}(${valueExpr})`
 			: resolveFieldCall(valueExpr, f, isMultiple(f), nodeMap, intern, true, undefined, kindEntries);
 	const fullForm = canDirectFactoryCall ? nodeStorage.fullForm : undefined;
-	const spelled = fullForm === undefined ? [] : spelledOptionSlots(nodeStorage, fullForm);
+	const spelled = fullForm === undefined ? [] : spelledOptionSlots(node, fullForm);
 	const siblings = fullForm === undefined ? [] : siblingLeads(nodeMap, node);
 	const refusal = fullForm === undefined ? undefined : siblingLeadRefusalType(fullForm, siblings);
 	if (spelled.length > 0 && refusal !== undefined) {
@@ -581,7 +581,7 @@ function emitBranchFrom(
 					spelledOverload(suppliedGeneric, ', options?: O', false, possiblyOmittedType)
 				]
 			: [`export function ${fn}<const I extends ${inputType}>(${inputParams(refused(refusal, numericRefusal), optionsParam)}): ${returnType};`];
-	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(nodeStorage, nodeMap, kindEntries) : null;
+	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(node, nodeMap, kindEntries) : null;
 	const config = spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParam === '' ? refusingParam('input', inputType, { optional: opt === '?', loose }) : undefined;
 	const head = `export function ${fn}`;
 	let declare = (body: readonly string[]): string[] =>
@@ -966,7 +966,7 @@ function emitSeparatedListFrom(
 	const factory = `F.${node.rawFactoryName}`;
 	const tName = `T.${node.typeName}`;
 	const contentSlot = buildSeparatedListContentSlot(nodeStorage);
-	const surface = separatedListSurface(nodeStorage, nodeMap, kindEntries);
+	const surface = separatedListSurface(node, nodeMap, kindEntries);
 	const elemType = surface.elemType;
 	const wrapperKind = surface.wrapper === undefined ? undefined : slotKindNames(contentSlot)[0];
 	const elementSlot =
@@ -1285,8 +1285,8 @@ function buildLeafRegistryEntries(nodeMap: NodeMap, kindEntries: readonly KindEn
 		const factory = `F.${node.rawFactoryName}`;
 		switch (entry.form) {
 			case 'fixed':
-				textChecks.push({ kind, values: [entry.node.text] });
-				registryEntries.push(`  ${JSON.stringify(kind)}: { values: [${JSON.stringify(entry.node.text)}], factory: () => ${factory} },`);
+				textChecks.push({ kind, values: [storageNodeOf(entry.node).text] });
+				registryEntries.push(`  ${JSON.stringify(kind)}: { values: [${JSON.stringify(storageNodeOf(entry.node).text)}], factory: () => ${factory} },`);
 				break;
 			case 'affixed':
 				registryEntries.push(`  ${JSON.stringify(kind)}: { factory: (content: string) => _resolveByKind(${JSON.stringify(kind)}, content) },`);

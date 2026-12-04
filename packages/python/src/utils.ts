@@ -2667,6 +2667,11 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'MethodDeclaration.body', 'a built Suite']
 		],
 		booleans: [['_async', 'MethodDeclaration.async']],
+		hoisted: [
+			['typeParameters', 'MethodDeclaration.typeParameters', 'a built TypeParams', [275, 277, 278]],
+			['parameters', 'MethodDeclaration.parameters', 'a built Parameters', [171, 198, 200]],
+			['returnType', 'MethodDeclaration.returnType', 'a built Type', [210, 231, 232, 233, 234, 235, 236]]
+		],
 		config: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
 	},
 	362: {

@@ -130,7 +130,7 @@ function canBeEmpty(slot: AssembledNonterminal): boolean {
 	return !isRequired(slot) || (multiple && !nonEmpty);
 }
 
-export function wrapperChainOf(nodeMap: NodeMap, holder: AbstractAssembledCompound, slot: AssembledNonterminal): WrapperChain | undefined {
+export function wrapperChainOf(nodeMap: NodeMap, holder: AssembledNode, slot: AssembledNonterminal): WrapperChain | undefined {
 	if (holder.kind.startsWith('_')) return undefined;
 	const wrappers: string[] = [];
 	const storage: string[] = [];
@@ -156,17 +156,20 @@ export function wrapperChainOf(nodeMap: NodeMap, holder: AbstractAssembledCompou
 	return { holder: holder.kind, slot: slot.name, accessor: slot.propertyName, wrappers, storage, slots };
 }
 
-export function wrapperChainsOf(nodeMap: NodeMap): readonly WrapperChain[] {
-	const out: WrapperChain[] = [];
+function heldChainsOf(nodeMap: NodeMap): readonly (readonly [AssembledNonterminal, WrapperChain])[] {
+	const out: (readonly [AssembledNonterminal, WrapperChain])[] = [];
 	for (const node of nodeMap.nodes.values()) {
-		const nodeStorage = storageNodeOf(node);
-		if (!(nodeStorage instanceof AbstractAssembledCompound)) continue;
-		for (const slot of realSlots(nodeStorage)) {
-			const chain = wrapperChainOf(nodeMap, nodeStorage, slot);
-			if (chain !== undefined) out.push(chain);
+		if (!(storageNodeOf(node) instanceof AbstractAssembledCompound)) continue;
+		for (const slot of realSlots(node)) {
+			const chain = wrapperChainOf(nodeMap, node, slot);
+			if (chain !== undefined) out.push([slot, chain]);
 		}
 	}
 	return out;
+}
+
+export function wrapperChainsOf(nodeMap: NodeMap): readonly WrapperChain[] {
+	return heldChainsOf(nodeMap).map(([, chain]) => chain);
 }
 
 interface ChainTables {
@@ -181,15 +184,9 @@ function chainTablesOf(nodeMap: NodeMap): ChainTables {
 	if (table === undefined) {
 		const byHolder = new Map<string, WrapperChain>();
 		const bySlot = new Map<AssembledNonterminal, WrapperChain>();
-		for (const node of nodeMap.nodes.values()) {
-			const nodeStorage = storageNodeOf(node);
-			if (!(nodeStorage instanceof AbstractAssembledCompound)) continue;
-			for (const slot of realSlots(nodeStorage)) {
-				const chain = wrapperChainOf(nodeMap, nodeStorage, slot);
-				if (chain === undefined) continue;
-				byHolder.set(`${chain.holder}.${chain.slot}`, chain);
-				bySlot.set(slot, chain);
-			}
+		for (const [slot, chain] of heldChainsOf(nodeMap)) {
+			byHolder.set(`${chain.holder}.${chain.slot}`, chain);
+			bySlot.set(slot, chain);
 		}
 		table = { byHolder, bySlot };
 		tables.set(nodeMap, table);

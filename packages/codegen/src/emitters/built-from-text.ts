@@ -1,6 +1,6 @@
 import type { NodeMap } from '../compiler/types.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { AssembledPattern, isBuilderTextLeaf, isDelimiterToken, storageNodeOf, type AssembledKeyword, type AssembledNode, type AssembledPunctuation } from '../compiler/model/node-map.ts';
+import { isBuilderTextLeaf, isDelimiterToken, isPatternLeaf, storageNodeOf, type AssembledAlias, type AssembledKeyword, type AssembledNode, type AssembledPattern, type AssembledPunctuation } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex } from '../compiler/model/leaf-pattern.ts';
 import { classifyFactoryEmission, isAffixedLeaf, referencedKinds } from './shared.ts';
 import { interiorOf, type NodeInterior } from './interior.ts';
@@ -11,10 +11,10 @@ import { layoutTokenKindsOf } from '../compiler/model/layout-kinds.ts';
 type LeafGuard = NonNullable<ReturnType<typeof leafReDeclaration>>;
 
 export type BuiltFromText =
-	| { readonly form: 'fixed'; readonly kind: string; readonly node: AssembledKeyword | AssembledPunctuation }
+	| { readonly form: 'fixed'; readonly kind: string; readonly node: AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation> }
 	| { readonly form: 'affixed'; readonly kind: string; readonly node: AssembledNode }
 	| { readonly form: 'interior'; readonly kind: string; readonly node: AssembledNode; readonly interior: NodeInterior }
-	| { readonly form: 'stored'; readonly kind: string; readonly node: AssembledPattern; readonly pattern: RegExp; readonly guard: LeafGuard };
+	| { readonly form: 'stored'; readonly kind: string; readonly node: AssembledPattern | AssembledAlias<AssembledPattern>; readonly pattern: RegExp; readonly guard: LeafGuard };
 
 interface TextlessLeaf {
 	readonly form: 'textless';
@@ -31,16 +31,15 @@ export interface BuiltFromTextCtx {
 function builtFromTextOf(kind: string, node: AssembledNode, ctx: BuiltFromTextCtx): BuiltFromText | TextlessLeaf | undefined {
 	const { nodeMap, kindEntries, referenced } = ctx;
 	if (ctx.layout.has(kind) || classifyFactoryEmission(kind, node, { nodeMap, kindEntries }) !== 'emit' || isDelimiterToken(node)) return undefined;
-	const nodeStorage = storageNodeOf(node);
-	if (isBuilderTextLeaf(nodeStorage)) return { form: 'fixed', kind, node: nodeStorage };
+	if (isBuilderTextLeaf(node)) return { form: 'fixed', kind, node };
 	if (isAffixedLeaf(node)) return { form: 'affixed', kind, node };
 	const interior = interiorOf(node);
 	if (interior !== undefined) return { form: 'interior', kind, node, interior };
-	if (nodeStorage instanceof AssembledPattern) {
-		const pattern = anchoredLeafRegex(kind, nodeStorage.textPattern);
-		const guard = leafReDeclaration(kind, nodeStorage);
+	if (isPatternLeaf(node)) {
+		const pattern = anchoredLeafRegex(kind, storageNodeOf(node).textPattern);
+		const guard = leafReDeclaration(kind, node);
 		if (pattern === undefined || guard === undefined) return referenced.has(kind) ? { form: 'textless', kind } : undefined;
-		return { form: 'stored', kind, node: nodeStorage, pattern, guard };
+		return { form: 'stored', kind, node, pattern, guard };
 	}
 	return undefined;
 }
