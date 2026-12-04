@@ -683,6 +683,30 @@ List hand-written rules and patch sites, with the diagnostic records they resolv
 pnpm exec tsx packages/cli/src/cli.ts tool override-census [options]
 ```
 
+### `tool paired-refs`
+
+Time built trees in interleaved A/B process pairs under a fixed sampling policy, the first version as base
+
+**Arguments**
+
+- `versions…` (required) — name=<tree>[@object|@arena], each a built tree; the first is the base
+
+**Options**
+
+- `--grammars <grammars...>` — Defaults to all stable grammars
+- `--kinds <kinds...>` — Worker kinds: corpus, built (both unless named)
+- `--aa <pairs>` — An A/A run of the first version alone, with this many pairs per kind and grammar
+- `--profile <profile>` — The cargo profile every tree's addons were built under (the base's stamp unless named)
+- `--hold-peers` — On macOS, keep other sessions' work on the efficiency cores for the whole run
+- `--seed <n>` — The bootstrap seed (default: `1`)
+- `--output <dir>` — Where receipts, raw samples and the summary are written
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool paired-refs <versions> [options]
+```
+
 ### `tool phantom-kinds`
 
 Enumerate codegen kinds with no parser symbol across grammars

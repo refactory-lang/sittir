@@ -1,0 +1,319 @@
+import { execFile } from 'node:child_process';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { stableGrammars } from '@sittir/codegen/grammars';
+import { measureBuilt } from '../built.ts';
+import { holdPeers as holdPeerWork } from './hold-peers.ts';
+import { contamination, readConditions, type Conditions } from './paired-conditions.ts';
+import { builtProfile, distinctTrees, fingerprint, gateVersions, parseVersion, sameFingerprint, type NativeProfile, type Version } from './paired-gate.ts';
+import {
+	PAIRS_MAX,
+	PAIRS_START,
+	decideFinal,
+	decidePairs,
+	effectiveDelta,
+	morePairs,
+	noiseFloor,
+	bootstrapMedianRange,
+	type Decision,
+	type Range
+} from './paired-statistics.ts';
+import { WARMUP_MS, type WorkerKind, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
+import { median } from './storage-common.ts';
+
+const execute = promisify(execFile);
+
+export interface PairedOptions {
+	readonly versions: readonly string[];
+	readonly grammars?: readonly string[];
+	readonly kinds?: readonly WorkerKind[];
+	readonly aa?: number;
+	readonly profile?: NativeProfile;
+	readonly output: string;
+	readonly holdPeers?: boolean;
+	readonly seed?: number;
+}
+
+export interface PairedSeams {
+	readonly spawnWorker?: (request: WorkerRequest) => Promise<WorkerResult>;
+	readonly readConditions?: () => Promise<Conditions>;
+	readonly gate?: (versions: readonly Version[], grammars: readonly string[], profile: NativeProfile) => Promise<void>;
+	readonly fingerprint?: (tree: string, into: string) => void;
+	readonly sameFingerprint?: (before: string, after: string) => void;
+	readonly harness?: () => void;
+}
+
+export interface Receipt {
+	readonly version: string;
+	readonly kind: WorkerKind;
+	readonly grammar: string;
+	readonly pair: number;
+	readonly aa: boolean;
+	readonly order: 0 | 1;
+	readonly count: number;
+	readonly start: string;
+	readonly end: string;
+	readonly before: Conditions;
+	readonly after: Conditions;
+	readonly contaminated: readonly string[];
+	readonly result: string;
+}
+
+export interface RowSummary {
+	readonly kind: WorkerKind;
+	readonly grammar: string;
+	readonly row: string;
+	readonly versus: string;
+	readonly ratios: readonly number[];
+	readonly median: number | null;
+	readonly range: Range | null;
+	readonly delta: number;
+	readonly decision: Decision;
+}
+
+export interface ControlSummary {
+	readonly kind: WorkerKind;
+	readonly grammar: string;
+	readonly row: string;
+	readonly ratios: readonly number[];
+	readonly contaminatedRatios: readonly number[];
+	readonly floor: number | null;
+}
+
+export interface PairedSummary {
+	readonly cpu: string;
+	readonly node: string;
+	readonly v8: string;
+	readonly profile: NativeProfile;
+	readonly versions: readonly Version[];
+	readonly rows: readonly RowSummary[];
+	readonly control: readonly ControlSummary[];
+	readonly contaminated: readonly { readonly kind: WorkerKind; readonly grammar: string; readonly versus: string; readonly reasons: readonly string[] }[];
+	readonly mismatches: readonly { readonly kind: WorkerKind; readonly grammar: string; readonly version: string }[];
+	readonly moved: readonly string[];
+}
+
+const WORKER = fileURLToPath(new URL('./paired-worker.js', import.meta.url));
+
+async function spawnWorker(request: WorkerRequest): Promise<WorkerResult> {
+	await execute(process.execPath, ['--expose-gc', WORKER, JSON.stringify(request)], {
+		cwd: request.tree,
+		maxBuffer: 16 << 20,
+		env: { ...process.env, NODE_ENV: 'production' }
+	});
+	return JSON.parse(readFileSync(request.out, 'utf8')) as WorkerResult;
+}
+
+const ratiosOf = (base: WorkerResult, other: WorkerResult): Map<string, number> =>
+	new Map(Object.keys(base.rows).map((row) => [row, median(other.rows[row] ?? []) / median(base.rows[row]!)]));
+
+export async function run(options: PairedOptions, seams: PairedSeams = {}): Promise<number> {
+	(seams.harness ?? (() => measureBuilt('paired-refs')))();
+	const versions = options.versions.map(parseVersion);
+	if (!versions.length) throw new Error('paired-refs needs at least one version');
+	const names = new Set(versions.map((version) => version.name));
+	if (names.size !== versions.length) throw new Error('every version needs its own name');
+	const base = versions[0]!;
+	const others = options.aa === undefined ? versions.slice(1) : [];
+	if (options.aa === undefined && !others.length) throw new Error('an A/B run needs a second version; an A/A run takes --aa <pairs>');
+	const grammars = options.grammars?.length ? [...options.grammars] : [...stableGrammars()];
+	const kinds: readonly WorkerKind[] = options.kinds?.length ? options.kinds : ['corpus', 'built'];
+	const profile = options.profile ?? (await builtProfile(base.tree, grammars[0]!));
+	const seed = options.seed ?? 1;
+	const out = options.output;
+	mkdirSync(join(out, 'results'), { recursive: true });
+	await (seams.gate ?? ((v, g, p) => gateVersions(v, g, p)))(versions, grammars, profile);
+	const trees = distinctTrees(versions);
+	for (const version of trees) (seams.fingerprint ?? fingerprint)(version.tree, join(out, `before-${version.name}.json`));
+
+	const conditions = seams.readConditions ?? (() => readConditions());
+	const spawn = seams.spawnWorker ?? spawnWorker;
+	const receipts: Receipt[] = [];
+	const signatures = new Map<string, string>();
+	const mismatches: PairedSummary['mismatches'][number][] = [];
+	let last: Conditions | undefined;
+	let identity: Pick<WorkerResult, 'cpuModel' | 'node' | 'v8'> | undefined;
+
+	const work = async (version: Version, label: string, kind: WorkerKind, grammar: string, count: number | null, pair: number, aa: boolean, order: 0 | 1) => {
+		const before = last ?? (await conditions());
+		const result = join(out, 'results', `${kind}-${grammar}-${label}-${pair}-${order}.json`);
+		const start = new Date().toISOString();
+		const measured = await spawn({ tree: version.tree, kind, grammar, storage: version.storage, warmupMs: WARMUP_MS, count, out: result });
+		const end = new Date().toISOString();
+		const after = await conditions();
+		last = after;
+		const reasons = [...new Set([...contamination(before), ...contamination(after)])];
+		receipts.push({ version: label, kind, grammar, pair, aa, order, count: measured.count, start, end, before, after, contaminated: reasons, result });
+		writeFileSync(join(out, 'receipts.json'), JSON.stringify(receipts, null, 2) + '\n');
+		identity ??= measured;
+		const key = `${kind} ${grammar}`;
+		const expected = signatures.get(key);
+		if (expected === undefined) signatures.set(key, measured.signature);
+		else if (measured.signature !== expected && !mismatches.some((m) => m.kind === kind && m.grammar === grammar && m.version === label))
+			mismatches.push({ kind, grammar, version: label });
+		return { measured, reasons };
+	};
+
+	const pairOf = async (other: Version, label: string, kind: WorkerKind, grammar: string, count: number, pair: number, aa: boolean) => {
+		const order: 0 | 1 = (pair % 2) as 0 | 1;
+		const first = order === 0 ? await work(base, aa ? `${base.name}-a` : base.name, kind, grammar, count, pair, aa, 0) : undefined;
+		const second = await work(other, label, kind, grammar, count, pair, aa, order === 0 ? 1 : 0);
+		const baseRun = first ?? (await work(base, aa ? `${base.name}-a` : base.name, kind, grammar, count, pair, aa, 1));
+		return { ratios: ratiosOf(baseRun.measured, second.measured), reasons: [...new Set([...baseRun.reasons, ...second.reasons])] };
+	};
+
+	const rows: RowSummary[] = [];
+	const control: ControlSummary[] = [];
+	const contaminated: PairedSummary['contaminated'][number][] = [];
+	const controlRatios = new Map<string, { kind: WorkerKind; grammar: string; row: string; ratios: number[]; contaminatedRatios: number[] }>();
+	const addControl = (kind: WorkerKind, grammar: string, ratios: Map<string, number>, dirty: boolean) => {
+		for (const [row, ratio] of ratios) {
+			const key = `${kind} ${grammar} ${row}`;
+			const entry = controlRatios.get(key) ?? { kind, grammar, row, ratios: [], contaminatedRatios: [] };
+			(dirty ? entry.contaminatedRatios : entry.ratios).push(ratio);
+			controlRatios.set(key, entry);
+		}
+	};
+	const aaLabel = `${base.name}-b`;
+	let hold: ReturnType<typeof holdPeerWork> extends Promise<infer H> ? H | undefined : never;
+	try {
+		if (options.holdPeers && process.platform === 'darwin') hold = await holdPeerWork({ exclusive: true });
+		const counts = new Map<string, number>();
+		for (const kind of kinds)
+			for (const grammar of grammars) counts.set(`${kind} ${grammar}`, (await work(base, base.name, kind, grammar, null, -1, false, 0)).measured.count);
+		const countOf = (kind: WorkerKind, grammar: string) => counts.get(`${kind} ${grammar}`)!;
+
+		if (options.aa !== undefined) {
+			for (const kind of kinds)
+				for (const grammar of grammars)
+					for (let pair = 0; pair < options.aa; pair++) {
+						const { ratios, reasons } = await pairOf(base, aaLabel, kind, grammar, countOf(kind, grammar), pair, true);
+						addControl(kind, grammar, ratios, reasons.length > 0);
+					}
+		} else {
+			let controlPair = 0;
+			const controlRun = async () => {
+				for (const kind of kinds) {
+					const { ratios, reasons } = await pairOf(base, aaLabel, kind, grammars[0]!, countOf(kind, grammars[0]!), controlPair, true);
+					addControl(kind, grammars[0]!, ratios, reasons.length > 0);
+				}
+				controlPair++;
+			};
+			await controlRun();
+			for (const kind of kinds)
+				for (const grammar of grammars)
+					for (const other of others) {
+						const series = new Map<string, number[]>();
+						const seenRows = new Set<string>();
+						const decided = new Map<string, Decision>();
+						const delta = effectiveDelta(null);
+						let clean = 0;
+						let target = PAIRS_START;
+						let dirty = 0;
+						let reasonsSeen: string[] = [];
+						let pair = 0;
+						while (clean < target) {
+							const { ratios, reasons } = await pairOf(other, other.name, kind, grammar, countOf(kind, grammar), pair++, false);
+							for (const row of ratios.keys()) seenRows.add(row);
+							if (reasons.length) {
+								reasonsSeen = [...new Set([...reasonsSeen, ...reasons])];
+								if (++dirty > 1) break;
+								continue;
+							}
+							clean++;
+							for (const [row, ratio] of ratios) series.set(row, [...(series.get(row) ?? []), ratio]);
+							if (clean < target) continue;
+							for (const [row, values] of series) if (!decided.has(row) && decidePairs(values, delta) !== 'inconclusive') decided.set(row, decidePairs(values, delta));
+							const open = [...series.keys()].some((row) => !decided.has(row));
+							target += open ? morePairs(clean, 'inconclusive') : 0;
+						}
+						if (dirty > 1) contaminated.push({ kind, grammar, versus: other.name, reasons: reasonsSeen });
+						for (const row of seenRows) {
+							const values = series.get(row) ?? [];
+							rows.push({
+								kind,
+								grammar,
+								row,
+								versus: other.name,
+								ratios: values,
+								median: values.length ? median(values) : null,
+								range: values.length ? bootstrapMedianRange(values, seed) : null,
+								delta,
+								decision: dirty > 1 ? 'contaminated' : (decided.get(row) ?? (clean >= PAIRS_MAX ? decideFinal(values, delta, seed) : 'inconclusive'))
+							});
+						}
+					}
+			await controlRun();
+		}
+	} catch (error) {
+		process.stderr.write(`paired-refs: ${error instanceof Error ? error.message : String(error)}\n`);
+		return 2;
+	} finally {
+		hold?.release();
+	}
+	for (const entry of controlRatios.values()) control.push({ ...entry, floor: entry.ratios.length ? noiseFloor(entry.ratios) : null });
+
+	const moved: string[] = [];
+	for (const version of trees) {
+		const before = join(out, `before-${version.name}.json`);
+		const after = join(out, `after-${version.name}.json`);
+		(seams.fingerprint ?? fingerprint)(version.tree, after);
+		try {
+			(seams.sameFingerprint ?? sameFingerprint)(before, after);
+		} catch {
+			moved.push(version.name);
+		}
+	}
+	const summary: PairedSummary = {
+		cpu: identity?.cpuModel ?? 'unknown',
+		node: identity?.node ?? process.version,
+		v8: identity?.v8 ?? process.versions.v8,
+		profile,
+		versions,
+		rows,
+		control,
+		contaminated,
+		mismatches,
+		moved
+	};
+	writeFileSync(join(out, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
+	writeFileSync(join(out, 'summary.md'), summaryMarkdown(summary));
+	for (const name of moved) process.stderr.write(`paired-refs: ${name}'s tree changed during the run\n`);
+	return mismatches.length || moved.length ? 1 : 0;
+}
+
+const percent = (ratio: number | null | undefined): string => (ratio == null ? '–' : `×${ratio.toFixed(3)}`);
+
+export function summaryMarkdown(summary: PairedSummary): string {
+	const lines = [`# Paired run`, '', `${summary.cpu}, node ${summary.node}, V8 ${summary.v8}, ${summary.profile} builds.`, ''];
+	if (summary.mismatches.length || summary.moved.length) {
+		lines.push('## Not like for like', '');
+		for (const m of summary.mismatches) lines.push(`- ${m.version}: ${m.kind} ${m.grammar} gave other output than the base`);
+		for (const name of summary.moved) lines.push(`- ${name}: its tree changed during the run`);
+		lines.push('');
+	}
+	if (summary.rows.length) {
+		lines.push('## Rows', '', '| grammar | row | versus | pairs | median | range | δ | decision |', '|---|---|---|---|---|---|---|---|');
+		for (const r of summary.rows)
+			lines.push(
+				`| ${r.grammar} | ${r.row} | ${r.versus} | ${r.ratios.map(percent).join(' ')} | ${percent(r.median)} | ${r.range ? `${percent(r.range.low)}–${percent(r.range.high)}` : '–'} | ${(r.delta * 100).toFixed(1)}% | ${r.decision} |`
+			);
+		lines.push('');
+	}
+	if (summary.control.length) {
+		lines.push('## A/A control', '', '| grammar | row | clean pairs | contaminated pairs | noise floor |', '|---|---|---|---|---|');
+		for (const c of summary.control)
+			lines.push(
+				`| ${c.grammar} | ${c.row} | ${c.ratios.map(percent).join(' ') || '–'} | ${c.contaminatedRatios.map(percent).join(' ') || '–'} | ${c.floor === null ? '–' : `${(c.floor * 100).toFixed(2)}%`} |`
+			);
+		lines.push('');
+	}
+	if (summary.contaminated.length) {
+		lines.push('## Contaminated', '');
+		for (const c of summary.contaminated) lines.push(`- ${c.kind} ${c.grammar} against ${c.versus}: ${c.reasons.join('; ')}`);
+		lines.push('');
+	}
+	return lines.join('\n');
+}

@@ -6,6 +6,7 @@ import { astDiff } from './ast-diff.ts';
 import { assembleShapeCensus } from './assemble-shape-census.ts';
 import { bench } from './bench.ts';
 import { benchStorage } from './bench-storage.ts';
+import { pairedRefs } from './paired-refs.ts';
 import { bootstrapGrammar } from './bootstrap-grammar.ts';
 import { fetchCorpus } from './fetch-corpus.ts';
 import { checkBaseline } from './check-baseline.ts';
@@ -96,6 +97,7 @@ export const toolModules: readonly CommandModule[] = [
 	nativeImages,
 	outputGate,
 	overrideCensus,
+	pairedRefs,
 	phantomKinds,
 	portableAdmission,
 	portableConformance,

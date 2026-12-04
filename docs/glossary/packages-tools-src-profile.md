@@ -129,3 +129,203 @@ Requires all canonical buckets, identical ordered work, complete validation resu
 How a hold runs: the seconds between looks (`intervalMs`), the process whose descendants alone it may take (`within`), the ledger file (`state`), the program name that marks a process as a Claude session whose work it takes (`sessionName`, `claude` unless given), how long it waits for the ledger's lock (`lockWaitMs`, five seconds unless given), whether it is exclusive (`exclusive`), and how long it waits to be admitted (`holdWaitMs`, thirty minutes unless given). A process whose program is named otherwise is no session to this hold: its work is never taken and never given back, so a fixture session named differently stays out of every other hold on the machine, including a real one.
 
 The ledger holds one entry per live hold: its owner (pid and start) and the processes it took, kept and left. Holds that name the same ledger overlap: a process found in the background class that another entry holds is joined (the hold lists it as its own), and one no entry holds is kept, never given back. A hold that leaves, by release or because its owner is gone, gives back what it held that no remaining entry holds, so the last of the holds that took a process restores it. Every read and write of the ledger happens under one exclusive lock that is taken for a bounded time and fails by name when it stays taken; a write is a temporary file renamed over the ledger, so a hold killed mid-write leaves no torn file. An exclusive hold, the one a benchmark takes while it measures, is admitted only when no hold is live, and no hold is admitted while an exclusive one is live; a hold that is not admitted checks again every `intervalMs`, says once which pid it waits for, and fails naming that pid when `holdWaitMs` passes. Holds that are not exclusive overlap freely. A file in the earlier one-hold shape is read as a ledger of that one entry; the default ledger is its own file, so a client that still writes the earlier shape to its own default never reads this one.
+
+### `packages/tools/src/profile/paired-statistics.ts::DELTA`
+
+The declared band of a paired row, 2%: a ratio within [1/1.02, 1.02] is no difference. A row's effective band is wider when the machine's A/A noise floor is (`effectiveDelta`).
+
+### `packages/tools/src/profile/paired-statistics.ts::PAIRS_START`
+
+The pairs every row starts with, three. The sampling policy adds pairs only when these leave a row undecided.
+
+### `packages/tools/src/profile/paired-statistics.ts::PAIRS_STEP`
+
+The pairs added at a time when a row is still undecided, two.
+
+### `packages/tools/src/profile/paired-statistics.ts::PAIRS_MAX`
+
+The most pairs a row takes, nine. A row still undecided there is decided from its median's bootstrap range (`decideFinal`), never by running more.
+
+### `packages/tools/src/profile/paired-statistics.ts::Decision`
+
+What a paired row says: `slower` or `faster` when every pair (or, at the last check, the median's range) lies above or below the band, `equal` when it lies inside, `inconclusive` when it crosses an edge, and `contaminated` when two of its pairs failed the contamination criteria.
+
+### `packages/tools/src/profile/paired-statistics.ts::Range`
+
+A low and high bound, the bootstrap range of a median.
+
+### `packages/tools/src/profile/paired-statistics.ts::bootstrapMedianRange`
+
+The 2.5th and 97.5th percentiles, by nearest rank, of the medians of `resamples` resamples with replacement (10 000 unless given), drawn from a 32-bit generator seeded by `seed`, so a seed reproduces a range. Throws on an empty sample.
+
+### `packages/tools/src/profile/paired-statistics.ts::decidePairs`
+
+The first-look rule over a row's pair ratios, each the other version's median batch time over the base's: `slower` when every ratio is above the band, `faster` when every one is below, `equal` when every one is inside, otherwise `inconclusive`. No ratio at all is `inconclusive`.
+
+### `packages/tools/src/profile/paired-statistics.ts::decideFinal`
+
+The rule at the most pairs: the median's bootstrap range wholly above the band is `slower`, wholly below `faster`, wholly inside `equal`, and a range across an edge `inconclusive`.
+
+### `packages/tools/src/profile/paired-statistics.ts::morePairs`
+
+How many pairs to add after `done` pairs: `PAIRS_STEP`, cut to what `PAIRS_MAX` leaves, while the row is `inconclusive`, and none once it is decided or contaminated.
+
+### `packages/tools/src/profile/paired-statistics.ts::noiseFloor`
+
+A machine's noise for one row from its A/A ratios: the 95th percentile, by nearest rank, of |ln r|, as a ratio less one. Throws with no A/A pair.
+
+### `packages/tools/src/profile/paired-statistics.ts::effectiveDelta`
+
+The band a row is decided at: the larger of the declared band (`DELTA` unless given) and the noise floor, so noise widens the band and never narrows it.
+
+### `packages/tools/src/profile/paired-gate.ts::NodeStorage`
+
+The node storage a version reads its trees in, `object` or `arena`.
+
+### `packages/tools/src/profile/paired-gate.ts::NativeProfile`
+
+The cargo profile a tree's addons were built under, as the native build stamp records it.
+
+### `packages/tools/src/profile/paired-gate.ts::Version`
+
+One measured version: its name in the run, the built tree it reads (an absolute path) and its node storage. Two versions may name one tree in two storages.
+
+### `packages/tools/src/profile/paired-gate.ts::GateChecks`
+
+The three checks a gate runs, so a test can stand in for each: the stale TypeScript projects of a tree, the freshness of a grammar's addon under a profile, and the one-build-path check over every tree, which throws when the trees' stamps disagree.
+
+### `packages/tools/src/profile/paired-gate.ts::HARNESS_ROOT`
+
+The root of the tree the runner itself was built in. Every version is measured by this tree's harness: the batch code, the corpora and the fingerprint script come from here, never from the measured tree.
+
+### `packages/tools/src/profile/paired-gate.ts::harnessScript`
+
+A path under `HARNESS_ROOT`.
+
+### `packages/tools/src/profile/paired-gate.ts::parseVersion`
+
+Reads `name=<tree>[@object|@arena]`, object storage unless named, the tree resolved to an absolute path. Throws on anything else, naming the form.
+
+### `packages/tools/src/profile/paired-gate.ts::distinctTrees`
+
+The versions with the first of each tree, in order: a tree is checked and fingerprinted once, under the name of the first version that reads it.
+
+### `packages/tools/src/profile/paired-gate.ts::defaultGateChecks`
+
+The gate's checks as they run: `staleBuilds` on the tree, `nativeBuildFreshness` through the codegen surface, and `holdOnePath` from the paired-refs build-path script.
+
+### `packages/tools/src/profile/paired-gate.ts::builtProfile`
+
+The profile a tree's addon for one grammar was built under, from its native build stamp. Throws when the addon has no stamp. A run that names no profile takes its base's.
+
+### `packages/tools/src/profile/paired-gate.ts::gateVersions`
+
+Refuses to measure unless every tree is fresh and built alike, checking each tree once, in this order, and throwing at the first failure: no TypeScript project older than its sources (`<version>: stale TypeScript builds: …`), every measured grammar's addon fresh under the profile (`<version>: <grammar>: <reason>`), then one build path across every tree. It never builds.
+
+### `packages/tools/src/profile/paired-gate.ts::fingerprint`
+
+Writes a tree's fingerprint (`arena-benchmark-report.mjs capture`, run in the tree): its source, untracked files included, its compiled packages, addons and wasm, and its working-tree diff.
+
+### `packages/tools/src/profile/paired-gate.ts::sameFingerprint`
+
+Throws when two fingerprints of a tree differ (`arena-benchmark-report.mjs verify`).
+
+### `packages/tools/src/profile/paired-worker.ts::WorkerKind`
+
+The workload a paired worker times: `corpus`, the corpus batch (parse, render, edit, release, query, whole read and the leaf-text phases), or `built`, the built side's batch in a process of its own.
+
+### `packages/tools/src/profile/paired-worker.ts::WINDOW_MS`
+
+The time a calibration fills, two seconds: a calibrating worker counts the batches that fit, and every later worker of that kind and grammar runs that count. A test may shorten it with `SITTIR_PAIRED_WINDOW_MS`.
+
+### `packages/tools/src/profile/paired-worker.ts::WARMUP_MS`
+
+The untimed warmup of every worker, two seconds of whole batches.
+
+### `packages/tools/src/profile/paired-worker.ts::WorkerRequest`
+
+One worker's work: the tree and storage it measures, its kind and grammar, its warmup, the batch count (`null` to calibrate) and the file its result goes to.
+
+### `packages/tools/src/profile/paired-worker.ts::WorkerResult`
+
+One worker's measurement: its batch count, each row's time per batch (keyed `<kind>.<phase>`), the process CPU time and wall time of the timed batches, the hash of its output identity, each corpus entry's render and edit hashes from the first batch, and the CPU, node, V8 and build profile it ran on.
+
+### `packages/tools/src/profile/paired-worker.ts::measure`
+
+Loads the grammar from the measured tree's `dist`, warms up, then times the batches. Every batch must give the first batch's output identity, or it throws. Roots are released after each batch, untimed, and nothing forces a collection. The built kind first runs the built side's untimed check (`checkedBuiltText`). Run as a process, it reads its request as JSON from its argument and writes its result to the request's file.
+
+### `packages/tools/src/profile/paired-conditions.ts::IDLE_MIN`
+
+The least idle share of the machine, 75%, a sample may start or end at without being contaminated.
+
+### `packages/tools/src/profile/paired-conditions.ts::MemoryPressure`
+
+The machine's memory pressure: `normal`, `warn`, `critical`, or `unknown` where it cannot be read.
+
+### `packages/tools/src/profile/paired-conditions.ts::Thermal`
+
+The machine's thermal state: `nominal`, `elevated`, or `unknown` where it cannot be read.
+
+### `packages/tools/src/profile/paired-conditions.ts::Conditions`
+
+One reading of the machine: idle share over one second, one-minute load, memory pressure, thermal state, and the build, test and benchmark processes running outside the hold and outside the run.
+
+### `packages/tools/src/profile/paired-conditions.ts::CommandRow`
+
+One process from `ps`: its pid, parent, whether it is in the macOS background class (where a peer hold puts other sessions' work), and its command line.
+
+### `packages/tools/src/profile/paired-conditions.ts::parseMemoryPressure`
+
+macOS `kern.memorystatus_vm_pressure_level` 1, 2, 4 as `normal`, `warn`, `critical`; Linux `/proc/pressure/memory` as `critical` when `full avg10` is at least 5, `warn` when `some avg10` is at least 10, else `normal`; anything unreadable `unknown`.
+
+### `packages/tools/src/profile/paired-conditions.ts::parseThermal`
+
+macOS `pmset -g therm`: `elevated` under a CPU speed or scheduler limit below 100 or a recorded thermal or performance warning above 0, else `nominal`. Linux, from each core's current and maximum frequency: `elevated` when any core runs below 90% of its maximum. Empty output is `unknown`.
+
+### `packages/tools/src/profile/paired-conditions.ts::parseCommandRows`
+
+Reads `ps -axo pid=,ppid=,pri=,args=`. The background class is read only on macOS.
+
+### `packages/tools/src/profile/paired-conditions.ts::busyProcesses`
+
+The cargo, rustc, tsrs, vitest and benchmark-worker processes that are not in the background class, not the run itself, an ancestor of it or one of its workers, each command cut to 120 characters.
+
+### `packages/tools/src/profile/paired-conditions.ts::contamination`
+
+The reasons a reading contaminates a sample, empty when it doesn't: idle below `IDLE_MIN`, memory pressure `warn` or `critical`, thermal `elevated`, and each busy process. An `unknown` reading is recorded but is no reason.
+
+### `packages/tools/src/profile/paired-conditions.ts::readConditions`
+
+Reads the machine once: idle over one second (`idlePercent`), load, memory pressure, thermal state and busy processes.
+
+### `packages/tools/src/profile/paired.ts::PairedOptions`
+
+A paired run: its versions (the first is the base), grammars (every stable grammar unless named), worker kinds (both unless named), an A/A pair count for a run of the base alone, the addons' profile (the base's stamp unless named), the output directory, whether to hold peers on macOS, and the bootstrap seed.
+
+### `packages/tools/src/profile/paired.ts::PairedSeams`
+
+What a test may stand in for: spawning a worker, reading the machine, the gate, fingerprinting and its comparison, and the check that the runner itself is built.
+
+### `packages/tools/src/profile/paired.ts::Receipt`
+
+One worker as run: version label, kind, grammar, pair (−1 for calibration), whether it is an A/A pair, its order in the pair, batch count, start and end, the readings before and after, the contamination reasons and its result file.
+
+### `packages/tools/src/profile/paired.ts::RowSummary`
+
+One row against one version: its clean pair ratios, their median and bootstrap range (none when no pair was clean), the band it was decided at and its decision.
+
+### `packages/tools/src/profile/paired.ts::ControlSummary`
+
+One row's A/A ratios, clean and contaminated apart, and the noise floor of the clean ones (none when none is clean).
+
+### `packages/tools/src/profile/paired.ts::PairedSummary`
+
+A run's result: CPU, node, V8 and profile, the versions, every row, the A/A control, the contaminated series with their reasons, the versions whose output differed from the base's, and the trees that changed during the run.
+
+### `packages/tools/src/profile/paired.ts::run`
+
+Measures built trees in interleaved pairs. It checks the runner is built, gates and fingerprints the trees, holds peers if asked, then calibrates each kind and grammar on the base. An A/A run times that many base-against-base pairs. An A/B run times one A/A control pair per kind on the first grammar, then each version against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's decision fixed at the first check that decides it, then a second control pair. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails ends the run with exit 2 and no summary. Exit 1 when a version's output differs from the base's or a tree changed during the run; else 0.
+
+### `packages/tools/src/profile/paired.ts::summaryMarkdown`
+
+The run's summary as Markdown: CPU and builds first, a "Not like for like" section before any table when output differed or a tree changed, then the rows, the A/A control and the contaminated series.

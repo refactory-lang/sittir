@@ -37,6 +37,7 @@ const EXPECTED = [
 	'native-images',
 	'output-gate',
 	'override-census',
+	'paired-refs',
 	'phantom-kinds',
 	'portable-admission',
 	'portable-conformance',

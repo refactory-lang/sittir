@@ -1,0 +1,148 @@
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import type { Conditions } from '../src/profile/paired-conditions.ts';
+import { run, type PairedSeams, type PairedSummary, type Receipt } from '../src/profile/paired.ts';
+import type { WorkerRequest, WorkerResult } from '../src/profile/paired-worker.ts';
+
+const clean: Conditions = { idle: 95, load1: 0.5, memoryPressure: 'normal', thermal: 'nominal', busy: [] };
+
+interface Script {
+	readonly time: (request: WorkerRequest, call: number) => number;
+	readonly signature?: (request: WorkerRequest) => string;
+	readonly fail?: (call: number) => boolean;
+	readonly busy?: (call: number) => boolean;
+}
+
+function harness(script: Script) {
+	const out = mkdtempSync(join(tmpdir(), 'paired-run-'));
+	const requests: WorkerRequest[] = [];
+	let conditionsRead = 0;
+	const seams: PairedSeams = {
+		harness: () => {},
+		gate: async () => {},
+		fingerprint: () => {},
+		sameFingerprint: () => {},
+		readConditions: async () => ({ ...clean, busy: script.busy?.(conditionsRead++) ? ['rustc --crate-name peer'] : [] }),
+		spawnWorker: async (request) => {
+			const call = requests.push(request);
+			if (script.fail?.(call)) throw new Error(`worker ${call} exited 1`);
+			const ms = script.time(request, call);
+			return {
+				count: request.count ?? 4,
+				rows: { [`${request.kind}.parseMs`]: [ms, ms, ms] },
+				cpu: { userMicros: 1, systemMicros: 1 },
+				wallMs: ms * 3,
+				signature: script.signature?.(request) ?? 'same',
+				cpuModel: 'test cpu',
+				node: 'v24',
+				v8: '13',
+				buildProfile: 'release'
+			} satisfies WorkerResult;
+		}
+	};
+	const summary = (): PairedSummary => JSON.parse(readFileSync(join(out, 'summary.json'), 'utf8')) as PairedSummary;
+	const receipts = (): Receipt[] => JSON.parse(readFileSync(join(out, 'receipts.json'), 'utf8')) as Receipt[];
+	return { out, seams, requests, summary, receipts };
+}
+
+const options = (out: string, extra: object = {}) => ({
+	versions: ['master=/t/master', 'feature=/t/feature'],
+	grammars: ['regex'],
+	kinds: ['corpus' as const],
+	profile: 'release' as const,
+	output: out,
+	...extra
+});
+
+const isFeature = (request: WorkerRequest) => request.tree === '/t/feature';
+
+describe('the paired run', () => {
+	it('decides on three agreeing pairs and runs no more', async () => {
+		const h = harness({ time: (request) => (isFeature(request) ? 105 : 100) });
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		const row = h.summary().rows.find((r) => r.row === 'corpus.parseMs')!;
+		expect(row.decision).toBe('slower');
+		expect(row.ratios).toHaveLength(3);
+		const abPairs = h.receipts().filter((r) => !r.aa && r.pair >= 0);
+		expect(abPairs).toHaveLength(6);
+	});
+
+	it('adds pairs two at a time to nine when pairs straddle the band, then decides from the range', async () => {
+		const straddle = [1.05, 1.0, 1.04, 1.01, 1.03, 0.99, 1.06, 1.0, 1.02];
+		let pair = 0;
+		const h = harness({ time: (request) => (isFeature(request) ? 100 * straddle[pair++ % straddle.length]! : 100) });
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		const row = h.summary().rows[0]!;
+		expect(row.ratios).toHaveLength(9);
+		expect(row.decision).toBe('inconclusive');
+	});
+
+	it('gives every worker of a kind and grammar the count calibrated on the base', async () => {
+		const h = harness({ time: () => 100 });
+		await run(options(h.out), h.seams);
+		expect(h.requests[0]!.count).toBeNull();
+		expect(h.requests.slice(1).every((request) => request.count === 4)).toBe(true);
+	});
+
+	it('replaces one contaminated pair, and reports a second as contaminated, keeping every sample', async () => {
+		const h = harness({ time: () => 100, busy: (read) => read >= 4 && read <= 8 });
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		const summary = h.summary();
+		expect(summary.rows[0]!.decision).toBe('contaminated');
+		expect(summary.contaminated[0]!.reasons).toContain('busy: rustc --crate-name peer');
+		expect(h.receipts().some((r) => r.contaminated.length > 0)).toBe(true);
+	});
+
+	it('stops at a failed worker with exit 2, keeping its receipts and writing no summary', async () => {
+		const h = harness({ time: () => 100, fail: (call) => call === 4 });
+		expect(await run(options(h.out), h.seams)).toBe(2);
+		expect(h.receipts()).toHaveLength(3);
+		expect(existsSync(join(h.out, 'summary.json'))).toBe(false);
+	});
+
+	it('exits 1 when a version gives other output, naming it', async () => {
+		const h = harness({ time: () => 100, signature: (request) => (isFeature(request) ? 'other' : 'same') });
+		expect(await run(options(h.out), h.seams)).toBe(1);
+		expect(h.summary().mismatches).toEqual([{ kind: 'corpus', grammar: 'regex', version: 'feature' }]);
+		expect(readFileSync(join(h.out, 'summary.md'), 'utf8')).toContain('## Not like for like');
+	});
+
+	it('exits 1 when a tree changes during the run, naming it', async () => {
+		const h = harness({ time: () => 100 });
+		const seams: PairedSeams = {
+			...h.seams,
+			sameFingerprint: (before) => {
+				if (before.endsWith('before-feature.json')) throw new Error('moved');
+			}
+		};
+		expect(await run(options(h.out), seams)).toBe(1);
+		expect(h.summary().moved).toEqual(['feature']);
+	});
+
+	it('runs an A/A study of the base alone, with its noise floor', async () => {
+		const h = harness({ time: () => 100 });
+		expect(await run(options(h.out, { versions: ['master=/t/master'], aa: 5 }), h.seams)).toBe(0);
+		const receipts = h.receipts().filter((r) => r.pair >= 0);
+		expect(receipts).toHaveLength(10);
+		expect(receipts.every((r) => r.aa)).toBe(true);
+		expect(h.summary().rows).toEqual([]);
+		expect(h.summary().control[0]!.ratios).toHaveLength(5);
+	});
+
+	it('keeps contaminated A/A pairs apart, with no floor when none is clean', async () => {
+		const h = harness({ time: () => 100, busy: () => true });
+		expect(await run(options(h.out, { versions: ['master=/t/master'], aa: 2 }), h.seams)).toBe(0);
+		const control = h.summary().control[0]!;
+		expect(control.ratios).toEqual([]);
+		expect(control.contaminatedRatios).toHaveLength(2);
+		expect(control.floor).toBeNull();
+	});
+
+	it('runs an A/A control pair before and after the A/B pairs', async () => {
+		const h = harness({ time: () => 100 });
+		await run(options(h.out), h.seams);
+		expect(h.summary().control[0]!.ratios).toHaveLength(2);
+	});
+});

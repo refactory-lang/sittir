@@ -8,7 +8,7 @@ on:
         description: Benchmark to run
         type: choice
         default: all
-        options: [all, corpus, paired-refs, probe, profile, waiting, parse-profile, phase-profile, phase-time, phase-flat, alloc-count, oxc-reference]
+        options: [all, corpus, paired-refs, paired-aa, probe, profile, waiting, parse-profile, phase-profile, phase-time, phase-flat, alloc-count, oxc-reference]
       baseline:
         description: all and corpus. A commit to measure beside this one in the same rounds. Empty takes the merge-base with master; none measures this one alone.
         type: string
@@ -18,11 +18,11 @@ on:
         type: string
         default: feat/records
       master-ref:
-        description: paired-refs and probe. The master branch or commit; the merge base is the third tree.
+        description: paired-refs and probe, the master branch or commit, the merge base being the third tree; paired-aa, the one tree timed against itself.
         type: string
         default: master
       profile:
-        description: paired-refs, probe and oxc-reference. The cargo profile every addon is built with.
+        description: paired-refs, paired-aa, probe and oxc-reference. The cargo profile every addon is built with.
         type: choice
         default: release
         options: [release, gate]
@@ -165,6 +165,15 @@ jobs:
       rustflags: ${{ inputs.rustflags }}
       identity: ${{ inputs.identity }}
       built-profile: ${{ inputs.built-profile }}
+  paired-aa:
+    permissions:
+      contents: write
+    if: inputs.benchmark == 'paired-aa'
+    uses: ./.github/workflows/benchmark-paired-aa.yml
+    with:
+      runner: ${{ inputs.runner }}
+      master-ref: ${{ inputs.master-ref }}
+      profile: ${{ inputs.profile }}
   oxc-reference:
     permissions:
       contents: write

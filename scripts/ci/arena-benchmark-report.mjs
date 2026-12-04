@@ -65,7 +65,7 @@ export function capture() {
 	const grammars = command('pnpm', ['exec', 'tsx', 'packages/tools/src/scripts/list-grammars.ts', 'stable']).split(
 		/\s+/
 	);
-	const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+	const tracked = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).split('\0').filter(Boolean);
 	const source = tracked.filter(
 		(path) =>
 			/^(packages|rust|scripts)\//.test(path) ||

@@ -145,3 +145,15 @@ export async function builtText(root, grammar, engine, nodeStorage) {
 
   return { phase, check, shallow: () => Object.fromEntries([...shallow].sort()) };
 }
+
+// builtText, then its untimed check over every source and the non-ASCII
+// sources read whole, as every worker that times the built side runs it
+// before its first batch.
+export async function checkedBuiltText(root, grammar, engine, nodeStorage, sources, nonAscii) {
+  const built = await builtText(root, grammar, engine, nodeStorage);
+  const checked = sources.map((source) => engine.parse(source, { depth: Infinity }));
+  const checkedForeign = nonAscii.map((source) => engine.parse(source, { depth: Infinity }));
+  const builtCheck = { ascii: built.check(checked), nonAscii: built.check(checkedForeign), shallow: built.shallow() };
+  for (const node of [...checked, ...checkedForeign]) node[Symbol.dispose]?.();
+  return { built, builtCheck };
+}

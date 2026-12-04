@@ -577,3 +577,15 @@ Tallies a cargo test log. Each binary's totals come from its `test result:` line
 ### `packages/tools/src/scripts/cargo-test-tally.ts::run`
 
 Tallies the cargo test log and prints the per-binary and total passed, failed and ignored counts, labelled with the storage, as text or JSON. Returns 0 when the log was tallied. Returns 1, printing the reason to stderr, when the log cannot be read, has no result line, or its totals do not match its per-test lines.
+
+### `packages/tools/src/built.ts::runsBuilt`
+
+Whether this module runs from built output (`dist`), not its TypeScript source.
+
+### `packages/tools/src/built.ts::staleBuilds`
+
+The TypeScript projects of a tree (this one unless given) that a build would rebuild: `tsrs --build --dry --verbose` over every package's `tsconfig.build.json`.
+
+### `packages/tools/src/built.ts::measureBuilt`
+
+Refuses to measure unless the tool runs from built output and no project of its tree is stale, naming the stale ones; then defaults `NODE_ENV` to `production`.
