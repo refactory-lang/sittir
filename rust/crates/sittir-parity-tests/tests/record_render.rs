@@ -606,3 +606,17 @@ fn this_written_as_a_type_reads_in_both_storages() {
         assert_eq!(renders.renders_alike(source), Ok(Alike::Rendered), "{source:?}");
     }
 }
+
+#[test]
+fn a_type_name_written_as_a_type_reads_in_both_storages() {
+    type TypeScript = Renders<sittir_typescript::TypeScriptGrammar, sittir_typescript::render::AnyNode>;
+    let renders: TypeScript = Renders { grammar: sittir_typescript::TypeScriptGrammar, options: sittir_typescript::render::options::defaults, native: sittir_typescript::render::render_node_parts };
+    let mut engine = renders.engine();
+    for source in ["let a: Foo;\n", "function f(): Foo {}\n", "class C implements Foo {}\n"] {
+        let tree = TypeScript::parse(&mut engine, source);
+        let seating = tree.seating();
+        let whole: Result<sittir_typescript::render::AnyNode, _> = read_at(&mut seating.cursor(NodeIndex::ROOT), &mut seating.ctx(), NodeIndex::ROOT, Depth::Levels(std::num::NonZeroU32::MAX));
+        assert_eq!(whole.map(|_| ()).map_err(|refusal| format!("{refusal:?}")), Ok(()), "{source:?}: the whole native read");
+        assert_eq!(renders.renders_alike(source), Ok(Alike::Rendered), "{source:?}");
+    }
+}
