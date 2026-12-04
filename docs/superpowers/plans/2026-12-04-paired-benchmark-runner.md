@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+**Status:** 2026-12-04. Tasks 1–7 and 9 are done on `feat/paired-runner` (3eb756f41, then fd8c3a46e through 5b0774fcb). Task 8's first A/A run (47395794451) stopped at the gate: the restore stamped each file with its own extraction time, so `cli` and `codegen` looked older than `common`. ad776bfdf restores every file with one time, and the rerun is 47404111786. Tasks 10 and 11 wait for the view PR to merge, because it changes `run.py`, `summarize.py`, `corpus-batch.mjs` and `built-text.mjs`.
+
 **Goal:** Build `sittir tool paired-refs`, one TypeScript runner that measures already-built trees in interleaved A/B process pairs under a fixed sampling policy, locally and in CI, and retire the Python harness.
 
 **Architecture:** The runner lives in `packages/tools/src/profile/` beside `bench-storage`, as flat `paired-*.ts` files. It reuses the existing checks:
@@ -355,7 +357,11 @@ Expected: exit 0. `summary.md` has an A/A table for `corpus` and `built` on rege
 - Diagnostic runs: `--diagnose`. On Linux it runs each worker once under `perf stat -e instructions,context-switches`. On macOS it records context switches from `process.resourceUsage()` and reports instructions as unsupported. It is never mixed into a timed summary.
 - The noise-floor history feeds `effectiveDelta` per row, from the A/A pairs of earlier runs on the machine.
 
+Done as `sittir tool paired-reference [--commit] [--profile]`, its own command rather than a `paired-refs` mode. A run's `name=reference` resolves to the tree. The forced-GC kinds are selected by `--gc` or by naming them in `--kinds`. Construction, list and memory measure rust alone. The noise history is kept per machine, keyed by grammar and row, last 20 pairs. In CI it lives in the run's output directory.
+
 ### Task 10: CI from the build store
+
+- One build path for the main checkout and every worktree. Native stamps record `.cargo/config.toml` files by their path relative to the tree, so the main checkout and a `scratchpad/wt-*` tree list the same files under different keys, and the gate refuses the main checkout against the reference. Key them so the same file reads the same from any tree, in `nativeBuildConfig` or `build-path.mjs`'s path facts. The stamp feeds every addon label, so the build store rebuilds each addon once after the change.
 
 - `ci.yml`'s ARM64 native job stores its compiled packages and addons under `build-store.mts`'s labels.
   - First check that its build path equals the benchmark's (`holdOnePath` over one restored tree of each). If not, align `ci.yml`'s flags with the benchmark's, so one build serves both.
