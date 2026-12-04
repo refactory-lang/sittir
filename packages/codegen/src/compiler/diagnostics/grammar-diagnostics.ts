@@ -677,7 +677,7 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 			}).diagnostics,
 			...contentAliasDiagnostics,
 			...diagnoseDistributedAliases({ grammar: rawGrammar.name, symbols }),
-			...diagnoseInlineTokenAliases({ grammar: rawGrammar.name, symbols, word: rawGrammar.word ?? undefined }),
+			...diagnoseInlineTokenAliases({ grammar: rawGrammar.name, symbols }),
 			...diagnoseMixedDisplayUnions({ grammar: rawGrammar.name, displayUnions: linked.displayUnions, symbols }),
 			...reservedMemberDiagnostics(rawGrammar.name, nodeMap.reserved, kindEntries),
 			...triviaLineEndDiagnostics(rawGrammar.name, nodeMap),

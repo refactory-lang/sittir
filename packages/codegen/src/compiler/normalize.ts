@@ -334,7 +334,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		}
 	}
 
-	const aliasStorages = aliasEnvelopeStorages(simplifiedRules, collectGeneratedKindEntries(linked.generatedIdTables));
+	const aliasStorages = aliasEnvelopeStorages(simplifiedRules, collectGeneratedKindEntries(linked.generatedIdTables), linked.word);
 
 	return {
 		name: linked.name,

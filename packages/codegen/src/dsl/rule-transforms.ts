@@ -312,7 +312,7 @@ export function unaliasWordDisplays<R extends AnyRule>(rule: R, ctx: WordDisplay
 	return unaliased(walker.map(rule, unaliased));
 }
 
-export type InlineTokenAliasSkip = 'display-is-rule' | 'word-display' | 'storage-name-taken' | 'bodies-disagree';
+export type InlineTokenAliasSkip = 'display-is-rule' | 'storage-name-taken' | 'bodies-disagree';
 
 export interface InlineTokenAliasSkipSite {
 	readonly owner: string;
@@ -327,7 +327,7 @@ interface LiteralAliasSite<R> {
 	readonly body: R;
 	readonly literals: string;
 	readonly inlineToken: boolean;
-	readonly early: 'display-is-rule' | 'word-display' | undefined;
+	readonly early: 'display-is-rule' | undefined;
 }
 
 interface DisplayStorage<R> {
@@ -337,12 +337,12 @@ interface DisplayStorage<R> {
 	readonly skip: InlineTokenAliasSkip | undefined;
 }
 
-function literalAliasStoragePlan<R extends AnyRule>(rules: Record<string, R>, ctx: WordDisplayCtx) {
+function literalAliasStoragePlan<R extends AnyRule>(rules: Record<string, R>) {
 	const walker = new SyntacticRuleWalker<R>();
 	const siteOf = (r: R): LiteralAliasSite<R> | undefined => {
 		const alias = r as unknown as NamedAliasShape<R>;
 		if (alias.type !== ALIAS || alias.named !== true || !alias.value) return undefined;
-		const early = Object.hasOwn(rules, alias.value) ? 'display-is-rule' : alias.value === ctx.word ? 'word-display' : undefined;
+		const early = Object.hasOwn(rules, alias.value) ? 'display-is-rule' : undefined;
 		const content = innermostNamedAliasContent(alias.content);
 		const arms = choiceArmsOf(content);
 		if (arms !== undefined && arms.every((arm) => arm.type === STRING)) {
@@ -378,8 +378,8 @@ function literalAliasStoragePlan<R extends AnyRule>(rules: Record<string, R>, ct
 	return { walker, siteOf, displays };
 }
 
-export function inlineTokenAliasSkipsOf<R extends AnyRule>(rules: Record<string, R>, ctx: WordDisplayCtx): InlineTokenAliasSkipSite[] {
-	const { walker, siteOf, displays } = literalAliasStoragePlan(rules, ctx);
+export function inlineTokenAliasSkipsOf<R extends AnyRule>(rules: Record<string, R>): InlineTokenAliasSkipSite[] {
+	const { walker, siteOf, displays } = literalAliasStoragePlan(rules);
 	const out: InlineTokenAliasSkipSite[] = [];
 	const seen = new Set<string>();
 	for (const [owner, rule] of Object.entries(rules)) {
@@ -405,8 +405,8 @@ export function inlineTokenAliasSkipsOf<R extends AnyRule>(rules: Record<string,
 	return out;
 }
 
-export function mintInlineLiteralAliasStorage<R extends AnyRule>(rules: Record<string, R>, ctx: WordDisplayCtx): LiteralAliasStorage<R> {
-	const { walker, siteOf, displays } = literalAliasStoragePlan(rules, ctx);
+export function mintInlineLiteralAliasStorage<R extends AnyRule>(rules: Record<string, R>): LiteralAliasStorage<R> {
+	const { walker, siteOf, displays } = literalAliasStoragePlan(rules);
 	const storage = new Map<string, { name: string; body: R; reused: boolean }>();
 	for (const [display, { body, skip }] of displays) {
 		if (skip !== undefined) continue;

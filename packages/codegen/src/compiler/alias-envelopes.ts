@@ -12,12 +12,14 @@ export interface AliasStorage {
 
 export function aliasEnvelopeStorages(
 	rules: Readonly<Record<string, SimplifiedRule>>,
-	kindEntries: readonly GeneratedKindEntry[]
+	kindEntries: readonly GeneratedKindEntry[],
+	word: string | null
 ): ReadonlyMap<string, AliasStorage> {
 	const storages = new Map<string, AliasStorage>();
 	for (const display of Object.keys(rules)) {
 		if (!isAliasEnvelopeKind(display, { simplifiedRules: rules, kindEntries })) continue;
 		const refs = aliasContentRefs(rules[display]) as readonly AliasStorage[];
+		if (refs.some((ref) => ref.name === word)) continue;
 		if (refs.length !== 1)
 			throw emitShapeFailure({
 				code: 'alias-envelope-storage-count',

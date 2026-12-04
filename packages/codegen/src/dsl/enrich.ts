@@ -190,7 +190,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const priorLayout = ctx.priorOrigins.get(LAYOUT_SUPERTYPE)?.kind === 'whitespace' ? rulesBag[LAYOUT_SUPERTYPE] : undefined;
 	if (priorLayout !== undefined) delete rulesBag[LAYOUT_SUPERTYPE];
 	const enrichedRules: Record<string, Rule> = { ...rulesBag };
-	const literalAliasStorage = mintInlineLiteralAliasStorage(enrichedRules, { word: ctx.word ?? undefined });
+	const literalAliasStorage = mintInlineLiteralAliasStorage(enrichedRules);
 	Object.assign(enrichedRules, literalAliasStorage.rules);
 	for (const name of literalAliasStorage.storageNames) ruleOrigins.set(name, { kind: 'literal-alias-storage' });
 	Object.assign(enrichedRules, liftAliasedHiddenRuleBodies(enrichedRules));

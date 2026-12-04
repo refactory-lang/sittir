@@ -4,6 +4,8 @@ import { compileGrammar } from '../compile.ts';
 import { loadPackageIdTables } from '../generated-metadata.ts';
 import { buildNodeModel } from '../../emitters/node-model.ts';
 import { resolvedModelNodes } from '../../bindings/input.ts';
+import { aliasEnvelopeStorages } from '../alias-envelopes.ts';
+import { CHOICE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { AssembledAlias, aliasesByStorage, storageNodeOf } from '../model/node-map.ts';
 
 const generatedIdTables = await loadPackageIdTables(grammarPackage('typescript'));
@@ -71,5 +73,18 @@ describe('an alias in the node model', () => {
 		expect(body.builderPathAlternates).toBeUndefined();
 		expect((body as { aliasStorage?: string }).aliasStorage).toBe('object_type');
 		expect(resolved.find((node) => node.kind === 'object_type')!.builderPathAlternates).toEqual([['primaryType', 'object']]);
+	});
+});
+
+describe('the storages of an alias envelope', () => {
+	const rules = { label: { type: CHOICE, members: [{ type: SYMBOL, name: 'word' }, { type: SYMBOL, name: 'keyword' }] } };
+	const kindEntries = [{ kind: '_label', id: 3, alias: true }, { kind: 'word', id: 1 }, { kind: 'keyword', id: 2 }];
+
+	it('reports none for a display of the word, which has no kind of its own to store', () => {
+		expect(aliasEnvelopeStorages(rules as never, kindEntries as never, 'word').size).toBe(0);
+	});
+
+	it('refuses several storages that do not include the word', () => {
+		expect(() => aliasEnvelopeStorages(rules as never, kindEntries as never, null)).toThrow(/alias envelope 'label' has 2 storages/);
 	});
 });
