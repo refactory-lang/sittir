@@ -1314,10 +1314,9 @@ mod tests {
         assert!(has(&charged, "::sittir_core::arena::Hydrated::Record { kind: __stored_kind(&__node), at }"));
         assert!(has(&charged, "::sittir_core::arena::Hydrated::Unit { .. } | ::sittir_core::arena::Hydrated::Text { .. } => ::core::result::Result::Err(::sittir_core::arena::ArenaError::Unwritable("));
         assert!(!has(&charged, "other => "));
-        assert!(!has(&charged, "an envelope's content read from its own row is no node with a record"));
         let plain = expand(&envelope(false));
         assert!(!has(&plain, "compile_error!"));
-        assert!(has(&plain, "an envelope's content read from its own row is no node with a record"));
+        assert!(has(&plain, "::sittir_core::arena::hydrate_wrapped::<ArgumentsNode>(cursor, ctx, records"));
     }
 
     #[test]
