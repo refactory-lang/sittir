@@ -86,8 +86,8 @@ describe('the portable read', () => {
 	});
 
 	it('reads a slot through its deepest route that seats a value, as the build places it', () => {
-		const items = { $path: 'clause.resource.item', value: 'a', name: 'b' };
-		expect(firstOf('with a as b: pass')).toMatchObject({ withClause: { items: [items] } });
+		const resource = { $path: 'element.resource', value: 'a', target: 'b' };
+		expect(firstOf('with a as b: pass')).toMatchObject({ $path: 'statement.resource', resources: [resource] });
 		expect(roundTrip('with a as b:\n    pass\n')).toBe('with a as b:\n    pass\n');
 		expect(roundTrip('with a:\n    pass\n')).toBe('with a:\n    pass\n');
 	});

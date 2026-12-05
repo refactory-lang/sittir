@@ -18,8 +18,7 @@ describe.each(STORAGES)('a refine site builds its default form bare and each nam
 	const object = build.identifier('a');
 	const property = build.identifier('b');
 	const declarators = [build.variableDeclaratorPlain({ name: build.identifier('x'), value: build.identifier('y') })] as const;
-	const left = build.identifier('x');
-	const right = build.identifier('xs');
+	const binding = build.identifier('x');
 
 	const statementOf = (source: string): any => ts.parse(`${source}\n`).statements()[0];
 
@@ -61,19 +60,18 @@ describe.each(STORAGES)('a refine site builds its default form bare and each nam
 		});
 	});
 
-	describe('for_header_using_kind', () => {
-		const operator = k.OfKeyword;
-		const headerOf = (text: string) => statementOf(`for ${text} {}`).header();
+	describe('for_declaration_using_kind', () => {
+		const declarationOf = (text: string) => statementOf(`for (${text} of xs) {}`).target();
 
 		it.each([
-			['bare', () => build.forHeaderUsingKind({ left, operator, right }), '(using x of xs)'],
-			['plain', () => build.forHeaderUsingKind.plain({ left, operator, right }), '(using x of xs)'],
-			['await', () => build.forHeaderUsingKind.await({ left, operator, right }), '(await using x of xs)'],
-			['bare given the pinned kind', () => build.forHeaderUsingKind({ kind: 'await using', left, operator, right }), '(await using x of xs)']
+			['bare', () => build.forDeclarationUsingKind({ name: binding }), 'using x'],
+			['plain', () => build.forDeclarationUsingKind.plain({ name: binding }), 'using x'],
+			['await', () => build.forDeclarationUsingKind.await({ name: binding }), 'await using x'],
+			['bare given the pinned kind', () => build.forDeclarationUsingKind({ kind: 'await using', name: binding }), 'await using x']
 		])('%s renders its text and reads back as the same form', (_, make, text) => {
 			const built = make();
 			expect(built.$render()).toBe(text);
-			const parsed = headerOf(text);
+			const parsed = declarationOf(text);
 			expect(parsed.$type).toBe(built.$type);
 			expect(parsed.kind()).toBe(built.kind());
 		});

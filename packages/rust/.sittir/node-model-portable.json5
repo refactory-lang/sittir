@@ -4162,84 +4162,6 @@
         }
       ]
     },
-    "else_clause": {
-      "vocab": "clause.else",
-      "read": [
-        {
-          "vocab": "clause.else",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "statements",
-          "route": "slot",
-          "slot": "body",
-          "except": [
-            "block"
-          ],
-          "path": [
-            {
-              "owner": "else_clause",
-              "slot": "body"
-            }
-          ]
-        },
-        {
-          "name": "statements",
-          "route": "nested",
-          "via": [
-            {
-              "field": "body",
-              "kind": "block",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "block",
-          "slot": "statements",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "else_clause",
-              "slot": "body"
-            },
-            {
-              "owner": "block",
-              "slot": "statements"
-            }
-          ]
-        },
-        {
-          "name": "trailingExpression",
-          "route": "nested",
-          "via": [
-            {
-              "field": "body",
-              "kind": "block",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "block",
-          "slot": "trailing_expression",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "else_clause",
-              "slot": "body"
-            },
-            {
-              "owner": "block",
-              "slot": "trailing_expression"
-            }
-          ]
-        }
-      ]
-    },
     "empty_statement": {
       "vocab": "statement.empty",
       "read": [
@@ -8131,24 +8053,24 @@
           ]
         },
         {
-          "name": "left",
+          "name": "target",
           "route": "slot",
-          "slot": "left",
+          "slot": "target",
           "path": [
             {
               "owner": "for_expression",
-              "slot": "left"
+              "slot": "target"
             }
           ]
         },
         {
-          "name": "right",
+          "name": "iterable",
           "route": "slot",
-          "slot": "right",
+          "slot": "iterable",
           "path": [
             {
               "owner": "for_expression",
-              "slot": "right"
+              "slot": "iterable"
             }
           ]
         },
@@ -10730,17 +10652,6 @@
           ]
         },
         {
-          "name": "alternative",
-          "route": "slot",
-          "slot": "alternative",
-          "path": [
-            {
-              "owner": "if_expression",
-              "slot": "alternative"
-            }
-          ]
-        },
-        {
           "name": "statements",
           "route": "nested",
           "via": [
@@ -10787,6 +10698,31 @@
             {
               "owner": "block",
               "slot": "trailing_expression"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": "alternative",
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "else_clause",
+          "slot": "body",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "if_expression",
+              "slot": "alternative"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
             }
           ]
         }
@@ -19233,10 +19169,10 @@
       ]
     },
     "struct_pattern": {
-      "vocab": "pattern.struct",
+      "vocab": "pattern.expression.call.construct",
       "read": [
         {
-          "vocab": "pattern.struct",
+          "vocab": "pattern.expression.call.construct",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -20520,10 +20456,10 @@
       }
     },
     "tuple_struct_pattern": {
-      "vocab": "pattern.struct.tuple",
+      "vocab": "pattern.expression.call.construct",
       "read": [
         {
-          "vocab": "pattern.struct.tuple",
+          "vocab": "pattern.expression.call.construct",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -20543,13 +20479,13 @@
           ]
         },
         {
-          "name": "fields",
+          "name": "arguments",
           "route": "slot",
-          "slot": "fields",
+          "slot": "arguments",
           "path": [
             {
               "owner": "tuple_struct_pattern",
-              "slot": "fields"
+              "slot": "arguments"
             }
           ]
         }
@@ -23562,19 +23498,19 @@
       {
         "depth": 2,
         "paths": 85,
-        "kinds": 120,
+        "kinds": 118,
         "refinements": 5
       },
       {
         "depth": 3,
         "paths": 97,
-        "kinds": 114,
-        "refinements": 66
+        "kinds": 113,
+        "refinements": 63
       },
       {
         "depth": 4,
-        "paths": 96,
-        "kinds": 59,
+        "paths": 97,
+        "kinds": 61,
         "refinements": 69
       },
       {

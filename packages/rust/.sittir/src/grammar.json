@@ -6704,7 +6704,7 @@
         },
         {
           "type": "FIELD",
-          "name": "left",
+          "name": "target",
           "content": {
             "type": "SYMBOL",
             "name": "_pattern"
@@ -6719,7 +6719,7 @@
         },
         {
           "type": "FIELD",
-          "name": "right",
+          "name": "iterable",
           "content": {
             "type": "SYMBOL",
             "name": "_expression"
@@ -7362,7 +7362,7 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "fields",
+              "name": "arguments",
               "content": {
                 "type": "SYMBOL",
                 "name": "patterns",

@@ -7686,35 +7686,35 @@ export interface LoopExpression {
 export interface ForExpression {
 	readonly $type: TSKindId.ForExpression;
 	readonly _label?: Label;
-	readonly _left: Pattern;
-	readonly _right: Expression;
+	readonly _target: Pattern;
+	readonly _iterable: Expression;
 	readonly _body: Block;
 	readonly __slotNames__?: {
 		readonly _label: 'label';
-		readonly _left: 'left';
-		readonly _right: 'right';
+		readonly _target: 'target';
+		readonly _iterable: 'iterable';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
-		readonly left:
+		readonly target:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
 					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
 			  >
 			| Pattern;
-		readonly right:
+		readonly iterable:
 			| KindEnum<'true' | 'false' | 'self', TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.Self>
 			| Expression;
 	};
 	readonly __slotHints__?: {
 		readonly label: SlotHint<T.Label, true>;
-		readonly left: SlotHint<NonNullable<T.ForExpression.Config>['left']>;
-		readonly right: SlotHint<NonNullable<T.ForExpression.Config>['right']>;
+		readonly target: SlotHint<NonNullable<T.ForExpression.Config>['target']>;
+		readonly iterable: SlotHint<NonNullable<T.ForExpression.Config>['iterable']>;
 		readonly body: SlotHint<T.Block>;
 	};
 	readonly label: () => Label | undefined;
-	readonly left: () => Pattern;
-	readonly right: () => Expression;
+	readonly target: () => Pattern;
+	readonly iterable: () => Expression;
 	readonly body: () => Block;
 }
 
@@ -8032,29 +8032,29 @@ export interface SlicePattern {
 export interface TupleStructPattern {
 	readonly $type: TSKindId.TupleStructPattern;
 	readonly _type: Identifier | ScopedIdentifier | GenericTypeWithTurbofish;
-	readonly _fields?: Patterns;
+	readonly _arguments?: Patterns;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
-		readonly _fields: 'fields';
+		readonly _arguments: 'arguments';
 	};
 	readonly __inputHints__?: {
-		readonly fields?: readonly Pattern[] | undefined;
+		readonly arguments?: readonly Pattern[] | undefined;
 	};
 	readonly __wrapperHints__?: {
-		readonly fields: Patterns;
+		readonly arguments: Patterns;
 	};
 	readonly __looseHints__?: {
-		readonly fields?: NonEmptyArray<Pattern> | Patterns;
+		readonly arguments?: NonEmptyArray<Pattern> | Patterns;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>;
-		readonly fields: SlotHint<NonNullable<T.TupleStructPattern.Config>['fields'], true>;
+		readonly arguments: SlotHint<NonNullable<T.TupleStructPattern.Config>['arguments'], true>;
 		readonly $listSlots: {
-			readonly fields: ListSlotHint<T.Pattern, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly arguments: ListSlotHint<T.Pattern, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
 	readonly type: () => Identifier | ScopedIdentifier | GenericTypeWithTurbofish;
-	readonly fields: () => readonly Pattern[] | undefined;
+	readonly arguments: () => readonly Pattern[] | undefined;
 }
 
 export interface StructPattern {
@@ -23421,12 +23421,12 @@ export namespace TupleStructPattern {
 	export type BuildArgs = [
 		config:
 			| ConfigOf<T.TupleStructPattern>
-			| (OmitEach<NonNullable<ConfigOf<T.TupleStructPattern>>, 'fields'> & { fields: T.Patterns.BuildArgs })
+			| (OmitEach<NonNullable<ConfigOf<T.TupleStructPattern>>, 'arguments'> & { arguments: T.Patterns.BuildArgs })
 	];
 	export type LooseArgs = [
 		config:
 			| T.TupleStructPattern.Loose
-			| (OmitEach<NonNullable<T.TupleStructPattern.Loose>, 'fields'> & { fields: T.Patterns.LooseArgs })
+			| (OmitEach<NonNullable<T.TupleStructPattern.Loose>, 'arguments'> & { arguments: T.Patterns.LooseArgs })
 	];
 	export type Kind = TSKindId.TupleStructPattern;
 }

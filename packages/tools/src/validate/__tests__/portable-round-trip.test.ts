@@ -5,7 +5,7 @@ import { runPortableRoundTrip } from '../portable-round-trip.ts';
 const CARRIED_CEILING = {
 	python: 6,
 	rust: 5,
-	typescript: 8
+	typescript: 6
 };
 
 const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
@@ -22,7 +22,7 @@ const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
 		'impl_item_positive_clause unclaimed',
 		'method_declaration flags'
 	],
-	typescript: ['extends_clause_single unclaimed', 'for_header_lhs unclaimed']
+	typescript: ['extends_clause_single unclaimed']
 };
 
 describe('the portable round trip', () => {

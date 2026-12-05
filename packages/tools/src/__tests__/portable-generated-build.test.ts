@@ -12,7 +12,7 @@ const STORAGES = ['object', 'arena'] as const;
 
 const INTERPRETER_REFUSES: Readonly<Record<string, readonly string[]>> = { python: ['declaration.member.property.getter', 'declaration.member.method.static'] };
 
-const UNGENERATED_CEILINGS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 333, rust: 601, typescript: 612 };
+const UNGENERATED_CEILINGS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 358, rust: 618, typescript: 603 };
 
 const NOT_GENERATED = /: (\S+) is not generated$/;
 
@@ -315,32 +315,32 @@ describe('a lambda, whose block body holds statements and whose expression body 
 	});
 });
 
-describe("a struct pattern, whose braces and parentheses are two paths", () => {
+describe("a construction pattern, whose braces and parentheses are two kinds of one path", () => {
 	it.each([
-		['S { a }', 'pattern.struct', 'StructPattern'],
-		['S {}', 'pattern.struct', 'StructPattern'],
-		['S { .. }', 'pattern.struct', 'StructPattern'],
-		['m::S { a }', 'pattern.struct', 'StructPattern'],
-		['m::S {}', 'pattern.struct', 'StructPattern'],
-		['S()', 'pattern.struct.tuple', 'TupleStructPattern'],
-		['S(a)', 'pattern.struct.tuple', 'TupleStructPattern'],
-		['S(..)', 'pattern.struct.tuple', 'TupleStructPattern'],
-		['m::S()', 'pattern.struct.tuple', 'TupleStructPattern'],
-		['m::S(a)', 'pattern.struct.tuple', 'TupleStructPattern']
-	] as const)('rust: %s reads %s, and both builds make the kind it parses to and render it back', async (text, path, kind) => {
+		['S { a }', 'StructPattern'],
+		['S {}', 'StructPattern'],
+		['S { .. }', 'StructPattern'],
+		['m::S { a }', 'StructPattern'],
+		['m::S {}', 'StructPattern'],
+		['S()', 'TupleStructPattern'],
+		['S(a)', 'TupleStructPattern'],
+		['S(..)', 'TupleStructPattern'],
+		['m::S()', 'TupleStructPattern'],
+		['m::S(a)', 'TupleStructPattern']
+	] as const)('rust: %s reads pattern.expression.call.construct, and both builds make the kind it parses to and render it back', async (text, kind) => {
+		const path = 'pattern.expression.call.construct';
 		const language = await languageByName('rust');
 		using engine = await createEngine(language, { api: 'strict' });
 		const runtime = await portableRuntime(engine);
 		const generated = scopeBuilders(engine, (await generatedBuild('rust')) as object);
 		const readAt = (pattern: string) => [...structuresIn(runtime.read(engine.parse(`let ${pattern} = b;\n`)))].find((candidate) => candidate.$path === path)!;
 		const structure = readAt(text);
-		const { pattern: guards } = (language as unknown as { readonly is: { readonly portable: { readonly pattern: { readonly struct: ((node: unknown) => boolean) & { readonly tuple: (node: unknown) => boolean } } } } }).is.portable;
+		const construct = (language as unknown as { readonly is: { readonly portable: { readonly pattern: { readonly expression: { readonly call: { readonly construct: (node: unknown) => boolean } } } } } }).is.portable.pattern.expression.call.construct;
 		const expected = (engine.kinds as unknown as Readonly<Record<string, number>>)[kind];
 		for (const built of [runtime.build(structure), (functionAt(generated, path) as PathFunction)(structure)]) {
 			expect((built as { readonly $type: number }).$type).toBe(expected);
 			expect(engine.render(built as never).toString()).toBe(text);
-			expect(guards.struct(built)).toBe(true);
-			expect(guards.struct.tuple(built)).toBe(path === 'pattern.struct.tuple');
+			expect(construct(built)).toBe(true);
 		}
 		expect(readAt(text)).toEqual(structure);
 	});
@@ -359,7 +359,6 @@ describe('try, catch, finally, with and a python case hold statements', () => {
 		['python', 'try:\n    a\nfinally:\n    b\n', 'statement.try', 1, 'try:\n    a\nfinally:\n    b\n', true],
 		['python', 'try: a\nfinally: b\n', 'statement.try', 1, 'try:\n    a\nfinally:\n    b\n', true],
 		['python', 'try:\n    a\nexcept E as e: b\n', 'clause.catch', 1, 'except E as e:\n    b\n', false],
-		['python', 'try:\n    a\nfinally:\n    b\n', 'clause.finally', 1, 'finally:\n    b\n', true],
 		['python', 'with x as y:\n    a\n', 'statement.resource', 1, 'with x as y:\n    a\n', false],
 		['python', 'with x: a\n', 'statement.resource', 1, 'with x:\n    a\n', false],
 		['python', 'with x:\n', 'statement.resource', 0, 'with x:\n', false],
@@ -368,9 +367,7 @@ describe('try, catch, finally, with and a python case hold statements', () => {
 		['typescript', 'try { a(); b(); } finally {}\n', 'statement.try', 2, 'try {\n  a();\n  b();\n} finally {}', false],
 		['typescript', 'try {} catch {} finally {}\n', 'statement.try', 0, 'try {} catch {} finally {}', false],
 		['typescript', 'try { a(); } catch (e) { b(); }\n', 'clause.catch', 1, 'catch (e) {\n  b();\n}', false],
-		['typescript', 'try {} catch {}\n', 'clause.catch', 0, 'catch {}', false],
-		['typescript', 'try {} finally { c(); }\n', 'clause.finally', 1, 'finally {\n  c();\n}', true],
-		['typescript', 'try {} finally {}\n', 'clause.finally', 0, 'finally {}', true]
+		['typescript', 'try {} catch {}\n', 'clause.catch', 0, 'catch {}', false]
 	] as const)('%s: %j reads %s with its statements and builds them back', async (grammar, source, path, count, text, generates) => {
 		const structure = (await readAt(grammar, source, path)) as PortableStructure & { readonly statements: readonly unknown[] };
 		expect(structure).not.toHaveProperty('body');

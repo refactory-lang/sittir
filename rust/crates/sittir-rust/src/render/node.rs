@@ -26858,7 +26858,7 @@ fn prepare_loop_expression<N: LoopExpressionPrepare + ?Sized>(node: &mut N, over
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FOR_EXPRESSION, layout = [kind::COLON, kind::FOR_KEYWORD, kind::IN_KEYWORD], words = 16, built_words = 6, order = [label, left, right, body], edges = ([slot(label), token(kind::FOR_KEYWORD)], [slot(body)]), fields = ForExpressionFields, prepare = ForExpressionPrepare, view = ForExpressionNodeRecord, prepare_fn = prepare_for_expression)]
+#[node(kind = kind::FOR_EXPRESSION, layout = [kind::COLON, kind::FOR_KEYWORD, kind::IN_KEYWORD], words = 16, built_words = 6, order = [label, target, iterable, body], edges = ([slot(label), token(kind::FOR_KEYWORD)], [slot(body)]), fields = ForExpressionFields, prepare = ForExpressionPrepare, view = ForExpressionNodeRecord, prepare_fn = prepare_for_expression)]
 pub struct ForExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -26868,12 +26868,12 @@ pub struct ForExpressionNode {
     #[wire(key = "_label")]
     #[slot(field = field::LABEL, word = 2, width = 3, forms = 1, built = 2)]
     pub label: Option<::sittir_core::SlotValue<LabelNode>>,
-    #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 5, width = 4, forms = 3, built = 3)]
-    pub left: ::sittir_core::SlotValue<Box<PatternNode>>,
-    #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 9, width = 4, forms = 3, built = 4)]
-    pub right: ::sittir_core::SlotValue<Box<ExpressionNode>>,
+    #[wire(key = "_target")]
+    #[slot(field = field::TARGET, word = 5, width = 4, forms = 3, built = 3)]
+    pub target: ::sittir_core::SlotValue<Box<PatternNode>>,
+    #[wire(key = "_iterable")]
+    #[slot(field = field::ITERABLE, word = 9, width = 4, forms = 3, built = 4)]
+    pub iterable: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_body")]
     #[slot(field = field::BODY, word = 13, width = 3, forms = 1, built = 5)]
     pub body: ::sittir_core::SlotValue<Box<BlockNode>>,
@@ -26938,8 +26938,8 @@ fn prepare_for_expression<N: ForExpressionPrepare + ?Sized>(node: &mut N, overla
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(299), (None, None), ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.label, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.left, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.right, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.target, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.iterable, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
     Ok(())
 }
@@ -28191,7 +28191,7 @@ fn prepare_slice_pattern<N: SlicePatternPrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TUPLE_STRUCT_PATTERN, layout = [kind::LPAREN, kind::RPAREN], words = 8, built_words = 4, order = [type_, fields], edges = ([slot(type_)], [token(kind::RPAREN)]), fields = TupleStructPatternFields, prepare = TupleStructPatternPrepare, view = TupleStructPatternNodeRecord, prepare_fn = prepare_tuple_struct_pattern)]
+#[node(kind = kind::TUPLE_STRUCT_PATTERN, layout = [kind::LPAREN, kind::RPAREN], words = 8, built_words = 4, order = [type_, arguments], edges = ([slot(type_)], [token(kind::RPAREN)]), fields = TupleStructPatternFields, prepare = TupleStructPatternPrepare, view = TupleStructPatternNodeRecord, prepare_fn = prepare_tuple_struct_pattern)]
 pub struct TupleStructPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -28201,9 +28201,9 @@ pub struct TupleStructPatternNode {
     #[wire(key = "_type")]
     #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
     pub type_: ::sittir_core::SlotValue<Box<TupleStructPatternTypeNodeSlot>>,
-    #[wire(key = "_fields")]
-    #[slot(field = field::FIELDS, word = 5, width = 3, forms = 1, built = 3)]
-    pub fields: Option<::sittir_core::SlotValue<PatternsNode>>,
+    #[wire(key = "_arguments")]
+    #[slot(field = field::ARGUMENTS, word = 5, width = 3, forms = 1, built = 3)]
+    pub arguments: Option<::sittir_core::SlotValue<PatternsNode>>,
 }
 
 impl ::sittir_core::view::KindOf for TupleStructPatternNode {
@@ -28265,7 +28265,7 @@ fn prepare_tuple_struct_pattern<N: TupleStructPatternPrepare + ?Sized>(node: &mu
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(318), (None, None), ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.fields, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.arguments, overlay, ctx)?;
     Ok(())
 }
 
@@ -48723,9 +48723,9 @@ fn render_loop_expression<N: LoopExpressionFields + ?Sized>(node: &N, w: &mut dy
 
 fn render_for_expression<N: ForExpressionFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let body = node.body();
+    let iterable = node.iterable();
     let label = View::new(node.label(), "{}");
-    let left = node.left();
-    let right = node.right();
+    let target = node.target();
     w.edge(::sittir_core::types::KindId(299), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if label.is_present() {
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_label", ::sittir_core::types::ItemIndex(0), w, |w| label.render(w))?;
@@ -48736,11 +48736,11 @@ fn render_for_expression<N: ForExpressionFields + ?Sized>(node: &N, w: &mut dyn 
     w.site_at(options::SITE_FOR_EXPRESSION_FOR_KEYWORD_BEFORE);
     w.text("for")?;
     w.site_at(options::SITE_FOR_EXPRESSION_FOR_KEYWORD_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_left", ::sittir_core::types::ItemIndex(0), w, |w| left.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_target", ::sittir_core::types::ItemIndex(0), w, |w| target.render(w))?;
     w.site_at(options::SITE_FOR_EXPRESSION_IN_KEYWORD_BEFORE);
     w.text("in")?;
     w.site_at(options::SITE_FOR_EXPRESSION_IN_KEYWORD_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_right", ::sittir_core::types::ItemIndex(0), w, |w| right.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_iterable", ::sittir_core::types::ItemIndex(0), w, |w| iterable.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::sittir_core::types::ItemIndex(0), w, |w| body.render(w))?;
     w.edge(::sittir_core::types::KindId(299), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -48991,14 +48991,14 @@ fn render_slice_pattern<N: SlicePatternFields + ?Sized>(node: &N, w: &mut dyn ::
 }
 
 fn render_tuple_struct_pattern<N: TupleStructPatternFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let fields = View::new(node.fields(), "{}");
+    let arguments = View::new(node.arguments(), "{}");
     let type_ = node.type_();
     w.edge(::sittir_core::types::KindId(318), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::sittir_core::types::ItemIndex(0), w, |w| type_.render(w))?;
     w.site_at(options::SITE_TUPLE_STRUCT_PATTERN_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_TUPLE_STRUCT_PATTERN_LPAREN_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_fields", ::sittir_core::types::ItemIndex(0), w, |w| fields.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::sittir_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
     w.site_at(options::SITE_TUPLE_STRUCT_PATTERN_RPAREN_BEFORE);
     w.text(")")?;
     w.edge(::sittir_core::types::KindId(318), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);

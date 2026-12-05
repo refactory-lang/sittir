@@ -19721,9 +19721,9 @@ type expression_binary_membership_instanceof$176_right$Item =
 	| BuildInput<JavaMap, 'identifier.qualified'>
 	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
 	| JavaMap['nodes']['identifier.qualified']
-	| BuildInput<JavaMap, 'pattern.struct'>
-	| TailInput<JavaMap, 'pattern.struct', 'struct'>
-	| JavaMap['nodes']['pattern.struct']
+	| BuildInput<JavaMap, 'pattern.expression.call.construct'>
+	| TailInput<JavaMap, 'pattern.expression.call.construct', 'construct'>
+	| JavaMap['nodes']['pattern.expression.call.construct']
 	| BuildInput<JavaMap, 'type.array'>
 	| TailInput<JavaMap, 'type.array', 'array'>
 	| JavaMap['nodes']['type.array']
@@ -19780,8 +19780,8 @@ const expression_binary_membership_instanceof$176_right = (
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.binary.membership.instanceof.right', value);
-		case 'struct':
-		case 'pattern.struct':
+		case 'construct':
+		case 'pattern.expression.call.construct':
 			return unbuilt('expression.binary.membership.instanceof.right', value);
 		case 'array':
 		case 'type.array':

@@ -184,12 +184,12 @@ export function rebuildFormatGenerated() {
 					value: ts.build.identifier("s"),
 				})],
 			}), ts.build.forInStatement({
-				header: ts.build.forHeaderLetConstKind({
+				target: ts.build.forDeclarationLetConstKind({
 					kind: ts.kinds.ConstKeyword,
-					left: ts.build.identifier("item"),
-					operator: ts.kinds.OfKeyword,
-					right: ts.build.identifier("sorted"),
+					name: ts.build.identifier("item"),
 				}),
+				operator: ts.kinds.OfKeyword,
+				iterable: ts.build.identifier("sorted"),
 				body: ts.build.statementBlock({
 					terminator: ts.kinds.AutomaticSemicolon,
 				}, ts.build.lexicalDeclaration({
@@ -448,18 +448,18 @@ export function rebuildFormatGenerated() {
 					value: ts.build.object(),
 				})],
 			}), ts.build.forInStatement({
-				header: ts.build.forHeaderLetConstKind({
+				target: ts.build.forDeclarationLetConstKind({
 					kind: ts.kinds.ConstKeyword,
-					left: ts.build.arrayPattern(ts.build.lhsExpression(ts.build.identifier("key")), ts.build.lhsExpression(ts.build.identifier("sub"))),
-					operator: ts.kinds.OfKeyword,
-					right: ts.build.callExpressionCall({
-						function: ts.build.memberExpression({
-							object: ts.build.identifier("Object"),
-							operator: ts.kinds.Dot,
-							property: ts.build.identifier("entries"),
-						}),
-						arguments: ts.build.arguments(ts.build.identifier("kinds")),
+					name: ts.build.arrayPattern(ts.build.lhsExpression(ts.build.identifier("key")), ts.build.lhsExpression(ts.build.identifier("sub"))),
+				}),
+				operator: ts.kinds.OfKeyword,
+				iterable: ts.build.callExpressionCall({
+					function: ts.build.memberExpression({
+						object: ts.build.identifier("Object"),
+						operator: ts.kinds.Dot,
+						property: ts.build.identifier("entries"),
 					}),
+					arguments: ts.build.arguments(ts.build.identifier("kinds")),
 				}),
 				body: ts.build.statementBlock({
 					terminator: ts.kinds.AutomaticSemicolon,

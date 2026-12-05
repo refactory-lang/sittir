@@ -32,7 +32,12 @@ export const records = {
 	},
 	PrintStatementNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
 	ChevronNode: { words: 6, builtWords: 3, expression: { word: 2, width: 4, forms: 3, built: 2 } },
-	AssertStatementNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
+	AssertStatementNode: {
+		words: 10,
+		builtWords: 4,
+		condition: { word: 2, width: 4, forms: 3, built: 2 },
+		message: { word: 6, width: 4, forms: 3, built: 3 }
+	},
 	ExpressionStatementNode: { words: 6, builtWords: 3, content: { word: 2, width: 4, forms: 3, built: 2 } },
 	NamedExpressionNode: {
 		words: 9,
@@ -50,17 +55,18 @@ export const records = {
 		cause: { word: 6, width: 4, forms: 3, built: 3 }
 	},
 	IfStatementNode: {
-		words: 10,
+		words: 12,
 		builtWords: 5,
 		condition: { word: 2, width: 4, forms: 3, built: 2 },
 		consequence: { word: 6, width: 3, forms: 1, built: 3 },
-		alternative: { word: 9, width: 1, run: 3, forms: 1, built: 4 }
+		alternative: { word: 9, width: 3, forms: 1, built: 4 }
 	},
 	ElifClauseNode: {
-		words: 9,
-		builtWords: 4,
+		words: 12,
+		builtWords: 5,
 		condition: { word: 2, width: 4, forms: 3, built: 2 },
-		consequence: { word: 6, width: 3, forms: 1, built: 3 }
+		consequence: { word: 6, width: 3, forms: 1, built: 3 },
+		alternative: { word: 9, width: 3, forms: 1, built: 4 }
 	},
 	ElseClauseNode: { words: 5, builtWords: 3, body: { word: 2, width: 3, forms: 1, built: 2 } },
 	MatchStatementNode: {
@@ -81,8 +87,8 @@ export const records = {
 		words: 16,
 		builtWords: 7,
 		async_: { word: 2, bit: 0 },
-		left: { word: 3, width: 3, forms: 1, built: 3 },
-		right: { word: 6, width: 4, forms: 3, built: 4 },
+		target: { word: 3, width: 3, forms: 1, built: 3 },
+		iterable: { word: 6, width: 4, forms: 3, built: 4 },
 		body: { word: 10, width: 3, forms: 1, built: 5 },
 		alternative: { word: 13, width: 3, forms: 1, built: 6 }
 	},
@@ -98,8 +104,8 @@ export const records = {
 		builtWords: 6,
 		body: { word: 2, width: 3, forms: 1, built: 2 },
 		handlers: { word: 5, width: 1, run: 3, forms: 1, built: 3 },
-		alternative: { word: 6, width: 3, forms: 1, built: 4 },
-		finalizer: { word: 9, width: 3, forms: 1, built: 5 }
+		else_clause: { word: 6, width: 3, forms: 1, built: 4 },
+		finally_clause: { word: 9, width: 3, forms: 1, built: 5 }
 	},
 	ExceptClauseNode: {
 		words: 9,
@@ -113,7 +119,7 @@ export const records = {
 		words: 9,
 		builtWords: 5,
 		async_: { word: 2, bit: 0 },
-		with_clause: { word: 3, width: 3, forms: 1, built: 3 },
+		resources: { word: 3, width: 3, forms: 1, built: 3 },
 		body: { word: 6, width: 3, forms: 1, built: 4 }
 	},
 	WithItemNode: { words: 6, builtWords: 3, value: { word: 2, width: 4, forms: 3, built: 2 } },
@@ -202,8 +208,8 @@ export const records = {
 	ClassPatternNode: {
 		words: 8,
 		builtWords: 4,
-		type_: { word: 2, width: 3, forms: 1, built: 2 },
-		fields: { word: 5, width: 3, forms: 1, built: 3 }
+		name: { word: 2, width: 3, forms: 1, built: 2 },
+		arguments: { word: 5, width: 3, forms: 1, built: 3 }
 	},
 	ComplexPatternNode: {
 		words: 10,
@@ -389,8 +395,8 @@ export const records = {
 		words: 8,
 		builtWords: 6,
 		async_: { word: 2, bit: 0 },
-		left: { word: 3, width: 3, forms: 1, built: 3 },
-		right: { word: 6, width: 1, run: 4, forms: 3, built: 4 },
+		target: { word: 3, width: 3, forms: 1, built: 3 },
+		iterables: { word: 6, width: 1, run: 4, forms: 3, built: 4 },
 		trailing_comma: { word: 7, width: 1, forms: 18, built: 5 }
 	},
 	IfClauseNode: { words: 6, builtWords: 3, condition: { word: 2, width: 4, forms: 3, built: 2 } },
@@ -634,8 +640,8 @@ export const records = {
 		builtWords: 3,
 		elements: { word: 2, width: 1, run: 4, forms: 3, built: 2 }
 	},
-	WithClauseBareNode: { words: 3, builtWords: 3, items: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
-	WithClauseParenNode: { words: 5, builtWords: 3, items: { word: 2, width: 3, forms: 1, built: 2 } },
+	WithClauseBareNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
+	WithClauseParenNode: { words: 5, builtWords: 3, with_items: { word: 2, width: 3, forms: 1, built: 2 } },
 	SuiteInlineNode: { words: 5, builtWords: 3, statements: { word: 2, width: 3, forms: 1, built: 2 } },
 	SuiteBlockNode: { words: 5, builtWords: 3, block: { word: 2, width: 3, forms: 1, built: 2 } },
 	SuiteEmptyNode: { words: 3, builtWords: 3, newline: { word: 2, width: 1, forms: 2, built: 2 } },

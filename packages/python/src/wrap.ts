@@ -875,8 +875,11 @@ export function wrapAssertStatement(data: T.AssertStatement, tree: TreeHandle): 
 	const node = {
 		...data,
 		$type: TSKindId.AssertStatement as const,
-		expressions() {
-			return hydrateSlots<T.Expression>(this, '_expression', tree);
+		condition() {
+			return hydrateSlot<T.Expression>(this, '_condition', tree);
+		},
+		message() {
+			return hydrateSlot<T.Expression | undefined>(this, '_message', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -894,7 +897,11 @@ export function wrapAssertStatement(data: T.AssertStatement, tree: TreeHandle): 
 		[READ_TREE]: tree,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expressions: wrapAssertStatement$with$expressions, [RECEIVER]: node };
+	node.$with = {
+		condition: wrapAssertStatement$with$condition,
+		message: wrapAssertStatement$with$message,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AssertStatement.Parsed;
 }
@@ -903,14 +910,20 @@ function wrapAssertStatement$with(node: Held, setter: string, args: readonly unk
 	const data = node[INPUT] as T.AssertStatement;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'expressions':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.AssertStatement['_expression']>[number]>) =>
+		case 'condition':
+			return applySetter(args, (v: NonNullable<T.AssertStatement['_condition']>) =>
 				rebuilt(node, handle, () =>
 					wrapAssertStatement(
-						{
-							...$edited(data),
-							_expression: admitSlot(handle, TSKindId.AssertStatement, 'expressions', restItems('expressions', v))
-						},
+						{ ...$edited(data), _condition: admitSlot(handle, TSKindId.AssertStatement, 'condition', v) },
+						tree
+					)
+				)
+			);
+		case 'message':
+			return applySetter(args, (v: NonNullable<T.AssertStatement['_message']>) =>
+				rebuilt(node, handle, () =>
+					wrapAssertStatement(
+						{ ...$edited(data), _message: admitSlot(handle, TSKindId.AssertStatement, 'message', v) },
 						tree
 					)
 				)
@@ -918,8 +931,11 @@ function wrapAssertStatement$with(node: Held, setter: string, args: readonly unk
 	}
 	throw new Error(`assert_statement has no $with.${setter}`);
 }
-function wrapAssertStatement$with$expressions(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapAssertStatement$with(receiverOf(this, '$with.expressions'), 'expressions', args);
+function wrapAssertStatement$with$condition(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapAssertStatement$with(receiverOf(this, '$with.condition'), 'condition', args);
+}
+function wrapAssertStatement$with$message(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapAssertStatement$with(receiverOf(this, '$with.message'), 'message', args);
 }
 
 export function wrapExpressionStatement(data: T.ExpressionStatement, tree: TreeHandle): T.ExpressionStatement.Parsed {
@@ -1259,8 +1275,8 @@ export function wrapIfStatement(data: T.IfStatement, tree: TreeHandle): T.IfStat
 		consequence() {
 			return hydrateSlot<T.Suite>(this, '_consequence', tree);
 		},
-		alternatives() {
-			return hydrateSlots<T.ElifClause | T.ElseClause>(this, '_alternative', tree);
+		alternative() {
+			return hydrateSlot<T.ElifClause | T.ElseClause | undefined>(this, '_alternative', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -1281,7 +1297,7 @@ export function wrapIfStatement(data: T.IfStatement, tree: TreeHandle): T.IfStat
 	node.$with = {
 		condition: wrapIfStatement$with$condition,
 		consequence: wrapIfStatement$with$consequence,
-		alternatives: wrapIfStatement$with$alternatives,
+		alternative: wrapIfStatement$with$alternative,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1310,14 +1326,11 @@ function wrapIfStatement$with(node: Held, setter: string, args: readonly unknown
 					)
 				)
 			);
-		case 'alternatives':
-			return applySetter(args, (...v: NonNullable<T.IfStatement['_alternative']>[number][]) =>
+		case 'alternative':
+			return applySetter(args, (v: NonNullable<T.IfStatement['_alternative']>) =>
 				rebuilt(node, handle, () =>
 					wrapIfStatement(
-						{
-							...$edited(data),
-							_alternative: admitSlot(handle, TSKindId.IfStatement, 'alternatives', restItems('alternatives', v))
-						},
+						{ ...$edited(data), _alternative: admitSlot(handle, TSKindId.IfStatement, 'alternative', v) },
 						tree
 					)
 				)
@@ -1331,8 +1344,8 @@ function wrapIfStatement$with$condition(this: Received<Held>, ...args: unknown[]
 function wrapIfStatement$with$consequence(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapIfStatement$with(receiverOf(this, '$with.consequence'), 'consequence', args);
 }
-function wrapIfStatement$with$alternatives(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapIfStatement$with(receiverOf(this, '$with.alternatives'), 'alternatives', args);
+function wrapIfStatement$with$alternative(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapIfStatement$with(receiverOf(this, '$with.alternative'), 'alternative', args);
 }
 
 export function wrapElifClause(data: T.ElifClause, tree: TreeHandle): T.ElifClause.Parsed {
@@ -1345,6 +1358,9 @@ export function wrapElifClause(data: T.ElifClause, tree: TreeHandle): T.ElifClau
 		},
 		consequence() {
 			return hydrateSlot<T.Suite>(this, '_consequence', tree);
+		},
+		alternative() {
+			return hydrateSlot<T.ElifClause | T.ElseClause | undefined>(this, '_alternative', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -1365,6 +1381,7 @@ export function wrapElifClause(data: T.ElifClause, tree: TreeHandle): T.ElifClau
 	node.$with = {
 		condition: wrapElifClause$with$condition,
 		consequence: wrapElifClause$with$consequence,
+		alternative: wrapElifClause$with$alternative,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1390,6 +1407,15 @@ function wrapElifClause$with(node: Held, setter: string, args: readonly unknown[
 					)
 				)
 			);
+		case 'alternative':
+			return applySetter(args, (v: NonNullable<T.ElifClause['_alternative']>) =>
+				rebuilt(node, handle, () =>
+					wrapElifClause(
+						{ ...$edited(data), _alternative: admitSlot(handle, TSKindId.ElifClause, 'alternative', v) },
+						tree
+					)
+				)
+			);
 	}
 	throw new Error(`elif_clause has no $with.${setter}`);
 }
@@ -1398,6 +1424,9 @@ function wrapElifClause$with$condition(this: Received<Held>, ...args: unknown[])
 }
 function wrapElifClause$with$consequence(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapElifClause$with(receiverOf(this, '$with.consequence'), 'consequence', args);
+}
+function wrapElifClause$with$alternative(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapElifClause$with(receiverOf(this, '$with.alternative'), 'alternative', args);
 }
 
 export function wrapElseClause(data: T.ElseClause, tree: TreeHandle): T.ElseClause.Parsed {
@@ -1733,11 +1762,11 @@ export function wrapForStatement(data: T.ForStatement, tree: TreeHandle): T.ForS
 		async() {
 			return this._async;
 		},
-		left() {
-			return hydrateSlot<T.Pattern | T.PatternList>(this, '_left', tree);
+		target() {
+			return hydrateSlot<T.Pattern | T.PatternList>(this, '_target', tree);
 		},
-		right() {
-			return hydrateSlot<T.Expression | T.ExpressionList>(this, '_right', tree);
+		iterable() {
+			return hydrateSlot<T.Expression | T.ExpressionList>(this, '_iterable', tree);
 		},
 		body() {
 			return hydrateSlot<T.Suite>(this, '_body', tree);
@@ -1771,8 +1800,8 @@ export function wrapForStatement(data: T.ForStatement, tree: TreeHandle): T.ForS
 	};
 	node.$with = {
 		async: wrapForStatement$with$async,
-		left: wrapForStatement$with$left,
-		right: wrapForStatement$with$right,
+		target: wrapForStatement$with$target,
+		iterable: wrapForStatement$with$iterable,
 		body: wrapForStatement$with$body,
 		alternative: wrapForStatement$with$alternative,
 		[RECEIVER]: node
@@ -1791,16 +1820,19 @@ function wrapForStatement$with(node: Held, setter: string, args: readonly unknow
 					wrapForStatement({ ...$edited(data), _async: admitSlot(handle, TSKindId.ForStatement, 'async', v) }, tree)
 				)
 			);
-		case 'left':
-			return applySetter(args, (v: NonNullable<T.ForStatement['_left']>) =>
+		case 'target':
+			return applySetter(args, (v: NonNullable<T.ForStatement['_target']>) =>
 				rebuilt(node, handle, () =>
-					wrapForStatement({ ...$edited(data), _left: admitSlot(handle, TSKindId.ForStatement, 'left', v) }, tree)
+					wrapForStatement({ ...$edited(data), _target: admitSlot(handle, TSKindId.ForStatement, 'target', v) }, tree)
 				)
 			);
-		case 'right':
-			return applySetter(args, (v: NonNullable<T.ForStatement['_right']>) =>
+		case 'iterable':
+			return applySetter(args, (v: NonNullable<T.ForStatement['_iterable']>) =>
 				rebuilt(node, handle, () =>
-					wrapForStatement({ ...$edited(data), _right: admitSlot(handle, TSKindId.ForStatement, 'right', v) }, tree)
+					wrapForStatement(
+						{ ...$edited(data), _iterable: admitSlot(handle, TSKindId.ForStatement, 'iterable', v) },
+						tree
+					)
 				)
 			);
 		case 'body':
@@ -1839,11 +1871,11 @@ function wrapForStatement$with(node: Held, setter: string, args: readonly unknow
 function wrapForStatement$with$async(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapForStatement$with(receiverOf(this, '$with.async'), 'async', args);
 }
-function wrapForStatement$with$left(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapForStatement$with(receiverOf(this, '$with.left'), 'left', args);
+function wrapForStatement$with$target(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapForStatement$with(receiverOf(this, '$with.target'), 'target', args);
 }
-function wrapForStatement$with$right(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapForStatement$with(receiverOf(this, '$with.right'), 'right', args);
+function wrapForStatement$with$iterable(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapForStatement$with(receiverOf(this, '$with.iterable'), 'iterable', args);
 }
 function wrapForStatement$with$body(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapForStatement$with(receiverOf(this, '$with.body'), 'body', args);
@@ -1977,9 +2009,9 @@ export function wrapTryStatement(data: T.TryStatement, tree: TreeHandle): T.TryS
 		handlers() {
 			return hydrateSlots<T.ExceptClause>(this, '_handlers', tree);
 		},
-		alternative() {
+		elseClause() {
 			return hoistRead(
-				hydrateSlot<T.ElseClause | undefined>(this, '_alternative', tree),
+				hydrateSlot<T.ElseClause | undefined>(this, '_else_clause', tree),
 				[
 					function (this: object) {
 						return hydrateSlot<T.Suite>(this, '_body', tree);
@@ -1988,9 +2020,9 @@ export function wrapTryStatement(data: T.TryStatement, tree: TreeHandle): T.TryS
 				false
 			);
 		},
-		finalizer() {
+		finallyClause() {
 			return hoistRead(
-				hydrateSlot<T.FinallyClause | undefined>(this, '_finalizer', tree),
+				hydrateSlot<T.FinallyClause | undefined>(this, '_finally_clause', tree),
 				[
 					function (this: object) {
 						return hydrateSlot<T.Suite>(this, '_body', tree);
@@ -2018,8 +2050,8 @@ export function wrapTryStatement(data: T.TryStatement, tree: TreeHandle): T.TryS
 	node.$with = {
 		body: wrapTryStatement$with$body,
 		handlers: wrapTryStatement$with$handlers,
-		alternative: wrapTryStatement$with$alternative,
-		finalizer: wrapTryStatement$with$finalizer,
+		elseClause: wrapTryStatement$with$elseClause,
+		finallyClause: wrapTryStatement$with$finallyClause,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -2048,21 +2080,21 @@ function wrapTryStatement$with(node: Held, setter: string, args: readonly unknow
 					)
 				)
 			);
-		case 'alternative':
+		case 'elseClause':
 			return hoistedWith(
 				node,
-				'alternative',
-				'_alternative',
+				'elseClause',
+				'_else_clause',
 				'body',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.TryStatement['_alternative']>) =>
+					applySetter(args, (v: NonNullable<T.TryStatement['_else_clause']>) =>
 						rebuilt(node, handle, () =>
 							wrapTryStatement(
-								{ ...$edited(data), _alternative: admitSlot(handle, TSKindId.TryStatement, 'alternative', v) },
+								{ ...$edited(data), _else_clause: admitSlot(handle, TSKindId.TryStatement, 'elseClause', v) },
 								tree
 							)
 						)
@@ -2072,21 +2104,21 @@ function wrapTryStatement$with(node: Held, setter: string, args: readonly unknow
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildElseClause(v), TSKindId.ElseClause)),
 				TSKindId.ElseClause
 			);
-		case 'finalizer':
+		case 'finallyClause':
 			return hoistedWith(
 				node,
-				'finalizer',
-				'_finalizer',
+				'finallyClause',
+				'_finally_clause',
 				'body',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.TryStatement['_finalizer']>) =>
+					applySetter(args, (v: NonNullable<T.TryStatement['_finally_clause']>) =>
 						rebuilt(node, handle, () =>
 							wrapTryStatement(
-								{ ...$edited(data), _finalizer: admitSlot(handle, TSKindId.TryStatement, 'finalizer', v) },
+								{ ...$edited(data), _finally_clause: admitSlot(handle, TSKindId.TryStatement, 'finallyClause', v) },
 								tree
 							)
 						)
@@ -2105,21 +2137,21 @@ function wrapTryStatement$with$body(this: Received<Held>, ...args: unknown[]): u
 function wrapTryStatement$with$handlers(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapTryStatement$with(receiverOf(this, '$with.handlers'), 'handlers', args);
 }
-function wrapTryStatement$with$alternative(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapTryStatement$with(receiverOf(this, '$with.alternative'), 'alternative', args);
+function wrapTryStatement$with$elseClause(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapTryStatement$with(receiverOf(this, '$with.elseClause'), 'elseClause', args);
 }
-function wrapTryStatement$with$finalizer(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapTryStatement$with(receiverOf(this, '$with.finalizer'), 'finalizer', args);
-}
-
-function wrapTryStatement$alternative$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ElseClause | undefined>(this, '_alternative', tree);
+function wrapTryStatement$with$finallyClause(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapTryStatement$with(receiverOf(this, '$with.finallyClause'), 'finallyClause', args);
 }
 
-function wrapTryStatement$finalizer$native(this: object) {
+function wrapTryStatement$elseClause$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.FinallyClause | undefined>(this, '_finalizer', tree);
+	return hydrateSlot<T.ElseClause | undefined>(this, '_else_clause', tree);
+}
+
+function wrapTryStatement$finallyClause$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.FinallyClause | undefined>(this, '_finally_clause', tree);
 }
 
 export function wrapExceptClause(data: T.ExceptClause, tree: TreeHandle): T.ExceptClause.Parsed {
@@ -2284,8 +2316,8 @@ export function wrapWithStatement(data: T.WithStatement, tree: TreeHandle): T.Wi
 		async() {
 			return this._async;
 		},
-		withClause() {
-			return hydrateSlot<T.WithClause>(this, '_with_clause', tree);
+		resources() {
+			return hydrateSlot<T.WithClause>(this, '_resources', tree);
 		},
 		body() {
 			return hydrateSlot<T.Suite>(this, '_body', tree);
@@ -2308,7 +2340,7 @@ export function wrapWithStatement(data: T.WithStatement, tree: TreeHandle): T.Wi
 	};
 	node.$with = {
 		async: wrapWithStatement$with$async,
-		withClause: wrapWithStatement$with$withClause,
+		resources: wrapWithStatement$with$resources,
 		body: wrapWithStatement$with$body,
 		[RECEIVER]: node
 	};
@@ -2326,11 +2358,11 @@ function wrapWithStatement$with(node: Held, setter: string, args: readonly unkno
 					wrapWithStatement({ ...$edited(data), _async: admitSlot(handle, TSKindId.WithStatement, 'async', v) }, tree)
 				)
 			);
-		case 'withClause':
-			return applySetter(args, (v: NonNullable<T.WithStatement['_with_clause']>) =>
+		case 'resources':
+			return applySetter(args, (v: NonNullable<T.WithStatement['_resources']>) =>
 				rebuilt(node, handle, () =>
 					wrapWithStatement(
-						{ ...$edited(data), _with_clause: admitSlot(handle, TSKindId.WithStatement, 'withClause', v) },
+						{ ...$edited(data), _resources: admitSlot(handle, TSKindId.WithStatement, 'resources', v) },
 						tree
 					)
 				)
@@ -2347,8 +2379,8 @@ function wrapWithStatement$with(node: Held, setter: string, args: readonly unkno
 function wrapWithStatement$with$async(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapWithStatement$with(receiverOf(this, '$with.async'), 'async', args);
 }
-function wrapWithStatement$with$withClause(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapWithStatement$with(receiverOf(this, '$with.withClause'), 'withClause', args);
+function wrapWithStatement$with$resources(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapWithStatement$with(receiverOf(this, '$with.resources'), 'resources', args);
 }
 function wrapWithStatement$with$body(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapWithStatement$with(receiverOf(this, '$with.body'), 'body', args);
@@ -4763,12 +4795,12 @@ export function wrapClassPattern(data: T.ClassPattern, tree: TreeHandle): T.Clas
 	const node = {
 		...data,
 		$type: TSKindId.ClassPattern as const,
-		type() {
-			return hydrateSlot<T.DottedName>(this, '_type', tree);
+		name() {
+			return hydrateSlot<T.DottedName>(this, '_name', tree);
 		},
-		fields() {
+		arguments() {
 			return hoistRead(
-				hydrateSlot<T.ListPatternCasePatterns | undefined>(this, '_fields', tree),
+				hydrateSlot<T.ListPatternCasePatterns | undefined>(this, '_arguments', tree),
 				[
 					function (this: object) {
 						return hydrateSlots<T.CasePattern>(this, '_item', tree);
@@ -4796,7 +4828,7 @@ export function wrapClassPattern(data: T.ClassPattern, tree: TreeHandle): T.Clas
 		[READ_TREE]: tree,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: wrapClassPattern$with$type, fields: wrapClassPattern$with$fields, [RECEIVER]: node };
+	node.$with = { name: wrapClassPattern$with$name, arguments: wrapClassPattern$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ClassPattern.Parsed;
 }
@@ -4805,27 +4837,27 @@ function wrapClassPattern$with(node: Held, setter: string, args: readonly unknow
 	const data = node[INPUT] as T.ClassPattern;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.ClassPattern['_type']>) =>
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.ClassPattern['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapClassPattern({ ...$edited(data), _type: admitSlot(handle, TSKindId.ClassPattern, 'type', v) }, tree)
+					wrapClassPattern({ ...$edited(data), _name: admitSlot(handle, TSKindId.ClassPattern, 'name', v) }, tree)
 				)
 			);
-		case 'fields':
+		case 'arguments':
 			return hoistedWith(
 				node,
-				'fields',
-				'_fields',
+				'arguments',
+				'_arguments',
 				'items',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.ClassPattern['_fields']>) =>
+					applySetter(args, (v: NonNullable<T.ClassPattern['_arguments']>) =>
 						rebuilt(node, handle, () =>
 							wrapClassPattern(
-								{ ...$edited(data), _fields: admitSlot(handle, TSKindId.ClassPattern, 'fields', v) },
+								{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.ClassPattern, 'arguments', v) },
 								tree
 							)
 						)
@@ -4844,16 +4876,16 @@ function wrapClassPattern$with(node: Held, setter: string, args: readonly unknow
 	}
 	throw new Error(`class_pattern has no $with.${setter}`);
 }
-function wrapClassPattern$with$type(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapClassPattern$with(receiverOf(this, '$with.type'), 'type', args);
+function wrapClassPattern$with$name(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapClassPattern$with(receiverOf(this, '$with.name'), 'name', args);
 }
-function wrapClassPattern$with$fields(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapClassPattern$with(receiverOf(this, '$with.fields'), 'fields', args);
+function wrapClassPattern$with$arguments(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapClassPattern$with(receiverOf(this, '$with.arguments'), 'arguments', args);
 }
 
-function wrapClassPattern$fields$native(this: object) {
+function wrapClassPattern$arguments$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ListPatternCasePatterns | undefined>(this, '_fields', tree);
+	return hydrateSlot<T.ListPatternCasePatterns | undefined>(this, '_arguments', tree);
 }
 
 export function wrapComplexPattern(data: T.ComplexPattern, tree: TreeHandle): T.ComplexPattern.Parsed {
@@ -8588,11 +8620,11 @@ export function wrapForInClause(data: T.ForInClause, tree: TreeHandle): T.ForInC
 		async() {
 			return this._async;
 		},
-		left() {
-			return hydrateSlot<T.Pattern | T.PatternList>(this, '_left', tree);
+		target() {
+			return hydrateSlot<T.Pattern | T.PatternList>(this, '_target', tree);
 		},
-		rights() {
-			return hydrateSlots<T.Expression | T.LambdaWithinForInClause>(this, '_right', tree);
+		iterables() {
+			return hydrateSlots<T.Expression | T.LambdaWithinForInClause>(this, '_iterables', tree);
 		},
 		trailingComma() {
 			return blankArmRead(this._trailing_comma);
@@ -8615,8 +8647,8 @@ export function wrapForInClause(data: T.ForInClause, tree: TreeHandle): T.ForInC
 	};
 	node.$with = {
 		async: wrapForInClause$with$async,
-		left: wrapForInClause$with$left,
-		rights: wrapForInClause$with$rights,
+		target: wrapForInClause$with$target,
+		iterables: wrapForInClause$with$iterables,
 		trailingComma: wrapForInClause$with$trailingComma,
 		[RECEIVER]: node
 	};
@@ -8634,17 +8666,20 @@ function wrapForInClause$with(node: Held, setter: string, args: readonly unknown
 					wrapForInClause({ ...$edited(data), _async: admitSlot(handle, TSKindId.ForInClause, 'async', v) }, tree)
 				)
 			);
-		case 'left':
-			return applySetter(args, (v: NonNullable<T.ForInClause['_left']>) =>
+		case 'target':
+			return applySetter(args, (v: NonNullable<T.ForInClause['_target']>) =>
 				rebuilt(node, handle, () =>
-					wrapForInClause({ ...$edited(data), _left: admitSlot(handle, TSKindId.ForInClause, 'left', v) }, tree)
+					wrapForInClause({ ...$edited(data), _target: admitSlot(handle, TSKindId.ForInClause, 'target', v) }, tree)
 				)
 			);
-		case 'rights':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ForInClause['_right']>[number]>) =>
+		case 'iterables':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ForInClause['_iterables']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapForInClause(
-						{ ...$edited(data), _right: admitSlot(handle, TSKindId.ForInClause, 'rights', restItems('rights', v)) },
+						{
+							...$edited(data),
+							_iterables: admitSlot(handle, TSKindId.ForInClause, 'iterables', restItems('iterables', v))
+						},
 						tree
 					)
 				)
@@ -8667,11 +8702,11 @@ function wrapForInClause$with(node: Held, setter: string, args: readonly unknown
 function wrapForInClause$with$async(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapForInClause$with(receiverOf(this, '$with.async'), 'async', args);
 }
-function wrapForInClause$with$left(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapForInClause$with(receiverOf(this, '$with.left'), 'left', args);
+function wrapForInClause$with$target(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapForInClause$with(receiverOf(this, '$with.target'), 'target', args);
 }
-function wrapForInClause$with$rights(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapForInClause$with(receiverOf(this, '$with.rights'), 'rights', args);
+function wrapForInClause$with$iterables(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapForInClause$with(receiverOf(this, '$with.iterables'), 'iterables', args);
 }
 function wrapForInClause$with$trailingComma(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapForInClause$with(receiverOf(this, '$with.trailingComma'), 'trailingComma', args);
@@ -13829,14 +13864,14 @@ function wrapWithClauseBare$listRead(this: object): readonly unknown[] {
 }
 export function wrapWithClauseBare(data: T.WithClauseBare, tree: TreeHandle): T.WithClauseBare.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._items);
+	const listedItems = storedElements(data._item);
 	const listedLength = listedItems.length;
 	const node = {
 		...data,
 		$type: TSKindId.WithClauseBare as const,
 		items() {
 			return hoistRead(
-				hydrateSlots<T.WithItem>(this, '_items', tree),
+				hydrateSlots<T.WithItem>(this, '_item', tree),
 				[
 					function (this: object) {
 						return hydrateSlot<T.Expression>(this, '_value', tree);
@@ -13907,20 +13942,17 @@ function wrapWithClauseBare$with(node: Held, setter: string, args: readonly unkn
 			return hoistedWith(
 				node,
 				'items',
-				'_items',
+				'_item',
 				'value',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...v: NonEmptyArray<NonNullable<T.WithClauseBare['_items']>[number]>) =>
+					applySetter(args, (...v: NonEmptyArray<NonNullable<T.WithClauseBare['_item']>[number]>) =>
 						rebuilt(node, handle, () =>
 							wrapWithClauseBare(
-								{
-									...$edited(data),
-									_items: admitSlot(handle, TSKindId.WithClauseBare, 'items', restItems('items', v))
-								},
+								{ ...$edited(data), _item: admitSlot(handle, TSKindId.WithClauseBare, 'items', restItems('items', v)) },
 								tree
 							)
 						)
@@ -13946,23 +13978,23 @@ function wrapWithClauseBare$with$delimiter(this: Received<Held>, ...args: unknow
 
 function wrapWithClauseBare$items$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlots<T.WithItem>(this, '_items', tree);
+	return hydrateSlots<T.WithItem>(this, '_item', tree);
 }
 
-function wrapWithClauseParen$listRead(this: { readonly items: () => unknown }): readonly unknown[] {
-	return listItems(ownerElements(this.items(), 'items'), undefined);
+function wrapWithClauseParen$listRead(this: { readonly withItems: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.withItems(), 'items'), undefined);
 }
 export function wrapWithClauseParen(data: T.WithClauseParen, tree: TreeHandle): T.WithClauseParen.Parsed {
 	const handle = currentHandle();
-	const listView = ownerView(data._items, '_item', (list) =>
+	const listView = ownerView(data._with_items, '_item', (list) =>
 		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
 	);
 	const node = {
 		...data,
 		$type: TSKindId.WithClauseParen as const,
-		items() {
+		withItems() {
 			return hoistRead(
-				hydrateSlot<T.WithClauseWithItems>(this, '_items', tree),
+				hydrateSlot<T.WithClauseWithItems>(this, '_with_items', tree),
 				[
 					function (this: object) {
 						return hydrateSlots<T.WithItem>(this, '_item', tree);
@@ -14022,7 +14054,7 @@ export function wrapWithClauseParen(data: T.WithClauseParen, tree: TreeHandle): 
 		[READ_TREE]: tree,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { items: wrapWithClauseParen$with$items, [RECEIVER]: node };
+	node.$with = { withItems: wrapWithClauseParen$with$withItems, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdReadItems(
 		node,
@@ -14035,21 +14067,21 @@ function wrapWithClauseParen$with(node: Held, setter: string, args: readonly unk
 	const data = node[INPUT] as T.WithClauseParen;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'items':
+		case 'withItems':
 			return hoistedWith(
 				node,
-				'items',
-				'_items',
+				'withItems',
+				'_with_items',
 				'items',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.WithClauseParen['_items']>) =>
+					applySetter(args, (v: NonNullable<T.WithClauseParen['_with_items']>) =>
 						rebuilt(node, handle, () =>
 							wrapWithClauseParen(
-								{ ...$edited(data), _items: admitSlot(handle, TSKindId.WithClauseParen, 'items', v) },
+								{ ...$edited(data), _with_items: admitSlot(handle, TSKindId.WithClauseParen, 'withItems', v) },
 								tree
 							)
 						)
@@ -14066,13 +14098,13 @@ function wrapWithClauseParen$with(node: Held, setter: string, args: readonly unk
 	}
 	throw new Error(`with_clause_paren has no $with.${setter}`);
 }
-function wrapWithClauseParen$with$items(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapWithClauseParen$with(receiverOf(this, '$with.items'), 'items', args);
+function wrapWithClauseParen$with$withItems(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapWithClauseParen$with(receiverOf(this, '$with.withItems'), 'withItems', args);
 }
 
-function wrapWithClauseParen$items$native(this: object) {
+function wrapWithClauseParen$withItems$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.WithClauseWithItems>(this, '_items', tree);
+	return hydrateSlot<T.WithClauseWithItems>(this, '_with_items', tree);
 }
 
 function wrapSuiteInline$listRead(this: { readonly statements: () => unknown }): readonly unknown[] {
@@ -16248,8 +16280,11 @@ function viewChevron(data: RecordPosition, tree: TreeHandle): T.Chevron.Parsed {
 	return node as unknown as T.Chevron.Parsed;
 }
 
-function viewAssertStatement$expressions(this: RecordHandle) {
-	return viewSlots<T.Expression>(this, 2, 1, 4, 3, 2);
+function viewAssertStatement$condition(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 2, 4, 3, 2);
+}
+function viewAssertStatement$message(this: RecordHandle) {
+	return viewSlot<T.Expression | undefined>(this, 6, 4, 3, 3);
 }
 function viewAssertStatement(data: RecordPosition, tree: TreeHandle): T.AssertStatement.Parsed {
 	const node = {
@@ -16259,7 +16294,8 @@ function viewAssertStatement(data: RecordPosition, tree: TreeHandle): T.AssertSt
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		expressions: viewAssertStatement$expressions,
+		condition: viewAssertStatement$condition,
+		message: viewAssertStatement$message,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16271,7 +16307,7 @@ function viewAssertStatement(data: RecordPosition, tree: TreeHandle): T.AssertSt
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { expressions: $with$expressions, [RECEIVER]: node };
+	node.$with = { condition: $with$condition, message: $with$message, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.AssertStatement.Parsed;
 }
@@ -16464,8 +16500,8 @@ function viewIfStatement$condition(this: RecordHandle) {
 function viewIfStatement$consequence(this: RecordHandle) {
 	return viewSlot<T.Suite>(this, 6, 3, 1, 3);
 }
-function viewIfStatement$alternatives(this: RecordHandle) {
-	return viewSlots<T.ElifClause | T.ElseClause>(this, 9, 1, 3, 1, 4);
+function viewIfStatement$alternative(this: RecordHandle) {
+	return viewSlot<T.ElifClause | T.ElseClause | undefined>(this, 9, 3, 1, 4);
 }
 function viewIfStatement(data: RecordPosition, tree: TreeHandle): T.IfStatement.Parsed {
 	const node = {
@@ -16477,7 +16513,7 @@ function viewIfStatement(data: RecordPosition, tree: TreeHandle): T.IfStatement.
 		$_layout: data.$_layout,
 		condition: viewIfStatement$condition,
 		consequence: viewIfStatement$consequence,
-		alternatives: viewIfStatement$alternatives,
+		alternative: viewIfStatement$alternative,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16492,7 +16528,7 @@ function viewIfStatement(data: RecordPosition, tree: TreeHandle): T.IfStatement.
 	node.$with = {
 		condition: $with$condition,
 		consequence: $with$consequence,
-		alternatives: $with$alternatives,
+		alternative: $with$alternative,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
@@ -16505,6 +16541,9 @@ function viewElifClause$condition(this: RecordHandle) {
 function viewElifClause$consequence(this: RecordHandle) {
 	return viewSlot<T.Suite>(this, 6, 3, 1, 3);
 }
+function viewElifClause$alternative(this: RecordHandle) {
+	return viewSlot<T.ElifClause | T.ElseClause | undefined>(this, 9, 3, 1, 4);
+}
 function viewElifClause(data: RecordPosition, tree: TreeHandle): T.ElifClause.Parsed {
 	const node = {
 		$type: TSKindId.ElifClause as const,
@@ -16515,6 +16554,7 @@ function viewElifClause(data: RecordPosition, tree: TreeHandle): T.ElifClause.Pa
 		$_layout: data.$_layout,
 		condition: viewElifClause$condition,
 		consequence: viewElifClause$consequence,
+		alternative: viewElifClause$alternative,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16526,7 +16566,12 @@ function viewElifClause(data: RecordPosition, tree: TreeHandle): T.ElifClause.Pa
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { condition: $with$condition, consequence: $with$consequence, [RECEIVER]: node };
+	node.$with = {
+		condition: $with$condition,
+		consequence: $with$consequence,
+		alternative: $with$alternative,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ElifClause.Parsed;
 }
@@ -16683,10 +16728,10 @@ function viewCaseClause(data: RecordPosition, tree: TreeHandle): T.CaseClause.Pa
 function viewForStatement$async(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewForStatement$left(this: RecordHandle) {
+function viewForStatement$target(this: RecordHandle) {
 	return viewSlot<T.Pattern | T.PatternList>(this, 3, 3, 1, 3);
 }
-function viewForStatement$right(this: RecordHandle) {
+function viewForStatement$iterable(this: RecordHandle) {
 	return viewSlot<T.Expression | T.ExpressionList>(this, 6, 4, 3, 4);
 }
 function viewForStatement$body(this: RecordHandle) {
@@ -16715,8 +16760,8 @@ function viewForStatement(data: RecordPosition, tree: TreeHandle): T.ForStatemen
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		async: viewForStatement$async,
-		left: viewForStatement$left,
-		right: viewForStatement$right,
+		target: viewForStatement$target,
+		iterable: viewForStatement$iterable,
 		body: viewForStatement$body,
 		alternative: viewForStatement$alternative,
 		$with: undefined as unknown as object,
@@ -16732,8 +16777,8 @@ function viewForStatement(data: RecordPosition, tree: TreeHandle): T.ForStatemen
 	};
 	node.$with = {
 		async: $with$async,
-		left: $with$left,
-		right: $with$right,
+		target: $with$target,
+		iterable: $with$iterable,
 		body: $with$body,
 		alternative: $with$alternative,
 		[RECEIVER]: node
@@ -16795,7 +16840,7 @@ function viewTryStatement$body(this: RecordHandle) {
 function viewTryStatement$handlers(this: RecordHandle) {
 	return viewSlots<T.ExceptClause>(this, 5, 1, 3, 1, 3);
 }
-function viewTryStatement$alternative(this: RecordHandle) {
+function viewTryStatement$elseClause(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ElseClause | undefined>(this, 6, 3, 1, 4),
 		[
@@ -16806,7 +16851,7 @@ function viewTryStatement$alternative(this: RecordHandle) {
 		false
 	);
 }
-function viewTryStatement$finalizer(this: RecordHandle) {
+function viewTryStatement$finallyClause(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.FinallyClause | undefined>(this, 9, 3, 1, 5),
 		[
@@ -16817,10 +16862,10 @@ function viewTryStatement$finalizer(this: RecordHandle) {
 		false
 	);
 }
-function viewTryStatement$alternative$native(this: RecordHandle) {
+function viewTryStatement$elseClause$native(this: RecordHandle) {
 	return viewSlot<T.ElseClause | undefined>(this, 6, 3, 1, 4);
 }
-function viewTryStatement$finalizer$native(this: RecordHandle) {
+function viewTryStatement$finallyClause$native(this: RecordHandle) {
 	return viewSlot<T.FinallyClause | undefined>(this, 9, 3, 1, 5);
 }
 function viewTryStatement(data: RecordPosition, tree: TreeHandle): T.TryStatement.Parsed {
@@ -16833,8 +16878,8 @@ function viewTryStatement(data: RecordPosition, tree: TreeHandle): T.TryStatemen
 		$_layout: data.$_layout,
 		body: viewTryStatement$body,
 		handlers: viewTryStatement$handlers,
-		alternative: viewTryStatement$alternative,
-		finalizer: viewTryStatement$finalizer,
+		elseClause: viewTryStatement$elseClause,
+		finallyClause: viewTryStatement$finallyClause,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -16849,8 +16894,8 @@ function viewTryStatement(data: RecordPosition, tree: TreeHandle): T.TryStatemen
 	node.$with = {
 		body: $with$body,
 		handlers: $with$handlers,
-		alternative: $with$alternative,
-		finalizer: $with$finalizer,
+		elseClause: $with$elseClause,
+		finallyClause: $with$finallyClause,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
@@ -16935,7 +16980,7 @@ function viewFinallyClause(data: RecordPosition, tree: TreeHandle): T.FinallyCla
 function viewWithStatement$async(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewWithStatement$withClause(this: RecordHandle) {
+function viewWithStatement$resources(this: RecordHandle) {
 	return viewSlot<T.WithClause>(this, 3, 3, 1, 3);
 }
 function viewWithStatement$body(this: RecordHandle) {
@@ -16950,7 +16995,7 @@ function viewWithStatement(data: RecordPosition, tree: TreeHandle): T.WithStatem
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		async: viewWithStatement$async,
-		withClause: viewWithStatement$withClause,
+		resources: viewWithStatement$resources,
 		body: viewWithStatement$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -16963,7 +17008,7 @@ function viewWithStatement(data: RecordPosition, tree: TreeHandle): T.WithStatem
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { async: $with$async, withClause: $with$withClause, body: $with$body, [RECEIVER]: node };
+	node.$with = { async: $with$async, resources: $with$resources, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.WithStatement.Parsed;
 }
@@ -18224,10 +18269,10 @@ function viewKeywordPattern(data: RecordPosition, tree: TreeHandle): T.KeywordPa
 	return node as unknown as T.KeywordPattern.Parsed;
 }
 
-function viewClassPattern$type(this: RecordHandle) {
+function viewClassPattern$name(this: RecordHandle) {
 	return viewSlot<T.DottedName>(this, 2, 3, 1, 2);
 }
-function viewClassPattern$fields(this: RecordHandle) {
+function viewClassPattern$arguments(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ListPatternCasePatterns | undefined>(this, 5, 3, 1, 3),
 		[
@@ -18241,7 +18286,7 @@ function viewClassPattern$fields(this: RecordHandle) {
 		true
 	);
 }
-function viewClassPattern$fields$native(this: RecordHandle) {
+function viewClassPattern$arguments$native(this: RecordHandle) {
 	return viewSlot<T.ListPatternCasePatterns | undefined>(this, 5, 3, 1, 3);
 }
 function viewClassPattern(data: RecordPosition, tree: TreeHandle): T.ClassPattern.Parsed {
@@ -18252,8 +18297,8 @@ function viewClassPattern(data: RecordPosition, tree: TreeHandle): T.ClassPatter
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		type: viewClassPattern$type,
-		fields: viewClassPattern$fields,
+		name: viewClassPattern$name,
+		arguments: viewClassPattern$arguments,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -18265,7 +18310,7 @@ function viewClassPattern(data: RecordPosition, tree: TreeHandle): T.ClassPatter
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: $with$type, fields: $with$fields, [RECEIVER]: node };
+	node.$with = { name: $with$name, arguments: $with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ClassPattern.Parsed;
 }
@@ -20256,10 +20301,10 @@ function viewCollectionElements(data: RecordPosition, tree: TreeHandle): T.Colle
 function viewForInClause$async(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewForInClause$left(this: RecordHandle) {
+function viewForInClause$target(this: RecordHandle) {
 	return viewSlot<T.Pattern | T.PatternList>(this, 3, 3, 1, 3);
 }
-function viewForInClause$rights(this: RecordHandle) {
+function viewForInClause$iterables(this: RecordHandle) {
 	return viewSlots<T.Expression | T.LambdaWithinForInClause>(this, 6, 1, 4, 3, 4);
 }
 function viewForInClause$trailingComma(this: RecordHandle) {
@@ -20274,8 +20319,8 @@ function viewForInClause(data: RecordPosition, tree: TreeHandle): T.ForInClause.
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		async: viewForInClause$async,
-		left: viewForInClause$left,
-		rights: viewForInClause$rights,
+		target: viewForInClause$target,
+		iterables: viewForInClause$iterables,
 		trailingComma: viewForInClause$trailingComma,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -20290,8 +20335,8 @@ function viewForInClause(data: RecordPosition, tree: TreeHandle): T.ForInClause.
 	};
 	node.$with = {
 		async: $with$async,
-		left: $with$left,
-		rights: $with$rights,
+		target: $with$target,
+		iterables: $with$iterables,
 		trailingComma: $with$trailingComma,
 		[RECEIVER]: node
 	};
@@ -23278,7 +23323,7 @@ function viewWithClauseBare(data: RecordPosition, tree: TreeHandle): T.WithClaus
 	return node as unknown as T.WithClauseBare.Parsed;
 }
 
-function viewWithClauseParen$items(this: RecordHandle) {
+function viewWithClauseParen$withItems(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.WithClauseWithItems>(this, 2, 3, 1, 2),
 		[
@@ -23292,11 +23337,11 @@ function viewWithClauseParen$items(this: RecordHandle) {
 		true
 	);
 }
-function viewWithClauseParen$items$native(this: RecordHandle) {
+function viewWithClauseParen$withItems$native(this: RecordHandle) {
 	return viewSlot<T.WithClauseWithItems>(this, 2, 3, 1, 2);
 }
-function viewWithClauseParen$listRead(this: { readonly items: () => unknown }): readonly unknown[] {
-	return listItems(ownerElements(this.items(), 'items'), undefined);
+function viewWithClauseParen$listRead(this: { readonly withItems: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.withItems(), 'items'), undefined);
 }
 function viewWithClauseParen(data: RecordPosition, tree: TreeHandle): T.WithClauseParen.Parsed {
 	const node = {
@@ -23306,7 +23351,7 @@ function viewWithClauseParen(data: RecordPosition, tree: TreeHandle): T.WithClau
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		items: viewWithClauseParen$items,
+		withItems: viewWithClauseParen$withItems,
 		length: 0,
 		at: LIST_METHODS.at,
 		concat: LIST_METHODS.concat,
@@ -23350,7 +23395,7 @@ function viewWithClauseParen(data: RecordPosition, tree: TreeHandle): T.WithClau
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: $with$items, [RECEIVER]: node };
+	node.$with = { withItems: $with$withItems, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	const listView = ownerView(childSlot(node, 2, 3, 1, 2, _wrap), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
@@ -24307,6 +24352,9 @@ function $with$dots(this: Received<RecordPosition>, ...args: unknown[]): unknown
 function $with$elements(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.elements'), _wrap, 'elements', args);
 }
+function $with$elseClause(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.elseClause'), _wrap, 'elseClause', args);
+}
 function $with$exception(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.exception'), _wrap, 'exception', args);
 }
@@ -24322,11 +24370,8 @@ function $with$expression(this: Received<RecordPosition>, ...args: unknown[]): u
 function $with$expressions(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.expressions'), _wrap, 'expressions', args);
 }
-function $with$fields(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.fields'), _wrap, 'fields', args);
-}
-function $with$finalizer(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.finalizer'), _wrap, 'finalizer', args);
+function $with$finallyClause(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.finallyClause'), _wrap, 'finallyClause', args);
 }
 function $with$formatSpecifier(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.formatSpecifier'), _wrap, 'formatSpecifier', args);
@@ -24367,6 +24412,12 @@ function $with$integer(this: Received<RecordPosition>, ...args: unknown[]): unkn
 function $with$items(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.items'), _wrap, 'items', args);
 }
+function $with$iterable(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.iterable'), _wrap, 'iterable', args);
+}
+function $with$iterables(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.iterables'), _wrap, 'iterables', args);
+}
 function $with$key(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.key'), _wrap, 'key', args);
 }
@@ -24378,6 +24429,9 @@ function $with$level(this: Received<RecordPosition>, ...args: unknown[]): unknow
 }
 function $with$marker(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.marker'), _wrap, 'marker', args);
+}
+function $with$message(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.message'), _wrap, 'message', args);
 }
 function $with$moduleName(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.moduleName'), _wrap, 'moduleName', args);
@@ -24433,14 +24487,14 @@ function $with$real(this: Received<RecordPosition>, ...args: unknown[]): unknown
 function $with$rename(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.rename'), _wrap, 'rename', args);
 }
+function $with$resources(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.resources'), _wrap, 'resources', args);
+}
 function $with$returnType(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.returnType'), _wrap, 'returnType', args);
 }
 function $with$right(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.right'), _wrap, 'right', args);
-}
-function $with$rights(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.rights'), _wrap, 'rights', args);
 }
 function $with$sign(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.sign'), _wrap, 'sign', args);
@@ -24469,6 +24523,9 @@ function $with$strings(this: Received<RecordPosition>, ...args: unknown[]): unkn
 function $with$subject(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.subject'), _wrap, 'subject', args);
 }
+function $with$target(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.target'), _wrap, 'target', args);
+}
 function $with$trailingComma(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.trailingComma'), _wrap, 'trailingComma', args);
 }
@@ -24493,8 +24550,8 @@ function $with$value(this: Received<RecordPosition>, ...args: unknown[]): unknow
 function $with$values(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.values'), _wrap, 'values', args);
 }
-function $with$withClause(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.withClause'), _wrap, 'withClause', args);
+function $with$withItems(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.withItems'), _wrap, 'withItems', args);
 }
 
 function wrapLeaf(data: _UntypedNode, _tree: TreeHandle): object {
@@ -24976,15 +25033,15 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.TryStatement]: Object.freeze({
-		alternative(this: object) {
+		elseClause(this: object) {
 			return isRecordPosition(this)
-				? viewTryStatement$alternative$native.call(this as unknown as RecordHandle)
-				: wrapTryStatement$alternative$native.call(this);
+				? viewTryStatement$elseClause$native.call(this as unknown as RecordHandle)
+				: wrapTryStatement$elseClause$native.call(this);
 		},
-		finalizer(this: object) {
+		finallyClause(this: object) {
 			return isRecordPosition(this)
-				? viewTryStatement$finalizer$native.call(this as unknown as RecordHandle)
-				: wrapTryStatement$finalizer$native.call(this);
+				? viewTryStatement$finallyClause$native.call(this as unknown as RecordHandle)
+				: wrapTryStatement$finallyClause$native.call(this);
 		}
 	}),
 	[TSKindId.ExceptClause]: Object.freeze({
@@ -25087,10 +25144,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.ClassPattern]: Object.freeze({
-		fields(this: object) {
+		arguments(this: object) {
 			return isRecordPosition(this)
-				? viewClassPattern$fields$native.call(this as unknown as RecordHandle)
-				: wrapClassPattern$fields$native.call(this);
+				? viewClassPattern$arguments$native.call(this as unknown as RecordHandle)
+				: wrapClassPattern$arguments$native.call(this);
 		}
 	}),
 	[TSKindId.TuplePattern]: Object.freeze({
@@ -25333,10 +25390,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.WithClauseParen]: Object.freeze({
-		items(this: object) {
+		withItems(this: object) {
 			return isRecordPosition(this)
-				? viewWithClauseParen$items$native.call(this as unknown as RecordHandle)
-				: wrapWithClauseParen$items$native.call(this);
+				? viewWithClauseParen$withItems$native.call(this as unknown as RecordHandle)
+				: wrapWithClauseParen$withItems$native.call(this);
 		}
 	}),
 	[TSKindId.SuiteInline]: Object.freeze({

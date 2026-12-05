@@ -451,8 +451,8 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	299: [
 		['label', 0, undefined, '_label'],
-		['left', 1, undefined, '_left'],
-		['right', 2, undefined, '_right'],
+		['target', 1, undefined, '_target'],
+		['iterable', 2, undefined, '_iterable'],
 		['body', 3, undefined, '_body']
 	],
 	300: [['body', 0, undefined, '_body']],
@@ -495,7 +495,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	317: [['elements', 0, undefined, '_elements']],
 	318: [
 		['type', 0, undefined, '_type'],
-		['fields', 1, undefined, '_fields']
+		['arguments', 1, undefined, '_arguments']
 	],
 	319: [
 		['type', 0, undefined, '_type'],
@@ -2383,23 +2383,23 @@ export const structure: StructureTable = Object.freeze({
 	299: {
 		kind: 'for_expression',
 		required: [
-			['_left', 'left'],
-			['_right', 'right'],
+			['_target', 'target'],
+			['_iterable', 'iterable'],
 			['_body', 'body']
 		],
 		single: [
 			['_label', 'ForExpression.label'],
-			['_left', 'ForExpression.left'],
-			['_right', 'ForExpression.right'],
+			['_target', 'ForExpression.target'],
+			['_iterable', 'ForExpression.iterable'],
 			['_body', 'ForExpression.body']
 		],
 		nodeOnly: [
 			['_label', 'ForExpression.label', 'a built Label', [303]],
-			['_left', 'ForExpression.left', 'a built Pattern', [314]],
-			['_right', 'ForExpression.right', 'a built Expression', [258]],
+			['_target', 'ForExpression.target', 'a built Pattern', [314]],
+			['_iterable', 'ForExpression.iterable', 'a built Expression', [258]],
 			['_body', 'ForExpression.body', 'a built Block', [313]]
 		],
-		config: ['label', 'left', 'right', 'body']
+		config: ['label', 'target', 'iterable', 'body']
 	},
 	300: {
 		kind: 'const_block',
@@ -2564,14 +2564,14 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_type', 'type']],
 		single: [
 			['_type', 'TupleStructPattern.type'],
-			['_fields', 'TupleStructPattern.fields']
+			['_arguments', 'TupleStructPattern.arguments']
 		],
 		nodeOnly: [
 			['_type', 'TupleStructPattern.type', 'buildIdentifier(…)', [1, 247, 263]],
-			['_fields', 'TupleStructPattern.fields', 'a built Patterns', [357]]
+			['_arguments', 'TupleStructPattern.arguments', 'a built Patterns', [357]]
 		],
-		hoisted: [['fields', 'TupleStructPattern.fields', 'a built Patterns', [314, 357]]],
-		config: ['type', 'fields']
+		hoisted: [['arguments', 'TupleStructPattern.arguments', 'a built Patterns', [314, 357]]],
+		config: ['type', 'arguments']
 	},
 	319: {
 		kind: 'struct_pattern',

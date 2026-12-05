@@ -1506,10 +1506,10 @@
       }
     },
     "default_case": {
-      "vocab": "clause.case.default",
+      "vocab": "clause.case.switch",
       "read": [
         {
-          "vocab": "clause.case.default",
+          "vocab": "clause.case.switch",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -5123,7 +5123,7 @@
       },
       {
         "depth": 3,
-        "paths": 45,
+        "paths": 44,
         "kinds": 40,
         "refinements": 29
       },

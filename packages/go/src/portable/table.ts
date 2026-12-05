@@ -3230,7 +3230,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'clause.case.default': {
+		'clause.case.switch': {
 			root: true,
 			arms: [
 				{
@@ -3287,13 +3287,13 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
-				}
-			]
-		},
-		'clause.case.switch': {
-			root: false,
-			arms: [
+					when: [
+						{
+							absent: ['types', 'value'],
+							required: []
+						}
+					]
+				},
 				{
 					kind: 199,
 					builder: 'expressionCase',
@@ -3308,7 +3308,6 @@ export const build: PortableBuildTable = {
 							],
 							multiple: false,
 							nonEmpty: true,
-							list: false,
 							seats: [
 								{
 									at: [199, 'value'],
@@ -90176,7 +90175,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							list: false,
+							list: true,
 							seats: [
 								{
 									at: [194, 'alternative'],

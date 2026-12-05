@@ -708,41 +708,6 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'clause.finally': {
-			root: true,
-			arms: [
-				{
-					kind: 226,
-					builder: 'finallyClause',
-					slots: [
-						{
-							name: 'block',
-							steps: [
-								{
-									key: 'block',
-									stored: '_block'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [226, 'block'],
-									kinds: [211]
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['block']
-						}
-					]
-				}
-			]
-		},
 		'clause.import.wildcard': {
 			root: true,
 			arms: [
@@ -779,93 +744,6 @@ export const build: PortableBuildTable = {
 						{
 							absent: [],
 							required: ['path']
-						}
-					]
-				}
-			]
-		},
-		'clause.resource': {
-			root: true,
-			arms: [
-				{
-					kind: 228,
-					builder: 'resourceSpecification',
-					slots: [
-						{
-							name: 'resources',
-							steps: [
-								{
-									key: 'resources',
-									stored: '_resources'
-								}
-							],
-							multiple: false,
-							nonEmpty: true,
-							seats: [
-								{
-									at: [228, 'resources'],
-									kinds: []
-								},
-								{
-									at: [311, 'items'],
-									kinds: [229],
-									within: [
-										{
-											builder: 'resources',
-											key: 'items'
-										}
-									],
-									many: true
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['resources']
-						}
-					]
-				}
-			]
-		},
-		'clause.resource.item': {
-			root: true,
-			arms: [
-				{
-					kind: 229,
-					builder: 'resource',
-					slots: [
-						{
-							name: 'content',
-							steps: [
-								{
-									key: 'content'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [229, 'content'],
-									kinds: [1, 189, 324],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['content']
 						}
 					]
 				}
@@ -12293,7 +12171,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'pattern.struct': {
+		'pattern.expression.call.construct': {
 			root: true,
 			arms: [
 				{
@@ -12720,7 +12598,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							list: false,
+							list: true,
 							seats: [
 								{
 									at: [230, 'alternative'],
@@ -13757,10 +13635,51 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							nonEmpty: true,
+							list: true,
 							seats: [
 								{
 									at: [227, 'resources'],
-									kinds: [228]
+									kinds: []
+								},
+								{
+									at: [311, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'resourceSpecification',
+											key: 'resources'
+										},
+										{
+											builder: 'resources',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [229, 'content'],
+									kinds: [1, 189, 324],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'resourceSpecification',
+											key: 'resources'
+										},
+										{
+											builder: 'resources',
+											key: 'items'
+										},
+										{
+											builder: 'resource',
+											key: 'content'
+										}
+									]
 								}
 							]
 						},
@@ -13809,7 +13728,17 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [227, 'finallyClause'],
-									kinds: [226]
+									kinds: []
+								},
+								{
+									at: [226, 'block'],
+									kinds: [211],
+									within: [
+										{
+											builder: 'finallyClause',
+											key: 'block'
+										}
+									]
 								}
 							]
 						}
@@ -14499,6 +14428,7 @@ export const build: PortableBuildTable = {
 		'StructPatterns',
 		'Structs',
 		'SwitchExpressions',
+		'SwitchPatterns',
 		'SystemsTypes',
 		'TaggedTemplates',
 		'Traits',

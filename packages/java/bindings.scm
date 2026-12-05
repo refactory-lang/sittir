@@ -58,13 +58,10 @@
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
 (catch_clause) @clause.catch
-(finally_clause) @clause.finally
 (superclass) @clause.extends
 (extends_interfaces) @clause.extends.type
 (switch_block_statement_group) @clause.case.switch
 (switch_rule) @clause.case.match
-(resource_specification) @clause.resource
-(resource) @clause.resource.item
 (type_bound) @clause.bounds
 
 ; ── statement ──────────────────────────────────────────────────────────────────
@@ -166,7 +163,7 @@
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
 (pattern) @pattern
-(record_pattern) @pattern.struct
+(record_pattern) @pattern.expression.call.construct
 (type_pattern) @declaration.variable
 ((type_pattern final: "final") @declaration.variable.constant)
 (record_pattern_component) @pattern.struct.field

@@ -1,7 +1,7 @@
 {
 	"parser": {
-		"source": "2829660e4eb198211ad798e283b52080f4707370398892bbb28ad05ec91328dc",
-		"wasm": "99cd4fca95bd29acc10b764c7135679edb7216fc1afa49bac108e18caa966e18"
+		"source": "39768ce9cad6824db93b62d98b179da09cb9e43e81f89176ecc2659c58e57e2d",
+		"wasm": "dcf831d30f7137c300fbd6cf149d03a0695a558e7e5c3feb550dae5e1a0a9a9f"
 	},
 	"inputs": "07b73f54893930489081160b0b9bdbc5c2e4a2892c69774f8aa0cdc46a1033b2",
 	"seams": [
@@ -10,6 +10,10 @@
 		{"seam":"_expressions:root","next":"proven"},
 		{"seam":"_extends_clause_single:members.1","next":"proven"},
 		{"seam":"_extends_clause_single:members.1/members.0","next":"proven"},
+		{"seam":"_for_header:members.1","next":"proven"},
+		{"seam":"_for_header:members.1/members.0","next":"proven"},
+		{"seam":"_for_header:members.1/members.0/members.0","next":"proven"},
+		{"seam":"_for_header:members.3","next":"proven"},
 		{"seam":"_formal_parameters_set_accessor_signature:members.1","next":"proven"},
 		{"seam":"_infer_type_optional1:members.1","next":"proven"},
 		{"seam":"_initializer:members.1","next":"proven"},
@@ -124,12 +128,6 @@
 		{"seam":"extends_clause:members.1/members.0","next":"proven"},
 		{"seam":"extends_clause:members.1/members.1/content/members.1","next":"proven"},
 		{"seam":"flow_maybe_type:members.1","previous":"unproven","next":"proven"},
-		{"seam":"for_header_let_const_kind:members.3","next":"proven"},
-		{"seam":"for_header_lhs:members.1","next":"proven"},
-		{"seam":"for_header_lhs:members.1/members.0","next":"proven"},
-		{"seam":"for_header_lhs:members.3","next":"proven"},
-		{"seam":"for_header_using_kind:members.3","next":"proven"},
-		{"seam":"for_header_var_kind:members.3","next":"proven"},
 		{"seam":"for_in_statement:members.3","next":"proven"},
 		{"seam":"for_statement:members.2","next":"proven"},
 		{"seam":"for_statement:members.2/members.1","next":"proven"},
@@ -267,6 +265,7 @@
 		"_enum_body_element",
 		"_expressions",
 		"_extends_clause_single",
+		"_for_header_arm1_for_declaration",
 		"_for_initializer",
 		"_formal_parameter",
 		"_formal_parameters_elements_receiver",
@@ -326,6 +325,8 @@
 		"extends_type_clause",
 		"field_definition",
 		"flow_maybe_type",
+		"for_declaration",
+		"for_declaration_var_kind",
 		"for_in_statement",
 		"for_initializer_let_const_kind",
 		"for_initializer_using_kind",
@@ -416,9 +417,9 @@
 		"|"
 	],
 	"blocked": [
-		{"seam":"flow_maybe_type:members.1","pair":"?.","states":[2,3,199,215,224,225,233,244],"reasons":["spaced text has a parse error at the seam"]},
-		{"seam":"flow_maybe_type:members.1","pair":"??","states":[2,3,199,215,224,225,233,244],"reasons":["spaced text has a parse error at the seam"]},
-		{"seam":"regex:members.1","pair":"/=","states":[2,3,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,163,164,165,166,167,593,594,595,596],"reasons":["spaced text has a parse error at the seam","the tight text does not parse as built"]}
+		{"seam":"flow_maybe_type:members.1","pair":"?.","states":[2,3,202,218,222,224,227,232],"reasons":["spaced text has a parse error at the seam"]},
+		{"seam":"flow_maybe_type:members.1","pair":"??","states":[2,3,202,218,222,224,227,232],"reasons":["spaced text has a parse error at the seam"]},
+		{"seam":"regex:members.1","pair":"/=","states":[2,3,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,161,162,163,164,165,166,167,577,578,579,580],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},

@@ -372,7 +372,7 @@ export const lastMatchArm$seated: Seat<
 export const tupleStructPattern$seated: Seat<
 	T.TupleStructPattern.LooseArgs,
 	ReturnType<typeof C.coerceToTupleStructPattern>
-> = K.tupleStructPattern$fields(C.coerceToTupleStructPattern, C.coerceToPatterns);
+> = K.tupleStructPattern$arguments(C.coerceToTupleStructPattern, C.coerceToPatterns);
 
 export const structPattern$seated: Seat<
 	T.StructPattern.LooseArgs,

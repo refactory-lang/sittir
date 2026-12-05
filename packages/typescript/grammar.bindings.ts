@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "ec1bec5a6ec355750032d94d0b364e41c9b9ad0b5d37e24c453a872987cc6f91";
+export const hash = "b0c2f98152b04421355b1dffb9d5a520b02cd019b8e9e2f37686f6e52b8b8e81";
 
 export const renames = {
 	program: "file",
@@ -40,7 +40,6 @@ export const renames = {
 	do_statement: "do_while_loop_statement",
 	with_statement: "scope_statement",
 	switch_case: "switch_case_clause",
-	switch_default: "default_case_clause",
 	extends_type_clause: "type_extends_clause",
 	import_clause: "names_import_clause",
 	import_require_clause: "require_import_clause",
@@ -121,6 +120,10 @@ export default grammar(
 		generated: true,
 		edits: {
 			_call_signature_get_accessor_signature: { "2": field("type") },
+			_for_header: { "1/0": field("target"), "1/1": field("target"), "3": field("iterable") },
+			_for_header_arm1_for_declaration: { "1": field("name") },
+			_for_header_arm2_for_declaration: { "1": field("name") },
+			_for_header_arm3_for_declaration: { "1": field("name") },
 			_jsx_element_name: { "-2": alias("qualified_identifier") },
 			_module: { "0/0/2": alias("qualified_identifier") },
 			_number: { "1": field("value") },
@@ -150,7 +153,7 @@ export default grammar(
 			primary_type: { "-17": alias("qualified_identifier") },
 			program: { "0/0": field("shebang") },
 			satisfies_expression: { "2": field("type") },
-			switch_case: { "3": field("statements") },
+			switch_case: { "1": field("labels"), "3": field("statements") },
 			switch_default: { "2": field("statements") },
 			try_statement: { "2/0": field("handlers") },
 			tuple_type: { "1/0": field("tuple_type_members") },

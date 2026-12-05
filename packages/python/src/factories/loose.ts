@@ -238,7 +238,7 @@ export const matchStatement$seated: Seat<
 export const classPattern$seated: Seat<
 	T.ClassPattern.LooseArgs,
 	ReturnType<typeof C.coerceToClassPattern>
-> = K.classPattern$fields(C.coerceToClassPattern, C.coerceToListPatternCasePatterns);
+> = K.classPattern$arguments(C.coerceToClassPattern, C.coerceToListPatternCasePatterns);
 
 export const floatPoint$seated: Seat<
 	T.FloatPoint.LooseArgs,

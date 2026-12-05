@@ -230,8 +230,8 @@ export default grammar(enrich(base), wire({
 		class_declaration: { 'terminator:': preference('blank') },
 		function_declaration: { 'terminator:': preference('blank') },
 		generator_function_declaration: { 'terminator:': preference('blank'), '"*"/before': preference('tight') },
-		for_header_let_const_kind: { 'terminator:': preference('blank') },
-		for_header_using_kind: { 'terminator:': preference('blank') },
+		for_declaration_let_const_kind: { 'terminator:': preference('blank') },
+		for_declaration_using_kind: { 'terminator:': preference('blank') },
 		class_body_member_method: { 'terminator:': preference('blank') },
 		class_body_member_method_sig: { 'terminator:': preference('function_signature_automatic_semicolon') },
 		constraint: { 'operator:': preference('extends') },
@@ -251,6 +251,7 @@ export default grammar(enrich(base), wire({
 		omitting_type_annotation: { '"-?:"/after': preference('space') },
 		opting_type_annotation: { '"?:"/after': preference('space') },
 		for_statement: { '"("/before': preference('space'), '";"/after': preference('space'), '")"/after': preference('space') },
+		for_in_statement: { '"("/before': preference('space') },
 		flow_maybe_type: { '"?"/after': preference('tight') },
 		formal_parameters_elements_receiver_group: { '","/after': preference('space') },
 		yield_expression_delegate: { before: preference('tight'), '"*"/after': preference('space') },
@@ -351,6 +352,7 @@ export default grammar(enrich(base), wire({
 		switch_body: {
 			1: field('cases')
 		},
+		switch_default: [{ 0: alias('default_case_label') }, { 0: field('labels') }],
 		object_type: {},
 		enum_body: {},
 
@@ -466,7 +468,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		using_declaration: { '.': refine(USING_FORMS, { default: 'plain' }) },
-		for_header_using_kind: { '.': refine(USING_FORMS, { default: 'plain' }) },
+		for_declaration_using_kind: { '.': refine(USING_FORMS, { default: 'plain' }) },
 
 		property_signature: {
 			'2/0': field('override'),
@@ -643,16 +645,9 @@ export default grammar(enrich(base), wire({
 		export_statement_namespace_export: { 3: field('name'), 4: field('terminator') },
 		export_statement_equals_export: { 3: field('terminator') },
 
-		for_in_statement: { 2: field('header') },
 
-		_for_header: {
-			'1/0': variant('lhs'),
-			'1/1': variant('var_kind'),
-			'1/2': variant('let_const_kind'),
-			'1/2/2': field('terminator'),
-			'1/3': variant('using_kind'),
-			'1/3/2': field('terminator')
-		},
+		_for_header: { 1: ($, member) => choice((member as ChoiceRule).members[0]!, field('left', $.for_declaration)) },
+		for_declaration: { 0: variant('var_kind'), 1: variant('let_const_kind'), 2: variant('using_kind') },
 
 		_for_initializer: { 0: variant('let_const_kind'), 1: variant('var_kind'), 2: variant('using_kind') }
 	},
@@ -890,6 +885,14 @@ export default grammar(enrich(base), wire({
 					flow: { 'opening:': '{|', 'closing:': '|}' }
 				},
 				{ default: 'curly' }
+			)
+		),
+
+		for_declaration: vocabulary(() =>
+			choice(
+				copy.base('for_header_arm1'),
+				edit(copy.base('for_header_arm2'), { 2: field('terminator') }, { '2/0/0': alias('automatic_semicolon') }),
+				edit(copy.base('for_header_arm3'), { 2: field('terminator') }, { '2/0/0': alias('automatic_semicolon') })
 			)
 		),
 

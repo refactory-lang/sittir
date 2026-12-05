@@ -151,18 +151,9 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'clause.extends.type': {
 			readonly $forms: V.Form<'typeList'>;
 		};
-		readonly 'clause.finally': {
-			readonly $forms: V.Form<'block'>;
-		};
 		readonly 'clause.import.wildcard': {
 			readonly path: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified'>;
 			readonly $forms: V.Form<'path'>;
-		};
-		readonly 'clause.resource': {
-			readonly $forms: V.Form<'resources'>;
-		};
-		readonly 'clause.resource.item': {
-			readonly $forms: V.Form<'content'>;
 		};
 		readonly 'comment.block': {
 			readonly $forms: V.Form<'$value'>;
@@ -5152,7 +5143,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.variable.constant'>
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
-				| V.Read<JavaMap, 'pattern.struct'>
+				| V.Read<JavaMap, 'pattern.expression.call.construct'>
 				| V.Read<JavaMap, 'type.array'>
 				| V.Read<JavaMap, 'type.generic'>
 				| V.Text<JavaMap, 'type.primitive.boolean'>
@@ -6462,7 +6453,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly pattern: {
 			readonly $forms: V.Form<'content'>;
 		};
-		readonly 'pattern.struct': {
+		readonly 'pattern.expression.call.construct': {
 			readonly $forms: V.Form<'content' | 'recordPatternBody'>;
 		};
 		readonly 'pattern.struct.field': {
@@ -6844,7 +6835,12 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'body' | 'condition'>;
 		};
 		readonly 'statement.resource': {
-			readonly $forms: V.Form<'body' | 'resources'>;
+			readonly resources:
+				| V.Read<JavaMap, 'expression.member'>
+				| V.Read<JavaMap, 'identifier'>
+				| V.Unmapped<'java:resource_arm'>
+				| T.FieldAccess.Parsed;
+			readonly $forms: V.Form<'body', never, {}, 'resources'>;
 		};
 		readonly 'statement.return': {
 			readonly expression:
@@ -7133,10 +7129,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'clause.catch': TSKindId.CatchClause;
 			readonly 'clause.extends': TSKindId.Superclass;
 			readonly 'clause.extends.type': TSKindId.ExtendsInterfaces;
-			readonly 'clause.finally': TSKindId.FinallyClause;
 			readonly 'clause.import.wildcard': TSKindId.Asterisk;
-			readonly 'clause.resource': TSKindId.ResourceSpecification;
-			readonly 'clause.resource.item': TSKindId.Resource;
 			readonly 'comment.block': TSKindId.BlockComment;
 			readonly 'comment.block.doc': TSKindId.BlockComment;
 			readonly 'comment.line': TSKindId.LineComment;
@@ -7255,7 +7248,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'literal.string.text': TSKindId.MultilineStringFragment | TSKindId.StringFragment;
 			readonly modifier: TSKindId.Modifiers;
 			readonly pattern: TSKindId.Pattern;
-			readonly 'pattern.struct': TSKindId.RecordPattern;
+			readonly 'pattern.expression.call.construct': TSKindId.RecordPattern;
 			readonly 'pattern.struct.field': TSKindId.RecordPatternComponent;
 			readonly 'pattern.wildcard': TSKindId.UnderscorePattern;
 			readonly 'statement.assert': TSKindId.AssertStatement;
@@ -7297,10 +7290,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'clause.catch': never;
 		readonly 'clause.extends': never;
 		readonly 'clause.extends.type': never;
-		readonly 'clause.finally': never;
 		readonly 'clause.import.wildcard': never;
-		readonly 'clause.resource': never;
-		readonly 'clause.resource.item': never;
 		readonly 'comment.block': never;
 		readonly 'comment.block.doc': never;
 		readonly 'comment.line': never;
@@ -7410,7 +7400,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'literal.string.text': never;
 		readonly modifier: never;
 		readonly pattern: never;
-		readonly 'pattern.struct': never;
+		readonly 'pattern.expression.call.construct': never;
 		readonly 'pattern.struct.field': never;
 		readonly 'pattern.wildcard': never;
 		readonly 'statement.assert': never;
@@ -7501,6 +7491,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'statement.if': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.loop.do_while': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.loop.while': { readonly condition: 'expression.parenthesized' };
+		readonly 'statement.resource': { readonly resources: 'expression.member' };
 	};
 	readonly tails: {
 		readonly 'clause.case.switch': {
@@ -11053,7 +11044,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.variable': 'variable';
 				readonly 'declaration.variable.constant': 'constant';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'pattern.struct': 'struct';
+				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'type.array': 'array';
 				readonly 'type.generic': 'generic';
 				readonly 'type.primitive.boolean': 'boolean';
@@ -12149,6 +12140,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.switch': 'switch';
 			};
 		};
+		readonly 'statement.resource': { readonly resources: { readonly 'expression.member': 'member' } };
 		readonly 'statement.return': {
 			readonly expression: {
 				readonly 'expression.assignment': 'assignment';
@@ -12322,6 +12314,7 @@ declare module '@sittir/types/vocabulary' {
 		readonly 'java:annotation_type_declaration': T.AnnotationTypeDeclaration.Parsed;
 		readonly 'java:formal_parameters_list': T.FormalParametersList.Parsed;
 		readonly 'java:package_declaration': T.PackageDeclaration.Parsed;
+		readonly 'java:resource_arm': T.ResourceArm.Parsed;
 		readonly 'java:synchronized_statement': T.SynchronizedStatement.Parsed;
 		readonly 'java:variable_declarator': T.VariableDeclarator.Parsed;
 		readonly 'java:wildcard': T.Wildcard.Parsed;

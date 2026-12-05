@@ -1335,9 +1335,9 @@ const _supertype_simpleStatement_ids = new Set<number>([
 	139, 136, 140, 144, 146, 147, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178
 ]);
 const _supertype_compoundStatement_ids = new Set<number>([156, 162, 163, 164, 167, 170, 179, 183, 159]);
-const _supertype_withClause_ids = new Set<number>([306, 307]);
-const _supertype_suite_ids = new Set<number>([185, 308, 309, 310]);
-const _supertype_splatPattern_ids = new Set<number>([206, 207, 300, 301]);
+const _supertype_withClause_ids = new Set<number>([307, 308]);
+const _supertype_suite_ids = new Set<number>([185, 309, 310, 311]);
+const _supertype_splatPattern_ids = new Set<number>([206, 207, 301, 302]);
 const _supertype_parameter_ids = new Set<number>([206, 207, 1, 230, 204, 205, 202, 264, 263]);
 const _supertype_pattern_ids = new Set<number>([206, 1, 227, 226, 202, 203]);
 const _supertype_expression_ids = new Set<number>([
@@ -1348,12 +1348,12 @@ const _supertype_primaryExpression_ids = new Set<number>([
 	206, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 70, 71, 72, 215, 226, 227,
 	229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63
 ]);
-const _supertype_assignment_ids = new Set<number>([302, 303, 304]);
+const _supertype_assignment_ids = new Set<number>([303, 304, 305]);
 const _supertype_escapeSequence_ids = new Set<number>([104, 105, 106, 107, 108, 109, 110]);
 const _supertype_integer_ids = new Set<number>([90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]);
 const _supertype_float_ids = new Set<number>([101, 102, 103]);
 const _supertype_lineContinuation_ids = new Set<number>([111, 112]);
-const _supertype_typeParam_ids = new Set<number>([313, 314, 315]);
+const _supertype_typeParam_ids = new Set<number>([314, 315, 316]);
 const _supertype_integerHex_ids = new Set<number>([90, 91]);
 const _supertype_integerOctal_ids = new Set<number>([92, 93]);
 const _supertype_integerBinary_ids = new Set<number>([94, 95]);
@@ -1361,12 +1361,12 @@ const _supertype_integerLegacyOctal_ids = new Set<number>([96, 97]);
 const _supertype_integerDecimal_ids = new Set<number>([98, 99, 100]);
 const _supertype_layout_ids = new Set<number>([128, 129, 130, 121, 131, 132]);
 const _supertype_compoundStatementClassDefinition_ids = new Set<number>([
-	361, 156, 162, 163, 164, 167, 316, 179, 320, 159
+	359, 156, 162, 163, 164, 167, 317, 179, 321, 159
 ]);
 const _supertype_statementClassDefinition_ids = new Set<number>([
-	135, 361, 156, 162, 163, 164, 167, 316, 179, 320, 159
+	135, 359, 156, 162, 163, 164, 167, 317, 179, 321, 159
 ]);
-const _supertype_suiteClassDefinition_ids = new Set<number>([185, 308, 319, 310]);
+const _supertype_suiteClassDefinition_ids = new Set<number>([185, 309, 320, 311]);
 
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.Statement, _supertype_statement_ids],
@@ -1817,28 +1817,28 @@ export function guardsWith(test: KindTest): IsGuards {
 		newline: _kind_LineContinuationNewline_guard,
 		nul: _kind_LineContinuationNul_guard
 	});
-	const _supertype_typeParam_guard = _vg(_mg(275), {
+	const _supertype_typeParam_guard = _vg(_mg(276), {
 		typeVar: _kind_TypeParamTypeVar_guard,
 		typeVarTuple: _kind_TypeParamTypeVarTuple_guard,
 		paramSpec: _kind_TypeParamParamSpec_guard
 	});
-	const _supertype_integerHex_guard = _vg(_mg(291), {
+	const _supertype_integerHex_guard = _vg(_mg(292), {
 		long: _kind_IntegerHexLong_guard,
 		plain: _kind_IntegerHexPlain_guard
 	});
-	const _supertype_integerOctal_guard = _vg(_mg(292), {
+	const _supertype_integerOctal_guard = _vg(_mg(293), {
 		long: _kind_IntegerOctalLong_guard,
 		plain: _kind_IntegerOctalPlain_guard
 	});
-	const _supertype_integerBinary_guard = _vg(_mg(293), {
+	const _supertype_integerBinary_guard = _vg(_mg(294), {
 		long: _kind_IntegerBinaryLong_guard,
 		plain: _kind_IntegerBinaryPlain_guard
 	});
-	const _supertype_integerLegacyOctal_guard = _vg(_mg(294), {
+	const _supertype_integerLegacyOctal_guard = _vg(_mg(295), {
 		long: _kind_IntegerLegacyOctalLong_guard,
 		plain: _kind_IntegerLegacyOctalPlain_guard
 	});
-	const _supertype_integerDecimal_guard = _vg(_mg(295), {
+	const _supertype_integerDecimal_guard = _vg(_mg(296), {
 		long: _kind_IntegerDecimalLong_guard,
 		imaginary: _kind_IntegerDecimalImaginary_guard,
 		plain: _kind_IntegerDecimalPlain_guard

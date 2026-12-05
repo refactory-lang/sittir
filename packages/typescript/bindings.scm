@@ -201,14 +201,27 @@
 (if_statement) @statement.if
 (if_statement consequence: (statement_block statements: (_) @statements))
 (if_statement consequence: (_) @statements)
+(if_statement alternative: (else_clause body: (statement_block statements: (_) @alternative)))
+(if_statement alternative: (else_clause body: (_) @alternative))
 (for_statement) @statement.loop.counted
 (for_statement body: (statement_block statements: (_) @statements))
 (for_statement body: (_) @statements)
 (for_in_statement) @statement.loop.for_each
+((for_in_statement operator: "of") @statement.loop.for_each)
 (for_in_statement body: (statement_block statements: (_) @statements))
 (for_in_statement body: (_) @statements)
 (for_in_statement await: _ @async)
-(for_in_statement (_for_header) @header)
+((for_in_statement operator: "in") @statement.loop.for_each.enumerate)
+(for_in_statement left: (_) @target)
+(for_in_statement right: (_) @iterable)
+(for_declaration_var_kind) @declaration.variable.reassignable.function_scoped
+(for_declaration_let_const_kind) @declaration.variable
+(for_declaration_let_const_kind kind: "const") @declaration.variable.constant
+(for_declaration_let_const_kind kind: "let") @declaration.variable.reassignable
+(for_declaration_using_kind) @declaration.variable
+(for_declaration_var_kind left: (_) @name)
+(for_declaration_let_const_kind left: (_) @name)
+(for_declaration_using_kind left: (_) @name)
 (while_statement) @statement.loop.while
 (while_statement body: (statement_block statements: (_) @statements))
 (while_statement body: (_) @statements)
@@ -222,6 +235,7 @@
 (class body: (class_body members: (_) @members))
 (try_statement handler: (_)? @handlers) @statement.try
 (try_statement body: (statement_block statements: (_) @statements))
+(try_statement finalizer: (finally_clause body: (statement_block statements: (_) @finalizer)))
 (throw_statement) @statement.throw
 (import_statement) @statement.import
 (import_statement type_keyword: "type" @typeOnly)
@@ -255,18 +269,15 @@
 (with_statement) @statement.scope
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
-(else_clause) @clause.else
-(else_clause body: (statement_block statements: (_) @statements))
-(else_clause body: (if_statement) @statements)
-(else_clause body: (_) @statements)
 (catch_clause) @clause.catch
 (catch_clause (catch_clause_group parameter: (_) @name))
 (catch_clause (catch_clause_group type: (_) @type))
 (catch_clause body: (statement_block statements: (_) @statements))
-(finally_clause) @clause.finally
-(finally_clause body: (statement_block statements: (_) @statements))
 (switch_case) @clause.case.switch
-(switch_default) @clause.case.default
+(switch_default) @clause.case.switch
+(switch_case value: (_) @labels)
+(default_case_label) @clause.case.label.default
+(switch_default labels: (default_case_label) @labels)
 (switch_case body: (_) @statements)
 (switch_default body: (_) @statements)
 (extends_clause) @clause.extends

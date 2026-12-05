@@ -116,12 +116,12 @@ describe('portable is: python', async () => {
 		expect(at('pattern.rest.map')(rest)).toBe(false);
 	});
 
-	it('reads an except clause as the one catch kind, and its finally as finally', () => {
+	it('reads an except clause as the one catch kind, and its finally as no catch', () => {
 		const SOURCE = 'try:\n    pass\nexcept E as e:\n    pass\nfinally:\n    pass\n';
 		const handler = find(SOURCE, 'except_clause');
 		const finalizer = find(SOURCE, 'finally_clause');
 		expect(at('clause.catch')(handler)).toBe(true);
-		expect(at('clause.finally')(finalizer)).toBe(true);
+		expect(at('clause.catch')(finalizer)).toBe(false);
 	});
 
 	it('reads each text piece of a string as its text, an f-string\'s included', () => {
@@ -835,9 +835,8 @@ describe('portable is: each kind under its neutral name', () => {
 			['f(*a)\n', 'list_splat', 'element.spread'],
 			['f(**a)\n', 'dictionary_splat', 'element.spread.map'],
 			['with a as b:\n    pass\n', 'with_statement', 'statement.resource'],
-			['with a as b:\n    pass\n', 'with_clause_bare', 'clause.resource'],
-			['with a as b:\n    pass\n', 'with_item', 'clause.resource.item'],
-			['if a:\n    pass\nelif b:\n    pass\n', 'elif_clause', 'clause.else_if'],
+			['with a as b:\n    pass\n', 'with_item', 'element.resource'],
+			['if a:\n    pass\nelif b:\n    pass\n', 'elif_clause', 'statement.if'],
 			['f(k=1)\n', 'keyword_argument', 'argument.named'],
 			['a @ b\n', 'binary_operator', 'expression.binary.matrix_multiply'],
 			['a @= b\n', 'augmented_assignment', 'expression.assignment.compound.matrix_multiply'],

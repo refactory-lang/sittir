@@ -99,11 +99,13 @@ export const records = {
 		body: { word: 14, width: 4, forms: 3, built: 5 }
 	},
 	ForInStatementNode: {
-		words: 10,
-		builtWords: 5,
+		words: 15,
+		builtWords: 7,
 		async_: { word: 2, bit: 0 },
-		header: { word: 3, width: 3, forms: 1, built: 3 },
-		body: { word: 6, width: 4, forms: 3, built: 4 }
+		target: { word: 3, width: 3, forms: 1, built: 3 },
+		operator: { word: 6, width: 1, forms: 2, built: 4 },
+		iterable: { word: 7, width: 4, forms: 3, built: 5 },
+		body: { word: 11, width: 4, forms: 3, built: 6 }
 	},
 	WhileStatementNode: {
 		words: 9,
@@ -166,7 +168,7 @@ export const records = {
 	SwitchCaseNode: {
 		words: 7,
 		builtWords: 4,
-		value: { word: 2, width: 4, forms: 3, built: 2 },
+		labels: { word: 2, width: 4, forms: 3, built: 2 },
 		statements: { word: 6, width: 1, run: 4, forms: 3, built: 3 }
 	},
 	SwitchDefaultNode: { words: 3, builtWords: 3, statements: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
@@ -1015,38 +1017,25 @@ export const records = {
 		name: { word: 2, width: 3, forms: 1, built: 2 },
 		type_: { word: 5, width: 3, forms: 1, built: 3 }
 	},
-	ForHeaderLhsNode: {
-		words: 10,
+	ForDeclarationVarKindNode: {
+		words: 9,
+		builtWords: 4,
+		name: { word: 2, width: 3, forms: 1, built: 2 },
+		value: { word: 5, width: 4, forms: 3, built: 3 }
+	},
+	ForDeclarationLetConstKindNode: {
+		words: 7,
 		builtWords: 5,
-		left: { word: 2, width: 3, forms: 1, built: 2 },
-		operator: { word: 5, width: 1, forms: 2, built: 3 },
-		right: { word: 6, width: 4, forms: 3, built: 4 }
-	},
-	ForHeaderVarKindNode: {
-		words: 14,
-		builtWords: 6,
-		left: { word: 2, width: 3, forms: 1, built: 2 },
-		value: { word: 5, width: 4, forms: 3, built: 3 },
-		operator: { word: 9, width: 1, forms: 2, built: 4 },
-		right: { word: 10, width: 4, forms: 3, built: 5 }
-	},
-	ForHeaderLetConstKindNode: {
-		words: 12,
-		builtWords: 7,
 		kind: { word: 2, width: 1, forms: 2, built: 2 },
-		left: { word: 3, width: 3, forms: 1, built: 3 },
-		terminator: { word: 6, width: 1, forms: 18, built: 4 },
-		operator: { word: 7, width: 1, forms: 2, built: 5 },
-		right: { word: 8, width: 4, forms: 3, built: 6 }
+		name: { word: 3, width: 3, forms: 1, built: 3 },
+		terminator: { word: 6, width: 1, forms: 18, built: 4 }
 	},
-	ForHeaderUsingKindNode: {
-		words: 12,
-		builtWords: 7,
+	ForDeclarationUsingKindNode: {
+		words: 7,
+		builtWords: 5,
 		kind: { word: 2, width: 1, forms: 2, built: 2 },
-		left: { word: 3, width: 3, forms: 1, built: 3 },
-		terminator: { word: 6, width: 1, forms: 18, built: 4 },
-		operator: { word: 7, width: 1, forms: 2, built: 5 },
-		right: { word: 8, width: 4, forms: 3, built: 6 }
+		name: { word: 3, width: 3, forms: 1, built: 3 },
+		terminator: { word: 6, width: 1, forms: 18, built: 4 }
 	},
 	ForInitializerLetConstKindNode: {
 		words: 4,

@@ -558,15 +558,7 @@ The synonym that stands for the canonical `case` in this vocabulary: 'arm'.
 
 The synonym that stands for the canonical `catch` in this vocabulary: 'except' | 'rescue'.
 
-### `packages/types/src/vocabulary/clause.ts::ClauseSynonyms::else_if`
-
-The synonym that stands for the canonical `else_if` in this vocabulary: 'elif' | 'elsif' | 'elseif'.
-
-### `packages/types/src/vocabulary/clause.ts::ClauseSynonyms::finally`
-
-The synonym that stands for the canonical `finally` in this vocabulary: 'ensure'.
-
-### `packages/types/src/vocabulary/clause.ts::ClauseSynonyms::resource`
+### `packages/types/src/vocabulary/element.ts::ElementSynonyms::resource`
 
 The synonym that stands for the canonical `resource` in this vocabulary: 'using'.
 
@@ -1864,10 +1856,6 @@ The `element.type_argument` node under where clauses: a type argument whose `bou
 
 Where clauses: an interface extending `BoundedQuantification` with `'where-clauses': true`. It places bounds on type parameters after the signature, separately from the parameter list, through the `Clause.Where` node.
 
-### `packages/types/src/vocabulary/features/python-statements/clause.ts::Clause::ElseIf`
-
-The `clause.else_if` node, Python's `elif` clause, claimed by the `p` claim tag. Its `condition` slot holds an expression, identifier, literal or pattern. Its optional `statements` list holds the statements of its suite, indented or inline, as an `else` does.
-
 ### `packages/types/src/vocabulary/features/python-statements/clause.ts::Clause::Case::Match`
 
 The match case's slot under Python's statements: an optional `statements` list, the statements of `case p:`'s suite, indented or inline, read and built as an `else` holds its suite. Rust's arm has no `statements`; it keeps its expression in `body`, gated by `rust-expressions`. Python only.
@@ -1880,9 +1868,9 @@ The cases Python's statements add slots to: `Clause.Case.Match`, whose suite hol
 
 The `statement.delete` node, Python's `del` statement, claimed by the `p` claim tag. Its `expressions` slot lists the targets to delete, each an expression, identifier, literal or pattern.
 
-### `packages/types/src/vocabulary/features/python-statements/statement.ts::Statement::If`
+### `packages/types/src/vocabulary/features/if-alternative/statement.ts::Statement::If`
 
-The `statement.if` node under python statements, claimed by the `p` claim tag only. Its one slot, `alternatives`, lists the clauses that follow the body, each a `Clause.Any`.
+The `if`'s member under if alternatives: an optional `alternative` list, the statements the `if` runs when its condition fails, as tsc's `elseStatement`, python's ast `orelse` and syn's `else_branch` hold them. An `else` block's statements sit in it directly, and an `else if` (python's `elif`) is the one `statement.if` it holds, so no clause kind stands between an `if` and its alternative.
 
 ### `packages/types/src/vocabulary/features/python-statements/index.ts::PythonStatements`
 
@@ -1918,7 +1906,7 @@ The `Statement` namespace of assertions. It groups the `Assert` arm. The namespa
 
 ### `packages/types/src/vocabulary/features/assertions/statement.ts::Statement::Assert`
 
-The `statement.assert` node, claimed by the `p` claim tag. Its `expressions` slot lists the conditions asserted, each an expression, identifier, literal or pattern.
+The `statement.assert` node, claimed by the `p` claim tag. It holds the `condition` asserted and an optional `message`, as python's `assert x > 0, "m"` and its ast's `Assert(test, msg)` do; each is an expression, identifier, literal or pattern.
 
 ### `packages/types/src/vocabulary/features/async-await/async-blocks/statement.ts::Statement`
 
@@ -2348,14 +2336,6 @@ The loop's slot under valued blocks: an optional `trailingExpression`, the expre
 
 The `if`'s slot under valued blocks: an optional `trailingExpression`, the expression its statements end with that is no statement of its own, read through the `if`'s block (rust's `if c { g(); 1 }`). The `if`'s other contents are its `statements`. Rust only.
 
-### `packages/types/src/vocabulary/features/valued-blocks/clause.ts::Clause::Else`
-
-The `else`'s slot under valued blocks: an optional `trailingExpression`, the expression its statements end with that is no statement of its own, read through the `else`'s block (rust's `else { h(); 2 }`). An `else` whose body is a bare `if` holds that `if` as its one statement and no `trailingExpression`. Rust only.
-
-### `packages/types/src/vocabulary/features/valued-blocks/clause.ts::Clause`
-
-The clauses valued blocks add slots to: `Clause.Else`, whose block may end with a value.
-
 ### `packages/types/src/vocabulary/features/valued-blocks/declaration.ts::Declaration::Function`
 
 The function's slot under valued blocks: an optional `trailingExpression`, the expression its statements end with that is no statement of its own, read through the function's block (rust's `fn f() { g(); 1 }`). The function's other contents are its `statements`. Rust only.
@@ -2411,10 +2391,6 @@ The lambda's slot under valued blocks: an optional `trailingExpression`, the exp
 ### `packages/types/src/vocabulary/features/valued-blocks/expression.ts::Expression`
 
 The expressions valued blocks add slots to: `Expression.Lambda`, whose block may end with a value.
-
-### `packages/types/src/vocabulary/features/struct-patterns/structs/tuple-structs/pattern.ts::Pattern::Struct::Tuple`
-
-The parenthesized form of a struct pattern, gated by tuple structs: rust's `S(a)`, read apart from the braced `S { a }` that stays `pattern.struct`. It holds the `type` and `fields` of `Pattern.Struct`, and `is.pattern.struct` holds for it. Keeping the two forms on two paths is what lets `S {}` and `S()`, and `S { .. }` and `S(..)`, which mean different things, each rebuild as themselves. Python's `class_pattern` stays `pattern.struct`, since its positional and keyword fields share one form. Rust only.
 
 ### `packages/types/src/vocabulary/features/rust-expressions/clause.ts::Clause::Case::Match`
 
@@ -3031,3 +3007,35 @@ The constant-declarator-lists feature: one constant declaration that introduces 
 ### `packages/types/src/vocabulary/features/declarator-lists/constant-declarator-lists/declaration.ts::Declaration`
 
 The constant-declarator-lists declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/javascript-statements/index.ts::JavaScriptStatements`
+
+The statements JavaScript alone holds among the vocabulary's languages: the `for…in` loop that enumerates an object's keys, `statement.loop.for_each.enumerate`. `JavaScriptFeatures` composes it, so typescript has it.
+
+### `packages/types/src/vocabulary/features/javascript-statements/statement.ts::Statement::Loop::ForEach::Enumerate`
+
+`for (k in o)`: the for-each loop over an object's enumerable keys, ECMA-262's enumerate iteration kind. A refinement of `statement.loop.for_each` with no slot of its own: it holds the loop's `target` and `iterable`, and `for…of` stays `statement.loop.for_each`. Typescript's claim picks it by the loop's `in` operator.
+
+### `packages/types/src/vocabulary/features/multiway-branch/clause.ts::Clause::Case::Label::Default`
+
+The `default` label of a switch case. `default:` is a `clause.case.switch` like `case 1:`, its `labels` holding this label, so one case shape serves both; the other labels a case holds are the expressions, types or patterns themselves, unwrapped. It holds no slot. Typescript reads it from the `default` token its layer aliases to `default_case_label` in `switch_default`'s `labels` field.
+
+### `packages/types/src/vocabulary/features/resource-management/resource-statements/element.ts::Element::Resource`
+
+One resource of a `statement.resource`, held in its `resources` list: python's `open(f) as fh` in `with open(f) as fh, g():`. `value` is the expression whose context the statement enters, and `target`, when present, what `as` binds it to.
+
+### `packages/types/src/vocabulary/features/struct-patterns/pattern.ts::Pattern::Expression::Call::Construct`
+
+A pattern that matches a value a constructor built and destructures it: rust's `S { a: p }` and `S(a, b)`, java's record pattern. `type` names the constructor, the positional subpatterns are `arguments` and the named ones `fields` (each a `pattern.struct.field`). Rust's braced and parenthesized forms are two kinds of this one path: the build takes the braced form for `fields` and the parenthesized one for `arguments`, so `m::S {}` (`fields: []`) and `m::S()` (`arguments: []`) each rebuild as themselves.
+
+### `packages/types/src/vocabulary/features/switch-patterns/index.ts::SwitchPatterns`
+
+Switch patterns: a switch case labelled by a pattern the value matches, with an optional guard. Its labels are the patterns themselves, held in `clause.case.switch`'s `labels`; the feature adds the case's `guard`, as javac's `CaseTree.getGuard()` holds it on the case.
+
+### `packages/types/src/vocabulary/features/switch-patterns/clause.ts::Clause`
+
+The clauses switch patterns add members to: `Clause.Case.Switch`, whose case gains an optional `guard`, the expression a matched pattern must also satisfy.
+
+### `packages/types/src/vocabulary/features/java-statements/clause.ts::Clause`
+
+The clauses Java's statements add: `Clause.Case.Switch.Rule`, the arrow form `case 1 -> f();` of a switch case, a refinement of `clause.case.switch` whose expression body is its `body`.

@@ -67,8 +67,8 @@ export function rebuildKeywordOpenersRustLoose() {
 						}))))],
 					}),
 				}), rs.build.forExpression({
-					left: rs.build.tuplePattern("i", "v"),
-					right: rs.build.parenthesizedExpression(rs.build.rangeExpressionBounded({
+					target: rs.build.tuplePattern("i", "v"),
+					iterable: rs.build.parenthesizedExpression(rs.build.rangeExpressionBounded({
 						start: rs.build.integerLiteralDecimal({
 							content: "0",
 						}),

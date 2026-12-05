@@ -462,8 +462,8 @@ export const records = {
 		words: 16,
 		builtWords: 6,
 		label: { word: 2, width: 3, forms: 1, built: 2 },
-		left: { word: 5, width: 4, forms: 3, built: 3 },
-		right: { word: 9, width: 4, forms: 3, built: 4 },
+		target: { word: 5, width: 4, forms: 3, built: 3 },
+		iterable: { word: 9, width: 4, forms: 3, built: 4 },
 		body: { word: 13, width: 3, forms: 1, built: 5 }
 	},
 	ConstBlockNode: { words: 5, builtWords: 3, body: { word: 2, width: 3, forms: 1, built: 2 } },
@@ -522,7 +522,7 @@ export const records = {
 		words: 8,
 		builtWords: 4,
 		type_: { word: 2, width: 3, forms: 1, built: 2 },
-		fields: { word: 5, width: 3, forms: 1, built: 3 }
+		arguments: { word: 5, width: 3, forms: 1, built: 3 }
 	},
 	StructPatternNode: {
 		words: 8,

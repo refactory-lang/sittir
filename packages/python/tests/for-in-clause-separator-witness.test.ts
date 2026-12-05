@@ -7,7 +7,7 @@ const py = await createEngine(python);
 const SOURCE = '[a for a in lambda: True, lambda: False if a()]\n';
 
 type Node = { readonly $type: number };
-type ForInClause = Node & { rights(): readonly Node[] };
+type ForInClause = Node & { iterables(): readonly Node[] };
 type Comprehension = Node & { clauses(): readonly Node[] };
 type Module = Node & {
 	statements(): readonly { statements(): { items(): readonly { content(): Comprehension }[] } }[];
@@ -19,7 +19,7 @@ describe('for_in_clause right side — a bare-tuple iterable', () => {
 	const clause = comprehension.clauses()[0] as ForInClause;
 
 	it('holds the two lambdas alone: the field-tagged `,` is punctuation', () => {
-		expect(clause.rights().map((right) => right.$type)).toEqual([py.kinds.LambdaWithinForInClause, py.kinds.LambdaWithinForInClause]);
+		expect(clause.iterables().map((iterable) => iterable.$type)).toEqual([py.kinds.LambdaWithinForInClause, py.kinds.LambdaWithinForInClause]);
 	});
 
 	it('renders back to its source', () => {

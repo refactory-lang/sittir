@@ -56,16 +56,32 @@
 (if_statement consequence: (suite_block (block statements: (_) @statements)))
 (if_statement consequence: (suite_inline elements: (_) @statements))
 (if_statement consequence: (_) @dropped)
-(for_statement) @statement.loop.for_each
+(if_statement alternative: (elif_clause) @alternative)
+(if_statement alternative: (else_clause body: (suite_block (block statements: (_) @alternative))))
+(if_statement alternative: (else_clause body: (suite_inline elements: (_) @alternative)))
+(if_statement alternative: (else_clause body: (_) @dropped))
+(for_statement left: (_) @target right: (_) @iterable) @statement.loop.for_each
 (for_statement body: (suite_block (block statements: (_) @statements)))
 (for_statement body: (suite_inline elements: (_) @statements))
 (for_statement body: (_) @dropped)
+(for_statement alternative: (else_clause body: (suite_block (block statements: (_) @alternative))))
+(for_statement alternative: (else_clause body: (suite_inline elements: (_) @alternative)))
+(for_statement alternative: (else_clause body: (_) @dropped))
 (while_statement) @statement.loop.while
 (while_statement body: (suite_block (block statements: (_) @statements)))
 (while_statement body: (suite_inline elements: (_) @statements))
 (while_statement body: (_) @dropped)
+(while_statement alternative: (else_clause body: (suite_block (block statements: (_) @alternative))))
+(while_statement alternative: (else_clause body: (suite_inline elements: (_) @alternative)))
+(while_statement alternative: (else_clause body: (_) @dropped))
 (return_statement (_)? @expression) @statement.return
-(try_statement (except_clause)* @handlers (else_clause)? @alternative (finally_clause)? @finalizer) @statement.try
+(try_statement (except_clause)* @handlers) @statement.try
+(try_statement (else_clause body: (suite_block (block statements: (_) @alternative))))
+(try_statement (else_clause body: (suite_inline elements: (_) @alternative)))
+(try_statement (else_clause body: (_) @dropped))
+(try_statement (finally_clause body: (suite_block (block statements: (_) @finalizer))))
+(try_statement (finally_clause body: (suite_inline elements: (_) @finalizer)))
+(try_statement (finally_clause body: (_) @dropped))
 (try_statement body: (suite_block (block statements: (_) @statements)))
 (try_statement body: (suite_inline elements: (_) @statements))
 (try_statement body: (_) @dropped)
@@ -106,14 +122,14 @@
 (exec_statement) @statement.exec
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
-(elif_clause) @clause.elif
+(elif_clause) @statement.if
 (elif_clause consequence: (suite_block (block statements: (_) @statements)))
 (elif_clause consequence: (suite_inline elements: (_) @statements))
 (elif_clause consequence: (_) @dropped)
-(else_clause) @clause.else
-(else_clause body: (suite_block (block statements: (_) @statements)))
-(else_clause body: (suite_inline elements: (_) @statements))
-(else_clause body: (_) @dropped)
+(elif_clause alternative: (elif_clause) @alternative)
+(elif_clause alternative: (else_clause body: (suite_block (block statements: (_) @alternative))))
+(elif_clause alternative: (else_clause body: (suite_inline elements: (_) @alternative)))
+(elif_clause alternative: (else_clause body: (_) @dropped))
 (except_clause) @clause.except
 (except_clause (except_clause_exception (except_clause_exception_as value: (_) @type)))
 (except_clause (except_clause_exception (except_clause_exception_as alias: (_) @name)))
@@ -121,20 +137,16 @@
 (except_clause body: (suite_block (block statements: (_) @statements)))
 (except_clause body: (suite_inline elements: (_) @statements))
 (except_clause body: (_) @dropped)
-(finally_clause) @clause.finally
-(finally_clause body: (suite_block (block statements: (_) @statements)))
-(finally_clause body: (suite_inline elements: (_) @statements))
-(finally_clause body: (_) @dropped)
 (case_clause) @clause.case.match
 (case_clause guard: (if_clause condition: _ @guard))
 (case_clause body: (suite_block (block statements: (_) @statements)))
 (case_clause body: (suite_inline elements: (_) @statements))
 (case_clause body: (_) @dropped)
-(with_clause with_items: (_)? @items) @clause.resource
-(with_item) @clause.resource.item
+(with_statement with_clause: (_) @resources)
+(with_item) @element.resource
 (with_item value: (as_pattern expression: (_) @value))
-(with_item value: (as_pattern alias: (_) @name))
-(for_in_clause) @clause.comprehension.for
+(with_item value: (as_pattern alias: (_) @target))
+(for_in_clause left: (_) @target right: (_) @iterables) @clause.comprehension.for
 (if_clause) @clause.comprehension.if
 (relative_import) @clause.import.relative
 (relative_import level: (import_prefix "." @level))

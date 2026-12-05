@@ -13265,28 +13265,31 @@ function withLoopExpression(node: object, setter: string, args: readonly unknown
 
 export function buildForExpression<
 	LabelSlot extends T.ForExpression.Config['label'],
-	LeftSlot extends T.ForExpression.Config['left'],
-	RightSlot extends T.ForExpression.Config['right'],
+	TargetSlot extends T.ForExpression.Config['target'],
+	IterableSlot extends T.ForExpression.Config['iterable'],
 	BodySlot extends T.ForExpression.Config['body']
 >(
-	config: RefusingConfig<T.ForExpression.Config, { label: LabelSlot; left: LeftSlot; right: RightSlot; body: BodySlot }>
+	config: RefusingConfig<
+		T.ForExpression.Config,
+		{ label: LabelSlot; target: TargetSlot; iterable: IterableSlot; body: BodySlot }
+	>
 ): T.ForExpression.Bound;
 export function buildForExpression(config: T.ForExpression.Config): T.ForExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.ForExpression, [config]);
 	const _label = config.label;
-	const _left = kindIdStorage<NonNullable<T.ForExpression['_left']>>(config.left);
-	const _right = kindIdStorage<NonNullable<T.ForExpression['_right']>>(config.right);
+	const _target = kindIdStorage<NonNullable<T.ForExpression['_target']>>(config.target);
+	const _iterable = kindIdStorage<NonNullable<T.ForExpression['_iterable']>>(config.iterable);
 	const _body = orDefault(config.body, () => buildBlock());
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_expression', { label: _label, left: _left, right: _right, body: _body });
+		admitChildren(handle, 'for_expression', { label: _label, target: _target, iterable: _iterable, body: _body });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForExpression as const, { _label, _left, _right, _body });
+	handle?.verifyStored?.(TSKindId.ForExpression as const, { _label, _target, _iterable, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ForExpression as const);
 		storeCell(arena, record, 2, 2, _label);
-		storeCell(arena, record, 3, 5, _left);
-		storeCell(arena, record, 4, 9, _right);
+		storeCell(arena, record, 3, 5, _target);
+		storeCell(arena, record, 4, 9, _iterable);
 		storeCell(arena, record, 5, 13, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ForExpression.Bound;
@@ -13296,19 +13299,19 @@ export function buildForExpression(config: T.ForExpression.Config): T.ForExpress
 function buildForExpression$patch(source: object, config: T.ForExpression.Config): T.ForExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.ForExpression, [config]);
 	const _label = config.label;
-	const _left = kindIdStorage<NonNullable<T.ForExpression['_left']>>(config.left);
-	const _right = kindIdStorage<NonNullable<T.ForExpression['_right']>>(config.right);
+	const _target = kindIdStorage<NonNullable<T.ForExpression['_target']>>(config.target);
+	const _iterable = kindIdStorage<NonNullable<T.ForExpression['_iterable']>>(config.iterable);
 	const _body = orDefault(config.body, () => buildBlock());
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_expression', { label: _label, left: _left, right: _right, body: _body });
+		admitChildren(handle, 'for_expression', { label: _label, target: _target, iterable: _iterable, body: _body });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForExpression as const, { _label, _left, _right, _body });
+	handle?.verifyStored?.(TSKindId.ForExpression as const, { _label, _target, _iterable, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 4, 9, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 5, carriedSlot(source, 'target', _target));
+		patchCell(arena, record, 4, 9, carriedSlot(source, 'iterable', _iterable));
 		patchCell(arena, record, 5, 13, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ForExpression.Bound;
@@ -13318,16 +13321,16 @@ function buildForExpression$set(
 	source: object,
 	...[slot, input]:
 		| ['label', Partial<T.ForExpression.Config>]
-		| ['left', Partial<T.ForExpression.Config>]
-		| ['right', Partial<T.ForExpression.Config>]
+		| ['target', Partial<T.ForExpression.Config>]
+		| ['iterable', Partial<T.ForExpression.Config>]
 		| ['body', Partial<T.ForExpression.Config>]
 ): T.ForExpression.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'label':
-			case 'left':
-			case 'right':
+			case 'target':
+			case 'iterable':
 			case 'body':
 				return buildForExpression$patch(source, { ...(inputs.config as T.ForExpression.Config), ...input });
 		}
@@ -13345,28 +13348,28 @@ function buildForExpression$set(
 				_label
 			) as unknown as T.ForExpression.Bound;
 		}
-		case 'left': {
+		case 'target': {
 			const config = input;
-			const _left = kindIdStorage<NonNullable<T.ForExpression['_left']>>(config.left);
+			const _target = kindIdStorage<NonNullable<T.ForExpression['_target']>>(config.target);
 			return setSlot(
 				source,
 				TSKindId.ForExpression as const,
 				'for_expression',
 				1,
-				'left',
-				_left
+				'target',
+				_target
 			) as unknown as T.ForExpression.Bound;
 		}
-		case 'right': {
+		case 'iterable': {
 			const config = input;
-			const _right = kindIdStorage<NonNullable<T.ForExpression['_right']>>(config.right);
+			const _iterable = kindIdStorage<NonNullable<T.ForExpression['_iterable']>>(config.iterable);
 			return setSlot(
 				source,
 				TSKindId.ForExpression as const,
 				'for_expression',
 				2,
-				'right',
-				_right
+				'iterable',
+				_iterable
 			) as unknown as T.ForExpression.Bound;
 		}
 		case 'body': {
@@ -13390,13 +13393,13 @@ function withForExpression(node: object, setter: string, args: readonly unknown[
 			return applySetter(args, (value?: Admit<T.Label>) =>
 				rebuilt(node, handle, () => buildForExpression$set(node, 'label', { label: value }))
 			);
-		case 'left':
-			return applySetter(args, (value: Admit<NonNullable<T.ForExpression.Config>['left']>) =>
-				rebuilt(node, handle, () => buildForExpression$set(node, 'left', { left: value }))
+		case 'target':
+			return applySetter(args, (value: Admit<NonNullable<T.ForExpression.Config>['target']>) =>
+				rebuilt(node, handle, () => buildForExpression$set(node, 'target', { target: value }))
 			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ForExpression.Config>['right']>) =>
-				rebuilt(node, handle, () => buildForExpression$set(node, 'right', { right: value }))
+		case 'iterable':
+			return applySetter(args, (value: Admit<NonNullable<T.ForExpression.Config>['iterable']>) =>
+				rebuilt(node, handle, () => buildForExpression$set(node, 'iterable', { iterable: value }))
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<T.Block>) =>
@@ -14776,27 +14779,27 @@ function withSlicePattern(node: object, setter: string, args: readonly unknown[]
 
 export function buildTupleStructPattern<
 	TypeSlot extends T.TupleStructPattern.Config['type'],
-	FieldsSlot extends T.TupleStructPattern.Config['fields']
+	ArgumentsSlot extends T.TupleStructPattern.Config['arguments']
 >(
-	config: RefusingConfig<T.TupleStructPattern.Config, { type: TypeSlot; fields: FieldsSlot }>
+	config: RefusingConfig<T.TupleStructPattern.Config, { type: TypeSlot; arguments: ArgumentsSlot }>
 ): T.TupleStructPattern.Bound;
 export function buildTupleStructPattern(config: T.TupleStructPattern.Config): T.TupleStructPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleStructPattern, [config]);
 	const _type = config.type;
-	const _fields = wrapHoisted(
-		config.fields,
+	const _arguments = wrapHoisted(
+		config.arguments,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildPatterns as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.Patterns
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'tuple_struct_pattern', { type: _type, fields: _fields });
+	if (handle !== undefined) admitChildren(handle, 'tuple_struct_pattern', { type: _type, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TupleStructPattern as const, { _type, _fields });
+	handle?.verifyStored?.(TSKindId.TupleStructPattern as const, { _type, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleStructPattern as const);
 		storeCell(arena, record, 2, 2, _type);
-		storeCell(arena, record, 3, 5, _fields);
+		storeCell(arena, record, 3, 5, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.TupleStructPattern.Bound;
 	});
@@ -14808,33 +14811,33 @@ function buildTupleStructPattern$patch(
 ): T.TupleStructPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleStructPattern, [config]);
 	const _type = config.type;
-	const _fields = wrapHoisted(
-		config.fields,
+	const _arguments = wrapHoisted(
+		config.arguments,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildPatterns as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.Patterns
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'tuple_struct_pattern', { type: _type, fields: _fields });
+	if (handle !== undefined) admitChildren(handle, 'tuple_struct_pattern', { type: _type, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TupleStructPattern as const, { _type, _fields });
+	handle?.verifyStored?.(TSKindId.TupleStructPattern as const, { _type, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TupleStructPattern as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'fields', _fields));
+		patchCell(arena, record, 3, 5, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.TupleStructPattern.Bound;
 	});
 }
 function buildTupleStructPattern$set(
 	source: object,
-	...[slot, input]: ['type', Partial<T.TupleStructPattern.Config>] | ['fields', Partial<T.TupleStructPattern.Config>]
+	...[slot, input]: ['type', Partial<T.TupleStructPattern.Config>] | ['arguments', Partial<T.TupleStructPattern.Config>]
 ): T.TupleStructPattern.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'type':
-			case 'fields':
+			case 'arguments':
 				return buildTupleStructPattern$patch(source, { ...(inputs.config as T.TupleStructPattern.Config), ...input });
 		}
 	}
@@ -14851,10 +14854,10 @@ function buildTupleStructPattern$set(
 				_type
 			) as unknown as T.TupleStructPattern.Bound;
 		}
-		case 'fields': {
+		case 'arguments': {
 			const config = input;
-			const _fields = wrapHoisted(
-				config.fields,
+			const _arguments = wrapHoisted(
+				config.arguments,
 				(v: readonly never[]) =>
 					v.length === 0 ? undefined : (buildPatterns as unknown as (...items: never[]) => never)(...(v as never[])),
 				TSKindId.Patterns
@@ -14864,8 +14867,8 @@ function buildTupleStructPattern$set(
 				TSKindId.TupleStructPattern as const,
 				'tuple_struct_pattern',
 				1,
-				'fields',
-				_fields
+				'arguments',
+				_arguments
 			) as unknown as T.TupleStructPattern.Bound;
 		}
 	}
@@ -14877,11 +14880,11 @@ function withTupleStructPattern(node: object, setter: string, args: readonly unk
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>) =>
 				rebuilt(node, handle, () => buildTupleStructPattern$set(node, 'type', { type: value }))
 			);
-		case 'fields':
+		case 'arguments':
 			return hoistedWith(
 				node,
-				'fields',
-				'_fields',
+				'arguments',
+				'_arguments',
 				'items',
 				true,
 				undefined,
@@ -14893,8 +14896,8 @@ function withTupleStructPattern(node: object, setter: string, args: readonly unk
 							listSlotWith(
 								args,
 								{ kind: TSKindId.Patterns as const, optional: true, make: buildPatterns },
-								(value?: Admit<NonNullable<T.TupleStructPattern.Config>['fields']>) =>
-									buildTupleStructPattern$set(node, 'fields', { fields: value })
+								(value?: Admit<NonNullable<T.TupleStructPattern.Config>['arguments']>) =>
+									buildTupleStructPattern$set(node, 'arguments', { arguments: value })
 							)
 						)
 					),
@@ -32030,8 +32033,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		299: [
 			[2, 2, 3, 1, 0, '_label'],
-			[5, 3, 4, 3, 0, '_left'],
-			[9, 4, 4, 3, 0, '_right'],
+			[5, 3, 4, 3, 0, '_target'],
+			[9, 4, 4, 3, 0, '_iterable'],
 			[13, 5, 3, 1, 0, '_body']
 		],
 		300: [[2, 2, 3, 1, 0, '_body']],
@@ -32074,7 +32077,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		317: [[2, 2, 3, 1, 0, '_elements']],
 		318: [
 			[2, 2, 3, 1, 0, '_type'],
-			[5, 3, 3, 1, 0, '_fields']
+			[5, 3, 3, 1, 0, '_arguments']
 		],
 		319: [
 			[2, 2, 3, 1, 0, '_type'],

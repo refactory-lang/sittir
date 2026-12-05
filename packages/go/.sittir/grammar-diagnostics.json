@@ -696,14 +696,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.case.default.statementList: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "clause.case.switch.statementList: routed, but its interface does not declare it"
   },
   {
@@ -713,6 +705,14 @@
     "severity": "warning",
     "canProceed": true,
     "message": "clause.case.switch.types: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "clause.case.switch.value: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -2270,7 +2270,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.case.default: statementList has no exact set"
+    "message": "clause.case.switch: statementList has no exact set"
   },
   {
     "scope": "grammar",

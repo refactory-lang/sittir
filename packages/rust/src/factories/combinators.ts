@@ -440,7 +440,7 @@ export const lastMatchArm$flatten$match =
 		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, match: _c(child)(inner) } : rest, options);
 	};
 
-export const tupleStructPattern$fields = <
+export const tupleStructPattern$arguments = <
 	PF extends (config: never) => unknown,
 	CF extends (...args: never[]) => unknown
 >(
@@ -449,9 +449,9 @@ export const tupleStructPattern$fields = <
 ) => {
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-		const seat = _o(config)['fields'];
+		const seat = _o(config)['arguments'];
 		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
-		return _fwd<ReturnType<PF>>(parent, { ..._o(config), fields: _c(child)(...seat) }, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), arguments: _c(child)(...seat) }, options);
 	};
 };
 

@@ -674,9 +674,19 @@
     "type": "assert_statement",
     "named": true,
     "fields": {
-      "expression": {
-        "multiple": true,
+      "condition": {
+        "multiple": false,
         "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "message": {
+        "multiple": false,
+        "required": false,
         "types": [
           {
             "type": "expression",
@@ -1391,7 +1401,7 @@
     "type": "class_pattern",
     "named": true,
     "fields": {
-      "fields": {
+      "arguments": {
         "multiple": false,
         "required": false,
         "types": [
@@ -1401,7 +1411,7 @@
           }
         ]
       },
-      "type": {
+      "name": {
         "multiple": false,
         "required": true,
         "types": [
@@ -2024,6 +2034,20 @@
     "type": "elif_clause",
     "named": true,
     "fields": {
+      "alternative": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "elif_clause",
+            "named": true
+          },
+          {
+            "type": "else_clause",
+            "named": true
+          }
+        ]
+      },
       "condition": {
         "multiple": false,
         "required": true,
@@ -2314,21 +2338,7 @@
           }
         ]
       },
-      "left": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "bare_tuple_pattern",
-            "named": true
-          },
-          {
-            "type": "pattern",
-            "named": true
-          }
-        ]
-      },
-      "right": {
+      "iterables": {
         "multiple": true,
         "required": true,
         "types": [
@@ -2338,6 +2348,20 @@
           },
           {
             "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "bare_tuple_pattern",
+            "named": true
+          },
+          {
+            "type": "pattern",
             "named": true
           }
         ]
@@ -2396,21 +2420,7 @@
           }
         ]
       },
-      "left": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "bare_tuple_pattern",
-            "named": true
-          },
-          {
-            "type": "pattern",
-            "named": true
-          }
-        ]
-      },
-      "right": {
+      "iterable": {
         "multiple": false,
         "required": true,
         "types": [
@@ -2420,6 +2430,20 @@
           },
           {
             "type": "expression_list",
+            "named": true
+          }
+        ]
+      },
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "bare_tuple_pattern",
+            "named": true
+          },
+          {
+            "type": "pattern",
             "named": true
           }
         ]
@@ -2686,7 +2710,7 @@
     "named": true,
     "fields": {
       "alternative": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
@@ -4345,16 +4369,6 @@
     "type": "try_statement",
     "named": true,
     "fields": {
-      "alternative": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "else_clause",
-            "named": true
-          }
-        ]
-      },
       "body": {
         "multiple": false,
         "required": true,
@@ -4373,7 +4387,17 @@
           }
         ]
       },
-      "finalizer": {
+      "else_clause": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "else_clause",
+            "named": true
+          }
+        ]
+      },
+      "finally_clause": {
         "multiple": false,
         "required": false,
         "types": [
@@ -5005,7 +5029,7 @@
     "type": "with_clause_bare",
     "named": true,
     "fields": {
-      "items": {
+      "item": {
         "multiple": true,
         "required": true,
         "types": [
@@ -5021,7 +5045,7 @@
     "type": "with_clause_paren",
     "named": true,
     "fields": {
-      "items": {
+      "with_items": {
         "multiple": false,
         "required": true,
         "types": [
@@ -5097,7 +5121,7 @@
           }
         ]
       },
-      "with_clause": {
+      "resources": {
         "multiple": false,
         "required": true,
         "types": [

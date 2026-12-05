@@ -108,10 +108,9 @@ export interface SubBuilderRowKind {
 	'exportStatement.namespaceExport': TSKindId.ExportStatementNamespaceExport;
 	'exportStatementDefault.declaration': TSKindId.ExportStatementDefaultDeclaration;
 	'exportStatementDefault.from': TSKindId.ExportStatementDefaultFrom;
-	'forHeader.letConstKind': TSKindId.ForHeaderLetConstKind;
-	'forHeader.lhs': TSKindId.ForHeaderLhs;
-	'forHeader.usingKind': TSKindId.ForHeaderUsingKind;
-	'forHeader.varKind': TSKindId.ForHeaderVarKind;
+	'forDeclaration.letConstKind': TSKindId.ForDeclarationLetConstKind;
+	'forDeclaration.usingKind': TSKindId.ForDeclarationUsingKind;
+	'forDeclaration.varKind': TSKindId.ForDeclarationVarKind;
 	'forInitializer.letConstKind': TSKindId.ForInitializerLetConstKind;
 	'forInitializer.usingKind': TSKindId.ForInitializerUsingKind;
 	'forInitializer.varKind': TSKindId.ForInitializerVarKind;

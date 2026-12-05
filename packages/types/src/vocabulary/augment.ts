@@ -82,7 +82,6 @@ import type * as fieldSignatures from './features/interfaces/field-signatures/in
 import type * as fieldsAndModifiers from './features/fields-and-modifiers/index.ts';
 import type * as finalClasses from './features/methods/classes/final-classes/index.ts';
 import type * as forEachTargets from './features/for-each-targets/index.ts';
-import type * as forInHeaders from './features/for-in-headers/index.ts';
 import type * as foreignFunctionInterface from './features/foreign-function-interface/index.ts';
 import type * as formatStrings from './features/string-interpolation/format-strings/index.ts';
 import type * as fromImports from './features/modules/from-imports/index.ts';
@@ -123,6 +122,7 @@ import type * as javascriptClasses from './features/methods/classes/javascript-c
 import type * as javascriptExpressions from './features/javascript-expressions/index.ts';
 import type * as javascriptModules from './features/modules/javascript-modules/index.ts';
 import type * as javascriptOperators from './features/javascript-operators/index.ts';
+import type * as javascriptStatements from './features/javascript-statements/index.ts';
 import type * as keyValuePairs from './features/key-value-pairs/index.ts';
 import type * as labeledControlFlow from './features/labeled-control-flow/index.ts';
 import type * as labeledStatements from './features/labeled-control-flow/labeled-statements/index.ts';
@@ -195,6 +195,7 @@ import type * as structLiterals from './features/struct-patterns/structs/struct-
 import type * as structPatterns from './features/struct-patterns/index.ts';
 import type * as structs from './features/struct-patterns/structs/index.ts';
 import type * as structuralConformance from './features/type-annotations/structural-conformance/index.ts';
+import type * as switchPatterns from './features/switch-patterns/index.ts';
 import type * as syntacticMetaprogramming from './features/syntactic-metaprogramming/index.ts';
 import type * as systemsTypes from './features/type-annotations/systems-types/index.ts';
 import type * as taggedTemplates from './features/string-interpolation/tagged-templates/index.ts';
@@ -287,10 +288,13 @@ declare module './clause.ts' {
 				| V.Clause.Bounds.Use<G>;
 		}
 		namespace Case {
-			interface Default<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.case.default'> = 'clause.case.default'
-			> extends multiwayBranch.Clause.Case.Default<G, K> {}
+			namespace Label {
+				interface Default<
+					G extends GrammarMap,
+					K extends gate.Under<'clause.case.label.default'> = 'clause.case.label.default'
+				> extends multiwayBranch.Clause.Case.Label.Default<G, K> {}
+				type Any<G extends GrammarMap> = V.Clause.Case.Label.Default<G>;
+			}
 			interface Match<
 				G extends GrammarMap,
 				K extends gate.Under<'clause.case.match'> = 'clause.case.match'
@@ -310,13 +314,23 @@ declare module './clause.ts' {
 			interface Switch<
 				G extends GrammarMap,
 				K extends gate.Under<'clause.case.switch'> = 'clause.case.switch'
-			> extends multiwayBranch.Clause.Case.Switch<G, K> {}
+			> extends multiwayBranch.Clause.Case.Switch<G, K> {
+				readonly guard?: gate.In<G, features.SwitchPatterns, switchPatterns.Clause.Case.Switch<G, K>['guard']>;
+			}
+			namespace Switch {
+				interface Rule<
+					G extends GrammarMap,
+					K extends gate.Under<'clause.case.switch.rule'> = 'clause.case.switch.rule'
+				> extends javaStatements.Clause.Case.Switch.Rule<G, K> {}
+				type Any<G extends GrammarMap> = V.Clause.Case.Switch<G> | V.Clause.Case.Switch.Rule<G>;
+			}
 			type Any<G extends GrammarMap> =
 				| V.Clause.Case<G>
-				| V.Clause.Case.Default<G>
+				| V.Clause.Case.Label.Default<G>
 				| V.Clause.Case.Match<G>
 				| V.Clause.Case.Select<G>
-				| V.Clause.Case.Switch<G>;
+				| V.Clause.Case.Switch<G>
+				| V.Clause.Case.Switch.Rule<G>;
 		}
 		interface Catch<G extends GrammarMap, K extends gate.Under<'clause.catch'> = 'clause.catch'> extends exceptions
 			.Clause.Catch<G, K> {}
@@ -344,17 +358,6 @@ declare module './clause.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'clause.default'> = 'clause.default'
 		> extends genericExpressions.Clause.Default<G, K> {}
-		interface Else<G extends GrammarMap, K extends gate.Under<'clause.else'> = 'clause.else'> {
-			readonly trailingExpression?: gate.In<
-				G,
-				features.ValuedBlocks,
-				valuedBlocks.Clause.Else<G, K>['trailingExpression']
-			>;
-		}
-		interface ElseIf<
-			G extends GrammarMap,
-			K extends gate.Under<'clause.else_if'> = 'clause.else_if'
-		> extends pythonStatements.Clause.ElseIf<G, K> {}
 		interface Export<
 			G extends GrammarMap,
 			K extends gate.Under<'clause.export'> = 'clause.export'
@@ -398,10 +401,6 @@ declare module './clause.ts' {
 			> extends interfaceExtends.Clause.Extends.Type<G, K> {}
 			type Any<G extends GrammarMap> = V.Clause.Extends<G> | V.Clause.Extends.Type<G>;
 		}
-		interface Finally<
-			G extends GrammarMap,
-			K extends gate.Under<'clause.finally'> = 'clause.finally'
-		> extends exceptions.Clause.Finally<G, K> {}
 		interface Implements<
 			G extends GrammarMap,
 			K extends gate.Under<'clause.implements'> = 'clause.implements'
@@ -532,17 +531,6 @@ declare module './clause.ts' {
 				| V.Clause.Module.Requires<G>
 				| V.Clause.Module.Uses<G>;
 		}
-		interface Resource<
-			G extends GrammarMap,
-			K extends gate.Under<'clause.resource'> = 'clause.resource'
-		> extends resourceStatements.Clause.Resource<G, K> {}
-		namespace Resource {
-			interface Item<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.resource.item'> = 'clause.resource.item'
-			> extends resourceStatements.Clause.Resource.Item<G, K> {}
-			type Any<G extends GrammarMap> = V.Clause.Resource<G> | V.Clause.Resource.Item<G>;
-		}
 		interface Where<G extends GrammarMap, K extends gate.Under<'clause.where'> = 'clause.where'> extends whereClauses
 			.Clause.Where<G, K> {}
 		namespace Where {
@@ -559,24 +547,22 @@ declare module './clause.ts' {
 			| V.Clause.Bounds.Removed<G>
 			| V.Clause.Bounds.Use<G>
 			| V.Clause.Case<G>
-			| V.Clause.Case.Default<G>
+			| V.Clause.Case.Label.Default<G>
 			| V.Clause.Case.Match<G>
 			| V.Clause.Case.Select<G>
 			| V.Clause.Case.Switch<G>
+			| V.Clause.Case.Switch.Rule<G>
 			| V.Clause.Catch<G>
 			| V.Clause.Comprehension<G>
 			| V.Clause.Comprehension.For<G>
 			| V.Clause.Comprehension.If<G>
 			| V.Clause.Default<G>
-			| V.Clause.Else<G>
-			| V.Clause.ElseIf<G>
 			| V.Clause.Export<G>
 			| V.Clause.Export.Namespace<G>
 			| V.Clause.Export.Specifier<G>
 			| V.Clause.Export.Specifier.Typeof<G>
 			| V.Clause.Extends<G>
 			| V.Clause.Extends.Type<G>
-			| V.Clause.Finally<G>
 			| V.Clause.Implements<G>
 			| V.Clause.Import<G>
 			| V.Clause.Import.Alias<G>
@@ -600,8 +586,6 @@ declare module './clause.ts' {
 			| V.Clause.Module.Provides<G>
 			| V.Clause.Module.Requires<G>
 			| V.Clause.Module.Uses<G>
-			| V.Clause.Resource<G>
-			| V.Clause.Resource.Item<G>
 			| V.Clause.Where<G>
 			| V.Clause.Where.Predicate<G>
 			| Text<G, 'clause.import.wildcard'>;
@@ -3391,6 +3375,10 @@ declare module './element.ts' {
 			.Element.Pair<G, K> {
 			readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Element.Pair<G, K>['computed']>;
 		}
+		interface Resource<
+			G extends GrammarMap,
+			K extends gate.Under<'element.resource'> = 'element.resource'
+		> extends resourceStatements.Element.Resource<G, K> {}
 		interface Spread<G extends GrammarMap, K extends gate.Under<'element.spread'> = 'element.spread'> extends spreads
 			.Element.Spread<G, K> {}
 		namespace Spread {
@@ -3497,6 +3485,7 @@ declare module './element.ts' {
 			| V.Element.Macro.TokenTree.Pattern.Bracket<G>
 			| V.Element.Macro.TokenTree.Pattern.Paren<G>
 			| V.Element.Pair<G>
+			| V.Element.Resource<G>
 			| V.Element.Spread<G>
 			| V.Element.Spread.Map<G>
 			| V.Element.Spread.Parenthesized<G>
@@ -4892,6 +4881,16 @@ declare module './pattern.ts' {
 			}
 			type Any<G extends GrammarMap> = V.Pattern.Declaration.Variable<G> | V.Pattern.Declaration.Variable.Constant<G>;
 		}
+		namespace Expression {
+			namespace Call {
+				interface Construct<
+					G extends GrammarMap,
+					K extends gate.Under<'pattern.expression.call.construct'> = 'pattern.expression.call.construct'
+				> extends structPatterns.Pattern.Expression.Call.Construct<G, K> {}
+				type Any<G extends GrammarMap> = V.Pattern.Expression.Call.Construct<G>;
+			}
+			type Any<G extends GrammarMap> = V.Pattern.Expression.Call.Construct<G>;
+		}
 		interface Generic<
 			G extends GrammarMap,
 			K extends gate.Under<'pattern.generic'> = 'pattern.generic'
@@ -4981,15 +4980,7 @@ declare module './pattern.ts' {
 				K extends gate.Under<'pattern.struct.field'> = 'pattern.struct.field'
 			> extends structPatterns.Pattern.Struct.Field<G, K> {}
 			type Rest<G extends GrammarMap> = tupleStructs.Pattern.Struct.Rest<G>;
-			interface Tuple<
-				G extends GrammarMap,
-				K extends gate.Under<'pattern.struct.tuple'> = 'pattern.struct.tuple'
-			> extends tupleStructs.Pattern.Struct.Tuple<G, K> {}
-			type Any<G extends GrammarMap> =
-				| V.Pattern.Struct<G>
-				| V.Pattern.Struct.Field<G>
-				| V.Pattern.Struct.Rest<G>
-				| V.Pattern.Struct.Tuple<G>;
+			type Any<G extends GrammarMap> = V.Pattern.Struct<G> | V.Pattern.Struct.Field<G> | V.Pattern.Struct.Rest<G>;
 		}
 		interface Tuple<G extends GrammarMap, K extends gate.Under<'pattern.tuple'> = 'pattern.tuple'> extends tuplePatterns
 			.Pattern.Tuple<G, K> {}
@@ -5011,6 +5002,7 @@ declare module './pattern.ts' {
 			| V.Pattern.Const<G>
 			| V.Pattern.Declaration.Variable<G>
 			| V.Pattern.Declaration.Variable.Constant<G>
+			| V.Pattern.Expression.Call.Construct<G>
 			| V.Pattern.Generic<G>
 			| V.Pattern.Identifier<G>
 			| V.Pattern.List<G>
@@ -5035,7 +5027,6 @@ declare module './pattern.ts' {
 			| V.Pattern.Struct<G>
 			| V.Pattern.Struct.Field<G>
 			| V.Pattern.Struct.Rest<G>
-			| V.Pattern.Struct.Tuple<G>
 			| V.Pattern.Subscript<G>
 			| V.Pattern.Tuple<G>
 			| V.Pattern.Tuple.Bare<G>
@@ -5146,11 +5137,6 @@ declare module './statement.ts' {
 		> extends gotoStatements.Statement.Goto<G, K> {}
 		interface If<G extends GrammarMap, K extends gate.Under<'statement.if'> = 'statement.if'> {
 			readonly alternative?: gate.In<G, features.IfAlternative, ifAlternative.Statement.If<G, K>['alternative']>;
-			readonly alternatives?: gate.In<
-				G,
-				features.PythonStatements,
-				pythonStatements.Statement.If<G, K>['alternatives']
-			>;
 			readonly initializer?: gate.In<
 				G,
 				features.SelectionInitializers,
@@ -5320,12 +5306,22 @@ declare module './statement.ts' {
 				>;
 				readonly async?: gate.In<G, features.AsyncIteration, asyncIteration.Statement.Loop.ForEach<G, K>['async']>;
 				readonly define?: gate.In<G, features.GoStatements, goStatements.Statement.Loop.ForEach<G, K>['define']>;
-				readonly header?: gate.In<G, features.ForInHeaders, forInHeaders.Statement.Loop.ForEach<G, K>['header']>;
+				readonly iterable?: gate.In<
+					G,
+					features.ForEachTargets,
+					forEachTargets.Statement.Loop.ForEach<G, K>['iterable']
+				>;
 				readonly key?: gate.In<G, features.GoStatements, goStatements.Statement.Loop.ForEach<G, K>['key']>;
 				readonly label?: gate.In<G, features.LoopLabels, loopLabels.Statement.Loop.ForEach<G, K>['label']>;
-				readonly left?: gate.In<G, features.ForEachTargets, forEachTargets.Statement.Loop.ForEach<G, K>['left']>;
-				readonly right?: gate.In<G, features.ForEachTargets, forEachTargets.Statement.Loop.ForEach<G, K>['right']>;
+				readonly target?: gate.In<G, features.ForEachTargets, forEachTargets.Statement.Loop.ForEach<G, K>['target']>;
 				readonly value?: gate.In<G, features.GoStatements, goStatements.Statement.Loop.ForEach<G, K>['value']>;
+			}
+			namespace ForEach {
+				interface Enumerate<
+					G extends GrammarMap,
+					K extends gate.Under<'statement.loop.for_each.enumerate'> = 'statement.loop.for_each.enumerate'
+				> extends javascriptStatements.Statement.Loop.ForEach.Enumerate<G, K> {}
+				type Any<G extends GrammarMap> = V.Statement.Loop.ForEach<G> | V.Statement.Loop.ForEach.Enumerate<G>;
 			}
 			interface While<G extends GrammarMap, K extends gate.Under<'statement.loop.while'> = 'statement.loop.while'> {
 				readonly alternative?: gate.In<
@@ -5340,6 +5336,7 @@ declare module './statement.ts' {
 				| V.Statement.Loop.Counted<G>
 				| V.Statement.Loop.DoWhile<G>
 				| V.Statement.Loop.ForEach<G>
+				| V.Statement.Loop.ForEach.Enumerate<G>
 				| V.Statement.Loop.While<G>;
 		}
 		interface Match<
@@ -5447,6 +5444,7 @@ declare module './statement.ts' {
 			| V.Statement.Loop.Counted<G>
 			| V.Statement.Loop.DoWhile<G>
 			| V.Statement.Loop.ForEach<G>
+			| V.Statement.Loop.ForEach.Enumerate<G>
 			| V.Statement.Loop.While<G>
 			| V.Statement.Match<G>
 			| V.Statement.Nonlocal<G>
@@ -5813,17 +5811,16 @@ declare module './map.ts' {
 		readonly 'clause.bounds.removed': gate.In<G, features.WhereClauses, V.Clause.Bounds.Removed<G>>;
 		readonly 'clause.bounds.use': gate.In<G, features.WhereClauses, V.Clause.Bounds.Use<G>>;
 		readonly 'clause.case': V.Clause.Case<G>;
-		readonly 'clause.case.default': gate.In<G, features.MultiwayBranch, V.Clause.Case.Default<G>>;
+		readonly 'clause.case.label.default': gate.In<G, features.MultiwayBranch, V.Clause.Case.Label.Default<G>>;
 		readonly 'clause.case.match': gate.In<G, features.MatchExpressions, V.Clause.Case.Match<G>>;
 		readonly 'clause.case.select': gate.In<G, features.GoStatements, V.Clause.Case.Select<G>>;
 		readonly 'clause.case.switch': gate.In<G, features.MultiwayBranch, V.Clause.Case.Switch<G>>;
+		readonly 'clause.case.switch.rule': gate.In<G, features.JavaStatements, V.Clause.Case.Switch.Rule<G>>;
 		readonly 'clause.catch': gate.In<G, features.Exceptions, V.Clause.Catch<G>>;
 		readonly 'clause.comprehension': gate.In<G, features.Comprehensions, V.Clause.Comprehension<G>>;
 		readonly 'clause.comprehension.for': gate.In<G, features.Comprehensions, V.Clause.Comprehension.For<G>>;
 		readonly 'clause.comprehension.if': gate.In<G, features.Comprehensions, V.Clause.Comprehension.If<G>>;
 		readonly 'clause.default': gate.In<G, features.GenericExpressions, V.Clause.Default<G>>;
-		readonly 'clause.else': V.Clause.Else<G>;
-		readonly 'clause.else_if': gate.In<G, features.PythonStatements, V.Clause.ElseIf<G>>;
 		readonly 'clause.export': gate.In<G, features.JavaScriptModules, V.Clause.Export<G>>;
 		readonly 'clause.export.namespace': gate.In<G, features.JavaScriptModules, V.Clause.Export.Namespace<G>>;
 		readonly 'clause.export.specifier': gate.In<G, features.JavaScriptModules, V.Clause.Export.Specifier<G>>;
@@ -5834,7 +5831,6 @@ declare module './map.ts' {
 		>;
 		readonly 'clause.extends': gate.In<G, features.SingleInheritance, V.Clause.Extends<G>>;
 		readonly 'clause.extends.type': gate.In<G, features.InterfaceExtends, V.Clause.Extends.Type<G>>;
-		readonly 'clause.finally': gate.In<G, features.Exceptions, V.Clause.Finally<G>>;
 		readonly 'clause.implements': gate.In<G, features.InterfaceConformance, V.Clause.Implements<G>>;
 		readonly 'clause.import': gate.In<G, features.Modules, V.Clause.Import<G>>;
 		readonly 'clause.import.alias': gate.In<G, features.ImportAliases, V.Clause.Import.Alias<G>>;
@@ -5862,8 +5858,6 @@ declare module './map.ts' {
 		readonly 'clause.module.provides': gate.In<G, features.JavaModules, V.Clause.Module.Provides<G>>;
 		readonly 'clause.module.requires': gate.In<G, features.JavaModules, V.Clause.Module.Requires<G>>;
 		readonly 'clause.module.uses': gate.In<G, features.JavaModules, V.Clause.Module.Uses<G>>;
-		readonly 'clause.resource': gate.In<G, features.ResourceStatements, V.Clause.Resource<G>>;
-		readonly 'clause.resource.item': gate.In<G, features.ResourceStatements, V.Clause.Resource.Item<G>>;
 		readonly 'clause.where': gate.In<G, features.WhereClauses, V.Clause.Where<G>>;
 		readonly 'clause.where.predicate': gate.In<G, features.WhereClauses, V.Clause.Where.Predicate<G>>;
 		readonly comment: V.Comment<G>;
@@ -6797,6 +6791,7 @@ declare module './map.ts' {
 			V.Element.Macro.TokenTree.Pattern.Paren<G>
 		>;
 		readonly 'element.pair': gate.In<G, features.KeyValuePairs, V.Element.Pair<G>>;
+		readonly 'element.resource': gate.In<G, features.ResourceStatements, V.Element.Resource<G>>;
 		readonly 'element.spread': gate.In<G, features.Spreads, V.Element.Spread<G>>;
 		readonly 'element.spread.map': gate.In<G, features.SetLiterals, V.Element.Spread.Map<G>>;
 		readonly 'element.spread.parenthesized': gate.In<G, features.SetLiterals, V.Element.Spread.Parenthesized<G>>;
@@ -7223,6 +7218,11 @@ declare module './map.ts' {
 			features.JavaPatterns,
 			V.Pattern.Declaration.Variable.Constant<G>
 		>;
+		readonly 'pattern.expression.call.construct': gate.In<
+			G,
+			features.StructPatterns,
+			V.Pattern.Expression.Call.Construct<G>
+		>;
 		readonly 'pattern.generic': gate.In<G, features.GenericItems, V.Pattern.Generic<G>>;
 		readonly 'pattern.list': gate.In<G, features.Destructuring, V.Pattern.List<G>>;
 		readonly 'pattern.map': gate.In<G, features.MappingPatterns, V.Pattern.Map<G>>;
@@ -7246,7 +7246,6 @@ declare module './map.ts' {
 		readonly 'pattern.struct': gate.In<G, features.StructPatterns, V.Pattern.Struct<G>>;
 		readonly 'pattern.struct.field': gate.In<G, features.StructPatterns, V.Pattern.Struct.Field<G>>;
 		readonly 'pattern.struct.rest': gate.In<G, features.TupleStructs, V.Pattern.Struct.Rest<G>>;
-		readonly 'pattern.struct.tuple': gate.In<G, features.TupleStructs, V.Pattern.Struct.Tuple<G>>;
 		readonly 'pattern.tuple': gate.In<G, features.TuplePatterns, V.Pattern.Tuple<G>>;
 		readonly 'pattern.tuple.bare': gate.In<G, features.PythonDestructuring, V.Pattern.Tuple.Bare<G>>;
 		readonly 'pattern.wildcard': gate.In<G, features.WildcardPatterns, V.Pattern.Wildcard<G>>;
@@ -7327,6 +7326,11 @@ declare module './map.ts' {
 		readonly 'statement.loop.counted': gate.In<G, features.CountedLoops, V.Statement.Loop.Counted<G>>;
 		readonly 'statement.loop.do_while': gate.In<G, features.PostTestLoops, V.Statement.Loop.DoWhile<G>>;
 		readonly 'statement.loop.for_each': V.Statement.Loop.ForEach<G>;
+		readonly 'statement.loop.for_each.enumerate': gate.In<
+			G,
+			features.JavaScriptStatements,
+			V.Statement.Loop.ForEach.Enumerate<G>
+		>;
 		readonly 'statement.loop.while': V.Statement.Loop.While<G>;
 		readonly 'statement.match': gate.In<G, features.MatchExpressions, V.Statement.Match<G>>;
 		readonly 'statement.nonlocal': gate.In<G, features.ScopeDeclarations, V.Statement.Nonlocal<G>>;
@@ -8481,6 +8485,10 @@ declare module './utils.ts' {
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.loop.for_each': {
+			readonly async: features.AsyncIteration;
+			readonly define: features.GoStatements;
+		};
+		readonly 'statement.loop.for_each.enumerate': {
 			readonly async: features.AsyncIteration;
 			readonly define: features.GoStatements;
 		};

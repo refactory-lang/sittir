@@ -158,7 +158,43 @@
 		},
 		{
 			"kind": "slot",
-			"name": "expression"
+			"name": "condition"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "message",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "comma_before"
+						},
+						{
+							"kind": "text",
+							"text": ","
+						},
+						{
+							"kind": "seam",
+							"field": "comma_after"
+						},
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "message",
+									"body": [
+										{
+											"kind": "slot",
+											"name": "message"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "seam",
@@ -748,7 +784,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type"
+			"name": "name"
 		},
 		{
 			"kind": "seam",
@@ -766,11 +802,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "fields",
+					"test": "arguments",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "fields"
+							"name": "arguments"
 						}
 					]
 				}
@@ -1505,6 +1541,20 @@
 			"name": "consequence"
 		},
 		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "alternative",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "alternative"
+						}
+					]
+				}
+			]
+		},
+		{
 			"kind": "seam",
 			"field": "elif_clause_after"
 		}
@@ -2174,7 +2224,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
+			"name": "target"
 		},
 		{
 			"kind": "seam",
@@ -2190,7 +2240,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "right"
+			"name": "iterables"
 		},
 		{
 			"kind": "if",
@@ -2248,7 +2298,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
+			"name": "target"
 		},
 		{
 			"kind": "seam",
@@ -2264,7 +2314,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "right"
+			"name": "iterable"
 		},
 		{
 			"kind": "seam",
@@ -2688,8 +2738,18 @@
 			"name": "consequence"
 		},
 		{
-			"kind": "slot",
-			"name": "alternative"
+			"kind": "if",
+			"arms": [
+				{
+					"test": "alternative",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "alternative"
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "seam",
@@ -4552,11 +4612,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "alternative",
+					"test": "else_clause",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "alternative"
+							"name": "else_clause"
 						}
 					]
 				}
@@ -4566,11 +4626,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "finalizer",
+					"test": "finally_clause",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "finalizer"
+							"name": "finally_clause"
 						}
 					]
 				}
@@ -5110,7 +5170,7 @@
 	"with_clause_bare": [
 		{
 			"kind": "slot",
-			"name": "items"
+			"name": "item"
 		}
 	],
 	"with_clause_paren": [
@@ -5128,7 +5188,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "items"
+			"name": "with_items"
 		},
 		{
 			"kind": "seam",
@@ -5192,7 +5252,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "with_clause"
+			"name": "resources"
 		},
 		{
 			"kind": "seam",

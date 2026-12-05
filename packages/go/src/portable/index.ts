@@ -14,8 +14,7 @@ export interface PortableIds {
 		| TSKindId.TypeConstraint;
 	'clause.bounds': TSKindId.TypeConstraint;
 	'clause.case': TSKindId.DefaultCase | TSKindId.ExpressionCase | TSKindId.TypeCase;
-	'clause.case.default': TSKindId.DefaultCase;
-	'clause.case.switch': TSKindId.ExpressionCase | TSKindId.TypeCase;
+	'clause.case.switch': TSKindId.DefaultCase | TSKindId.ExpressionCase | TSKindId.TypeCase;
 	'clause.import': TSKindId.ImportSpec;
 	'clause.import.alias': TSKindId.ImportSpec;
 	'clause.import.wildcard': TSKindId.ImportSpec;
@@ -693,7 +692,6 @@ export interface PortableTexts {
 	clause: never;
 	'clause.bounds': never;
 	'clause.case': never;
-	'clause.case.default': never;
 	'clause.case.switch': never;
 	'clause.import': never;
 	'clause.import.alias': never;
@@ -859,12 +857,7 @@ export interface PortableKindsAt {
 		readonly import: PortableKindsAt['clause.import'];
 	};
 	'clause.bounds': { readonly $path: 'clause.bounds' };
-	'clause.case': {
-		readonly $path: 'clause.case';
-		readonly default: PortableKindsAt['clause.case.default'];
-		readonly switch: PortableKindsAt['clause.case.switch'];
-	};
-	'clause.case.default': { readonly $path: 'clause.case.default' };
+	'clause.case': { readonly $path: 'clause.case'; readonly switch: PortableKindsAt['clause.case.switch'] };
 	'clause.case.switch': { readonly $path: 'clause.case.switch' };
 	'clause.import': {
 		readonly $path: 'clause.import';
@@ -1246,15 +1239,8 @@ export interface PortableIsAt {
 	};
 	'clause.bounds': PortableGuard<PortableIds['clause.bounds'], GoNode, TSKindId, PortableTexts['clause.bounds']> & {};
 	'clause.case': PortableGuard<PortableIds['clause.case'], GoNode, TSKindId, PortableTexts['clause.case']> & {
-		readonly default: PortableIsAt['clause.case.default'];
 		readonly switch: PortableIsAt['clause.case.switch'];
 	};
-	'clause.case.default': PortableGuard<
-		PortableIds['clause.case.default'],
-		GoNode,
-		TSKindId,
-		PortableTexts['clause.case.default']
-	> & {};
 	'clause.case.switch': PortableGuard<
 		PortableIds['clause.case.switch'],
 		GoNode,
@@ -2279,8 +2265,7 @@ const table: PortableTable = {
 		},
 		'clause.bounds': { ids: [TSKindId.TypeConstraint], exact: true },
 		'clause.case': { ids: [TSKindId.DefaultCase, TSKindId.ExpressionCase, TSKindId.TypeCase], exact: true },
-		'clause.case.default': { ids: [TSKindId.DefaultCase], exact: true },
-		'clause.case.switch': { ids: [TSKindId.ExpressionCase, TSKindId.TypeCase], exact: true },
+		'clause.case.switch': { ids: [TSKindId.DefaultCase, TSKindId.ExpressionCase, TSKindId.TypeCase], exact: true },
 		'clause.import': { ids: [TSKindId.ImportSpec], exact: true },
 		'clause.import.alias': { ids: [TSKindId.ImportSpec], exact: false },
 		'clause.import.wildcard': { ids: [TSKindId.ImportSpec], exact: false },
@@ -3277,7 +3262,7 @@ const table: PortableTable = {
 		],
 		[TSKindId.ContinueStatement]: [{ path: 'statement.continue', within: [], test: [] }],
 		[TSKindId.DecStatement]: [{ path: 'expression.update.decrement', within: [], test: [] }],
-		[TSKindId.DefaultCase]: [{ path: 'clause.case.default', within: [], test: [] }],
+		[TSKindId.DefaultCase]: [{ path: 'clause.case.switch', within: [], test: [] }],
 		[TSKindId.EmptyStatement]: [{ path: 'statement.empty', within: [], test: [] }],
 		[TSKindId.EscapeSequenceArm1]: [{ path: 'literal.string.escape', within: [], test: [] }],
 		[TSKindId.EscapeSequenceArm2]: [{ path: 'literal.string.escape', within: [], test: [] }],

@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "b77086de60380bd2f3bc8c9f2b3dd4c72ab4c31110672091ea7ad7ed6b88e93e";
+export const hash = "45668656caed2cea1f107ec659bc968b391252282442234923cda1a60fb75c54";
 
 export const renames = {
 	program: "file",
@@ -17,8 +17,6 @@ export const renames = {
 	extends_interfaces: "type_extends_clause",
 	switch_block_statement_group: "switch_case_clause",
 	switch_rule: "match_case_clause",
-	resource_specification: "resource_clause",
-	resource: "item_resource_clause",
 	type_bound: "bounds_clause",
 	import_declaration: "import_statement",
 	asterisk: "wildcard_import_clause",
@@ -39,7 +37,7 @@ export const renames = {
 	object_creation_expression: "construct_call_expression",
 	array_creation_expression: "list_expression",
 	template_expression: "template_call_expression",
-	record_pattern: "struct_pattern",
+	record_pattern: "construct_pattern",
 	record_pattern_component: "field_struct_pattern",
 	underscore_pattern: "wildcard_pattern",
 	integral_type: "integral_primitive_type",

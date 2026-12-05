@@ -2854,7 +2854,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
+			"name": "target"
 		},
 		{
 			"kind": "seam",
@@ -2870,7 +2870,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "right"
+			"name": "iterable"
 		},
 		{
 			"kind": "slot",
@@ -8012,11 +8012,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "fields",
+					"test": "arguments",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "fields"
+							"name": "arguments"
 						}
 					]
 				}

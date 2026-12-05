@@ -1,7 +1,7 @@
 {
-	"go": 15,
+	"go": 14,
 	"java": 5,
 	"python": 0,
 	"rust": 0,
-	"typescript": 0
+	"typescript": 1
 }

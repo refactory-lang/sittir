@@ -22,7 +22,7 @@ describe('portable misfit ratchet', () => {
 	it('counts a synthetic misfit: an override admitting a kind outside its default', () => {
 		const tsconfig = join(grammarPackageDir('python'), 'tsconfig.json');
 		expect(misfitsOf('Fitting', './fitting.ts', tsconfig, { 'fitting.ts': synthetic('Fitting', 'V.Expression.Member<Fitting>') })).toEqual([]);
-		expect(misfitsOf('Wider', './wider.ts', tsconfig, { 'wider.ts': synthetic('Wider', 'V.Expression.Member<Wider> | V.Clause.Else<Wider>') })).toEqual(['expression.call.function']);
+		expect(misfitsOf('Wider', './wider.ts', tsconfig, { 'wider.ts': synthetic('Wider', 'V.Expression.Member<Wider> | V.Clause.Catch<Wider>') })).toEqual(['expression.call.function']);
 	}, 60_000);
 
 	it('holds a ceiling for every grammar with a portable map', () => {

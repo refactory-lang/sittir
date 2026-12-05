@@ -11,9 +11,6 @@ export interface PortableIds {
 		| TSKindId.Asterisk
 		| TSKindId.CatchClause
 		| TSKindId.ExtendsInterfaces
-		| TSKindId.FinallyClause
-		| TSKindId.Resource
-		| TSKindId.ResourceSpecification
 		| TSKindId.Superclass
 		| TSKindId.SwitchBlockStatementGroup
 		| TSKindId.SwitchRule
@@ -25,11 +22,8 @@ export interface PortableIds {
 	'clause.catch': TSKindId.CatchClause;
 	'clause.extends': TSKindId.ExtendsInterfaces | TSKindId.Superclass;
 	'clause.extends.type': TSKindId.ExtendsInterfaces;
-	'clause.finally': TSKindId.FinallyClause;
 	'clause.import': TSKindId.Asterisk;
 	'clause.import.wildcard': TSKindId.Asterisk;
-	'clause.resource': TSKindId.Resource | TSKindId.ResourceSpecification;
-	'clause.resource.item': TSKindId.Resource;
 	comment: TSKindId.BlockComment | TSKindId.LineComment;
 	'comment.block': TSKindId.BlockComment;
 	'comment.block.doc': TSKindId.BlockComment;
@@ -363,6 +357,9 @@ export interface PortableIds {
 		| TSKindId.True
 		| TSKindId.TypeIdentifier
 		| TSKindId.UnderscorePattern;
+	'pattern.expression': TSKindId.RecordPattern;
+	'pattern.expression.call': TSKindId.RecordPattern;
+	'pattern.expression.call.construct': TSKindId.RecordPattern;
 	'pattern.identifier':
 		| TSKindId.Identifier
 		| TSKindId.ScopedIdentifier
@@ -397,7 +394,7 @@ export interface PortableIds {
 		| TSKindId.MethodInvocationArm
 		| TSKindId.QualifiedSuper
 		| TSKindId.QualifiedThis;
-	'pattern.struct': TSKindId.RecordPattern | TSKindId.RecordPatternComponent;
+	'pattern.struct': TSKindId.RecordPatternComponent;
 	'pattern.struct.field': TSKindId.RecordPatternComponent;
 	'pattern.subscript': TSKindId.ArrayAccess;
 	'pattern.wildcard': TSKindId.UnderscorePattern;
@@ -644,11 +641,8 @@ export interface PortableTexts {
 	'clause.catch': never;
 	'clause.extends': never;
 	'clause.extends.type': never;
-	'clause.finally': never;
 	'clause.import': never;
 	'clause.import.wildcard': never;
-	'clause.resource': never;
-	'clause.resource.item': never;
 	comment: never;
 	'comment.block': never;
 	'comment.block.doc': never;
@@ -778,6 +772,9 @@ export interface PortableTexts {
 	'literal.string.text': never;
 	modifier: never;
 	pattern: '_' | 'super' | 'this';
+	'pattern.expression': never;
+	'pattern.expression.call': never;
+	'pattern.expression.call.construct': never;
 	'pattern.identifier': 'super' | 'this';
 	'pattern.literal': never;
 	'pattern.member': never;
@@ -831,9 +828,7 @@ export interface PortableKindsAt {
 		readonly case: PortableKindsAt['clause.case'];
 		readonly catch: PortableKindsAt['clause.catch'];
 		readonly extends: PortableKindsAt['clause.extends'];
-		readonly finally: PortableKindsAt['clause.finally'];
 		readonly import: PortableKindsAt['clause.import'];
-		readonly resource: PortableKindsAt['clause.resource'];
 	};
 	'clause.bounds': { readonly $path: 'clause.bounds' };
 	'clause.case': {
@@ -846,11 +841,8 @@ export interface PortableKindsAt {
 	'clause.catch': { readonly $path: 'clause.catch' };
 	'clause.extends': { readonly $path: 'clause.extends'; readonly type: PortableKindsAt['clause.extends.type'] };
 	'clause.extends.type': { readonly $path: 'clause.extends.type' };
-	'clause.finally': { readonly $path: 'clause.finally' };
 	'clause.import': { readonly $path: 'clause.import'; readonly wildcard: PortableKindsAt['clause.import.wildcard'] };
 	'clause.import.wildcard': { readonly $path: 'clause.import.wildcard' };
-	'clause.resource': { readonly $path: 'clause.resource'; readonly item: PortableKindsAt['clause.resource.item'] };
-	'clause.resource.item': { readonly $path: 'clause.resource.item' };
 	comment: {
 		readonly $path: 'comment';
 		readonly block: PortableKindsAt['comment.block'];
@@ -1167,6 +1159,7 @@ export interface PortableKindsAt {
 	modifier: { readonly $path: 'modifier' };
 	pattern: {
 		readonly $path: 'pattern';
+		readonly expression: PortableKindsAt['pattern.expression'];
 		readonly identifier: PortableKindsAt['pattern.identifier'];
 		readonly literal: PortableKindsAt['pattern.literal'];
 		readonly member: PortableKindsAt['pattern.member'];
@@ -1174,6 +1167,15 @@ export interface PortableKindsAt {
 		readonly subscript: PortableKindsAt['pattern.subscript'];
 		readonly wildcard: PortableKindsAt['pattern.wildcard'];
 	};
+	'pattern.expression': {
+		readonly $namespace: 'pattern.expression';
+		readonly call: PortableKindsAt['pattern.expression.call'];
+	};
+	'pattern.expression.call': {
+		readonly $namespace: 'pattern.expression.call';
+		readonly construct: PortableKindsAt['pattern.expression.call.construct'];
+	};
+	'pattern.expression.call.construct': { readonly $path: 'pattern.expression.call.construct' };
 	'pattern.identifier': { readonly $namespace: 'pattern.identifier' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
 	'pattern.member': { readonly $namespace: 'pattern.member' };
@@ -1272,9 +1274,7 @@ export interface PortableIsAt {
 		readonly case: PortableIsAt['clause.case'];
 		readonly catch: PortableIsAt['clause.catch'];
 		readonly extends: PortableIsAt['clause.extends'];
-		readonly finally: PortableIsAt['clause.finally'];
 		readonly import: PortableIsAt['clause.import'];
-		readonly resource: PortableIsAt['clause.resource'];
 	};
 	'clause.bounds': PortableGuard<PortableIds['clause.bounds'], JavaNode, TSKindId, PortableTexts['clause.bounds']> & {};
 	'clause.case': PortableGuard<PortableIds['clause.case'], JavaNode, TSKindId, PortableTexts['clause.case']> & {
@@ -1306,12 +1306,6 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['clause.extends.type']
 	> & {};
-	'clause.finally': PortableGuard<
-		PortableIds['clause.finally'],
-		JavaNode,
-		TSKindId,
-		PortableTexts['clause.finally']
-	> & {};
 	'clause.import': PortableGuard<PortableIds['clause.import'], JavaNode, TSKindId, PortableTexts['clause.import']> & {
 		readonly wildcard: PortableIsAt['clause.import.wildcard'];
 	};
@@ -1320,18 +1314,6 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['clause.import.wildcard']
-	> & {};
-	'clause.resource': PortableGuard<
-		PortableIds['clause.resource'],
-		JavaNode,
-		TSKindId,
-		PortableTexts['clause.resource']
-	> & { readonly item: PortableIsAt['clause.resource.item'] };
-	'clause.resource.item': PortableGuard<
-		PortableIds['clause.resource.item'],
-		JavaNode,
-		TSKindId,
-		PortableTexts['clause.resource.item']
 	> & {};
 	comment: PortableGuard<PortableIds['comment'], JavaNode, TSKindId, PortableTexts['comment']> & {
 		readonly block: PortableIsAt['comment.block'];
@@ -2188,6 +2170,7 @@ export interface PortableIsAt {
 	> & {};
 	modifier: PortableGuard<PortableIds['modifier'], JavaNode, TSKindId, PortableTexts['modifier']> & {};
 	pattern: PortableGuard<PortableIds['pattern'], JavaNode, TSKindId, PortableTexts['pattern']> & {
+		readonly expression: PortableIsAt['pattern.expression'];
 		readonly identifier: PortableIsAt['pattern.identifier'];
 		readonly literal: PortableIsAt['pattern.literal'];
 		readonly member: PortableIsAt['pattern.member'];
@@ -2195,6 +2178,24 @@ export interface PortableIsAt {
 		readonly subscript: PortableIsAt['pattern.subscript'];
 		readonly wildcard: PortableIsAt['pattern.wildcard'];
 	};
+	'pattern.expression': PortableGuard<
+		PortableIds['pattern.expression'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['pattern.expression']
+	> & { readonly call: PortableIsAt['pattern.expression.call'] };
+	'pattern.expression.call': PortableGuard<
+		PortableIds['pattern.expression.call'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['pattern.expression.call']
+	> & { readonly construct: PortableIsAt['pattern.expression.call.construct'] };
+	'pattern.expression.call.construct': PortableGuard<
+		PortableIds['pattern.expression.call.construct'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['pattern.expression.call.construct']
+	> & {};
 	'pattern.identifier': PortableGuard<
 		PortableIds['pattern.identifier'],
 		JavaNode,
@@ -2503,9 +2504,6 @@ const table: PortableTable = {
 				TSKindId.Asterisk,
 				TSKindId.CatchClause,
 				TSKindId.ExtendsInterfaces,
-				TSKindId.FinallyClause,
-				TSKindId.Resource,
-				TSKindId.ResourceSpecification,
 				TSKindId.Superclass,
 				TSKindId.SwitchBlockStatementGroup,
 				TSKindId.SwitchRule,
@@ -2520,11 +2518,8 @@ const table: PortableTable = {
 		'clause.catch': { ids: [TSKindId.CatchClause], exact: true },
 		'clause.extends': { ids: [TSKindId.ExtendsInterfaces, TSKindId.Superclass], exact: true },
 		'clause.extends.type': { ids: [TSKindId.ExtendsInterfaces], exact: true },
-		'clause.finally': { ids: [TSKindId.FinallyClause], exact: true },
 		'clause.import': { ids: [TSKindId.Asterisk], exact: true },
 		'clause.import.wildcard': { ids: [TSKindId.Asterisk], exact: true },
-		'clause.resource': { ids: [TSKindId.Resource, TSKindId.ResourceSpecification], exact: true },
-		'clause.resource.item': { ids: [TSKindId.Resource], exact: true },
 		comment: { ids: [TSKindId.BlockComment, TSKindId.LineComment], exact: true },
 		'comment.block': { ids: [TSKindId.BlockComment], exact: true },
 		'comment.block.doc': { ids: [TSKindId.BlockComment], exact: false },
@@ -2941,6 +2936,9 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['expression.member', 'expression.subscript', 'identifier', 'literal']
 		},
+		'pattern.expression': { ids: [TSKindId.RecordPattern], exact: true },
+		'pattern.expression.call': { ids: [TSKindId.RecordPattern], exact: true },
+		'pattern.expression.call.construct': { ids: [TSKindId.RecordPattern], exact: true },
 		'pattern.identifier': {
 			ids: [
 				TSKindId.Identifier,
@@ -2985,7 +2983,7 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['expression.member']
 		},
-		'pattern.struct': { ids: [TSKindId.RecordPattern, TSKindId.RecordPatternComponent], exact: true },
+		'pattern.struct': { ids: [TSKindId.RecordPatternComponent], exact: true },
 		'pattern.struct.field': { ids: [TSKindId.RecordPatternComponent], exact: true },
 		'pattern.subscript': { ids: [TSKindId.ArrayAccess], exact: true, targets: ['expression.subscript'] },
 		'pattern.wildcard': { ids: [TSKindId.UnderscorePattern], exact: true },
@@ -3555,7 +3553,6 @@ const table: PortableTable = {
 				]
 			}
 		],
-		[TSKindId.FinallyClause]: [{ path: 'clause.finally', within: [], test: [] }],
 		[TSKindId.FloatKeyword]: [
 			{ path: 'type.primitive.floating.float32', within: [], test: [] },
 			{ path: 'type.primitive.floating', within: [], test: [] }
@@ -3657,10 +3654,8 @@ const table: PortableTable = {
 		[TSKindId.QualifiedThis]: [{ path: 'expression.member', within: [], test: [] }],
 		[TSKindId.ReceiverParameter]: [{ path: 'declaration.parameter.receiver', within: [], test: [] }],
 		[TSKindId.RecordDeclaration]: [{ path: 'declaration.type.class', within: [], test: [] }],
-		[TSKindId.RecordPattern]: [{ path: 'pattern.struct', within: [], test: [] }],
+		[TSKindId.RecordPattern]: [{ path: 'pattern.expression.call.construct', within: [], test: [] }],
 		[TSKindId.RecordPatternComponent]: [{ path: 'pattern.struct.field', within: [], test: [] }],
-		[TSKindId.Resource]: [{ path: 'clause.resource.item', within: [], test: [] }],
-		[TSKindId.ResourceSpecification]: [{ path: 'clause.resource', within: [], test: [] }],
 		[TSKindId.ReturnStatement]: [{ path: 'statement.return', within: [], test: [] }],
 		[TSKindId.ScopedIdentifier]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.ScopedTypeIdentifier]: [{ path: 'identifier.qualified', within: [], test: [] }],

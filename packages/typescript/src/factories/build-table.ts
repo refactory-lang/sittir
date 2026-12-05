@@ -18,9 +18,9 @@ export interface Routes<Table extends AnyTable> {
 		readonly curly: typeof F.buildObjectTypeCurly;
 		readonly flow: typeof F.buildObjectTypeFlow;
 	};
-	readonly forHeaderUsingKind: Table['buildForHeaderUsingKind'] & {
-		readonly plain: typeof F.buildForHeaderUsingKindPlain;
-		readonly await: typeof F.buildForHeaderUsingKindAwait;
+	readonly forDeclarationUsingKind: Table['buildForDeclarationUsingKind'] & {
+		readonly plain: typeof F.buildForDeclarationUsingKindPlain;
+		readonly await: typeof F.buildForDeclarationUsingKindAwait;
 	};
 	readonly interfaceBody: Table['buildInterfaceBody'] & {
 		readonly curly: typeof F.buildInterfaceBodyCurly;
@@ -1879,12 +1879,6 @@ export interface Routes<Table extends AnyTable> {
 		readonly plain: Table['buildVariableDeclaratorPlain'];
 		readonly definite: Table['buildVariableDeclaratorDefinite'];
 	};
-	readonly forHeader: {
-		readonly lhs: Table['buildForHeaderLhs'];
-		readonly varKind: Table['buildForHeaderVarKind'];
-		readonly letConstKind: Table['buildForHeaderLetConstKind'];
-		readonly usingKind: Routes<Table>['forHeaderUsingKind'];
-	};
 	readonly parenthesizedExpression: {
 		readonly typed: Table['buildParenthesizedExpressionTyped'];
 		readonly sequence: Routes<Table>['parenthesizedExpressionSequence'];
@@ -2130,6 +2124,11 @@ export interface Routes<Table extends AnyTable> {
 		readonly letConstKind: Table['buildForInitializerLetConstKind'];
 		readonly varKind: Table['buildForInitializerVarKind'];
 		readonly usingKind: Table['buildForInitializerUsingKind'];
+	};
+	readonly forDeclaration: {
+		readonly varKind: Table['buildForDeclarationVarKind'];
+		readonly letConstKind: Table['buildForDeclarationLetConstKind'];
+		readonly usingKind: Routes<Table>['forDeclarationUsingKind'];
 	};
 	readonly numberBigint: typeof F.buildNumberBigintDecimal & {
 		readonly hex: typeof F.buildNumberBigintHex;
@@ -2440,10 +2439,9 @@ export interface Ir<Table extends AnyTable> {
 	readonly exportStatementDefaultDeclaration: Routes<Table>['exportStatementDefaultDeclaration'];
 	readonly variableDeclaratorPlain: Table['buildVariableDeclaratorPlain'];
 	readonly variableDeclaratorDefinite: Table['buildVariableDeclaratorDefinite'];
-	readonly forHeaderLhs: Table['buildForHeaderLhs'];
-	readonly forHeaderVarKind: Table['buildForHeaderVarKind'];
-	readonly forHeaderLetConstKind: Table['buildForHeaderLetConstKind'];
-	readonly forHeaderUsingKind: Routes<Table>['forHeaderUsingKind'];
+	readonly forDeclarationVarKind: Table['buildForDeclarationVarKind'];
+	readonly forDeclarationLetConstKind: Table['buildForDeclarationLetConstKind'];
+	readonly forDeclarationUsingKind: Routes<Table>['forDeclarationUsingKind'];
 	readonly forInitializerLetConstKind: Table['buildForInitializerLetConstKind'];
 	readonly forInitializerVarKind: Table['buildForInitializerVarKind'];
 	readonly forInitializerUsingKind: Table['buildForInitializerUsingKind'];
@@ -2467,7 +2465,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly declaration: Routes<Table>['declaration'];
 	readonly importSpecifier: Routes<Table>['importSpecifier'];
 	readonly variableDeclarator: Routes<Table>['variableDeclarator'];
-	readonly forHeader: Routes<Table>['forHeader'];
 	readonly parenthesizedExpression: Routes<Table>['parenthesizedExpression'];
 	readonly callExpression: Routes<Table>['callExpression'];
 	readonly binaryExpression: Routes<Table>['binaryExpression'];
@@ -2484,6 +2481,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly classBodyMember: Routes<Table>['classBodyMember'];
 	readonly enumBodyElement: Routes<Table>['enumBodyElement'];
 	readonly forInitializer: Routes<Table>['forInitializer'];
+	readonly forDeclaration: Routes<Table>['forDeclaration'];
 	readonly numberBigint: Routes<Table>['numberBigint'];
 	readonly exportStatementDefault: Routes<Table>['exportStatementDefault'];
 	readonly exportStatement: Routes<Table>['exportStatement'];
@@ -2501,6 +2499,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly overrideModifier: typeof F.buildOverrideModifier;
 	readonly existentialType: typeof F.buildExistentialType;
 	readonly usingDeclarationArm: typeof F.buildUsingDeclarationArm;
+	readonly defaultCaseLabel: typeof F.buildDefaultCaseLabel;
 	readonly emptyMember: typeof F.buildEmptyMember;
 	readonly optionalChainMarker: typeof F.buildOptionalChainMarker;
 	readonly metaPropertyNewTarget: typeof F.buildMetaPropertyNewTarget;
@@ -2620,10 +2619,10 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			flow: F.buildObjectTypeFlow
 		} as const)
 	);
-	const forHeaderUsingKind: Routes<Table>['forHeaderUsingKind'] = Object.freeze(
-		Object.assign(delegate($at('buildForHeaderUsingKind')), {
-			plain: F.buildForHeaderUsingKindPlain,
-			await: F.buildForHeaderUsingKindAwait
+	const forDeclarationUsingKind: Routes<Table>['forDeclarationUsingKind'] = Object.freeze(
+		Object.assign(delegate($at('buildForDeclarationUsingKind')), {
+			plain: F.buildForDeclarationUsingKindPlain,
+			await: F.buildForDeclarationUsingKindAwait
 		} as const)
 	);
 	const interfaceBody: Routes<Table>['interfaceBody'] = Object.freeze(
@@ -3729,12 +3728,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		plain: $at('buildVariableDeclaratorPlain'),
 		definite: $at('buildVariableDeclaratorDefinite')
 	} as const);
-	const forHeader: Routes<Table>['forHeader'] = Object.freeze({
-		lhs: $at('buildForHeaderLhs'),
-		varKind: $at('buildForHeaderVarKind'),
-		letConstKind: $at('buildForHeaderLetConstKind'),
-		usingKind: forHeaderUsingKind
-	} as const);
 	const parenthesizedExpression: Routes<Table>['parenthesizedExpression'] = Object.freeze({
 		typed: $at('buildParenthesizedExpressionTyped'),
 		sequence: parenthesizedExpressionSequence
@@ -3938,6 +3931,11 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		letConstKind: $at('buildForInitializerLetConstKind'),
 		varKind: $at('buildForInitializerVarKind'),
 		usingKind: $at('buildForInitializerUsingKind')
+	} as const);
+	const forDeclaration: Routes<Table>['forDeclaration'] = Object.freeze({
+		varKind: $at('buildForDeclarationVarKind'),
+		letConstKind: $at('buildForDeclarationLetConstKind'),
+		usingKind: forDeclarationUsingKind
 	} as const);
 	const numberBigint: Routes<Table>['numberBigint'] = Object.freeze(
 		Object.assign(delegate(F.buildNumberBigintDecimal), {
@@ -4286,10 +4284,9 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		exportStatementDefaultDeclaration: exportStatementDefaultDeclaration,
 		variableDeclaratorPlain: $at('buildVariableDeclaratorPlain'),
 		variableDeclaratorDefinite: $at('buildVariableDeclaratorDefinite'),
-		forHeaderLhs: $at('buildForHeaderLhs'),
-		forHeaderVarKind: $at('buildForHeaderVarKind'),
-		forHeaderLetConstKind: $at('buildForHeaderLetConstKind'),
-		forHeaderUsingKind: forHeaderUsingKind,
+		forDeclarationVarKind: $at('buildForDeclarationVarKind'),
+		forDeclarationLetConstKind: $at('buildForDeclarationLetConstKind'),
+		forDeclarationUsingKind: forDeclarationUsingKind,
 		forInitializerLetConstKind: $at('buildForInitializerLetConstKind'),
 		forInitializerVarKind: $at('buildForInitializerVarKind'),
 		forInitializerUsingKind: $at('buildForInitializerUsingKind'),
@@ -4313,7 +4310,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		declaration: declaration,
 		importSpecifier: importSpecifier,
 		variableDeclarator: variableDeclarator,
-		forHeader: forHeader,
 		parenthesizedExpression: parenthesizedExpression,
 		callExpression: callExpression,
 		binaryExpression: binaryExpression,
@@ -4330,6 +4326,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		classBodyMember: classBodyMember,
 		enumBodyElement: enumBodyElement,
 		forInitializer: forInitializer,
+		forDeclaration: forDeclaration,
 		numberBigint: numberBigint,
 		exportStatementDefault: exportStatementDefault,
 		exportStatement: exportStatement,
@@ -4347,6 +4344,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		overrideModifier: F.buildOverrideModifier,
 		existentialType: F.buildExistentialType,
 		usingDeclarationArm: F.buildUsingDeclarationArm,
+		defaultCaseLabel: F.buildDefaultCaseLabel,
 		emptyMember: F.buildEmptyMember,
 		optionalChainMarker: F.buildOptionalChainMarker,
 		metaPropertyNewTarget: F.buildMetaPropertyNewTarget,

@@ -54,7 +54,7 @@
 (import_spec name: (dot)) @clause.import.wildcard
 (expression_case) @clause.case.switch
 (type_case) @clause.case.switch
-(default_case) @clause.case.default
+(default_case) @clause.case.switch
 (type_constraint) @clause.bounds
 
 ; ── statement ──────────────────────────────────────────────────────────────────

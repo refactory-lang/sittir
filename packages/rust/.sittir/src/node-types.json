@@ -3208,6 +3208,16 @@
           }
         ]
       },
+      "iterable": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      },
       "label": {
         "multiple": false,
         "required": false,
@@ -3218,22 +3228,12 @@
           }
         ]
       },
-      "left": {
+      "target": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "_pattern",
-            "named": true
-          }
-        ]
-      },
-      "right": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "_expression",
             "named": true
           }
         ]
@@ -7181,7 +7181,7 @@
     "type": "tuple_struct_pattern",
     "named": true,
     "fields": {
-      "fields": {
+      "arguments": {
         "multiple": false,
         "required": false,
         "types": [

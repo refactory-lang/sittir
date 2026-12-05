@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "44b2db7b731a7a9cba1dc59c5a5c437a460ce72100b6c81dcc21d90ce9a0bda3";
+export const hash = "540372fbc77c2af21102e1b1699ff317c73b94310cdbca3cd94008cc45cf126b";
 
 export const renames = {
 	source_file: "file",
@@ -89,6 +89,7 @@ export const renames = {
 	try_block: "try_block_statement",
 	gen_block: "generator_block_statement",
 	generic_function: "instantiation_expression",
+	struct_pattern: "construct_pattern",
 	field_pattern: "field_struct_pattern",
 	remaining_field_pattern: "rest_struct_pattern",
 	slice_pattern: "list_pattern",
@@ -132,7 +133,7 @@ export default grammar(
 			field_initializer: { "0": field("attributes"), "1": field("name") },
 			field_pattern_named: { "0/0": field("by_reference") },
 			field_pattern_shorthand: { "0/0": field("by_reference") },
-			for_expression: { "2": field("left"), "4": field("right") },
+			for_expression: { "2": field("target"), "4": field("iterable") },
 			function_type_trait_form: { "1/0/0/1": alias("qualified_identifier") },
 			generic_function: { "0/0/1": alias("qualified_identifier") },
 			generic_pattern: { "0/0/1": alias("qualified_identifier") },
@@ -163,7 +164,7 @@ export default grammar(
 			struct_item_tuple: { "4/1/0": field("where_clause") },
 			struct_pattern: { "0/0/1": alias("qualified_identifier") },
 			try_expression: { "0": field("argument") },
-			tuple_struct_pattern: [{ "2/0": field("fields") }, { "0/0/1": alias("qualified_identifier") }],
+			tuple_struct_pattern: [{ "2/0": field("arguments") }, { "0/0/1": alias("qualified_identifier") }],
 			tuple_type: { "1": field("types") },
 			type_cast_expression: { "0": field("expression") },
 			type_item: { "6": field("value") },

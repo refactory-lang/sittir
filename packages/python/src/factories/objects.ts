@@ -925,20 +925,26 @@ function buildChevron$with$expression(this: Received<Held>, ...args: unknown[]):
 	return buildChevron$with(receiverOf(this, '$with.expression'), 'expression', args);
 }
 
-export function buildAssertStatement<A extends NonEmptyArray<Admit<T.Expression>>>(
-	...children: A & RefuseUndeclared<A>
+export function buildAssertStatement<
+	ConditionSlot extends T.AssertStatement.Config['condition'],
+	MessageSlot extends T.AssertStatement.Config['message']
+>(
+	config: RefusingConfig<T.AssertStatement.Config, { condition: ConditionSlot; message: MessageSlot }>
 ): T.AssertStatement.Bound;
-export function buildAssertStatement(...children: NonEmptyArray<Admit<T.Expression>>): T.AssertStatement.Bound {
-	currentHandle()?.admit?.(TSKindId.AssertStatement, children);
-	const _expression = children;
+export function buildAssertStatement(config: T.AssertStatement.Config): T.AssertStatement.Bound {
+	currentHandle()?.admit?.(TSKindId.AssertStatement, [config]);
+	const _condition = kindIdStorage<NonNullable<T.AssertStatement['_condition']>>(config.condition);
+	const _message = kindIdStorage<NonNullable<T.AssertStatement['_message']>>(config.message);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'assert_statement', { expressions: _expression });
+	if (handle !== undefined) admitChildren(handle, 'assert_statement', { condition: _condition, message: _message });
 	const node = {
 		$type: TSKindId.AssertStatement as const,
-		_expression,
+		_condition,
+		_message,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		expressions: () => hydrateStoredSlots(node, '_expression'),
+		condition: () => hydrateStoredSlot(node, '_condition'),
+		message: () => hydrateStoredSlot(node, '_message'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -947,25 +953,38 @@ export function buildAssertStatement(...children: NonEmptyArray<Admit<T.Expressi
 		$engine: handle && (() => handle.current),
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expressions: buildAssertStatement$with$expressions, [RECEIVER]: node };
+	node.$with = {
+		condition: buildAssertStatement$with$condition,
+		message: buildAssertStatement$with$message,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AssertStatement.Bound;
 }
 
 function buildAssertStatement$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
+	const config = node[INPUT] as T.AssertStatement.Config;
 	switch (setter) {
-		case 'expressions':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression>>) =>
-				rebuilt(node, handle, () => buildAssertStatement(...restItems('expressions', vs)))
+		case 'condition':
+			return applySetter(args, (value: Admit<NonNullable<T.AssertStatement.Config>['condition']>) =>
+				rebuilt(node, handle, () => buildAssertStatement({ ...config, condition: value }))
+			);
+		case 'message':
+			return applySetter(args, (value?: Admit<NonNullable<T.AssertStatement.Config>['message']>) =>
+				rebuilt(node, handle, () => buildAssertStatement({ ...config, message: value }))
 			);
 	}
 	throw new Error(`assert_statement has no $with.${setter}`);
 }
-function buildAssertStatement$with$expressions(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildAssertStatement$with(receiverOf(this, '$with.expressions'), 'expressions', args);
+function buildAssertStatement$with$condition(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildAssertStatement$with(receiverOf(this, '$with.condition'), 'condition', args);
+}
+function buildAssertStatement$with$message(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildAssertStatement$with(receiverOf(this, '$with.message'), 'message', args);
 }
 
 export function buildExpressionStatement<
@@ -1273,24 +1292,24 @@ export const buildContinueStatement: TSKindId.ContinueStatement = TSKindId.Conti
 export function buildIfStatement<
 	ConditionSlot extends T.IfStatement.Config['condition'],
 	ConsequenceSlot extends T.IfStatement.Config['consequence'],
-	AlternativesSlot extends T.IfStatement.Config['alternatives']
+	AlternativeSlot extends T.IfStatement.Config['alternative']
 >(
 	config: RefusingConfig<
 		T.IfStatement.Config,
-		{ condition: ConditionSlot; consequence: ConsequenceSlot; alternatives: AlternativesSlot }
+		{ condition: ConditionSlot; consequence: ConsequenceSlot; alternative: AlternativeSlot }
 	>
 ): T.IfStatement.Bound;
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.IfStatement, [config]);
 	const _condition = kindIdStorage<NonNullable<T.IfStatement['_condition']>>(config.condition);
 	const _consequence = config.consequence;
-	const _alternative = listStorage<NonNullable<T.IfStatement['_alternative']>>(config.alternatives ?? []);
+	const _alternative = config.alternative;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'if_statement', {
 			condition: _condition,
 			consequence: _consequence,
-			alternatives: _alternative
+			alternative: _alternative
 		});
 	const node = {
 		$type: TSKindId.IfStatement as const,
@@ -1301,7 +1320,7 @@ export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bo
 		$with: undefined as unknown as object,
 		condition: () => hydrateStoredSlot(node, '_condition'),
 		consequence: () => hydrateStoredSlot(node, '_consequence'),
-		alternatives: () => hydrateStoredSlots(node, '_alternative'),
+		alternative: () => hydrateStoredSlot(node, '_alternative'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -1316,7 +1335,7 @@ export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bo
 	node.$with = {
 		condition: buildIfStatement$with$condition,
 		consequence: buildIfStatement$with$consequence,
-		alternatives: buildIfStatement$with$alternatives,
+		alternative: buildIfStatement$with$alternative,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1335,9 +1354,9 @@ function buildIfStatement$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (value: Admit<T.Suite>) =>
 				rebuilt(node, handle, () => buildIfStatement({ ...config, consequence: value }))
 			);
-		case 'alternatives':
-			return applySetter(args, (...values: Admit<(T.ElifClause | T.ElseClause)[]>) =>
-				rebuilt(node, handle, () => buildIfStatement({ ...config, alternatives: restItems('alternatives', values) }))
+		case 'alternative':
+			return applySetter(args, (value?: Admit<T.ElifClause | T.ElseClause>) =>
+				rebuilt(node, handle, () => buildIfStatement({ ...config, alternative: value }))
 			);
 	}
 	throw new Error(`if_statement has no $with.${setter}`);
@@ -1348,30 +1367,42 @@ function buildIfStatement$with$condition(this: Received<Held>, ...args: unknown[
 function buildIfStatement$with$consequence(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildIfStatement$with(receiverOf(this, '$with.consequence'), 'consequence', args);
 }
-function buildIfStatement$with$alternatives(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildIfStatement$with(receiverOf(this, '$with.alternatives'), 'alternatives', args);
+function buildIfStatement$with$alternative(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildIfStatement$with(receiverOf(this, '$with.alternative'), 'alternative', args);
 }
 
 export function buildElifClause<
 	ConditionSlot extends T.ElifClause.Config['condition'],
-	ConsequenceSlot extends T.ElifClause.Config['consequence']
+	ConsequenceSlot extends T.ElifClause.Config['consequence'],
+	AlternativeSlot extends T.ElifClause.Config['alternative']
 >(
-	config: RefusingConfig<T.ElifClause.Config, { condition: ConditionSlot; consequence: ConsequenceSlot }>
+	config: RefusingConfig<
+		T.ElifClause.Config,
+		{ condition: ConditionSlot; consequence: ConsequenceSlot; alternative: AlternativeSlot }
+	>
 ): T.ElifClause.Bound;
 export function buildElifClause(config: T.ElifClause.Config): T.ElifClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ElifClause, [config]);
 	const _condition = kindIdStorage<NonNullable<T.ElifClause['_condition']>>(config.condition);
 	const _consequence = config.consequence;
+	const _alternative = config.alternative;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'elif_clause', { condition: _condition, consequence: _consequence });
+	if (handle !== undefined)
+		admitChildren(handle, 'elif_clause', {
+			condition: _condition,
+			consequence: _consequence,
+			alternative: _alternative
+		});
 	const node = {
 		$type: TSKindId.ElifClause as const,
 		_condition,
 		_consequence,
+		_alternative,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		condition: () => hydrateStoredSlot(node, '_condition'),
 		consequence: () => hydrateStoredSlot(node, '_consequence'),
+		alternative: () => hydrateStoredSlot(node, '_alternative'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -1386,6 +1417,7 @@ export function buildElifClause(config: T.ElifClause.Config): T.ElifClause.Bound
 	node.$with = {
 		condition: buildElifClause$with$condition,
 		consequence: buildElifClause$with$consequence,
+		alternative: buildElifClause$with$alternative,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1404,6 +1436,10 @@ function buildElifClause$with(node: Held, setter: string, args: readonly unknown
 			return applySetter(args, (value: Admit<T.Suite>) =>
 				rebuilt(node, handle, () => buildElifClause({ ...config, consequence: value }))
 			);
+		case 'alternative':
+			return applySetter(args, (value?: Admit<T.ElifClause | T.ElseClause>) =>
+				rebuilt(node, handle, () => buildElifClause({ ...config, alternative: value }))
+			);
 	}
 	throw new Error(`elif_clause has no $with.${setter}`);
 }
@@ -1412,6 +1448,9 @@ function buildElifClause$with$condition(this: Received<Held>, ...args: unknown[]
 }
 function buildElifClause$with$consequence(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildElifClause$with(receiverOf(this, '$with.consequence'), 'consequence', args);
+}
+function buildElifClause$with$alternative(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildElifClause$with(receiverOf(this, '$with.alternative'), 'alternative', args);
 }
 
 export function buildElseClause<V extends Admit<T.Suite>>(value: V & RefuseUndeclared<V>): T.ElseClause.Bound;
@@ -1697,44 +1736,44 @@ function buildCaseClause$with$body(this: Received<Held>, ...args: unknown[]): un
 }
 
 export function buildForStatement<
-	LeftSlot extends T.ForStatement.Config['left'],
-	RightSlot extends T.ForStatement.Config['right'],
+	TargetSlot extends T.ForStatement.Config['target'],
+	IterableSlot extends T.ForStatement.Config['iterable'],
 	BodySlot extends T.ForStatement.Config['body'],
 	AlternativeSlot extends T.ForStatement.Config['alternative']
 >(
 	config: RefusingConfig<
 		T.ForStatement.Config,
-		{ left: LeftSlot; right: RightSlot; body: BodySlot; alternative: AlternativeSlot }
+		{ target: TargetSlot; iterable: IterableSlot; body: BodySlot; alternative: AlternativeSlot }
 	>
 ): T.ForStatement.Bound;
 export function buildForStatement(config: T.ForStatement.Config): T.ForStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ForStatement, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _left = config.left;
-	const _right = kindIdStorage<NonNullable<T.ForStatement['_right']>>(config.right);
+	const _target = config.target;
+	const _iterable = kindIdStorage<NonNullable<T.ForStatement['_iterable']>>(config.iterable);
 	const _body = config.body;
 	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'for_statement', {
 			async: _async,
-			left: _left,
-			right: _right,
+			target: _target,
+			iterable: _iterable,
 			body: _body,
 			alternative: _alternative
 		});
 	const node = {
 		$type: TSKindId.ForStatement as const,
 		_async,
-		_left,
-		_right,
+		_target,
+		_iterable,
 		_body,
 		_alternative,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		async: () => _async,
-		left: () => hydrateStoredSlot(node, '_left'),
-		right: () => hydrateStoredSlot(node, '_right'),
+		target: () => hydrateStoredSlot(node, '_target'),
+		iterable: () => hydrateStoredSlot(node, '_iterable'),
 		body: () => hydrateStoredSlot(node, '_body'),
 		alternative: () => hoistRead(hydrateStoredSlot(node, '_alternative'), [storedHop('body', '_body', false)], false),
 		$render: () => renderText(handle, node),
@@ -1750,8 +1789,8 @@ export function buildForStatement(config: T.ForStatement.Config): T.ForStatement
 	};
 	node.$with = {
 		async: buildForStatement$with$async,
-		left: buildForStatement$with$left,
-		right: buildForStatement$with$right,
+		target: buildForStatement$with$target,
+		iterable: buildForStatement$with$iterable,
 		body: buildForStatement$with$body,
 		alternative: buildForStatement$with$alternative,
 		[RECEIVER]: node
@@ -1768,13 +1807,13 @@ function buildForStatement$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(args, (value?: Admit<NonNullable<T.ForStatement.Config>['async']>) =>
 				rebuilt(node, handle, () => buildForStatement({ ...config, async: value }))
 			);
-		case 'left':
+		case 'target':
 			return applySetter(args, (value: Admit<T.Pattern | T.PatternList>) =>
-				rebuilt(node, handle, () => buildForStatement({ ...config, left: value }))
+				rebuilt(node, handle, () => buildForStatement({ ...config, target: value }))
 			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ForStatement.Config>['right']>) =>
-				rebuilt(node, handle, () => buildForStatement({ ...config, right: value }))
+		case 'iterable':
+			return applySetter(args, (value: Admit<NonNullable<T.ForStatement.Config>['iterable']>) =>
+				rebuilt(node, handle, () => buildForStatement({ ...config, iterable: value }))
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<T.Suite>) =>
@@ -1805,11 +1844,11 @@ function buildForStatement$with(node: Held, setter: string, args: readonly unkno
 function buildForStatement$with$async(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildForStatement$with(receiverOf(this, '$with.async'), 'async', args);
 }
-function buildForStatement$with$left(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildForStatement$with(receiverOf(this, '$with.left'), 'left', args);
+function buildForStatement$with$target(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildForStatement$with(receiverOf(this, '$with.target'), 'target', args);
 }
-function buildForStatement$with$right(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildForStatement$with(receiverOf(this, '$with.right'), 'right', args);
+function buildForStatement$with$iterable(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildForStatement$with(receiverOf(this, '$with.iterable'), 'iterable', args);
 }
 function buildForStatement$with$body(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildForStatement$with(receiverOf(this, '$with.body'), 'body', args);
@@ -1914,40 +1953,45 @@ function buildWhileStatement$with$alternative(this: Received<Held>, ...args: unk
 export function buildTryStatement<
 	BodySlot extends T.TryStatement.Config['body'],
 	HandlersSlot extends T.TryStatement.Config['handlers'],
-	AlternativeSlot extends T.TryStatement.Config['alternative'],
-	FinalizerSlot extends T.TryStatement.Config['finalizer']
+	ElseClauseSlot extends T.TryStatement.Config['elseClause'],
+	FinallyClauseSlot extends T.TryStatement.Config['finallyClause']
 >(
 	config: RefusingConfig<
 		T.TryStatement.Config,
-		{ body: BodySlot; handlers: HandlersSlot; alternative: AlternativeSlot; finalizer: FinalizerSlot }
+		{ body: BodySlot; handlers: HandlersSlot; elseClause: ElseClauseSlot; finallyClause: FinallyClauseSlot }
 	>
 ): T.TryStatement.Bound;
 export function buildTryStatement(config: T.TryStatement.Config): T.TryStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.TryStatement, [config]);
 	const _body = config.body;
 	const _handlers = listStorage<NonNullable<T.TryStatement['_handlers']>>(config.handlers ?? []);
-	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
-	const _finalizer = wrapHoisted(config.finalizer, (v: never) => buildFinallyClause(v), TSKindId.FinallyClause);
+	const _else_clause = wrapHoisted(config.elseClause, (v: never) => buildElseClause(v), TSKindId.ElseClause);
+	const _finally_clause = wrapHoisted(
+		config.finallyClause,
+		(v: never) => buildFinallyClause(v),
+		TSKindId.FinallyClause
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'try_statement', {
 			body: _body,
 			handlers: _handlers,
-			alternative: _alternative,
-			finalizer: _finalizer
+			elseClause: _else_clause,
+			finallyClause: _finally_clause
 		});
 	const node = {
 		$type: TSKindId.TryStatement as const,
 		_body,
 		_handlers,
-		_alternative,
-		_finalizer,
+		_else_clause,
+		_finally_clause,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		body: () => hydrateStoredSlot(node, '_body'),
 		handlers: () => hydrateStoredSlots(node, '_handlers'),
-		alternative: () => hoistRead(hydrateStoredSlot(node, '_alternative'), [storedHop('body', '_body', false)], false),
-		finalizer: () => hoistRead(hydrateStoredSlot(node, '_finalizer'), [storedHop('body', '_body', false)], false),
+		elseClause: () => hoistRead(hydrateStoredSlot(node, '_else_clause'), [storedHop('body', '_body', false)], false),
+		finallyClause: () =>
+			hoistRead(hydrateStoredSlot(node, '_finally_clause'), [storedHop('body', '_body', false)], false),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -1962,8 +2006,8 @@ export function buildTryStatement(config: T.TryStatement.Config): T.TryStatement
 	node.$with = {
 		body: buildTryStatement$with$body,
 		handlers: buildTryStatement$with$handlers,
-		alternative: buildTryStatement$with$alternative,
-		finalizer: buildTryStatement$with$finalizer,
+		elseClause: buildTryStatement$with$elseClause,
+		finallyClause: buildTryStatement$with$finallyClause,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1982,38 +2026,38 @@ function buildTryStatement$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(args, (...values: Admit<T.ExceptClause[]>) =>
 				rebuilt(node, handle, () => buildTryStatement({ ...config, handlers: restItems('handlers', values) }))
 			);
-		case 'alternative':
+		case 'elseClause':
 			return hoistedWith(
 				node,
-				'alternative',
-				'_alternative',
+				'elseClause',
+				'_else_clause',
 				'body',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.TryStatement.Config>['alternative']>) =>
-						rebuilt(node, handle, () => buildTryStatement({ ...config, alternative: value }))
+					applySetter(args, (value?: Admit<NonNullable<T.TryStatement.Config>['elseClause']>) =>
+						rebuilt(node, handle, () => buildTryStatement({ ...config, elseClause: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildElseClause(v), TSKindId.ElseClause)),
 				TSKindId.ElseClause
 			);
-		case 'finalizer':
+		case 'finallyClause':
 			return hoistedWith(
 				node,
-				'finalizer',
-				'_finalizer',
+				'finallyClause',
+				'_finally_clause',
 				'body',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.TryStatement.Config>['finalizer']>) =>
-						rebuilt(node, handle, () => buildTryStatement({ ...config, finalizer: value }))
+					applySetter(args, (value?: Admit<NonNullable<T.TryStatement.Config>['finallyClause']>) =>
+						rebuilt(node, handle, () => buildTryStatement({ ...config, finallyClause: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
@@ -2029,11 +2073,11 @@ function buildTryStatement$with$body(this: Received<Held>, ...args: unknown[]): 
 function buildTryStatement$with$handlers(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildTryStatement$with(receiverOf(this, '$with.handlers'), 'handlers', args);
 }
-function buildTryStatement$with$alternative(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildTryStatement$with(receiverOf(this, '$with.alternative'), 'alternative', args);
+function buildTryStatement$with$elseClause(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildTryStatement$with(receiverOf(this, '$with.elseClause'), 'elseClause', args);
 }
-function buildTryStatement$with$finalizer(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildTryStatement$with(receiverOf(this, '$with.finalizer'), 'finalizer', args);
+function buildTryStatement$with$finallyClause(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildTryStatement$with(receiverOf(this, '$with.finallyClause'), 'finallyClause', args);
 }
 
 export function buildExceptClause<
@@ -2166,28 +2210,26 @@ function buildFinallyClause$with$body(this: Received<Held>, ...args: unknown[]):
 }
 
 export function buildWithStatement<
-	WithClauseSlot extends T.WithStatement.Config['withClause'],
+	ResourcesSlot extends T.WithStatement.Config['resources'],
 	BodySlot extends T.WithStatement.Config['body']
->(
-	config: RefusingConfig<T.WithStatement.Config, { withClause: WithClauseSlot; body: BodySlot }>
-): T.WithStatement.Bound;
+>(config: RefusingConfig<T.WithStatement.Config, { resources: ResourcesSlot; body: BodySlot }>): T.WithStatement.Bound;
 export function buildWithStatement(config: T.WithStatement.Config): T.WithStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WithStatement, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _with_clause = config.withClause;
+	const _resources = config.resources;
 	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'with_statement', { async: _async, withClause: _with_clause, body: _body });
+		admitChildren(handle, 'with_statement', { async: _async, resources: _resources, body: _body });
 	const node = {
 		$type: TSKindId.WithStatement as const,
 		_async,
-		_with_clause,
+		_resources,
 		_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		async: () => _async,
-		withClause: () => hydrateStoredSlot(node, '_with_clause'),
+		resources: () => hydrateStoredSlot(node, '_resources'),
 		body: () => hydrateStoredSlot(node, '_body'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
@@ -2202,7 +2244,7 @@ export function buildWithStatement(config: T.WithStatement.Config): T.WithStatem
 	};
 	node.$with = {
 		async: buildWithStatement$with$async,
-		withClause: buildWithStatement$with$withClause,
+		resources: buildWithStatement$with$resources,
 		body: buildWithStatement$with$body,
 		[RECEIVER]: node
 	};
@@ -2218,9 +2260,9 @@ function buildWithStatement$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (value?: Admit<NonNullable<T.WithStatement.Config>['async']>) =>
 				rebuilt(node, handle, () => buildWithStatement({ ...config, async: value }))
 			);
-		case 'withClause':
+		case 'resources':
 			return applySetter(args, (value: Admit<T.WithClause>) =>
-				rebuilt(node, handle, () => buildWithStatement({ ...config, withClause: value }))
+				rebuilt(node, handle, () => buildWithStatement({ ...config, resources: value }))
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<T.Suite>) =>
@@ -2232,8 +2274,8 @@ function buildWithStatement$with(node: Held, setter: string, args: readonly unkn
 function buildWithStatement$with$async(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildWithStatement$with(receiverOf(this, '$with.async'), 'async', args);
 }
-function buildWithStatement$with$withClause(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildWithStatement$with(receiverOf(this, '$with.withClause'), 'withClause', args);
+function buildWithStatement$with$resources(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildWithStatement$with(receiverOf(this, '$with.resources'), 'resources', args);
 }
 function buildWithStatement$with$body(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildWithStatement$with(receiverOf(this, '$with.body'), 'body', args);
@@ -4518,14 +4560,14 @@ function buildKeywordPattern$with$pattern(this: Received<Held>, ...args: unknown
 }
 
 export function buildClassPattern<
-	TypeSlot extends T.ClassPattern.Config['type'],
-	FieldsSlot extends T.ClassPattern.Config['fields']
->(config: RefusingConfig<T.ClassPattern.Config, { type: TypeSlot; fields: FieldsSlot }>): T.ClassPattern.Bound;
+	NameSlot extends T.ClassPattern.Config['name'],
+	ArgumentsSlot extends T.ClassPattern.Config['arguments']
+>(config: RefusingConfig<T.ClassPattern.Config, { name: NameSlot; arguments: ArgumentsSlot }>): T.ClassPattern.Bound;
 export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassPattern, [config]);
-	const _type = config.type;
-	const _fields = wrapHoisted(
-		config.fields,
+	const _name = config.name;
+	const _arguments = wrapHoisted(
+		config.arguments,
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
@@ -4535,17 +4577,17 @@ export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern
 		TSKindId.ListPatternCasePatterns
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'class_pattern', { type: _type, fields: _fields });
+	if (handle !== undefined) admitChildren(handle, 'class_pattern', { name: _name, arguments: _arguments });
 	const node = {
 		$type: TSKindId.ClassPattern as const,
-		_type,
-		_fields,
+		_name,
+		_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		type: () => hydrateStoredSlot(node, '_type'),
-		fields: () =>
+		name: () => hydrateStoredSlot(node, '_name'),
+		arguments: () =>
 			hoistRead(
-				hydrateStoredSlot(node, '_fields'),
+				hydrateStoredSlot(node, '_arguments'),
 				[storedHop('items', '_item', true), storedHop('content', '_content', false)],
 				true
 			),
@@ -4560,7 +4602,7 @@ export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern
 		[INPUT]: config,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: buildClassPattern$with$type, fields: buildClassPattern$with$fields, [RECEIVER]: node };
+	node.$with = { name: buildClassPattern$with$name, arguments: buildClassPattern$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ClassPattern.Bound;
 }
@@ -4569,23 +4611,23 @@ function buildClassPattern$with(node: Held, setter: string, args: readonly unkno
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ClassPattern.Config;
 	switch (setter) {
-		case 'type':
+		case 'name':
 			return applySetter(args, (value: Admit<T.DottedName>) =>
-				rebuilt(node, handle, () => buildClassPattern({ ...config, type: value }))
+				rebuilt(node, handle, () => buildClassPattern({ ...config, name: value }))
 			);
-		case 'fields':
+		case 'arguments':
 			return hoistedWith(
 				node,
-				'fields',
-				'_fields',
+				'arguments',
+				'_arguments',
 				'items',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.ClassPattern.Config>['fields']>) =>
-						rebuilt(node, handle, () => buildClassPattern({ ...config, fields: value }))
+					applySetter(args, (value?: Admit<NonNullable<T.ClassPattern.Config>['arguments']>) =>
+						rebuilt(node, handle, () => buildClassPattern({ ...config, arguments: value }))
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -4601,11 +4643,11 @@ function buildClassPattern$with(node: Held, setter: string, args: readonly unkno
 	}
 	throw new Error(`class_pattern has no $with.${setter}`);
 }
-function buildClassPattern$with$type(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildClassPattern$with(receiverOf(this, '$with.type'), 'type', args);
+function buildClassPattern$with$name(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildClassPattern$with(receiverOf(this, '$with.name'), 'name', args);
 }
-function buildClassPattern$with$fields(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildClassPattern$with(receiverOf(this, '$with.fields'), 'fields', args);
+function buildClassPattern$with$arguments(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildClassPattern$with(receiverOf(this, '$with.arguments'), 'arguments', args);
 }
 
 export function buildComplexPattern<
@@ -8183,17 +8225,17 @@ function buildCollectionElements$with$delimiter(this: Received<Held>, ...args: u
 }
 
 export function buildForInClause<
-	LeftSlot extends T.ForInClause.Config['left'],
-	RightsSlot extends T.ForInClause.Config['rights']
+	TargetSlot extends T.ForInClause.Config['target'],
+	IterablesSlot extends T.ForInClause.Config['iterables']
 >(
-	config: RefusingConfig<T.ForInClause.Config, { left: LeftSlot; rights: RightsSlot }>,
+	config: RefusingConfig<T.ForInClause.Config, { target: TargetSlot; iterables: IterablesSlot }>,
 	options?: T.ForInClause.Options
 ): T.ForInClause.Bound;
 export function buildForInClause(config: T.ForInClause.Config, options?: T.ForInClause.Options): T.ForInClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInClause, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _left = config.left;
-	const _right = listStorage<NonNullable<T.ForInClause['_right']>>(config.rights, kindIdStorage);
+	const _target = config.target;
+	const _iterables = listStorage<NonNullable<T.ForInClause['_iterables']>>(config.iterables, kindIdStorage);
 	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.ForInClause['_trailing_comma']>>(
 		blankArmStored(options?.trailingComma),
 		[[',', TSKindId.Comma] as const]
@@ -8202,21 +8244,21 @@ export function buildForInClause(config: T.ForInClause.Config, options?: T.ForIn
 	if (handle !== undefined)
 		admitChildren(handle, 'for_in_clause', {
 			async: _async,
-			left: _left,
-			rights: _right,
+			target: _target,
+			iterables: _iterables,
 			trailingComma: _trailing_comma
 		});
 	const node = {
 		$type: TSKindId.ForInClause as const,
 		_async,
-		_left,
-		_right,
+		_target,
+		_iterables,
 		_trailing_comma,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		async: () => _async,
-		left: () => hydrateStoredSlot(node, '_left'),
-		rights: () => hydrateStoredSlots(node, '_right'),
+		target: () => hydrateStoredSlot(node, '_target'),
+		iterables: () => hydrateStoredSlots(node, '_iterables'),
 		trailingComma: () => blankArmRead(_trailing_comma),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
@@ -8232,8 +8274,8 @@ export function buildForInClause(config: T.ForInClause.Config, options?: T.ForIn
 	};
 	node.$with = {
 		async: buildForInClause$with$async,
-		left: buildForInClause$with$left,
-		rights: buildForInClause$with$rights,
+		target: buildForInClause$with$target,
+		iterables: buildForInClause$with$iterables,
 		trailingComma: buildForInClause$with$trailingComma,
 		[RECEIVER]: node
 	};
@@ -8250,18 +8292,23 @@ function buildForInClause$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (value?: Admit<NonNullable<T.ForInClause.Config>['async']>) =>
 				rebuilt(node, handle, () => buildForInClause({ ...config, async: value }, options))
 			);
-		case 'left':
+		case 'target':
 			return applySetter(args, (value: Admit<T.Pattern | T.PatternList>) =>
-				rebuilt(node, handle, () => buildForInClause({ ...config, left: value }, options))
+				rebuilt(node, handle, () => buildForInClause({ ...config, target: value }, options))
 			);
-		case 'rights':
+		case 'iterables':
 			return applySetter(
 				args,
 				(
 					...values: Admit<
-						NonEmptyArray<Extract<NonNullable<NonNullable<T.ForInClause.Config>['rights']>, readonly unknown[]>[number]>
+						NonEmptyArray<
+							Extract<NonNullable<NonNullable<T.ForInClause.Config>['iterables']>, readonly unknown[]>[number]
+						>
 					>
-				) => rebuilt(node, handle, () => buildForInClause({ ...config, rights: restItems('rights', values) }, options))
+				) =>
+					rebuilt(node, handle, () =>
+						buildForInClause({ ...config, iterables: restItems('iterables', values) }, options)
+					)
 			);
 		case 'trailingComma':
 			return applySetter(args, (spelling: TSKindId.Comma | null) =>
@@ -8273,11 +8320,11 @@ function buildForInClause$with(node: Held, setter: string, args: readonly unknow
 function buildForInClause$with$async(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildForInClause$with(receiverOf(this, '$with.async'), 'async', args);
 }
-function buildForInClause$with$left(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildForInClause$with(receiverOf(this, '$with.left'), 'left', args);
+function buildForInClause$with$target(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildForInClause$with(receiverOf(this, '$with.target'), 'target', args);
 }
-function buildForInClause$with$rights(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildForInClause$with(receiverOf(this, '$with.rights'), 'rights', args);
+function buildForInClause$with$iterables(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildForInClause$with(receiverOf(this, '$with.iterables'), 'iterables', args);
 }
 function buildForInClause$with$trailingComma(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildForInClause$with(receiverOf(this, '$with.trailingComma'), 'trailingComma', args);
@@ -13900,19 +13947,19 @@ function _buildWithClauseBare(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.WithClauseBare.Bound {
 	currentHandle()?.admit?.(TSKindId.WithClauseBare, elements);
-	const _items = elements;
+	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_items);
+	const listedItems = storedElements(_item);
 	const listedLength = listedItems.length;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'with_clause_bare', { items: _items });
+	if (handle !== undefined) admitChildren(handle, 'with_clause_bare', { items: _item });
 	const node = {
 		$type: TSKindId.WithClauseBare as const,
-		_items,
+		_item,
 		_delimiter,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		items: () => hoistRead(hydrateStoredSlots(node, '_items'), [storedHop('value', '_value', false)], true),
+		items: () => hoistRead(hydrateStoredSlots(node, '_item'), [storedHop('value', '_value', false)], true),
 		length: listedLength,
 		at: LIST_METHODS.at,
 		concat: LIST_METHODS.concat,
@@ -13976,7 +14023,7 @@ function buildWithClauseBare$with(node: Held, setter: string, args: readonly unk
 			return hoistedWith(
 				node,
 				'items',
-				'_items',
+				'_item',
 				'value',
 				false,
 				undefined,
@@ -14043,19 +14090,19 @@ export function buildWithClauseParen(...args: unknown[]) {
 			);
 }
 function _buildWithClauseParen(value: Admit<T.WithClauseWithItems>): T.WithClauseParen.Bound {
-	const _items = hydrateStored(value);
-	const listView = ownerView(_items, '_item');
-	if (listView.length === undefined) refuseParsedStub('_items');
+	const _with_items = hydrateStored(value);
+	const listView = ownerView(_with_items, '_item');
+	if (listView.length === undefined) refuseParsedStub('_with_items');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'with_clause_paren', { items: _items });
+	if (handle !== undefined) admitChildren(handle, 'with_clause_paren', { withItems: _with_items });
 	const node = {
 		$type: TSKindId.WithClauseParen as const,
-		_items,
+		_with_items,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		items: () =>
+		withItems: () =>
 			hoistRead(
-				hydrateStoredSlot(node, '_items'),
+				hydrateStoredSlot(node, '_with_items'),
 				[storedHop('items', '_item', true), storedHop('value', '_value', false)],
 				true
 			),
@@ -14101,7 +14148,7 @@ function _buildWithClauseParen(value: Admit<T.WithClauseWithItems>): T.WithClaus
 		[HANDLE]: handle,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { items: buildWithClauseParen$with$items, [RECEIVER]: node };
+	node.$with = { withItems: buildWithClauseParen$with$withItems, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	holdListItems(node, heldItems(listView.list));
 	return node as unknown as T.WithClauseParen.Bound;
@@ -14110,11 +14157,11 @@ function _buildWithClauseParen(value: Admit<T.WithClauseWithItems>): T.WithClaus
 function buildWithClauseParen$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	switch (setter) {
-		case 'items':
+		case 'withItems':
 			return hoistedWith(
 				node,
-				'items',
-				'_items',
+				'withItems',
+				'_with_items',
 				'items',
 				false,
 				undefined,
@@ -14136,8 +14183,8 @@ function buildWithClauseParen$with(node: Held, setter: string, args: readonly un
 	}
 	throw new Error(`with_clause_paren has no $with.${setter}`);
 }
-function buildWithClauseParen$with$items(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildWithClauseParen$with(receiverOf(this, '$with.items'), 'items', args);
+function buildWithClauseParen$with$withItems(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildWithClauseParen$with(receiverOf(this, '$with.withItems'), 'withItems', args);
 }
 
 export function buildSuiteInline<V extends Admit<T.SimpleStatementsElements | Admit<T.SimpleStatements>>>(

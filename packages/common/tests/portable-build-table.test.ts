@@ -141,8 +141,8 @@ describe('the portable build table', () => {
 	});
 
 	it("takes a tie the derived steps leave from the grammar's default arm", () => {
-		expect(armsOf('python', 'clause.resource').map((arm) => arm.kind)).toEqual([python.kinds.WithClauseBare, python.kinds.WithClauseParen]);
-		expect(armOf('python', 'clause.resource', python.kinds.WithClauseBare).when).toContainEqual({ variant: 'with_clause', value: python.kinds.WithClauseBare, default: true });
+		expect(armsOf('typescript', 'literal.string').map((arm) => arm.kind)).toEqual([typescript.kinds.StringDouble, typescript.kinds.StringSingle]);
+		expect(armOf('typescript', 'literal.string', typescript.kinds.StringDouble).when).toContainEqual({ variant: 'string', value: typescript.kinds.StringDouble, default: true });
 		expect(armOf('rust', 'declaration.macro', rust.kinds.MacroDefinitionParen).when).toContainEqual({ variant: 'macro_definition', value: rust.kinds.MacroDefinitionParen, default: true });
 	});
 
@@ -160,15 +160,10 @@ describe('the portable build table', () => {
 		});
 	});
 
-	it("gives rust's struct pattern forms a path each, so no pick by a slot's kinds lies between them", () => {
-		const paths = [
-			['pattern.struct', rust.kinds.StructPattern],
-			['pattern.struct.tuple', rust.kinds.TupleStructPattern]
-		] as const;
-		for (const [path, kind] of paths) {
-			expect(armsOf('rust', path).map((arm) => arm.kind)).toEqual([kind]);
-			expect(armOf('rust', path, kind).when.some((test) => 'kinds' in test)).toBe(false);
-		}
+	it("gives rust's struct pattern forms one construction path, each form's arm testing the other's slot absent", () => {
+		expect(armsOf('rust', 'pattern.expression.call.construct').map((arm) => arm.kind)).toEqual([rust.kinds.StructPattern, rust.kinds.TupleStructPattern]);
+		expect(armOf('rust', 'pattern.expression.call.construct', rust.kinds.StructPattern).when).toContainEqual({ absent: ['arguments'], required: ['type'] });
+		expect(armOf('rust', 'pattern.expression.call.construct', rust.kinds.TupleStructPattern).when).toContainEqual({ absent: ['fields'], required: ['type'] });
 	});
 
 	it("builds a form through its holder's mount, the step saying how the mount takes its input and which of its slot's forms it enters", () => {

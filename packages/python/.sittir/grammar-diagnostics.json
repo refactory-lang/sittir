@@ -560,6 +560,22 @@
   {
     "scope": "grammar",
     "grammar": "python",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.struct.fields: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.struct.type: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
     "code": "portable-value-unshaped",
     "severity": "warning",
     "canProceed": true,
@@ -579,7 +595,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.pattern: expression.member is a path the slot's type admits that arm 300's seats don't place, though another arm of pattern.rest does"
+    "message": "pattern.rest.pattern: expression.member is a path the slot's type admits that arm 301's seats don't place, though another arm of pattern.rest does"
   },
   {
     "scope": "grammar",
@@ -587,7 +603,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.pattern: expression.subscript is a path the slot's type admits that arm 300's seats don't place, though another arm of pattern.rest does"
+    "message": "pattern.rest.pattern: expression.subscript is a path the slot's type admits that arm 301's seats don't place, though another arm of pattern.rest does"
   },
   {
     "scope": "grammar",
@@ -595,7 +611,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.map.pattern: expression.member is a path the slot's type admits that arm 301's seats don't place, though another arm of pattern.rest.map does"
+    "message": "pattern.rest.map.pattern: expression.member is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest.map does"
   },
   {
     "scope": "grammar",
@@ -603,7 +619,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.map.pattern: expression.subscript is a path the slot's type admits that arm 301's seats don't place, though another arm of pattern.rest.map does"
+    "message": "pattern.rest.map.pattern: expression.subscript is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest.map does"
   },
   {
     "scope": "grammar",
@@ -611,7 +627,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.value: declaration.constant is a path the slot's type admits that arm 304's seats don't place, though another arm of declaration.variable does"
+    "message": "declaration.variable.value: declaration.constant is a path the slot's type admits that arm 305's seats don't place, though another arm of declaration.variable does"
   },
   {
     "scope": "grammar",
@@ -619,7 +635,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.value: declaration.variable is a path the slot's type admits that arm 304's seats don't place, though another arm of declaration.variable does"
+    "message": "declaration.variable.value: declaration.variable is a path the slot's type admits that arm 305's seats don't place, though another arm of declaration.variable does"
   },
   {
     "scope": "grammar",
@@ -636,14 +652,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "clause.import.wildcard: arm 143 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.resource.item: arm 169 builds value through more than one form"
   },
   {
     "scope": "grammar",
@@ -683,7 +691,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.equal: arm 311 builds through its holder"
+    "message": "element.comparator.comparison.equal: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -691,7 +699,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.greater: arm 311 builds through its holder"
+    "message": "element.comparator.comparison.greater: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -699,7 +707,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.greater_equal: arm 311 builds through its holder"
+    "message": "element.comparator.comparison.greater_equal: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -707,7 +715,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.less: arm 311 builds through its holder"
+    "message": "element.comparator.comparison.less: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -715,7 +723,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.less_equal: arm 311 builds through its holder"
+    "message": "element.comparator.comparison.less_equal: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -723,7 +731,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.not_equal: arm 311 builds through its holder"
+    "message": "element.comparator.comparison.not_equal: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -731,7 +739,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.not_equal.legacy: arm 311 builds through its holder"
+    "message": "element.comparator.comparison.not_equal.legacy: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -739,7 +747,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.identity.is: arm 311 builds through its holder"
+    "message": "element.comparator.identity.is: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -747,7 +755,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.identity.is_not: arm 311 builds through its holder"
+    "message": "element.comparator.identity.is_not: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -755,7 +763,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.membership.in: arm 311 builds through its holder"
+    "message": "element.comparator.membership.in: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -763,7 +771,15 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.membership.not_in: arm 311 builds through its holder"
+    "message": "element.comparator.membership.not_in: arm 312 builds through its holder"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "element.resource: arm 169 builds value through more than one form"
   },
   {
     "scope": "grammar",
@@ -979,7 +995,15 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.wildcard: arm 289 builds through its holder"
+    "message": "pattern.struct: type has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.wildcard: arm 290 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1028,5 +1052,37 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.nullable: a preset at typeParameter.types.items that is not one keyword or text"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:70741: TS2339 Property '$path' does not exist on type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)'."
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:70744: TS2345 Argument of type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)' is not assignable to parameter of type 'PathInput<PythonMap, \"statement.if\", \"if\">'."
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:73189: TS2339 Property '$path' does not exist on type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)'."
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:73192: TS2345 Argument of type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)' is not assignable to parameter of type 'PathInput<PythonMap, \"statement.if\", \"if\">'."
   }
 ]

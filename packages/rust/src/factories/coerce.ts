@@ -7072,16 +7072,18 @@ export function resolveForExpression_label(
 	return _resolveOneBranch<T.Label>(value, 'label', undefined, true);
 }
 
-export function resolveForExpression_left(value: T.ForExpression.LooseConfig['left']): Admit<T.ForExpression['_left']> {
+export function resolveForExpression_target(
+	value: T.ForExpression.LooseConfig['target']
+): Admit<T.ForExpression['_target']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () => _resolveOne<T.Pattern>(value, _K23, _K24)),
 		[]
 	);
 }
 
-export function resolveForExpression_right(
-	value: T.ForExpression.LooseConfig['right']
-): Admit<T.ForExpression['_right']> {
+export function resolveForExpression_iterable(
+	value: T.ForExpression.LooseConfig['iterable']
+): Admit<T.ForExpression['_iterable']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () => _resolveOne<T.Expression>(value, _K12, _K13)),
 		[]
@@ -7101,8 +7103,8 @@ export function coerceToForExpression(input: T.ForExpression.Loose): ReturnType<
 	currentHandle()?.admit?.(TSKindId.ForExpression, [input]);
 	return F.buildForExpression({
 		label: resolveForExpression_label(input.label),
-		left: resolveForExpression_left(input.left),
-		right: resolveForExpression_right(input.right),
+		target: resolveForExpression_target(input.target),
+		iterable: resolveForExpression_iterable(input.iterable),
 		body: resolveForExpression_body(input.body) ?? F.buildBlock()
 	});
 }
@@ -7565,9 +7567,9 @@ export function resolveTupleStructPattern_type(
 	return _resolveOne<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>(value, _K16, _K52);
 }
 
-export function resolveTupleStructPattern_fields(
-	value: T.TupleStructPattern.LooseConfig['fields']
-): T.TupleStructPattern.Config['fields'] {
+export function resolveTupleStructPattern_arguments(
+	value: T.TupleStructPattern.LooseConfig['arguments']
+): T.TupleStructPattern.Config['arguments'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToPatterns(...(value as unknown as Parameters<typeof coerceToPatterns>))
 		: _resolveOneBranch<T.Patterns>(
@@ -7575,7 +7577,7 @@ export function resolveTupleStructPattern_fields(
 				'patterns',
 				undefined,
 				true
-			)) as unknown as T.TupleStructPattern.Config['fields'];
+			)) as unknown as T.TupleStructPattern.Config['arguments'];
 }
 
 export function coerceToTupleStructPattern<const I extends T.TupleStructPattern.Loose>(
@@ -7589,7 +7591,7 @@ export function coerceToTupleStructPattern(
 	currentHandle()?.admit?.(TSKindId.TupleStructPattern, [input]);
 	return F.buildTupleStructPattern({
 		type: resolveTupleStructPattern_type(input.type),
-		fields: resolveTupleStructPattern_fields(input.fields)
+		arguments: resolveTupleStructPattern_arguments(input.arguments)
 	});
 }
 
@@ -13397,7 +13399,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		match_pattern: ['pattern', 'condition'],
 		while_expression: ['label', 'condition', 'body'],
 		loop_expression: ['label', 'body'],
-		for_expression: ['label', 'left', 'right', 'body'],
+		for_expression: ['label', 'target', 'iterable', 'body'],
 		const_block: ['body'],
 		closure_parameters: ['parameters'],
 		label: ['name'],
@@ -13414,7 +13416,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		generic_pattern: ['name', 'typeArguments'],
 		tuple_pattern: ['elements'],
 		slice_pattern: ['elements'],
-		tuple_struct_pattern: ['type', 'fields'],
+		tuple_struct_pattern: ['type', 'arguments'],
 		struct_pattern: ['type', 'fields'],
 		mut_pattern: ['pattern'],
 		ref_pattern: ['pattern'],

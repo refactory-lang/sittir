@@ -9815,32 +9815,35 @@ function buildLoopExpression$with$body(this: Received<Held>, ...args: unknown[])
 
 export function buildForExpression<
 	LabelSlot extends T.ForExpression.Config['label'],
-	LeftSlot extends T.ForExpression.Config['left'],
-	RightSlot extends T.ForExpression.Config['right'],
+	TargetSlot extends T.ForExpression.Config['target'],
+	IterableSlot extends T.ForExpression.Config['iterable'],
 	BodySlot extends T.ForExpression.Config['body']
 >(
-	config: RefusingConfig<T.ForExpression.Config, { label: LabelSlot; left: LeftSlot; right: RightSlot; body: BodySlot }>
+	config: RefusingConfig<
+		T.ForExpression.Config,
+		{ label: LabelSlot; target: TargetSlot; iterable: IterableSlot; body: BodySlot }
+	>
 ): T.ForExpression.Bound;
 export function buildForExpression(config: T.ForExpression.Config): T.ForExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.ForExpression, [config]);
 	const _label = config.label;
-	const _left = kindIdStorage<NonNullable<T.ForExpression['_left']>>(config.left);
-	const _right = kindIdStorage<NonNullable<T.ForExpression['_right']>>(config.right);
+	const _target = kindIdStorage<NonNullable<T.ForExpression['_target']>>(config.target);
+	const _iterable = kindIdStorage<NonNullable<T.ForExpression['_iterable']>>(config.iterable);
 	const _body = orDefault(config.body, () => buildBlock());
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_expression', { label: _label, left: _left, right: _right, body: _body });
+		admitChildren(handle, 'for_expression', { label: _label, target: _target, iterable: _iterable, body: _body });
 	const node = {
 		$type: TSKindId.ForExpression as const,
 		_label,
-		_left,
-		_right,
+		_target,
+		_iterable,
 		_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		label: () => hydrateStoredSlot(node, '_label'),
-		left: () => hydrateStoredSlot(node, '_left'),
-		right: () => hydrateStoredSlot(node, '_right'),
+		target: () => hydrateStoredSlot(node, '_target'),
+		iterable: () => hydrateStoredSlot(node, '_iterable'),
 		body: () => hydrateStoredSlot(node, '_body'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
@@ -9855,8 +9858,8 @@ export function buildForExpression(config: T.ForExpression.Config): T.ForExpress
 	};
 	node.$with = {
 		label: buildForExpression$with$label,
-		left: buildForExpression$with$left,
-		right: buildForExpression$with$right,
+		target: buildForExpression$with$target,
+		iterable: buildForExpression$with$iterable,
 		body: buildForExpression$with$body,
 		[RECEIVER]: node
 	};
@@ -9872,13 +9875,13 @@ function buildForExpression$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (value?: Admit<T.Label>) =>
 				rebuilt(node, handle, () => buildForExpression({ ...config, label: value }))
 			);
-		case 'left':
-			return applySetter(args, (value: Admit<NonNullable<T.ForExpression.Config>['left']>) =>
-				rebuilt(node, handle, () => buildForExpression({ ...config, left: value }))
+		case 'target':
+			return applySetter(args, (value: Admit<NonNullable<T.ForExpression.Config>['target']>) =>
+				rebuilt(node, handle, () => buildForExpression({ ...config, target: value }))
 			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ForExpression.Config>['right']>) =>
-				rebuilt(node, handle, () => buildForExpression({ ...config, right: value }))
+		case 'iterable':
+			return applySetter(args, (value: Admit<NonNullable<T.ForExpression.Config>['iterable']>) =>
+				rebuilt(node, handle, () => buildForExpression({ ...config, iterable: value }))
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<T.Block>) =>
@@ -9890,11 +9893,11 @@ function buildForExpression$with(node: Held, setter: string, args: readonly unkn
 function buildForExpression$with$label(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildForExpression$with(receiverOf(this, '$with.label'), 'label', args);
 }
-function buildForExpression$with$left(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildForExpression$with(receiverOf(this, '$with.left'), 'left', args);
+function buildForExpression$with$target(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildForExpression$with(receiverOf(this, '$with.target'), 'target', args);
 }
-function buildForExpression$with$right(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildForExpression$with(receiverOf(this, '$with.right'), 'right', args);
+function buildForExpression$with$iterable(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildForExpression$with(receiverOf(this, '$with.iterable'), 'iterable', args);
 }
 function buildForExpression$with$body(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildForExpression$with(receiverOf(this, '$with.body'), 'body', args);
@@ -11070,29 +11073,29 @@ function buildSlicePattern$with$elements(this: Received<Held>, ...args: unknown[
 
 export function buildTupleStructPattern<
 	TypeSlot extends T.TupleStructPattern.Config['type'],
-	FieldsSlot extends T.TupleStructPattern.Config['fields']
+	ArgumentsSlot extends T.TupleStructPattern.Config['arguments']
 >(
-	config: RefusingConfig<T.TupleStructPattern.Config, { type: TypeSlot; fields: FieldsSlot }>
+	config: RefusingConfig<T.TupleStructPattern.Config, { type: TypeSlot; arguments: ArgumentsSlot }>
 ): T.TupleStructPattern.Bound;
 export function buildTupleStructPattern(config: T.TupleStructPattern.Config): T.TupleStructPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleStructPattern, [config]);
 	const _type = config.type;
-	const _fields = wrapHoisted(
-		config.fields,
+	const _arguments = wrapHoisted(
+		config.arguments,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildPatterns as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.Patterns
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'tuple_struct_pattern', { type: _type, fields: _fields });
+	if (handle !== undefined) admitChildren(handle, 'tuple_struct_pattern', { type: _type, arguments: _arguments });
 	const node = {
 		$type: TSKindId.TupleStructPattern as const,
 		_type,
-		_fields,
+		_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		type: () => hydrateStoredSlot(node, '_type'),
-		fields: () => hoistRead(hydrateStoredSlot(node, '_fields'), [listElementsHop(undefined, 'items')], true),
+		arguments: () => hoistRead(hydrateStoredSlot(node, '_arguments'), [listElementsHop(undefined, 'items')], true),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -11106,7 +11109,7 @@ export function buildTupleStructPattern(config: T.TupleStructPattern.Config): T.
 	};
 	node.$with = {
 		type: buildTupleStructPattern$with$type,
-		fields: buildTupleStructPattern$with$fields,
+		arguments: buildTupleStructPattern$with$arguments,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -11121,11 +11124,11 @@ function buildTupleStructPattern$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>) =>
 				rebuilt(node, handle, () => buildTupleStructPattern({ ...config, type: value }))
 			);
-		case 'fields':
+		case 'arguments':
 			return hoistedWith(
 				node,
-				'fields',
-				'_fields',
+				'arguments',
+				'_arguments',
 				'items',
 				true,
 				undefined,
@@ -11137,8 +11140,8 @@ function buildTupleStructPattern$with(node: Held, setter: string, args: readonly
 							listSlotWith(
 								args,
 								{ kind: TSKindId.Patterns as const, optional: true, make: buildPatterns },
-								(value?: Admit<NonNullable<T.TupleStructPattern.Config>['fields']>) =>
-									buildTupleStructPattern({ ...config, fields: value })
+								(value?: Admit<NonNullable<T.TupleStructPattern.Config>['arguments']>) =>
+									buildTupleStructPattern({ ...config, arguments: value })
 							)
 						)
 					),
@@ -11157,8 +11160,8 @@ function buildTupleStructPattern$with(node: Held, setter: string, args: readonly
 function buildTupleStructPattern$with$type(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildTupleStructPattern$with(receiverOf(this, '$with.type'), 'type', args);
 }
-function buildTupleStructPattern$with$fields(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildTupleStructPattern$with(receiverOf(this, '$with.fields'), 'fields', args);
+function buildTupleStructPattern$with$arguments(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildTupleStructPattern$with(receiverOf(this, '$with.arguments'), 'arguments', args);
 }
 
 export function buildStructPattern<

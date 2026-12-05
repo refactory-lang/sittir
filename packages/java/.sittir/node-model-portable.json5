@@ -2908,29 +2908,6 @@
       ]
     },
     "finally_clause": {
-      "vocab": "clause.finally",
-      "read": [
-        {
-          "vocab": "clause.finally",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "block",
-          "route": "slot",
-          "slot": "block",
-          "path": [
-            {
-              "owner": "finally_clause",
-              "slot": "block"
-            }
-          ]
-        }
-      ],
       "container": {
         "slot": "block",
         "kinds": [
@@ -4681,10 +4658,10 @@
       ]
     },
     "record_pattern": {
-      "vocab": "pattern.struct",
+      "vocab": "pattern.expression.call.construct",
       "read": [
         {
-          "vocab": "pattern.struct",
+          "vocab": "pattern.expression.call.construct",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4762,29 +4739,6 @@
       }
     },
     "resource": {
-      "vocab": "clause.resource.item",
-      "read": [
-        {
-          "vocab": "clause.resource.item",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "content",
-          "route": "slot",
-          "slot": "content",
-          "path": [
-            {
-              "owner": "resource",
-              "slot": "content"
-            }
-          ]
-        }
-      ],
       "container": {
         "slot": "content",
         "kinds": [
@@ -4797,29 +4751,6 @@
       }
     },
     "resource_specification": {
-      "vocab": "clause.resource",
-      "read": [
-        {
-          "vocab": "clause.resource",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "resources",
-          "route": "slot",
-          "slot": "resources",
-          "path": [
-            {
-              "owner": "resource_specification",
-              "slot": "resources"
-            }
-          ]
-        }
-      ],
       "container": {
         "slot": "resources",
         "kinds": [
@@ -6216,20 +6147,20 @@
       },
       {
         "depth": 2,
-        "paths": 57,
-        "kinds": 56,
-        "refinements": 5
+        "paths": 56,
+        "kinds": 53,
+        "refinements": 6
       },
       {
         "depth": 3,
         "paths": 53,
-        "kinds": 58,
-        "refinements": 28
+        "kinds": 57,
+        "refinements": 26
       },
       {
         "depth": 4,
-        "paths": 52,
-        "kinds": 16,
+        "paths": 53,
+        "kinds": 17,
         "refinements": 21
       },
       {

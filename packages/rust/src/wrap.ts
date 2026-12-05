@@ -9726,11 +9726,11 @@ export function wrapForExpression(data: T.ForExpression, tree: TreeHandle): T.Fo
 		label() {
 			return hydrateSlot<T.Label | undefined>(this, '_label', tree);
 		},
-		left() {
-			return hydrateSlot<T.Pattern>(this, '_left', tree);
+		target() {
+			return hydrateSlot<T.Pattern>(this, '_target', tree);
 		},
-		right() {
-			return hydrateSlot<T.Expression>(this, '_right', tree);
+		iterable() {
+			return hydrateSlot<T.Expression>(this, '_iterable', tree);
 		},
 		body() {
 			return hydrateSlot<T.Block>(this, '_body', tree);
@@ -9753,8 +9753,8 @@ export function wrapForExpression(data: T.ForExpression, tree: TreeHandle): T.Fo
 	};
 	node.$with = {
 		label: wrapForExpression$with$label,
-		left: wrapForExpression$with$left,
-		right: wrapForExpression$with$right,
+		target: wrapForExpression$with$target,
+		iterable: wrapForExpression$with$iterable,
 		body: wrapForExpression$with$body,
 		[RECEIVER]: node
 	};
@@ -9772,16 +9772,19 @@ function wrapForExpression$with(node: Held, setter: string, args: readonly unkno
 					wrapForExpression({ ...$edited(data), _label: admitSlot(handle, TSKindId.ForExpression, 'label', v) }, tree)
 				)
 			);
-		case 'left':
-			return applySetter(args, (v: NonNullable<T.ForExpression['_left']>) =>
+		case 'target':
+			return applySetter(args, (v: NonNullable<T.ForExpression['_target']>) =>
 				rebuilt(node, handle, () =>
-					wrapForExpression({ ...$edited(data), _left: admitSlot(handle, TSKindId.ForExpression, 'left', v) }, tree)
+					wrapForExpression({ ...$edited(data), _target: admitSlot(handle, TSKindId.ForExpression, 'target', v) }, tree)
 				)
 			);
-		case 'right':
-			return applySetter(args, (v: NonNullable<T.ForExpression['_right']>) =>
+		case 'iterable':
+			return applySetter(args, (v: NonNullable<T.ForExpression['_iterable']>) =>
 				rebuilt(node, handle, () =>
-					wrapForExpression({ ...$edited(data), _right: admitSlot(handle, TSKindId.ForExpression, 'right', v) }, tree)
+					wrapForExpression(
+						{ ...$edited(data), _iterable: admitSlot(handle, TSKindId.ForExpression, 'iterable', v) },
+						tree
+					)
 				)
 			);
 		case 'body':
@@ -9796,11 +9799,11 @@ function wrapForExpression$with(node: Held, setter: string, args: readonly unkno
 function wrapForExpression$with$label(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapForExpression$with(receiverOf(this, '$with.label'), 'label', args);
 }
-function wrapForExpression$with$left(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapForExpression$with(receiverOf(this, '$with.left'), 'left', args);
+function wrapForExpression$with$target(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapForExpression$with(receiverOf(this, '$with.target'), 'target', args);
 }
-function wrapForExpression$with$right(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapForExpression$with(receiverOf(this, '$with.right'), 'right', args);
+function wrapForExpression$with$iterable(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapForExpression$with(receiverOf(this, '$with.iterable'), 'iterable', args);
 }
 function wrapForExpression$with$body(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapForExpression$with(receiverOf(this, '$with.body'), 'body', args);
@@ -10906,9 +10909,9 @@ export function wrapTupleStructPattern(data: T.TupleStructPattern, tree: TreeHan
 		type() {
 			return hydrateSlot<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>(this, '_type', tree);
 		},
-		fields() {
+		arguments() {
 			return hoistRead(
-				hydrateSlot<T.Patterns | undefined>(this, '_fields', tree),
+				hydrateSlot<T.Patterns | undefined>(this, '_arguments', tree),
 				[listElementsHop(undefined, 'items')],
 				true
 			);
@@ -10929,7 +10932,11 @@ export function wrapTupleStructPattern(data: T.TupleStructPattern, tree: TreeHan
 		[READ_TREE]: tree,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: wrapTupleStructPattern$with$type, fields: wrapTupleStructPattern$with$fields, [RECEIVER]: node };
+	node.$with = {
+		type: wrapTupleStructPattern$with$type,
+		arguments: wrapTupleStructPattern$with$arguments,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TupleStructPattern.Parsed;
 }
@@ -10947,11 +10954,11 @@ function wrapTupleStructPattern$with(node: Held, setter: string, args: readonly 
 					)
 				)
 			);
-		case 'fields':
+		case 'arguments':
 			return hoistedWith(
 				node,
-				'fields',
-				'_fields',
+				'arguments',
+				'_arguments',
 				'items',
 				true,
 				undefined,
@@ -10963,9 +10970,9 @@ function wrapTupleStructPattern$with(node: Held, setter: string, args: readonly 
 							listSlotWith(
 								args,
 								{ kind: TSKindId.Patterns as const, optional: true, make: RAW.buildPatterns },
-								(v: NonNullable<T.TupleStructPattern['_fields']>) =>
+								(v: NonNullable<T.TupleStructPattern['_arguments']>) =>
 									wrapTupleStructPattern(
-										{ ...$edited(data), _fields: admitSlot(handle, TSKindId.TupleStructPattern, 'fields', v) },
+										{ ...$edited(data), _arguments: admitSlot(handle, TSKindId.TupleStructPattern, 'arguments', v) },
 										tree
 									)
 							)
@@ -10986,13 +10993,13 @@ function wrapTupleStructPattern$with(node: Held, setter: string, args: readonly 
 function wrapTupleStructPattern$with$type(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapTupleStructPattern$with(receiverOf(this, '$with.type'), 'type', args);
 }
-function wrapTupleStructPattern$with$fields(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapTupleStructPattern$with(receiverOf(this, '$with.fields'), 'fields', args);
+function wrapTupleStructPattern$with$arguments(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapTupleStructPattern$with(receiverOf(this, '$with.arguments'), 'arguments', args);
 }
 
-function wrapTupleStructPattern$fields$native(this: object) {
+function wrapTupleStructPattern$arguments$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.Patterns | undefined>(this, '_fields', tree);
+	return hydrateSlot<T.Patterns | undefined>(this, '_arguments', tree);
 }
 
 export function wrapStructPattern(data: T.StructPattern, tree: TreeHandle): T.StructPattern.Parsed {
@@ -26935,10 +26942,10 @@ function viewLoopExpression(data: RecordPosition, tree: TreeHandle): T.LoopExpre
 function viewForExpression$label(this: RecordHandle) {
 	return viewSlot<T.Label | undefined>(this, 2, 3, 1, 2);
 }
-function viewForExpression$left(this: RecordHandle) {
+function viewForExpression$target(this: RecordHandle) {
 	return viewSlot<T.Pattern>(this, 5, 4, 3, 3);
 }
-function viewForExpression$right(this: RecordHandle) {
+function viewForExpression$iterable(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 9, 4, 3, 4);
 }
 function viewForExpression$body(this: RecordHandle) {
@@ -26953,8 +26960,8 @@ function viewForExpression(data: RecordPosition, tree: TreeHandle): T.ForExpress
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		label: viewForExpression$label,
-		left: viewForExpression$left,
-		right: viewForExpression$right,
+		target: viewForExpression$target,
+		iterable: viewForExpression$iterable,
 		body: viewForExpression$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -26967,7 +26974,13 @@ function viewForExpression(data: RecordPosition, tree: TreeHandle): T.ForExpress
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { label: $with$label, left: $with$left, right: $with$right, body: $with$body, [RECEIVER]: node };
+	node.$with = {
+		label: $with$label,
+		target: $with$target,
+		iterable: $with$iterable,
+		body: $with$body,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ForExpression.Parsed;
 }
@@ -27551,10 +27564,10 @@ function viewSlicePattern(data: RecordPosition, tree: TreeHandle): T.SlicePatter
 function viewTupleStructPattern$type(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>(this, 2, 3, 1, 2);
 }
-function viewTupleStructPattern$fields(this: RecordHandle) {
+function viewTupleStructPattern$arguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.Patterns | undefined>(this, 5, 3, 1, 3), [listElementsHop(undefined, 'items')], true);
 }
-function viewTupleStructPattern$fields$native(this: RecordHandle) {
+function viewTupleStructPattern$arguments$native(this: RecordHandle) {
 	return viewSlot<T.Patterns | undefined>(this, 5, 3, 1, 3);
 }
 function viewTupleStructPattern(data: RecordPosition, tree: TreeHandle): T.TupleStructPattern.Parsed {
@@ -27566,7 +27579,7 @@ function viewTupleStructPattern(data: RecordPosition, tree: TreeHandle): T.Tuple
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		type: viewTupleStructPattern$type,
-		fields: viewTupleStructPattern$fields,
+		arguments: viewTupleStructPattern$arguments,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -27578,7 +27591,7 @@ function viewTupleStructPattern(data: RecordPosition, tree: TreeHandle): T.Tuple
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: $with$type, fields: $with$fields, [RECEIVER]: node };
+	node.$with = { type: $with$type, arguments: $with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TupleStructPattern.Parsed;
 }
@@ -33244,6 +33257,9 @@ function $with$input(this: Received<RecordPosition>, ...args: unknown[]): unknow
 function $with$items(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.items'), _wrap, 'items', args);
 }
+function $with$iterable(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.iterable'), _wrap, 'iterable', args);
+}
 function $with$label(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.label'), _wrap, 'label', args);
 }
@@ -33365,6 +33381,9 @@ function $with$subject(this: Received<RecordPosition>, ...args: unknown[]): unkn
 }
 function $with$suffix(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.suffix'), _wrap, 'suffix', args);
+}
+function $with$target(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.target'), _wrap, 'target', args);
 }
 function $with$tokenPatterns(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.tokenPatterns'), _wrap, 'tokenPatterns', args);
@@ -34383,10 +34402,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.TupleStructPattern]: Object.freeze({
-		fields(this: object) {
+		arguments(this: object) {
 			return isRecordPosition(this)
-				? viewTupleStructPattern$fields$native.call(this as unknown as RecordHandle)
-				: wrapTupleStructPattern$fields$native.call(this);
+				? viewTupleStructPattern$arguments$native.call(this as unknown as RecordHandle)
+				: wrapTupleStructPattern$arguments$native.call(this);
 		}
 	}),
 	[TSKindId.StructPattern]: Object.freeze({

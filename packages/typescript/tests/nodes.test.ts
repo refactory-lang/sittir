@@ -483,7 +483,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.switchStatement({
 				value: { $type: TSKindId.ParenthesizedExpressionTyped, expression: TSKindId.Undefined as never } as never,
-				body: [{ $type: TSKindId.SwitchCase, value: TSKindId.Undefined as never, statements: [] } as never]
+				body: [{ $type: TSKindId.SwitchCase, labels: TSKindId.Undefined as never, statements: [] } as never]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchStatement);
 			expectBuiltNode(node);
@@ -491,7 +491,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.switchStatement({
 				value: { $type: TSKindId.ParenthesizedExpressionTyped, expression: TSKindId.Undefined as never } as never,
-				body: [{ $type: TSKindId.SwitchCase, value: TSKindId.Undefined as never, statements: [] } as never]
+				body: [{ $type: TSKindId.SwitchCase, labels: TSKindId.Undefined as never, statements: [] } as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -522,12 +522,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('for_in_statement', () => {
 		it('factory produces correct type', () => {
 			const node = ir.forInStatement({
-				header: {
-					$type: TSKindId.ForHeaderLhs,
-					left: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never,
-					operator: TSKindId.InKeyword,
-					right: TSKindId.Undefined as never
-				} as never,
+				target: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never,
+				operator: 'in',
+				iterable: TSKindId.Undefined as never,
 				body: TSKindId.EmptyStatement as never
 			});
 			expect(node.$type).toBe(TSKindId.ForInStatement);
@@ -535,12 +532,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.forInStatement({
-				header: {
-					$type: TSKindId.ForHeaderLhs,
-					left: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never,
-					operator: TSKindId.InKeyword,
-					right: TSKindId.Undefined as never
-				} as never,
+				target: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never,
+				operator: 'in',
+				iterable: TSKindId.Undefined as never,
 				body: TSKindId.EmptyStatement as never
 			});
 			const rendered = node.$render!();
@@ -723,12 +717,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('switch_case', () => {
 		it('factory produces correct type', () => {
-			const node = ir.switchCase({ value: TSKindId.Undefined as never });
+			const node = ir.switchCase({ labels: TSKindId.Undefined as never });
 			expect(node.$type).toBe(TSKindId.SwitchCase);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.switchCase({ value: TSKindId.Undefined as never });
+			const node = ir.switchCase({ labels: TSKindId.Undefined as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -3738,6 +3732,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('default_case_label', () => {
+		it('is the kind id', () => {
+			expect(ir.defaultCaseLabel).toBe(TSKindId.DefaultCaseLabel);
+		});
+	});
+
 	describe('empty_member', () => {
 		it('is the kind id', () => {
 			expect(ir.emptyMember).toBe(TSKindId.EmptyMember);
@@ -5376,88 +5376,51 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('for_header_lhs', () => {
+	describe('for_declaration_var_kind', () => {
 		it('factory produces correct type', () => {
-			const node = ir.forHeaderLhs({
-				left: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never,
-				operator: 'in',
-				right: TSKindId.Undefined as never
-			});
-			expect(node.$type).toBe(TSKindId.ForHeaderLhs);
+			const node = ir.forDeclarationVarKind({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			expect(node.$type).toBe(TSKindId.ForDeclarationVarKind);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.forHeaderLhs({
-				left: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never,
-				operator: 'in',
-				right: TSKindId.Undefined as never
-			});
+			const node = ir.forDeclarationVarKind({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 
-	describe('for_header_var_kind', () => {
+	describe('for_declaration_let_const_kind', () => {
 		it('factory produces correct type', () => {
-			const node = ir.forHeaderVarKind({
-				left: { $type: TSKindId.Identifier, text: 'test' } as never,
-				operator: 'in',
-				right: TSKindId.Undefined as never
-			});
-			expect(node.$type).toBe(TSKindId.ForHeaderVarKind);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.forHeaderVarKind({
-				left: { $type: TSKindId.Identifier, text: 'test' } as never,
-				operator: 'in',
-				right: TSKindId.Undefined as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('for_header_let_const_kind', () => {
-		it('factory produces correct type', () => {
-			const node = ir.forHeaderLetConstKind({
+			const node = ir.forDeclarationLetConstKind({
 				kind: 'let',
-				left: { $type: TSKindId.Identifier, text: 'test' } as never,
-				operator: 'in',
-				right: TSKindId.Undefined as never
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
-			expect(node.$type).toBe(TSKindId.ForHeaderLetConstKind);
+			expect(node.$type).toBe(TSKindId.ForDeclarationLetConstKind);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.forHeaderLetConstKind({
+			const node = ir.forDeclarationLetConstKind({
 				kind: 'let',
-				left: { $type: TSKindId.Identifier, text: 'test' } as never,
-				operator: 'in',
-				right: TSKindId.Undefined as never
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 
-	describe('for_header_using_kind', () => {
+	describe('for_declaration_using_kind', () => {
 		it('factory produces correct type', () => {
-			const node = ir.forHeaderUsingKind({
+			const node = ir.forDeclarationUsingKind({
 				kind: 'using',
-				left: { $type: TSKindId.Identifier, text: 'test' } as never,
-				operator: 'in',
-				right: TSKindId.Undefined as never
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
-			expect(node.$type).toBe(TSKindId.ForHeaderUsingKind);
+			expect(node.$type).toBe(TSKindId.ForDeclarationUsingKind);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.forHeaderUsingKind({
+			const node = ir.forDeclarationUsingKind({
 				kind: 'using',
-				left: { $type: TSKindId.Identifier, text: 'test' } as never,
-				operator: 'in',
-				right: TSKindId.Undefined as never
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

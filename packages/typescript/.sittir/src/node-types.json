@@ -40,28 +40,6 @@
     ]
   },
   {
-    "type": "_for_header",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "for_header_let_const_kind",
-        "named": true
-      },
-      {
-        "type": "for_header_lhs",
-        "named": true
-      },
-      {
-        "type": "for_header_using_kind",
-        "named": true
-      },
-      {
-        "type": "for_header_var_kind",
-        "named": true
-      }
-    ]
-  },
-  {
     "type": "_for_initializer",
     "named": true,
     "subtypes": [
@@ -307,6 +285,24 @@
       },
       {
         "type": "yield_expression",
+        "named": true
+      }
+    ]
+  },
+  {
+    "type": "for_declaration",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "for_declaration_let_const_kind",
+        "named": true
+      },
+      {
+        "type": "for_declaration_using_kind",
+        "named": true
+      },
+      {
+        "type": "for_declaration_var_kind",
         "named": true
       }
     ]
@@ -2812,6 +2808,11 @@
     }
   },
   {
+    "type": "default_case_label",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "default_type",
     "named": true,
     "fields": {
@@ -3517,7 +3518,7 @@
     }
   },
   {
-    "type": "for_header_let_const_kind",
+    "type": "for_declaration_let_const_kind",
     "named": true,
     "fields": {
       "kind": {
@@ -3534,7 +3535,7 @@
           }
         ]
       },
-      "left": {
+      "name": {
         "multiple": false,
         "required": true,
         "types": [
@@ -3552,34 +3553,6 @@
           }
         ]
       },
-      "operator": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "in",
-            "named": false
-          },
-          {
-            "type": "of",
-            "named": false
-          }
-        ]
-      },
-      "right": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "sequence_expression",
-            "named": true
-          }
-        ]
-      },
       "terminator": {
         "multiple": false,
         "required": false,
@@ -3593,55 +3566,7 @@
     }
   },
   {
-    "type": "for_header_lhs",
-    "named": true,
-    "fields": {
-      "left": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "lhs_expression",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          }
-        ]
-      },
-      "operator": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "in",
-            "named": false
-          },
-          {
-            "type": "of",
-            "named": false
-          }
-        ]
-      },
-      "right": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "sequence_expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "for_header_using_kind",
+    "type": "for_declaration_using_kind",
     "named": true,
     "fields": {
       "kind": {
@@ -3658,7 +3583,7 @@
           }
         ]
       },
-      "left": {
+      "name": {
         "multiple": false,
         "required": true,
         "types": [
@@ -3672,34 +3597,6 @@
           },
           {
             "type": "object_pattern",
-            "named": true
-          }
-        ]
-      },
-      "operator": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "in",
-            "named": false
-          },
-          {
-            "type": "of",
-            "named": false
-          }
-        ]
-      },
-      "right": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "sequence_expression",
             "named": true
           }
         ]
@@ -3717,7 +3614,7 @@
     }
   },
   {
-    "type": "for_header_var_kind",
+    "type": "for_declaration_var_kind",
     "named": true,
     "fields": {
       "kind": {
@@ -3730,7 +3627,7 @@
           }
         ]
       },
-      "left": {
+      "name": {
         "multiple": false,
         "required": true,
         "types": [
@@ -3744,34 +3641,6 @@
           },
           {
             "type": "object_pattern",
-            "named": true
-          }
-        ]
-      },
-      "operator": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "in",
-            "named": false
-          },
-          {
-            "type": "of",
-            "named": false
-          }
-        ]
-      },
-      "right": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "sequence_expression",
             "named": true
           }
         ]
@@ -3812,12 +3681,48 @@
           }
         ]
       },
-      "header": {
+      "iterable": {
         "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "_for_header",
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "sequence_expression",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "in",
+            "named": false
+          },
+          {
+            "type": "of",
+            "named": false
+          }
+        ]
+      },
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "for_declaration",
+            "named": true
+          },
+          {
+            "type": "lhs_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           }
         ]
@@ -7887,17 +7792,7 @@
     "type": "switch_case",
     "named": true,
     "fields": {
-      "statements": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "statement",
-            "named": true
-          }
-        ]
-      },
-      "value": {
+      "labels": {
         "multiple": false,
         "required": true,
         "types": [
@@ -7910,6 +7805,16 @@
             "named": true
           }
         ]
+      },
+      "statements": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "statement",
+            "named": true
+          }
+        ]
       }
     }
   },
@@ -7917,6 +7822,16 @@
     "type": "switch_default",
     "named": true,
     "fields": {
+      "labels": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "default_case_label",
+            "named": true
+          }
+        ]
+      },
       "statements": {
         "multiple": true,
         "required": false,

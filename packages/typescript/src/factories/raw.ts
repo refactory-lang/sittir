@@ -215,6 +215,7 @@ export const buildNumberBigintOctal = dispatched(() => backend().buildNumberBigi
 export const buildNumberBigintDecimal = dispatched(() => backend().buildNumberBigintDecimal);
 export const buildBinaryExpressionIn = dispatched(() => backend().buildBinaryExpressionIn);
 export const buildBinaryExpressionDefault = dispatched(() => backend().buildBinaryExpressionDefault);
+export const buildDefaultCaseLabel = O.buildDefaultCaseLabel;
 export const buildEmptyMember = O.buildEmptyMember;
 export const buildClassBodyMemberMethod = dispatched(() => backend().buildClassBodyMemberMethod);
 export const buildClassBodyMemberMethodSig = dispatched(() => backend().buildClassBodyMemberMethodSig);
@@ -261,12 +262,11 @@ export const buildVariableDeclaratorPlain = dispatched(() => backend().buildVari
 export const buildVariableDeclaratorDefinite = dispatched(() => backend().buildVariableDeclaratorDefinite);
 export const buildMetaPropertyNewTarget = O.buildMetaPropertyNewTarget;
 export const buildMetaPropertyImportMeta = O.buildMetaPropertyImportMeta;
-export const buildForHeaderLhs = dispatched(() => backend().buildForHeaderLhs);
-export const buildForHeaderVarKind = dispatched(() => backend().buildForHeaderVarKind);
-export const buildForHeaderLetConstKind = dispatched(() => backend().buildForHeaderLetConstKind);
-export const buildForHeaderUsingKind = dispatched(() => backend().buildForHeaderUsingKind);
-export const buildForHeaderUsingKindPlain = dispatched(() => backend().buildForHeaderUsingKindPlain);
-export const buildForHeaderUsingKindAwait = dispatched(() => backend().buildForHeaderUsingKindAwait);
+export const buildForDeclarationVarKind = dispatched(() => backend().buildForDeclarationVarKind);
+export const buildForDeclarationLetConstKind = dispatched(() => backend().buildForDeclarationLetConstKind);
+export const buildForDeclarationUsingKind = dispatched(() => backend().buildForDeclarationUsingKind);
+export const buildForDeclarationUsingKindPlain = dispatched(() => backend().buildForDeclarationUsingKindPlain);
+export const buildForDeclarationUsingKindAwait = dispatched(() => backend().buildForDeclarationUsingKindAwait);
 export const buildForInitializerLetConstKind = dispatched(() => backend().buildForInitializerLetConstKind);
 export const buildForInitializerVarKind = dispatched(() => backend().buildForInitializerVarKind);
 export const buildForInitializerUsingKind = dispatched(() => backend().buildForInitializerUsingKind);
@@ -521,6 +521,7 @@ export const _factoryMap = {
 	number_bigint_decimal: buildNumberBigintDecimal,
 	binary_expression_in: buildBinaryExpressionIn,
 	binary_expression_default: buildBinaryExpressionDefault,
+	default_case_label: buildDefaultCaseLabel,
 	empty_member: buildEmptyMember,
 	class_body_member_method: buildClassBodyMemberMethod,
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
@@ -557,10 +558,9 @@ export const _factoryMap = {
 	variable_declarator_definite: buildVariableDeclaratorDefinite,
 	meta_property_new_target: buildMetaPropertyNewTarget,
 	meta_property_import_meta: buildMetaPropertyImportMeta,
-	for_header_lhs: buildForHeaderLhs,
-	for_header_var_kind: buildForHeaderVarKind,
-	for_header_let_const_kind: buildForHeaderLetConstKind,
-	for_header_using_kind: buildForHeaderUsingKind,
+	for_declaration_var_kind: buildForDeclarationVarKind,
+	for_declaration_let_const_kind: buildForDeclarationLetConstKind,
+	for_declaration_using_kind: buildForDeclarationUsingKind,
 	for_initializer_let_const_kind: buildForInitializerLetConstKind,
 	for_initializer_var_kind: buildForInitializerVarKind,
 	for_initializer_using_kind: buildForInitializerUsingKind,

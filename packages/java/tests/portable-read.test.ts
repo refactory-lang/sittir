@@ -297,7 +297,7 @@ describe.each(Object.entries(engines))('an instanceof tests against a type or a 
 		['x instanceof Foo', 'Foo'],
 		['x instanceof Foo f', { $path: 'declaration.variable', type: 'Foo', name: 'f' }],
 		['x instanceof final Foo f', { $path: 'declaration.variable.constant', type: 'Foo', name: 'f' }],
-		['x instanceof Point(int a, int b)', { $path: 'pattern.struct', content: 'Point' }]
+		['x instanceof Point(int a, int b)', { $path: 'pattern.expression.call.construct', content: 'Point' }]
 	])('%s reads its right operand and builds back', async (expression, right) => {
 		const { read, built } = await instanceofIn(expression);
 		expect(read).toMatchObject({ $path: 'expression.binary.membership.instanceof', left: 'x', right });

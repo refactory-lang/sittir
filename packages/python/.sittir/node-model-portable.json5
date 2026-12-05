@@ -130,25 +130,28 @@
       ],
       "slots": [
         {
-          "name": "expressions",
+          "name": "condition",
           "route": "slot",
-          "slot": "expression",
+          "slot": "condition",
           "path": [
             {
               "owner": "assert_statement",
-              "slot": "expression"
+              "slot": "condition"
+            }
+          ]
+        },
+        {
+          "name": "message",
+          "route": "slot",
+          "slot": "message",
+          "path": [
+            {
+              "owner": "assert_statement",
+              "slot": "message"
             }
           ]
         }
-      ],
-      "container": {
-        "slot": "expression",
-        "kinds": [
-          "expression"
-        ],
-        "terminals": [],
-        "list": true
-      }
+      ]
     },
     "assignment_eq": {
       "vocab": "declaration.variable",
@@ -166,7 +169,7 @@
                 "op": "match",
                 "pattern": "^[A-Z][A-Z_0-9]*$",
                 "slots": {
-                  "302": 0
+                  "303": 0
                 }
               }
             },
@@ -179,7 +182,7 @@
                   1
                 ],
                 "slots": {
-                  "302": 0
+                  "303": 0
                 }
               }
             }
@@ -234,7 +237,7 @@
                 "op": "match",
                 "pattern": "^[A-Z][A-Z_0-9]*$",
                 "slots": {
-                  "303": 0
+                  "304": 0
                 }
               }
             },
@@ -247,7 +250,7 @@
                   1
                 ],
                 "slots": {
-                  "303": 0
+                  "304": 0
                 }
               }
             }
@@ -302,7 +305,7 @@
                 "op": "match",
                 "pattern": "^[A-Z][A-Z_0-9]*$",
                 "slots": {
-                  "304": 0
+                  "305": 0
                 }
               }
             },
@@ -315,7 +318,7 @@
                   1
                 ],
                 "slots": {
-                  "304": 0
+                  "305": 0
                 }
               }
             }
@@ -1959,22 +1962,22 @@
         {
           "name": "type",
           "route": "slot",
-          "slot": "type",
+          "slot": "name",
           "path": [
             {
               "owner": "class_pattern",
-              "slot": "type"
+              "slot": "name"
             }
           ]
         },
         {
           "name": "fields",
           "route": "slot",
-          "slot": "fields",
+          "slot": "arguments",
           "path": [
             {
               "owner": "class_pattern",
-              "slot": "fields"
+              "slot": "arguments"
             }
           ]
         }
@@ -2029,7 +2032,7 @@
                 "op": "eq",
                 "text": "==",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2055,7 +2058,7 @@
                 "op": "eq",
                 "text": "!=",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2081,7 +2084,7 @@
                 "op": "eq",
                 "text": "<>",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2107,7 +2110,7 @@
                 "op": "eq",
                 "text": "<",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2133,7 +2136,7 @@
                 "op": "eq",
                 "text": ">",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2159,7 +2162,7 @@
                 "op": "eq",
                 "text": "<=",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2185,7 +2188,7 @@
                 "op": "eq",
                 "text": ">=",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2211,7 +2214,7 @@
                 "op": "eq",
                 "text": "in",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2237,7 +2240,7 @@
                 "op": "eq",
                 "text": "not in",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2263,7 +2266,7 @@
                 "op": "eq",
                 "text": "is",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2289,7 +2292,7 @@
                 "op": "eq",
                 "text": "is not",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2316,7 +2319,7 @@
                 "of": {
                   "op": "is",
                   "types": [
-                    311
+                    312
                   ],
                   "self": true
                 }
@@ -2433,7 +2436,7 @@
                 "op": "eq",
                 "text": "==",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2458,7 +2461,7 @@
                 "op": "eq",
                 "text": "!=",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2483,7 +2486,7 @@
                 "op": "eq",
                 "text": "<>",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2508,7 +2511,7 @@
                 "op": "eq",
                 "text": "<",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2533,7 +2536,7 @@
                 "op": "eq",
                 "text": ">",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2558,7 +2561,7 @@
                 "op": "eq",
                 "text": "<=",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2583,7 +2586,7 @@
                 "op": "eq",
                 "text": ">=",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2608,7 +2611,7 @@
                 "op": "eq",
                 "text": "in",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2633,7 +2636,7 @@
                 "op": "eq",
                 "text": "not in",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2658,7 +2661,7 @@
                 "op": "eq",
                 "text": "is",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -2683,7 +2686,7 @@
                 "op": "eq",
                 "text": "is not",
                 "slots": {
-                  "311": 0
+                  "312": 0
                 }
               }
             }
@@ -3479,10 +3482,10 @@
       ]
     },
     "elif_clause": {
-      "vocab": "clause.else_if",
+      "vocab": "statement.if",
       "read": [
         {
-          "vocab": "clause.else_if",
+          "vocab": "statement.if",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3498,6 +3501,20 @@
             {
               "owner": "elif_clause",
               "slot": "condition"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "slot",
+          "slot": "alternative",
+          "except": [
+            "else_clause"
+          ],
+          "path": [
+            {
+              "owner": "elif_clause",
+              "slot": "alternative"
             }
           ]
         },
@@ -3554,6 +3571,86 @@
             {
               "owner": "elif_clause",
               "slot": "consequence"
+            },
+            {
+              "owner": "suite_inline",
+              "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "suite_block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "alternative",
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block",
+          "slot": "statements",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "elif_clause",
+              "slot": "alternative"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
+            },
+            {
+              "owner": "suite_block",
+              "slot": "block"
+            },
+            {
+              "owner": "block",
+              "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": "body",
+              "kind": "block_statement",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "alternative",
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block_statement",
+          "slot": "statements",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "elif_clause",
+              "slot": "alternative"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
             },
             {
               "owner": "suite_inline",
@@ -3577,78 +3674,6 @@
       "slots": []
     },
     "else_clause": {
-      "vocab": "clause.else",
-      "read": [
-        {
-          "vocab": "clause.else",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "statements",
-          "route": "nested",
-          "via": [
-            {
-              "field": null,
-              "kind": "block",
-              "after": null,
-              "anchor": null
-            },
-            {
-              "field": "body",
-              "kind": "suite_block",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "block",
-          "slot": "statements",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "else_clause",
-              "slot": "body"
-            },
-            {
-              "owner": "suite_block",
-              "slot": "block"
-            },
-            {
-              "owner": "block",
-              "slot": "statements"
-            }
-          ]
-        },
-        {
-          "name": "statements",
-          "route": "nested",
-          "via": [
-            {
-              "field": "body",
-              "kind": "block_statement",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "block_statement",
-          "slot": "statements",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "else_clause",
-              "slot": "body"
-            },
-            {
-              "owner": "suite_inline",
-              "slot": "statements"
-            }
-          ]
-        }
-      ],
       "container": {
         "slot": "body",
         "kinds": [
@@ -4077,7 +4102,7 @@
                     "op": "count",
                     "min": 2,
                     "slots": {
-                      "305": 0
+                      "306": 0
                     }
                   },
                   {
@@ -4137,78 +4162,6 @@
       "slots": []
     },
     "finally_clause": {
-      "vocab": "clause.finally",
-      "read": [
-        {
-          "vocab": "clause.finally",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "statements",
-          "route": "nested",
-          "via": [
-            {
-              "field": null,
-              "kind": "block",
-              "after": null,
-              "anchor": null
-            },
-            {
-              "field": "body",
-              "kind": "suite_block",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "block",
-          "slot": "statements",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "finally_clause",
-              "slot": "body"
-            },
-            {
-              "owner": "suite_block",
-              "slot": "block"
-            },
-            {
-              "owner": "block",
-              "slot": "statements"
-            }
-          ]
-        },
-        {
-          "name": "statements",
-          "route": "nested",
-          "via": [
-            {
-              "field": "body",
-              "kind": "block_statement",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "block_statement",
-          "slot": "statements",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "finally_clause",
-              "slot": "body"
-            },
-            {
-              "owner": "suite_inline",
-              "slot": "statements"
-            }
-          ]
-        }
-      ],
       "container": {
         "slot": "body",
         "kinds": [
@@ -4318,24 +4271,24 @@
           "flag": true
         },
         {
-          "name": "left",
+          "name": "target",
           "route": "slot",
-          "slot": "left",
+          "slot": "target",
           "path": [
             {
               "owner": "for_in_clause",
-              "slot": "left"
+              "slot": "target"
             }
           ]
         },
         {
-          "name": "rights",
+          "name": "iterables",
           "route": "slot",
-          "slot": "right",
+          "slot": "iterables",
           "path": [
             {
               "owner": "for_in_clause",
-              "slot": "right"
+              "slot": "iterables"
             }
           ]
         },
@@ -4378,35 +4331,24 @@
           "flag": true
         },
         {
-          "name": "left",
+          "name": "target",
           "route": "slot",
-          "slot": "left",
+          "slot": "target",
           "path": [
             {
               "owner": "for_statement",
-              "slot": "left"
+              "slot": "target"
             }
           ]
         },
         {
-          "name": "right",
+          "name": "iterable",
           "route": "slot",
-          "slot": "right",
+          "slot": "iterable",
           "path": [
             {
               "owner": "for_statement",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "name": "alternative",
-          "route": "slot",
-          "slot": "alternative",
-          "path": [
-            {
-              "owner": "for_statement",
-              "slot": "alternative"
+              "slot": "iterable"
             }
           ]
         },
@@ -4462,6 +4404,86 @@
           "path": [
             {
               "owner": "for_statement",
+              "slot": "body"
+            },
+            {
+              "owner": "suite_inline",
+              "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "suite_block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "alternative",
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block",
+          "slot": "statements",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement",
+              "slot": "alternative"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
+            },
+            {
+              "owner": "suite_block",
+              "slot": "block"
+            },
+            {
+              "owner": "block",
+              "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": "body",
+              "kind": "block_statement",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "alternative",
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block_statement",
+          "slot": "statements",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "for_statement",
+              "slot": "alternative"
+            },
+            {
+              "owner": "else_clause",
               "slot": "body"
             },
             {
@@ -5068,9 +5090,12 @@
           ]
         },
         {
-          "name": "alternatives",
+          "name": "alternative",
           "route": "slot",
           "slot": "alternative",
+          "except": [
+            "else_clause"
+          ],
           "path": [
             {
               "owner": "if_statement",
@@ -5131,6 +5156,86 @@
             {
               "owner": "if_statement",
               "slot": "consequence"
+            },
+            {
+              "owner": "suite_inline",
+              "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "suite_block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "alternative",
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block",
+          "slot": "statements",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "if_statement",
+              "slot": "alternative"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
+            },
+            {
+              "owner": "suite_block",
+              "slot": "block"
+            },
+            {
+              "owner": "block",
+              "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": "body",
+              "kind": "block_statement",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "alternative",
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block_statement",
+          "slot": "statements",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "if_statement",
+              "slot": "alternative"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
             },
             {
               "owner": "suite_inline",
@@ -5872,7 +5977,7 @@
               "via": [
                 {
                   "slots": {
-                    "320": 0
+                    "321": 0
                   }
                 },
                 {
@@ -5894,7 +5999,7 @@
               "via": [
                 {
                   "slots": {
-                    "320": 0
+                    "321": 0
                   }
                 },
                 {
@@ -5926,7 +6031,7 @@
               "via": [
                 {
                   "slots": {
-                    "320": 0
+                    "321": 0
                   }
                 }
               ],
@@ -5953,7 +6058,7 @@
               "via": [
                 {
                   "slots": {
-                    "320": 0
+                    "321": 0
                   }
                 }
               ],
@@ -5980,7 +6085,7 @@
               "via": [
                 {
                   "slots": {
-                    "320": 0
+                    "321": 0
                   }
                 }
               ],
@@ -5997,7 +6102,7 @@
               "via": [
                 {
                   "slots": {
-                    "361": 3
+                    "359": 3
                   }
                 },
                 {
@@ -6023,7 +6128,7 @@
               "via": [
                 {
                   "slots": {
-                    "361": 3
+                    "359": 3
                   }
                 }
               ],
@@ -6042,7 +6147,7 @@
               "via": [
                 {
                   "slots": {
-                    "361": 3
+                    "359": 3
                   }
                 },
                 {
@@ -6080,7 +6185,7 @@
               "via": [
                 {
                   "slots": {
-                    "320": 0
+                    "321": 0
                   }
                 },
                 {
@@ -6112,7 +6217,7 @@
                 "op": "match",
                 "pattern": "^__(?<name>.*[^_]_?)$",
                 "slots": {
-                  "361": 1
+                  "359": 1
                 }
               }
             }
@@ -6138,7 +6243,7 @@
                 "op": "eq",
                 "text": "__init__",
                 "slots": {
-                  "361": 1
+                  "359": 1
                 }
               }
             }
@@ -6157,7 +6262,7 @@
                 "op": "match",
                 "pattern": "^__(?<stem>.*)__$",
                 "slots": {
-                  "361": 1
+                  "359": 1
                 }
               }
             }
@@ -8028,23 +8133,161 @@
         },
         {
           "name": "alternative",
-          "route": "slot",
-          "slot": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "suite_block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block",
+          "slot": "statements",
+          "multiple": false,
           "path": [
             {
               "owner": "try_statement",
-              "slot": "alternative"
+              "slot": "else_clause"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
+            },
+            {
+              "owner": "suite_block",
+              "slot": "block"
+            },
+            {
+              "owner": "block",
+              "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": "body",
+              "kind": "block_statement",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block_statement",
+          "slot": "statements",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "try_statement",
+              "slot": "else_clause"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
+            },
+            {
+              "owner": "suite_inline",
+              "slot": "statements"
             }
           ]
         },
         {
           "name": "finalizer",
-          "route": "slot",
-          "slot": "finalizer",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "suite_block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "finally_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block",
+          "slot": "statements",
+          "multiple": false,
           "path": [
             {
               "owner": "try_statement",
-              "slot": "finalizer"
+              "slot": "finally_clause"
+            },
+            {
+              "owner": "finally_clause",
+              "slot": "body"
+            },
+            {
+              "owner": "suite_block",
+              "slot": "block"
+            },
+            {
+              "owner": "block",
+              "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "finalizer",
+          "route": "nested",
+          "via": [
+            {
+              "field": "body",
+              "kind": "block_statement",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "finally_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block_statement",
+          "slot": "statements",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "try_statement",
+              "slot": "finally_clause"
+            },
+            {
+              "owner": "finally_clause",
+              "slot": "body"
+            },
+            {
+              "owner": "suite_inline",
+              "slot": "statements"
             }
           ]
         },
@@ -8706,17 +8949,6 @@
           ]
         },
         {
-          "name": "alternative",
-          "route": "slot",
-          "slot": "alternative",
-          "path": [
-            {
-              "owner": "while_statement",
-              "slot": "alternative"
-            }
-          ]
-        },
-        {
           "name": "statements",
           "route": "nested",
           "via": [
@@ -8775,6 +9007,86 @@
               "slot": "statements"
             }
           ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "suite_block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "alternative",
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block",
+          "slot": "statements",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "while_statement",
+              "slot": "alternative"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
+            },
+            {
+              "owner": "suite_block",
+              "slot": "block"
+            },
+            {
+              "owner": "block",
+              "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": "body",
+              "kind": "block_statement",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "alternative",
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "block_statement",
+          "slot": "statements",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "while_statement",
+              "slot": "alternative"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
+            },
+            {
+              "owner": "suite_inline",
+              "slot": "statements"
+            }
+          ]
         }
       ]
     },
@@ -8805,31 +9117,8 @@
       "slots": []
     },
     "with_clause_bare": {
-      "vocab": "clause.resource",
-      "read": [
-        {
-          "vocab": "clause.resource",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "items",
-          "route": "slot",
-          "slot": "items",
-          "path": [
-            {
-              "owner": "with_clause_bare",
-              "slot": "items"
-            }
-          ]
-        }
-      ],
       "container": {
-        "slot": "items",
+        "slot": "item",
         "kinds": [
           "with_item"
         ],
@@ -8838,31 +9127,8 @@
       }
     },
     "with_clause_paren": {
-      "vocab": "clause.resource",
-      "read": [
-        {
-          "vocab": "clause.resource",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "items",
-          "route": "slot",
-          "slot": "items",
-          "path": [
-            {
-              "owner": "with_clause_paren",
-              "slot": "items"
-            }
-          ]
-        }
-      ],
       "container": {
-        "slot": "items",
+        "slot": "with_items",
         "kinds": [
           "with_clause_with_items"
         ],
@@ -8881,10 +9147,10 @@
       }
     },
     "with_item": {
-      "vocab": "clause.resource.item",
+      "vocab": "element.resource",
       "read": [
         {
-          "vocab": "clause.resource.item",
+          "vocab": "element.resource",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -8932,7 +9198,7 @@
           ]
         },
         {
-          "name": "name",
+          "name": "target",
           "route": "nested",
           "via": [
             {
@@ -8991,13 +9257,13 @@
           "flag": true
         },
         {
-          "name": "withClause",
+          "name": "resources",
           "route": "slot",
-          "slot": "with_clause",
+          "slot": "resources",
           "path": [
             {
               "owner": "with_statement",
-              "slot": "with_clause"
+              "slot": "resources"
             }
           ]
         },
@@ -9078,7 +9344,7 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  312
+                  313
                 ],
                 "slots": {
                   "225": 0
@@ -9156,15 +9422,15 @@
       },
       {
         "depth": 2,
-        "paths": 73,
-        "kinds": 74,
+        "paths": 70,
+        "kinds": 71,
         "refinements": 1
       },
       {
         "depth": 3,
-        "paths": 69,
-        "kinds": 61,
-        "refinements": 40
+        "paths": 68,
+        "kinds": 60,
+        "refinements": 39
       },
       {
         "depth": 4,
