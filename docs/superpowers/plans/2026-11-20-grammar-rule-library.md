@@ -51,6 +51,8 @@ That alone does not keep master green. CI's "Regenerate every grammar" step runs
 
 **A slot-claimed choice that would lose an arm's fixed text is found at assemble and refused at emit** (brainstorm's call, 2026-11-22). Assemble stamps the kind, and emission halts on the stamp and reports it together with the other emit halts, so a compile that only reads the model still succeeds and `gen` can't get past it. A layer can't expect this refusal. A run that allows its code by name emits anyway, as the test that bootstraps an upstream grammar does, because no entry can floor it. An arm of several fixed tokens counts as fixed text even when the slot's value spells them, because nothing shows a read joins them into that one value: upstream Go's `channel_type` is refused, and Go's layer already names its three arms as variants. That refusal is the generator's fix. A kind it refuses stays refused until its layer is taken up, which landing C#, Go and Java now does for their kinds. The kinds known so far are C#'s `switch_statement`, `parameter_list` and `bracketed_parameter_list`. C#'s `yield_statement` is refused too unless the existing kind gate can write its `return`.
 
+**Built modifiers take the grammar's order** (the user, 2026-12-05: "A", and the order "should be enforced through a seq rule (if it isn't already)"). Flags are a set, so the order of a structure's `$flags` never changes a build. In a seq, each modifier is its own slot, written in the seq's order. Rust's `function_modifiers` is re-authored as a seq in rustc's order under `accepts-invalid-syntax`, and `functionModifiers` takes keyword slots, an API row. It rides this PR as Task 1c, with the builder-exclusions spec's "Order" as the rule. Java's field modifiers are the task's other half, written once the user has answered for a grammar whose compiler accepts any order.
+
 ## Global Constraints
 
 - A library rule is used as written: no translation, no edit, no per-language variant.
@@ -122,6 +124,38 @@ The seed report needs every grammar's node model and binding facts, so the gener
     - A factoring of a choice's arms loses no fact of its arms, meaning everything a rule carries except its id and absorbed ids (brainstorm's call, 2026-11-21). Facts every arm shares stay on the factored seq, and arms that differ in one don't factor. The choice's own facts stay on the choice inside the seq, so they can't disagree with the arms', except the position attributes (field, multiplicity, separator, optional element, tokenized, immediate), which move to the seq and must agree with what the arms share. Arms that repeat (`array`, `nonEmptyArray`) don't factor unless they are copies of one source seq, since `(a x)* | (a y)*` is not `(a (x|y))*`; optional arms do, since `(a x)? | (a y)?` is `(a (x|y))?`. A seq that becomes kind K's root carries no `variantOf: K`, since a kind is not a variant of itself. At a kind's root, `hidden` and `annotations` stay on the root only, and `inlinedFrom` stays on what the choice became, the inner choice or the optional a one-body factoring leaves, where it names the slot. If neither remains, the root keeps it. This holds for normalize's and flatten's factorings and the permutation fold. C#'s `query_expression` and `query_body_group` name the slot for their final clause `select_or_group_clause` (the user, 2026-11-21). A census of the factorings comes before any change that moves output.
     - C's `generic_expression` gives its controlling expression a slot of its own, `controlling_expression` (the C standard's term), named in C's grammar layer, with the builder change listed in the PR's public changes (the user, 2026-11-21). Folding duplicate singular slots stays for slots of the same name and keeps the folded slot's rule ids; slots with different names don't fold (the user, 2026-11-21). The 13 different-named folds fire only at earlier compile stages, and stopping them moves nothing in the final model of the nine grammars.
     - Order: Java's gen with its `join-seams.json`, then the two core fixes, each its own commit, then C#'s gen. Each grammar's `join-seams.json` is committed with its generated outputs. C#'s work is done when the join-seams freshness test passes for every grammar on a clean checkout.
+
+### Task 1c: Built modifiers take the grammar's order
+
+The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design's census at `e559e1920` found two flag lists whose built text follows the caller's `$flags` order: rust's `function_modifiers`, below, and java's field `modifiers`, this task's other half (the ruling "Built modifiers take the grammar's order", above the Global Constraints). Go, python and typescript have none, and C# has no build table yet.
+
+**Rust today.** `function_modifiers` is a list, `repeat1(choice(async, default, const, unsafe, extern_modifier))`. The flags `async`, `const`, `unsafe` and `default` preset into `functionModifiers.modifiers` in the order the interpreter's `$flags` loop meets them (`packages/common/src/portable/build.ts`), and the `extern` slot writes into the same list. Tree-sitter accepts every order; rustc accepts only `default const async unsafe extern`. The paths are `declaration.function`, `declaration.function.signature`, `declaration.member.method` and `declaration.member.method.signature`, each with its five visibility refinements (24), and `type.function` (`unsafe` and `extern`).
+
+**Files:** `packages/rust/grammar.sittir.ts` (`function_modifiers`); `packages/tools/src/__tests__/reauthor-witness.test.ts`; the build tests beside rust's portable ones; rust's generated outputs.
+
+- [ ] **Step 1: Probes, before any code.** Through the interpreter, in object and arena storage, record in the ledger:
+  - `declaration.function` with `$flags: ['unsafe']` and `extern` `"C"`: where `extern "C"` lands against `unsafe`. Neither design nor brainstorm checked it.
+  - each of Step 2's builds as it renders today. Design read them from the `$flags` loop and didn't probe them.
+- [ ] **Step 2: Red cases.**
+  - Builds, through the interpreter in object and arena storage, each rendered and parsed back with the same kinds:
+    - `declaration.function`, `$flags: ['unsafe', 'async']`: `async unsafe fn f() {}`;
+    - `declaration.member.method` in an `impl`, `$flags: ['async', 'default']`: `default async fn f() {}`;
+    - `declaration.function`, `$flags: ['const', 'unsafe']`: `const unsafe fn f() {}`;
+    - `declaration.function`, `$flags: ['unsafe']` and `extern` `"C"`: `unsafe extern "C" fn f() {}`.
+  - Rust's own parser refuses the witness `unsafe async fn f() {}` (the witness test checks a witness against upstream's parser and the grammar's own).
+  - **Expected:** red. The builds write the caller's order, and the parser accepts the witness, as upstream's does. A case Step 1 found green already stays as a case.
+- [ ] **Step 3: The re-author,** `function_modifiers` in rust's layer:
+  - Its language is every non-empty in-order selection from `default`, `const`, `async`, `unsafe` and `extern_modifier`, each its own slot, as typescript's class field holds `static`, `override` and `readonly`.
+  - Tree-sitter refuses a rule that matches the empty string, so each arm leads with the first keyword it holds: `choice(seq('default', const?, async?, unsafe?, extern?), seq('const', async?, unsafe?, extern?), seq('async', unsafe?, extern?), seq('unsafe', extern?), extern)`, or a non-empty form the layer already uses.
+  - Cause `accepts-invalid-syntax`, with witnesses `unsafe async fn f() {}`, `unsafe const fn f() {}`, `extern "C" unsafe fn f() {}` and `impl T for S { async default fn f() {} }`. Rustc 1.100 refuses each as it parses, in order: "expected one of `extern` or `fn`, found keyword `async`", "expected one of `extern` or `fn`, found keyword `const`", "expected `fn`, found keyword `unsafe`", "non-item in item list" (design compiled them, 2026-12-05).
+  - The bindings' flag claims on every holder (`(function_modifiers "async" @async)` and the rest) keep matching. A claim that stops matching is a stop.
+  - Arms that share slots and stop at `shared-slot-choice` are a stop for design: the keyword each arm leads with tells them apart.
+  - **API row:** `functionModifiers` takes one slot per keyword in place of its `modifiers` list, each named for its keyword as typescript's field's are. It goes in the PR body with its callers in tests and tools.
+- [ ] **Step 4: Regen and gates.**
+  - **Expected generated diff:** rust's parser, and `function_modifiers`'s node, builder, render body and table routes, with each flag presetting its own slot. Nothing in another grammar.
+  - Step 1's probe again: `extern "C"` lands after `unsafe`.
+  - Three-way verification (Global Constraints). No pass count falls, and a moved rust row is named with its cause. Rust's `portable-emit-unfit-slot` count doesn't change, since its function and method paths stop first at "builds parameters through more than one form". A message that changes on one of those rows is recorded, not a stop.
+- [ ] **Step 5: Commit** the re-author with its witnesses and generated outputs, by pathspec, as its own commit, and send brainstorm the API row.
 
 ### Task 2: Kind renames reach the parser
 
