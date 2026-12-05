@@ -1,0 +1,384 @@
+# Paired Benchmark Runner Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Status:** 2026-12-04. Tasks 1–7 and 9 are done on `feat/paired-runner` (3eb756f41, then fd8c3a46e through 5b0774fcb). Task 8's first A/A run (47395794451) stopped at the gate: the restore stamped each file with its own extraction time, so `cli` and `codegen` looked older than `common`. ad776bfdf restores every file with one time, and the rerun (47404111786) passed in 29 minutes. Its findings are under Task 8. Tasks 10 and 11 wait for the view PR to merge, because it changes `run.py`, `summarize.py`, `corpus-batch.mjs` and `built-text.mjs`.
+
+**Goal:** Build `sittir tool paired-refs`, one TypeScript runner that measures already-built trees in interleaved A/B process pairs under a fixed sampling policy, locally and in CI, and retire the Python harness.
+
+**Architecture:** The runner lives in `packages/tools/src/profile/` beside `bench-storage`, as flat `paired-*.ts` files. It reuses the existing checks:
+- `staleBuilds` and `nativeBuildFreshness` for freshness;
+- `holdOnePath` for one build path;
+- `capture` and `verify` for fingerprints;
+- `holdPeers` and `processTable` for isolation;
+- `waitForIdle`'s threshold.
+
+Its worker imports the corpus and built batches from `scripts/ci/paired-refs/` by URL, so the old CI harness and the new runner time the same code until Task 10 moves it.
+
+**Tech Stack:** TypeScript (ESM, `.ts` imports), Node 24+, plain `node` on `dist`, vitest from the repo root, `tsrs` for builds.
+
+**Spec:** `docs/superpowers/specs/2026-12-04-paired-benchmark-runner-design.md` (approved by the user 2026-12-04).
+
+**Executor:** sittir-brainstorm, inline (the user, 2026-12-04), on branch `feat/paired-runner` from origin/master in brainstorm's own locked tree, `scratchpad/wt-brainstorm`. The main checkout stays on master for doc commits.
+- There is no stability study (spec § Decided). Tasks 1–7 build the runner's core and its CI A/A job; Tasks 9–11 follow at once. The view PR's split built rows come with master once it merges.
+
+## Global Constraints
+
+- **Protocol constants** (spec § Decided): `WINDOW_MS = 2000`, `WARMUP_MS = 2000`, `DELTA = 0.02`, `PAIRS_START = 3`, `PAIRS_STEP = 2`, `PAIRS_MAX = 9`, `IDLE_MIN = 75`. One A/A pair at each end of an A/B run.
+- **No Python.** The runner and its summary are TypeScript, and workers run with plain `node --expose-gc` on `dist`, never tsx.
+- **One harness measures every version:** the runner's own tree. A measured tree contributes only its `packages/<grammar>/dist` and addons.
+- **The runner never builds, installs, clones or regenerates a measured tree.** It refuses a stale or mismatched one with the first reason.
+- **Raw samples and receipts are always written.** No sample is dropped for contamination or for its result.
+- **Glossary rules:**
+  - hand-written source under `packages/tools/src/` carries no explanatory comments;
+  - each exported declaration gets its entry in `docs/glossary/packages-tools-src-profile.md` (or `packages-tools-src.md` for `built.ts`) in the same commit;
+  - `sittir tool glossary-keys` must not rise.
+- **No spec, plan, PR or task numbers** in code, glossary or commit-visible docs.
+- **Commits:** pathspec commits only. Check first, then commit in a separate call.
+
+## Review Focus
+
+1. **A measured tree edited during the run** (a peer saves a file in it): the run fails after the last sample, naming the tree whose fingerprint moved. Task 6 pins it.
+2. **Versions built under different profiles or configurations** (a `gate` addon against a `release` one, or one RUSTFLAGS changed): refused before any worker starts, naming the tree, grammar and reason. Task 2 pins it.
+3. **A worker that exits non-zero mid-run:** the run stops with the worker's stderr. Receipts written so far stay on disk, and no summary claims a decision. Task 5 pins it.
+4. **A machine contended for the whole run:**
+   - each contaminated pair is replaced once;
+   - a row with more than one contaminated pair is reported `contaminated`;
+   - the run ends, never looping, with every sample kept.
+
+   Task 5 and Task 6 pin it.
+5. **A version whose renders or edits differ from the base:** the run exits 1, the summary lists the differing grammar and kind, and the timing tables are still written but headed as not like for like. Task 5 pins the exit and the list; Task 6 pins the heading.
+
+---
+
+### Task 1: The statistics and the sampling policy
+
+**Files:**
+- Create: `packages/tools/src/profile/paired-statistics.ts`
+- Test: `packages/tools/tests/paired-statistics.test.ts`
+- Modify: `docs/glossary/packages-tools-src-profile.md`
+
+**Interfaces:**
+- Consumes: `median(values: readonly number[]): number` from `packages/tools/src/profile/storage-common.ts`. It stays there, and this module imports it.
+- Produces:
+  - `export const DELTA = 0.02; export const PAIRS_START = 3; export const PAIRS_STEP = 2; export const PAIRS_MAX = 9;`
+  - `export type Decision = 'slower' | 'faster' | 'equal' | 'inconclusive' | 'contaminated';`
+  - `export function bootstrapMedianRange(values: readonly number[], seed: number, resamples?: number): { readonly low: number; readonly high: number }`: a seeded resample of the median, 2.5th and 97.5th percentiles, with `resamples` defaulting to 10 000.
+  - `export function decidePairs(ratios: readonly number[], delta: number): Decision`: the first-look rule.
+  - `export function decideFinal(ratios: readonly number[], delta: number, seed: number): Decision`: the rule at `PAIRS_MAX`.
+  - `export function morePairs(done: number, decision: Decision): number`
+  - `export function noiseFloor(aaRatios: readonly number[]): number`: `exp(p95(|ln r|)) − 1`, with p95 by nearest rank.
+  - `export function effectiveDelta(floor: number | null, declared?: number): number`: `max(declared ?? DELTA, floor ?? 0)`.
+
+- [ ] **Step 1: Write the failing tests**
+
+```ts
+import { describe, expect, it } from 'vitest';
+import { bootstrapMedianRange, decideFinal, decidePairs, effectiveDelta, morePairs, noiseFloor } from '../src/profile/paired-statistics.ts';
+
+describe('the sampling policy', () => {
+	it('decides on three pairs that agree outside the band', () => {
+		expect(decidePairs([1.05, 1.04, 1.06], 0.02)).toBe('slower');
+		expect(decidePairs([0.95, 0.96, 0.94], 0.02)).toBe('faster');
+	});
+	it('decides equal when every pair is inside the band', () => {
+		expect(decidePairs([1.01, 0.99, 1.0], 0.02)).toBe('equal');
+	});
+	it('is inconclusive when pairs straddle a band edge', () => {
+		expect(decidePairs([1.05, 1.01, 1.04], 0.02)).toBe('inconclusive');
+	});
+	it('adds two pairs at a time up to nine, and none once decided', () => {
+		expect(morePairs(3, 'inconclusive')).toBe(2);
+		expect(morePairs(7, 'inconclusive')).toBe(2);
+		expect(morePairs(9, 'inconclusive')).toBe(0);
+		expect(morePairs(3, 'slower')).toBe(0);
+	});
+	it('reports a final range across a band edge as inconclusive, never more pairs', () => {
+		expect(decideFinal([1.05, 1.0, 1.04, 1.01, 1.03, 0.99, 1.06, 1.0, 1.02], 0.02, 7)).toBe('inconclusive');
+		expect(decideFinal([1.05, 1.06, 1.04, 1.07, 1.05, 1.04, 1.06, 1.05, 1.03], 0.02, 7)).toBe('slower');
+	});
+});
+
+describe('the noise floor', () => {
+	it('is the 95th percentile of |ln r|, as a ratio', () => {
+		expect(noiseFloor([1.01, 0.99, 1.0, 1.02, 0.98])).toBeCloseTo(Math.exp(Math.abs(Math.log(0.98))) - 1, 10);
+	});
+	it('widens the declared band, never narrows it', () => {
+		expect(effectiveDelta(0.035)).toBe(0.035);
+		expect(effectiveDelta(0.01)).toBe(0.02);
+		expect(effectiveDelta(null)).toBe(0.02);
+	});
+});
+
+describe('the bootstrap', () => {
+	it('is reproducible for a seed and brackets the median', () => {
+		const values = [1.02, 1.05, 0.99, 1.03, 1.04];
+		const a = bootstrapMedianRange(values, 7);
+		expect(bootstrapMedianRange(values, 7)).toEqual(a);
+		expect(a.low).toBeLessThanOrEqual(1.03);
+		expect(a.high).toBeGreaterThanOrEqual(1.03);
+	});
+});
+```
+
+- [ ] **Step 2: Run them and see them fail**
+
+Run, from the repo root: `pnpm vitest run packages/tools/tests/paired-statistics.test.ts`
+Expected: FAIL, because the module doesn't exist.
+
+- [ ] **Step 3: Implement `paired-statistics.ts`**
+  - The band is `[1 / (1 + delta), 1 + delta]`. A ratio is the other version's time over the base's, so above the band is `slower`.
+  - `decideFinal` takes the median and `bootstrapMedianRange`:
+    - a range wholly above the band is `slower`;
+    - wholly below is `faster`;
+    - wholly inside is `equal`;
+    - anything else is `inconclusive`.
+  - The PRNG is a seeded 32-bit generator (mulberry32 or the same kind), so a seed reproduces a range.
+- [ ] **Step 4: Run them again.** Expected: PASS.
+- [ ] **Step 5: Add a glossary entry for each export.** Then `pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`. Expected: no rise.
+- [ ] **Step 6: Commit** `packages/tools/src/profile/paired-statistics.ts packages/tools/tests/paired-statistics.test.ts docs/glossary/packages-tools-src-profile.md`, with the message `feat(tools): the paired runner's statistics and sampling policy`.
+
+### Task 2: The gate before measuring
+
+**Files:**
+- Modify: `packages/tools/src/built.ts` (`staleBuilds` takes a root)
+- Modify: `scripts/ci/arena-benchmark-report.mjs::capture`, so its source section includes untracked files that aren't ignored
+- Create: `packages/tools/src/profile/paired-gate.ts`
+- Test: `packages/tools/tests/paired-gate.test.ts`
+- Modify: `docs/glossary/packages-tools-src.md`, `docs/glossary/packages-tools-src-profile.md`
+
+**Interfaces:**
+- Consumes:
+  - `nativeBuildFreshness(repoRoot, grammar, profile)` from `@sittir/codegen` (native-binary-freshness.ts);
+  - `holdOnePath(trees: { name: string; dir: string }[])` from `scripts/ci/paired-refs/build-path.mjs`, imported by `new URL('../../../../scripts/ci/paired-refs/build-path.mjs', import.meta.url).href`, the same depth from `src/profile` and `dist/profile`.
+- Produces:
+  - `export function staleBuilds(root?: string): string[]`, defaulting to the tools tree's root as today;
+  - `export type NodeStorage = 'object' | 'arena';`
+  - `export interface Version { readonly name: string; readonly tree: string; readonly storage: NodeStorage }`
+  - `export function parseVersion(spec: string): Version`, reading `name=<tree>[@object|@arena]`;
+  - `export async function gateVersions(versions: readonly Version[], grammars: readonly GrammarName[], profile: NativeProfile): Promise<void>`. It throws `Error` with the first reason, as `<version>: <grammar>: <reason>` or `<version>: stale TypeScript builds: <projects>`, and the build-path disagreement as `holdOnePath` words it.
+  - `export function fingerprint(tree: string, into: string): void` runs `node scripts/ci/arena-benchmark-report.mjs capture <into>` with `cwd: tree`.
+  - `export function sameFingerprint(before: string, after: string): void` runs `… verify <before> <after>` and throws if it fails.
+
+- [ ] **Step 1: Write the failing tests.** Build fixture trees in a temp directory the way `packages/codegen/src/scripts/__tests__/native-binary-freshness.test.ts` builds its stamps.
+  - `parseVersion('feature=/t/a@arena')` → `{ name: 'feature', tree: '/t/a', storage: 'arena' }`; `parseVersion('m=/t/b').storage` → `'object'`; `parseVersion('nope')` throws `name=<tree>`.
+  - `gateVersions` refuses two trees whose stamps differ in `profile` (`gate` against `release`), and the message names both trees.
+  - `gateVersions` refuses a tree whose stamp records a different RUSTFLAGS, with `RUSTFLAGS changed since the build`.
+  - `staleBuilds(tree)` reads the given tree, not the tools tree. A fixture with a source newer than its build info is listed.
+- [ ] **Step 2: Run them and see them fail.** `pnpm vitest run packages/tools/tests/paired-gate.test.ts`. Expected: FAIL.
+- [ ] **Step 3: Implement.** `gateVersions` checks, in this order, and stops at the first failure:
+  1. `staleBuilds(tree)` for each version;
+  2. `nativeBuildFreshness` for each version and grammar;
+  3. `holdOnePath` over all versions.
+- [ ] **Step 4: Run them again.** Expected: PASS. Then run `node --test scripts/ci/paired-refs/build-path.test.mjs` and `pnpm vitest run scripts/ci/arena-benchmark-report.test.mjs`. Expected: PASS, since `capture`'s new untracked-file lines change only the source section.
+- [ ] **Step 5: Add glossary entries for each export** (`built.ts` → `packages-tools-src.md`). Run glossary-keys. Expected: no rise.
+- [ ] **Step 6: Commit**, with the message `feat(tools): the paired runner refuses stale or mismatched trees`.
+
+### Task 3: The worker
+
+**Files:**
+- Create: `packages/tools/src/profile/paired-worker.ts` (a process entry, spawned as `./paired-worker.js`, as `storage.ts` spawns its workers)
+- Test: `packages/tools/tests/paired-worker.test.ts`
+- Modify: `docs/glossary/packages-tools-src-profile.md`
+
+**Interfaces:**
+- Consumes:
+  - `corpusBatch`, `builtBatch`, `hash`, `nonAsciiSources` from `scripts/ci/paired-refs/corpus-batch.mjs`;
+  - `builtText` from `scripts/ci/paired-refs/built-text.mjs`;
+  - `corpus-<grammar>.json` beside them.
+
+  All are imported by URL, as `packages/tools/tests/re-edit-after-release.test.ts` does, and typed by a local interface in the worker.
+- Produces:
+  - `export type WorkerKind = 'corpus' | 'built';`
+  - `export interface WorkerRequest { readonly tree: string; readonly kind: WorkerKind; readonly grammar: GrammarName; readonly storage: NodeStorage; readonly warmupMs: number; readonly count: number | null }`. A null `count` means calibrate.
+  - `export interface WorkerResult { readonly count: number; readonly rows: Readonly<Record<string, readonly number[]>>; readonly cpu: { readonly userMicros: number; readonly systemMicros: number }; readonly wallMs: number; readonly signature: string; readonly cpuModel: string; readonly node: string; readonly v8: string }`
+    - `rows` maps a row id, `<kind>.<times key>` (for example `corpus.parseMs`), to one time per batch.
+    - `signature` is `hash` of the first batch's identity fields, as the corpus and built workers compute them.
+  - The worker reads one JSON `WorkerRequest` from `argv[2]` and prints one JSON `WorkerResult` on stdout.
+
+- [ ] **Step 1: Write the failing test.** Spawn `node --expose-gc packages/tools/dist/profile/paired-worker.js` on this checkout (built), for `regex`, the smallest corpus, with `{ kind: 'corpus', storage: 'object', warmupMs: 200, count: 3 }`.
+  - Assert: `count === 3`; every `rows[...]` has length 3; `cpu.userMicros > 0`; `signature` is a non-empty string.
+  - Then with `count: null` and `WINDOW_MS` overridden by the environment variable `SITTIR_PAIRED_WINDOW_MS=300`: `count >= 1` and `wallMs` within 3× the window.
+- [ ] **Step 2: Run it and see it fail** (`pnpm build` first, then the vitest command). Expected: FAIL.
+- [ ] **Step 3: Implement the worker:**
+  - load the grammar from `<tree>/packages/<grammar>/dist/index.js` and create an engine with `nodeStorage`;
+  - warm up for `warmupMs` by time;
+  - with a null `count`, calibrate the count so `count` batches take about `WINDOW_MS`. The calibration method is the implementer's choice (spec § Left to the builder);
+  - read `process.resourceUsage()` before and after the timed batches, and record the difference;
+  - dispose every root after each batch, untimed, as `corpus-worker.mjs` does;
+  - no forced GC.
+- [ ] **Step 4: Run it again.** Expected: PASS.
+- [ ] **Step 5: Glossary entries, glossary-keys, then commit**, with the message `feat(tools): the paired worker times a calibrated window and its CPU time`.
+
+### Task 4: The machine's conditions
+
+**Files:**
+- Create: `packages/tools/src/profile/paired-conditions.ts`
+- Test: `packages/tools/tests/paired-conditions.test.ts`
+- Modify: `docs/glossary/packages-tools-src-profile.md`
+
+**Interfaces:**
+- Consumes:
+  - `processTable(): ProcessRow[]` from `./hold-peers.ts` (`ProcessRow.background` is true for a process in the background class);
+  - `idlePercent(before, after)` from `scripts/ci/arena-benchmark-idle.mjs`, by URL.
+- Produces:
+  - `export const IDLE_MIN = 75;`
+  - `export interface Conditions { readonly idle: number; readonly load1: number; readonly memoryPressure: 'normal' | 'warn' | 'critical' | 'unknown'; readonly thermal: 'nominal' | 'elevated' | 'unknown'; readonly busy: readonly string[] }`
+  - `export function parseMemoryPressure(platform: NodeJS.Platform, text: string): Conditions['memoryPressure']`
+  - `export function parseThermal(platform: NodeJS.Platform, text: string): Conditions['thermal']`
+  - `export function busyProcesses(rows: readonly ProcessRow[], self: number): string[]`: the commands of processes matching `/\b(cargo|rustc|tsrs|vitest)\b/` or a `paired-worker.js` that isn't a descendant of `self`, and not `background`.
+  - `export async function readConditions(self: number): Promise<Conditions>`: one-second idle, load, pressure, thermal, busy.
+  - `export function contamination(c: Conditions): string[]`: the reasons, empty when clean. They are `idle <N>% < 75%`, `memory pressure <level>`, `thermal <state>`, `busy: <command>`. An `unknown` reading is recorded, never a reason.
+
+- [ ] **Step 1: Capture this Mac's real outputs as fixtures:** `sysctl -n kern.memorystatus_vm_pressure_level` and `pmset -g therm`. Linux fixtures are `/proc/pressure/memory` text, for example `some avg10=12.00 avg60=1.00 avg300=0.10 total=1\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0`. Write the failing tests:
+  - macOS pressure `1` → `normal`, `2` → `warn`, `4` → `critical`;
+  - Linux `some avg10` ≥ 10 → `warn`, `full avg10` ≥ 5 → `critical`, else `normal`;
+  - the captured `pmset -g therm` text with no recorded warning → `nominal`, and a text with `CPU_Speed_Limit = 70` → `elevated`;
+  - `busyProcesses` lists a non-background `rustc`, skips a background one, and skips the runner's own worker;
+  - `contamination({ idle: 60, … })` includes `idle 60% < 75%`, and an all-`unknown` reading gives `[]`.
+- [ ] **Step 2: Fail. Step 3: Implement.** Linux thermal reads `/sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq` against `cpuinfo_max_freq`, elevated below 0.9 on any core. It reports `unknown` when the files aren't readable. **Step 4: Pass.**
+- [ ] **Step 5: Glossary entries, glossary-keys, then commit**, with the message `feat(tools): the paired runner's contamination readings and criteria`.
+
+### Task 5: The run loop
+
+**Files:**
+- Create: `packages/tools/src/profile/paired.ts`
+- Test: `packages/tools/tests/paired.test.ts`
+- Modify: `packages/tools/src/index.ts` (`export { run as pairedRefs, type PairedOptions } from './profile/paired.ts';`), `docs/glossary/packages-tools-src-profile.md`
+
+**Interfaces:**
+- Consumes: Tasks 1–4.
+- Produces:
+  - `export interface PairedOptions { readonly versions: readonly string[]; readonly grammars?: readonly GrammarName[]; readonly kinds?: readonly WorkerKind[]; readonly aa?: number; readonly profile?: NativeProfile; readonly output: string; readonly holdPeers?: boolean }`. `aa` set means an A/A run of the first version only, with that many pairs per kind and grammar.
+  - `export async function run(options: PairedOptions): Promise<number>`: the exit code.
+  - `export interface Receipt { readonly version: string; readonly kind: WorkerKind; readonly grammar: GrammarName; readonly pair: number; readonly aa: boolean; readonly order: 0 | 1; readonly count: number; readonly start: string; readonly end: string; readonly before: Conditions; readonly after: Conditions; readonly contaminated: readonly string[]; readonly result: string }`
+  - It writes these into `output`:
+    - `receipts.json`, after every worker;
+    - each `WorkerResult` as `<kind>-<grammar>-<version>-<pair>-<order>.json`;
+    - `before-<version>.json` and `after-<version>.json` fingerprints;
+    - `summary.json`.
+  - `run` takes a test seam, `spawnWorker?: (request: WorkerRequest) => Promise<WorkerResult>`, so the loop is tested without engines.
+
+The loop, fixed by the spec:
+1. Parse the versions and run `gateVersions`. Then take `fingerprint` of each tree.
+2. On darwin with `holdPeers`, take `holdPeers({ exclusive: true })` and release it in `finally`.
+3. For each `(kind, grammar)`:
+   - calibrate once on the base version (`count: null`). That process is receipted with `pair: -1` and kept out of every ratio. Pass its count to every later worker of that kind and grammar.
+   - run `PAIRS_START` pairs per non-base version, the order alternating by pair;
+   - after each batch of pairs, decide every row of the kind with `decidePairs` at `effectiveDelta(null)` (the noise-floor history arrives in Task 9). Add `morePairs` while any row is undecided, and call `decideFinal` at `PAIRS_MAX`.
+4. **The A/A control** (unless `aa`): one A/A pair (base against base) for each kind on the first grammar, before the first `(kind, grammar)` and after the last. Its ratios are reported with their `noiseFloor`.
+5. **A pair is contaminated** when either worker's `contamination(before)` or `contamination(after)` is non-empty. It is kept and replaced once. A second contaminated pair for the same row makes the row `contaminated`, and no more pairs run for it.
+6. **A worker exiting non-zero** stops the run with its stderr, exit code 2. `receipts.json` stays, and no `summary.json` is written.
+7. **Identity:** every worker's `signature` must equal the base's for that `(kind, grammar)`. A mismatch is listed in the summary as `{ kind, grammar, version }`, and the exit code is 1.
+8. **After the last worker,** run `sameFingerprint` for each tree. A moved fingerprint is exit 1, naming the tree.
+
+- [ ] **Step 1: Write the failing tests,** with `spawnWorker` stubbed to return scripted rows:
+  - three agreeing pairs at ratio 1.05 → that row is `slower` after exactly 3 pairs (count the stub's calls);
+  - straddling ratios → 3 + 2 + 2 + 2 = 9 pairs, then `decideFinal`;
+  - every calibrated count after the first equals the first (the stub records `request.count`);
+  - a stub run whose `readConditions` (also injectable) reports `busy` on pairs 1 and 2 of a row → the row is `contaminated`, `receipts.json` has every sample, and the run ends;
+  - a stub that throws on the fourth worker → exit 2, `receipts.json` has three entries, and there's no `summary.json`;
+  - a stub whose second version returns a different `signature` → exit 1 and `summary.json.mismatches` names it;
+  - `aa: 5` on one version → 5 pairs per kind and grammar, all `aa: true`, no A/B rows.
+- [ ] **Step 2: Fail. Step 3: Implement. Step 4: Pass.**
+- [ ] **Step 5: Glossary entries, glossary-keys, then commit**, with the message `feat(tools): the paired run loop under the fixed sampling policy`.
+
+### Task 6: The command, the summary text and an end-to-end run
+
+**Files:**
+- Create: `packages/cli/src/commands/tool/paired-refs.ts` (shaped like `bench-storage.ts`)
+- Modify:
+  - `packages/cli/src/commands/tool/index.ts` (register it in `toolModules`);
+  - `packages/cli/tests/commands/tool/index.test.ts` (`EXPECTED` gains `'paired-refs'`);
+  - `docs/cli-command-glossary.md` (regenerated: `pnpm exec tsx packages/cli/src/glossary.ts > docs/cli-command-glossary.md`).
+- Modify: `packages/tools/src/profile/paired.ts`, which also writes `summary.md`.
+
+**Interfaces:**
+- **The command:** `sittir tool paired-refs <versions...> [--grammars <g...>] [--kinds corpus|built...] [--aa <n>] [--profile <p>] [--hold-peers] --output <dir>`.
+- **`summary.md`:**
+  - the CPU, node and V8 at the top;
+  - one table per kind and grammar with: row, versus, pair ratios, median, range, δ, decision;
+  - an A/A table with each row's ratios and noise floor;
+  - a contamination list;
+  - the identity mismatches first, headed "Not like for like" when there are any.
+
+- [ ] **Step 1: Test the command.** `EXPECTED` gets `'paired-refs'`. Run `pnpm vitest run packages/cli/tests/commands/tool/index.test.ts`. Expected: FAIL, then PASS after registration.
+- [ ] **Step 2: Run it end to end on this checkout, built:**
+
+```bash
+pnpm build
+node --expose-gc packages/cli/dist/cli.js tool paired-refs base="$PWD" --grammars regex --aa 3 --output "$TMPDIR/paired-smoke"
+```
+
+Expected: exit 0. `summary.md` has an A/A table for `corpus` and `built` on regex. `receipts.json` has 14 entries: 2 kinds × 3 pairs × 2 processes, plus one calibration process per kind.
+- [ ] **Step 3: Edit a tracked file in this checkout during that run,** then restore it. Expected: exit 1, naming `base` as the tree whose fingerprint moved.
+- [ ] **Step 4: Full gates:** `pnpm run lint`, the workspace type check, `pnpm vitest run packages/tools packages/cli`, and glossary-keys. Expected: green, no rise.
+- [ ] **Step 5: Commit**, with the message `feat(cli): sittir tool paired-refs`.
+
+### Task 7: The CI A/A job
+
+**Files:**
+- Create: `.github/workflows/benchmark-paired-aa.yml`
+- Modify: `.github/workflows/benchmarks.yml` (option `paired-aa`, calling the new workflow as it calls `benchmark-paired-refs.yml`)
+
+**Steps of the job:**
+1. Checkout, pnpm, node and the rust toolchain, as `benchmark-paired-refs.yml` does.
+2. `resolve-refs.sh`, with master as `master-ref`.
+3. `scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" master`, with `BUILD_STORE: 'true'` and no `BUILD_STORE_WRITE`. Master's bundles come from `benchmark-builds.yml`, and a missing bundle builds, which the log shows.
+4. `pnpm build` in the workspace. This builds the harness, not a measured tree.
+5. `node --expose-gc packages/cli/dist/cli.js tool paired-refs master="$RUNNER_TEMP/trees/master" --aa 9 --output "$RUNNER_TEMP/paired-aa"`.
+6. Upload the output directory, and append `summary.md` to the step summary.
+
+- [x] **Step 1: Run `actionlint`** on both workflow files (if installed; otherwise skip and say so). Push the branch, and dispatch `benchmarks.yml` with `benchmark: paired-aa`, `runner: ubuntu-24.04-arm`. Skipped: `actionlint` isn't installed on the Mac that ran this. GitHub's own workflow parse accepted both files.
+- [x] **Step 2: Expected:**
+  - the restore step logs restored bundles, not builds;
+  - the job ends green;
+  - the artifact has 2 kinds × 5 grammars × 9 A/A pairs.
+
+  Report the job's minutes.
+
+  Result, run 47404111786 (Neoverse-N2, release): it restored master from the store, ran 29 minutes in all, and wrote 228 receipts. Only 2 were contaminated, both at 74% idle. The noise floors over 9 pairs:
+  - **Core rows** (parse, pipeline, query, whole read): 1.2–3.5% for python, regex and scm, and 5.6–6.6% for rust and typescript, except rust's whole read at 15%.
+  - **Short rows** (release, text read and reread, non-ASCII, the built reads): 5–114%.
+
+  A row's band widens to its floor. The declared 2% decides only the core rows of python, regex and scm. The ×1.10 bar decides every core row, but not the short ones on every grammar.
+- [x] **Step 3: Commit** the workflow files before the dispatch, with the message `ci(bench): an A/A job for the paired runner on master's stored builds`.
+
+---
+
+## Then, without a stop
+
+### Task 9: Local A/B
+
+- `sittir tool paired-refs reference --update [--commit <sha>]`:
+  - creates or updates `scratchpad/wt-bench-master`, detached at master or `--commit`;
+  - `pnpm install --frozen-lockfile`, `pnpm build`, release addons through the tree's own `build-native`;
+  - `git worktree lock --reason "paired-refs master reference"`;
+  - its cargo target stays inside the tree.
+
+  A run naming `master=reference` resolves to that tree and reports its commit.
+- The remaining worker kinds move behind the same worker request: construction, list, held modes, retained memory. The forced-GC ones (the corpus matched window, retained memory, held modes) form the selectable set `--gc`.
+- `summarize.py`'s identity rule is ported: the identity tree, else base for an entry where the identity tree differs, listed by grammar, entry and key.
+- Linux `--cpus <list>` pins workers with `taskset`, and uses isolated cores when `/sys/devices/system/cpu/isolated` lists any.
+- Diagnostic runs: `--diagnose`. On Linux it runs each worker once under `perf stat -e instructions,context-switches`. On macOS it records context switches from `process.resourceUsage()` and reports instructions as unsupported. It is never mixed into a timed summary.
+- The noise-floor history feeds `effectiveDelta` per row, from the A/A pairs of earlier runs on the machine.
+
+Done as `sittir tool paired-reference [--commit] [--profile]`, its own command rather than a `paired-refs` mode. A run's `name=reference` resolves to the tree. The forced-GC kinds are selected by `--gc` or by naming them in `--kinds`. Construction, list and memory measure rust alone. The noise history is kept per machine, keyed by grammar and row, last 20 pairs. In CI it lives in the run's output directory.
+
+### Task 10: CI from the build store
+
+- One build path for the main checkout and every worktree. Native stamps record `.cargo/config.toml` files by their path relative to the tree, so the main checkout and a `scratchpad/wt-*` tree list the same files under different keys, and the gate refuses the main checkout against the reference. Key them so the same file reads the same from any tree, in `nativeBuildConfig` or `build-path.mjs`'s path facts. The stamp feeds every addon label, so the build store rebuilds each addon once after the change.
+
+- `ci.yml`'s ARM64 native job stores its compiled packages and addons under `build-store.mts`'s labels.
+  - First check that its build path equals the benchmark's (`holdOnePath` over one restored tree of each). If not, align `ci.yml`'s flags with the benchmark's, so one build serves both.
+- A candidate restores feature's addon when its native fingerprint matches.
+- Bundle trust: only master pushes write master's bundles. A pull request's bundle is labelled with its head and restored only for that pull request.
+- `benchmark-paired-refs.yml` measures with `sittir tool paired-refs`. Its build step becomes a restore.
+- `run.py`, `summarize.py` and `summarize.test.mjs` are deleted.
+- The workers' batch modules (`corpus-batch.mjs`, `built-text.mjs`, the corpus JSONs) move into `packages/tools/src/profile/` as TypeScript, with glossary entries. `capture`, `verify`, `cpu` and `idlePercent` move beside them, and `scripts/ci` keeps nothing that a workflow no longer calls.
+
+### Task 11: The rest of Python, and one harness
+
+- Each script in the spec's § Leaving Python table gets its stated fate. The three unread probe runners are read first, and their fate goes to brainstorm before porting.
+- The oxc reference summary uses `paired-statistics.ts`, and its Python is deleted.
+- `bench-storage`'s and `bench`'s workloads become rows of `paired-refs`. Their commands either remain as named row sets or are removed. That's an API question about the CLI surface, so it goes to the user.

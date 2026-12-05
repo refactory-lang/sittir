@@ -67,7 +67,7 @@ That alone does not keep master green. CI's "Regenerate every grammar" step runs
 
 ## Review Focus
 
-1. **Two kinds bound to one path.** typescript's statement `lexical_declaration` and its `for` header's `for_initializer_let_const_kind` both read as `declaration.variable`; one bound name can't hold both. Expected: the header kind's missing terminator option tells it apart, so it is not merged: it keeps its base name, the derivation lists it among the claimed kinds not merged, and both read as the path (portable spec, "A path is defined by its slots and flags"). The `for` header kinds' branch pins this, stacked on the body PR; this branch merges it before Task 2, and Task 2 keeps its test passing once kind renames reach the parser.
+1. **Two kinds bound to one path.** typescript's statement `lexical_declaration` and its `for` header's `for_initializer_let_const_kind` both read as `declaration.variable`; one bound name can't hold both. Expected: the header kind's missing terminator option tells it apart, so it is not merged: it keeps its base name, the derivation lists it among the claimed kinds not merged, and both read as the path (portable spec, "A path is defined by its slots and flags"). The `for` header kinds' branch pins this, stacked on the body PR; this branch merges it before Task 2, and Task 2 keeps its test passing once kind renames reach the parser. The `for…in` head's `for_declaration_let_const_kind` has the terminator option, so no missing member tells it apart: Task 2's known risk.
 2. **The start rule.** Each grammar's start rule binds to `file` (`program`, `source_file`, `module`), and `applyRename` refuses to rename a start rule. Expected: never skipped silently; Task 2 stops for a ruling.
 3. **A library rule that names a part a grammar lacks** (a hidden helper such as `_expressions`). Expected: adoption refused, naming the kind. Pinned in Task 5.
 4. **A `bindings.scm` claim or member capture on an adopted kind.** Expected: refused, naming the capture. Pinned in Task 5.
@@ -134,6 +134,15 @@ The seed report needs every grammar's node model and binding facts, so the gener
 
 **Interfaces:**
 - Produces: the generated layer's `edits` carry `{ [baseKind]: { '.': rename(boundName) } }` for every accepted rename. `GrammarBindings.renames` stays the derivation's output. `GrammarBindings.refusedRenames: readonly { kind: string; to: string; reason: 'merge' | 'start-rule' | 'factory-inline' | 'hiddenness' }[]`, printed by the inventory report.
+
+**Known risk: a list member and a single member of one name merge.** `sameShapeAs` compares the member names a kind supplies, not whether a member holds a list.
+- **The case** (engine-api, 2026-12-05). Typescript's statement `lexical_declaration` and the `for…in` head's `for_declaration_let_const_kind` both supply `kind`, `declarators` and the `terminator` option, so they merge under one name. But `declarators` is a list on the statement and one `for_binding` on the head.
+  - It's inert until this task, since nothing applies the generated `renames`. The `lexical_declaration → variable_declaration` rename it held before the `for_binding` commit has dropped out of them.
+  - Applied in the parser, the merge would give both kinds one name. The head's `declarators` would then read and build a list, and the builder would accept `for (let a, b of c)`, which tsc rejects (TS1091, TS1188). That's the shape the user's accessor-class grant (2026-12-05) kept out.
+  - Step 1's first test names that rename, so it can't pass while the merge stands.
+- **Design's ruling.** A member's count is part of what a kind supplies, so a list member and a single member of one name tell two kinds apart. A path is defined by its slots, and `x: T` and `x: T[]` are two slots, not one slot restricted. `lambda_within_for_in_clause` is a legitimate merge only because its body admits less.
+- **The cost.** It's a codegen change in `sameShapeAs`, compile-time only, so it needs the user's word through brainstorm before Step 3.
+- **Not checked:** which other merges in the five grammars pair a list member with a single one. Each merge the change splits keeps its base name, an API row.
 
 - [ ] **Step 1: Failing tests.** In `grammar-bindings.test.ts`: `it('a derived kind rename is a rename entry in the generated layer')`, asserting the printed module holds `rename('variable_declaration')` under `lexical_declaration` and no `export const renames`; `it('a rename onto a kind another rename already gives is refused as a merge')`, on two naming claims of one path, asserting the second appears in `refusedRenames` with `reason: 'merge'` and keeps its base name. typescript's header kinds are placed claims, pinned by the `for` header branch's test, which keeps passing.
 - [ ] **Step 2:** Run them; they fail.
