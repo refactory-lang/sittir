@@ -222,7 +222,7 @@ The rule is the spec's "Contract features and area features" (the user, 2026-12-
   - `SelectionInitializers` (C++17's selection statements with initializer; the Go spec's simple statement before an `if` or `switch` expression): `initializer` on `statement.if` and `statement.switch` (G21, G22). Member; Go, C++ (`condition_clause`'s `initializer`, node types). Leaves `GoStatements`.
 - **Contract features, kept:**
   - `PackageClauses` (the Go spec's `PackageClause`, the JLS's package declaration): `file.package` (O13). Standalone; Go, Java. Swift's `package` is an access level.
-  - `CompositeLiterals` (the Go spec's term): `type?` on `expression.collection.list` (G34). Member; Go, Java.
+  - `CompositeLiterals` (the Go spec's term): `type?` on `expression.collection.list` (G34). Member; Go, Java, C#, C (node types; one member feature per holder set, below).
   - `ValuedBreaks`: `statement.break`'s `expression` (O23; rust's `break 'a v`, Java's `yield v`). Member; rust, Java. `ValuedBlocks` extends it.
   - `DeclaratorLists`: `declarators` on `declaration.variable` (typescript, Go's var groups, Java). Member; typescript, Go, Java. `JavaScriptBindings`, `FieldDeclaratorLists` and `ConstantDeclaratorLists` extend it.
   - `MultiwayBranch`: `labels`, and `clause.case.label` with `.value` and `.default` (C18, O17). Typescript, Go, Java.
@@ -299,9 +299,9 @@ The user ruled that the contract and area test applies to every feature typescri
 | `expression.sequence` | `JavaScriptExpressions` | `SequenceExpressions` | typescript; C, C++ (matrix) |
 | `expression.collection.object` | `JavaScriptExpressions` | `ObjectLiterals` | typescript; C# (matrix) |
 | `declaration.variable.constant` | `JavaScriptBindings` | `ConstantBindings` | typescript, Java; C, Swift, C++ (matrix) |
-| `declaration.variable.reassignable` | `JavaScriptBindings` | `ReassignableBindings` | typescript; C#, Swift, C++ (matrix). The matrix's Java cell is superseded: Java reads a non-`final` local as a plain `declaration.variable` |
+| `declaration.variable.reassignable` | `JavaScriptBindings` | `ReassignableBindings` | typescript; Swift (matrix). The matrix's Java, C# and C++ cells are superseded: they read a non-constant local as a plain `declaration.variable` (one member feature per holder set, below) |
 | `declaration.variable.pattern` | `JavaScriptBindings` | `PatternDeclarations` | typescript; C#, Swift, C++ (matrix) |
-| `value` on `declaration.member.field` | `JavaScriptBindings` | `FieldInitializers` | typescript; C#, Swift, C++ (matrix). Java reads a field's value on each declarator (J12). Not checked: whether those three read it there too, since their node types pair each declarator with its value |
+| `value` on `declaration.member.field` | `JavaScriptBindings` | `JavaScriptClasses`: typescript's alone, so no move out (one member feature per holder set, below) | typescript. Java, C#, C++ and Swift read a field's value on each declarator |
 | `static` on `declaration.member.field` | `JavaScriptClasses` | `StaticMembers` | typescript, Java; C#, Swift, C++ (matrix) |
 | `static` on `declaration.member.field.signature` and `declaration.member.property` | `JavaScriptClasses` | `StaticProperties`, extending `StaticMembers` | typescript; C#, Swift (matrix) |
 | `declaration.member.static_block` | `JavaScriptClasses` | `StaticInitializers` (JLS §8.7) | typescript, Java (matrix) |
@@ -314,8 +314,43 @@ The user ruled that the contract and area test applies to every feature typescri
   - `JavaScriptBindings`: `declaration.variable.reassignable.function_scoped` (`var`), a refinement whose parent moves to `ReassignableBindings` (E10i). It still extends `DeclaratorLists`.
   - `JavaScriptClasses`: `expression.class` (Java's anonymous classes are `D`), and what it takes above.
 - **What the fold leaves out:** `JavaScriptBindings`, `JavaScriptExpressions`, `JavaScriptOperators` and `JavaScriptClasses` were Go's and Java's partial holdings in E10's guard rows. Most of what Go and Java hold in them moves out above, so the split list after Tasks 4 and 5 shrinks to what's left. Python's and rust's guards stay at 0: neither composes any feature that moves.
-- **The count:** 17 new contract features, 5 new area features (`JavaScriptPatterns`, `JavaScriptComments`, `TypeScriptDeclarations`, `TypeScriptModules`, `TypeScriptTypes`) besides C4's `JavaScriptStatements`, and 13 features folded away.
+- **The count:** 16 new contract features (`FieldInitializers`' member stays typescript's: one member feature per holder set, below), 5 new area features (`JavaScriptPatterns`, `JavaScriptComments`, `TypeScriptDeclarations`, `TypeScriptModules`, `TypeScriptTypes`) besides C4's `JavaScriptStatements`, and 13 features folded away.
 - **Order:** after the renames rows on the branch (C4 renames `ForInHeaders`, and C7 empties `MemberDecorators`' kinds) and before Task 4, so Go and Java compose the new contract features directly. It's vocabulary only (feature folders, `compositions.ts`, `vocabulary-features --write`), so no validation row may move, and any generated change outside `packages/types` is stop 4.
+
+### E10's features: one member feature per holder set (the user, 2026-12-05)
+
+The user ruled that the members exactly the same languages hold form one contract feature, with family lines deciding the grouping and the name, as on 2026-11-05. A standalone construct stays its own feature (`Records`, `NewExpressions`, `IncrementDecrement` …). This list supersedes the names above for every member feature ruled on 2026-12-04, and its holder sets count every language in the matrix (p python, r rust, t typescript, Go, Java, C#, C, C++, Swift).
+
+- **Merged: two member features with one holder set each:**
+  - Java, C#: `VolatileFields` (`volatile` on fields) and `CountedLoopLists` (a counted loop's `initializers` and `increments`) become `VolatileFieldsAndCountedLoopLists`.
+  - Java, C#, C++, exactly the C-family object-oriented family: `ConstructorNames` (the constructor's `name`) and `ArrayCreationExpressions` (`lengths` on `expression.collection.list`) become `ConstructorNamesAndArrayLengths`. Since the holder set is a whole family, the merge box may name it for the family (`CFamilyObjectOriented`) instead.
+  - Java, Swift: `ExceptionSpecifications` (`thrown`) and `EnumConformance` (an enum's `implements`) become `ExceptionSpecificationsAndEnumConformance`. It extends `InterfaceConformance` and `Enumerations`, as `EnumConformance` did.
+- **Corrected while applying it:**
+  - **`value` on `declaration.member.field` is typescript's alone.** C#, C++ and Swift compose `FieldDeclaratorLists`, and their node types pair each declarator with its value (`variable_declarator`, `field_declaration`'s `default_value`s, `property_declaration`'s `value`s). So they read a field's value on each declarator, as Java does (J12). The matrix row predates the vocabulary's field declarators. So `FieldInitializers` is no feature: its member moves from `JavaScriptBindings` to `JavaScriptClasses`.
+  - **`declaration.variable.reassignable` is held by typescript and Swift.** Only a language whose keyword marks a binding reassignable holds the refinement: JavaScript's `let` and `var`, Swift's `var`. C# and C++ read a non-`const` local as a plain `declaration.variable`, as Java does. The matrix's C# and C++ cells are superseded by that reading. Not checked by a claim, since neither has bindings.
+  - **`CompositeLiterals` gains its paper holders:** C# (`array_creation_expression` with an initializer) and C (`compound_literal_expression`), node types. C++'s braced initialization is another shape. Not checked.
+- **Each member feature from 2026-12-04 and its holder set:**
+
+| feature | members | holders |
+|---|---|---|
+| `DeclaratorLists` | `declarators` on `declaration.variable` | t, Go, Java, C#, C, C++, Swift |
+| `FieldDeclaratorLists` | `declarators` on `declaration.member.field` | Java, C#, C, C++, Swift |
+| `ConstantDeclaratorLists` | `declarators` on `declaration.constant` | Go, Java, C#, C++ |
+| `AttributeContent` | `path`, `arguments` on `attribute` | r, Java, C#, C++, Swift |
+| `StaticMembers` | `static` on `declaration.member.field` | t, Java, C#, C++, Swift |
+| `ConstantBindings` | `declaration.variable.constant` | t, Java, C, C++, Swift |
+| `FinalClasses` | `final` on classes and methods | Java, C#, C++, Swift |
+| `CompositeLiterals` | `type?` on `expression.collection.list` | Go, Java, C#, C |
+| `StaticProperties` | `static` on `declaration.member.field.signature` and `declaration.member.property` | t, C#, Swift |
+| `ConstantParameters` | `declaration.parameter.constant` | Java, C, C++ |
+| `ConstructorNamesAndArrayLengths` | the constructor's `name`; `lengths` | Java, C#, C++ |
+| `ReassignableBindings` | `declaration.variable.reassignable` | t, Swift |
+| `ValuedBreaks` | `expression` on `statement.break` | r, Java |
+| `SelectionInitializers` | `initializer` on `statement.if` and `statement.switch` | Go, C++ |
+| `VolatileFieldsAndCountedLoopLists` | `volatile` on fields; `initializers`, `increments` | Java, C# |
+| `ExceptionSpecificationsAndEnumConformance` | `thrown`; an enum's `implements` | Java, Swift |
+
+  No two rows share a holder set. A member feature from before 2026-12-04 isn't retested here.
 
 ## § G: Go
 
