@@ -68,3 +68,8 @@ export const metaStructure: V.PathInput<TypeScriptMap, 'expression.meta'> = { $p
 export const metaNumber: V.PathInput<TypeScriptMap, 'expression.meta'> = 12345;
 // @ts-expect-error a path whose structure has no members takes no primitive at the root
 export const debuggerText: V.PathInput<TypeScriptMap, 'statement.debugger'> = 'debugger';
+export const metaText: V.PathInput<TypeScriptMap, 'expression.meta'> = 'new.target';
+export const visibilityText: V.PathInput<TypeScriptMap, 'modifier.visibility'> = 'private';
+export const primitiveText: V.PathInput<TypeScriptMap, 'type.primitive'> = 'unique symbol';
+// @ts-expect-error a path read as text takes only its own texts at the root
+export const metaOtherText: V.PathInput<TypeScriptMap, 'expression.meta'> = 'super';

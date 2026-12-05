@@ -63456,45 +63456,35 @@ const literal_string$253_elements = (value: literal_string$253_elements$Item) =>
 		case 'escape':
 		case 'literal.string.escape':
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:['"abfrntv\\]))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:['"abfrntv\\]))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$109(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:x[a-fA-F0-9]{2}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:x[a-fA-F0-9]{2}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$106(value));
-			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:\r?\n))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
-			)
+			if ((typeof value.$value !== 'string' || /^(?:(?:\r?\n))$/u.test(value.$value)) && value.$value !== undefined)
 				return b.stringContent(literal_string_escape$108(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:N\{[^}]+\}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:N\{[^}]+\}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$110(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:[0-9]{1,3}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$107(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:u[a-fA-F0-9]{4}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:u[a-fA-F0-9]{4}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$104(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:U[a-fA-F0-9]{8}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:U[a-fA-F0-9]{8}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$105(value));
 			return b.stringContent(literal_string_escape$126(value));
@@ -63536,45 +63526,35 @@ const literal_string_bytes$253_elements = (value: literal_string_bytes$253_eleme
 		case 'escape':
 		case 'literal.string.escape':
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:['"abfrntv\\]))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:['"abfrntv\\]))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$109(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:x[a-fA-F0-9]{2}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:x[a-fA-F0-9]{2}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$106(value));
-			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:\r?\n))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
-			)
+			if ((typeof value.$value !== 'string' || /^(?:(?:\r?\n))$/u.test(value.$value)) && value.$value !== undefined)
 				return b.stringContent(literal_string_escape$108(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:N\{[^}]+\}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:N\{[^}]+\}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$110(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:[0-9]{1,3}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$107(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:u[a-fA-F0-9]{4}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:u[a-fA-F0-9]{4}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$104(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:U[a-fA-F0-9]{8}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:U[a-fA-F0-9]{8}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$105(value));
 			return b.stringContent(literal_string_escape$126(value));
@@ -63742,45 +63722,35 @@ const literal_string_interpolated$253_elements = (value: literal_string_interpol
 		case 'escape':
 		case 'literal.string.escape':
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:['"abfrntv\\]))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:['"abfrntv\\]))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$109(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:x[a-fA-F0-9]{2}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:x[a-fA-F0-9]{2}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$106(value));
-			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:\r?\n))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
-			)
+			if ((typeof value.$value !== 'string' || /^(?:(?:\r?\n))$/u.test(value.$value)) && value.$value !== undefined)
 				return b.stringContent(literal_string_escape$108(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:N\{[^}]+\}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:N\{[^}]+\}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$110(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:[0-9]{1,3}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$107(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:u[a-fA-F0-9]{4}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:u[a-fA-F0-9]{4}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$104(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:U[a-fA-F0-9]{8}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:U[a-fA-F0-9]{8}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$105(value));
 			return b.stringContent(literal_string_escape$126(value));
@@ -63834,45 +63804,35 @@ const literal_string_interpolated_deferred$253_elements = (
 		case 'escape':
 		case 'literal.string.escape':
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:['"abfrntv\\]))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:['"abfrntv\\]))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$109(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:x[a-fA-F0-9]{2}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:x[a-fA-F0-9]{2}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$106(value));
-			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:\r?\n))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
-			)
+			if ((typeof value.$value !== 'string' || /^(?:(?:\r?\n))$/u.test(value.$value)) && value.$value !== undefined)
 				return b.stringContent(literal_string_escape$108(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:N\{[^}]+\}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:N\{[^}]+\}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$110(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:[0-9]{1,3}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$107(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:u[a-fA-F0-9]{4}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:u[a-fA-F0-9]{4}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$104(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:U[a-fA-F0-9]{8}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:U[a-fA-F0-9]{8}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$105(value));
 			return b.stringContent(literal_string_escape$126(value));
@@ -63926,45 +63886,35 @@ const literal_string_interpolated_deferred_raw$253_elements = (
 		case 'escape':
 		case 'literal.string.escape':
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:['"abfrntv\\]))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:['"abfrntv\\]))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$109(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:x[a-fA-F0-9]{2}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:x[a-fA-F0-9]{2}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$106(value));
-			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:\r?\n))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
-			)
+			if ((typeof value.$value !== 'string' || /^(?:(?:\r?\n))$/u.test(value.$value)) && value.$value !== undefined)
 				return b.stringContent(literal_string_escape$108(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:N\{[^}]+\}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:N\{[^}]+\}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$110(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:[0-9]{1,3}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$107(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:u[a-fA-F0-9]{4}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:u[a-fA-F0-9]{4}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$104(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:U[a-fA-F0-9]{8}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:U[a-fA-F0-9]{8}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$105(value));
 			return b.stringContent(literal_string_escape$126(value));
@@ -64013,45 +63963,35 @@ const literal_string_interpolated_raw$253_elements = (value: literal_string_inte
 		case 'escape':
 		case 'literal.string.escape':
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:['"abfrntv\\]))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:['"abfrntv\\]))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$109(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:x[a-fA-F0-9]{2}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:x[a-fA-F0-9]{2}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$106(value));
-			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:\r?\n))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
-			)
+			if ((typeof value.$value !== 'string' || /^(?:(?:\r?\n))$/u.test(value.$value)) && value.$value !== undefined)
 				return b.stringContent(literal_string_escape$108(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:N\{[^}]+\}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:N\{[^}]+\}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$110(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:[0-9]{1,3}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$107(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:u[a-fA-F0-9]{4}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:u[a-fA-F0-9]{4}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$104(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:U[a-fA-F0-9]{8}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:U[a-fA-F0-9]{8}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$105(value));
 			return b.stringContent(literal_string_escape$126(value));
@@ -64093,45 +64033,35 @@ const literal_string_unicode$253_elements = (value: literal_string_unicode$253_e
 		case 'escape':
 		case 'literal.string.escape':
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:['"abfrntv\\]))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:['"abfrntv\\]))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$109(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:x[a-fA-F0-9]{2}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:x[a-fA-F0-9]{2}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$106(value));
-			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:\r?\n))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
-			)
+			if ((typeof value.$value !== 'string' || /^(?:(?:\r?\n))$/u.test(value.$value)) && value.$value !== undefined)
 				return b.stringContent(literal_string_escape$108(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:N\{[^}]+\}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:N\{[^}]+\}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$110(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:[0-9]{1,3}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$107(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:u[a-fA-F0-9]{4}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:u[a-fA-F0-9]{4}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$104(value));
 			if (
-				(typeof (typeof value === 'string' ? value : value.$value) !== 'string' ||
-					/^(?:(?:U[a-fA-F0-9]{8}))$/u.test(typeof value === 'string' ? value : value.$value)) &&
-				(typeof value === 'string' ? value : value.$value) !== undefined
+				(typeof value.$value !== 'string' || /^(?:(?:U[a-fA-F0-9]{8}))$/u.test(value.$value)) &&
+				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$105(value));
 			return b.stringContent(literal_string_escape$126(value));

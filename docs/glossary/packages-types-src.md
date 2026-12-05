@@ -2190,7 +2190,7 @@ The input type of the build for path `P` in grammar `G`: the input shape of that
 
 ### `packages/types/src/vocabulary/input.ts::PathInput`
 
-A path function's input: the path's build input, or its form without `$path`, with its named flags. A path's own `$path` is optional because the function already names the path. A path whose structure has no members other than `$path` takes the weak type `{ readonly $path?: P }` alone, so a number or a text is refused: an intersection with the empty member set would not be weak, and TypeScript would admit every non-nullish value. `S` adds the tails the input may spell `$path` with (`TailInput`): an arm function takes the tails every slot that seats it admits, and a root function takes none.
+A path function's input: the path's build input, or its form without `$path`, with its named flags. A path's own `$path` is optional because the function already names the path. A path whose structure has no members other than `$path` takes the weak type `{ readonly $path?: P }` alone, so a number or a text is refused: an intersection with the empty member set would not be weak, and TypeScript would admit every non-nullish value. A path its override reads as text also takes that text, and no other (`TextRead`), so its root function builds from what the read gives: typescript's `expression.meta` takes `'import.meta'` or `'new.target'`. `S` adds the tails the input may spell `$path` with (`TailInput`): an arm function takes the tails every slot that seats it admits, and a root function takes none.
 
 ### `packages/types/src/vocabulary/input.ts::TailInput`
 
@@ -2207,6 +2207,10 @@ A read type's members as inputs with `$path` set to the spelling `S`; nothing wh
 ### `packages/types/src/vocabulary/input.ts::Members`
 
 A read type's members other than `$path`, each as its input; `Pathless` and `Tailed` add their own `$path` to it.
+
+### `packages/types/src/vocabulary/input.ts::TextRead`
+
+The text path `P`'s override reads it as (its `$text`), or `never` for a path with none. `PathInput` takes it at the root and `ReadOf` collects it over every path (`TextReads`), so the text a read gives and the text a build takes have one derivation.
 
 ### `packages/types/src/vocabulary/map.ts::NodesAt`
 

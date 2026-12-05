@@ -39,7 +39,7 @@ const outcomeOf = (run: () => string): Outcome => {
 	}
 };
 
-const generatedBuild = async (grammar: (typeof GRAMMARS)[number]): Promise<unknown> => ((await import(`../../../${grammar}/src/portable/build.ts`)) as { readonly portableBuild: unknown }).portableBuild;
+const generatedBuild = async (grammar: (typeof GRAMMARS)[number] | 'java'): Promise<unknown> => ((await import(`../../../${grammar}/src/portable/build.ts`)) as { readonly portableBuild: unknown }).portableBuild;
 
 const functionAt = (generated: object, path: string): unknown =>
 	path
@@ -445,6 +445,56 @@ describe('a fixed-text arm builds as its kind id', () => {
 		[{ $path: 'clause.export.namespace', moduleExportName: { $path: 'identifier', $value: 'x' } }, '* as x']
 	] as const)('typescript: %j builds where a fixed-text arm shares its path, in both builds', async (structure, rendered) => {
 		expect(await bothBuilds('typescript', structure)).toEqual([rendered, rendered]);
+	});
+
+	it.each([
+		['rust', 'type.primitive', 'u8'],
+		['rust', 'type.primitive', 'i128'],
+		['rust', 'type.primitive.integral.int128', 'u128'],
+		['rust', 'type.primitive.integral.size', 'isize'],
+		['rust', 'element.macro.fragment', 'expr'],
+		['typescript', 'type.primitive', 'number'],
+		['typescript', 'type.primitive.symbol', 'unique symbol'],
+		['typescript', 'expression.meta', 'import.meta'],
+		['typescript', 'expression.meta', 'new.target'],
+		['typescript', 'modifier.visibility', 'private'],
+		['java', 'type.primitive.integral', 'long'],
+		['java', 'type.primitive.floating', 'float']
+	] as const)('%s: %s picks its arm by the text %j, the interpreter from $value and the generated root from its text input', async (grammar, path, text) => {
+		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+		const root = functionAt(generated, path) as (input: string) => unknown;
+		expect([engine.render(runtime.build({ $path: path, $value: text }) as never).toString(), engine.render(root(text) as never).toString()]).toEqual([text, text]);
+	});
+
+	it.each([
+		['rust', 'type.primitive'],
+		['rust', 'element.macro.fragment'],
+		['typescript', 'expression.meta'],
+		['typescript', 'modifier.visibility'],
+		['java', 'type.primitive.integral']
+	] as const)('%s: %s picks its last arm by its text too, so a structure that states none of its texts is refused in both builds', async (grammar, path) => {
+		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const root = functionAt(scopeBuilders(engine, (await generatedBuild(grammar)) as object), path) as PathFunction;
+		const outcome = (run: () => unknown): string => textOrRefused((node) => engine.render(node), run);
+		expect([outcome(() => runtime.build({ $path: path })), outcome(() => root({ $path: path }))]).toEqual(['refused', 'refused']);
+	});
+
+	it.each([
+		['python', 'statement.break', 'break'],
+		['python', 'statement.continue', 'continue'],
+		['python', 'clause.import.wildcard', '*'],
+		['typescript', 'clause.case.label.default', 'default'],
+		['typescript', 'modifier.visibility.private', 'private'],
+		['typescript', 'modifier.visibility.protected', 'protected'],
+		['typescript', 'modifier.visibility.public', 'public']
+	] as const)('%s: %s takes the text %j its read gives at the root, and builds what both builds make of its structure', async (grammar, path, text) => {
+		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+		const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+		const root = functionAt(generated, path) as (input: string) => unknown;
+		expect([engine.render(root(text) as never).toString(), ...(await bothBuilds(grammar, { $path: path }))]).toEqual([text, text, text]);
 	});
 });
 

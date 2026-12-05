@@ -27489,6 +27489,16 @@ const type_primitive_character$106 = (
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.character', unroutedSlot);
 	return 106;
 };
+const type_primitive_floating$107 = (input: PathInput<JavaMap, 'type.primitive.floating'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating', unroutedSlot);
+	return 107;
+};
+const type_primitive_floating$108 = (input: PathInput<JavaMap, 'type.primitive.floating'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating', unroutedSlot);
+	return 108;
+};
 const type_primitive_floating_float32$107 = (
 	input: PathInput<JavaMap, 'type.primitive.floating.float32', 'float32'>
 ) => {
@@ -27502,6 +27512,31 @@ const type_primitive_floating_float64$108 = (
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float64', unroutedSlot);
 	return 108;
+};
+const type_primitive_integral$102 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral', unroutedSlot);
+	return 102;
+};
+const type_primitive_integral$103 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral', unroutedSlot);
+	return 103;
+};
+const type_primitive_integral$104 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral', unroutedSlot);
+	return 104;
+};
+const type_primitive_integral$105 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral', unroutedSlot);
+	return 105;
+};
+const type_primitive_integral$106 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral', unroutedSlot);
+	return 106;
 };
 const type_primitive_integral_int16$103 = (input: PathInput<JavaMap, 'type.primitive.integral.int16', 'int16'>) => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -27766,11 +27801,24 @@ const type_primitive_boolean = (input: PathInput<JavaMap, 'type.primitive.boolea
 const type_primitive_character = (input: PathInput<JavaMap, 'type.primitive.character'>) => {
 	return type_primitive_character$106(input);
 };
+const type_primitive_floating = (input: PathInput<JavaMap, 'type.primitive.floating'>) => {
+	if (input === 'float') return type_primitive_floating$107(input);
+	if (input === 'double') return type_primitive_floating$108(input);
+	throw new Error('portable build: no form of type.primitive.floating builds this structure');
+};
 const type_primitive_floating_float32 = (input: PathInput<JavaMap, 'type.primitive.floating.float32'>) => {
 	return type_primitive_floating_float32$107(input);
 };
 const type_primitive_floating_float64 = (input: PathInput<JavaMap, 'type.primitive.floating.float64'>) => {
 	return type_primitive_floating_float64$108(input);
+};
+const type_primitive_integral = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
+	if (input === 'byte') return type_primitive_integral$102(input);
+	if (input === 'short') return type_primitive_integral$103(input);
+	if (input === 'int') return type_primitive_integral$104(input);
+	if (input === 'long') return type_primitive_integral$105(input);
+	if (input === 'char') return type_primitive_integral$106(input);
+	throw new Error('portable build: no form of type.primitive.integral builds this structure');
 };
 const type_primitive_integral_int16 = (input: PathInput<JavaMap, 'type.primitive.integral.int16'>) => {
 	return type_primitive_integral_int16$103(input);
@@ -27866,13 +27914,16 @@ export const portableBuild = {
 		primitive: {
 			boolean: type_primitive_boolean,
 			character: type_primitive_character,
-			floating: { float32: type_primitive_floating_float32, float64: type_primitive_floating_float64 },
-			integral: {
+			floating: Object.assign(type_primitive_floating, {
+				float32: type_primitive_floating_float32,
+				float64: type_primitive_floating_float64
+			}),
+			integral: Object.assign(type_primitive_integral, {
 				int16: type_primitive_integral_int16,
 				int32: type_primitive_integral_int32,
 				int64: type_primitive_integral_int64,
 				int8: type_primitive_integral_int8
-			},
+			}),
 			void: type_primitive_void
 		}
 	}

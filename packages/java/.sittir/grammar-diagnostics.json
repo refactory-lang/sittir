@@ -3258,21 +3258,5 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.generic: content has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.floating: type.primitive.floating picks its arms by a text its input does not state"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral: type.primitive.integral picks its arms by a text its input does not state"
   }
 ]

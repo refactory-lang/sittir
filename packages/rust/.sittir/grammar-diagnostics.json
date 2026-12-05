@@ -1763,14 +1763,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.macro.fragment: element.macro.fragment picks its arms by a text its input does not state"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "element.type_argument: arm 432 builds through its holder"
   },
   {
@@ -1827,7 +1819,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "modifier.visibility.public.internal: modifier.visibility.public.internal picks its arms by a text its input does not state"
+    "message": "modifier.visibility.public.internal: a preset at visibilityModifierPubScope.content below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -1948,61 +1940,5 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.function: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive: type.primitive picks its arms by a text its input does not state"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.int128: type.primitive.integral.int128 picks its arms by a text its input does not state"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.int16: type.primitive.integral.int16 picks its arms by a text its input does not state"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.int32: type.primitive.integral.int32 picks its arms by a text its input does not state"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.int64: type.primitive.integral.int64 picks its arms by a text its input does not state"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.int8: type.primitive.integral.int8 picks its arms by a text its input does not state"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.size: type.primitive.integral.size picks its arms by a text its input does not state"
   }
 ]

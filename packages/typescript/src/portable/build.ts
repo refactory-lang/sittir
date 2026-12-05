@@ -129223,6 +129223,16 @@ const expression_interpolation$274 = (
 			: expression_interpolation$274_expression(input.expression)
 	);
 };
+const expression_meta$443 = (input: PathInput<TypeScriptMap, 'expression.meta', 'meta'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('expression.meta', unroutedSlot);
+	return 443;
+};
+const expression_meta$444 = (input: PathInput<TypeScriptMap, 'expression.meta', 'meta'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('expression.meta', unroutedSlot);
+	return 444;
+};
 const expression_parenthesized$419 = (
 	input: PathInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>
 ): ReturnType<typeof b.parenthesizedExpressionTyped> => {
@@ -129682,6 +129692,21 @@ const literal_string_text$99 = (
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
 	return b.unescapedDoubleStringFragment(typeof input === 'string' ? input : input.$value);
+};
+const modifier_visibility$33 = (input: PathInput<TypeScriptMap, 'modifier.visibility'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('modifier.visibility', unroutedSlot);
+	return 33;
+};
+const modifier_visibility$34 = (input: PathInput<TypeScriptMap, 'modifier.visibility'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('modifier.visibility', unroutedSlot);
+	return 34;
+};
+const modifier_visibility$35 = (input: PathInput<TypeScriptMap, 'modifier.visibility'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('modifier.visibility', unroutedSlot);
+	return 35;
 };
 const modifier_visibility_private$34 = (input: PathInput<TypeScriptMap, 'modifier.visibility.private'>) => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -130184,6 +130209,56 @@ const type_predicate_asserts$336 = (
 	if (unroutedSlot !== undefined) return unrouted('type.predicate.asserts', unroutedSlot);
 	return b.asserts(type_predicate_asserts$336_value(input.value));
 };
+const type_primitive$124 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 124;
+};
+const type_primitive$125 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 125;
+};
+const type_primitive$126 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 126;
+};
+const type_primitive$39 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 39;
+};
+const type_primitive$40 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 40;
+};
+const type_primitive$41 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 41;
+};
+const type_primitive$42 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 42;
+};
+const type_primitive$43 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 43;
+};
+const type_primitive$45 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 45;
+};
+const type_primitive$78 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 78;
+};
 const type_primitive_boolean$41 = (input: PathInput<TypeScriptMap, 'type.primitive.boolean', 'boolean'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.boolean', unroutedSlot);
@@ -130212,6 +130287,16 @@ const type_primitive_string$42 = (input: PathInput<TypeScriptMap, 'type.primitiv
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.string', unroutedSlot);
 	return 42;
+};
+const type_primitive_symbol$124 = (input: PathInput<TypeScriptMap, 'type.primitive.symbol', 'symbol'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.symbol', unroutedSlot);
+	return 124;
+};
+const type_primitive_symbol$43 = (input: PathInput<TypeScriptMap, 'type.primitive.symbol', 'symbol'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.symbol', unroutedSlot);
+	return 43;
 };
 const type_primitive_unchecked$39 = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked', 'unchecked'>) => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -130658,6 +130743,11 @@ const expression_instantiation = (input: PathInput<TypeScriptMap, 'expression.in
 const expression_interpolation = (input: PathInput<TypeScriptMap, 'expression.interpolation'>) => {
 	return expression_interpolation$274(input);
 };
+const expression_meta = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
+	if (input === 'import.meta') return expression_meta$444(input);
+	if (input === 'new.target') return expression_meta$443(input);
+	throw new Error('portable build: no form of expression.meta builds this structure');
+};
 const expression_parenthesized = (input: PathInput<TypeScriptMap, 'expression.parenthesized'>) => {
 	if (
 		(input.expression === undefined ||
@@ -130796,6 +130886,12 @@ const literal_string_interpolated = (input: PathInput<TypeScriptMap, 'literal.st
 const literal_string_text = (input: PathInput<TypeScriptMap, 'literal.string.text'>) => {
 	return literal_string_text$175(input);
 };
+const modifier_visibility = (input: PathInput<TypeScriptMap, 'modifier.visibility'>) => {
+	if (input === 'public') return modifier_visibility$33(input);
+	if (input === 'private') return modifier_visibility$34(input);
+	if (input === 'protected') return modifier_visibility$35(input);
+	throw new Error('portable build: no form of modifier.visibility builds this structure');
+};
 const modifier_visibility_private = (input: PathInput<TypeScriptMap, 'modifier.visibility.private'>) => {
 	return modifier_visibility_private$34(input);
 };
@@ -130925,6 +131021,19 @@ const type_predicate = (input: PathInput<TypeScriptMap, 'type.predicate'>) => {
 const type_predicate_asserts = (input: PathInput<TypeScriptMap, 'type.predicate.asserts'>) => {
 	return type_predicate_asserts$336(input);
 };
+const type_primitive = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
+	if (input === 'any') return type_primitive$39(input);
+	if (input === 'number') return type_primitive$40(input);
+	if (input === 'boolean') return type_primitive$41(input);
+	if (input === 'string') return type_primitive$42(input);
+	if (input === 'symbol') return type_primitive$43(input);
+	if (input === 'unique symbol') return type_primitive$124(input);
+	if (input === 'void') return type_primitive$78(input);
+	if (input === 'unknown') return type_primitive$125(input);
+	if (input === 'never') return type_primitive$126(input);
+	if (input === 'object') return type_primitive$45(input);
+	throw new Error('portable build: no form of type.primitive builds this structure');
+};
 const type_primitive_boolean = (input: PathInput<TypeScriptMap, 'type.primitive.boolean'>) => {
 	return type_primitive_boolean$41(input);
 };
@@ -130939,6 +131048,11 @@ const type_primitive_object = (input: PathInput<TypeScriptMap, 'type.primitive.o
 };
 const type_primitive_string = (input: PathInput<TypeScriptMap, 'type.primitive.string'>) => {
 	return type_primitive_string$42(input);
+};
+const type_primitive_symbol = (input: PathInput<TypeScriptMap, 'type.primitive.symbol'>) => {
+	if (input === 'symbol') return type_primitive_symbol$43(input);
+	if (input === 'unique symbol') return type_primitive_symbol$124(input);
+	throw new Error('portable build: no form of type.primitive.symbol builds this structure');
 };
 const type_primitive_unchecked = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked'>) => {
 	return type_primitive_unchecked$39(input);
@@ -131088,6 +131202,7 @@ export const portableBuild = {
 		conditional: expression_conditional,
 		instantiation: expression_instantiation,
 		interpolation: expression_interpolation,
+		meta: expression_meta,
 		parenthesized: expression_parenthesized,
 		sequence: expression_sequence,
 		subscript: expression_subscript,
@@ -131132,11 +131247,11 @@ export const portableBuild = {
 		})
 	},
 	modifier: {
-		visibility: {
+		visibility: Object.assign(modifier_visibility, {
 			private: modifier_visibility_private,
 			protected: modifier_visibility_protected,
 			public: modifier_visibility_public
-		}
+		})
 	},
 	pattern: {
 		assignment: pattern_assignment,
@@ -131180,16 +131295,17 @@ export const portableBuild = {
 		optional: type_optional,
 		parenthesized: type_parenthesized,
 		predicate: Object.assign(type_predicate, { asserts: type_predicate_asserts }),
-		primitive: {
+		primitive: Object.assign(type_primitive, {
 			boolean: type_primitive_boolean,
 			floating: { float64: type_primitive_floating_float64 },
 			never: type_primitive_never,
 			object: type_primitive_object,
 			string: type_primitive_string,
+			symbol: type_primitive_symbol,
 			unchecked: type_primitive_unchecked,
 			unknown: type_primitive_unknown,
 			void: type_primitive_void
-		},
+		}),
 		query: type_query,
 		readonly: type_readonly,
 		receiver: type_receiver,

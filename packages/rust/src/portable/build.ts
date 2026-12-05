@@ -111025,6 +111025,81 @@ const element_attributed$364 = (
 		expression: element_attributed$364_value(input.value)
 	});
 };
+const element_macro_fragment$12 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 12;
+};
+const element_macro_fragment$13 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 13;
+};
+const element_macro_fragment$14 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 14;
+};
+const element_macro_fragment$15 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 15;
+};
+const element_macro_fragment$16 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 16;
+};
+const element_macro_fragment$17 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 17;
+};
+const element_macro_fragment$18 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 18;
+};
+const element_macro_fragment$19 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 19;
+};
+const element_macro_fragment$20 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 20;
+};
+const element_macro_fragment$21 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 21;
+};
+const element_macro_fragment$22 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 22;
+};
+const element_macro_fragment$23 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 23;
+};
+const element_macro_fragment$24 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 24;
+};
+const element_macro_fragment$25 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 25;
+};
+const element_macro_fragment$26 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
+	return 26;
+};
 const element_macro_token_binding$184 = (
 	input: PathInput<RustMap, 'element.macro.token_binding', 'token_binding'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
@@ -112893,6 +112968,91 @@ const type_pointer$390 = (
 	if (unroutedSlot !== undefined) return unrouted('type.pointer', unroutedSlot);
 	return b.pointerTypeMut(type_pointer$390_type(input.type));
 };
+const type_primitive$59 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 59;
+};
+const type_primitive$60 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 60;
+};
+const type_primitive$61 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 61;
+};
+const type_primitive$62 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 62;
+};
+const type_primitive$63 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 63;
+};
+const type_primitive$64 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 64;
+};
+const type_primitive$65 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 65;
+};
+const type_primitive$66 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 66;
+};
+const type_primitive$67 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 67;
+};
+const type_primitive$68 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 68;
+};
+const type_primitive$69 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 69;
+};
+const type_primitive$70 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 70;
+};
+const type_primitive$71 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 71;
+};
+const type_primitive$72 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 72;
+};
+const type_primitive$73 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 73;
+};
+const type_primitive$74 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 74;
+};
+const type_primitive$75 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 75;
+};
 const type_primitive_boolean$73 = (input: PathInput<RustMap, 'type.primitive.boolean', 'boolean'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.boolean', unroutedSlot);
@@ -112918,6 +113078,66 @@ const type_primitive_floating_float64$72 = (
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float64', unroutedSlot);
 	return 72;
+};
+const type_primitive_integral_int128$67 = (input: PathInput<RustMap, 'type.primitive.integral.int128', 'int128'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int128', unroutedSlot);
+	return 67;
+};
+const type_primitive_integral_int128$68 = (input: PathInput<RustMap, 'type.primitive.integral.int128', 'int128'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int128', unroutedSlot);
+	return 68;
+};
+const type_primitive_integral_int16$61 = (input: PathInput<RustMap, 'type.primitive.integral.int16', 'int16'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int16', unroutedSlot);
+	return 61;
+};
+const type_primitive_integral_int16$62 = (input: PathInput<RustMap, 'type.primitive.integral.int16', 'int16'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int16', unroutedSlot);
+	return 62;
+};
+const type_primitive_integral_int32$63 = (input: PathInput<RustMap, 'type.primitive.integral.int32', 'int32'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int32', unroutedSlot);
+	return 63;
+};
+const type_primitive_integral_int32$64 = (input: PathInput<RustMap, 'type.primitive.integral.int32', 'int32'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int32', unroutedSlot);
+	return 64;
+};
+const type_primitive_integral_int64$65 = (input: PathInput<RustMap, 'type.primitive.integral.int64', 'int64'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int64', unroutedSlot);
+	return 65;
+};
+const type_primitive_integral_int64$66 = (input: PathInput<RustMap, 'type.primitive.integral.int64', 'int64'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int64', unroutedSlot);
+	return 66;
+};
+const type_primitive_integral_int8$59 = (input: PathInput<RustMap, 'type.primitive.integral.int8', 'int8'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int8', unroutedSlot);
+	return 59;
+};
+const type_primitive_integral_int8$60 = (input: PathInput<RustMap, 'type.primitive.integral.int8', 'int8'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int8', unroutedSlot);
+	return 60;
+};
+const type_primitive_integral_size$69 = (input: PathInput<RustMap, 'type.primitive.integral.size', 'size'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.size', unroutedSlot);
+	return 69;
+};
+const type_primitive_integral_size$70 = (input: PathInput<RustMap, 'type.primitive.integral.size', 'size'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.size', unroutedSlot);
+	return 70;
 };
 const type_primitive_never$254 = (input: PathInput<RustMap, 'type.primitive.never', 'never'>) => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -113065,6 +113285,24 @@ const declaration_variable = (input: PathInput<RustMap, 'declaration.variable'>)
 };
 const element_attributed = (input: PathInput<RustMap, 'element.attributed'>) => {
 	return element_attributed$364(input);
+};
+const element_macro_fragment = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
+	if (input === 'block') return element_macro_fragment$12(input);
+	if (input === 'expr') return element_macro_fragment$13(input);
+	if (input === 'expr_2021') return element_macro_fragment$14(input);
+	if (input === 'ident') return element_macro_fragment$15(input);
+	if (input === 'item') return element_macro_fragment$16(input);
+	if (input === 'lifetime') return element_macro_fragment$17(input);
+	if (input === 'literal') return element_macro_fragment$18(input);
+	if (input === 'meta') return element_macro_fragment$19(input);
+	if (input === 'pat') return element_macro_fragment$20(input);
+	if (input === 'pat_param') return element_macro_fragment$21(input);
+	if (input === 'path') return element_macro_fragment$22(input);
+	if (input === 'stmt') return element_macro_fragment$23(input);
+	if (input === 'tt') return element_macro_fragment$24(input);
+	if (input === 'ty') return element_macro_fragment$25(input);
+	if (input === 'vis') return element_macro_fragment$26(input);
+	throw new Error('portable build: no form of element.macro.fragment builds this structure');
 };
 const element_macro_token_binding = (input: PathInput<RustMap, 'element.macro.token_binding'>) => {
 	return element_macro_token_binding$184(input);
@@ -114195,6 +114433,26 @@ const type_pointer = (input: PathInput<RustMap, 'type.pointer'>) => {
 	if ((input.$flags ?? []).includes('writable') && input.type !== undefined) return type_pointer$390(input);
 	return type_pointer$389(input);
 };
+const type_primitive = (input: PathInput<RustMap, 'type.primitive'>) => {
+	if (input === 'u8') return type_primitive$59(input);
+	if (input === 'i8') return type_primitive$60(input);
+	if (input === 'u16') return type_primitive$61(input);
+	if (input === 'i16') return type_primitive$62(input);
+	if (input === 'u32') return type_primitive$63(input);
+	if (input === 'i32') return type_primitive$64(input);
+	if (input === 'u64') return type_primitive$65(input);
+	if (input === 'i64') return type_primitive$66(input);
+	if (input === 'u128') return type_primitive$67(input);
+	if (input === 'i128') return type_primitive$68(input);
+	if (input === 'isize') return type_primitive$69(input);
+	if (input === 'usize') return type_primitive$70(input);
+	if (input === 'f32') return type_primitive$71(input);
+	if (input === 'f64') return type_primitive$72(input);
+	if (input === 'bool') return type_primitive$73(input);
+	if (input === 'str') return type_primitive$74(input);
+	if (input === 'char') return type_primitive$75(input);
+	throw new Error('portable build: no form of type.primitive builds this structure');
+};
 const type_primitive_boolean = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
 	return type_primitive_boolean$73(input);
 };
@@ -114206,6 +114464,36 @@ const type_primitive_floating_float32 = (input: PathInput<RustMap, 'type.primiti
 };
 const type_primitive_floating_float64 = (input: PathInput<RustMap, 'type.primitive.floating.float64'>) => {
 	return type_primitive_floating_float64$72(input);
+};
+const type_primitive_integral_int128 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
+	if (input === 'u128') return type_primitive_integral_int128$67(input);
+	if (input === 'i128') return type_primitive_integral_int128$68(input);
+	throw new Error('portable build: no form of type.primitive.integral.int128 builds this structure');
+};
+const type_primitive_integral_int16 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
+	if (input === 'u16') return type_primitive_integral_int16$61(input);
+	if (input === 'i16') return type_primitive_integral_int16$62(input);
+	throw new Error('portable build: no form of type.primitive.integral.int16 builds this structure');
+};
+const type_primitive_integral_int32 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
+	if (input === 'u32') return type_primitive_integral_int32$63(input);
+	if (input === 'i32') return type_primitive_integral_int32$64(input);
+	throw new Error('portable build: no form of type.primitive.integral.int32 builds this structure');
+};
+const type_primitive_integral_int64 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
+	if (input === 'u64') return type_primitive_integral_int64$65(input);
+	if (input === 'i64') return type_primitive_integral_int64$66(input);
+	throw new Error('portable build: no form of type.primitive.integral.int64 builds this structure');
+};
+const type_primitive_integral_int8 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
+	if (input === 'u8') return type_primitive_integral_int8$59(input);
+	if (input === 'i8') return type_primitive_integral_int8$60(input);
+	throw new Error('portable build: no form of type.primitive.integral.int8 builds this structure');
+};
+const type_primitive_integral_size = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
+	if (input === 'isize') return type_primitive_integral_size$69(input);
+	if (input === 'usize') return type_primitive_integral_size$70(input);
+	throw new Error('portable build: no form of type.primitive.integral.size builds this structure');
 };
 const type_primitive_never = (input: PathInput<RustMap, 'type.primitive.never'>) => {
 	return type_primitive_never$254(input);
@@ -114256,6 +114544,7 @@ export const portableBuild = {
 	element: {
 		attributed: element_attributed,
 		macro: {
+			fragment: element_macro_fragment,
 			token_binding: element_macro_token_binding,
 			token_repetition: Object.assign(element_macro_token_repetition, {
 				pattern: element_macro_token_repetition_pattern
@@ -114405,13 +114694,21 @@ export const portableBuild = {
 		dynamic: type_dynamic,
 		generic: Object.assign(type_generic, { turbofish: type_generic_turbofish }),
 		pointer: type_pointer,
-		primitive: {
+		primitive: Object.assign(type_primitive, {
 			boolean: type_primitive_boolean,
 			character: type_primitive_character,
 			floating: { float32: type_primitive_floating_float32, float64: type_primitive_floating_float64 },
+			integral: {
+				int128: type_primitive_integral_int128,
+				int16: type_primitive_integral_int16,
+				int32: type_primitive_integral_int32,
+				int64: type_primitive_integral_int64,
+				int8: type_primitive_integral_int8,
+				size: type_primitive_integral_size
+			},
 			never: type_primitive_never,
 			string: type_primitive_string
-		},
+		}),
 		qualified: type_qualified,
 		reference: type_reference,
 		tuple: type_tuple,

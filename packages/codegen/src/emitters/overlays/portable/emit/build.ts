@@ -400,15 +400,21 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 	const notText = (value: Operand) => binary(t.unaryExpression({ operator: 'typeof', argument: value }), '!==', str('string'));
 	const givenText = (path: string, value: Primary): Expression => (textInputs.has(path) ? ternary(typeIs(value, 'string'), value, dot(value, '$value')) : dot(value, '$value'));
-	const statedValue = (path: string, value: Primary, name: string): Primary => (name === '$value' && textInputs.has(path) ? paren(givenText(path, value)) : dot(value, name));
-	const spelledBy = (path: string, arm: PortableBuildArm, value: Primary): Operand | undefined => {
+	const statedValue = (path: string, value: Primary, name: string, structure: boolean): Primary => {
+		if (name !== '$value' || structure) return dot(value, name);
+		if (textKinds.has(path) || (textPaths.has(path) && !statesName(path, name))) return value;
+		if (textInputs.has(path)) return paren(givenText(path, value));
+		return dot(value, name);
+	};
+	const statesText = (path: string, structure: boolean): boolean => statesName(path, '$value') || (!structure && (textKinds.has(path) || textPaths.has(path)));
+	const spelledBy = (path: string, arm: PortableBuildArm, value: Primary, structure: boolean): Operand | undefined => {
 		const routes = builtSlotsOf(arm).filter((route, i, all) => all.findIndex((other) => other.name === route.name && JSON.stringify(other.steps) === JSON.stringify(route.steps)) === i);
 		const names = [...new Set(routes.map((route) => route.name))].filter((name) => statesName(path, name));
 		const parts = names.map((name): Operand | true => {
 			const fits = routes
 				.filter((route) => route.name === name)
 				.map((route): Operand | true => {
-					const given = statedValue(path, value, name);
+					const given = statedValue(path, value, name, structure);
 					const spelled = (text: Primary): Operand | true => {
 						const fit = spelledFit(arm, route, text);
 						return fit === true ? true : fit === false ? notText(text) : paren(binary(notText(text), '||', fit));
@@ -430,16 +436,16 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return and(parts.filter((part): part is Operand => part !== true));
 	};
 	const statesName = (path: string, name: string): boolean => (name === '$value' ? textValues.has(path) || rowOf(path)?.builds !== undefined || rowOf(path)?.arms.some((arm) => arm.content !== undefined) === true : input.slots[path]?.[name] !== undefined);
-	const testOf = (test: PortablePickTest, path: string, arm: PortableBuildArm, value: Primary): Operand | undefined => {
+	const testOf = (test: PortablePickTest, path: string, arm: PortableBuildArm, value: Primary, structure: boolean): Operand | undefined => {
 		const stated = (names: readonly string[]) => names.filter((name) => statesName(path, name));
 		if ('absent' in test)
-			return and([...stated(test.required).map((name) => binary(statedValue(path, value, name), '!==', id('undefined'))), ...stated(test.absent).map((name) => binary(statedValue(path, value, name), '===', id('undefined')))]);
+			return and([...stated(test.required).map((name) => binary(statedValue(path, value, name, structure), '!==', id('undefined'))), ...stated(test.absent).map((name) => binary(statedValue(path, value, name, structure), '===', id('undefined')))]);
 		if ('empty' in test) return and(stated(test.empty).map((name) => binary(dot(listOf(dot(value, name)), 'length'), '===', num(0))));
 		if ('flag' in test) return test.set ? flagged(value, test.flag) : t.unaryExpression({ operator: '!', argument: flagged(value, test.flag) });
-		if ('text' in test) return statesName(path, '$value') ? binary(dot(value, '$value'), '===', str(test.text)) : fail(`${path} picks its arms by a text its input does not state`);
+		if ('text' in test) return statesText(path, structure) ? binary(statedValue(path, value, '$value', structure), '===', str(test.text)) : fail(`${path} picks its arms by a text its input does not state`);
 		if ('literal' in test) return call(id(uses('literalValueIs')), dot(value, '$value'), typeof test.literal === 'number' ? num(test.literal) : test.literal ? t.true : t.false);
-		if ('spelled' in test) return binary(statedValue(path, value, test.spelled), '===', str(test.value));
-		if ('variant' in test) return spelledBy(path, arm, value);
+		if ('spelled' in test) return binary(statedValue(path, value, test.spelled, structure), '===', str(test.value));
+		if ('variant' in test) return spelledBy(path, arm, value, structure);
 		if (!statesName(path, test.slot)) return undefined;
 		const given = dot(value, test.slot);
 		const route = arm.slots.find((candidate) => candidate.name === test.slot);
@@ -451,8 +457,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const single = paren(binary(binary(given, '===', id('undefined')), '||', fits(given)));
 		return eitherArity(route) ? paren(ternary(call(id(uses('listed')), given), all(given), single)) : single;
 	};
-	const pickOf = (path: string, arm: PortableBuildArm, value: Primary): Operand | undefined => and(arm.when.map((test) => testOf(test, path, arm, value)).filter((part): part is Operand => part !== undefined));
-	const lastPickOf = (path: string, arm: PortableBuildArm, value: Primary): Operand | undefined => (arm.when.some((test) => 'literal' in test) ? pickOf(path, arm, value) : undefined);
+	const pickOf = (path: string, arm: PortableBuildArm, value: Primary, structure: boolean): Operand | undefined => and(arm.when.map((test) => testOf(test, path, arm, value, structure)).filter((part): part is Operand => part !== undefined));
+	const lastPickOf = (path: string, arm: PortableBuildArm, value: Primary, structure: boolean): Operand | undefined => (arm.when.some((test) => 'literal' in test || 'text' in test) ? pickOf(path, arm, value, structure) : undefined);
 
 	const tableSeats = Object.values(table.paths).flatMap((row) => row.arms.flatMap((arm) => builtSlotsOf(arm).flatMap((slot) => slot.seats)));
 	const owning = new Map<number, Map<string, PortableSlotRoute>>();
@@ -686,16 +692,16 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		[...new Set(Object.values(table.paths).flatMap((row) => row.arms.flatMap((holder) => holder.slots.filter((slot) => seatsFor(claimed, slot.seats).length > 0).map((slot) => slot.name))))]
 			.sort()
 			.join(' or ');
-	const claimGuards = (path: string, taking: readonly PortableBuildArm[], value: Primary): Statement[] =>
+	const claimGuards = (path: string, taking: readonly PortableBuildArm[], value: Primary, structure: boolean): Statement[] =>
 		(rowOf(path)?.arms ?? []).flatMap((arm) => {
 			const spelled = arm.when.filter((test): test is Extract<PortablePickTest, { readonly spelled: string }> => 'spelled' in test);
 			if (spelled.length === 0 || taking.includes(arm)) return [];
 			const named = spelled.map((test) => `${test.spelled} ${JSON.stringify(test.value)}`).join(' and ');
-			return [when(and(spelled.map((test) => testOf(test, path, arm, value)!))!, raise(str(`portable build: ${path}'s ${named} builds only in its holder's ${holderSlotsOf(arm)} slot`)))];
+			return [when(and(spelled.map((test) => testOf(test, path, arm, value, structure)!))!, raise(str(`portable build: ${path}'s ${named} builds only in its holder's ${holderSlotsOf(arm)} slot`)))];
 		});
 	const armChoice = (path: string, slot: PortableSlotRoute, value: Primary, built: (fit: Fitting) => Statement | undefined, refused: () => Statement): Statement[] => {
 		const fitting = fittingOf(path, slot.seats);
-		const guards = claimGuards(path, fitting.map(({ arm }) => arm), value);
+		const guards = claimGuards(path, fitting.map(({ arm }) => arm), value, true);
 		const scalar = scalarChoice(path, fitting.map(({ arm }) => arm), value, (arm) => built(fitting.find((fit) => fit.arm === arm)!) ?? refused(), refused());
 		if (scalar !== undefined) return [...guards, ...scalar];
 		const statements: Statement[] = [...guards];
@@ -704,8 +710,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if (placed === undefined) return [...statements, refused()];
 			const condition =
 				i === fitting.length - 1
-					? lastPickOf(path, fit.arm, value)
-					: (pickOf(path, fit.arm, value) ?? fail(`${fitting.length} arms of ${path} fit ${slot.name}'s seats, and nothing picks arm ${fit.arm.kind} among them`));
+					? lastPickOf(path, fit.arm, value, true)
+					: (pickOf(path, fit.arm, value, true) ?? fail(`${fitting.length} arms of ${path} fit ${slot.name}'s seats, and nothing picks arm ${fit.arm.kind} among them`));
 			if (condition === undefined) return [...statements, placed];
 			statements.push(when(condition, placed));
 		}
@@ -1432,7 +1438,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			try {
 				tracked(identifierOf(path), () => {
 					type = pathInputType(path);
-					statements.push(...claimGuards(path, arms, value));
+					statements.push(...claimGuards(path, arms, value, false));
 					if (row.builds !== undefined) {
 						const built = (arm: PortableBuildArm): Statement => {
 							const name = armName(path, arm);
@@ -1448,7 +1454,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 							break;
 						}
 						const placed = placement(path, arm, [[], ...factChainOf(arm)], value, (given) => call(id(name), given), 'the root');
-						const condition = i === arms.length - 1 ? lastPickOf(path, arm, value) : pickOf(path, arm, value);
+						const condition = i === arms.length - 1 ? lastPickOf(path, arm, value, false) : pickOf(path, arm, value, false);
 						if (condition === undefined) {
 							statements.push(...placed);
 							break;
