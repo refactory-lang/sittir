@@ -13947,11 +13947,11 @@ The lines that make a list owner read as an array: before the literal, the owner
 
 ### `packages/codegen/src/emitters/node-members.ts::listSelfViewParts`
 
-The same lines for a separated list node that is the list itself. Its length comes from what it stores (`ListStored`): the elements under its storage key for a built or wrapped list, or the length its list cell holds for a record view. Its options come from its environment (`selfListOption`) and are hoisted before the literal in a wrap. Its `separator` names the kind's shared member (`selfSeparatorLines`). Built lists, wrapped lists and record views all read their items the same way, on first use and through the list's own items accessor (`ownerElements(node, reader)`), so `at`, an index and iteration return what the accessor returns. A built list's accessor hydrates a stored coordinate (`hydrateStoredSlots`), a wrapped list's reads its storage (`hydrateSlots`), and a view's reads its list cell (`viewSlots`).
+The same lines for a separated list node that is the list itself. Its length comes from what it stores (`ListStored`): the elements under its storage key for a built or wrapped list, or the length its list cell holds for a record view. Its options come from its environment (`selfListOption`) and are hoisted before the literal in a wrap. Its `separator` names the kind's shared member (`selfSeparatorLines`). A built list fills its index slots as it is built, from what its items accessor returns (`holdBuiltItems` by its storage key); wrapped lists and record views fill theirs on first use, through that accessor (`ownerElements(node, reader)`). So `at`, an index and iteration return what the accessor returns. A built list's accessor hydrates a stored coordinate (`hydrateStoredSlots`), a wrapped list's reads its storage (`hydrateSlots`), and a view's reads its list cell (`viewSlots`).
 
 ### `packages/codegen/src/emitters/node-members.ts::ListStored`
 
-Where a self list's length is counted from (`listSelfViewParts`): the expression for the elements it stores, which `storedElements` counts, or, for a record view, an expression for the length its list cell holds (`recordLength`).
+Where a self list's length is counted from (`listSelfViewParts`): for a built list its storage key (`key`), the name of both the factory's local holding its elements and the node's member, which `storedElements` counts and `holdBuiltItems` hydrates; for a wrapped list the expression for the elements it stores; or, for a record view, an expression for the length its list cell holds (`recordLength`).
 
 ### `packages/codegen/src/emitters/node-members.ts::selfListOption`
 

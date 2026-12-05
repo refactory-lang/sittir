@@ -59,6 +59,21 @@ describe.each(Object.entries(engines) as [string, Engine][])('a built leaf, %s s
 		expect(rs.render(assignment.$with.right(b.identifier('c'))).toString()).toBe('/* l */ a = c');
 	});
 
+	it('a list hands back one leaf node for an element, by index, by iteration and from items()', () => {
+		const list = rs.build.arrayExpressionListElements(rs.build.identifier('a'), rs.build.identifier('b'));
+		const first = identifier(rs, list[0]!);
+		expect(typeof first.$trivia.leading).toBe('function');
+		expect([...list][0]).toBe(first);
+		expect(list.items()[0]).toBe(first);
+	});
+
+	it('a list whose elements a wrapper holds hands back a leaf node by index and by iteration', () => {
+		const list = rs.build.typeArgumentsElements(rs.build.identifier('T'), rs.build.identifier('U'));
+		const first = list[0] as { readonly $trivia?: { readonly leading?: unknown } };
+		expect(typeof first.$trivia?.leading).toBe('function');
+		expect([...list][0]).toBe(first);
+	});
+
 	it('a builder places a leaf literal as it places the text', () => {
 		const id = rs.build.identifier('futures');
 		expect(rs.render(rs.build.awaitExpression(id)).toString()).toBe(rs.render(rs.build.awaitExpression('futures')).toString());

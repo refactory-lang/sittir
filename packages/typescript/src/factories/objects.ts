@@ -15288,8 +15288,7 @@ function _buildExportSpecifiers(
 	);
 	const _item = _mapped;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'export_specifiers', { items: _item });
 	const node = {
@@ -15350,7 +15349,7 @@ function _buildExportSpecifiers(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, elements, buildExportSpecifiers$wrapper);
+	holdBuiltItems(node, '_item', buildExportSpecifiers$wrapper);
 	return node as unknown as T.ExportSpecifiers.Bound;
 }
 
@@ -15416,8 +15415,7 @@ function _buildImportSpecifiers(
 	currentHandle()?.admit?.(TSKindId.ImportSpecifiers, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_specifiers', { items: _item });
 	const node = {
@@ -15478,7 +15476,7 @@ function _buildImportSpecifiers(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.ImportSpecifiers.Bound;
 }
 
@@ -15539,8 +15537,7 @@ function _buildFormalParametersElements(
 	currentHandle()?.admit?.(TSKindId.FormalParametersElements, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'formal_parameters_elements', { items: _item });
 	const node = {
@@ -15601,7 +15598,7 @@ function _buildFormalParametersElements(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.FormalParametersElements.Bound;
 }
 
@@ -15721,8 +15718,7 @@ function _buildEnumBodyElements(
 	currentHandle()?.admit?.(TSKindId.EnumBodyElements, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_body_elements', { items: _item });
 	const node = {
@@ -15783,7 +15779,7 @@ function _buildEnumBodyElements(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.EnumBodyElements.Bound;
 }
 
@@ -15844,8 +15840,7 @@ function _buildTypes(
 		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
 	]);
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
 	const node = {
@@ -15902,7 +15897,7 @@ function _buildTypes(
 	};
 	node.$with = { items: objectTypes$with$items, delimiter: objectTypes$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.Types.Bound;
 }
 
@@ -15982,8 +15977,7 @@ function _buildTypeParametersElements(
 	);
 	const _item = _mapped;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameters_elements', { items: _item });
 	const node = {
@@ -16044,7 +16038,7 @@ function _buildTypeParametersElements(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, elements, buildTypeParametersElements$wrapper);
+	holdBuiltItems(node, '_item', buildTypeParametersElements$wrapper);
 	return node as unknown as T.TypeParametersElements.Bound;
 }
 
@@ -16123,8 +16117,7 @@ function _buildTupleTypeMembers(
 		NonEmptyArray<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>
 	>(elements, [[[1], (v: unknown) => buildTypeIdentifier(v as never)]]);
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type_members', { items: _item });
 	const node = {
@@ -16185,7 +16178,7 @@ function _buildTupleTypeMembers(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.TupleTypeMembers.Bound;
 }
 
@@ -16705,8 +16698,7 @@ function _buildObjectTypeContent(
 	const _item = elements;
 	const _separator = options.separator;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object_type_content', { items: _item });
 	const node = {
@@ -16770,7 +16762,7 @@ function _buildObjectTypeContent(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.ObjectTypeContent.Bound;
 }
 

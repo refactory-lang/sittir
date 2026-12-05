@@ -620,9 +620,11 @@ export const listIterator: (this: ArrayLike<unknown>) => ArrayIterator<unknown> 
 
 export { holdListItems, holdReadItems } from './list-fills.ts';
 
-export function holdBuiltItems(node: object, items: readonly unknown[], wrapper?: ListViewWrapper): void {
+export function holdBuiltItems(node: object, key: string, wrapper?: ListViewWrapper): void {
+	if ((node as Record<string, unknown>)[key] == null) return;
+	const items = hydrateStoredSlots(node, key);
 	const held = node as Record<number, unknown>;
-	for (let index = 0; index < items.length; index++) held[index] = collapseWrapper(hydrateStored(items[index]), wrapper);
+	for (let index = 0; index < items.length; index++) held[index] = collapseWrapper(items[index], wrapper);
 }
 
 const NO_ITEMS: readonly unknown[] = Object.freeze([]);

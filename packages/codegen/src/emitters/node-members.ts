@@ -370,7 +370,7 @@ export function ownerViewParts(plan: ListViewPlan, storage: string, accessor: st
 	};
 }
 
-export type ListStored = { readonly elements: string; readonly listed?: string } | { readonly length: string };
+export type ListStored = { readonly key: string } | { readonly elements: string } | { readonly length: string };
 
 function selfListOption(key: string, environment: 'factory' | 'wrap'): string {
 	return environment === 'factory' ? `_${key}` : `(data as { readonly _${key}?: unknown })._${key}`;
@@ -384,7 +384,7 @@ export function listSelfViewParts(
 	prefix: string,
 	members: string
 ): ListViewParts {
-	const built = environment === 'factory' && 'elements' in stored;
+	const built = environment === 'factory' && 'key' in stored;
 	const wrapper = hoistedWrapper(plan, prefix, true);
 	const options = plan.options.map((option) =>
 		option.key === 'separator' ? separatorMember(members) : optionMember(option.key, `${selfListOption(option.key, environment)} ?? ${option.default}`)
@@ -392,11 +392,11 @@ export function listSelfViewParts(
 	return {
 		hoisted: built ? wrapper.hoisted : [...wrapper.hoisted, ...listReadLines(prefix, undefined, elementsReader, wrapper.ref)],
 		prelude:
-			'elements' in stored
-				? [`  const listedItems = storedElements(${stored.elements});`, '  const listedLength = listedItems.length;']
-				: [`  const listedLength = ${stored.length};`],
+			'length' in stored
+				? [`  const listedLength = ${stored.length};`]
+				: [`  const listedLength = storedElements(${'key' in stored ? stored.key : stored.elements}).length;`],
 		members: ['    length: listedLength,', ...LIST_SURFACE_LINES, ...options],
 		tail: LIST_SYMBOL_LINES,
-		postlude: [built ? `  holdBuiltItems(node, ${stored.listed ?? 'listedItems'}${plan.wrapper === undefined ? '' : `, ${wrapper.ref}`});` : listReadPostlude(prefix)]
+		postlude: [built ? `  holdBuiltItems(node, ${JSON.stringify(stored.key)}${plan.wrapper === undefined ? '' : `, ${wrapper.ref}`});` : listReadPostlude(prefix)]
 	};
 }

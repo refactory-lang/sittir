@@ -9781,8 +9781,7 @@ function wrapMacroRules$listRead(this: object): readonly unknown[] {
 }
 export function wrapMacroRules(data: T.MacroRules, tree: TreeHandle): T.MacroRules.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.MacroRules as const,
@@ -9876,8 +9875,7 @@ export function wrapEnumVariantListElements(
 	tree: TreeHandle
 ): T.EnumVariantListElements.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.EnumVariantListElements as const,
@@ -9988,8 +9986,7 @@ export function wrapFieldDeclarationListElements(
 	tree: TreeHandle
 ): T.FieldDeclarationListElements.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.FieldDeclarationListElements as const,
@@ -10103,8 +10100,7 @@ export function wrapOrderedFieldDeclarationListElements(
 	tree: TreeHandle
 ): T.OrderedFieldDeclarationListElements.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.OrderedFieldDeclarationListElements as const,
@@ -10207,8 +10203,7 @@ function wrapWherePredicates$listRead(this: object): readonly unknown[] {
 }
 export function wrapWherePredicates(data: T.WherePredicates, tree: TreeHandle): T.WherePredicates.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.WherePredicates as const,
@@ -10306,8 +10301,7 @@ export function wrapTypeParametersElements(
 	tree: TreeHandle
 ): T.TypeParametersElements.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.TypeParametersElements as const,
@@ -10410,8 +10404,7 @@ function wrapUseClauses$listRead(this: object): readonly unknown[] {
 }
 export function wrapUseClauses(data: T.UseClauses, tree: TreeHandle): T.UseClauses.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.UseClauses as const,
@@ -10502,8 +10495,7 @@ function wrapParametersElements$listRead(this: object): readonly unknown[] {
 }
 export function wrapParametersElements(data: T.ParametersElements, tree: TreeHandle): T.ParametersElements.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.ParametersElements as const,
@@ -10603,8 +10595,7 @@ function wrapLifetimes$listRead(this: object): readonly unknown[] {
 }
 export function wrapLifetimes(data: T.Lifetimes, tree: TreeHandle): T.Lifetimes.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.Lifetimes as const,
@@ -10690,8 +10681,7 @@ function wrapTypes$listRead(this: object): readonly unknown[] {
 }
 export function wrapTypes(data: T.Types, tree: TreeHandle): T.Types.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.Types as const,
@@ -10774,8 +10764,7 @@ function wrapUseBoundsElements$listRead(this: object): readonly unknown[] {
 }
 export function wrapUseBoundsElements(data: T.UseBoundsElements, tree: TreeHandle): T.UseBoundsElements.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.UseBoundsElements as const,
@@ -10873,8 +10862,7 @@ export function wrapTypeArgumentsElements(
 	tree: TreeHandle
 ): T.TypeArgumentsElements.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.TypeArgumentsElements as const,
@@ -10982,8 +10970,7 @@ function wrapArgumentsElements$listRead(this: object): readonly unknown[] {
 }
 export function wrapArgumentsElements(data: T.ArgumentsElements, tree: TreeHandle): T.ArgumentsElements.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.ArgumentsElements as const,
@@ -11086,8 +11073,7 @@ export function wrapFieldInitializerListElements(
 	tree: TreeHandle
 ): T.FieldInitializerListElements.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.FieldInitializerListElements as const,
@@ -11183,8 +11169,7 @@ export function wrapTuplePatternElements(
 	tree: TreeHandle
 ): T.TuplePatternElements.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.TuplePatternElements as const,
@@ -11274,8 +11259,7 @@ function wrapPatterns$listRead(this: object): readonly unknown[] {
 }
 export function wrapPatterns(data: T.Patterns, tree: TreeHandle): T.Patterns.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.Patterns as const,
@@ -11361,8 +11345,7 @@ export function wrapStructPatternElements(
 	tree: TreeHandle
 ): T.StructPatternElements.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.StructPatternElements as const,
@@ -11579,8 +11562,7 @@ export function wrapArrayExpressionListElements(
 	tree: TreeHandle
 ): T.ArrayExpressionListElements.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.ArrayExpressionListElements as const,
@@ -11676,8 +11658,7 @@ export function wrapTupleExpressionElements(
 	tree: TreeHandle
 ): T.TupleExpressionElements.Parsed {
 	const handle = currentHandle();
-	const listedItems = storedElements(data._item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
 		$type: TSKindId.TupleExpressionElements as const,

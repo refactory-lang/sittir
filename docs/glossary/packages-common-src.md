@@ -1777,6 +1777,10 @@ Slot `key` of an object node as its kind's shared accessor reads it, tested on e
 
 One hop of an object node's hoisted read: the wrapper's slot, read the way the wrapper's own origin reads it. A parsed wrapper reads it through its tree (`objectSlot`, `objectSlots`); a built one, or an arena view placed in a built node, reads it as `storedSlotRead` does.
 
+### `packages/common/src/utils.ts::holdBuiltItems`
+
+Fills a built object-storage list's index slots from the elements stored under `key`, hydrated as its items accessor hydrates them (`hydrateStoredSlots`), so `list[i]`, iteration and the accessor hand back the same object, a placed leaf's view included; with a wrapper, an index slot holds a wrapper that carries only its content as that content (`collapseWrapper`). A list storing nothing under `key` gets no index slots. Because the slots are plain data a node holds from its build, a placed leaf's view is made here, at build, not on first read.
+
 ### `packages/common/src/verify-structure.ts::checkHoisted`
 
 Checks the values given to a hoisted slot against the kinds its structure row names for that property, refusing a node of another kind with the strict factory's message.

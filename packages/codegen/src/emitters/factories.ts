@@ -3589,7 +3589,7 @@ function emitSeparatedListFactory(
 	const plan = seatPlanOf(node, nodeMap, kindEntries);
 	{
 		const kindMembers = objectMembersOf(node.typeName);
-		const view = listSelfViewParts(plan.viewPlan!, { elements: contentStorageKey, ...(w === undefined ? {} : { listed: 'elements' }) }, contentAccessorName, 'factory', fn, kindMembers);
+		const view = listSelfViewParts(plan.viewPlan!, { key: contentStorageKey }, contentAccessorName, 'factory', fn, kindMembers);
 		const impl = hasOptions ? `_${fn}` : fn;
 		const copies = backend === 'records' && canonical !== undefined && hasOptions && !soleTrailing;
 		const optionsSet = (option: string): Pick<SetterEntry, 'body' | 'reads'> =>

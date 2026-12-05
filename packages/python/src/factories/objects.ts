@@ -728,8 +728,7 @@ function _buildImportList(
 	currentHandle()?.admit?.(TSKindId.ImportList, elements);
 	const _name = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_name);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_name).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_list', { names: _name });
 	const node = {
@@ -786,7 +785,7 @@ function _buildImportList(
 	};
 	node.$with = { names: objectImportList$with$names, delimiter: objectImportList$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_name');
 	return node as unknown as T.ImportList.Bound;
 }
 
@@ -4088,8 +4087,7 @@ function _buildExpressionList(
 		throw new Error(
 			'expression_list: one element always spells its trailing separator, so its delimiter is never None'
 		);
-	const listedItems = storedElements(_elements);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_elements).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_list', { elements: _elements });
 	const node = {
@@ -4150,7 +4148,7 @@ function _buildExpressionList(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_elements');
 	return node as unknown as T.ExpressionList.Bound;
 }
 
@@ -5094,8 +5092,7 @@ function _buildParametersElements(
 	currentHandle()?.admit?.(TSKindId.ParametersElements, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameters_elements', { items: _item });
 	const node = {
@@ -5156,7 +5153,7 @@ function _buildParametersElements(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.ParametersElements.Bound;
 }
 
@@ -5211,8 +5208,7 @@ function _buildPatterns(
 	currentHandle()?.admit?.(TSKindId.Patterns, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'patterns', { items: _item });
 	const node = {
@@ -5269,7 +5265,7 @@ function _buildPatterns(
 	};
 	node.$with = { items: objectPatterns$with$items, delimiter: objectPatterns$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.Patterns.Bound;
 }
 
@@ -6591,8 +6587,7 @@ function _buildPatternList(
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error('pattern_list: one element always spells its trailing separator, so its delimiter is never None');
-	const listedItems = storedElements(_elements);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_elements).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pattern_list', { elements: _elements });
 	const node = {
@@ -6653,7 +6648,7 @@ function _buildPatternList(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_elements');
 	return node as unknown as T.PatternList.Bound;
 }
 
@@ -8746,8 +8741,7 @@ function _buildCollectionElements(
 	currentHandle()?.admit?.(TSKindId.CollectionElements, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'collection_elements', { items: _item });
 	const node = {
@@ -8808,7 +8802,7 @@ function _buildCollectionElements(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.CollectionElements.Bound;
 }
 
@@ -9673,8 +9667,7 @@ function _buildSimpleStatementsElements(
 	currentHandle()?.admit?.(TSKindId.SimpleStatementsElements, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'simple_statements_elements', { items: _item });
 	const node = {
@@ -9735,7 +9728,7 @@ function _buildSimpleStatementsElements(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.SimpleStatementsElements.Bound;
 }
 
@@ -9790,8 +9783,7 @@ function _buildSubjects(
 	currentHandle()?.admit?.(TSKindId.Subjects, elements);
 	const _elements = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_elements);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_elements).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subjects', { elements: _elements });
 	const node = {
@@ -9848,7 +9840,7 @@ function _buildSubjects(
 	};
 	node.$with = { elements: objectSubjects$with$elements, delimiter: objectSubjects$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_elements');
 	return node as unknown as T.Subjects.Bound;
 }
 
@@ -9905,8 +9897,7 @@ function _buildWithClauseWithItems(
 	currentHandle()?.admit?.(TSKindId.WithClauseWithItems, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_clause_with_items', { items: _item });
 	const node = {
@@ -9967,7 +9958,7 @@ function _buildWithClauseWithItems(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.WithClauseWithItems.Bound;
 }
 
@@ -10037,8 +10028,7 @@ function _buildTypes(
 	currentHandle()?.admit?.(TSKindId.Types, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
 	const node = {
@@ -10095,7 +10085,7 @@ function _buildTypes(
 	};
 	node.$with = { items: objectTypes$with$items, delimiter: objectTypes$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.Types.Bound;
 }
 
@@ -10180,8 +10170,7 @@ function _buildArgumentListElements(
 	currentHandle()?.admit?.(TSKindId.ArgumentListElements, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list_elements', { items: _item });
 	const node = {
@@ -10242,7 +10231,7 @@ function _buildArgumentListElements(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.ArgumentListElements.Bound;
 }
 
@@ -10306,8 +10295,7 @@ function _buildListPatternCasePatterns(
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_case_patterns', { items: _item });
 	const node = {
@@ -10368,7 +10356,7 @@ function _buildListPatternCasePatterns(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.ListPatternCasePatterns.Bound;
 }
 
@@ -10443,8 +10431,7 @@ function _buildDictPatternElements(
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dict_pattern_elements', { items: _item });
 	const node = {
@@ -10505,7 +10492,7 @@ function _buildDictPatternElements(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.DictPatternElements.Bound;
 }
 
@@ -10562,8 +10549,7 @@ function _buildSubscripts(
 	currentHandle()?.admit?.(TSKindId.Subscripts, elements);
 	const _elements = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_elements);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_elements).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subscripts', { elements: _elements });
 	const node = {
@@ -10624,7 +10610,7 @@ function _buildSubscripts(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_elements');
 	return node as unknown as T.Subscripts.Bound;
 }
 
@@ -10681,8 +10667,7 @@ function _buildDictionaryElements(
 	currentHandle()?.admit?.(TSKindId.DictionaryElements, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dictionary_elements', { items: _item });
 	const node = {
@@ -10743,7 +10728,7 @@ function _buildDictionaryElements(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.DictionaryElements.Bound;
 }
 
@@ -11018,8 +11003,7 @@ function _buildTypeParamsItems(
 	currentHandle()?.admit?.(TSKindId.TypeParamsItems, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_params_items', { items: _item });
 	const node = {
@@ -11080,7 +11064,7 @@ function _buildTypeParamsItems(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.TypeParamsItems.Bound;
 }
 
@@ -11141,8 +11125,7 @@ function _buildTuplePatternElements(
 		throw new Error(
 			'tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
 		);
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern_elements', { items: _item });
 	const node = {
@@ -11203,7 +11186,7 @@ function _buildTuplePatternElements(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.TuplePatternElements.Bound;
 }
 
@@ -11269,8 +11252,7 @@ function _buildCasePatternList(
 		throw new Error(
 			'case_pattern_list: one element always spells its trailing separator, so its delimiter is never None'
 		);
-	const listedItems = storedElements(_elements);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_elements).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'case_pattern_list', { elements: _elements });
 	const node = {
@@ -11331,7 +11313,7 @@ function _buildCasePatternList(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_elements');
 	return node as unknown as T.CasePatternList.Bound;
 }
 
@@ -11420,8 +11402,7 @@ function _buildTupleElements(
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		throw new Error('tuple_elements: one element always spells its trailing separator, so its delimiter is never None');
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_elements', { items: _item });
 	const node = {
@@ -11482,7 +11463,7 @@ function _buildTupleElements(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.TupleElements.Bound;
 }
 
@@ -11901,8 +11882,7 @@ function _buildPrintArguments(
 	currentHandle()?.admit?.(TSKindId.PrintArguments, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_arguments', { items: _item });
 	const node = {
@@ -11963,7 +11943,7 @@ function _buildPrintArguments(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.PrintArguments.Bound;
 }
 
@@ -12020,8 +12000,7 @@ function _buildPrintChevronArguments(
 	currentHandle()?.admit?.(TSKindId.PrintChevronArguments, elements);
 	const _item = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_item);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_chevron_arguments', { items: _item });
 	const node = {
@@ -12082,7 +12061,7 @@ function _buildPrintChevronArguments(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_item');
 	return node as unknown as T.PrintChevronArguments.Bound;
 }
 
@@ -14890,8 +14869,7 @@ function _buildExpressionStatementTuple(
 	currentHandle()?.admit?.(TSKindId.ExpressionStatementTuple, elements);
 	const _elements = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_elements);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_elements).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_statement_tuple', { elements: _elements });
 	const node = {
@@ -14952,7 +14930,7 @@ function _buildExpressionStatementTuple(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_elements');
 	return node as unknown as T.ExpressionStatementTuple.Bound;
 }
 
@@ -15009,8 +14987,7 @@ function _buildWithClauseBare(
 	currentHandle()?.admit?.(TSKindId.WithClauseBare, elements);
 	const _items = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_items);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_items).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_clause_bare', { items: _items });
 	const node = {
@@ -15071,7 +15048,7 @@ function _buildWithClauseBare(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_items');
 	return node as unknown as T.WithClauseBare.Bound;
 }
 
@@ -16665,8 +16642,7 @@ function _buildNames(
 	currentHandle()?.admit?.(TSKindId.Names, elements);
 	const _name = elements;
 	const _delimiter = options.delimiter;
-	const listedItems = storedElements(_name);
-	const listedLength = listedItems.length;
+	const listedLength = storedElements(_name).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'names', { names: _name });
 	const node = {
@@ -16723,7 +16699,7 @@ function _buildNames(
 	};
 	node.$with = { names: objectNames$with$names, delimiter: objectNames$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, listedItems);
+	holdBuiltItems(node, '_name');
 	return node as unknown as T.Names.Bound;
 }
 
