@@ -2832,15 +2832,12 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	factoryName: string | undefined;
 	irKey: string;
 	readonly annotations: RuleAnnotations | undefined;
-	readonly ruleMetadata = undefined;
 	typeKey: string | undefined = undefined;
 	builderPath: readonly string[] | undefined = undefined;
 	builderPathAlternates: readonly (readonly string[])[] | undefined = undefined;
 	userFacing: boolean = true;
 	factoryInline: boolean = false;
 	triviaInterior: boolean = false;
-	readonly foldsFixedWord = false;
-	delimited: Delimited | undefined = undefined;
 	grammarRoot: boolean = false;
 	externalRole: ExternalRole['role'] | undefined = undefined;
 	readonly variantChildKinds: readonly string[] = [];

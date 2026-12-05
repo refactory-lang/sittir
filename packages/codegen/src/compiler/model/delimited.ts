@@ -296,12 +296,9 @@ export function stampDelimited(nodes: ReadonlyMap<string, AssembledNode>, wordMa
 	const isWordChar = wordCharPredicate(wordMatcher);
 	const derived = delimiterOwners(nodes);
 	for (const node of nodes.values()) {
-		const nodeStorage = storageNodeOf(node);
-		if (!(nodeStorage instanceof AbstractAssembledCompound) || derived.has(node.kind)) continue;
-		const delimited = delimitedVerdictOf(nodeStorage, facts, nodes, isWordChar)?.delimited;
-		const verdict = delimited && { ...delimited, excluded: CharSet.of(delimited.excluded).union(lineBreaks).ranges };
-		if (node.modelType === 'alias') node.delimited = verdict;
-		else nodeStorage.delimited = verdict;
+		if (node.modelType === 'alias' || !(node instanceof AbstractAssembledCompound) || derived.has(node.kind)) continue;
+		const delimited = delimitedVerdictOf(node, facts, nodes, isWordChar)?.delimited;
+		node.delimited = delimited && { ...delimited, excluded: CharSet.of(delimited.excluded).union(lineBreaks).ranges };
 	}
 }
 

@@ -29,9 +29,8 @@ describe('an alias over a visible kind is an AssembledAlias', () => {
 		expect(alias.kind).toBe('interface_body');
 		expect(alias.kindId).not.toBe(storage.kindId);
 		expect(alias.typeName).not.toBe(storage.typeName);
-		expect(alias.ruleMetadata).toBeUndefined();
 		expect(alias.annotations).toBe(nodeMap.normalizedRules!['interface_body']!.annotations);
-		expect('slots' in alias).toBe(false);
+		for (const storageFact of ['slots', 'ruleMetadata', 'foldsFixedWord', 'delimited']) expect(storageFact in alias).toBe(false);
 		expect(Object.getPrototypeOf(alias)).toBe(AssembledAlias.prototype);
 	});
 

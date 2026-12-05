@@ -32,7 +32,7 @@ describe.each(['rust', 'typescript'])('%s: every delimited kind, written with it
 		for (const [kind, node] of nodeMap.nodes) {
 			const nodeStorage = storageNodeOf(node);
 			if (!(nodeStorage instanceof AbstractAssembledCompound)) continue;
-			const delimited = node.modelType === 'alias' ? node.delimited : nodeStorage.delimited;
+			const delimited = nodeStorage.delimited;
 			if (delimited === undefined) continue;
 			const members = (nodeStorage.renderRule as { members: unknown[] }).members;
 			const text = `${sampleOf(delimited.open, members[0])}test${sampleOf(delimited.close, members.at(-1))}`;

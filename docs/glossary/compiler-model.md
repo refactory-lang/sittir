@@ -5127,7 +5127,7 @@ Whether every text the pattern accepts holds a character that is not whitespace:
 
 ### `packages/codegen/src/compiler/model/delimited.ts::stampDelimited`
 
-Stamps `delimited` on every compound whose render sequence opens and closes with a token (a literal or a leaf) around free text that can hold the closing delimiter: python `string`, rust `raw_string_literal` and `block_comment`, typescript `comment_block`. A content arm is hazardous when it is variable text (it reaches a pattern leaf, no node reference) and can start with a character that starts the closing delimiter. A kind with no hazardous arm gets nothing, so a composite around node content (`parenthesized_expression`) or one whose arms cannot hold the delimiter (rust `string_literal`, whose content pattern rejects `"`) is not checked. A closing delimiter that can start with a word character (`for`, an identifier) is skipped: a word delimiter is separated by a seam, so content cannot glue to it. Every skipped composite is judged leaf by leaf (`delimitedLeafVerdicts`).
+Stamps `delimited` on every compound whose render sequence opens and closes with a token (a literal or a leaf) around free text that can hold the closing delimiter: python `string`, rust `raw_string_literal` and `block_comment`, typescript `comment_block`. An alias is skipped: the verdict is a fact of its storage's rule, stamped at the storage's own visit. A content arm is hazardous when it is variable text (it reaches a pattern leaf, no node reference) and can start with a character that starts the closing delimiter. A kind with no hazardous arm gets nothing, so a composite around node content (`parenthesized_expression`) or one whose arms cannot hold the delimiter (rust `string_literal`, whose content pattern rejects `"`) is not checked. A closing delimiter that can start with a word character (`for`, an identifier) is skipped: a word delimiter is separated by a seam, so content cannot glue to it. Every skipped composite is judged leaf by leaf (`delimitedLeafVerdicts`).
 
 `excluded` is the closing delimiter's leading characters, the leading characters of every arm that is not hazardous (python's `{`, `}` and `\` for the escape and interpolation arms), and the line terminators. Content free of them cannot end the composite or open another arm. `varying` is true when either end is a leaf, so its text differs between builds and the pair must be confirmed by a parse. `nodeKinds` are the node arms a parse-back may legitimately show among the children.
 
@@ -6267,7 +6267,7 @@ Which arms of one required choice hold a slot, and whether each arm requires it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias`
 
-An alias over a visible kind. It holds its identity (kind, type name, factory and `ir` names, provenance), model type `alias`, its storage kind id, and the per-kind facts it declares; it holds no shape. Every shape read goes to its storage node.
+An alias over a visible kind. It holds its identity (kind, type name, factory and `ir` names, provenance), model type `alias`, its storage kind id, and the per-kind facts it declares; it holds no shape and redeclares no fact derived from its storage's rule or shape. Every such read goes to its storage node.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::storageNode`
 

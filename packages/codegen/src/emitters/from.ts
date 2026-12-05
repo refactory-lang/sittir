@@ -1451,7 +1451,7 @@ export function bareAcceptClosure(
 			const admittedNode = nodeMap.nodes.get(admitted);
 			const admittedStorage = admittedNode === undefined ? undefined : storageNodeOf(admittedNode);
 			if (admittedStorage instanceof AssembledEnum) for (const member of admittedStorage.resolvedKinds) names.add(member);
-			if (admittedNode?.foldsFixedWord === true) continue;
+			if (storageNodeOf(admittedNode)?.foldsFixedWord === true) continue;
 			for (const inner of acceptedBy(admitted, seen)) names.add(inner);
 		}
 		return names;

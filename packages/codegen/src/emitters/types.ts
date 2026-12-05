@@ -941,7 +941,7 @@ function coercerRowArgs(
 				return undefined;
 		}
 	})();
-	const heldBare = !(storageNodeOf(node) instanceof AbstractAssembledCompound && node.foldsFixedWord);
+	const heldBare = !(storageNodeOf(node) instanceof AbstractAssembledCompound && storageNodeOf(node).foldsFixedWord);
 	return { bare, kind: kindIdOrNever(kind, nodeMap, kindEntries), heldBare };
 }
 
