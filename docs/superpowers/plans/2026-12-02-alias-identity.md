@@ -14,7 +14,7 @@
 - **Normalize** (`aliasEnvelopeStorages`) classifies each alias by its storage: a visible storage gives an `AssembledAlias`, a supertype storage an `AssembledSupertypeEnvelope`, and a hidden storage an `AssembledEnvelope`.
 - **Assemble's main loop** builds each `AssembledAlias` in rule order, from its identity, its storage type id and the assemble's `nodeByKindId` table, which assemble now creates before the loop.
 - **The table is filled** right after `collectAnonymousNodes`, the last pass that adds nodes, with every node, aliases included. Assemble then reads each alias's `storageNode` once, so a missing storage fails at compile time.
-- **Groups and layout.** Grouping the aliases by `storageTypeId` gives a storage's display ids. A node owns its native layout when `modelType !== 'alias'`, so the three aliases over a fixed-text leaf take their storage's layout (the user's ruling).
+- **Groups and layout.** Grouping the aliases by `storageTypeId` gives a storage's display ids. A node owns its native layout when `modelType !== 'alias'`, so the three aliases over a fixed-text leaf take their storage's layout (the user's ruling). Each still keeps its own `AnyNode` unit, so a read by index finds its id (12-05).
 - **node-model.json5** writes an alias entry as `modelType: 'alias'`, its identity, and `aliasStorage: "<storage kind>"`. Only `resolvedModelNodes` reads that key. It keeps the key on the resolved alias node, beside its storage's shape, so the bindings' routes take the slot names written on the storage's kind (12-05). Every other resolved node carries `aliasStorage: null`.
 
 The diagram shows the types after the change.
@@ -334,8 +334,9 @@ Every line on master that branches on whether a node is an alias, or reaches its
   - **Relaxation (rust, typescript, python):** node-model's `relaxes` table becomes the word slots' `relaxedKeywords` and `reservedWordsets`; `kind_ids.rs`'s `decided_kind` keeps one relaxation arm, the word's. Python's `decided_kind` is byte-identical.
   - The parser files of python, regex and scm are byte-identical.
 - **The 3 aliases over a fixed-text leaf move in native:** rust `self_module` over `self` and `crate_visibility_modifier` over `crate`, typescript `this_type` over `this`. In `rust/crates/sittir-{rust,typescript}/src/render/*.rs`:
-  - their own fixed-literal leaf is gone: its `AnyNode` variant, its `render_*` function, and its row in the fixed-literal table;
-  - their kind ids join their storage token's accepted ids, in the storage's own choice and in its `AnyNode` variant.
+  - their own fixed-literal leaf is gone: its `render_*` function and its row in the fixed-literal table;
+  - their kind ids join their storage token's accepted ids in the storage's own choice. The storage's `AnyNode` variant claims its own id only;
+  - each keeps its own `AnyNode` variant, claiming its own id alone (12-05). It becomes an edged unit over `Edges`, as its storage's variant is, and renders through its storage's literal and id. A unit variant stores no id, and the codec writes a variant's first claim. So a position-free read, `engine.read(tree, i)` by index, finds the alias's id only in a variant of its own. Reading picks the variant by the same match over the decided kind, so the read path gains no load.
 
   Anything else these three move in native is listed in the PR body, and a hunk naming another kind is Stop rule 4. Their TypeScript surface (types, factories, `is`) stays byte-identical.
 - **The other 7 flat displays are byte-identical** to `0e0f42e97`, ids mapped, in every generated file except the two node-model files: rust `method_declaration`, `signature_method_declaration`; typescript `interface_body`; python `format_expression`, `method_declaration`, `names`; regex `unicode_property_name`.
@@ -349,7 +350,7 @@ Every line on master that branches on whether a node is an alias, or reaches its
 - **Task 3b, in all five native crates:** `render/kind_ids.rs` gains `decided_kind` and loses `RELAXED_KEYWORDS`, `RELAXED_DISPLAYS` and `relaxes`; `render/node.rs`'s `stamp` becomes `kind::decided_kind`; and `lib.rs`'s `EngineGrammar` impl gives `decided_kind` in place of `shows` and `relaxes`. Also:
   - `options.rs`'s `EDGE_SITES`: an arm keyed by a union's shown id splits by its elements' storages (rust 263, typescript 244, python 219, scm 5), as Task 3b Step 4 lists. No other key changes.
   - Typescript, at `string_double`, `string_single`, `template_string` and `template_literal_type`'s `elements`: `parseKindId` 99 becomes 176, and whatever reads it there (Task 3b Step 6).
-  - `AnyNode`'s arms for `crate` and `self` (rust) and `this` (typescript) each gain the alias's `display(...)` (Task 3b Step 7).
+  - `AnyNode`'s arms for `crate` and `self` (rust) and `this` (typescript) are byte-identical. Rust gains `SelfModule` and `CrateVisibilityModifier`, and typescript gains `ThisType`, as the fixed-text aliases' bullet above gives them (Task 3b Step 7).
 - **Every other kind is byte-identical** in every grammar, scm included.
 - **`grammar-diagnostics.json`:** typescript's `portable-emit-unfit-slot` row "identifier.label: arm 508 builds through its holder" goes (−1), since typescript no longer claims `identifier.label`.
 - **Typescript's portable files** change only by Task 3c's label rows (its API rows).
@@ -737,10 +738,10 @@ The user chose "Row holds the decided kind" (spec master `ae21a4c15`: the alias-
   - **The root.** Two derivations of the ids a fixed-text leaf admits:
     - `render-module.ts::renderAnyNode` claims a fixed literal's `AnyNode` variant by `literal.ownId` only;
     - the leaf's own choice prints the literal's `acceptedIds`, which `collectFixedLiterals` builds with its aliases' display ids (`aliasesByStorage`).
-  - **The fix.** `renderAnyNode` claims a fixed literal's variant by its own id plus its aliases' display ids.
+  - **The fix (amended 12-05, from Codex).** `renderAnyNode` gives each fixed-text alias its own edged unit, claiming the alias's display id alone, and the storage's variant claims its own id only. This plan's first fix had the storage's variant claim its aliases' display ids too. That admitted the alias on the walk, but a unit variant stores no id and the codec writes the variant's first claim. So a read by index (`engine.read(tree, i)`) returned the storage's kind for #476, #479 and #505, while a nested read, through a slot variant claiming the alias's id alone, was right.
     - One helper gives a storage's display ids (the spec: display ids come from grouping aliases by storage type id). It serves `renderAnyNode`, `collectFixedLiterals`, `renderNodeDataStruct`'s `displayIds` and `node-projection.ts::nodeArgs`' `displays`.
     - Today those compute it three ways: two by `findKindEntry(kindEntries, display.kind)`, one by `alias.kindId`.
-  - **Expected generated diff:** three lines. Rust `AnyNode`'s `Crate` and `Self_` arms and typescript's `This` arm each gain the alias's `display(...)`. Any other hunk is Stop rule 4.
+  - **Expected generated diff:** rust `AnyNode` gains `#[kind(display(kind::_SELF_MODULE))] #[node(edged)] SelfModule(Edges)` and `CrateVisibilityModifier` in the same form, and typescript's gains `ThisType`. Each also gains its arms in `AnyNode`'s generated matches. The storage arms `Crate`, `Self_` and `This` are as on the base. Any other hunk is Stop rule 4.
   - **Second cause: the unit's kind on the parsed-tree walk.** This is the Stop rule 9 report after the admission fix: with `AnyNode` admitting #476, both tests still fail. 5 of 28 units differ, and they are the five `crate` units: the tree lists #126 and the records #476. Read from the code, not run:
     - The records hold the kind the read stored. The read stores a unit's kind through its holder's slot unit function, `Router::Children`'s `SlotUnit` (`ReadSlot::unit_id` by slot number). Here that is `VisibilityModifierContentNodeSlot`'s `Crate` arm, whose one id is #476.
     - A built tree's writer stores the same arm's first id (`sittir-node-macros/src/write.rs::choice`: "a unit arm, edged or not, its first kind"). Built trees in both storages are walked through `Records`.
@@ -1110,6 +1111,7 @@ export function resolvedModelNodes<N extends { readonly kind: string; readonly m
   - **The 3 fixed-text aliases:**
     - the inputs: `this_type` at a `this` type position the typescript corpus has; `self_module` in `use self::a;`; and `crate_visibility_modifier` in `crate fn f() {}`, or else the corpus entry that holds one.
     - Each reads with its own kind and its text, builds through its factory and renders its text, and round-trips with the same kinds.
+    - A read by descendant index (`engine.read(tree, i)`) gives the alias's own kind, as a nested read does (12-05).
     - A failure is Stop rule 9.
   - **Relaxed keyword (typescript):** `a.type` reads as `identifier` with `$text` `type`, and rebuilds the same.
   - **Reserved words at a site (typescript):**
