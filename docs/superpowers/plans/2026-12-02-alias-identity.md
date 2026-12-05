@@ -6,7 +6,7 @@
 - **What the node map holds.** For each alias it holds the alias itself, an `AssembledAlias<T>`: its identity, `modelType: 'alias'`, `storageTypeId`, and a lazy `storageNode: T` that looks its storage up by type id.
 - **No shape of its own.** The alias has no prototype and holds no shape. Every shape read on a node that may be an alias goes through `storageNodeOf(x)`.
 - **How code dispatches on an alias.** Only through `modelType`: each model-type switch has an explicit `alias` case, and model-type comparisons, class tests and shape reads ask `storageNodeOf(x)`.
-- **What goes.** Nothing reaches a storage by name or by an alias field: `aliasStorageOf`, `aliasStorageNode`, `aliasDisplays`, `layoutNodeOf` and `aliasStorage` on resolved model nodes are all removed.
+- **What goes.** Nothing in the node map reaches a storage by name or by an alias field: `aliasStorageOf`, `aliasStorageNode`, `aliasDisplays` and `layoutNodeOf` are all removed. The bindings read node-model.json5, which names kinds and holds no kind ids, so they keep one read by name: a resolved alias node's `aliasStorage`, for the slot names the bindings write on its storage's kind (§ Dispatch removed, the claims row).
 - **Renamed.** Today's alias over a supertype becomes `AssembledSupertypeEnvelope`.
 - **API.** The 8 word displays are dropped as kinds: the parser and sittir show `identifier` at their sites, and each site's word reference carries its relaxed keywords and reserved wordsets (Task 3c).
 
@@ -15,7 +15,7 @@
 - **Assemble's main loop** builds each `AssembledAlias` in rule order, from its identity, its storage type id and the assemble's `nodeByKindId` table, which assemble now creates before the loop.
 - **The table is filled** right after `collectAnonymousNodes`, the last pass that adds nodes, with every node, aliases included. Assemble then reads each alias's `storageNode` once, so a missing storage fails at compile time.
 - **Groups and layout.** Grouping the aliases by `storageTypeId` gives a storage's display ids. A node owns its native layout when `modelType !== 'alias'`, so the three aliases over a fixed-text leaf take their storage's layout (the user's ruling).
-- **node-model.json5** writes an alias entry as `modelType: 'alias'`, its identity, and `aliasStorage: "<storage kind>"`. Only `resolvedModelNodes` reads that key, and a resolved node carries no `aliasStorage`.
+- **node-model.json5** writes an alias entry as `modelType: 'alias'`, its identity, and `aliasStorage: "<storage kind>"`. Only `resolvedModelNodes` reads that key. It keeps the key on the resolved alias node, beside its storage's shape, so the bindings' routes take the slot names written on the storage's kind (12-05). Every other resolved node carries `aliasStorage: null`.
 
 The diagram shows the types after the change.
 
@@ -549,7 +549,7 @@ void branchStorage;
   - `as AssembledC` or `as AbstractAssembledC` cast whose operand isn't `storageNodeOf(…)` or an `…Storage` binding, or whose target type doesn't include `AssembledAlias<…>` (R6);
   - `.modelType ===`/`!==` against a literal other than `'alias'` or `'supertypeEnvelope'` whose left side isn't `storageNodeOf(…)`, an `…Storage` binding, or `node.storageNode`;
   - hit for `aliasStorageNode`, `aliasDisplays`, `layoutNodeOf` or `aliasNodeOf`;
-  - hit for `aliasStorage\b`, outside node-model's `SerializedAlias`, `NodeModelAlias` inside `resolvedModelNodes`, normalize's `aliasStorages`/`AliasStorage`, and `dsl/symbol-table.ts`'s local map.
+  - hit for `aliasStorage\b`, outside node-model's `SerializedAlias`, `NodeModelAlias` inside `resolvedModelNodes`, normalize's `aliasStorages`/`AliasStorage` and assemble's local read of it, `dsl/symbol-table.ts`'s local map, and the resolved model node's field (`NodeModelNode`, `ModelNode`, `slotModelOf` and the claims line in `bindings/routes.ts`).
 
   Each exception is Stop rule 2.
 
@@ -1047,6 +1047,8 @@ export interface NodeModelAlias {
 	readonly aliasStorage: string;
 	readonly typeName: string;
 	readonly irKey: string;
+	readonly builderPath?: readonly string[];
+	readonly builderPathAlternates?: readonly (readonly string[])[];
 	readonly seated?: true;
 	readonly renamedFrom?: string;
 	readonly splitFrom?: string;
@@ -1062,14 +1064,14 @@ export function resolvedModelNodes<N extends { readonly kind: string; readonly m
 		const alias = entry as NodeModelAlias;
 		const storage = byKind.get(alias.aliasStorage);
 		if (storage === undefined) throw new Error(`node model: alias '${alias.kind}' names storage '${alias.aliasStorage}', which has no entry`);
-		const { modelType: _alias, aliasStorage: _storage, ...identity } = alias;
-		return { ...storage, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, ...identity };
+		const { modelType: _alias, ...identity } = alias;
+		return { ...storage, builderPath: undefined, builderPathAlternates: undefined, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, ...identity };
 	});
 }
 ```
 
   - `NodeModelRecord.nodes` holds `NodeModelEntry<NodeModelNode>`, and `nodesOf` returns `resolvedModelNodes(...)`.
-  - Delete `aliasStorage` from `NodeModelNode`, from `ModelNode` (`facts.ts`) and from `slotModelOf`.
+  - Keep `aliasStorage` on `NodeModelNode`, on `ModelNode` (`facts.ts`) and in `slotModelOf`. A resolved alias node carries its storage's kind there, for the claims row in § Dispatch removed, and every other node carries `null`.
   - Export the three new names from `bindings/index.ts`.
 - [ ] **Step 3: The tools loader.** In `tools/src/validate/common.ts`:
   - Name today's inline node type `ParsedModelNode`, and make the field `nodes?: ReadonlyArray<NodeModelEntry<ParsedModelNode>>`.
@@ -1178,7 +1180,7 @@ export function resolvedModelNodes<N extends { readonly kind: string; readonly m
     - **the API rows:**
       - Task 3c's rows: the 8 word displays' builders, guards, types and `TSKindId` members go, `$type` at their sites is `Identifier`, slot types name `Identifier`, a word slot carries `relaxedKeywords` and `reservedWordsets` in node-model.json5, and five alias ids renumber;
       - `PortableCallShape` and `FactoryShape` lose `'placed'`;
-      - in node-model.json5, an alias entry holds only its identity and `aliasStorage`, and resolved nodes carry no `aliasStorage`;
+      - in node-model.json5, an alias entry holds only its identity and `aliasStorage`;
       - model type `'alias'` now means an alias over a visible kind, and `'supertypeEnvelope'` names the supertype envelopes;
     - § Dispatch removed, the sweep's batch sizes with the R5 count, and § What the alias declares;
     - the 3 fixed-text aliases' native move, with their probes;
