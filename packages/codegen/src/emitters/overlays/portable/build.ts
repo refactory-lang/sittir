@@ -825,7 +825,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const siblings = concreteKinds(model, held?.kinds ?? []).filter((kind) => storageName(kind) !== storageName(frame.owner));
 		if (siblings.length === 0) return [];
 		const named = new Set(siblings.flatMap((kind) => shownSlots(model, kind).map((slot) => slot.name)));
-		return shownSlots(model, frame.owner).flatMap((slot) => (slot.required && !named.has(slot.name) ? [slot.name] : []));
+		return shownSlots(model, frame.owner).flatMap((slot) => (slot.required && slot.registered !== true && !named.has(slot.name) ? [slot.name] : []));
 	};
 	const frameKey = (frame: Frame): string => [...frame.prefix.map((step) => `${storageName(step.owner)}.${step.slot}`), storageName(frame.owner)].join('/');
 	const slotFillersOf = (

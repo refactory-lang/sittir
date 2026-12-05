@@ -38016,7 +38016,76 @@ export const build: PortableBuildTable = {
 								}
 							],
 							reads: [206, 207, 208, 245, 248, 250, 302, 312, 313, 314, 315, 317, 319, 321, 324]
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'content',
+									builder: 'exportStatementDefaultDeclaration.defaultKw',
+									mounted: {
+										call: 'keyed',
+										key: 'content',
+										seats: 'direct'
+									},
+									kinds: [438]
+								},
+								{
+									key: 'content',
+									builder: 'exportStatementDefaultDeclaration.defaultKw.value',
+									mounted: {
+										call: 'child',
+										key: 'content',
+										outer: {
+											call: 'keyedArgs',
+											key: 'content',
+											seats: 'direct'
+										}
+									},
+									kinds: [439]
+								},
+								{
+									key: 'value'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [439, 'value'],
+									kinds: [
+										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
+										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
+										278, 279, 280, 281, 282, 299, 304, 305, 306, 307, 403, 404, 405, 418, 419, 423, 424, 425, 426, 427,
+										428, 429, 442, 443
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 443,
+										'new.target': 442,
+										super: 279,
+										this: 278
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
 						}
+					],
+					owners: [
+						[0, 1],
+						[0, 2]
 					],
 					presets: [
 						{
@@ -38034,12 +38103,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['declaration']
-						}
-					]
+					when: []
 				}
 			],
 			flags: ['typeOnly']
