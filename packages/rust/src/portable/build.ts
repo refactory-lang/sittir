@@ -111293,6 +111293,9 @@ const expression_unary_not = (input: PathInput<RustMap, 'expression.unary.not'>)
 const expression_yield = (input: PathInput<RustMap, 'expression.yield'>) => {
 	return expression_yield$275(input);
 };
+const identifier = (input: PathInput<RustMap, 'identifier'>) => {
+	return identifier$1(input);
+};
 const identifier_label = (input: PathInput<RustMap, 'identifier.label'>) => {
 	return identifier_label$303(input);
 };
@@ -111613,7 +111616,11 @@ export const portableBuild = {
 		unary: { deref: expression_unary_deref, negation: expression_unary_negation, not: expression_unary_not },
 		yield: expression_yield
 	},
-	identifier: { label: identifier_label, lifetime: identifier_lifetime, metavariable: identifier_metavariable },
+	identifier: Object.assign(identifier, {
+		label: identifier_label,
+		lifetime: identifier_lifetime,
+		metavariable: identifier_metavariable
+	}),
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		number: {

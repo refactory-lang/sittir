@@ -27616,6 +27616,9 @@ const expression_member_reference = (input: PathInput<JavaMap, 'expression.membe
 const expression_parenthesized = (input: PathInput<JavaMap, 'expression.parenthesized'>) => {
 	return expression_parenthesized$185(input);
 };
+const identifier = (input: PathInput<JavaMap, 'identifier'>) => {
+	return identifier$1(input);
+};
 const literal_boolean_false = (input: PathInput<JavaMap, 'literal.boolean.false'>) => {
 	return literal_boolean_false$6(input);
 };
@@ -27739,6 +27742,7 @@ export const portableBuild = {
 		member_reference: expression_member_reference,
 		parenthesized: expression_parenthesized
 	},
+	identifier: identifier,
 	literal: {
 		boolean: { false: literal_boolean_false, true: literal_boolean_true },
 		character: literal_character,

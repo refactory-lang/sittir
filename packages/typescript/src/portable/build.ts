@@ -126148,6 +126148,9 @@ const declaration_type_type_alias = (input: PathInput<TypeScriptMap, 'declaratio
 const declaration_variable_constant = (input: PathInput<TypeScriptMap, 'declaration.variable.constant'>) => {
 	return declaration_variable_constant$207(input);
 };
+const declaration_variable_pattern = (input: PathInput<TypeScriptMap, 'declaration.variable.pattern'>) => {
+	return declaration_variable_pattern$441(input);
+};
 const declaration_variable_reassignable = (input: PathInput<TypeScriptMap, 'declaration.variable.reassignable'>) => {
 	return declaration_variable_reassignable$207(input);
 };
@@ -126437,6 +126440,9 @@ const expression_update_increment = (input: PathInput<TypeScriptMap, 'expression
 const expression_yield = (input: PathInput<TypeScriptMap, 'expression.yield'>) => {
 	return expression_yield$236(input);
 };
+const identifier = (input: PathInput<TypeScriptMap, 'identifier'>) => {
+	return identifier$1(input);
+};
 const literal_boolean_false = (input: PathInput<TypeScriptMap, 'literal.boolean.false'>) => {
 	return literal_boolean_false$281(input);
 };
@@ -126682,6 +126688,7 @@ export const portableBuild = {
 		type: { enum: declaration_type_enum, type_alias: declaration_type_type_alias },
 		variable: {
 			constant: declaration_variable_constant,
+			pattern: declaration_variable_pattern,
 			reassignable: Object.assign(declaration_variable_reassignable, {
 				function_scoped: declaration_variable_reassignable_function_scoped
 			})
@@ -126774,6 +126781,7 @@ export const portableBuild = {
 		update: { decrement: expression_update_decrement, increment: expression_update_increment },
 		yield: expression_yield
 	},
+	identifier: identifier,
 	literal: {
 		boolean: { false: literal_boolean_false, true: literal_boolean_true },
 		null: Object.assign(literal_null, { undefined: literal_null_undefined }),

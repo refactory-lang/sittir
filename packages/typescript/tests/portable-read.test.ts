@@ -330,6 +330,12 @@ describe('the portable read', () => {
 		const { name: _name, ...rest } = declarator;
 		expect(() => runtime.build(rest as Read)).toThrow('no typescript form of declaration.variable.pattern builds this structure');
 	});
+
+	it('builds a destructuring declarator at the root as the declarator, which holds every slot a for binding holds', () => {
+		const declarator = ((firstOf('let { a } = b;') as Read).declarators as readonly Read[])[0]!;
+		const { value: _value, ...bare } = declarator;
+		for (const structure of [declarator, bare as Read]) expect(runtime.read(runtime.build(structure) as never)).toEqual(structure);
+	});
 });
 
 describe.each(['arena', 'object'] as const)('a receiver seat builds a parameter by the word its form spells, in %s storage', (nodeStorage) => {

@@ -88499,7 +88499,7 @@ export const build: PortableBuildTable = {
 			]
 		},
 		identifier: {
-			root: false,
+			root: true,
 			arms: [
 				{
 					kind: 294,
@@ -88602,53 +88602,6 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					holders: [
-						[140, 'names'],
-						[142, 'names'],
-						[144, 'name'],
-						[147, 'names'],
-						[149, 'names'],
-						[150, 'name'],
-						[154, 'expressions'],
-						[160, 'length'],
-						[178, 'expression'],
-						[179, 'channel'],
-						[179, 'value'],
-						[180, 'right'],
-						[181, 'expression'],
-						[182, 'expression'],
-						[192, 'expression'],
-						[193, 'expression'],
-						[194, 'condition'],
-						[195, 'content'],
-						[196, 'condition'],
-						[197, 'right'],
-						[198, 'value'],
-						[201, 'value'],
-						[207, 'expression'],
-						[209, 'expression'],
-						[212, 'operand'],
-						[213, 'operand'],
-						[213, 'index'],
-						[214, 'operand'],
-						[214, 'start'],
-						[214, 'end'],
-						[214, 'capacity'],
-						[215, 'operand'],
-						[216, 'operand'],
-						[220, 'content'],
-						[223, 'operand'],
-						[224, 'left'],
-						[224, 'right'],
-						[246, 'function'],
-						[247, 'function'],
-						[248, 'items'],
-						[264, 'expressions'],
-						[296, 'content'],
-						[294, 'content'],
-						[298, 'content'],
-						[295, 'content']
 					]
 				}
 			]

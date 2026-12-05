@@ -2149,6 +2149,9 @@ const declaration_parameter = (input: PathInput<GoMap, 'declaration.parameter'>)
 const declaration_parameter_variadic = (input: PathInput<GoMap, 'declaration.parameter.variadic'>) => {
 	return declaration_parameter_variadic$150(input);
 };
+const identifier = (input: PathInput<GoMap, 'identifier'>) => {
+	return identifier$1(input);
+};
 const literal_boolean_false = (input: PathInput<GoMap, 'literal.boolean.false'>) => {
 	return literal_boolean_false$72(input);
 };
@@ -2247,6 +2250,7 @@ export const portableBuild = {
 	clause: { import: { wildcard: clause_import_wildcard } },
 	comment: { block: comment_block, line: comment_line },
 	declaration: { parameter: Object.assign(declaration_parameter, { variadic: declaration_parameter_variadic }) },
+	identifier: identifier,
 	literal: {
 		boolean: { false: literal_boolean_false, true: literal_boolean_true },
 		character: literal_character,

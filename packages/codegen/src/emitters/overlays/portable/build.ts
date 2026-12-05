@@ -1628,8 +1628,9 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const emptyOf = (arm: Arm): string[] => (arm.text === undefined && arm.entry.empty === true ? missingOf(arm).filter((name) => listed.has(name)) : []);
 		const decidedOrder = decide(arms);
 		const shared = arms.filter((arm) => arm.site === undefined && arm.spelled.length === 0 && admittedAt(arm).length > 1);
-		if (!root && shared.length === 1 && arms.every((arm) => holders.has(arm))) {
-			holders.delete(shared[0]!);
+		const covering = shared.filter((arm) => shared.every((other) => slotNames(other).every((name) => slotNames(arm).includes(name))));
+		if (!root && covering.length === 1 && arms.every((arm) => holders.has(arm))) {
+			holders.delete(covering[0]!);
 			root = true;
 		}
 		const ordered = [...decidedOrder.filter((arm) => emptyOf(arm).length > 0), ...decidedOrder.filter((arm) => emptyOf(arm).length === 0)].sort((a, b) => Number(textBuilt(builderShapes, a.arm)) - Number(textBuilt(builderShapes, b.arm)));
