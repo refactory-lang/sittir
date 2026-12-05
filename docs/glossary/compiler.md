@@ -6697,6 +6697,8 @@ It applies only the lifts `validateGroupsConfig` keeps and returns the issues of
 
 Why one refine form cannot apply to a kind, or `undefined` when every path resolves to a choice and every selection names one of its branches (`resolveRefinePath`, `validateSelection`). The first failing path or selection (`ConfigError`) is the issue. Link records it as `refine-config-invalid` and keeps the kind's other forms, so an inconsistent declaration drops only itself.
 
+A form's field segments (`'<field>:'`) name the field as the declaring layer wrote it. A later layer's field rename doesn't follow into them: a bindings capture on a field renames that field, but the layer's records follow only kind renames (`RECORD_RENAMES`). So a form on a field a bindings capture renames is refused at one of two checks. Keyed by the old name, this check refuses it, because the composed grammar holds the field under its new name. Keyed by the new name, the declaring layer refuses it, because that layer has no field by that name. A form belongs on a field no bindings capture renames. Where a capture must rename the field, the form's distinction is read through the capture instead.
+
 ### `packages/codegen/src/compiler/link.ts::resolveRefinePath`
 
 ```text
