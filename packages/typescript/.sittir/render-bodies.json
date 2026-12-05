@@ -3090,6 +3090,12 @@
 			"field": "flow_maybe_type_after"
 		}
 	],
+	"for_binding": [
+		{
+			"kind": "slot",
+			"name": "name"
+		}
+	],
 	"for_declaration_let_const_kind": [
 		{
 			"kind": "seam",
@@ -3105,7 +3111,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "declarators"
 		},
 		{
 			"kind": "if",
@@ -3163,7 +3169,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "declarators"
 		},
 		{
 			"kind": "if",
@@ -3199,47 +3205,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "value",
-					"body": [
-						{
-							"kind": "seam",
-							"field": "eq_before"
-						},
-						{
-							"kind": "text",
-							"text": "="
-						},
-						{
-							"kind": "seam",
-							"field": "eq_after"
-						},
-						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "value",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "value",
-											"join": {
-												"previous": false,
-												"next": true
-											}
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
+			"name": "declarators"
 		},
 		{
 			"kind": "seam",

@@ -3518,23 +3518,9 @@
     }
   },
   {
-    "type": "for_declaration_let_const_kind",
+    "type": "for_binding",
     "named": true,
     "fields": {
-      "kind": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "const",
-            "named": false
-          },
-          {
-            "type": "let",
-            "named": false
-          }
-        ]
-      },
       "name": {
         "multiple": false,
         "required": true,
@@ -3550,6 +3536,36 @@
           {
             "type": "object_pattern",
             "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "for_declaration_let_const_kind",
+    "named": true,
+    "fields": {
+      "declarators": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "for_binding",
+            "named": true
+          }
+        ]
+      },
+      "kind": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "const",
+            "named": false
+          },
+          {
+            "type": "let",
+            "named": false
           }
         ]
       },
@@ -3579,6 +3595,16 @@
           }
         ]
       },
+      "declarators": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "for_binding",
+            "named": true
+          }
+        ]
+      },
       "disposable": {
         "multiple": false,
         "required": true,
@@ -3586,24 +3612,6 @@
           {
             "type": "using",
             "named": false
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "array_pattern",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "object_pattern",
-            "named": true
           }
         ]
       },
@@ -3623,6 +3631,16 @@
     "type": "for_declaration_var_kind",
     "named": true,
     "fields": {
+      "declarators": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "for_binding",
+            "named": true
+          }
+        ]
+      },
       "kind": {
         "multiple": false,
         "required": true,
@@ -3630,34 +3648,6 @@
           {
             "type": "var",
             "named": false
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "array_pattern",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "object_pattern",
-            "named": true
-          }
-        ]
-      },
-      "value": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
           }
         ]
       }

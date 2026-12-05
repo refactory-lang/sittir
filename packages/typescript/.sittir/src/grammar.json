@@ -13186,6 +13186,17 @@
         }
       ]
     },
+    "for_binding": {
+      "type": "FIELD",
+      "name": "name",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_for_binding_name"
+      },
+      "metadata": {
+        "fieldSource": "override"
+      }
+    },
     "object_type_content": {
       "type": "SEQ",
       "members": [
@@ -18909,44 +18920,17 @@
         },
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "declarators",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "of"
-                },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_destructuring_pattern"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "for_binding"
           },
           "metadata": {
             "fieldSource": "override"
           }
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_initializer"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
+          "type": "BLANK"
         }
       ],
       "annotations": {
@@ -18966,28 +18950,10 @@
         },
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "declarators",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "of"
-                },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_destructuring_pattern"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "for_binding"
           },
           "metadata": {
             "fieldSource": "override"
@@ -19062,28 +19028,10 @@
         },
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "declarators",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "of"
-                },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_destructuring_pattern"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "for_binding"
           },
           "metadata": {
             "fieldSource": "override"
@@ -19117,6 +19065,36 @@
       "annotations": {
         "hoisted": true
       }
+    },
+    "_for_binding_name": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier",
+          "annotations": {
+            "variant": "identifier",
+            "variantOf": "_for_binding_name"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "of"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_destructuring_pattern",
+          "annotations": {
+            "variant": "destructuring",
+            "variantOf": "_for_binding_name"
+          }
+        }
+      ]
     },
     "_layout": {
       "type": "CHOICE",
@@ -19703,10 +19681,6 @@
     [
       "_for_header",
       "primary_expression"
-    ],
-    [
-      "_initializer",
-      "binary_expression_in"
     ],
     [
       "_lhs_expression",

@@ -14436,6 +14436,52 @@ function wrapAmbientDeclarationModule$with$terminator(this: Received<Held>, ...a
 	return wrapAmbientDeclarationModule$with(receiverOf(this, '$with.terminator'), 'terminator', args);
 }
 
+export function wrapForBinding(data: T.ForBinding, tree: TreeHandle): T.ForBinding.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ForBinding as const,
+		name() {
+			return hydrateSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, '_name', tree);
+		},
+		$with: undefined as unknown as object,
+		$render: () => renderText(handle, node),
+		toString: () => node.$render(),
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
+		$engine: handle && (() => handle.current),
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[READ_TREE]: tree,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { name: wrapForBinding$with$name, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ForBinding.Parsed;
+}
+function wrapForBinding$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ForBinding;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.ForBinding['_name']>) =>
+				rebuilt(node, handle, () =>
+					wrapForBinding({ ...$edited(data), _name: admitSlot(handle, TSKindId.ForBinding, 'name', v) }, tree)
+				)
+			);
+	}
+	throw new Error(`for_binding has no $with.${setter}`);
+}
+function wrapForBinding$with$name(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapForBinding$with(receiverOf(this, '$with.name'), 'name', args);
+}
+
 function wrapObjectTypeContent$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
 }
@@ -18668,11 +18714,16 @@ export function wrapForDeclarationVarKind(
 	const node = {
 		...data,
 		$type: TSKindId.ForDeclarationVarKind as const,
-		name() {
-			return hydrateSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, '_name', tree);
-		},
-		value() {
-			return hydrateSlot<T.Expression | undefined>(this, '_value', tree);
+		declarators() {
+			return hoistRead(
+				hydrateSlot<T.ForBinding>(this, '_declarators', tree),
+				[
+					function (this: object) {
+						return hydrateSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, '_name', tree);
+					}
+				],
+				false
+			);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -18690,11 +18741,7 @@ export function wrapForDeclarationVarKind(
 		[READ_TREE]: tree,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		name: wrapForDeclarationVarKind$with$name,
-		value: wrapForDeclarationVarKind$with$value,
-		[RECEIVER]: node
-	};
+	node.$with = { declarators: wrapForDeclarationVarKind$with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ForDeclarationVarKind.Parsed;
 }
@@ -18703,32 +18750,40 @@ function wrapForDeclarationVarKind$with(node: Held, setter: string, args: readon
 	const data = node[INPUT] as T.ForDeclarationVarKind;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.ForDeclarationVarKind['_name']>) =>
-				rebuilt(node, handle, () =>
-					wrapForDeclarationVarKind(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ForDeclarationVarKind, 'name', v) },
-						tree
-					)
-				)
-			);
-		case 'value':
-			return applySetter(args, (v: NonNullable<T.ForDeclarationVarKind['_value']>) =>
-				rebuilt(node, handle, () =>
-					wrapForDeclarationVarKind(
-						{ ...$edited(data), _value: admitSlot(handle, TSKindId.ForDeclarationVarKind, 'value', v) },
-						tree
-					)
-				)
+		case 'declarators':
+			return hoistedWith(
+				node,
+				'declarators',
+				'_declarators',
+				'name',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.ForDeclarationVarKind['_declarators']>) =>
+						rebuilt(node, handle, () =>
+							wrapForDeclarationVarKind(
+								{ ...$edited(data), _declarators: admitSlot(handle, TSKindId.ForDeclarationVarKind, 'declarators', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildForBinding(v), TSKindId.ForBinding)),
+				TSKindId.ForBinding
 			);
 	}
 	throw new Error(`for_declaration_var_kind has no $with.${setter}`);
 }
-function wrapForDeclarationVarKind$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapForDeclarationVarKind$with(receiverOf(this, '$with.name'), 'name', args);
+function wrapForDeclarationVarKind$with$declarators(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapForDeclarationVarKind$with(receiverOf(this, '$with.declarators'), 'declarators', args);
 }
-function wrapForDeclarationVarKind$with$value(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapForDeclarationVarKind$with(receiverOf(this, '$with.value'), 'value', args);
+
+function wrapForDeclarationVarKind$declarators$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ForBinding>(this, '_declarators', tree);
 }
 
 export function wrapForDeclarationLetConstKind(
@@ -18742,8 +18797,16 @@ export function wrapForDeclarationLetConstKind(
 		kind() {
 			return this._kind;
 		},
-		name() {
-			return hydrateSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, '_name', tree);
+		declarators() {
+			return hoistRead(
+				hydrateSlot<T.ForBinding>(this, '_declarators', tree),
+				[
+					function (this: object) {
+						return hydrateSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, '_name', tree);
+					}
+				],
+				false
+			);
 		},
 		terminator() {
 			return blankArmRead(this._terminator);
@@ -18766,7 +18829,7 @@ export function wrapForDeclarationLetConstKind(
 	};
 	node.$with = {
 		kind: wrapForDeclarationLetConstKind$with$kind,
-		name: wrapForDeclarationLetConstKind$with$name,
+		declarators: wrapForDeclarationLetConstKind$with$declarators,
 		terminator: wrapForDeclarationLetConstKind$with$terminator,
 		[RECEIVER]: node
 	};
@@ -18787,14 +18850,32 @@ function wrapForDeclarationLetConstKind$with(node: Held, setter: string, args: r
 					)
 				)
 			);
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.ForDeclarationLetConstKind['_name']>) =>
-				rebuilt(node, handle, () =>
-					wrapForDeclarationLetConstKind(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ForDeclarationLetConstKind, 'name', v) },
-						tree
-					)
-				)
+		case 'declarators':
+			return hoistedWith(
+				node,
+				'declarators',
+				'_declarators',
+				'name',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.ForDeclarationLetConstKind['_declarators']>) =>
+						rebuilt(node, handle, () =>
+							wrapForDeclarationLetConstKind(
+								{
+									...$edited(data),
+									_declarators: admitSlot(handle, TSKindId.ForDeclarationLetConstKind, 'declarators', v)
+								},
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildForBinding(v), TSKindId.ForBinding)),
+				TSKindId.ForBinding
 			);
 		case 'terminator':
 			return applySetter(args, (v: NonNullable<T.ForDeclarationLetConstKind['_terminator']> | null) =>
@@ -18814,11 +18895,16 @@ function wrapForDeclarationLetConstKind$with(node: Held, setter: string, args: r
 function wrapForDeclarationLetConstKind$with$kind(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapForDeclarationLetConstKind$with(receiverOf(this, '$with.kind'), 'kind', args);
 }
-function wrapForDeclarationLetConstKind$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapForDeclarationLetConstKind$with(receiverOf(this, '$with.name'), 'name', args);
+function wrapForDeclarationLetConstKind$with$declarators(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapForDeclarationLetConstKind$with(receiverOf(this, '$with.declarators'), 'declarators', args);
 }
 function wrapForDeclarationLetConstKind$with$terminator(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapForDeclarationLetConstKind$with(receiverOf(this, '$with.terminator'), 'terminator', args);
+}
+
+function wrapForDeclarationLetConstKind$declarators$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ForBinding>(this, '_declarators', tree);
 }
 
 export function wrapForDeclarationUsingKind(
@@ -18832,8 +18918,16 @@ export function wrapForDeclarationUsingKind(
 		async() {
 			return this._async;
 		},
-		name() {
-			return hydrateSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, '_name', tree);
+		declarators() {
+			return hoistRead(
+				hydrateSlot<T.ForBinding>(this, '_declarators', tree),
+				[
+					function (this: object) {
+						return hydrateSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, '_name', tree);
+					}
+				],
+				false
+			);
 		},
 		terminator() {
 			return blankArmRead(this._terminator);
@@ -18856,7 +18950,7 @@ export function wrapForDeclarationUsingKind(
 	};
 	node.$with = {
 		async: wrapForDeclarationUsingKind$with$async,
-		name: wrapForDeclarationUsingKind$with$name,
+		declarators: wrapForDeclarationUsingKind$with$declarators,
 		terminator: wrapForDeclarationUsingKind$with$terminator,
 		[RECEIVER]: node
 	};
@@ -18877,14 +18971,32 @@ function wrapForDeclarationUsingKind$with(node: Held, setter: string, args: read
 					)
 				)
 			);
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.ForDeclarationUsingKind['_name']>) =>
-				rebuilt(node, handle, () =>
-					wrapForDeclarationUsingKind(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ForDeclarationUsingKind, 'name', v) },
-						tree
-					)
-				)
+		case 'declarators':
+			return hoistedWith(
+				node,
+				'declarators',
+				'_declarators',
+				'name',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.ForDeclarationUsingKind['_declarators']>) =>
+						rebuilt(node, handle, () =>
+							wrapForDeclarationUsingKind(
+								{
+									...$edited(data),
+									_declarators: admitSlot(handle, TSKindId.ForDeclarationUsingKind, 'declarators', v)
+								},
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildForBinding(v), TSKindId.ForBinding)),
+				TSKindId.ForBinding
 			);
 		case 'terminator':
 			return applySetter(args, (v: NonNullable<T.ForDeclarationUsingKind['_terminator']> | null) =>
@@ -18904,11 +19016,16 @@ function wrapForDeclarationUsingKind$with(node: Held, setter: string, args: read
 function wrapForDeclarationUsingKind$with$async(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapForDeclarationUsingKind$with(receiverOf(this, '$with.async'), 'async', args);
 }
-function wrapForDeclarationUsingKind$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapForDeclarationUsingKind$with(receiverOf(this, '$with.name'), 'name', args);
+function wrapForDeclarationUsingKind$with$declarators(this: Received<Held>, ...args: unknown[]): unknown {
+	return wrapForDeclarationUsingKind$with(receiverOf(this, '$with.declarators'), 'declarators', args);
 }
 function wrapForDeclarationUsingKind$with$terminator(this: Received<Held>, ...args: unknown[]): unknown {
 	return wrapForDeclarationUsingKind$with(receiverOf(this, '$with.terminator'), 'terminator', args);
+}
+
+function wrapForDeclarationUsingKind$declarators$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ForBinding>(this, '_declarators', tree);
 }
 
 export function wrapForInitializerLetConstKind(
@@ -29564,6 +29681,34 @@ function viewAmbientDeclarationModule(data: RecordPosition, tree: TreeHandle): T
 	return node as unknown as T.AmbientDeclarationModule.Parsed;
 }
 
+function viewForBinding$name(this: RecordHandle) {
+	return viewSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, 2, 3, 1, 2);
+}
+function viewForBinding(data: RecordPosition, tree: TreeHandle): T.ForBinding.Parsed {
+	const node = {
+		$type: TSKindId.ForBinding as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		name: viewForBinding$name,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { name: $with$name, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ForBinding.Parsed;
+}
+
 function viewObjectTypeContent$items(this: RecordHandle) {
 	return viewSlots<
 		| T.ExportStatement
@@ -31467,11 +31612,19 @@ function viewVariableDeclaratorDefinite(data: RecordPosition, tree: TreeHandle):
 	return node as unknown as T.VariableDeclaratorDefinite.Parsed;
 }
 
-function viewForDeclarationVarKind$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, 2, 3, 1, 2);
+function viewForDeclarationVarKind$declarators(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.ForBinding>(this, 2, 3, 1, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, 2, 3, 1, 2);
+			}
+		],
+		false
+	);
 }
-function viewForDeclarationVarKind$value(this: RecordHandle) {
-	return viewSlot<T.Expression | undefined>(this, 5, 4, 3, 3);
+function viewForDeclarationVarKind$declarators$native(this: RecordHandle) {
+	return viewSlot<T.ForBinding>(this, 2, 3, 1, 2);
 }
 function viewForDeclarationVarKind(data: RecordPosition, tree: TreeHandle): T.ForDeclarationVarKind.Parsed {
 	const node = {
@@ -31481,8 +31634,7 @@ function viewForDeclarationVarKind(data: RecordPosition, tree: TreeHandle): T.Fo
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewForDeclarationVarKind$name,
-		value: viewForDeclarationVarKind$value,
+		declarators: viewForDeclarationVarKind$declarators,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -31494,7 +31646,7 @@ function viewForDeclarationVarKind(data: RecordPosition, tree: TreeHandle): T.Fo
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, value: $with$value, [RECEIVER]: node };
+	node.$with = { declarators: $with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ForDeclarationVarKind.Parsed;
 }
@@ -31502,11 +31654,22 @@ function viewForDeclarationVarKind(data: RecordPosition, tree: TreeHandle): T.Fo
 function viewForDeclarationLetConstKind$kind(this: RecordHandle) {
 	return childSlot(this, 2, 1, 2, 2);
 }
-function viewForDeclarationLetConstKind$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, 3, 3, 1, 3);
+function viewForDeclarationLetConstKind$declarators(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.ForBinding>(this, 3, 3, 1, 3),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, 2, 3, 1, 2);
+			}
+		],
+		false
+	);
 }
 function viewForDeclarationLetConstKind$terminator(this: RecordHandle) {
 	return blankArmRead(childSlot(this, 6, 1, 18, 4));
+}
+function viewForDeclarationLetConstKind$declarators$native(this: RecordHandle) {
+	return viewSlot<T.ForBinding>(this, 3, 3, 1, 3);
 }
 function viewForDeclarationLetConstKind(data: RecordPosition, tree: TreeHandle): T.ForDeclarationLetConstKind.Parsed {
 	const node = {
@@ -31517,7 +31680,7 @@ function viewForDeclarationLetConstKind(data: RecordPosition, tree: TreeHandle):
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		kind: viewForDeclarationLetConstKind$kind,
-		name: viewForDeclarationLetConstKind$name,
+		declarators: viewForDeclarationLetConstKind$declarators,
 		terminator: viewForDeclarationLetConstKind$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -31530,7 +31693,7 @@ function viewForDeclarationLetConstKind(data: RecordPosition, tree: TreeHandle):
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { kind: $with$kind, name: $with$name, terminator: $with$terminator, [RECEIVER]: node };
+	node.$with = { kind: $with$kind, declarators: $with$declarators, terminator: $with$terminator, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ForDeclarationLetConstKind.Parsed;
 }
@@ -31538,11 +31701,22 @@ function viewForDeclarationLetConstKind(data: RecordPosition, tree: TreeHandle):
 function viewForDeclarationUsingKind$async(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewForDeclarationUsingKind$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, 3, 3, 1, 3);
+function viewForDeclarationUsingKind$declarators(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.ForBinding>(this, 3, 3, 1, 3),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, 2, 3, 1, 2);
+			}
+		],
+		false
+	);
 }
 function viewForDeclarationUsingKind$terminator(this: RecordHandle) {
 	return blankArmRead(childSlot(this, 6, 1, 18, 4));
+}
+function viewForDeclarationUsingKind$declarators$native(this: RecordHandle) {
+	return viewSlot<T.ForBinding>(this, 3, 3, 1, 3);
 }
 function viewForDeclarationUsingKind(data: RecordPosition, tree: TreeHandle): T.ForDeclarationUsingKind.Parsed {
 	const node = {
@@ -31553,7 +31727,7 @@ function viewForDeclarationUsingKind(data: RecordPosition, tree: TreeHandle): T.
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		async: viewForDeclarationUsingKind$async,
-		name: viewForDeclarationUsingKind$name,
+		declarators: viewForDeclarationUsingKind$declarators,
 		terminator: viewForDeclarationUsingKind$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -31566,7 +31740,7 @@ function viewForDeclarationUsingKind(data: RecordPosition, tree: TreeHandle): T.
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { async: $with$async, name: $with$name, terminator: $with$terminator, [RECEIVER]: node };
+	node.$with = { async: $with$async, declarators: $with$declarators, terminator: $with$terminator, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ForDeclarationUsingKind.Parsed;
 }
@@ -33703,6 +33877,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapAmbientDeclarationGlobal(d as unknown as T.AmbientDeclarationGlobal, t),
 	[TSKindId.AmbientDeclarationModule]: (d, t) =>
 		wrapAmbientDeclarationModule(d as unknown as T.AmbientDeclarationModule, t),
+	[TSKindId.ForBinding]: (d, t) => wrapForBinding(d as unknown as T.ForBinding, t),
 	[TSKindId.ObjectTypeContent]: (d, t) => wrapObjectTypeContent(d as unknown as T.ObjectTypeContent, t),
 	[TSKindId.CommentLine]: (d, t) => wrapCommentLine(d as unknown as T.CommentLine, t),
 	[TSKindId.CommentBlock]: (d, t) => wrapCommentBlock(d as unknown as T.CommentBlock, t),
@@ -34001,6 +34176,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.GetAccessorSignature]: viewGetAccessorSignature,
 	[TSKindId.AmbientDeclarationGlobal]: viewAmbientDeclarationGlobal,
 	[TSKindId.AmbientDeclarationModule]: viewAmbientDeclarationModule,
+	[TSKindId.ForBinding]: viewForBinding,
 	[TSKindId.ObjectTypeContent]: viewObjectTypeContent,
 	[TSKindId.CommentLine]: viewCommentLine,
 	[TSKindId.CommentBlock]: viewCommentBlock,
@@ -34603,6 +34779,27 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewVariableDeclaratorDefinite$type$native.call(this as unknown as RecordHandle)
 				: wrapVariableDeclaratorDefinite$type$native.call(this);
+		}
+	}),
+	[TSKindId.ForDeclarationVarKind]: Object.freeze({
+		declarators(this: object) {
+			return isRecordPosition(this)
+				? viewForDeclarationVarKind$declarators$native.call(this as unknown as RecordHandle)
+				: wrapForDeclarationVarKind$declarators$native.call(this);
+		}
+	}),
+	[TSKindId.ForDeclarationLetConstKind]: Object.freeze({
+		declarators(this: object) {
+			return isRecordPosition(this)
+				? viewForDeclarationLetConstKind$declarators$native.call(this as unknown as RecordHandle)
+				: wrapForDeclarationLetConstKind$declarators$native.call(this);
+		}
+	}),
+	[TSKindId.ForDeclarationUsingKind]: Object.freeze({
+		declarators(this: object) {
+			return isRecordPosition(this)
+				? viewForDeclarationUsingKind$declarators$native.call(this as unknown as RecordHandle)
+				: wrapForDeclarationUsingKind$declarators$native.call(this);
 		}
 	}),
 	[TSKindId.SetterParameter]: Object.freeze({

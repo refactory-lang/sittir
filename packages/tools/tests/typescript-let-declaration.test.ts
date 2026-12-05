@@ -23,7 +23,7 @@ describe('typescript keeps `let` an identifier only where a declaration cannot s
 	});
 
 	it('parses `for (let [a] of b)` with a pattern', async () => {
-		expect(await parse('for (let [a] of b) {}')).toContain('(for_declaration_let_const_kind name: (array_pattern');
+		expect(await parse('for (let [a] of b) {}')).toContain('(for_declaration_let_const_kind declarators: (for_binding name: (array_pattern');
 	});
 
 	it('matches upstream tree-sitter-typescript on `for await (let [a] of b)`, which is a subscript there (parity, not ECMAScript correctness)', async () => {

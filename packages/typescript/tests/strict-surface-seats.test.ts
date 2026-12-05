@@ -22,7 +22,7 @@ describe('an authored field over a rule with variant forms', () => {
 		const built = tsStrict.build.forInStatement({
 			target: tsStrict.build.forDeclaration.letConstKind({
 				kind: ts.kinds.ConstKeyword,
-				name: tsStrict.build.identifier('item')
+				declarators: tsStrict.build.forBinding(tsStrict.build.identifier('item'))
 			}),
 			operator: ts.kinds.OfKeyword,
 			iterable: tsStrict.build.identifier('items'),

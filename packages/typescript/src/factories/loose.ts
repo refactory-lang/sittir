@@ -182,6 +182,7 @@ export {
 	coerceToCatchClauseGroup as buildCatchClauseGroup,
 	coerceToAmbientDeclarationGlobal as buildAmbientDeclarationGlobal,
 	coerceToAmbientDeclarationModule as buildAmbientDeclarationModule,
+	coerceToForBinding as buildForBinding,
 	coerceToObjectTypeContent as buildObjectTypeContent,
 	coerceToCommentLine as buildCommentLine,
 	coerceToCommentBlock as buildCommentBlock,

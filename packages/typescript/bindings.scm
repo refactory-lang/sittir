@@ -227,9 +227,11 @@
 (for_declaration_using_kind) @declaration.variable
 (for_declaration_using_kind "using" @disposable)
 (for_declaration_using_kind await: _ @async)
-(for_declaration_var_kind left: (_) @name)
-(for_declaration_let_const_kind left: (_) @name)
-(for_declaration_using_kind left: (_) @name)
+(for_declaration_var_kind (for_binding) @declarators)
+(for_declaration_let_const_kind (for_binding) @declarators)
+(for_declaration_using_kind (for_binding) @declarators)
+(for_binding) @declaration.variable
+(for_binding name: [(array_pattern) (object_pattern)]) @declaration.variable.pattern
 (while_statement) @statement.loop.while
 (while_statement body: (statement_block statements: (_) @statements))
 (while_statement body: (_) @statements)

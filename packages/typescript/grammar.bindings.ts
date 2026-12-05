@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "5482c18eee42de47de230adca3f91103edcbe4ebc7a8fb7df463180e5a535543";
+export const hash = "04e35af43a2707b4e5e866eea8a4d07be2b29e23d9bf8193396ef53920bc9f87";
 
 export const renames = {
 	program: "file",
@@ -20,7 +20,6 @@ export const renames = {
 	property_signature: "signature_field_declaration",
 	public_field_definition_plain: "field_declaration",
 	public_field_definition_accessor: "property_declaration",
-	lexical_declaration: "variable_declaration",
 	variable_declaration: "function_scoped_reassignable_variable_declaration",
 	required_parameter: "parameter_declaration",
 	type_parameter: "type_parameter_declaration",
@@ -121,9 +120,9 @@ export default grammar(
 		edits: {
 			_call_signature_get_accessor_signature: { "2": field("type") },
 			_for_header: { "1/0": field("target"), "1/1": field("target"), "3": field("iterable") },
-			_for_header_arm1_for_declaration: { "1": field("name") },
-			_for_header_arm2_for_declaration: { "1": field("name") },
-			_for_header_arm3_for_declaration: { "0/0/0": field("async"), "0/1": field("disposable"), "1": field("name") },
+			_for_header_arm1_for_declaration: { "1": field("declarators") },
+			_for_header_arm2_for_declaration: { "1": field("declarators") },
+			_for_header_arm3_for_declaration: { "0/0/0": field("async"), "0/1": field("disposable"), "1": field("declarators") },
 			_jsx_element_name: { "-2": alias("qualified_identifier") },
 			_module: { "0/0/2": alias("qualified_identifier") },
 			_number: { "1": field("value") },

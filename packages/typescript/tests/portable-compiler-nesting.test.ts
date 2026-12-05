@@ -51,12 +51,14 @@ describe.each(Object.entries(engines))('typescript reads nest as tsc nests them,
 	});
 
 	it.each([
-		['for (const k of m) { f(k); }', { $path: 'statement.loop.for_each', target: { $path: 'declaration.variable.constant', name: 'k' }, iterable: 'm', statements: [call('f', 'k')] }],
-		['for (let k of m) { f(k); }', { $path: 'statement.loop.for_each', target: { $path: 'declaration.variable.reassignable', name: 'k' }, iterable: 'm' }],
+		['for (const k of m) { f(k); }', { $path: 'statement.loop.for_each', target: { $path: 'declaration.variable.constant', declarators: [{ $path: 'declaration.variable', name: 'k' }] }, iterable: 'm', statements: [call('f', 'k')] }],
+		['for (let k of m) { f(k); }', { $path: 'statement.loop.for_each', target: { $path: 'declaration.variable.reassignable', declarators: [{ $path: 'declaration.variable', name: 'k' }] }, iterable: 'm' }],
+		['for (const [a, b] of m) { f(a); }', { $path: 'statement.loop.for_each', target: { $path: 'declaration.variable.constant', declarators: [{ $path: 'declaration.variable.pattern', name: { $path: 'pattern.list', elements: ['a', 'b'] } }] }, iterable: 'm' }],
 		['for (k of m) { f(k); }', { $path: 'statement.loop.for_each', target: 'k', iterable: 'm' }],
 		['for (k in m) { f(k); }', { $path: 'statement.loop.for_each.enumerate', target: 'k', iterable: 'm' }],
-		['for (const k in m) { f(k); }', { $path: 'statement.loop.for_each.enumerate', target: { $path: 'declaration.variable.constant', name: 'k' }, iterable: 'm' }]
-	])('a for-each loop reads its target and iterable, and for…in enumerates: %s', async (source, read) => {
+		['for (const k in m) { f(k); }', { $path: 'statement.loop.for_each.enumerate', target: { $path: 'declaration.variable.constant', declarators: [{ $path: 'declaration.variable', name: 'k' }] }, iterable: 'm' }],
+		['for (var k in m) { f(k); }', { $path: 'statement.loop.for_each.enumerate', target: { $path: 'declaration.variable.reassignable.function_scoped', declarators: [{ $path: 'declaration.variable', name: 'k' }] }, iterable: 'm' }]
+	])('a for-each loop reads its target and iterable, a declaring head its declarators as a declaration statement holds them, and for…in enumerates: %s', async (source, read) => {
 		const statement = await statementOf(source);
 		expect(statement).toMatchObject(read);
 		expect(statement).not.toHaveProperty('header');

@@ -90,7 +90,7 @@ export function rebuildKeywordOpenersTypescriptGenerated() {
 			}), ts.build.forInStatement({
 				target: ts.build.forDeclarationLetConstKind({
 					kind: ts.kinds.ConstKeyword,
-					name: ts.build.identifier("i"),
+					declarators: ts.build.forBinding(ts.build.identifier("i")),
 				}),
 				operator: ts.kinds.OfKeyword,
 				iterable: ts.build.parenthesizedExpressionTyped({

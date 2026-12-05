@@ -88,7 +88,7 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 			}), ts.build.forInStatement({
 				target: ts.build.forDeclarationLetConstKind({
 					kind: ts.kinds.ConstKeyword,
-					name: "i",
+					declarators: "i",
 				}),
 				operator: ts.kinds.OfKeyword,
 				iterable: ts.build.parenthesizedExpressionTyped({

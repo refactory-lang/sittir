@@ -186,7 +186,7 @@ export function rebuildFormatGenerated() {
 			}), ts.build.forInStatement({
 				target: ts.build.forDeclarationLetConstKind({
 					kind: ts.kinds.ConstKeyword,
-					name: ts.build.identifier("item"),
+					declarators: ts.build.forBinding(ts.build.identifier("item")),
 				}),
 				operator: ts.kinds.OfKeyword,
 				iterable: ts.build.identifier("sorted"),
@@ -450,7 +450,7 @@ export function rebuildFormatGenerated() {
 			}), ts.build.forInStatement({
 				target: ts.build.forDeclarationLetConstKind({
 					kind: ts.kinds.ConstKeyword,
-					name: ts.build.arrayPattern(ts.build.lhsExpression(ts.build.identifier("key")), ts.build.lhsExpression(ts.build.identifier("sub"))),
+					declarators: ts.build.forBinding(ts.build.arrayPattern(ts.build.lhsExpression(ts.build.identifier("key")), ts.build.lhsExpression(ts.build.identifier("sub")))),
 				}),
 				operator: ts.kinds.OfKeyword,
 				iterable: ts.build.callExpressionCall({

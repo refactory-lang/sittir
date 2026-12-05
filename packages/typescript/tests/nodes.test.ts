@@ -3443,6 +3443,20 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('for_binding', () => {
+		it('factory produces correct type', () => {
+			const node = ir.forBinding({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.ForBinding);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.forBinding({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+		});
+	});
+
 	describe('object_type_content', () => {
 		it('factory produces correct type', () => {
 			const node = ir.objectTypeContent(
@@ -5160,14 +5174,21 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('for_declaration_var_kind', () => {
 		it('factory produces correct type', () => {
-			const node = ir.forDeclarationVarKind({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.forDeclarationVarKind({
+				$type: TSKindId.ForBinding,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
+			} as never);
 			expect(node.$type).toBe(TSKindId.ForDeclarationVarKind);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.forDeclarationVarKind({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.forDeclarationVarKind({
+				$type: TSKindId.ForBinding,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
+			} as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
 		});
 	});
 
@@ -5175,7 +5196,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.forDeclarationLetConstKind({
 				kind: 'let',
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
+				declarators: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.ForDeclarationLetConstKind);
 			expectBuiltNode(node);
@@ -5183,7 +5204,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.forDeclarationLetConstKind({
 				kind: 'let',
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
+				declarators: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -5192,12 +5213,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('for_declaration_using_kind', () => {
 		it('factory produces correct type', () => {
-			const node = ir.forDeclarationUsingKind({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.forDeclarationUsingKind({ declarators: { $type: TSKindId.Identifier, text: 'test' } as never });
 			expect(node.$type).toBe(TSKindId.ForDeclarationUsingKind);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.forDeclarationUsingKind({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.forDeclarationUsingKind({ declarators: { $type: TSKindId.Identifier, text: 'test' } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

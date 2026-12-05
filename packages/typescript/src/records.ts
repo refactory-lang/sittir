@@ -730,6 +730,7 @@ export const records = {
 		type_: { word: 5, width: 4, forms: 3, built: 3 },
 		terminator: { word: 9, width: 1, forms: 18, built: 4 }
 	},
+	ForBindingNode: { words: 5, builtWords: 3, name: { word: 2, width: 3, forms: 1, built: 2 } },
 	ObjectTypeContentNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
 	CommentLineNode: {
 		words: 6,
@@ -1017,24 +1018,19 @@ export const records = {
 		name: { word: 2, width: 3, forms: 1, built: 2 },
 		type_: { word: 5, width: 3, forms: 1, built: 3 }
 	},
-	ForDeclarationVarKindNode: {
-		words: 9,
-		builtWords: 4,
-		name: { word: 2, width: 3, forms: 1, built: 2 },
-		value: { word: 5, width: 4, forms: 3, built: 3 }
-	},
+	ForDeclarationVarKindNode: { words: 5, builtWords: 3, declarators: { word: 2, width: 3, forms: 1, built: 2 } },
 	ForDeclarationLetConstKindNode: {
 		words: 7,
 		builtWords: 5,
 		kind: { word: 2, width: 1, forms: 2, built: 2 },
-		name: { word: 3, width: 3, forms: 1, built: 3 },
+		declarators: { word: 3, width: 3, forms: 1, built: 3 },
 		terminator: { word: 6, width: 1, forms: 18, built: 4 }
 	},
 	ForDeclarationUsingKindNode: {
 		words: 7,
 		builtWords: 5,
 		async_: { word: 2, bit: 0 },
-		name: { word: 3, width: 3, forms: 1, built: 3 },
+		declarators: { word: 3, width: 3, forms: 1, built: 3 },
 		terminator: { word: 6, width: 1, forms: 18, built: 4 }
 	},
 	ForInitializerLetConstKindNode: {

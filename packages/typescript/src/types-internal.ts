@@ -42,6 +42,8 @@ export type PropertyName = PropertyIdentifier | PrivatePropertyIdentifier | Stri
 
 export type TupleTypeMember = TupleParameter | OptionalTupleParameter | OptionalType | RestType | Type;
 
+export type ForBindingName = Identifier | ObjectPattern | ArrayPattern;
+
 export namespace ModuleExportName {
 	export type Kind = '_module_export_name';
 }
@@ -64,6 +66,10 @@ export namespace PropertyName {
 
 export namespace TupleTypeMember {
 	export type Kind = '_tuple_type_member';
+}
+
+export namespace ForBindingName {
+	export type Kind = '_for_binding_name';
 }
 
 export interface SubBuilderRowKind {

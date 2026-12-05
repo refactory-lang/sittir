@@ -83,6 +83,12 @@ const FOR_INITIALIZER_WITNESSES = [
 	{ text: 'for (let i = 0\ni < 3;) {}\n', form: ['for', '(', { symbol: 'lexical_declaration' }, { symbol: '_expressions' }, ';', ')', { symbol: 'statement' }], kind: 'for_statement', production: FOR_INITIALIZER_SEMICOLON },
 	{ text: 'for (var i = 0\ni < 3;) {}\n', form: ['for', '(', { symbol: 'variable_declaration' }, { symbol: '_expressions' }, ';', ')', { symbol: 'statement' }], kind: 'for_statement', production: FOR_INITIALIZER_SEMICOLON }
 ] as const;
+const FOR_IN_BINDING = 'ECMAScript ForInOfStatement: `for ( var` ForBinding `in` Expression `)` binds without an initializer; the initialized head is Annex B legacy syntax, which TypeScript rejects (tsc TS1189)';
+const FOR_OF_BINDING = 'ECMAScript ForInOfStatement: `for ( var` ForBinding `of` AssignmentExpression `)` binds without an initializer (tsc TS1190)';
+const FOR_BINDING_INITIALIZER_WITNESSES = [
+	{ text: '{ for (var x = 1 in y) {} }\n', form: ['for', '(', 'var', { symbol: 'identifier' }, '=', { symbol: 'expression' }, 'in', { symbol: '_expressions' }, ')', { symbol: 'statement' }], kind: 'for_in_statement', production: FOR_IN_BINDING },
+	{ text: '{ for (var x = 1 of y) f(); }\n', form: ['for', '(', 'var', { symbol: 'identifier' }, '=', { symbol: 'expression' }, 'of', { symbol: '_expressions' }, ')', { symbol: 'statement' }], kind: 'for_in_statement', production: FOR_OF_BINDING }
+] as const;
 const NAMESPACE_EXPRESSION = 'TypeScript NamespaceDeclaration: `namespace` IdentifierPath `{` NamespaceBody `}` is a declaration, never an expression; in an expression `namespace` is an identifier (tsc TS1005)';
 const NAMESPACE_EXPRESSION_WITNESSES = [
 	{ text: 'x = namespace Foo {};\n', form: [{ symbol: 'internal_module' }], kind: 'expression', production: NAMESPACE_EXPRESSION }
@@ -647,7 +653,6 @@ export default grammar(enrich(base), wire({
 		export_statement_equals_export: { 3: field('terminator') },
 
 
-		_for_header: { 1: ($, member) => choice((member as ChoiceRule).members[0]!, field('left', $.for_declaration)) },
 		for_declaration: { 0: variant('var_kind'), 1: variant('let_const_kind'), 2: variant('using_kind') },
 
 		_for_initializer: { 0: variant('let_const_kind'), 1: variant('var_kind'), 2: variant('using_kind') }
@@ -889,13 +894,17 @@ export default grammar(enrich(base), wire({
 			)
 		),
 
-		for_declaration: vocabulary(() =>
+		_for_header: reauthored('accepts-invalid-syntax', FOR_BINDING_INITIALIZER_WITNESSES, ($, original) =>
+			edit(original, { 1: choice(original.members[1].members[0], field('left', $.for_declaration)) })
+		),
+		for_declaration: vocabulary(($) =>
 			choice(
-				copy.base('for_header_arm1'),
-				edit(copy.base('for_header_arm2'), { 2: field('terminator') }, { '2/0/0': alias('automatic_semicolon') }),
-				edit(copy.base('for_header_arm3'), { 0: () => seq(optional(field('await', 'await')), 'using'), 2: field('terminator') }, { '2/0/0': alias('automatic_semicolon') })
+				edit(copy.base('for_header_arm1'), { 1: $.for_binding, 2: blank() }),
+				edit(copy.base('for_header_arm2'), { 1: $.for_binding, 2: field('terminator') }, { '2/0/0': alias('automatic_semicolon') }),
+				edit(copy.base('for_header_arm3'), { 0: () => seq(optional(field('await', 'await')), 'using'), 1: $.for_binding, 2: field('terminator') }, { '2/0/0': alias('automatic_semicolon') })
 			)
 		),
+		for_binding: vocabulary(() => field('name', copy.base('for_header_arm2', { path: '1/0', name: '_for_binding_name' }))),
 
 		object_type_content: vocabulary(($) => {
 			const LEAD = () => choice(',', ';');

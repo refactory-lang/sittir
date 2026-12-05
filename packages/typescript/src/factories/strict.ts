@@ -182,6 +182,7 @@ export {
 	buildCatchClauseGroup,
 	buildAmbientDeclarationGlobal,
 	buildAmbientDeclarationModule,
+	buildForBinding,
 	buildObjectTypeContent,
 	buildCommentLine,
 	buildCommentBlock,

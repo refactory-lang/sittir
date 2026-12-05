@@ -194,6 +194,7 @@ export const buildCatchClauseGroup = dispatched(() => backend().buildCatchClause
 export const buildGetAccessorSignature = dispatched(() => backend().buildGetAccessorSignature);
 export const buildAmbientDeclarationGlobal = dispatched(() => backend().buildAmbientDeclarationGlobal);
 export const buildAmbientDeclarationModule = dispatched(() => backend().buildAmbientDeclarationModule);
+export const buildForBinding = dispatched(() => backend().buildForBinding);
 export const buildObjectTypeContent = dispatched(() => backend().buildObjectTypeContent);
 export const buildCommentLine = dispatched(() => backend().buildCommentLine);
 export const buildCommentBlock = dispatched(() => backend().buildCommentBlock);
@@ -497,6 +498,7 @@ export const _factoryMap = {
 	_get_accessor_signature: buildGetAccessorSignature,
 	ambient_declaration_global: buildAmbientDeclarationGlobal,
 	ambient_declaration_module: buildAmbientDeclarationModule,
+	for_binding: buildForBinding,
 	object_type_content: buildObjectTypeContent,
 	comment_line: buildCommentLine,
 	comment_block: buildCommentBlock,

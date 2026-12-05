@@ -2188,6 +2188,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly tupleTypeMembers: Table['buildTupleTypeMembers'];
 	readonly ambientDeclarationGlobal: Table['buildAmbientDeclarationGlobal'];
 	readonly ambientDeclarationModule: Table['buildAmbientDeclarationModule'];
+	readonly forBinding: Table['buildForBinding'];
 	readonly objectTypeContent: Table['buildObjectTypeContent'];
 	readonly numberHex: Table['buildNumberHex'];
 	readonly numberFloatPoint: Routes<Table>['numberFloatPoint'];
@@ -3911,6 +3912,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		tupleTypeMembers: $at('buildTupleTypeMembers'),
 		ambientDeclarationGlobal: $at('buildAmbientDeclarationGlobal'),
 		ambientDeclarationModule: $at('buildAmbientDeclarationModule'),
+		forBinding: $at('buildForBinding'),
 		objectTypeContent: $at('buildObjectTypeContent'),
 		numberHex: $at('buildNumberHex'),
 		numberFloatPoint: numberFloatPoint,
