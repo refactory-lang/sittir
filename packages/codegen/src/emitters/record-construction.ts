@@ -158,8 +158,8 @@ export function recordRefusalLines(node: { readonly kind: string }): string[] {
 	return [`  throw new Error(${JSON.stringify(`${node.kind} has no record view, so a record engine cannot build it yet`)});`];
 }
 
-export function leafLiteralLines(typeExpr: string, textExpr: string, result: string): string[] {
-	return [`  return leafLiteral(${typeExpr}, ${textExpr}) as unknown as ${result};`];
+export function leafLiteralLines(typeExpr: string, textExpr: string, view: string, result: string): string[] {
+	return [`  return leafLiteral(${typeExpr}, ${textExpr}, ${view}) as unknown as ${result};`];
 }
 
 const LEAF_TRIVIA: Readonly<Record<TriviaSide, string>> = { leading: 'leafLeading', trailing: 'leafTrailing', inner: 'leafInner' };

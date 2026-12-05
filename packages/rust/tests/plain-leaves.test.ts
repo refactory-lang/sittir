@@ -79,3 +79,27 @@ describe.each(Object.entries(engines) as [string, Engine][])('a built leaf, %s s
 		expect(rs.render(rs.build.awaitExpression(id)).toString()).toBe(rs.render(rs.build.awaitExpression('futures')).toString());
 	});
 });
+
+describe('a leaf literal placed in an object node by another engine of its language', () => {
+	const rs = engines.object;
+
+	it("an arena-built literal reads back as the holder kind's node, and trivia written through it renders", () => {
+		const fn = rs.build.functionItem({ name: engines.arena.build.identifier('f'), parameters: rs.build.parameters(), body: rs.build.block() });
+		const name = identifier(rs, fn.name());
+		expect(typeof name.$equals).toBe('function');
+		name.$trivia.leading(comment(rs, 'c'));
+		expect(rs.render(fn).toString()).toBe('fn /* c */ f() {}');
+	});
+
+	it("a literal another object engine built renders through its holder's engine once the builder's engine is disposed", async () => {
+		const donor = await createEngine(rust, { nodeStorage: 'object' });
+		let fn: ReturnType<Engine['build']['functionItem']>;
+		try {
+			fn = rs.build.functionItem({ name: donor.build.identifier('g'), parameters: rs.build.parameters(), body: rs.build.block() });
+		} finally {
+			donor.dispose();
+		}
+		expect(identifier(rs, fn.name()).$render()).toBe('g');
+		expect(rs.render(fn).toString()).toBe('fn g() {}');
+	});
+});

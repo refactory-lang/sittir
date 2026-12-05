@@ -10463,7 +10463,7 @@ Throws when one of the node's accessors or options has the name of a `ReadonlyAr
 
 ### `packages/codegen/src/emitters/factories.ts::emitTextFactory`
 
-`typeParams` is written between the builder's name and its parameter list; the word builder passes `<const W extends string>` for its reserved-word check (`buildLeafReConsts`).
+`typeParams` is written between the builder's name and its parameter list; the word builder passes `<const W extends string>` for its reserved-word check (`buildLeafReConsts`). The builder stamps its kind's view maker (`objectLeafViewOf`) in either storage; `ownView` says whether the objects module also declares that maker here. A pattern leaf's builder does; the unreserved word builder returns its word kind's literal and stamps that kind's maker, which the kind's own builder declares.
 
 #### body
 
@@ -14501,7 +14501,7 @@ The place a verbatim record field occupies in a compound or list, or undefined w
 
 ### `packages/codegen/src/emitters/record-construction.ts::leafLiteralLines`
 
-A text leaf's record tail: the builder returns the leaf's literal (`leafLiteral`), with no view maker. The arena interns its text when a holder's cell takes it.
+A text leaf's record tail: the builder returns the leaf's literal (`leafLiteral`), stamped with `view`, its kind's object-storage view maker as objects.ts exports it (`objectLeafViewOf`), so an object node it is placed in reads it as its kind's view. The arena interns its text when a holder's cell takes it.
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordParts`
 
@@ -15684,6 +15684,10 @@ The type a text leaf's builder returns: `LeafLiteral` of the kind's id, read fro
 ### `packages/codegen/src/emitters/factories.ts::objectMembersOf`
 
 The name prefix of a kind's shared object member functions (`object<TypeName>`): one fact for the objects module that writes them and the wrap module that names them (under `O.`).
+
+### `packages/codegen/src/emitters/factories.ts::objectLeafViewOf`
+
+The name of a text leaf kind's object-storage view maker (`LeafView`): `object<Type>$view`, among the kind's shared members (`objectMembersOf`). objects.ts declares and exports it; the object builder names it and the records builder names it through its import of objects.ts (`O.`), so both storages stamp the one function.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

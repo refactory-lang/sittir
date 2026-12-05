@@ -589,9 +589,10 @@ export namespace factory {
 								nodeMap,
 								'',
 								shape === undefined ? undefined : numericLiteralSignature(node.rawFactoryName, shape, 'text', leafLiteralTypeOf(node.typeName)),
-								views
+								views,
+								true
 							)
-						: emitTextFactory(backend, node, `text: W extends ${reservedType} ? never : W`, 'text', guard, kindEntries, nodeMap, '<const W extends string>', undefined, views);
+						: emitTextFactory(backend, node, `text: W extends ${reservedType} ? never : W`, 'text', guard, kindEntries, nodeMap, '<const W extends string>', undefined, views, true);
 				break;
 			}
 			case 'keyword':
@@ -711,7 +712,8 @@ function emitUnreservedWordFactory(
 		nodeMap,
 		'',
 		undefined,
-		views
+		views,
+		false
 	);
 }
 
@@ -3726,7 +3728,8 @@ function emitTextFactory(
 	nodeMap: NodeMap,
 	typeParams: string,
 	publicSignature: string | undefined,
-	views: BuiltViewTable | undefined
+	views: BuiltViewTable | undefined,
+	ownView: boolean
 ): string {
 	const fn = node.rawFactoryName!;
 	const typeExpr = factoryTypeDiscriminant(node.kind, nodeMap, kindEntries);
@@ -3737,10 +3740,12 @@ function emitTextFactory(
 	if (guard) body.push(`  ${guard}`);
 	if (backend === 'objects') {
 		const members = nodeMemberParts({ members: objectMembersOf(node.typeName), accessors: [], text: true, trivia: triviaPositionsOf(node.kind, nodeMap) });
-		body.push(`  return leafLiteral(${typeExpr}, ${textExpr}, ${fn}$view) as unknown as ${literal};`, '}');
+		const name = objectLeafViewOf(node.typeName);
+		body.push(`  return leafLiteral(${typeExpr}, ${textExpr}, ${name}) as unknown as ${literal};`, '}');
+		if (!ownView) return body.join('\n');
 		const view = [
-			`function ${fn}$view(literal: Held, holder: object): ${result} {`,
-			'  const handle = literal[HANDLE];',
+			`export function ${name}(literal: Held, holder: Held): ${result} {`,
+			'  const handle = holder[HANDLE];',
 			'  const node = {',
 			`    $type: ${typeExpr},`,
 			'    [LEAF_LITERAL]: literal,',
@@ -3754,7 +3759,7 @@ function emitTextFactory(
 		return [...body, '', ...view].join('\n');
 	}
 	const leaf = viewTable(views).leaf({ kind: node.kind, kindId: nodeMap.nodes.get(node.kind)?.kindId, typeName: node.typeName }, typeExpr, triviaPositionsOf(node.kind, nodeMap));
-	body.push(...leafLiteralLines(typeExpr, textExpr, literal), '}');
+	body.push(...leafLiteralLines(typeExpr, textExpr, `O.${objectLeafViewOf(node.typeName)}`, literal), '}');
 	return [...body, ...(leaf.lines.length === 0 ? [] : ['', ...leaf.lines])].join('\n');
 }
 
@@ -3951,7 +3956,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		if (backend === 'records') {
 			lines[this.#utilsImportAt] = utilsImportLine([...this.#utilsImports, ...RECORD_CONSTRUCTION_IMPORTS]);
 			lines.splice(this.#shared.from, this.#shared.to - this.#shared.from, ...(this.#shared.import === undefined ? [] : [this.#shared.import]));
-			lines.splice(this.#utilsImportAt + 1, 0, `import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`);
+			lines.splice(this.#utilsImportAt + 1, 0, `import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`, "import * as O from './objects.js';");
 		}
 		for (const source of output) {
 			lines.push(source);
@@ -3973,6 +3978,10 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 
 export function objectMembersOf(typeName: string): string {
 	return `object${typeName}`;
+}
+
+function objectLeafViewOf(typeName: string): string {
+	return `${objectMembersOf(typeName)}$view`;
 }
 
 const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];

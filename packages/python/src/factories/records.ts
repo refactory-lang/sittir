@@ -71,6 +71,7 @@ import {
 	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
+import * as O from './objects.js';
 
 import {
 	_reservedWordList_buildIdentifier,
@@ -372,7 +373,9 @@ export function buildImportPrefix(text: string): LeafLiteral<T.ImportPrefix.Boun
 	if (text.length === 0) throw new Error(`import_prefix: text must be non-empty`);
 	if (!_leafRe_buildImportPrefix.test(text))
 		throw new Error(`import_prefix: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.ImportPrefix as const, text) as unknown as LeafLiteral<T.ImportPrefix.Bound['$type']>;
+	return leafLiteral(TSKindId.ImportPrefix as const, text, O.objectImportPrefix$view) as unknown as LeafLiteral<
+		T.ImportPrefix.Bound['$type']
+	>;
 }
 
 function leafImportPrefix(
@@ -10866,7 +10869,9 @@ export function buildTypeConversion(text: string): LeafLiteral<T.TypeConversion.
 	if (text.length === 0) throw new Error(`type_conversion: text must be non-empty`);
 	if (!_leafRe_buildTypeConversion.test(text))
 		throw new Error(`type_conversion: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.TypeConversion as const, text) as unknown as LeafLiteral<T.TypeConversion.Bound['$type']>;
+	return leafLiteral(TSKindId.TypeConversion as const, text, O.objectTypeConversion$view) as unknown as LeafLiteral<
+		T.TypeConversion.Bound['$type']
+	>;
 }
 
 function leafTypeConversion(
@@ -10905,7 +10910,9 @@ export function buildIdentifier<const W extends string>(
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
 	if (_reservedWords_buildIdentifier.has(text)) throw new Error(`identifier: '${text}' is a reserved word`);
-	return leafLiteral(TSKindId.Identifier as const, text) as unknown as LeafLiteral<T.Identifier.Bound['$type']>;
+	return leafLiteral(TSKindId.Identifier as const, text, O.objectIdentifier$view) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
 }
 
 function leafIdentifier(
@@ -12273,9 +12280,11 @@ export function buildFormatSpecifierText(text: string): LeafLiteral<T.FormatSpec
 	if (text.length === 0) throw new Error(`format_specifier_text: text must be non-empty`);
 	if (!_leafRe_buildFormatSpecifierText.test(text))
 		throw new Error(`format_specifier_text: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.FormatSpecifierText as const, text) as unknown as LeafLiteral<
-		T.FormatSpecifierText.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.FormatSpecifierText as const,
+		text,
+		O.objectFormatSpecifierText$view
+	) as unknown as LeafLiteral<T.FormatSpecifierText.Bound['$type']>;
 }
 
 function leafFormatSpecifierText(
@@ -14918,9 +14927,11 @@ export function buildIntegerDecimalImaginary(text: string): LeafLiteral<T.Intege
 	if (text.length === 0) throw new Error(`integer_decimal_imaginary: text must be non-empty`);
 	if (!_leafRe_buildIntegerDecimalImaginary.test(text))
 		throw new Error(`integer_decimal_imaginary: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.IntegerDecimalImaginary as const, text) as unknown as LeafLiteral<
-		T.IntegerDecimalImaginary.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.IntegerDecimalImaginary as const,
+		text,
+		O.objectIntegerDecimalImaginary$view
+	) as unknown as LeafLiteral<T.IntegerDecimalImaginary.Bound['$type']>;
 }
 
 function leafIntegerDecimalImaginary(
@@ -14962,9 +14973,11 @@ export function buildIntegerDecimalPlain(
 	if (text.length === 0) throw new Error(`integer_decimal_plain: text must be non-empty`);
 	if (!_leafRe_buildIntegerDecimalPlain.test(text))
 		throw new Error(`integer_decimal_plain: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.IntegerDecimalPlain as const, text) as unknown as LeafLiteral<
-		T.IntegerDecimalPlain.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.IntegerDecimalPlain as const,
+		text,
+		O.objectIntegerDecimalPlain$view
+	) as unknown as LeafLiteral<T.IntegerDecimalPlain.Bound['$type']>;
 }
 
 function leafIntegerDecimalPlain(
@@ -16329,9 +16342,11 @@ export function buildLineContinuationNewline(text: string): LeafLiteral<T.LineCo
 	if (text.length === 0) throw new Error(`line_continuation_newline: text must be non-empty`);
 	if (!_leafRe_buildLineContinuationNewline.test(text))
 		throw new Error(`line_continuation_newline: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.LineContinuationNewline as const, text) as unknown as LeafLiteral<
-		T.LineContinuationNewline.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.LineContinuationNewline as const,
+		text,
+		O.objectLineContinuationNewline$view
+	) as unknown as LeafLiteral<T.LineContinuationNewline.Bound['$type']>;
 }
 
 function leafLineContinuationNewline(
@@ -18173,7 +18188,9 @@ export function buildStringFragment(text: string): LeafLiteral<T.StringFragment.
 	if (text.length === 0) throw new Error(`string_fragment: text must be non-empty`);
 	if (!_leafRe_buildStringFragment.test(text))
 		throw new Error(`string_fragment: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.StringFragment as const, text) as unknown as LeafLiteral<T.StringFragment.Bound['$type']>;
+	return leafLiteral(TSKindId.StringFragment as const, text, O.objectStringFragment$view) as unknown as LeafLiteral<
+		T.StringFragment.Bound['$type']
+	>;
 }
 
 function leafStringFragment(
@@ -18209,9 +18226,11 @@ export function buildEscapeInterpolation(text: string): LeafLiteral<T.EscapeInte
 	if (text.length === 0) throw new Error(`escape_interpolation: text must be non-empty`);
 	if (!_leafRe_buildEscapeInterpolation.test(text))
 		throw new Error(`escape_interpolation: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.EscapeInterpolation as const, text) as unknown as LeafLiteral<
-		T.EscapeInterpolation.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.EscapeInterpolation as const,
+		text,
+		O.objectEscapeInterpolation$view
+	) as unknown as LeafLiteral<T.EscapeInterpolation.Bound['$type']>;
 }
 
 function leafEscapeInterpolation(

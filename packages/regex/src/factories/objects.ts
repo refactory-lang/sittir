@@ -440,13 +440,13 @@ export function buildPatternCharacter(text: string): LeafLiteral<T.PatternCharac
 	if (text.length === 0) throw new Error(`pattern_character: text must be non-empty`);
 	if (!_leafRe_buildPatternCharacter.test(text))
 		throw new Error(`pattern_character: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.PatternCharacter as const, text, buildPatternCharacter$view) as unknown as LeafLiteral<
+	return leafLiteral(TSKindId.PatternCharacter as const, text, objectPatternCharacter$view) as unknown as LeafLiteral<
 		T.PatternCharacter.Bound['$type']
 	>;
 }
 
-function buildPatternCharacter$view(literal: Held, holder: object): T.PatternCharacter.Bound {
-	const handle = literal[HANDLE];
+export function objectPatternCharacter$view(literal: Held, holder: Held): T.PatternCharacter.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.PatternCharacter as const,
 		[LEAF_LITERAL]: literal,
@@ -633,13 +633,13 @@ export function buildPosixClassName(text: string): LeafLiteral<T.PosixClassName.
 	if (text.length === 0) throw new Error(`posix_class_name: text must be non-empty`);
 	if (!_leafRe_buildPosixClassName.test(text))
 		throw new Error(`posix_class_name: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.PosixClassName as const, text, buildPosixClassName$view) as unknown as LeafLiteral<
+	return leafLiteral(TSKindId.PosixClassName as const, text, objectPosixClassName$view) as unknown as LeafLiteral<
 		T.PosixClassName.Bound['$type']
 	>;
 }
 
-function buildPosixClassName$view(literal: Held, holder: object): T.PosixClassName.Bound {
-	const handle = literal[HANDLE];
+export function objectPosixClassName$view(literal: Held, holder: Held): T.PosixClassName.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.PosixClassName as const,
 		[LEAF_LITERAL]: literal,
@@ -728,13 +728,13 @@ export function buildClassCharacter(text: string): LeafLiteral<T.ClassCharacter.
 	if (text.length === 0) throw new Error(`class_character: text must be non-empty`);
 	if (!_leafRe_buildClassCharacter.test(text))
 		throw new Error(`class_character: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.ClassCharacter as const, text, buildClassCharacter$view) as unknown as LeafLiteral<
+	return leafLiteral(TSKindId.ClassCharacter as const, text, objectClassCharacter$view) as unknown as LeafLiteral<
 		T.ClassCharacter.Bound['$type']
 	>;
 }
 
-function buildClassCharacter$view(literal: Held, holder: object): T.ClassCharacter.Bound {
-	const handle = literal[HANDLE];
+export function objectClassCharacter$view(literal: Held, holder: Held): T.ClassCharacter.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.ClassCharacter as const,
 		[LEAF_LITERAL]: literal,
@@ -1040,11 +1040,11 @@ export function buildFlags(text: string): LeafLiteral<T.Flags.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`flags: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`flags: text must be non-empty`);
 	if (!_leafRe_buildFlags.test(text)) throw new Error(`flags: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.Flags as const, text, buildFlags$view) as unknown as LeafLiteral<T.Flags.Bound['$type']>;
+	return leafLiteral(TSKindId.Flags as const, text, objectFlags$view) as unknown as LeafLiteral<T.Flags.Bound['$type']>;
 }
 
-function buildFlags$view(literal: Held, holder: object): T.Flags.Bound {
-	const handle = literal[HANDLE];
+export function objectFlags$view(literal: Held, holder: Held): T.Flags.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.Flags as const,
 		[LEAF_LITERAL]: literal,
@@ -1362,13 +1362,13 @@ export function buildDecimalEscape(text: string): LeafLiteral<T.DecimalEscape.Bo
 	if (text.length === 0) throw new Error(`decimal_escape: text must be non-empty`);
 	if (!_leafRe_buildDecimalEscape.test(text))
 		throw new Error(`decimal_escape: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.DecimalEscape as const, text, buildDecimalEscape$view) as unknown as LeafLiteral<
+	return leafLiteral(TSKindId.DecimalEscape as const, text, objectDecimalEscape$view) as unknown as LeafLiteral<
 		T.DecimalEscape.Bound['$type']
 	>;
 }
 
-function buildDecimalEscape$view(literal: Held, holder: object): T.DecimalEscape.Bound {
-	const handle = literal[HANDLE];
+export function objectDecimalEscape$view(literal: Held, holder: Held): T.DecimalEscape.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.DecimalEscape as const,
 		[LEAF_LITERAL]: literal,
@@ -1448,12 +1448,12 @@ export function buildUnicodeCharacterEscape(text: string): LeafLiteral<T.Unicode
 	return leafLiteral(
 		TSKindId.UnicodeCharacterEscape as const,
 		text,
-		buildUnicodeCharacterEscape$view
+		objectUnicodeCharacterEscape$view
 	) as unknown as LeafLiteral<T.UnicodeCharacterEscape.Bound['$type']>;
 }
 
-function buildUnicodeCharacterEscape$view(literal: Held, holder: object): T.UnicodeCharacterEscape.Bound {
-	const handle = literal[HANDLE];
+export function objectUnicodeCharacterEscape$view(literal: Held, holder: Held): T.UnicodeCharacterEscape.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.UnicodeCharacterEscape as const,
 		[LEAF_LITERAL]: literal,
@@ -1577,12 +1577,12 @@ export function buildUnicodePropertyValue(text: string): LeafLiteral<T.UnicodePr
 	return leafLiteral(
 		TSKindId.UnicodePropertyValue as const,
 		text,
-		buildUnicodePropertyValue$view
+		objectUnicodePropertyValue$view
 	) as unknown as LeafLiteral<T.UnicodePropertyValue.Bound['$type']>;
 }
 
-function buildUnicodePropertyValue$view(literal: Held, holder: object): T.UnicodePropertyValue.Bound {
-	const handle = literal[HANDLE];
+export function objectUnicodePropertyValue$view(literal: Held, holder: Held): T.UnicodePropertyValue.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.UnicodePropertyValue as const,
 		[LEAF_LITERAL]: literal,
@@ -1608,13 +1608,13 @@ export function buildControlEscape(text: string): LeafLiteral<T.ControlEscape.Bo
 	if (text.length === 0) throw new Error(`control_escape: text must be non-empty`);
 	if (!_leafRe_buildControlEscape.test(text))
 		throw new Error(`control_escape: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.ControlEscape as const, text, buildControlEscape$view) as unknown as LeafLiteral<
+	return leafLiteral(TSKindId.ControlEscape as const, text, objectControlEscape$view) as unknown as LeafLiteral<
 		T.ControlEscape.Bound['$type']
 	>;
 }
 
-function buildControlEscape$view(literal: Held, holder: object): T.ControlEscape.Bound {
-	const handle = literal[HANDLE];
+export function objectControlEscape$view(literal: Held, holder: Held): T.ControlEscape.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.ControlEscape as const,
 		[LEAF_LITERAL]: literal,
@@ -1643,12 +1643,12 @@ export function buildControlLetterEscape(text: string): LeafLiteral<T.ControlLet
 	return leafLiteral(
 		TSKindId.ControlLetterEscape as const,
 		text,
-		buildControlLetterEscape$view
+		objectControlLetterEscape$view
 	) as unknown as LeafLiteral<T.ControlLetterEscape.Bound['$type']>;
 }
 
-function buildControlLetterEscape$view(literal: Held, holder: object): T.ControlLetterEscape.Bound {
-	const handle = literal[HANDLE];
+export function objectControlLetterEscape$view(literal: Held, holder: Held): T.ControlLetterEscape.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.ControlLetterEscape as const,
 		[LEAF_LITERAL]: literal,
@@ -1727,13 +1727,13 @@ export function buildGroupName(text: string): LeafLiteral<T.GroupName.Bound['$ty
 	if (text.length === 0) throw new Error(`group_name: text must be non-empty`);
 	if (!_leafRe_buildGroupName.test(text))
 		throw new Error(`group_name: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.GroupName as const, text, buildGroupName$view) as unknown as LeafLiteral<
+	return leafLiteral(TSKindId.GroupName as const, text, objectGroupName$view) as unknown as LeafLiteral<
 		T.GroupName.Bound['$type']
 	>;
 }
 
-function buildGroupName$view(literal: Held, holder: object): T.GroupName.Bound {
-	const handle = literal[HANDLE];
+export function objectGroupName$view(literal: Held, holder: Held): T.GroupName.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.GroupName as const,
 		[LEAF_LITERAL]: literal,
@@ -1763,13 +1763,13 @@ export function buildDecimalDigits(text: string | number | bigint): LeafLiteral<
 	if (text.length === 0) throw new Error(`decimal_digits: text must be non-empty`);
 	if (!_leafRe_buildDecimalDigits.test(text))
 		throw new Error(`decimal_digits: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.DecimalDigits as const, text, buildDecimalDigits$view) as unknown as LeafLiteral<
+	return leafLiteral(TSKindId.DecimalDigits as const, text, objectDecimalDigits$view) as unknown as LeafLiteral<
 		T.DecimalDigits.Bound['$type']
 	>;
 }
 
-function buildDecimalDigits$view(literal: Held, holder: object): T.DecimalDigits.Bound {
-	const handle = literal[HANDLE];
+export function objectDecimalDigits$view(literal: Held, holder: Held): T.DecimalDigits.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.DecimalDigits as const,
 		[LEAF_LITERAL]: literal,
@@ -2134,12 +2134,12 @@ export function buildCharacterClassEscapeText1(text: string): LeafLiteral<T.Char
 	return leafLiteral(
 		TSKindId.CharacterClassEscapeText1 as const,
 		text,
-		buildCharacterClassEscapeText1$view
+		objectCharacterClassEscapeText1$view
 	) as unknown as LeafLiteral<T.CharacterClassEscapeText1.Bound['$type']>;
 }
 
-function buildCharacterClassEscapeText1$view(literal: Held, holder: object): T.CharacterClassEscapeText1.Bound {
-	const handle = literal[HANDLE];
+export function objectCharacterClassEscapeText1$view(literal: Held, holder: Held): T.CharacterClassEscapeText1.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.CharacterClassEscapeText1 as const,
 		[LEAF_LITERAL]: literal,
@@ -2169,12 +2169,12 @@ export function buildCharacterClassEscapeText2(text: string): LeafLiteral<T.Char
 	return leafLiteral(
 		TSKindId.CharacterClassEscapeText2 as const,
 		text,
-		buildCharacterClassEscapeText2$view
+		objectCharacterClassEscapeText2$view
 	) as unknown as LeafLiteral<T.CharacterClassEscapeText2.Bound['$type']>;
 }
 
-function buildCharacterClassEscapeText2$view(literal: Held, holder: object): T.CharacterClassEscapeText2.Bound {
-	const handle = literal[HANDLE];
+export function objectCharacterClassEscapeText2$view(literal: Held, holder: Held): T.CharacterClassEscapeText2.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.CharacterClassEscapeText2 as const,
 		[LEAF_LITERAL]: literal,
@@ -2488,12 +2488,12 @@ export function buildUnicodePropertyName(text: string): LeafLiteral<T.UnicodePro
 	return leafLiteral(
 		TSKindId.UnicodePropertyName as const,
 		text,
-		buildUnicodePropertyName$view
+		objectUnicodePropertyName$view
 	) as unknown as LeafLiteral<T.UnicodePropertyName.Bound['$type']>;
 }
 
-function buildUnicodePropertyName$view(literal: Held, holder: object): T.UnicodePropertyName.Bound {
-	const handle = literal[HANDLE];
+export function objectUnicodePropertyName$view(literal: Held, holder: Held): T.UnicodePropertyName.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.UnicodePropertyName as const,
 		[LEAF_LITERAL]: literal,

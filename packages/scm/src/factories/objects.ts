@@ -156,13 +156,13 @@ export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.Identifier as const, text, buildIdentifier$view) as unknown as LeafLiteral<
+	return leafLiteral(TSKindId.Identifier as const, text, objectIdentifier$view) as unknown as LeafLiteral<
 		T.Identifier.Bound['$type']
 	>;
 }
 
-function buildIdentifier$view(literal: Held, holder: object): T.Identifier.Bound {
-	const handle = literal[HANDLE];
+export function objectIdentifier$view(literal: Held, holder: Held): T.Identifier.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.Identifier as const,
 		[LEAF_LITERAL]: literal,
@@ -191,12 +191,12 @@ export function buildImmediateIdentifier(text: string): LeafLiteral<T.ImmediateI
 	return leafLiteral(
 		TSKindId.ImmediateIdentifier as const,
 		text,
-		buildImmediateIdentifier$view
+		objectImmediateIdentifier$view
 	) as unknown as LeafLiteral<T.ImmediateIdentifier.Bound['$type']>;
 }
 
-function buildImmediateIdentifier$view(literal: Held, holder: object): T.ImmediateIdentifier.Bound {
-	const handle = literal[HANDLE];
+export function objectImmediateIdentifier$view(literal: Held, holder: Held): T.ImmediateIdentifier.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.ImmediateIdentifier as const,
 		[LEAF_LITERAL]: literal,
@@ -1355,13 +1355,13 @@ export function buildStringContentText(text: string): LeafLiteral<T.StringConten
 	if (text.length === 0) throw new Error(`string_content_text: text must be non-empty`);
 	if (!_leafRe_buildStringContentText.test(text))
 		throw new Error(`string_content_text: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.StringContentText as const, text, buildStringContentText$view) as unknown as LeafLiteral<
+	return leafLiteral(TSKindId.StringContentText as const, text, objectStringContentText$view) as unknown as LeafLiteral<
 		T.StringContentText.Bound['$type']
 	>;
 }
 
-function buildStringContentText$view(literal: Held, holder: object): T.StringContentText.Bound {
-	const handle = literal[HANDLE];
+export function objectStringContentText$view(literal: Held, holder: Held): T.StringContentText.Bound {
+	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.StringContentText as const,
 		[LEAF_LITERAL]: literal,

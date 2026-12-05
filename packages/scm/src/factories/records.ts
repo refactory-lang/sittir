@@ -43,6 +43,7 @@ import {
 	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
+import * as O from './objects.js';
 
 import {
 	_leafRe_buildIdentifier,
@@ -159,7 +160,9 @@ export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.Identifier as const, text) as unknown as LeafLiteral<T.Identifier.Bound['$type']>;
+	return leafLiteral(TSKindId.Identifier as const, text, O.objectIdentifier$view) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
 }
 
 function leafIdentifier(
@@ -195,9 +198,11 @@ export function buildImmediateIdentifier(text: string): LeafLiteral<T.ImmediateI
 	if (text.length === 0) throw new Error(`_immediate_identifier: text must be non-empty`);
 	if (!_leafRe_buildImmediateIdentifier.test(text))
 		throw new Error(`_immediate_identifier: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.ImmediateIdentifier as const, text) as unknown as LeafLiteral<
-		T.ImmediateIdentifier.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.ImmediateIdentifier as const,
+		text,
+		O.objectImmediateIdentifier$view
+	) as unknown as LeafLiteral<T.ImmediateIdentifier.Bound['$type']>;
 }
 
 function leafImmediateIdentifier(
@@ -1606,9 +1611,11 @@ export function buildStringContentText(text: string): LeafLiteral<T.StringConten
 	if (text.length === 0) throw new Error(`string_content_text: text must be non-empty`);
 	if (!_leafRe_buildStringContentText.test(text))
 		throw new Error(`string_content_text: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.StringContentText as const, text) as unknown as LeafLiteral<
-		T.StringContentText.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.StringContentText as const,
+		text,
+		O.objectStringContentText$view
+	) as unknown as LeafLiteral<T.StringContentText.Bound['$type']>;
 }
 
 function leafStringContentText(

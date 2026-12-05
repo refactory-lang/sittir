@@ -1827,7 +1827,7 @@ The `$text` of a built leaf, a literal (`leafLiteral`) and a placed leaf's view 
 
 ### `packages/common/src/leaf-literal.ts::viewOfLiteral`
 
-The object-storage read of a value a holder stores in a slot. A literal becomes its kind's view, made for `holder` from the literal's engine handle and text; a view made for `holder` is itself; a view made for another holder (a leaf read from one holder and given to another's builder) becomes a fresh view of its literal, so a side written at one site never reaches the other. A value that is no leaf, or a literal with no view maker (one an arena engine built), returns as it is. The accessor writes what it returns back into the holder, which keeps it.
+The object-storage read of a value a holder stores in a slot. A literal becomes its kind's view, made for `holder`: it reads and renders through the holder's engine handle and holds the literal's text, whichever engine of the language built the literal. A view made for `holder` is itself; a view made for another holder (a leaf read from one holder and given to another's builder) becomes a fresh view of its literal, so a side written at one site never reaches the other. A value that is no leaf, or a literal with no view maker (one an arena reads back from a side entry, `Arena::textNode`), returns as it is. The accessor writes what it returns back into the holder, which keeps it.
 
 ### `packages/common/src/leaf-literal.ts::heldLeafLiteral`
 
@@ -1843,11 +1843,11 @@ What an object-storage leaf view carries besides its kind's members: the literal
 
 ### `packages/common/src/leaf-literal.ts::LeafView`
 
-A kind's object-storage view maker, generated beside its leaf builder: the view of `literal` that `holder` reads. The view holds the literal and reads its engine handle and text from it, so its members are the kind's shared functions.
+A kind's object-storage view maker: the view of `literal` that `holder` reads. There is one per kind, `object<Type>$view` in the language's objects.ts, and the kind's leaf builders in both storages stamp it on the literal they return (records.ts imports it), so a literal any engine of the language built reads in an object node as that node's own. The view holds the literal and its holder's engine handle, and reads its text from the literal, so its members are the kind's shared functions.
 
 ### `packages/common/src/leaf-literal.ts::LEAF_VIEW`
 
-The symbol a leaf literal keeps its kind's object-storage view maker under (`LeafView`); an arena engine's literal has none.
+The symbol a leaf literal keeps its kind's object-storage view maker under (`LeafView`); a literal an arena reads back from a side entry (`Arena::textNode`) has none.
 
 ### `packages/common/src/leaf-literal.ts::LEAF_LITERAL`
 

@@ -12,14 +12,15 @@ const functionBody = (source: string, name: string): string => {
 describe('a node writes its member objects as literals, the receiver last', () => {
 	const source = emitFactories({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeMinimalNodeMap(kindEntries))});
 
-	it('a text leaf builder returns its literal, whose view holds its engine handle, its literal and its holder, and names shared members', () => {
+	it("a text leaf builder returns its literal stamped with its kind's view maker, whose view holds its holder's engine handle, its literal and its holder, and names shared members", () => {
 		const builder = functionBody(source, 'buildIdentifier');
 		expect(builder).toContain('return leafLiteral(');
-		expect(builder).toContain('buildIdentifier$view)');
+		expect(builder).toContain('objectIdentifier$view)');
 		expect(builder).not.toContain('$trivia');
-		const view = functionBody(source, 'buildIdentifier$view');
-		expect(view).toContain('function buildIdentifier$view(literal: Held, holder: object)');
-		expect(view).toContain('const handle = literal[HANDLE];');
+		const view = functionBody(source, 'objectIdentifier$view');
+		expect(view).toContain('function objectIdentifier$view(literal: Held, holder: Held)');
+		expect(source).toContain('export function objectIdentifier$view(');
+		expect(view).toContain('const handle = holder[HANDLE];');
 		expect(view).toContain('$text: objectText,');
 		expect(view).toContain('const node = {');
 		expect(view).toContain('[LEAF_LITERAL]: literal,');

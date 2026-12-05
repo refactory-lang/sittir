@@ -71,6 +71,7 @@ import {
 	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
+import * as O from './objects.js';
 
 import {
 	_leafRe_buildIdentifier,
@@ -15697,7 +15698,9 @@ export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.Identifier as const, text) as unknown as LeafLiteral<T.Identifier.Bound['$type']>;
+	return leafLiteral(TSKindId.Identifier as const, text, O.objectIdentifier$view) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
 }
 
 function leafIdentifier(
@@ -18560,9 +18563,11 @@ export function buildTokenRepetitionPatternText(
 	if (text.length === 0) throw new Error(`token_repetition_pattern_text: text must be non-empty`);
 	if (!_leafRe_buildTokenRepetitionPatternText.test(text))
 		throw new Error(`token_repetition_pattern_text: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.TokenRepetitionPatternText as const, text) as unknown as LeafLiteral<
-		T.TokenRepetitionPatternText.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.TokenRepetitionPatternText as const,
+		text,
+		O.objectTokenRepetitionPatternText$view
+	) as unknown as LeafLiteral<T.TokenRepetitionPatternText.Bound['$type']>;
 }
 
 function leafTokenRepetitionPatternText(
@@ -18598,7 +18603,9 @@ export function buildStringOpen(text: string): LeafLiteral<T.StringOpen.Bound['$
 	if (text.length === 0) throw new Error(`string_open: text must be non-empty`);
 	if (!_leafRe_buildStringOpen.test(text))
 		throw new Error(`string_open: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.StringOpen as const, text) as unknown as LeafLiteral<T.StringOpen.Bound['$type']>;
+	return leafLiteral(TSKindId.StringOpen as const, text, O.objectStringOpen$view) as unknown as LeafLiteral<
+		T.StringOpen.Bound['$type']
+	>;
 }
 
 function leafStringOpen(
@@ -19693,7 +19700,7 @@ export function buildCharLiteralEmpty(text: string): LeafLiteral<T.CharLiteralEm
 	if (text.length === 0) throw new Error(`char_literal_empty: text must be non-empty`);
 	if (!_leafRe_buildCharLiteralEmpty.test(text))
 		throw new Error(`char_literal_empty: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.CharLiteralEmpty as const, text) as unknown as LeafLiteral<
+	return leafLiteral(TSKindId.CharLiteralEmpty as const, text, O.objectCharLiteralEmpty$view) as unknown as LeafLiteral<
 		T.CharLiteralEmpty.Bound['$type']
 	>;
 }
@@ -24211,9 +24218,11 @@ export function buildLineCommentExtraSlashes(text: string): LeafLiteral<T.LineCo
 	if (text.length === 0) throw new Error(`line_comment_extra_slashes: text must be non-empty`);
 	if (!_leafRe_buildLineCommentExtraSlashes.test(text))
 		throw new Error(`line_comment_extra_slashes: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.LineCommentExtraSlashes as const, text) as unknown as LeafLiteral<
-		T.LineCommentExtraSlashes.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.LineCommentExtraSlashes as const,
+		text,
+		O.objectLineCommentExtraSlashes$view
+	) as unknown as LeafLiteral<T.LineCommentExtraSlashes.Bound['$type']>;
 }
 
 function leafLineCommentExtraSlashes(
@@ -24328,9 +24337,11 @@ export function buildLineCommentRegular(text: string): LeafLiteral<T.LineComment
 	if (typeof text !== 'string') throw new Error(`line_comment_regular: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildLineCommentRegular.test(text))
 		throw new Error(`line_comment_regular: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.LineCommentRegular as const, text) as unknown as LeafLiteral<
-		T.LineCommentRegular.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.LineCommentRegular as const,
+		text,
+		O.objectLineCommentRegular$view
+	) as unknown as LeafLiteral<T.LineCommentRegular.Bound['$type']>;
 }
 
 function leafLineCommentRegular(
@@ -24451,9 +24462,11 @@ export function buildBlockCommentRegular(text: string): LeafLiteral<T.BlockComme
 	if (typeof text !== 'string') throw new Error(`block_comment_regular: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildBlockCommentRegular.test(text))
 		throw new Error(`block_comment_regular: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.BlockCommentRegular as const, text) as unknown as LeafLiteral<
-		T.BlockCommentRegular.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.BlockCommentRegular as const,
+		text,
+		O.objectBlockCommentRegular$view
+	) as unknown as LeafLiteral<T.BlockCommentRegular.Bound['$type']>;
 }
 
 function leafBlockCommentRegular(
@@ -28322,7 +28335,9 @@ export function buildFloatLiteral(text: string | number): LeafLiteral<T.FloatLit
 	if (text.length === 0) throw new Error(`float_literal: text must be non-empty`);
 	if (!_leafRe_buildFloatLiteral.test(text))
 		throw new Error(`float_literal: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.FloatLiteral as const, text) as unknown as LeafLiteral<T.FloatLiteral.Bound['$type']>;
+	return leafLiteral(TSKindId.FloatLiteral as const, text, O.objectFloatLiteral$view) as unknown as LeafLiteral<
+		T.FloatLiteral.Bound['$type']
+	>;
 }
 
 function leafFloatLiteral(
@@ -28358,7 +28373,9 @@ export function buildStringContent(text: string): LeafLiteral<T.StringContent.Bo
 	if (text.length === 0) throw new Error(`string_content: text must be non-empty`);
 	if (!_leafRe_buildStringContent.test(text))
 		throw new Error(`string_content: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.StringContent as const, text) as unknown as LeafLiteral<T.StringContent.Bound['$type']>;
+	return leafLiteral(TSKindId.StringContent as const, text, O.objectStringContent$view) as unknown as LeafLiteral<
+		T.StringContent.Bound['$type']
+	>;
 }
 
 function leafStringContent(
@@ -28394,9 +28411,11 @@ export function buildRawStringLiteralContent(text: string): LeafLiteral<T.RawStr
 		throw new Error(`raw_string_literal_content: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildRawStringLiteralContent.test(text))
 		throw new Error(`raw_string_literal_content: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.RawStringLiteralContent as const, text) as unknown as LeafLiteral<
-		T.RawStringLiteralContent.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.RawStringLiteralContent as const,
+		text,
+		O.objectRawStringLiteralContent$view
+	) as unknown as LeafLiteral<T.RawStringLiteralContent.Bound['$type']>;
 }
 
 function leafRawStringLiteralContent(
@@ -28647,7 +28666,9 @@ export function buildDocComment(text: string): LeafLiteral<T.DocComment.Bound['$
 	if (typeof text !== 'string') throw new Error(`doc_comment: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildDocComment.test(text))
 		throw new Error(`doc_comment: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.DocComment as const, text) as unknown as LeafLiteral<T.DocComment.Bound['$type']>;
+	return leafLiteral(TSKindId.DocComment as const, text, O.objectDocComment$view) as unknown as LeafLiteral<
+		T.DocComment.Bound['$type']
+	>;
 }
 
 function leafDocComment(
@@ -28681,9 +28702,11 @@ export function buildBlockCommentContent(text: string): LeafLiteral<T.BlockComme
 		throw new Error(`_block_comment_content: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildBlockCommentContent.test(text))
 		throw new Error(`_block_comment_content: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.BlockCommentContent as const, text) as unknown as LeafLiteral<
-		T.BlockCommentContent.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.BlockCommentContent as const,
+		text,
+		O.objectBlockCommentContent$view
+	) as unknown as LeafLiteral<T.BlockCommentContent.Bound['$type']>;
 }
 
 function leafBlockCommentContent(
@@ -29396,7 +29419,9 @@ function withParametersElementsReceiverGroup(node: object, setter: string, args:
 export function buildErrorSentinel(text: string): LeafLiteral<T.ErrorSentinel.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`_error_sentinel: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`_error_sentinel: text must be non-empty`);
-	return leafLiteral(TSKindId.ErrorSentinel as const, text) as unknown as LeafLiteral<T.ErrorSentinel.Bound['$type']>;
+	return leafLiteral(TSKindId.ErrorSentinel as const, text, O.objectErrorSentinel$view) as unknown as LeafLiteral<
+		T.ErrorSentinel.Bound['$type']
+	>;
 }
 
 function leafErrorSentinel(
