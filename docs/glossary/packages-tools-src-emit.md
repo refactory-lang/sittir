@@ -662,7 +662,7 @@ A leaf builder's call takes no trivia, so a holder writes its leaves' trivia thr
 
 ### `packages/tools/src/emit/factory-source.ts::withLeafWrites`
 
-A holder's printed call with its leaves' trivia written (`leafWrites`), still one expression: `((node) => (node.name().$trivia.leading(…), node))(ir.functionItem({…}))`, which returns the holder. A holder with no such leaf prints as it did.
+A holder's printed call with its leaves' trivia written (`leafWrites`), still one expression: `((node) => (node.name().$trivia.leading(…), node))(ir.functionItem({…}))`, which returns the holder. The wrapped call keeps its kind but none of the call's arguments or facts, so no owner takes its list's arguments (`ownedListArgs`) and no loosening rebuilds the call from them (`loosenValue`): either would print the holder without the writes. A holder with no such leaf prints as it did.
 
 ### `packages/tools/src/emit/factory-source.ts::isTextLeaf`
 

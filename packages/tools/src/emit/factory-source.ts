@@ -156,7 +156,7 @@ function withLeafWrites(printed: Printed | string, kind: string, shape: FactoryS
 	if (!(printed instanceof Printed)) return printed;
 	const writes = leafWrites(kind, shape, args, ctx);
 	if (writes.length === 0) return printed;
-	return new Printed(printed.$type, `((node) => (${writes.join(', ')}, node))(${printed.source})`, printed.kind, printed.argsSource, printed.facts);
+	return new Printed(printed.$type, `((node) => (${writes.join(', ')}, node))(${printed.source})`, printed.kind);
 }
 
 function triviaSuffix(trivia: ReadTrivia | undefined, ctx: PrintContext): string {
