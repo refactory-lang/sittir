@@ -62,3 +62,9 @@ export const nullStructure: ArgumentValue = { $path: 'literal.null' };
 export const nullRead: V.Read<TypeScriptMap, 'argument'>['value'] = { $path: 'literal.null' };
 // @ts-expect-error a fixed word reads as its structure, never as a bare kind id
 export const nullKindId: V.Read<TypeScriptMap, 'argument'>['value'] = TSKindId.Null;
+
+export const metaStructure: V.PathInput<TypeScriptMap, 'expression.meta'> = { $path: 'expression.meta' };
+// @ts-expect-error a path whose structure has no members takes no primitive at the root
+export const metaNumber: V.PathInput<TypeScriptMap, 'expression.meta'> = 12345;
+// @ts-expect-error a path whose structure has no members takes no primitive at the root
+export const debuggerText: V.PathInput<TypeScriptMap, 'statement.debugger'> = 'debugger';

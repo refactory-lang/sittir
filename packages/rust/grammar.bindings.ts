@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "98660284ec9532b921cbabd3432a12ccd4c72e904ee3066c2f4047248184af34";
+export const hash = "cf043433e4e4d731f38ff8d6f8b34a9816733e01b7d0866247462d7a8fcc2048";
 
 export const renames = {
 	source_file: "file",

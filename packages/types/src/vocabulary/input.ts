@@ -31,7 +31,11 @@ type Inputs<R, G extends GrammarMap> = { readonly [M in keyof R]: Member<R, G, M
 
 type Members<R, G extends GrammarMap> = { readonly [M in keyof R as M extends '$path' ? never : M]: Member<R, G, M> };
 
-type Pathless<R, G extends GrammarMap> = R extends { readonly $path: infer P } ? Members<R, G> & { readonly $path?: P } : never;
+type Pathless<R, G extends GrammarMap> = R extends { readonly $path: infer P }
+	? [keyof Members<R, G>] extends [never]
+		? { readonly $path?: P }
+		: Members<R, G> & { readonly $path?: P }
+	: never;
 
 type Tailed<R, G extends GrammarMap, S> = [S] extends [never] ? never : R extends { readonly $path: unknown } ? Members<R, G> & { readonly $path: S } : never;
 
