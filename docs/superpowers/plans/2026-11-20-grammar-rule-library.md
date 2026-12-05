@@ -51,7 +51,7 @@ That alone does not keep master green. CI's "Regenerate every grammar" step runs
 
 **A slot-claimed choice that would lose an arm's fixed text is found at assemble and refused at emit** (brainstorm's call, 2026-11-22). Assemble stamps the kind, and emission halts on the stamp and reports it together with the other emit halts, so a compile that only reads the model still succeeds and `gen` can't get past it. A layer can't expect this refusal. A run that allows its code by name emits anyway, as the test that bootstraps an upstream grammar does, because no entry can floor it. An arm of several fixed tokens counts as fixed text even when the slot's value spells them, because nothing shows a read joins them into that one value: upstream Go's `channel_type` is refused, and Go's layer already names its three arms as variants. That refusal is the generator's fix. A kind it refuses stays refused until its layer is taken up, which landing C#, Go and Java now does for their kinds. The kinds known so far are C#'s `switch_statement`, `parameter_list` and `bracketed_parameter_list`. C#'s `yield_statement` is refused too unless the existing kind gate can write its `return`.
 
-**Built modifiers take the grammar's order** (the user, 2026-12-05: "A", and the order "should be enforced through a seq rule (if it isn't already)"). Flags are a set, so the order of a structure's `$flags` never changes a build. In a seq, each modifier is its own slot, written in the seq's order. Rust's `function_modifiers` is re-authored as a seq in rustc's order under `accepts-invalid-syntax`, and `functionModifiers` takes keyword slots, an API row. It rides this PR as Task 1c, with the builder-exclusions spec's "Order" as the rule. Java's field modifiers are the task's other half, written once the user has answered for a grammar whose compiler accepts any order.
+**Built modifiers take the grammar's order** (the user, 2026-12-05: "A", then "Seq for rust only"). Flags are a set, so the order of a structure's `$flags` never changes a build. In a seq, each modifier is its own slot, written in the seq's order. Rust's `function_modifiers` is re-authored as a seq in rustc's order under `accepts-invalid-syntax`, and `functionModifiers` takes keyword slots, an API row. Java keeps `repeat1(choice(…))`, since javac accepts any order. A build writes its items in the order the choice lists their kinds, which the build table stamps and the interpreter and the generated builder both read. That holds until the grammar layer can say a rule's members come at most once each, in any order, which the user named as missing; its spec is separate. It rides this PR as Task 1c, with the builder-exclusions spec's "Order" as the rule.
 
 ## Global Constraints
 
@@ -127,7 +127,7 @@ The seed report needs every grammar's node model and binding facts, so the gener
 
 ### Task 1c: Built modifiers take the grammar's order
 
-The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design's census at `e559e1920` found two flag lists whose built text follows the caller's `$flags` order: rust's `function_modifiers`, below, and java's field `modifiers`, this task's other half (the ruling "Built modifiers take the grammar's order", above the Global Constraints). Go, python and typescript have none, and C# has no build table yet.
+The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design's census at `e559e1920` found two flag lists whose built text follows the caller's `$flags` order: rust's `function_modifiers` (Steps 1–5) and java's field `modifiers` (Steps 6–11). Go, python and typescript have none, and C# has no build table yet.
 
 **Rust today.** `function_modifiers` is a list, `repeat1(choice(async, default, const, unsafe, extern_modifier))`. The flags `async`, `const`, `unsafe` and `default` preset into `functionModifiers.modifiers` in the order the interpreter's `$flags` loop meets them (`packages/common/src/portable/build.ts`), and the `extern` slot writes into the same list. Tree-sitter accepts every order; rustc accepts only `default const async unsafe extern`. The paths are `declaration.function`, `declaration.function.signature`, `declaration.member.method` and `declaration.member.method.signature`, each with its five visibility refinements (24), and `type.function` (`unsafe` and `extern`).
 
@@ -156,6 +156,30 @@ The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design
   - Step 1's probe again: `extern "C"` lands after `unsafe`.
   - Three-way verification (Global Constraints). No pass count falls, and a moved rust row is named with its cause. Rust's `portable-emit-unfit-slot` count doesn't change, since its function and method paths stop first at "builds parameters through more than one form". A message that changes on one of those rows is recorded, not a stop.
 - [ ] **Step 5: Commit** the re-author with its witnesses and generated outputs, by pathspec, as its own commit, and send brainstorm the API row.
+
+**Java today.** `modifiers` is `repeat1(choice(_annotation, public, protected, private, abstract, static, final, strictfp, default, synchronized, native, transient, volatile, sealed, non-sealed))`, and javac accepts any order, so the rule stays. On `declaration.member.field` and its `.private`, `.protected` and `.public` refinements, the arm's access keyword is a preset at `modifiers.elements`, and the flags `static` and `readonly` (`final`) preset into the same list. The interpreter appends them in `$flags` order, so `['readonly', 'static']` builds `private final static int x;` (engine-api probed both storages). The generated build leaves the four paths out: "flag static's preset is not one keyword".
+
+**Files:** `packages/types/src/portable-build.ts` (`PortablePreset`, with its glossary entry); `packages/codegen/src/emitters/overlays/portable/build.ts` (`armsOf`); `packages/common/src/portable/build.ts` (`preset`); `packages/codegen/src/emitters/overlays/portable/emit/build.ts` (`formBuilt`); `packages/common/tests/portable-build-table.test.ts`; `packages/tools/src/__tests__/portable-generated-build.test.ts`.
+
+- [ ] **Step 6: Probe, before any code.** If a java field path routes an annotation into `modifiers.elements`, record where it lands today against the access keyword and the flags, in both storages.
+- [ ] **Step 7: Red cases.**
+  - In `portable-generated-build.test.ts`, with `bothBuilds`: `declaration.member.field.private` with type `int` and one declarator `x`, and `$flags` `['readonly', 'static']`, then `['static', 'readonly']`. Each builds `private static final int x;` in both builds.
+  - In `portable-build-table.test.ts`, over a hand-built table: a list whose items carry their places builds them in place order, whatever the `$flags` order.
+  - **Expected:** red. The interpreter writes `private final static int x;` for the first, and the generated root has no function for the path.
+- [ ] **Step 8: The stamp.**
+  - In the build table, a preset whose last step lands in a list whose rule repeats a choice carries its place. The place is the index, among the choice's members as the rule lists them, of the member its kind resolves to. A member that is a hidden rule or an alias holds its place for every kind it resolves to.
+  - A preset outside such a list carries none. After rust's re-author, java's `modifiers` is the one stamped list. Another list that gains places is a stop.
+  - `armsOf` reads the order from a model fact of the list's rule, stamped where the rule is resolved (standard 3). If none is reachable without reading the rule again by name, stop for design.
+  - `PortablePreset`'s new field gets its glossary entry, through `mcp__infigraph__doc_entry`.
+- [ ] **Step 9: Both builders read the stamp.**
+  - **The interpreter:** `preset` puts a stamped item into its list after every item whose place is lower or equal. An unstamped item keeps today's order.
+  - **The generated builder:** `formBuilt` gathers the arm's presets and the flags' presets that land in one list into one call of the list's holder builder. The items go in stamped order, the arm's unconditionally and each flag's behind its flag test, wrapped through the holders' builders as a preset is today. Its refusal "flag … preset is not one keyword" stays for every other shape.
+  - Step 7's cases pass.
+- [ ] **Step 10: Regen and gates.**
+  - **Expected generated diff:** java's build table gains the places on its `modifiers.elements` presets. Java's generated `build.ts` gains the four field paths' functions, and its `grammar-diagnostics.json` loses their four `portable-emit-unfit-slot` rows. No other grammar's table moves apart from Step 4's rust diff.
+  - Step 6's probe again: an annotation lands first, as java's choice lists `_annotation` first.
+  - Three-way verification (Global Constraints). No pass count falls. Java's portable round trip may rise; a moved row is named with its cause.
+- [ ] **Step 11: Commit** the stamp and both readers, with their tests and generated outputs, by pathspec, as one commit.
 
 ### Task 2: Kind renames reach the parser
 
