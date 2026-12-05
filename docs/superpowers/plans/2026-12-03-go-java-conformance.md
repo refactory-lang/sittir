@@ -407,7 +407,7 @@ The user ruled that the members exactly the same languages hold form one contrac
 
 | # | path (rule) | source | today → after | edit |
 |---|---|---|---|---|
-| J1 | `attribute` (r1; the renames plan's Y7) | `@A(x = 1)` | `name`, `arguments` → `path`, `arguments` | `(annotation name: (_) @path)`, `(marker_annotation name: (_) @path)` |
+| J1 | `attribute` (r1; the renames plan's Y7) | `@A(x = 1)` | `name`, `arguments` → `path`, `arguments` | `(annotation name: (_) @path)`, `(marker_annotation name: (_) @path)`. **Reopened with C7** (2026-12-05): the user's shared attribute shape decides the member names (`annotations` → `attributes`, `element_value_pair` read as `argument.keyword`; the note `docs/superpowers/notes/2026-12-05-shared-attribute-shape.md`) |
 | J2 | `clause.bounds` (the spec's §3.2 rule) | `<T extends A & B>` | `bounds: [clause.bounds{types}]` → `bounds: [A, B]` (javac `TypeParameter.bounds`) | line 68 goes; line 42 becomes `(type_parameter bounds: (type_bound type: (_) @bounds))` |
 | J3 | `clause.extends` (r2) | `class A extends B` | `extends: [clause.extends{type}]` → `extends: [B]`, as a8b30a2 placed `implements` | line 62 goes; line 10 becomes `(class_declaration superclass: (superclass type: (_) @extends))` |
 | J4 | `clause.extends.type` (r2) | `interface I extends A, B` | `typeList`; `types` unread → `extends: [A, B]` on the interface | line 63 goes; `(interface_declaration extends_interfaces: (extends_interfaces type_list: (type_list type: (_) @extends)))` |
