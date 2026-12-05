@@ -1,9 +1,9 @@
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { continuationTriviaKinds, depthTriviaKinds, emptyForms, layoutTriviaKinds, triviaKinds, whitespaceTriviaKinds } from '../compiler/model/trivia.ts';
-import type { AuthoredCompound } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { AbstractAssembledCompound, AssembledAlias, AssembledList, AssembledNonterminal, isNodeRef, spelledReadOf, storageKindOfRef, storesNodes } from '../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledList, AssembledNonterminal, isAuthoredCompound, isNodeRef, spelledReadOf, storageKindOfRef, storageNodeOf, storesNodes } from '../compiler/model/node-map.ts';
 import { envelopeListOf, envelopesOverList } from './node-projection.ts';
 import type { AssembledNode } from '../compiler/model/node-map.ts';
 import { storedTextKinds } from './built-from-text.ts';
@@ -39,12 +39,12 @@ import { recordPlacesOf, recordVerbatimPlaceOf } from './record-construction.ts'
 import type { RecordPlace } from './record-layout.ts';
 
 export function listKindIds(nodeMap: NodeMap): number[] {
-	return [...nodeMap.nodes.values()].flatMap((node) => (node instanceof AssembledList && node.kindId !== undefined ? [node.kindId] : [])).sort((a, b) => a - b);
+	return [...nodeMap.nodes.values()].flatMap((node) => (storageNodeOf(node) instanceof AssembledList && node.kindId !== undefined ? [node.kindId] : [])).sort((a, b) => a - b);
 }
 
 function unitKindIdsWhere(nodeMap: NodeMap, keep: (node: AssembledNode) => boolean): number[] {
 	return [...nodeMap.nodes.values()]
-		.flatMap((node) => (node.unit && node.kindId !== undefined && keep(node) ? [node.kindId] : []))
+		.flatMap((node) => (storageNodeOf(node).unit && node.kindId !== undefined && keep(node) ? [node.kindId] : []))
 		.sort((a, b) => a - b);
 }
 
@@ -77,21 +77,22 @@ export function rootKindIds(nodeMap: NodeMap): number[] {
 	return [...nodeMap.nodes.values()].flatMap((node) => (node.grammarRoot === true && node.kindId !== undefined ? [node.kindId] : [])).sort((a, b) => a - b);
 }
 
-function seatedCompounds(nodeMap: NodeMap): AbstractAssembledCompound[] {
-	return [...nodeMap.nodes.values()].flatMap((node) => (node instanceof AbstractAssembledCompound && node.seated && node.kindId !== undefined ? [node] : []));
+function seatedCompounds(nodeMap: NodeMap): (AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>)[] {
+	return [...nodeMap.nodes.values()].flatMap((node) => (storageNodeOf(node) instanceof AbstractAssembledCompound && node.seated && node.kindId !== undefined ? [node as AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>] : []));
 }
 
 export function elementWrapperKindIds(nodeMap: NodeMap): number[] {
-	const wrappers = [...nodeMap.nodes.values()].flatMap((list) =>
-		list instanceof AssembledList && list.kindId !== undefined
-			? list.slots.filter(isMultiple).flatMap((slot) =>
+	const wrappers = [...nodeMap.nodes.values()].flatMap((list) => {
+		const listStorage = storageNodeOf(list);
+		return listStorage instanceof AssembledList && list.kindId !== undefined
+			? listStorage.slots.filter(isMultiple).flatMap((slot) =>
 					slot.values.flatMap((value) => {
 						const element = isNodeRef(value) ? nodeMap.nodes.get(storageKindOfRef(value.node)) : undefined;
-						return element instanceof AbstractAssembledCompound && element.seated && element.kindId !== undefined ? [element.kindId] : [];
+						return element !== undefined && storageNodeOf(element) instanceof AbstractAssembledCompound && element.seated && element.kindId !== undefined ? [element.kindId] : [];
 					})
 				)
-			: []
-	);
+			: [];
+	});
 	return [...new Set(wrappers)].sort((a, b) => a - b);
 }
 
@@ -147,7 +148,7 @@ function typeStampLines(node: { readonly kind: string }, kindEntries: readonly K
 export namespace wrap {
 	export function branch(
 		output: string[],
-		node: AuthoredCompound,
+		node: AuthoredCompound | AssembledAlias<AuthoredCompound>,
 		kindEntries: readonly KindEnumEntry[],
 		nodeMap: NodeMap
 	): void {
@@ -157,7 +158,7 @@ export namespace wrap {
 
 	export function separatedList(
 		output: string[],
-		node: AssembledList,
+		node: AssembledList | AssembledAlias<AssembledList>,
 		kindEntries: readonly KindEnumEntry[],
 		nodeMap: NodeMap
 	): void {
@@ -167,13 +168,13 @@ export namespace wrap {
 
 	export function view(
 		output: string[],
-		node: AuthoredCompound | AssembledList,
+		node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>,
 		kindEntries: readonly KindEnumEntry[],
 		nodeMap: NodeMap,
 		shared: HandleShared
 	): boolean {
 		if (!node.rawFactoryName) return false;
-		if (node instanceof AssembledAlias) {
+		if (node.modelType === 'supertypeEnvelope') {
 			const list = envelopeListOf(node, nodeMap);
 			if (list === undefined) return viewPlaces(output, node, kindEntries, nodeMap, shared);
 			output.push(emitEnvelopeOverListHandle(node, list, kindEntries));
@@ -185,7 +186,7 @@ export namespace wrap {
 
 function viewPlaces(
 	output: string[],
-	node: AuthoredCompound | AssembledList,
+	node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>,
 	kindEntries: readonly KindEnumEntry[],
 	nodeMap: NodeMap,
 	shared: HandleShared
@@ -290,7 +291,7 @@ function fieldAccessorSlots(
 function listAccessorSlots(node: AssembledList, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): AccessorSlot[] {
 	if (node.slots.length > 1) return fieldAccessorSlots(node.slots, kindEntries, nodeMap);
 	const content = buildSeparatedListContentSlot(node);
-	const canonical = canonicalSeparatedListField(node);
+	const canonical = canonicalSeparatedListField(storageNodeOf(node));
 	return [
 		{
 			slot: { name: canonical.name, propertyName: canonical.propertyName, storageKey: canonical.storageKey, arity: 'many' },
@@ -299,11 +300,12 @@ function listAccessorSlots(node: AssembledList, kindEntries: readonly KindEnumEn
 	];
 }
 
-function rawAccessorSlotsOf(node: AuthoredCompound | AssembledList, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): AccessorSlot[] {
-	return node instanceof AssembledList ? listAccessorSlots(node, kindEntries, nodeMap) : fieldAccessorSlots(node.slots, kindEntries, nodeMap);
+function rawAccessorSlotsOf(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): AccessorSlot[] {
+	const nodeStorage = storageNodeOf(node);
+	return nodeStorage instanceof AssembledList ? listAccessorSlots(nodeStorage, kindEntries, nodeMap) : fieldAccessorSlots(nodeStorage.slots, kindEntries, nodeMap);
 }
 
-function hoistOf(holder: AuthoredCompound | AssembledList, accessor: AccessorSlot, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): Hoist | undefined {
+function hoistOf(holder: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, accessor: AccessorSlot, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): Hoist | undefined {
 	const chain = wrapperChainFor(nodeMap, holder.kind, accessor.slot.name);
 	if (chain === undefined) return undefined;
 	const readers = chain.storage.map((kind, hop): HoistReader => {
@@ -316,25 +318,26 @@ function hoistOf(holder: AuthoredCompound | AssembledList, accessor: AccessorSlo
 	return { readers, list: chainReadsAsList(nodeMap, chain, accessor.config.source), itemsAt: chainItemsAt(nodeMap, chain), itemsHop: chainItemsAt(nodeMap, chain) === undefined ? undefined : chainItemsHop(nodeMap, chain, chainItemsAt(nodeMap, chain)!) };
 }
 
-function accessorSlotsOf(node: AuthoredCompound | AssembledList, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): AccessorSlot[] {
+function accessorSlotsOf(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): AccessorSlot[] {
 	return rawAccessorSlotsOf(node, kindEntries, nodeMap).map((accessor) => {
 		const hoist = hoistOf(node, accessor, kindEntries, nodeMap);
 		return hoist === undefined ? accessor : { ...accessor, hoist };
 	});
 }
 
-function settersOf(node: AuthoredCompound | AssembledList, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], plan: SeatPlan): SetterEntry[] {
-	const own = node instanceof AssembledList ? [...inlineSetters(node, nodeMap, kindEntries), ...listOptionSetters(node, nodeMap, kindEntries)] : inlineSetters(node, nodeMap, kindEntries);
+function settersOf(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], plan: SeatPlan): SetterEntry[] {
+	const nodeStorage = storageNodeOf(node);
+	const own = nodeStorage instanceof AssembledList ? [...inlineSetters(node, nodeMap, kindEntries), ...listOptionSetters(node as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries)] : inlineSetters(node, nodeMap, kindEntries);
 	return delimitedSetters(node, seatedSetters(withHoists(own, node, nodeMap, kindEntries, 'RAW.'), plan));
 }
 
-function delimitedSetters(node: AuthoredCompound | AssembledList, setters: SetterEntry[]): SetterEntry[] {
+function delimitedSetters(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, setters: SetterEntry[]): SetterEntry[] {
 	const spec = node.rawFactoryName === undefined ? undefined : `RAW.${delimitedSpecName(node.rawFactoryName)}`;
-	const check = spec === undefined ? undefined : delimitedCheck(node, node.slots, spec, 'edited', (f) => `edited.${f.propertyName}()`);
+	const check = spec === undefined ? undefined : delimitedCheck(node, storageNodeOf(node).slots, spec, 'edited', (f) => `edited.${f.propertyName}()`);
 	return check === undefined ? setters : setters.map((setter) => ({ ...setter, body: `{ const edited = ${setter.body}; ${check}; return edited; }` }));
 }
 
-function wrapHeld(node: AuthoredCompound | AssembledList): HeldLocal[] {
+function wrapHeld(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>): HeldLocal[] {
 	return [
 		{ local: 'data', type: `T.${node.typeName}`, key: 'INPUT' },
 		{ local: 'tree', type: 'TreeHandle', key: 'READ_TREE' }
@@ -348,15 +351,15 @@ const SLOT_HYDRATORS: readonly (readonly [name: string, source: readonly string[
 	['hydrateSlots', ['function hydrateSlots<T>(node: object, key: string, tree: TreeHandle): readonly ParsedOfData<T>[] {', '  return hydrateSlotsWith(node, key, tree, _wrap) as readonly ParsedOfData<T>[];', '}']]
 ];
 
-function accessorNamesOf(node: AuthoredCompound | AssembledList, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): string[] {
+function accessorNamesOf(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): string[] {
 	return rawAccessorSlotsOf(node, kindEntries, nodeMap).map(({ slot }) => slot.propertyName);
 }
 
-function nativeReaderName(storage: 'object' | 'record', node: AuthoredCompound | AssembledList, accessor: AccessorSlot): string {
+function nativeReaderName(storage: 'object' | 'record', node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, accessor: AccessorSlot): string {
 	return `${storage === 'object' ? 'wrap' : 'view'}${node.typeName}$${accessor.slot.propertyName}$native`;
 }
 
-function objectNativeReaders(node: AuthoredCompound | AssembledList, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): string[] {
+function objectNativeReaders(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): string[] {
 	return accessorSlotsOf(node, kindEntries, nodeMap)
 		.filter(({ hoist }) => hoist !== undefined)
 		.map((accessor) =>
@@ -369,9 +372,9 @@ function objectNativeReaders(node: AuthoredCompound | AssembledList, kindEntries
 		);
 }
 
-function emitSeparatedListWrap(node: AssembledList, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): string | undefined {
+function emitSeparatedListWrap(node: AssembledList | AssembledAlias<AssembledList>, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): string | undefined {
 	if (!node.rawFactoryName) return undefined;
-	const canonical = canonicalSeparatedListField(node);
+	const canonical = canonicalSeparatedListField(storageNodeOf(node));
 	const parsedType = declaredParsedType(node, kindEntries);
 	const plan = seatPlanOf(node, nodeMap, kindEntries, 'RAW.');
 	const kindMembers = `O.${objectMembersOf(node.typeName)}`;
@@ -404,7 +407,7 @@ function emitSeparatedListWrap(node: AssembledList, kindEntries: readonly KindEn
 	].join('\n');
 }
 
-function emitFieldCarryingWrap(node: AuthoredCompound, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): string {
+function emitFieldCarryingWrap(node: AuthoredCompound | AssembledAlias<AuthoredCompound>, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): string {
 	const parsedType = declaredParsedType(node, kindEntries);
 	const plan = seatPlanOf(node, nodeMap, kindEntries, 'RAW.');
 	const owner = plan.viewPlan?.owner;
@@ -505,8 +508,8 @@ function listWrapperOf(view: ListViewPlan, prefix: string): string {
 	return view.wrapper === undefined ? 'undefined' : `${prefix}$wrapper`;
 }
 
-function selfListParts(node: AssembledList, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap, places: RecordPlaces, prefix: string): HandleListParts {
-	const self = canonicalSeparatedListField(node);
+function selfListParts(node: AssembledList | AssembledAlias<AssembledList>, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap, places: RecordPlaces, prefix: string): HandleListParts {
+	const self = canonicalSeparatedListField(storageNodeOf(node));
 	const view = listSelfViewPlan(node, nodeMap, kindEntries);
 	return listSurface(
 		view,
@@ -542,13 +545,13 @@ function ownerListParts(view: ListViewPlan, owner: NonNullable<ListViewPlan['own
 	);
 }
 
-function handleListParts(node: AuthoredCompound | AssembledList, plan: SeatPlan, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap, places: RecordPlaces, prefix: string): HandleListParts {
-	if (node instanceof AssembledList) return selfListParts(node, kindEntries, nodeMap, places, prefix);
+function handleListParts(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, plan: SeatPlan, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap, places: RecordPlaces, prefix: string): HandleListParts {
+	if (storageNodeOf(node) instanceof AssembledList) return selfListParts(node as AssembledList | AssembledAlias<AssembledList>, kindEntries, nodeMap, places, prefix);
 	const owner = plan.viewPlan?.owner;
 	return plan.viewPlan === undefined || owner === undefined ? NO_LIST : ownerListParts(plan.viewPlan, owner, places, prefix);
 }
 
-function emitRecordHandle(node: AuthoredCompound | AssembledList, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap, places: RecordPlaces, shared: HandleShared): string {
+function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap, places: RecordPlaces, shared: HandleShared): string {
 	const parsedType = declaredParsedType(node, kindEntries);
 	const plan = seatPlanOf(node, nodeMap, kindEntries, 'RAW.');
 	const prefix = `view${node.typeName}`;
@@ -637,7 +640,8 @@ function admittedSlot(kind: string, slot: string, value: string): string {
 	return `admitSlot(handle, ${JSON.stringify(kind)}, ${JSON.stringify(slot)}, ${value})`;
 }
 
-function inlineSetters(node: AuthoredCompound | AssembledList, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): SetterEntry[] {
+function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): SetterEntry[] {
+	const nodeStorage = storageNodeOf(node);
 	const wrapFn = `wrap${node.typeName}`;
 	const restSlots = new Set(
 		(builtTypeSurfaceOf(nodeMap.nodes.get(node.kind)!, nodeMap, kindEntries)?.setters ?? [])
@@ -646,11 +650,11 @@ function inlineSetters(node: AuthoredCompound | AssembledList, nodeMap: NodeMap,
 	);
 	const formDefined = formDefinedProperties(nodeMap, node.kind);
 	const branch = coOptionalBranchOfNode(node);
-	return node.slots.filter((f) => !formDefined.has(f.propertyName)).map((f) => {
+	return nodeStorage.slots.filter((f) => !formDefined.has(f.propertyName)).map((f) => {
 		const method = f.propertyName;
 		const envelopeType = splicedEnvelopeType(f, nodeMap);
 		const admitted = envelopeType === undefined ? '' : ` | ${envelopeType}`;
-		const crossed = node instanceof AssembledList ? [] : armCrossingClears(node, node.slots, f);
+		const crossed = isAuthoredCompound(node) ? armCrossingClears(node, nodeStorage.slots, f) : [];
 		const clearedKeys = crossed.map((other) => `${other.storageKey}: undefined, `).join('');
 		if (isMultiple(f) && restSlots.has(method)) {
 			const storageList = `NonNullable<T.${node.typeName}['${f.storageKey}']>`;
@@ -666,7 +670,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList, nodeMap: NodeMap,
 		const setterValueType = `NonNullable<T.${node.typeName}['${f.storageKey}']>${admitted}${hasBlankArm(f) ? ' | null' : ''}`;
 		const joinsBranch = branch?.needed.includes(method) === true;
 		const branchDefaults = joinsBranch
-			? node.slots
+			? nodeStorage.slots
 					.filter((option) => branch!.options.includes(option.propertyName) && option.optionDefaultArm !== undefined)
 					.map((option) => `, ${option.storageKey}: data.${option.storageKey} ?? ${JSON.stringify(option.optionDefaultArm)}`)
 					.join('')
@@ -688,7 +692,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList, nodeMap: NodeMap,
 	});
 }
 
-function listOptionSetters(node: AssembledList, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): SetterEntry[] {
+function listOptionSetters(node: AssembledList | AssembledAlias<AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): SetterEntry[] {
 	const surface = separatedListSurface(node, nodeMap, kindEntries);
 	return listOptionKeys(surface).map((key) => ({
 		name: key,
@@ -729,19 +733,19 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		this.#rootKind = rootKind;
 	}
 
-	emitBranch(node: AuthoredCompound): void {
+	emitBranch(node: AuthoredCompound | AssembledAlias<AuthoredCompound>): void {
 		wrap.branch(this.#output, node, this.#kindEntries, this.#nodeMap);
 		this.#emittedStructuralKinds.add(node.kind);
 		this.#emitView(node);
 	}
 
-	emitSeparatedList(node: AssembledList): void {
+	emitSeparatedList(node: AssembledList | AssembledAlias<AssembledList>): void {
 		wrap.separatedList(this.#output, node, this.#kindEntries, this.#nodeMap);
 		this.#emittedStructuralKinds.add(node.kind);
 		this.#emitView(node);
 	}
 
-	#emitView(node: AuthoredCompound | AssembledList): void {
+	#emitView(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>): void {
 		if (wrap.view(this.#views, node, this.#kindEntries, this.#nodeMap, this.#shared)) this.#viewKinds.add(node.kind);
 	}
 
@@ -766,11 +770,27 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		}
 		if (emission !== 'emit') return;
 		switch (node.modelType) {
+			case 'alias':
+				switch (node.storageNode.modelType) {
+					case 'list':
+						this.emitSeparatedList(node as AssembledAlias<AssembledList>);
+						break;
+					case 'envelope':
+					case 'branch':
+					case 'lexedPattern':
+					case 'polymorph':
+					case 'supertypeEnvelope':
+						this.emitBranch(node as AssembledAlias<AuthoredCompound>);
+						break;
+					default:
+						break;
+				}
+				break;
 			case 'envelope':
 			case 'branch':
 			case 'lexedPattern':
 			case 'polymorph':
-			case 'alias':
+			case 'supertypeEnvelope':
 				this.emitBranch(node);
 				break;
 			case 'list':
@@ -792,7 +812,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 				);
 				continue;
 			}
-			if (node instanceof AssembledAlias && (entry.parseId ?? entry.id) !== node.aliasTypeId) {
+			if (node.modelType === 'supertypeEnvelope' && (entry.parseId ?? entry.id) !== node.aliasTypeId) {
 				throw new Error(
 					`emitWrap: alias envelope '${kind}' has no catalog entry for its type id ${node.aliasTypeId} — the reader stamps that id and nothing could dispatch it`
 				);
@@ -800,7 +820,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			const memberName = entry.member;
 			const row = `  [TSKindId.${memberName}]: (d, t) => wrap${node.typeName}(d as unknown as T.${node.typeName}, t),`;
 			const view = this.#viewKinds.has(kind) ? `  [TSKindId.${memberName}]: view${node.typeName},` : undefined;
-			const exact = node instanceof AssembledAlias || entry.kind === kind;
+			const exact = node.modelType === 'supertypeEnvelope' || entry.kind === kind;
 			const native = this.#nativeRow(node, memberName);
 			const existing = rows.get(memberName);
 			if (existing === undefined || (exact && !existing.exact)) rows.set(memberName, { row, view, native, exact });
@@ -825,7 +845,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		return { wraps: table, views, natives };
 	}
 
-	#nativeRow(node: AuthoredCompound | AssembledList, member: string): string | undefined {
+	#nativeRow(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, member: string): string | undefined {
 		const hoisted = accessorSlotsOf(node, this.#kindEntries, this.#nodeMap).filter(({ hoist }) => hoist !== undefined);
 		if (hoisted.length === 0) return undefined;
 		const entries = hoisted.map((accessor) => {

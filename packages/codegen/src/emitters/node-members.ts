@@ -1,7 +1,7 @@
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
 import { emptyForms } from '../compiler/model/trivia.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { isRequired, type AssembledNonterminal } from '../compiler/model/node-map.ts';
+import { isRequired, type AssembledAlias, type AssembledList, type AssembledNonterminal, type AuthoredCompound } from '../compiler/model/node-map.ts';
 import { chainWrapExpr, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
 import { kindDiscriminantExpr, type KindEnumEntry } from './kind-discriminant.ts';
 import { spelledReadExpr } from './shared.ts';
@@ -85,9 +85,10 @@ function hoistedArgsWrap(chain: WrapperChain, nodeMap: NodeMap, kindEntries: rea
 	return rest ? `(args: readonly never[]) => [(${arrow})(args)]` : `(args: readonly never[]) => args.map((v) => wrapHoisted(v, ${arrow}, ${kindDiscriminantExpr(chain.storage[from]!, nodeMap, kindEntries)}))`;
 }
 
-export function withHoists(setters: readonly SetterEntry[], node: { readonly kind: string; readonly slots: readonly AssembledNonterminal[] }, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], factoryScope = ''): SetterEntry[] {
+export function withHoists(setters: readonly SetterEntry[], node: { readonly kind: string; readonly slots: readonly AssembledNonterminal[] } | AssembledAlias<AuthoredCompound | AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], factoryScope = ''): SetterEntry[] {
+	const slots = 'slots' in node ? node.slots : node.storageNode.slots;
 	return setters.map((entry) => {
-		const slot = node.slots.find((candidate) => candidate.propertyName === entry.name);
+		const slot = slots.find((candidate) => candidate.propertyName === entry.name);
 		const chain = slot === undefined ? undefined : wrapperChainFor(nodeMap, node.kind, slot.name);
 		return slot === undefined || chain === undefined ? entry : { ...entry, hoist: { storage: slot.storageKey, slot: chain.slots[0]!.propertyName, optional: !isRequired(slot), wrap: hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot), ...(chain.storage.length > 1 && wrapperChainFor(nodeMap, chain.storage[0]!, chain.slots[0]!.name) === undefined ? { inner: hoistedArgsWrap(chain, nodeMap, kindEntries, factoryScope, slot, 1) } : {}), kind: kindDiscriminantExpr(chain.storage[0]!, nodeMap, kindEntries) } };
 	});

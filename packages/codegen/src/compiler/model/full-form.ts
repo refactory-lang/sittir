@@ -20,8 +20,7 @@ import {
 	type FullForm,
 	type FullFormAffix,
 	type KindEdgeClasses,
-	type SeamEdgeClass
-} from './node-map.ts';
+	type SeamEdgeClass, storageNodeOf } from './node-map.ts';
 
 function affixOf(member: RenderRule, forms: FullForms): FullFormAffix | undefined {
 	if (member.multiplicity !== undefined) return undefined;
@@ -155,23 +154,22 @@ class FullForms {
 
 	fixedText(kind: string): string | undefined {
 		const node = this.nodes.get(kind);
-		return node !== undefined && isFixedTextLeaf(node) ? node.text : undefined;
+		const nodeStorage = storageNodeOf(node);
+		return nodeStorage !== undefined && isFixedTextLeaf(nodeStorage) ? nodeStorage.text : undefined;
 	}
 
 	isPattern(kind: string): boolean {
-		return this.nodes.get(kind) instanceof AssembledPattern;
+		return storageNodeOf(this.nodes.get(kind)) instanceof AssembledPattern;
 	}
 
 	textPattern(kind: string): string | undefined {
-		const node = this.nodes.get(kind);
-		return node instanceof AssembledPattern ? node.textPattern : undefined;
+		const nodeStorage = storageNodeOf(this.nodes.get(kind));
+		return nodeStorage instanceof AssembledPattern ? nodeStorage.textPattern : undefined;
 	}
 
 	isText(kind: string): boolean {
-		const node = this.nodes.get(kind);
-		return (
-			node instanceof AssembledPattern || (node instanceof AbstractAssembledCompound && this.of(node) !== undefined)
-		);
+		const nodeStorage = storageNodeOf(this.nodes.get(kind));
+		return nodeStorage instanceof AssembledPattern || (nodeStorage instanceof AbstractAssembledCompound && this.of(nodeStorage) !== undefined);
 	}
 
 	of(node: AbstractAssembledCompound): FullForm | undefined {
@@ -186,6 +184,7 @@ class FullForms {
 export function stampFullForms(nodes: ReadonlyMap<string, AssembledNode>, wordMatcher: RegExp | undefined): void {
 	const forms = new FullForms(nodes, wordMatcher);
 	for (const node of nodes.values()) {
+		if (node.modelType === 'alias') continue;
 		if (node instanceof AbstractAssembledCompound) node.fullForm = forms.of(node);
 	}
 }

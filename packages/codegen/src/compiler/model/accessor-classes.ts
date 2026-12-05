@@ -2,7 +2,7 @@ import { isTextEnum, resolveFieldStorageInfo } from '../../emitters/shared.ts';
 import type { LeadEffect } from '../../dsl/verbs/effects.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import type { NodeMap } from '../types.ts';
-import { AbstractAssembledCompound, AssembledList, isMultiple, valueParseKindsOf, type AssembledNonterminal } from './node-map.ts';
+import { storageNodeOf, AbstractAssembledCompound, AssembledList, isMultiple, valueParseKindsOf, type AssembledNonterminal } from './node-map.ts';
 
 export type AccessorValueClass = 'boolean' | 'flags' | 'choice' | 'single' | 'list';
 
@@ -24,11 +24,12 @@ type LedLists = ReadonlyMap<string, string>;
 
 function listItemsOf(kind: string, nodeMap: NodeMap, led: LedLists, seen: ReadonlySet<string> = new Set()): readonly string[] | undefined {
 	const node = nodeMap.nodes.get(kind);
-	if (!(node instanceof AbstractAssembledCompound) || seen.has(kind)) return undefined;
+	const nodeStorage = storageNodeOf(node);
+	if (!(nodeStorage instanceof AbstractAssembledCompound) || seen.has(kind)) return undefined;
 	const leadList = led.get(kind);
 	if (leadList !== undefined) return listItemsOf(leadList, nodeMap, led, new Set([...seen, kind]));
-	if (node instanceof AssembledList) return node.slots.filter(isMultiple).flatMap(valueParseKindsOf);
-	const [slot, ...rest] = node.slots;
+	if (nodeStorage instanceof AssembledList) return nodeStorage.slots.filter(isMultiple).flatMap(valueParseKindsOf);
+	const [slot, ...rest] = nodeStorage.slots;
 	if (slot === undefined || rest.length > 0) return undefined;
 	if (isMultiple(slot)) return valueParseKindsOf(slot);
 	const within = new Set([...seen, kind]);
@@ -60,8 +61,9 @@ export function accessorClassClashes(nodeMap: NodeMap, leads: readonly LeadEffec
 	const byName = new Map<string, Map<AccessorValueClass, string[]>>();
 	const singlesByName = new Map<string, AssembledNonterminal[]>();
 	for (const node of nodeMap.nodes.values()) {
-		if (!(node instanceof AbstractAssembledCompound) || !node.userFacing) continue;
-		for (const slot of node.slots) {
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AbstractAssembledCompound) || !node.userFacing) continue;
+		for (const slot of nodeStorage.slots) {
 			const classes = byName.get(slot.propertyName) ?? byName.set(slot.propertyName, new Map()).get(slot.propertyName)!;
 			const valueClass = accessorValueClassOf(slot, nodeMap);
 			(classes.get(valueClass) ?? classes.set(valueClass, []).get(valueClass)!).push(node.kind);

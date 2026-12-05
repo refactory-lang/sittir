@@ -15,7 +15,8 @@ import {
 	AssembledPattern,
 	AssembledPunctuation,
 	AssembledSupertype,
-	isFixedTextLeaf
+	isFixedTextLeaf,
+	storageNodeOf
 } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
@@ -171,7 +172,7 @@ function generatedIdTablesOf(nodeMap: NodeMap, tokens: Readonly<Record<string, s
 	rows.set(ERROR_KIND_NAME, ERROR_KIND_ROW);
 	const fields = new Map<string, GeneratedIdEntry>();
 	for (const node of nodeMap.nodes.values()) {
-		for (const slot of node.slots) {
+		for (const slot of storageNodeOf(node).slots) {
 			for (const name of queryRoutesOf(slot, nodeMap).fields) if (!fields.has(name)) fields.set(name, { id: fields.size + 1 });
 		}
 	}
@@ -179,6 +180,7 @@ function generatedIdTablesOf(nodeMap: NodeMap, tokens: Readonly<Record<string, s
 }
 
 function nodeParserRow(node: AssembledNode): KindParserMetadata {
+	const nodeStorage = storageNodeOf(node);
 	return {
 		cSymbol: `sym_${node.kind}`,
 		parserName: node.kind,
@@ -187,9 +189,9 @@ function nodeParserRow(node: AssembledNode): KindParserMetadata {
 		aux: false,
 		alias: false,
 		hidden: node.hidden || isParserHiddenName(node.kind),
-		...(isFixedTextLeaf(node) ? { literalText: node.text, literalRule: true } : {}),
-		...(node instanceof AssembledSupertype ? { supertype: true } : {}),
-		...(node.modelType === 'pattern' || isFixedTextLeaf(node) ? { terminal: true } : {})
+		...(isFixedTextLeaf(nodeStorage) ? { literalText: nodeStorage.text, literalRule: true } : {}),
+		...(nodeStorage instanceof AssembledSupertype ? { supertype: true } : {}),
+		...(nodeStorage.modelType === 'pattern' || isFixedTextLeaf(nodeStorage) ? { terminal: true } : {})
 	};
 }
 

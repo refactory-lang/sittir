@@ -1,6 +1,6 @@
 // Usage: build-store.mts fetch|store <grammar> <profile> <scratch-dir>   (from a prepared tree's root, under its tsx)
 //        build-store.mts fetch-compiled|store-compiled <scratch-dir>    (from a checked-out tree's root)
-//        build-store.mts compiled-paths | ensure | prune <days> <kept-dir>
+//        build-store.mts compiled-paths | ensure | prune <days> <kept-dir> | cap <count> <kept-dir> [--dry-run]
 // Builds kept as assets of the RELEASE prerelease, so a tree whose build was
 // made before restores it instead of making it. Each is one bundle
 // (arena-benchmark-runtime.mjs) whose label names what it was built from:
@@ -39,6 +39,37 @@ function scratchFor(scratch: string, label: string): string {
 	rmSync(directory, { recursive: true, force: true });
 	mkdirSync(directory, { recursive: true });
 	return directory;
+}
+
+function releaseAssets(): { asset: string; name: string; created: string }[] {
+	const id = gh(['api', `repos/${process.env.GITHUB_REPOSITORY}/releases/tags/${RELEASE}`, '--jq', '.id']).trim();
+	const rows = gh(['api', '--paginate', `repos/${process.env.GITHUB_REPOSITORY}/releases/${id}/assets?per_page=100`, '--jq', '.[] | [.id, .name, .created_at] | @tsv']);
+	return rows.split('\n').filter(Boolean).map((line) => {
+		const [asset, name, created] = line.split('\t');
+		return { asset, name, created };
+	});
+}
+
+const labelOf = (name: string): string => name.replace(/\.(tar\.gz|manifest\.json)$/, '');
+const kindOf = (label: string): string => label.replace(/-[0-9a-f]{32}$/, '');
+const USAGE = 'usage: build-store.mts fetch|store <grammar> <profile> <scratch-dir> | fetch-compiled|store-compiled <scratch-dir> | compiled-paths | ensure | prune <days> <kept-dir> | cap <count> <kept-dir> [--dry-run]';
+
+function wholeArgument(value: string | undefined): number {
+	const number = Number(value);
+	if (!/^\d+$/.test(value ?? '') || !Number.isSafeInteger(number)) throw new Error(USAGE);
+	return number;
+}
+
+function deleteAsset(asset: string, name: string): void {
+	try {
+		gh(['api', '-X', 'DELETE', `repos/${process.env.GITHUB_REPOSITORY}/releases/assets/${asset}`]);
+	} catch (err) {
+		const stderr = err instanceof Error && 'stderr' in err ? String(err.stderr) : '';
+		if (!stderr.includes('HTTP 404')) throw err;
+		console.log(`already deleted ${name}`);
+		return;
+	}
+	console.log(`pruned ${name}`);
 }
 
 function fetched(label: string, directory: string, stamp: object): boolean {
@@ -125,17 +156,38 @@ if (action === 'fetch') {
 	}
 } else if (action === 'prune') {
 	const [days, kept] = args;
+	const window = wholeArgument(days);
 	const keep = new Set(existsSync(kept) ? readdirSync(kept) : []);
-	const cutoff = Date.now() - Number(days) * 86_400_000;
-	const id = gh(['api', `repos/${process.env.GITHUB_REPOSITORY}/releases/tags/${RELEASE}`, '--jq', '.id']).trim();
-	const assets = gh(['api', '--paginate', `repos/${process.env.GITHUB_REPOSITORY}/releases/${id}/assets?per_page=100`, '--jq', '.[] | [.id, .name, .created_at] | @tsv']);
-	for (const line of assets.split('\n').filter(Boolean)) {
-		const [asset, name, created] = line.split('\t');
-		const label = name.replace(/\.(tar\.gz|manifest\.json)$/, '');
-		if (keep.has(label) || Date.parse(created) >= cutoff) continue;
-		gh(['api', '-X', 'DELETE', `repos/${process.env.GITHUB_REPOSITORY}/releases/assets/${asset}`]);
-		console.log(`pruned ${name}`);
+	const cutoff = Date.now() - window * 86_400_000;
+	for (const { asset, name, created } of releaseAssets()) {
+		if (keep.has(labelOf(name)) || Date.parse(created) >= cutoff) continue;
+		deleteAsset(asset, name);
+	}
+} else if (action === 'cap') {
+	const [count, kept, mode] = args;
+	const perKind = wholeArgument(count);
+	if (args.length > 3 || (mode !== undefined && mode !== '--dry-run')) throw new Error(USAGE);
+	const keep = new Set(existsSync(kept) ? readdirSync(kept) : []);
+	const rows = releaseAssets();
+	const newest = new Map<string, number>();
+	for (const { name, created } of rows) {
+		const label = labelOf(name);
+		newest.set(label, Math.max(newest.get(label) ?? 0, Date.parse(created)));
+	}
+	const kinds = new Map<string, string[]>();
+	for (const label of newest.keys()) {
+		kinds.set(kindOf(label), [...(kinds.get(kindOf(label)) ?? []), label]);
+	}
+	const drop = new Set<string>();
+	for (const labels of kinds.values()) {
+		labels.sort((a, b) => (newest.get(b) ?? 0) - (newest.get(a) ?? 0));
+		for (const label of labels.slice(perKind)) if (!keep.has(label)) drop.add(label);
+	}
+	for (const { asset, name } of rows) {
+		if (!drop.has(labelOf(name))) continue;
+		if (mode === '--dry-run') console.log(`would prune ${name}`);
+		else deleteAsset(asset, name);
 	}
 } else {
-	throw new Error('usage: build-store.mts fetch|store <grammar> <profile> <scratch-dir> | fetch-compiled|store-compiled <scratch-dir> | compiled-paths | ensure | prune <days> <kept-dir>');
+	throw new Error(USAGE);
 }

@@ -1,6 +1,6 @@
 import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import type { VariantChild } from './variant-structural.ts';
-import { isHiddenPunctuationLeaf } from './model/node-map.ts';
+import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf } from './model/node-map.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
 import { computeFieldStorageInfo, compareOrdinal } from '../emitters/shared.ts';
 import {
@@ -40,7 +40,6 @@ import type { SimplifiedGrammar, NodeMap, SignaturePool } from './types.ts';
 import { supertypeKindsOf } from './normalize.ts';
 import type { RuleId } from '../types/rule.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
-import { linkAliasStorages } from './alias-envelopes.ts';
 import { collectGeneratedKindEntries, findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, type GeneratedIdTables, type GeneratedKindEntry, isSurfaceHiddenKind, seatedOf, supertypeArmsOf } from '../dsl/symbol-table.ts';
 import type {
 	AssembledNode,
@@ -69,7 +68,7 @@ import {
 	buildParseKindRuleSignatures,
 	type AssembleWarning,
 	type NamingEvent,
-	AssembledAlias,
+	AssembledSupertypeEnvelope,
 	AssembledLexedPattern,
 	isLexedRule,
 	branchClassFor,
@@ -151,12 +150,22 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	const droppedKinds = new Set<string>();
 	const variantChildrenByParent = normalized.variantChildren ?? new Map<string, readonly VariantChild[]>();
 	const variantParents = new Set(variantChildrenByParent.keys());
+	const nodeByKindId = new Map<number, AssembledNode>();
 
 	const parseKindCollisionContext = {
 		ruleSignatures: buildParseKindRuleSignatures(normalized.normalizedRules)
 	} as const;
 
 	for (const [kind, renderRule] of Object.entries(normalized.normalizedRules)) {
+		const aliasStorage = normalized.aliasStorages.get(kind);
+		if (aliasStorage !== undefined) {
+			if (aliasStorage.kindId === undefined)
+				throw emitShapeFailure({ code: 'alias-storage-missing', ownerKind: kind, message: `alias '${kind}': its storage '${aliasStorage.name}' has no kind id`, details: { alias: kind, storage: aliasStorage.name } });
+			if (variantChildrenByParent.has(kind))
+				throw emitShapeFailure({ code: 'alias-variant-parent', ownerKind: kind, message: `alias '${kind}': an alias has no rule of its own, so it has no variant arms, but '${kind}' has variant children`, details: { alias: kind } });
+			nodes.set(kind, new AssembledAlias(kindIdentityOf(kind, { ...facts, annotations: renderRule.annotations }), aliasStorage.kindId, nodeByKindId));
+			continue;
+		}
 		if (ctx.topLevelAliasBodies.has(kind)) continue;
 		if (normalized.splicedNames.has(kind) && findOwnKindEntry(kindEntries, kind) === undefined) continue;
 		const simplifiedRule = normalized.rules[kind]!;
@@ -202,10 +211,10 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 			case 'lexedPattern':
 			case 'envelope':
 			case 'polymorph':
-			case 'alias': {
+			case 'supertypeEnvelope': {
 				const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: normalized.rules, kindEntries, variantParents };
 				const CompoundClass = modelType === 'lexedPattern' ? AssembledLexedPattern : branchClassFor(kind, simplifiedRule, compoundCtx);
-				const aliasEntry = CompoundClass === AssembledAlias ? findEntryForKindName(kindEntries, kind) : undefined;
+				const aliasEntry = CompoundClass === AssembledSupertypeEnvelope ? findEntryForKindName(kindEntries, kind) : undefined;
 				const aliasTypeId = aliasEntry !== undefined ? (aliasEntry.parseId ?? aliasEntry.id) : undefined;
 				nodes.set(
 					kind,
@@ -298,6 +307,10 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	}
 
 	collectAnonymousNodes(normalized.normalizedRules, nodes, wordMatcherRegex, kindEntries, ctx.diagnostics);
+	for (const node of nodes.values()) {
+		if (node.kindId !== undefined) nodeByKindId.set(node.kindId, node);
+	}
+	for (const node of nodes.values()) if (node.modelType === 'alias') void node.storageNode;
 	stampWhitespaceBuilders(nodes);
 	stampDelimiterTokens(nodes);
 	stampFullForms(nodes, wordMatcherRegex);
@@ -308,7 +321,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	stampFactoryInline(nodes, ctx, stampSupertypeClosures(nodes));
 	const aliasSourceKinds = new Set<string>();
 	for (const n of nodes.values()) {
-		for (const slot of n.slots) {
+		for (const slot of storageNodeOf(n).slots) {
 			for (const v of slot.values) {
 				if (!isNodeRef(v)) continue;
 				if (surfaceHiddenOfRef(v.node)) aliasSourceKinds.add(storageKindOfRef(v.node));
@@ -329,23 +342,18 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	}
 
 	const nodeByRuleId = new Map<RuleId, AssembledNode>();
-	const nodeByKindId = new Map<number, AssembledNode>();
 	const slotByRuleId = new Map<RuleId, AssembledNonterminal>();
-	for (const node of nodes.values()) {
-		if (node.kindId !== undefined) nodeByKindId.set(node.kindId, node);
-	}
 	for (const [kind, rule] of Object.entries(normalized.normalizedRules)) {
 		const node = nodes.get(kind);
 		if (!node) continue;
 		if (rule.id) nodeByRuleId.set(rule.id, node);
 	}
 	for (const node of nodes.values()) {
-		for (const slot of node.slots) {
+		for (const slot of storageNodeOf(node).slots) {
 			for (const id of slot.sourceRuleIds) slotByRuleId.set(id, slot);
 		}
 	}
 
-	linkAliasStorages(nodes, normalized.refineForms);
 	const assembled: AssembledNodeMap = {
 		name: normalized.name,
 		root: normalized.root,
@@ -360,8 +368,6 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		word: normalized.word,
 		wordMatcher: normalized.wordMatcher,
 		reserved: normalized.reserved,
-		relaxedLiterals: normalized.relaxedLiterals,
-		relaxedDisplayLiterals: normalized.relaxedDisplayLiterals,
 		fixedNameLiterals: normalized.fixedNameLiterals,
 		fileTypes: normalized.fileTypes,
 		provenance: normalized.provenance,
@@ -406,6 +412,7 @@ function stampFixedWordFolds(nodeMap: NodeMap): void {
 	const layout = supertypeArmsOf([LAYOUT_SUPERTYPE], nodeMap.normalizedRules ?? {});
 	const isFixedWord = (rule: RenderRule): boolean => rule.type === SYMBOL && rule.nonterminal === false && rule.fieldName !== undefined && !layout.has(rule.name);
 	for (const node of nodeMap.nodes.values()) {
+		if (node.modelType === 'alias') continue;
 		if (node instanceof AbstractAssembledCompound) node.foldsFixedWord = foldWalker.fold(node.renderRule, false, (found, rule) => found || isFixedWord(rule));
 	}
 }
@@ -429,6 +436,10 @@ function kindShapeMismatch(kind: string, expected: string, found: string): Assem
 	};
 }
 
+function relaxedFactsOf(rule: { readonly relaxedKeywords?: readonly string[] }): Pick<SubtypeRef, 'relaxedKeywords'> {
+	return rule.relaxedKeywords === undefined ? {} : { relaxedKeywords: rule.relaxedKeywords };
+}
+
 function resolveSupertypeSubtypes(
 	rule: SupertypeRule | ChoiceRule,
 	ctx: AssembleCtx,
@@ -439,7 +450,7 @@ function resolveSupertypeSubtypes(
 		const display = aliasEnvelopeOf(s, compoundCtx);
 		return display !== undefined
 			? { name: display, storageKindId: s.aliasedToId, ...armFactsOf(s, compoundCtx) }
-			: { name: s.name, storageKindId: s.kindId, ...armFactsOf(s, compoundCtx) };
+			: { name: s.name, storageKindId: s.kindId, ...relaxedFactsOf(s), ...armFactsOf(s, compoundCtx) };
 	};
 	const subtypes: SubtypeRef[] =
 		rule.type === SUPERTYPE
@@ -465,7 +476,7 @@ function stampFactoryInline(
 	const parentsByKind = new Map<string, Set<string>>();
 	const supertypesByMember = new Map<string, string[]>();
 	for (const node of nodes.values()) {
-		for (const slot of node.slots) {
+		for (const slot of storageNodeOf(node).slots) {
 			for (const value of slot.values) {
 				if (!isNodeRef(value)) continue;
 				const referenced = storageKindOfRef(value.node);
@@ -539,8 +550,14 @@ function resolveHiddenSubtypes(
 	const { normalizedRules: rules, topLevelAliasBodies } = ctx;
 	const out: SubtypeRef[] = [];
 	const seen = new Set<string>();
+	const relaxed = new Map<string, Set<string>>();
+	function noteRelaxed(ref: SubtypeRef): void {
+		if (ref.relaxedKeywords === undefined) return;
+		relaxed.set(ref.name, new Set([...(relaxed.get(ref.name) ?? []), ...ref.relaxedKeywords]));
+	}
 	const visit = (ref: SubtypeRef): void => {
 		const name = ref.name;
+		noteRelaxed(ref);
 		if (seen.has(name)) return;
 		seen.add(name);
 		if (!isHiddenRule(name, rules)) {
@@ -567,6 +584,7 @@ function resolveHiddenSubtypes(
 				}
 				const sub = subRef.name;
 				const subStamp = subRef.kindId;
+				noteRelaxed({ name: sub, ...relaxedFactsOf(subRef) });
 				const parseName = nestedParseNames[sub];
 				const subRule = isHiddenRule(sub, rules) ? rules[sub] : undefined;
 				if (parseName !== undefined && subRule?.type === SUPERTYPE) {
@@ -582,7 +600,7 @@ function resolveHiddenSubtypes(
 				}
 				if (!seen.has(sub)) {
 					seen.add(sub);
-					out.push({ name: sub, storageKindId: subStamp });
+					out.push({ name: sub, storageKindId: subStamp, ...relaxedFactsOf(subRef) });
 				}
 			}
 			return;
@@ -594,6 +612,7 @@ function resolveHiddenSubtypes(
 			return;
 		}
 		for (const r of resolved) {
+			noteRelaxed(r);
 			if (isHiddenRule(r.name, rules)) {
 				visit(r);
 				continue;
@@ -605,7 +624,11 @@ function resolveHiddenSubtypes(
 		}
 	};
 	for (const n of names) visit(n);
-	return includeAliasMemberKinds(out, ctx, kindEntries, ownerName);
+	const merged = out.map((ref) => {
+		const texts = relaxed.get(ref.name);
+		return texts === undefined ? ref : { ...ref, relaxedKeywords: [...texts] };
+	});
+	return includeAliasMemberKinds(merged, ctx, kindEntries, ownerName);
 }
 
 function includeAliasMemberKinds(
@@ -687,7 +710,7 @@ function resolveHiddenRuleContent(
 			const refName = rule.name;
 			const refStamp = rule.kindId;
 			if (rule.literal !== undefined || !isHiddenRule(refName, rules)) {
-				return [{ name: refName, storageKindId: refStamp }];
+				return [{ name: refName, storageKindId: refStamp, ...relaxedFactsOf(rule) }];
 			}
 			if (seen.has(refName)) return [];
 			seen.add(refName);
@@ -699,7 +722,7 @@ function resolveHiddenRuleContent(
 				const sStamp = symbolRef.kindId;
 				if (seen.has(s)) return [];
 				seen.add(s);
-				if (!isHiddenRule(s, rules)) return [{ name: s, storageKindId: sStamp }];
+				if (!isHiddenRule(s, rules)) return [{ name: s, storageKindId: sStamp, ...relaxedFactsOf(symbolRef) }];
 				return resolveHiddenRuleContent(rules[s]!, seen, ctx, kindEntries);
 			});
 		case CHOICE:
@@ -728,11 +751,12 @@ export function hydrateSlotRefs(nodeMap: NodeMap, cfg: HydrateSlotRefsConfig = {
 	const externals = new Set(ruleListParts(nodeMap.externals ?? []).names);
 	const inline = cfg.inline ?? new Set<string>();
 	for (const [kind, node] of nodeMap.nodes) {
-		if (node instanceof AbstractAssembledCompound) {
-			hydrateSlots(kind, node.slots, nodeMap.nodes, externals, inline, cfg);
+		const nodeStorage = storageNodeOf(node);
+		if (nodeStorage instanceof AbstractAssembledCompound) {
+			hydrateSlots(kind, nodeStorage.slots, nodeMap.nodes, externals, inline, cfg);
 		}
-		if (node instanceof AssembledSupertype) {
-			hydrateValues(node.subtypes, {
+		if (nodeStorage instanceof AssembledSupertype) {
+			hydrateValues(nodeStorage.subtypes, {
 				parentKind: kind,
 				siteLabel: 'subtypes',
 				nodes: nodeMap.nodes,
@@ -830,7 +854,7 @@ function stampWhitespaceBuilders(nodes: Map<string, AssembledNode>): void {
 	if (!declaresWhitespace({ nodes })) return;
 	for (const kind of layoutSymbolsOf({ nodes }).values()) {
 		const node = nodes.get(kind);
-		if (!(node instanceof AssembledPunctuation)) {
+		if (node === undefined || !(storageNodeOf(node) instanceof AssembledPunctuation)) {
 			throw emitShapeFailure({
 				code: 'whitespace-arm-not-literal',
 				ownerKind: kind,
@@ -845,8 +869,8 @@ function stampWhitespaceBuilders(nodes: Map<string, AssembledNode>): void {
 export function assertWhitespaceAdmitted(nodeMap: Pick<NodeMap, 'nodes' | 'nodelessExtrasRun'>): void {
 	if (!declaresWhitespace(nodeMap)) return;
 	for (const kind of layoutSymbolsOf(nodeMap).values()) {
-		const node = nodeMap.nodes.get(kind);
-		if (node instanceof AssembledPunctuation && !admitsWhitespaceMember(nodeMap.nodelessExtrasRun, kind, node.text)) {
+		const punctuation = storageNodeOf(nodeMap.nodes.get(kind));
+		if (punctuation instanceof AssembledPunctuation && !admitsWhitespaceMember(nodeMap.nodelessExtrasRun, kind, punctuation.text)) {
 			throw new Error(
 				`assemble: '${LAYOUT_SUPERTYPE}' lists '${kind}', but the grammar's extras do not admit its text; enrich's effective extras and the final grammar's extras disagree`
 			);
@@ -946,13 +970,13 @@ function renameCollidingHiddenOnlyKinds(
 function preclaimSupertypeIrKeys(nodes: Map<string, AssembledNode>, claimed: Set<string>): void {
 	const ownedByKind = new Set<string>();
 	for (const node of nodes.values()) {
-		if (node instanceof AssembledSupertype || !node.factoryName) continue;
-		if (node instanceof AbstractAssembledCompound && !node.ownSurface) continue;
+		if (storageNodeOf(node) instanceof AssembledSupertype || !node.factoryName) continue;
+		if (storageNodeOf(node) instanceof AbstractAssembledCompound && !node.ownSurface) continue;
 		const short = shortenIrKey(node.kind);
 		if (short === node.factoryName) ownedByKind.add(short);
 	}
 	for (const node of nodes.values()) {
-		if (!(node instanceof AssembledSupertype)) continue;
+		if (!(storageNodeOf(node) instanceof AssembledSupertype)) continue;
 		const short = shortenIrKey(node.kind);
 		if (!ownedByKind.has(short)) claimed.add(short);
 	}
@@ -966,7 +990,7 @@ function partitionNodesIntoIrKeyPhases(nodes: Map<string, AssembledNode>): {
 	const phase2: AssembledNode[] = [];
 	for (const node of nodes.values()) {
 		if (!node.factoryName) continue;
-		if (node instanceof AbstractAssembledCompound && !node.ownSurface) continue;
+		if (storageNodeOf(node) instanceof AbstractAssembledCompound && !node.ownSurface) continue;
 		const short = shortenIrKey(node.kind);
 		if (short === node.factoryName) phase1.push(node);
 		else phase2.push(node);

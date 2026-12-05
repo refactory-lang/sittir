@@ -18201,90 +18201,6 @@ function wrapParametersElementsReceiverGroup$elements$native(this: object) {
 	return hydrateSlot<T.ParametersElements | undefined>(this, '_elements', tree);
 }
 
-export function wrapTypeIdentifier(data: T.TypeIdentifier, tree: TreeHandle): T.TypeIdentifier.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.TypeIdentifier as const,
-		$with: undefined as unknown as object,
-		content: O.objectTypeIdentifier$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapTypeIdentifier$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectTypeIdentifier$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.TypeIdentifier.Parsed;
-}
-function wrapTypeIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.TypeIdentifier;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.TypeIdentifier['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapTypeIdentifier({ ...$edited(data), _content: admitSlot(handle, 'type_identifier', 'content', v) }, tree)
-				)
-			);
-	}
-	throw new Error(`type_identifier has no $with.${setter}`);
-}
-
-export function wrapFieldIdentifier(data: T.FieldIdentifier, tree: TreeHandle): T.FieldIdentifier.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.FieldIdentifier as const,
-		$with: undefined as unknown as object,
-		content: O.objectFieldIdentifier$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapFieldIdentifier$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectFieldIdentifier$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FieldIdentifier.Parsed;
-}
-function wrapFieldIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FieldIdentifier;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.FieldIdentifier['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapFieldIdentifier({ ...$edited(data), _content: admitSlot(handle, 'field_identifier', 'content', v) }, tree)
-				)
-			);
-	}
-	throw new Error(`field_identifier has no $with.${setter}`);
-}
-
 export function wrapClosureParameter(data: T.ClosureParameter, tree: TreeHandle): T.ClosureParameter.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -18328,54 +18244,6 @@ function wrapClosureParameter$with(node: Held, setter: string, args: readonly un
 			);
 	}
 	throw new Error(`closure_parameter has no $with.${setter}`);
-}
-
-export function wrapShorthandFieldIdentifier(
-	data: T.ShorthandFieldIdentifier,
-	tree: TreeHandle
-): T.ShorthandFieldIdentifier.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ShorthandFieldIdentifier as const,
-		$with: undefined as unknown as object,
-		content: O.objectShorthandFieldIdentifier$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapShorthandFieldIdentifier$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectShorthandFieldIdentifier$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ShorthandFieldIdentifier.Parsed;
-}
-function wrapShorthandFieldIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ShorthandFieldIdentifier;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ShorthandFieldIdentifier['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapShorthandFieldIdentifier(
-						{ ...$edited(data), _content: admitSlot(handle, 'shorthand_field_identifier', 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`shorthand_field_identifier has no $with.${setter}`);
 }
 
 export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandle): T.MethodDeclaration.Parsed {
@@ -19335,7 +19203,7 @@ function viewUnionItem$visibilityModifier(this: RecordHandle) {
 	);
 }
 function viewUnionItem$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 5, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 5, 3, 1, 3);
 }
 function viewUnionItem$typeParameters(this: RecordHandle) {
 	return hoistRead(
@@ -19407,7 +19275,7 @@ function viewEnumItem$visibilityModifier(this: RecordHandle) {
 	);
 }
 function viewEnumItem$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 5, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 5, 3, 1, 3);
 }
 function viewEnumItem$typeParameters(this: RecordHandle) {
 	return hoistRead(
@@ -19694,7 +19562,7 @@ function viewFieldDeclaration$visibilityModifier(this: RecordHandle) {
 	);
 }
 function viewFieldDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.FieldIdentifier>(this, 5, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 5, 3, 1, 3);
 }
 function viewFieldDeclaration$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 8, 4, 3, 4);
@@ -19994,7 +19862,7 @@ function viewTypeItem$visibilityModifier(this: RecordHandle) {
 	);
 }
 function viewTypeItem$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 5, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 5, 3, 1, 3);
 }
 function viewTypeItem$typeParameters(this: RecordHandle) {
 	return hoistRead(
@@ -20348,7 +20216,7 @@ function viewWhereClause(data: RecordPosition, tree: TreeHandle): T.WhereClause.
 function viewWherePredicate$left(this: RecordHandle) {
 	return viewSlot<
 		| T.Lifetime
-		| T.TypeIdentifier
+		| T.Identifier
 		| T.ScopedTypeIdentifier
 		| T.GenericType
 		| T.ReferenceType
@@ -20430,7 +20298,7 @@ function viewTraitItem$unsafe(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewTraitItem$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 6, 3, 1, 4);
+	return viewSlot<T.Identifier>(this, 6, 3, 1, 4);
 }
 function viewTraitItem$typeParameters(this: RecordHandle) {
 	return hoistRead(
@@ -20517,7 +20385,7 @@ function viewTraitItem(data: RecordPosition, tree: TreeHandle): T.TraitItem.Pars
 }
 
 function viewAssociatedType$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
 }
 function viewAssociatedType$typeParameters(this: RecordHandle) {
 	return hoistRead(
@@ -20783,7 +20651,7 @@ function viewConstParameter(data: RecordPosition, tree: TreeHandle): T.ConstPara
 }
 
 function viewTypeParameter$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
 }
 function viewTypeParameter$bounds(this: RecordHandle) {
 	return hoistRead(
@@ -21642,7 +21510,7 @@ function viewGenericFunction(data: RecordPosition, tree: TreeHandle): T.GenericF
 }
 
 function viewGenericType$type(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.Identifier | T.ScopedTypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifier>(this, 2, 3, 1, 2);
 }
 function viewGenericType$typeArguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeArguments>(this, 5, 3, 1, 3), [listElementsHop('elements', 'items')], true);
@@ -21677,7 +21545,7 @@ function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.
 }
 
 function viewGenericTypeWithTurbofish$type(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.ScopedIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 3, 1, 2);
 }
 function viewGenericTypeWithTurbofish$typeArguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeArguments>(this, 5, 3, 1, 3), [listElementsHop('elements', 'items')], true);
@@ -21893,7 +21761,7 @@ function viewTypeArguments(data: RecordPosition, tree: TreeHandle): T.TypeArgume
 }
 
 function viewTypeBinding$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
 }
 function viewTypeBinding$typeArguments(this: RecordHandle) {
 	return hoistRead(
@@ -21980,7 +21848,7 @@ function viewAbstractType$typeParameters(this: RecordHandle) {
 }
 function viewAbstractType$trait(this: RecordHandle) {
 	return viewSlot<
-		| T.TypeIdentifier
+		| T.Identifier
 		| T.ScopedTypeIdentifier
 		| T.RemovedTraitBound
 		| T.GenericType
@@ -22020,7 +21888,7 @@ function viewAbstractType(data: RecordPosition, tree: TreeHandle): T.AbstractTyp
 
 function viewDynamicType$trait(this: RecordHandle) {
 	return viewSlot<
-		T.HigherRankedTraitBound | T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
+		T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
 	>(this, 2, 3, 1, 2);
 }
 function viewDynamicType(data: RecordPosition, tree: TreeHandle): T.DynamicType.Parsed {
@@ -22135,7 +22003,7 @@ function viewScopedTypeIdentifierInExpressionPosition$qualifier(this: RecordHand
 	>(this, 2, 4, 3, 2);
 }
 function viewScopedTypeIdentifierInExpressionPosition$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 6, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 6, 3, 1, 3);
 }
 function viewScopedTypeIdentifierInExpressionPosition(
 	data: RecordPosition,
@@ -22181,7 +22049,7 @@ function viewScopedTypeIdentifier$qualifier(this: RecordHandle) {
 	>(this, 2, 4, 3, 2);
 }
 function viewScopedTypeIdentifier$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 6, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 6, 3, 1, 3);
 }
 function viewScopedTypeIdentifier(data: RecordPosition, tree: TreeHandle): T.ScopedTypeIdentifier.Parsed {
 	const node = {
@@ -22714,7 +22582,7 @@ function viewTupleExpression(data: RecordPosition, tree: TreeHandle): T.TupleExp
 }
 
 function viewStructExpression$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>(
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>(
 		this,
 		2,
 		3,
@@ -22887,7 +22755,7 @@ function viewFieldInitializer$attributes(this: RecordHandle) {
 	);
 }
 function viewFieldInitializer$name(this: RecordHandle) {
-	return viewSlot<T.FieldIdentifier | T.IntegerLiteral>(this, 3, 3, 1, 3);
+	return viewSlot<T.Identifier | T.IntegerLiteral>(this, 3, 3, 1, 3);
 }
 function viewFieldInitializer$value(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 6, 4, 3, 4);
@@ -23575,7 +23443,7 @@ function viewFieldExpression$object(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2, 4, 3, 2);
 }
 function viewFieldExpression$property(this: RecordHandle) {
-	return viewSlot<T.FieldIdentifier | T.IntegerLiteral>(this, 6, 3, 1, 3);
+	return viewSlot<T.Identifier | T.IntegerLiteral>(this, 6, 3, 1, 3);
 }
 function viewFieldExpression(data: RecordPosition, tree: TreeHandle): T.FieldExpression.Parsed {
 	const node = {
@@ -23979,7 +23847,7 @@ function viewTupleStructPattern(data: RecordPosition, tree: TreeHandle): T.Tuple
 }
 
 function viewStructPattern$type(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.ScopedTypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifier>(this, 2, 3, 1, 2);
 }
 function viewStructPattern$fields(this: RecordHandle) {
 	return hoistRead(
@@ -25075,7 +24943,7 @@ function viewTypes(data: RecordPosition, tree: TreeHandle): T.Types.Parsed {
 }
 
 function viewUseBoundsElements$items(this: RecordHandle) {
-	return viewSlots<T.Lifetime | T.TypeIdentifier>(this, 2, 1, 3, 1, 2);
+	return viewSlots<T.Lifetime | T.Identifier>(this, 2, 1, 3, 1, 2);
 }
 function viewUseBoundsElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
@@ -26530,7 +26398,7 @@ function viewReferenceExpressionBare(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewImplItemPositiveClause$trait(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(this, 2, 3, 1, 2);
 }
 function viewImplItemPositiveClause(data: RecordPosition, tree: TreeHandle): T.ImplItemPositiveClause.Parsed {
 	const node = {
@@ -26558,7 +26426,7 @@ function viewImplItemPositiveClause(data: RecordPosition, tree: TreeHandle): T.I
 }
 
 function viewImplItemNegativeClause$trait(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(this, 2, 3, 1, 2);
 }
 function viewImplItemNegativeClause(data: RecordPosition, tree: TreeHandle): T.ImplItemNegativeClause.Parsed {
 	const node = {
@@ -26837,7 +26705,7 @@ function viewFunctionTypeTraitForm$forLifetimes(this: RecordHandle) {
 	);
 }
 function viewFunctionTypeTraitForm$trait(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.ScopedTypeIdentifier>(this, 5, 3, 1, 3);
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifier>(this, 5, 3, 1, 3);
 }
 function viewFunctionTypeTraitForm$parameters(this: RecordHandle) {
 	return hoistRead(
@@ -27908,7 +27776,7 @@ function viewFieldPatternShorthand$mutable(this: RecordHandle) {
 	return recordFlag(this, 2, 1);
 }
 function viewFieldPatternShorthand$name(this: RecordHandle) {
-	return viewSlot<T.ShorthandFieldIdentifier>(this, 3, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 3, 3, 1, 3);
 }
 function viewFieldPatternShorthand(data: RecordPosition, tree: TreeHandle): T.FieldPatternShorthand.Parsed {
 	const node = {
@@ -27944,7 +27812,7 @@ function viewFieldPatternNamed$mutable(this: RecordHandle) {
 	return recordFlag(this, 2, 1);
 }
 function viewFieldPatternNamed$name(this: RecordHandle) {
-	return viewSlot<T.FieldIdentifier>(this, 3, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 3, 3, 1, 3);
 }
 function viewFieldPatternNamed$pattern(this: RecordHandle) {
 	return viewSlot<T.Pattern>(this, 6, 4, 3, 4);
@@ -28228,7 +28096,7 @@ function viewStructItemBrace$visibilityModifier(this: RecordHandle) {
 	);
 }
 function viewStructItemBrace$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 5, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 5, 3, 1, 3);
 }
 function viewStructItemBrace$typeParameters(this: RecordHandle) {
 	return hoistRead(
@@ -28300,7 +28168,7 @@ function viewStructItemTuple$visibilityModifier(this: RecordHandle) {
 	);
 }
 function viewStructItemTuple$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 5, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 5, 3, 1, 3);
 }
 function viewStructItemTuple$typeParameters(this: RecordHandle) {
 	return hoistRead(
@@ -28376,7 +28244,7 @@ function viewStructItemUnit$visibilityModifier(this: RecordHandle) {
 	);
 }
 function viewStructItemUnit$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 5, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 5, 3, 1, 3);
 }
 function viewStructItemUnit$typeParameters(this: RecordHandle) {
 	return hoistRead(
@@ -29210,62 +29078,6 @@ function viewParametersElementsReceiverGroup(
 	return node as unknown as T.ParametersElementsReceiverGroup.Parsed;
 }
 
-function viewTypeIdentifier$content(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
-}
-function viewTypeIdentifier(data: RecordPosition, tree: TreeHandle): T.TypeIdentifier.Parsed {
-	const node = {
-		$type: TSKindId.TypeIdentifier as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		content: viewTypeIdentifier$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.TypeIdentifier.Parsed;
-}
-
-function viewFieldIdentifier$content(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
-}
-function viewFieldIdentifier(data: RecordPosition, tree: TreeHandle): T.FieldIdentifier.Parsed {
-	const node = {
-		$type: TSKindId.FieldIdentifier as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		content: viewFieldIdentifier$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.FieldIdentifier.Parsed;
-}
-
 function viewClosureParameter$content(this: RecordHandle) {
 	return viewSlot<T.Pattern>(this, 2, 4, 3, 2);
 }
@@ -29292,34 +29104,6 @@ function viewClosureParameter(data: RecordPosition, tree: TreeHandle): T.Closure
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ClosureParameter.Parsed;
-}
-
-function viewShorthandFieldIdentifier$content(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
-}
-function viewShorthandFieldIdentifier(data: RecordPosition, tree: TreeHandle): T.ShorthandFieldIdentifier.Parsed {
-	const node = {
-		$type: TSKindId.ShorthandFieldIdentifier as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		content: viewShorthandFieldIdentifier$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ShorthandFieldIdentifier.Parsed;
 }
 
 function viewMethodDeclaration$visibilityModifier(this: RecordHandle) {
@@ -30135,11 +29919,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapParametersElementsReceiver(d as unknown as T.ParametersElementsReceiver, t),
 	[TSKindId.ParametersElementsReceiverGroup]: (d, t) =>
 		wrapParametersElementsReceiverGroup(d as unknown as T.ParametersElementsReceiverGroup, t),
-	[TSKindId.TypeIdentifier]: (d, t) => wrapTypeIdentifier(d as unknown as T.TypeIdentifier, t),
-	[TSKindId.FieldIdentifier]: (d, t) => wrapFieldIdentifier(d as unknown as T.FieldIdentifier, t),
 	[TSKindId.ClosureParameter]: (d, t) => wrapClosureParameter(d as unknown as T.ClosureParameter, t),
-	[TSKindId.ShorthandFieldIdentifier]: (d, t) =>
-		wrapShorthandFieldIdentifier(d as unknown as T.ShorthandFieldIdentifier, t),
 	[TSKindId.MethodDeclaration]: (d, t) => wrapMethodDeclaration(d as unknown as T.MethodDeclaration, t),
 	[TSKindId.SignatureMethodDeclaration]: (d, t) =>
 		wrapSignatureMethodDeclaration(d as unknown as T.SignatureMethodDeclaration, t),
@@ -30391,10 +30171,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.AttributedParameterReceiver]: viewAttributedParameterReceiver,
 	[TSKindId.ParametersElementsReceiver]: viewParametersElementsReceiver,
 	[TSKindId.ParametersElementsReceiverGroup]: viewParametersElementsReceiverGroup,
-	[TSKindId.TypeIdentifier]: viewTypeIdentifier,
-	[TSKindId.FieldIdentifier]: viewFieldIdentifier,
 	[TSKindId.ClosureParameter]: viewClosureParameter,
-	[TSKindId.ShorthandFieldIdentifier]: viewShorthandFieldIdentifier,
 	[TSKindId.MethodDeclaration]: viewMethodDeclaration,
 	[TSKindId.SignatureMethodDeclaration]: viewSignatureMethodDeclaration
 };

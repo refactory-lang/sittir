@@ -26,11 +26,12 @@ type ModelNode = {
 	slots?: readonly Slot[];
 	factoryShape?: string;
 	factoryFields?: readonly string[];
+	unit?: boolean;
 	fullForm?: unknown;
 	preference?: { name: string; slot: string; default: string; open?: string };
 };
 type Built = Record<string, (() => unknown) | undefined>;
-type Engine = { render(node: unknown): unknown; kinds: Record<string, unknown>; dispose(): unknown };
+type Engine = { render(node: unknown): unknown; kinds: Record<string, unknown>; build: { identifier(text: string): unknown }; dispose(): unknown };
 type Coercers = Record<string, ((...a: unknown[]) => any) | undefined>;
 type Sample = { ok: true; value: unknown; text?: string } | { ok: false; reason: string };
 type Hop = { parent: ModelNode; slot: Slot; child: ModelNode };
@@ -53,7 +54,9 @@ const DECLARED_GAPS = [
 ];
 
 const CONFIG_SAMPLES: Record<string, (engine: Engine) => unknown> = {
-	setter_parameter: (engine) => ({ pattern: engine.kinds.This })
+	setter_parameter: (engine) => ({ pattern: engine.kinds.This }),
+	case_pattern: (engine) => engine.kinds.True,
+	statement: (engine) => engine.kinds.EmptyStatement
 };
 
 function nodesOf(grammar: string): ModelNode[] {
@@ -82,17 +85,41 @@ function declaredSample(slot: Slot, engine: Engine, preferredDefault: string | u
 	return { ok: false, reason: `no declared form other than the default (${slot.name})` };
 }
 
-function fillerFor(slot: Slot, engine: Engine): Sample {
+function refSample(
+	refs: NonNullable<Slot['values']>,
+	engine: Engine,
+	byKind: ReadonlyMap<string, ModelNode>,
+	depth: number
+): unknown {
+	const kindOf = (ref: NonNullable<Slot['values']>[number]) => ref.name ?? ref.parseKind ?? '';
+	const fixed = refs.find((ref) => byKind.get(kindOf(ref))?.unit === true);
+	if (fixed !== undefined) return engine.kinds[pascal(fixed.parseKind ?? '')];
+	const ref = refs.find((candidate) => kindOf(candidate) === 'identifier') ?? refs[0]!;
+	const configured = CONFIG_SAMPLES[kindOf(ref)];
+	if (configured !== undefined) return configured(engine);
+	const node = byKind.get(kindOf(ref));
+	if (node?.slots === undefined || depth >= MAX_HOPS) return engine.build.identifier('a');
+	const config: Record<string, unknown> = {};
+	for (const slot of node.slots.filter((s) => s.required)) {
+		const inner = (slot.values ?? []).filter((v) => v.kind === 'node-ref');
+		const value = inner.length > 0 ? refSample(inner, engine, byKind, depth + 1) : (slot.values ?? []).find((v) => v.value !== undefined)?.value;
+		config[slot.accessor] = slot.multiple ? [value] : value;
+	}
+	if (node.modelType === 'list') return Object.values(config).flat();
+	return { $type: engine.kinds[pascal(node.kind)], ...config };
+}
+
+function fillerFor(slot: Slot, engine: Engine, byKind: ReadonlyMap<string, ModelNode>): Sample {
 	const values = slot.values ?? [];
 	if (slot.storage === 'boolean') return { ok: true, value: true };
 	const configured = values.find((v) => v.kind === 'node-ref' && CONFIG_SAMPLES[v.parseKind ?? ''] !== undefined);
 	const sample = configured === undefined ? undefined : CONFIG_SAMPLES[configured.parseKind ?? ''];
 	if (sample !== undefined) return { ok: true, value: sample(engine) };
-	const ref = values.find((v) => v.kind === 'node-ref');
-	if (ref !== undefined) {
-		const kind = engine.kinds[pascal(ref.parseKind ?? '')];
-		if (kind !== undefined) return { ok: true, value: slot.multiple ? [kind] : kind };
-		return { ok: false, reason: `no kind id for ${ref.parseKind} (slot ${slot.name})` };
+	const refs = values.filter((v) => v.kind === 'node-ref');
+	if (refs.length > 0) {
+		const value = refSample(refs, engine, byKind, 0);
+		if (value !== undefined) return { ok: true, value: slot.multiple ? [value] : value };
+		return { ok: false, reason: `no model sample for slot ${slot.name}` };
 	}
 	const terminal = values.find((v) => v.value !== undefined);
 	if (terminal?.value !== undefined) return { ok: true, value: terminal.value };
@@ -102,17 +129,18 @@ function fillerFor(slot: Slot, engine: Engine): Sample {
 function sampleAll(
 	slots: readonly Slot[],
 	engine: Engine,
-	omit: (slot: Slot) => boolean
+	byKind: ReadonlyMap<string, ModelNode>
 ): { ok: true; values: Record<string, unknown> } | { ok: false; reason: string } {
 	const values: Record<string, unknown> = {};
 	for (const slot of slots) {
-		if (omit(slot)) continue;
-		const sample = fillerFor(slot, engine);
+		const sample = fillerFor(slot, engine, byKind);
 		if (!sample.ok) return { ok: false, reason: sample.reason };
 		values[slot.accessor] = sample.value;
 	}
 	return { ok: true, values };
 }
+
+const isUnion = (slot: Slot) => (slot.values ?? []).filter((v) => v.kind === 'node-ref').length > 1;
 
 function ownerPaths(root: ModelNode, byKind: Map<string, ModelNode>): Hop[][] {
 	const out: Hop[][] = [];
@@ -159,7 +187,7 @@ function probe(engine: Engine, coercers: Coercers, root: ModelNode, nodes: Model
 				sampleAll(
 					(node.slots ?? []).filter((s) => s.required && s !== excluded && !(node === owner && s.name === option.name)),
 					engine,
-					(s) => (s.values ?? []).some((v) => v.kind === 'node-ref' && byKind.get(v.name ?? v.parseKind ?? '')?.modelType === 'lexedPattern')
+					byKind
 				);
 			const rests = path.map((hop, index) => restFor(hop.child, path[index + 1]?.slot));
 			const rootRest = restFor(root, path[0]!.slot);
@@ -186,10 +214,15 @@ function probe(engine: Engine, coercers: Coercers, root: ModelNode, nodes: Model
 					const hop = path[index]!;
 					const above = index === 0 ? rootRest : rests[index - 1]!;
 					const parentValues = (above as { values: object }).values;
+					if (child === undefined) {
+						child = { ...parentValues };
+						continue;
+					}
+					const held = isUnion(hop.slot) ? { $type: engine.kinds[pascal(hop.child.kind)], ...child } : child;
 					child =
-						child === undefined
-							? { ...parentValues }
-							: { ...parentValues, [hop.slot.accessor]: hop.slot.multiple ? [child] : child };
+						hop.parent.factoryShape === 'elements'
+							? ([held] as unknown as Record<string, unknown>)
+							: { ...parentValues, [hop.slot.accessor]: hop.slot.multiple ? [held] : held };
 				}
 				return child as Record<string, unknown>;
 			};
@@ -230,17 +263,25 @@ function probe(engine: Engine, coercers: Coercers, root: ModelNode, nodes: Model
 						const text = (sample as { text?: string }).text ?? String(sample.value);
 						result = withRender !== withoutRender && withRender.includes(text) ? 'honoured' : 'dropped';
 					} else {
-						result = measure(make(true) as Built);
+						const built = make(true) as Built;
+						const rendered = String(engine.render(built));
+						const text = (sample as { text?: string }).text;
+						result = measure(built);
+						if (result === 'honoured' && text !== undefined && !rendered.includes(text)) result = `not rendered: ${JSON.stringify(text)} is missing from ${JSON.stringify(rendered)}`;
 					}
 				} catch (error) {
 					result = `threw: ${(error as Error).message.split('\n')[0]}`;
 				}
 				rows.push({ kind, form, route, result });
 			};
-			run('config', (withOption) => build!(nestedConfig(false, withOption)));
-			if (ownerId !== undefined) run('tagged', (withOption) => build!(nestedConfig(true, withOption)));
+			const atRoot = (config: unknown) => (root.factoryShape === 'elements' ? build!(...(config as unknown[])) : build!(config));
+			run('config', (withOption) => atRoot(nestedConfig(false, withOption)));
+			if (ownerId !== undefined) run('tagged', (withOption) => atRoot(nestedConfig(true, withOption)));
 			if (root.factoryShape === 'forwarded' && path.length === 1 && root.factoryFields?.length === 1 && !(root.slots ?? []).some((s) => s.name === option.name)) {
-				run('bag', (withOption) => build!({ ...(rests[0] as { values: object }).values }, withOption ? { [option.accessor]: sample.value } : undefined));
+				run('bag', (withOption) => {
+					const bag = withOption ? { [option.accessor]: sample.value } : undefined;
+					return owner.factoryShape === 'spread' ? build!({ ...bag }) : build!({ ...(rests[0] as { values: object }).values }, bag);
+				});
 			}
 		}
 	}
@@ -264,8 +305,6 @@ describe.each(['object', 'arena'] as const)('a nested child option reaches the c
 					}
 					for (const row of rows) {
 						if (row.result === 'honoured') continue;
-						const option = row.kind.split('.').at(-1) ?? '';
-						if (row.result.startsWith('threw') && row.result.includes(option)) continue;
 						failures.push(`${name} ${row.kind} [${row.form}; ${row.route}]: ${row.result}`);
 					}
 				}

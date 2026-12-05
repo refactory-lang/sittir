@@ -28,11 +28,12 @@ import {
 import { isStringType, realizesEmpty, type EmptinessCtx } from '../../types/runtime-shapes.ts';
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
 import type { RuleMetadata } from '../../types/rule-metadata-brand.ts';
-import { aliasStorageOf, GLOBAL_WORDSET, reservedWordsetsOf } from '../../dsl/rule-metadata.ts';
+import { GLOBAL_WORDSET, reservedWordsetsOf } from '../../dsl/rule-metadata.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import type { KindProvenance } from '../types.ts';
+import type { KindProvenance, NodeMap } from '../types.ts';
 import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
 import { stampDisplay, type DisplayStamp, type RowlessDisplaySource } from './display-name.ts';
+import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { armNameOf, undisplayedKindAddress } from '../../dsl/arm-names.ts';
 import { tokenToName } from '../normalize.ts';
 import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
@@ -243,6 +244,8 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> {
 	readonly tokenized?: boolean;
 	readonly copyOf?: string;
 	readonly final?: true;
+	readonly relaxedKeywords?: readonly string[];
+	readonly reservedWordsets?: readonly string[];
 }
 
 export type NodeOrTerminal = NodeRef;
@@ -250,6 +253,7 @@ export type NodeOrTerminal = NodeRef;
 export interface SubtypeRef extends ArmFacts {
 	readonly name: string;
 	readonly storageKindId?: number;
+	readonly relaxedKeywords?: readonly string[];
 }
 
 export type NodeBackedRef = NodeRef & { node: AssembledNode | UnresolvedRef };
@@ -863,6 +867,7 @@ export function deriveValuesForRule(
 						parseKindId: parseKindIdOf(rule),
 						...armFacts,
 						...(rule.copyOf === undefined ? {} : { copyOf: rule.copyOf }),
+						...wordFactsOf(rule),
 						multiplicity
 					}
 				];
@@ -878,6 +883,7 @@ export function deriveValuesForRule(
 					parseKindId: rule.aliasedToId ?? parseEntry?.parseId ?? parseEntry?.id,
 					...armFacts,
 					...(rule.copyOf === undefined ? {} : { copyOf: rule.copyOf }),
+					...wordFactsOf(rule),
 					multiplicity
 				}
 			];
@@ -992,8 +998,15 @@ export function deriveValuesForRule(
 	}
 }
 
+function wordFactsOf(rule: SymbolRule<'normalize'>): Pick<NodeRef, 'relaxedKeywords' | 'reservedWordsets'> {
+	return {
+		...(rule.relaxedKeywords === undefined ? {} : { relaxedKeywords: rule.relaxedKeywords }),
+		...(rule.reservedWordsets === undefined ? {} : { reservedWordsets: rule.reservedWordsets })
+	};
+}
+
 export function dedupeValues(values: NodeOrTerminal[]): NodeOrTerminal[] {
-	const seen = new Set<string>();
+	const seen = new Map<string, number>();
 	const result: NodeOrTerminal[] = [];
 	for (const v of values) {
 		const parseKind = v.parseKind?.name ?? '';
@@ -1001,9 +1014,16 @@ export function dedupeValues(values: NodeOrTerminal[]): NodeOrTerminal[] {
 		const key = isNodeRef(v)
 			? `node-ref:${nodeName ?? '?'}:${parseKind}:${v.multiplicity}:${v.parseName ?? ''}`
 			: `terminal:${v.value ?? ''}:${parseKind}:${v.multiplicity}:${v.parseName ?? ''}`;
-		if (!seen.has(key)) {
-			seen.add(key);
+		const at = seen.get(key);
+		if (at === undefined) {
+			seen.set(key, result.length);
 			result.push(v);
+		} else result[at] = withUnitedWordFacts(result[at]!);
+		function withUnitedWordFacts(held: NodeOrTerminal): NodeOrTerminal {
+			if (v.relaxedKeywords === undefined && v.reservedWordsets === undefined) return held;
+			const relaxed = new Set([...(held.relaxedKeywords ?? []), ...(v.relaxedKeywords ?? [])]);
+			const wordsets = new Set([...(held.reservedWordsets ?? []), ...(v.reservedWordsets ?? [])]);
+			return { ...held, ...(relaxed.size === 0 ? {} : { relaxedKeywords: [...relaxed] }), ...(wordsets.size === 0 ? {} : { reservedWordsets: [...wordsets] }) };
 		}
 	}
 	return result;
@@ -1069,14 +1089,15 @@ export type ModelType =
 	| 'envelope'
 	| 'branch'
 	| 'polymorph'
-	| 'alias'
+	| 'supertypeEnvelope'
 	| 'supertype'
 	| 'enum'
 	| 'keyword'
 	| 'punctuation'
 	| 'pattern'
 	| 'lexedPattern'
-	| 'list';
+	| 'list'
+	| 'alias';
 
 export interface KindFacts {
 	readonly kindEntries: readonly GeneratedKindEntry[];
@@ -1092,7 +1113,58 @@ function provenanceOf(
 	return { renamedFrom: own(ctx.provenance?.renamedFrom), splitFrom: own(ctx.provenance?.splitFrom), variantOf: own(ctx.provenance?.variantOf) };
 }
 
+export interface KindIdentity {
+	readonly kind: string;
+	readonly kindEntry: GeneratedKindEntry | undefined;
+	readonly seated: boolean;
+	readonly ownSurface: boolean;
+	readonly renamedFrom: string | undefined;
+	readonly splitFrom: string | undefined;
+	readonly variantOf: string | undefined;
+	readonly display: DisplayStamp;
+	readonly typeName: string;
+	readonly hidden: boolean;
+	readonly factoryName: string | undefined;
+	readonly irKey: string;
+	readonly annotations: RuleAnnotations | undefined;
+}
+
+export interface KindIdentityCtx extends KindFacts {
+	readonly annotations: AnyRule['annotations'];
+	readonly factoryName?: string;
+	readonly irKey?: string;
+	readonly hidden?: boolean;
+	readonly rowless?: RowlessDisplaySource;
+}
+
+export function kindIdentityOf(kind: string, opts: KindIdentityCtx): KindIdentity {
+	const derived = nameNode(kind);
+	const hidden = opts.hidden === true;
+	const kindEntry = findOwnKindEntry(opts.kindEntries, kind);
+	const seated = seatedOf(opts.annotations, kindEntry);
+	const { renamedFrom, splitFrom, variantOf } = provenanceOf(kind, opts);
+	return {
+		kind,
+		kindEntry,
+		seated,
+		ownSurface: !seated || opts.supertypeArms?.has(kind) === true,
+		renamedFrom,
+		splitFrom,
+		variantOf,
+		display: stampDisplay(kind, kindEntry, opts.kindEntries, opts.rowless ?? 'phantom'),
+		typeName: derived.typeName,
+		hidden,
+		factoryName: hidden ? undefined : (opts.factoryName ?? derived.factoryName),
+		irKey: opts.irKey ?? derived.irKey,
+		annotations: opts.annotations
+	};
+}
+
 export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
+	static [Symbol.hasInstance]<V>(value: unknown extends V ? V : [Extract<V, { readonly modelType: 'alias' }>] extends [never] ? V : never): boolean {
+		return Function.prototype[Symbol.hasInstance].call(this, value);
+	}
+
 	readonly kind: string;
 	readonly kindEntry?: GeneratedKindEntry;
 	readonly seated: boolean;
@@ -1109,12 +1181,10 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 	typeKey?: string;
 	builderPath?: readonly string[];
 	builderPathAlternates?: readonly (readonly string[])[];
-	aliasStorageNode?: AssembledNode;
-	aliasDisplays: readonly AssembledNode[] = [];
 	abstract readonly modelType: ModelType;
 
 	get kindId(): number | undefined {
-		return this.kindEntry?.id;
+		return kindIdOf(this);
 	}
 
 	get endTerminals(): readonly EdgeTerminal[] {
@@ -1151,10 +1221,6 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 		return this.rule.metadata;
 	}
 
-	get aliasStorage(): string | undefined {
-		return aliasStorageOf(this.rule.metadata);
-	}
-
 	get diagnosticRule(): R {
 		return this.rule;
 	}
@@ -1186,23 +1252,26 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 			rowless?: RowlessDisplaySource;
 		}
 	) {
-		this.kind = kind;
 		this.rule = rule;
 		this.wordMatcher = opts.wordMatcher;
-		const derived = nameNode(kind);
-		this.typeName = derived.typeName;
-		this.hidden = opts.hidden === true;
-		this.factoryName = this.hidden ? undefined : (opts.factoryName ?? derived.factoryName);
-		this.irKey = opts.irKey ?? derived.irKey;
-		this.kindEntry = findOwnKindEntry(opts.kindEntries, kind);
-		this.seated = seatedOf(rule.annotations, this.kindEntry);
-		this.ownSurface = !this.seated || opts.supertypeArms?.has(kind) === true;
-		({ renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, variantOf: this.variantOf } = provenanceOf(kind, opts));
-		this.display = stampDisplay(kind, this.kindEntry, opts.kindEntries, opts.rowless ?? 'phantom');
+		({
+			kind: this.kind,
+			kindEntry: this.kindEntry,
+			seated: this.seated,
+			ownSurface: this.ownSurface,
+			renamedFrom: this.renamedFrom,
+			splitFrom: this.splitFrom,
+			variantOf: this.variantOf,
+			display: this.display,
+			typeName: this.typeName,
+			hidden: this.hidden,
+			factoryName: this.factoryName,
+			irKey: this.irKey
+		} = kindIdentityOf(kind, { ...opts, annotations: rule.annotations }));
 	}
 
 	get surfaceHidden(): boolean {
-		return surfaceHiddenOf(this.kindEntry, this.kind);
+		return surfaceHiddenOfIdentity(this);
 	}
 
 	get transparent(): boolean {
@@ -1214,21 +1283,19 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 	}
 
 	get rawFactoryName(): string | undefined {
-		if (this.factoryName === undefined) return undefined;
-		return `build${this.typeName}`;
+		return rawFactoryNameOf(this);
 	}
 
 	get configTypeName(): string {
-		return `${this.typeName}Config`;
+		return configTypeNameOf(this);
 	}
 
 	get fromInputTypeName(): string {
-		return `Loose${this.typeName}`;
+		return fromInputTypeNameOf(this);
 	}
 
 	get fromFunctionName(): string | undefined {
-		if (this.factoryName === undefined) return undefined;
-		return `coerceTo${this.typeName}`;
+		return fromFunctionNameOf(this);
 	}
 }
 
@@ -1291,7 +1358,7 @@ export class AssembledNonterminal {
 	delimiterRole?: DelimiterFacetRole;
 	contentLeaf?: string;
 	effectiveWordsets?: readonly string[];
-	checksReserved?: boolean;
+	reservedWords?: readonly string[];
 	splicedEnvelope?: string;
 
 	get storageName(): string {
@@ -1365,9 +1432,10 @@ export function concreteKindsOf(kind: string, ctx: NodesCtx): string[] {
 		seen.add(name);
 		const node = ctx.nodes.get(name);
 		if (node === undefined) return [];
-		if (!(node instanceof AssembledSupertype)) return [name];
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AssembledSupertype)) return [name];
 		const concrete = new Set<string>();
-		for (const subtype of node.subtypeNames) for (const found of walk(subtype)) concrete.add(found);
+		for (const subtype of nodeStorage.subtypeNames) for (const found of walk(subtype)) concrete.add(found);
 		return [...concrete];
 	};
 	return walk(kind);
@@ -1375,8 +1443,9 @@ export function concreteKindsOf(kind: string, ctx: NodesCtx): string[] {
 
 export function defaultConcreteKindOf(kind: string, ctx: NodesCtx): string | undefined {
 	const node = ctx.nodes.get(kind);
-	if (!(node instanceof AssembledSupertype)) return kind;
-	const chosen = node.defaultVariantSubtype;
+	const nodeStorage = storageNodeOf(node);
+	if (!(nodeStorage instanceof AssembledSupertype)) return kind;
+	const chosen = nodeStorage.defaultVariantSubtype;
 	return chosen === undefined ? undefined : defaultConcreteKindOf(storageKindOfRef(chosen.node), ctx);
 }
 
@@ -1477,12 +1546,13 @@ export function resolveSlotAliasPairs(
 	for (const parseKind of valueParseKindsOf(slot)) {
 		const normalized = parseKind.startsWith('_') ? parseKind.slice(1) : parseKind;
 		const node = ctx.nodes.get(parseKind) ?? ctx.nodes.get(normalized);
-		if (node instanceof AssembledSupertype) candidates.push(...(node.subtypeRestampPairs ?? []));
+		const nodeStorage = storageNodeOf(node);
+		if (nodeStorage instanceof AssembledSupertype) candidates.push(...(nodeStorage.subtypeRestampPairs ?? []));
 	}
 	const readAsItself = ([parseKind, storage]: readonly [string, string]): boolean => {
 		const display = ctx.nodes.get(parseKind);
 		const stored = ctx.nodes.get(storage);
-		return (display instanceof AssembledAlias || display?.aliasStorageNode !== undefined) && stored !== undefined && !isTerminalNode(stored);
+		return (display?.modelType === 'supertypeEnvelope' || display?.modelType === 'alias') && stored !== undefined && !isTerminalNode(stored);
 	};
 	const storagesByParseName = new Map<string, Set<string>>();
 	for (const [parseKind, storage] of candidates.filter((pair) => !readAsItself(pair))) {
@@ -1643,14 +1713,13 @@ function existingSupertypeClosureOf(slot: AssembledNonterminal, ctx: KindedDeriv
 	return closure;
 }
 
-export function fixedTextOfKind(node: AssembledNodeBase | undefined): string | undefined {
-	if (node === undefined) return undefined;
-	const assembled = node as AssembledNode;
-	return isFixedTextLeaf(assembled) ? assembled.text : undefined;
+export function fixedTextOfKind(node: AssembledNode | undefined): string | undefined {
+	const storage = node === undefined ? undefined : storageNodeOf(node);
+	return storage !== undefined && isFixedTextLeaf(storage) ? storage.text : undefined;
 }
 
 export interface SeparatorTextCtx {
-	readonly nodes: ReadonlyMap<string, AssembledNodeBase>;
+	readonly nodes: ReadonlyMap<string, AssembledNode>;
 }
 
 export function separatorCandidateTexts(list: AssembledList, ctx: SeparatorTextCtx): readonly { readonly name: string; readonly text: string }[] {
@@ -1660,37 +1729,48 @@ export function separatorCandidateTexts(list: AssembledList, ctx: SeparatorTextC
 }
 
 export function isDepthLeaf(node: AssembledNode): boolean {
-	return isFixedTextLeaf(node) && node.text !== undefined && isDepthText(node.text);
+	const nodeStorage = storageNodeOf(node);
+	return isFixedTextLeaf(nodeStorage) && nodeStorage.text !== undefined && isDepthText(nodeStorage.text);
 }
 
 export function kindIdText(node: AssembledNode): string | undefined {
-	if (isFixedTextLeaf(node)) return isDepthLeaf(node) ? undefined : node.text || undefined;
-	if (node.modelType === 'pattern') return node.fixedLiteralText || undefined;
+	const nodeStorage = storageNodeOf(node);
+	if (isFixedTextLeaf(nodeStorage)) return isDepthLeaf(node) ? undefined : nodeStorage.text || undefined;
+	if (nodeStorage.modelType === 'pattern') return nodeStorage.fixedLiteralText || undefined;
 	return undefined;
 }
 
 export function storageTargetOf(node: AssembledNode, ctx: NodesCtx): AssembledNode {
-	if (node instanceof AssembledSupertype && node.subtypeNames.length === 1) {
-		const sole = ctx.nodes.get(node.subtypeNames[0]!);
+	const nodeStorage = storageNodeOf(node);
+	if (nodeStorage instanceof AssembledSupertype && nodeStorage.subtypeNames.length === 1) {
+		const sole = ctx.nodes.get(nodeStorage.subtypeNames[0]!);
 		if (sole !== undefined) return storageTargetOf(sole, ctx);
 	}
 	return node;
 }
 
-export function isKindIdStored(node: AssembledNode): node is AssembledKeyword | AssembledPunctuation | AssembledEnum {
-	return node.storage === 'kindId';
+export function isKindIdStored(node: StorageNode): node is AssembledKeyword | AssembledPunctuation | AssembledEnum;
+export function isKindIdStored(node: AssembledNode): node is AssembledKeyword | AssembledPunctuation | AssembledEnum | AssembledAlias<AssembledKeyword | AssembledPunctuation | AssembledEnum>;
+export function isKindIdStored(node: AssembledNode): boolean {
+	return storageNodeOf(node).storage === 'kindId';
 }
 
-export function isTerminalNode(node: AssembledNode): node is AssembledPattern | AssembledKeyword | AssembledPunctuation | AssembledEnum {
-	return node.modelType === 'pattern' || isKindIdStored(node);
+export function isTerminalNode(node: StorageNode): node is AssembledPattern | AssembledKeyword | AssembledPunctuation | AssembledEnum;
+export function isTerminalNode(node: AssembledNode): node is AssembledPattern | AssembledKeyword | AssembledPunctuation | AssembledEnum | AssembledAlias<AssembledPattern | AssembledKeyword | AssembledPunctuation | AssembledEnum>;
+export function isTerminalNode(node: AssembledNode): boolean {
+	return storageNodeOf(node).modelType === 'pattern' || isKindIdStored(node);
 }
 
-export function isLexicalToken(node: AssembledNode | undefined): node is Extract<AssembledNode, AssembledLeaf> | AssembledLexedPattern {
-	return node instanceof AssembledLeaf || node instanceof AssembledLexedPattern;
+export function isLexicalToken(node: StorageNode | undefined): node is Extract<AssembledNode, AssembledLeaf> | AssembledLexedPattern;
+export function isLexicalToken(node: AssembledNode | undefined): node is Extract<AssembledNode, AssembledLeaf> | AssembledLexedPattern | AssembledAlias<Extract<AssembledNode, AssembledLeaf> | AssembledLexedPattern>;
+export function isLexicalToken(node: AssembledNode | undefined): boolean {
+	return storageNodeOf(node) instanceof AssembledLeaf || storageNodeOf(node) instanceof AssembledLexedPattern;
 }
 
-export function isPatternLeaf(node: AssembledNode): node is AssembledPattern {
-	return node instanceof AssembledPattern;
+export function isPatternLeaf(node: StorageNode): node is AssembledPattern;
+export function isPatternLeaf(node: AssembledNode): node is AssembledPattern | AssembledAlias<AssembledPattern>;
+export function isPatternLeaf(node: AssembledNode): boolean {
+	return storageNodeOf(node) instanceof AssembledPattern;
 }
 
 export function literalLeafText(rule: RenderRule): string | undefined {
@@ -1707,14 +1787,16 @@ export interface WrittenWordCtx {
 export function writtenWordOf(kind: string, ctx: WrittenWordCtx): string | null | undefined {
 	const { nodes, field } = ctx;
 	const node = nodes.get(kind);
-	if (!(node instanceof AbstractAssembledCompound)) return undefined;
-	const members = renderRuleWalker.fold(node.renderRule, [] as RenderRule[], (found, rule) => (rule.fieldName === field ? [...found, rule] : found));
+	const nodeStorage = storageNodeOf(node);
+	if (!(nodeStorage instanceof AbstractAssembledCompound)) return undefined;
+	const members = renderRuleWalker.fold(nodeStorage.renderRule, [] as RenderRule[], (found, rule) => (rule.fieldName === field ? [...found, rule] : found));
 	if (members.length === 0) return undefined;
 	const words = new Set<string>();
 	const written = (rule: RenderRule): boolean => {
 		if (rule.type === CHOICE) return rule.members.length > 0 && rule.members.every(written);
 		const target = rule.type === SYMBOL ? nodes.get(rule.name) : undefined;
-		const text = literalLeafText(rule) ?? (target !== undefined && isFixedTextLeaf(target) ? target.text : undefined);
+		const targetStorage = storageNodeOf(target);
+		const text = literalLeafText(rule) ?? (targetStorage !== undefined && isFixedTextLeaf(targetStorage) ? targetStorage.text : undefined);
 		if (text === undefined) return false;
 		if (text.trim() !== '') words.add(text);
 		return true;
@@ -1722,48 +1804,57 @@ export function writtenWordOf(kind: string, ctx: WrittenWordCtx): string | null 
 	return members.every(written) && words.size === 1 ? [...words][0]! : null;
 }
 
-export function isFixedTextLeaf(node: AssembledNode): node is AssembledKeyword | AssembledPunctuation {
-	return isKindIdStored(node) && !(node instanceof AssembledEnum);
+export function isFixedTextLeaf(node: StorageNode): node is AssembledKeyword | AssembledPunctuation;
+export function isFixedTextLeaf(node: AssembledNode): node is AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>;
+export function isFixedTextLeaf(node: AssembledNode): boolean {
+	return isKindIdStored(node) && !(storageNodeOf(node) instanceof AssembledEnum);
 }
 
-export function layoutNodeOf(node: AssembledNode): AssembledNode {
-	return node.aliasStorageNode === undefined || isFixedTextLeaf(node) ? node : node.aliasStorageNode;
-}
-
-export function layoutDisplaysOf(node: AssembledNode): readonly AssembledNode[] {
-	return node.aliasDisplays.filter((display) => layoutNodeOf(display) === node);
-}
-
-export function isBuilderTextLeaf(node: AssembledNode): node is AssembledKeyword | AssembledPunctuation {
+export function isBuilderTextLeaf(node: StorageNode): node is AssembledKeyword | AssembledPunctuation;
+export function isBuilderTextLeaf(node: AssembledNode): node is AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>;
+export function isBuilderTextLeaf(node: AssembledNode): boolean {
 	return isFixedTextLeaf(node) && node.factoryName !== undefined;
 }
 
 export function suppliesNoContent(node: AssembledNode): boolean {
-	return node instanceof AbstractAssembledCompound ? node.slots.length === 0 : isBuilderTextLeaf(node);
+	const nodeStorage = storageNodeOf(node);
+	return nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.slots.length === 0 : isBuilderTextLeaf(node);
 }
 
-export function isBuilderlessPunctuationLeaf(node: AssembledNode): node is AssembledPunctuation {
-	return node instanceof AssembledPunctuation && node.factoryName === undefined;
+export function isBuilderlessPunctuationLeaf(node: StorageNode): node is AssembledPunctuation;
+export function isBuilderlessPunctuationLeaf(node: AssembledNode): node is AssembledPunctuation | AssembledAlias<AssembledPunctuation>;
+export function isBuilderlessPunctuationLeaf(node: AssembledNode): boolean {
+	return storageNodeOf(node) instanceof AssembledPunctuation && node.factoryName === undefined;
 }
 
-export function isWordOrBuilderTextLeaf(node: AssembledNode): node is AssembledKeyword | AssembledPunctuation {
-	return node instanceof AssembledKeyword || isBuilderTextLeaf(node);
+export function isWordOrBuilderTextLeaf(node: StorageNode): node is AssembledKeyword | AssembledPunctuation;
+export function isWordOrBuilderTextLeaf(node: AssembledNode): node is AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>;
+export function isWordOrBuilderTextLeaf(node: AssembledNode): boolean {
+	return storageNodeOf(node) instanceof AssembledKeyword || isBuilderTextLeaf(node);
 }
 
-export function isVisiblePunctuationLeaf(node: AssembledNode): node is AssembledPunctuation {
-	return node instanceof AssembledPunctuation && !node.hidden;
+export function isVisiblePunctuationLeaf(node: StorageNode): node is AssembledPunctuation;
+export function isVisiblePunctuationLeaf(node: AssembledNode): node is AssembledPunctuation | AssembledAlias<AssembledPunctuation>;
+export function isVisiblePunctuationLeaf(node: AssembledNode): boolean {
+	return storageNodeOf(node) instanceof AssembledPunctuation && !node.hidden;
 }
 
-export function isHiddenPunctuationLeaf(node: AssembledNode): node is AssembledPunctuation {
-	return node instanceof AssembledPunctuation && node.hidden;
+export function isHiddenPunctuationLeaf(node: StorageNode): node is AssembledPunctuation;
+export function isHiddenPunctuationLeaf(node: AssembledNode): node is AssembledPunctuation | AssembledAlias<AssembledPunctuation>;
+export function isHiddenPunctuationLeaf(node: AssembledNode): boolean {
+	return storageNodeOf(node) instanceof AssembledPunctuation && node.hidden;
 }
 
-export function isWordOrVisibleTextLeaf(node: AssembledNode): node is AssembledKeyword | AssembledPunctuation {
-	return node instanceof AssembledKeyword || (isFixedTextLeaf(node) && !node.hidden);
+export function isWordOrVisibleTextLeaf(node: StorageNode): node is AssembledKeyword | AssembledPunctuation;
+export function isWordOrVisibleTextLeaf(node: AssembledNode): node is AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>;
+export function isWordOrVisibleTextLeaf(node: AssembledNode): boolean {
+	return storageNodeOf(node) instanceof AssembledKeyword || (isFixedTextLeaf(node) && !node.hidden);
 }
 
-export function isHiddenPresenceMarker(node: AssembledNode): node is AssembledKeyword {
-	return node instanceof AssembledKeyword && node.surfaceHidden;
+export function isHiddenPresenceMarker(node: StorageNode): node is AssembledKeyword;
+export function isHiddenPresenceMarker(node: AssembledNode): node is AssembledKeyword | AssembledAlias<AssembledKeyword>;
+export function isHiddenPresenceMarker(node: AssembledNode): boolean {
+	return storageNodeOf(node) instanceof AssembledKeyword && node.surfaceHidden;
 }
 
 export interface CompoundOpts extends KindFacts {
@@ -2116,7 +2207,7 @@ export function slotFilledWhenOmitted(slot: { values: readonly NodeOrTerminal[] 
 	if (value.storageKindId === undefined) return false;
 	const target = ctx.nodeByKindId.get(value.storageKindId);
 	if (target === undefined) return false;
-	return target.rawFactoryName !== undefined && target.argumentOptional(ctx);
+	return target.rawFactoryName !== undefined && storageNodeOf(target).argumentOptional(ctx);
 }
 
 export function isFixedTextValue(value: NodeOrTerminal): boolean {
@@ -2133,7 +2224,7 @@ function fillsItself(slot: AssembledNonterminal): boolean {
 	const value = soleRequiredValue(slot);
 	if (value === undefined) return false;
 	if (!isNodeRef(value)) return isTerminalValue(value);
-	return !isUnresolvedRef(value.node) && value.node.parameterless;
+	return !isUnresolvedRef(value.node) && storageNodeOf(value.node).parameterless;
 }
 
 export class AssembledBranch extends AbstractAssembledCompound {
@@ -2149,7 +2240,8 @@ export class AssembledLexedPattern extends AbstractAssembledCompound {
 }
 
 export function isDelimiterToken(node: AssembledNode | undefined): node is AssembledLexedPattern & { readonly delimiterOf: string } {
-	return node instanceof AssembledLexedPattern && node.delimiterOf !== undefined;
+	const nodeStorage = storageNodeOf(node);
+	return nodeStorage instanceof AssembledLexedPattern && nodeStorage.delimiterOf !== undefined;
 }
 
 export interface DelimiterPreference {
@@ -2158,8 +2250,9 @@ export interface DelimiterPreference {
 	readonly facet: AssembledNonterminal;
 }
 
-export function delimiterPreferenceOf(node: object): DelimiterPreference | undefined {
-	return node instanceof AbstractAssembledCompound ? node.delimiterPreference : undefined;
+export function delimiterPreferenceOf(node: AssembledNode | { readonly slots: readonly AssembledNonterminal[] }): DelimiterPreference | undefined {
+	const nodeStorage = 'modelType' in node ? storageNodeOf(node) : node;
+	return nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.delimiterPreference : undefined;
 }
 
 export function isLexedRule(rule: RenderRule): boolean {
@@ -2168,7 +2261,7 @@ export function isLexedRule(rule: RenderRule): boolean {
 
 export class AssembledEnvelope<
 	R extends RenderRule = RenderRule,
-	M extends 'envelope' | 'polymorph' | 'list' | 'alias' = 'envelope'
+	M extends 'envelope' | 'polymorph' | 'list' | 'supertypeEnvelope' = 'envelope'
 > extends AbstractAssembledCompound<R> {
 	readonly modelType: M = 'envelope' as M;
 }
@@ -2182,15 +2275,15 @@ export class AssembledPolymorph extends AssembledEnvelope<RenderRule, 'polymorph
 	}
 }
 
-export class AssembledAlias extends AssembledEnvelope<RenderRule, 'alias'> {
-	override readonly modelType = 'alias' as const;
+export class AssembledSupertypeEnvelope extends AssembledEnvelope<RenderRule, 'supertypeEnvelope'> {
+	override readonly modelType = 'supertypeEnvelope' as const;
 	readonly aliasTypeId: number;
 
 	constructor(kind: string, simplifiedRule: SimplifiedRule, renderRule: RenderRule, opts: CompoundOpts) {
 		super(kind, simplifiedRule, renderRule, opts);
 		if (opts.aliasTypeId === undefined) {
 			throw new Error(
-				`AssembledAlias: '${kind}' has no alias type id — its display has no alias row in the kind catalog`
+				`AssembledSupertypeEnvelope: '${kind}' has no alias type id — its display has no alias row in the kind catalog`
 			);
 		}
 		this.aliasTypeId = opts.aliasTypeId;
@@ -2212,15 +2305,18 @@ export function isLeafShapedMember(rule: SimplifiedRule): boolean {
 	}
 }
 
-export type AuthoredCompound = AssembledBranch | AssembledLexedPattern | AssembledEnvelope | AssembledPolymorph | AssembledAlias;
+export type AuthoredCompound = AssembledBranch | AssembledLexedPattern | AssembledEnvelope | AssembledPolymorph | AssembledSupertypeEnvelope;
 
-export function isAuthoredCompound(node: AssembledNode): node is AuthoredCompound {
-	return node instanceof AbstractAssembledCompound && !(node instanceof AssembledList);
+export function isAuthoredCompound(node: StorageNode): node is AuthoredCompound;
+export function isAuthoredCompound(node: AssembledNode): node is AuthoredCompound | AssembledAlias<AuthoredCompound>;
+export function isAuthoredCompound(node: AssembledNode): boolean {
+	return storageNodeOf(node) instanceof AbstractAssembledCompound && !(storageNodeOf(node) instanceof AssembledList);
 }
 
 export function optionalFlankSlots(node: AssembledNode): readonly AssembledNonterminal[] {
-	if (!isAuthoredCompound(node)) return [];
-	return node.slots.filter((slot) => slot.leadingDelimiter === 'optional' || slot.trailingDelimiter === 'optional');
+	const nodeStorage = storageNodeOf(node);
+	if (!isAuthoredCompound(nodeStorage)) return [];
+	return nodeStorage.slots.filter((slot) => slot.leadingDelimiter === 'optional' || slot.trailingDelimiter === 'optional');
 }
 
 export function separatorRequired(list: AssembledList): boolean {
@@ -2234,9 +2330,9 @@ export type CompoundClass =
 	| typeof AssembledLexedPattern
 	| typeof AssembledEnvelope
 	| typeof AssembledPolymorph
-	| typeof AssembledAlias;
+	| typeof AssembledSupertypeEnvelope;
 
-export type CompoundModelType = 'envelope' | 'branch' | 'polymorph' | 'alias';
+export type CompoundModelType = 'envelope' | 'branch' | 'polymorph' | 'supertypeEnvelope';
 
 export interface CompoundModelTypeCtx {
 	readonly simplifiedRules: Readonly<Record<string, SimplifiedRule>>;
@@ -2250,7 +2346,7 @@ export function compoundModelTypeFor(
 	ctx: CompoundModelTypeCtx
 ): CompoundModelType {
 	const body = simplifiedRule;
-	if (isAliasEnvelopeKind(kind, ctx)) return 'alias';
+	if (isAliasEnvelopeKind(kind, ctx)) return 'supertypeEnvelope';
 	if (body.type === SYMBOL) return 'envelope';
 	if (body.type === SEQ && body.members.length === 0) return 'envelope';
 	if (body.type === CHOICE && (body.multiplicity === 'array' || body.multiplicity === 'nonEmptyArray'))
@@ -2266,7 +2362,7 @@ const COMPOUND_CLASS_BY_MODEL_TYPE: Record<CompoundModelType, CompoundClass> = {
 	envelope: AssembledEnvelope,
 	branch: AssembledBranch,
 	polymorph: AssembledPolymorph,
-	alias: AssembledAlias
+	supertypeEnvelope: AssembledSupertypeEnvelope
 };
 
 export function aliasContentRefs(body: SimplifiedRule | undefined): readonly { readonly name: string }[] | undefined {
@@ -2288,7 +2384,7 @@ export function isAliasEnvelopeKind(display: string, ctx: CompoundModelTypeCtx):
 export function aliasEnvelopeOf(ref: { readonly aliasedTo?: string }, ctx: CompoundModelTypeCtx): string | undefined {
 	const display = ref.aliasedTo;
 	if (display === undefined) return undefined;
-	return isAliasEnvelopeKind(display, ctx) || aliasStorageOf(ctx.simplifiedRules[display]?.metadata) !== undefined ? display : undefined;
+	return isAliasEnvelopeKind(display, ctx) ? display : undefined;
 }
 export function branchClassFor(kind: string, simplifiedRule: SimplifiedRule, ctx: CompoundModelTypeCtx): CompoundClass {
 	return COMPOUND_CLASS_BY_MODEL_TYPE[compoundModelTypeFor(kind, simplifiedRule, ctx)];
@@ -2695,18 +2791,140 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 		return extractSeparatorString(this.rule.separator);
 	}
 }
-export type AssembledNode =
+export function kindIdOf(identity: { readonly kindEntry?: GeneratedKindEntry | undefined }): number | undefined {
+	return identity.kindEntry?.id;
+}
+
+export function surfaceHiddenOfIdentity(identity: { readonly kindEntry?: GeneratedKindEntry | undefined; readonly kind: string }): boolean {
+	return surfaceHiddenOf(identity.kindEntry, identity.kind);
+}
+
+export function rawFactoryNameOf(identity: { readonly factoryName?: string | undefined; readonly typeName: string }): string | undefined {
+	if (identity.factoryName === undefined) return undefined;
+	return `build${identity.typeName}`;
+}
+
+export function configTypeNameOf(identity: Pick<KindIdentity, 'typeName'>): string {
+	return `${identity.typeName}Config`;
+}
+
+export function fromInputTypeNameOf(identity: Pick<KindIdentity, 'typeName'>): string {
+	return `Loose${identity.typeName}`;
+}
+
+export function fromFunctionNameOf(identity: { readonly factoryName?: string | undefined; readonly typeName: string }): string | undefined {
+	if (identity.factoryName === undefined) return undefined;
+	return `coerceTo${identity.typeName}`;
+}
+
+export class AssembledAlias<T extends StorageNode = StorageNode> {
+	readonly modelType = 'alias' as const;
+	readonly kind: string;
+	readonly kindEntry: GeneratedKindEntry | undefined;
+	readonly seated: boolean;
+	readonly ownSurface: boolean;
+	readonly renamedFrom: string | undefined;
+	readonly splitFrom: string | undefined;
+	readonly variantOf: string | undefined;
+	readonly display: DisplayStamp;
+	typeName: string;
+	readonly hidden: boolean;
+	factoryName: string | undefined;
+	irKey: string;
+	readonly annotations: RuleAnnotations | undefined;
+	typeKey: string | undefined = undefined;
+	builderPath: readonly string[] | undefined = undefined;
+	builderPathAlternates: readonly (readonly string[])[] | undefined = undefined;
+	userFacing: boolean = true;
+	factoryInline: boolean = false;
+	triviaInterior: boolean = false;
+	grammarRoot: boolean = false;
+	externalRole: ExternalRole['role'] | undefined = undefined;
+	readonly variantChildKinds: readonly string[] = [];
+	readonly storageTypeId: number;
+	readonly #table: ReadonlyMap<number, AssembledNode>;
+	#storageNode: T | undefined;
+
+	constructor(identity: KindIdentity, storageTypeId: number, table: ReadonlyMap<number, AssembledNode>) {
+		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, annotations: this.annotations } = identity);
+		this.storageTypeId = storageTypeId;
+		this.#table = table;
+	}
+
+	get storageNode(): T {
+		if (this.#storageNode !== undefined) return this.#storageNode;
+		const storage = this.#table.get(this.storageTypeId);
+		if (storage === undefined)
+			throw emitShapeFailure({ code: 'alias-storage-missing', ownerKind: this.kind, message: `alias '${this.kind}': no node has its storage kind id ${this.storageTypeId}`, details: { alias: this.kind, storageTypeId: this.storageTypeId } });
+		if (storage.modelType === 'alias')
+			throw emitShapeFailure({ code: 'alias-storage-is-alias', ownerKind: this.kind, message: `alias '${this.kind}': its storage kind id ${this.storageTypeId} is another alias`, details: { alias: this.kind, storageTypeId: this.storageTypeId } });
+		this.#storageNode = storage as T;
+		return this.#storageNode;
+	}
+
+	get kindId(): number | undefined {
+		return kindIdOf(this);
+	}
+
+	get surfaceHidden(): boolean {
+		return surfaceHiddenOfIdentity(this);
+	}
+
+	get rawFactoryName(): string | undefined {
+		return rawFactoryNameOf(this);
+	}
+
+	get configTypeName(): string {
+		return configTypeNameOf(this);
+	}
+
+	get fromInputTypeName(): string {
+		return fromInputTypeNameOf(this);
+	}
+
+	get fromFunctionName(): string | undefined {
+		return fromFunctionNameOf(this);
+	}
+}
+
+export type StorageNode =
 	| AssembledBranch
 	| AssembledLexedPattern
 	| AssembledEnvelope
 	| AssembledPolymorph
-	| AssembledAlias
+	| AssembledSupertypeEnvelope
 	| AssembledPattern
 	| AssembledKeyword
 	| AssembledPunctuation
 	| AssembledEnum
 	| AssembledSupertype
 	| AssembledList;
+
+export type AssembledNode = StorageNode | AssembledAlias;
+
+export function storageNodeOf<T extends StorageNode>(node: T | AssembledAlias<T>): T;
+export function storageNodeOf<T extends StorageNode>(node: T | AssembledAlias<T> | undefined): T | undefined;
+export function storageNodeOf<T extends StorageNode>(node: T | AssembledAlias<T> | undefined): T | undefined {
+	if (node === undefined) return undefined;
+	return (node.modelType === 'alias' ? node.storageNode : node) as T;
+}
+
+export interface DisplayIdsCtx {
+	readonly nodeMap: Pick<NodeMap, 'nodes'>;
+}
+
+export function displayIdsOf(storageKindId: number | undefined, ctx: DisplayIdsCtx): readonly number[] {
+	return (aliasesByStorage(ctx.nodeMap).get(storageKindId ?? -1) ?? []).flatMap((alias) => (alias.kindId === undefined ? [] : [alias.kindId]));
+}
+
+export function aliasesByStorage(nodeMap: Pick<NodeMap, 'nodes'>): ReadonlyMap<number, readonly AssembledAlias[]> {
+	const groups = new Map<number, AssembledAlias[]>();
+	for (const node of nodeMap.nodes.values()) {
+		if (node.modelType !== 'alias') continue;
+		groups.set(node.storageTypeId, [...(groups.get(node.storageTypeId) ?? []), node]);
+	}
+	return groups;
+}
 
 export interface NodesCtx {
 	readonly nodes: ReadonlyMap<string, AssembledNode>;
@@ -2721,7 +2939,8 @@ export const isNullableMultiplicity = (rule: RenderRule): boolean =>
 
 export function isLeftImmediateKind(kind: string, ctx: LeftImmediateCtx): boolean {
 	const node = ctx.nodes.get(kind);
-	if (isLexicalToken(node)) return node.immediate;
+	const nodeStorage = storageNodeOf(node);
+	if (isLexicalToken(nodeStorage)) return nodeStorage.immediate;
 	const rules = ctx.normalizedRules;
 	if (!rules) return false;
 	return leftmostTerminalImmediate(rules[kind], { rules, visiting: new Set([kind]) });
@@ -2949,25 +3168,26 @@ export function patternTrailingEdgeClass(source: string, ctx: { isWordChar: (c: 
 
 export function edgeClassesOfKind(kind: string, ctx: EdgeClassCtx): KindEdgeClasses {
 	const node = ctx.nodes.get(kind);
-	if (node !== undefined && isWordOrVisibleTextLeaf(node)) {
+	const nodeStorage = storageNodeOf(node);
+	if (nodeStorage !== undefined && isWordOrVisibleTextLeaf(nodeStorage)) {
 		return {
-			starts: charEdgeClass(node.text[0], ctx),
-			ends: charEdgeClass(node.text[node.text.length - 1], ctx)
+			starts: charEdgeClass(nodeStorage.text[0], ctx),
+			ends: charEdgeClass(nodeStorage.text[nodeStorage.text.length - 1], ctx)
 		};
 	}
-	if (node instanceof AssembledEnum) {
-		const values = node.values;
+	if (nodeStorage instanceof AssembledEnum) {
+		const values = nodeStorage.values;
 		return {
 			starts: uniformEdgeClass(values.map((v) => charEdgeClass(v[0], ctx))),
 			ends: uniformEdgeClass(values.map((v) => charEdgeClass(v[v.length - 1], ctx)))
 		};
 	}
-	if (node instanceof AssembledPattern) {
-		const fixed = node.fixedLiteralText;
+	if (nodeStorage instanceof AssembledPattern) {
+		const fixed = nodeStorage.fixedLiteralText;
 		if (fixed !== undefined && fixed !== '') {
 			return { starts: charEdgeClass(fixed[0], ctx), ends: charEdgeClass(fixed[fixed.length - 1], ctx) };
 		}
-		const pattern = node.pattern;
+		const pattern = nodeStorage.pattern;
 		if (pattern !== undefined)
 			return { starts: patternLeadingEdgeClass(pattern, ctx), ends: patternTrailingEdgeClass(pattern, ctx) };
 		return { starts: 'varies', ends: 'varies' };
@@ -3004,7 +3224,7 @@ function ruleEdgeClass(
 			if (visiting.has(rule.name)) return 'varies';
 			visiting.add(rule.name);
 			const node = ctx.nodes.get(rule.name);
-			if (node instanceof AssembledLeaf) {
+			if (storageNodeOf(node) instanceof AssembledLeaf) {
 				return edgeClassesOfKind(rule.name, ctx)[side];
 			}
 			return ruleEdgeClass(ctx.normalizedRules?.[rule.name], side, ctx, visiting);
@@ -3021,21 +3241,22 @@ export interface KindEdgeCharSets {
 
 export function edgeCharSetsOfKind(kind: string, ctx: EdgeClassCtx): KindEdgeCharSets {
 	const node = ctx.nodes.get(kind);
-	if (node !== undefined && isWordOrVisibleTextLeaf(node)) {
-		return node.text === ''
+	const nodeStorage = storageNodeOf(node);
+	if (nodeStorage !== undefined && isWordOrVisibleTextLeaf(nodeStorage)) {
+		return nodeStorage.text === ''
 			? {}
-			: { starts: new Set([node.text[0]!]), ends: new Set([node.text[node.text.length - 1]!]) };
+			: { starts: new Set([nodeStorage.text[0]!]), ends: new Set([nodeStorage.text[nodeStorage.text.length - 1]!]) };
 	}
-	if (node instanceof AssembledEnum) {
-		const values = node.values.filter((v) => v !== '');
+	if (nodeStorage instanceof AssembledEnum) {
+		const values = nodeStorage.values.filter((v) => v !== '');
 		if (values.length === 0) return {};
 		return {
 			starts: new Set(values.map((v) => v[0]!)),
 			ends: new Set(values.map((v) => v[v.length - 1]!))
 		};
 	}
-	if (node instanceof AssembledPattern) {
-		const fixed = node.fixedLiteralText;
+	if (nodeStorage instanceof AssembledPattern) {
+		const fixed = nodeStorage.fixedLiteralText;
 		if (fixed !== undefined && fixed !== '') {
 			return { starts: new Set([fixed[0]!]), ends: new Set([fixed[fixed.length - 1]!]) };
 		}
@@ -3087,7 +3308,7 @@ function ruleEdgeCharSet(
 			if (visiting.has(rule.name)) return undefined;
 			visiting.add(rule.name);
 			const node = ctx.nodes.get(rule.name);
-			if (node instanceof AssembledLeaf) {
+			if (storageNodeOf(node) instanceof AssembledLeaf) {
 				return edgeCharSetsOfKind(rule.name, ctx)[side];
 			}
 			return ruleEdgeCharSet(ctx.normalizedRules?.[rule.name], side, ctx, visiting);

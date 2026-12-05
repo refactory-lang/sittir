@@ -4,8 +4,9 @@ import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { stampSplicedEnvelopes } from './spliced-envelopes.ts';
 import { findOwnKindEntry, type GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import {
+	storageNodeOf,
 	AbstractAssembledCompound,
-	AssembledAlias,
+	AssembledSupertypeEnvelope,
 	AssembledEnum,
 	AssembledList,
 	AssembledPattern,
@@ -52,9 +53,9 @@ function irKeyedNodes(nodeMap: NodeMap, kindEntries: KindEntries): IrKeyedNode[]
 	for (const [kind, node] of nodeMap.nodes) {
 		if (node.factoryInline) continue;
 		if (!node.rawFactoryName || !node.fromFunctionName) continue;
-		if (!(node instanceof AbstractAssembledCompound) && !(node instanceof AssembledList)) continue;
-		if (node instanceof AbstractAssembledCompound && !(node instanceof AssembledList) && !node.ownSurface) continue;
-		if (node instanceof AssembledAlias) continue;
+		if (!(storageNodeOf(node) instanceof AbstractAssembledCompound) && !(storageNodeOf(node) instanceof AssembledList)) continue;
+		if (storageNodeOf(node) instanceof AbstractAssembledCompound && !(storageNodeOf(node) instanceof AssembledList) && !node.ownSurface) continue;
+		if (storageNodeOf(node) instanceof AssembledSupertypeEnvelope) continue;
 		if (!hasCatalogEntry(kindEntries, kind)) continue;
 		if (classifyFromEmission(kind, node, { nodeMap, kindEntries }) !== 'emit') continue;
 		const key = node.irKey;
@@ -83,8 +84,9 @@ export interface FlattenedVariantParent {
 function containersOf(nodeMap: NodeMap): ReadonlyMap<string, ReadonlySet<string>> {
 	const out = new Map<string, Set<string>>();
 	for (const [kind, node] of nodeMap.nodes) {
-		if (!(node instanceof AbstractAssembledCompound)) continue;
-		for (const slot of node.slots) for (const value of slot.values) if (isNodeRef(value)) addReferrer(out, storageKindOfRef(value.node), kind);
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AbstractAssembledCompound)) continue;
+		for (const slot of nodeStorage.slots) for (const value of slot.values) if (isNodeRef(value)) addReferrer(out, storageKindOfRef(value.node), kind);
 	}
 	return out;
 }
@@ -95,7 +97,7 @@ function addReferrer(out: Map<string, Set<string>>, child: string, parent: strin
 }
 
 export function hasOneSurface(node: AssembledNode): boolean {
-	return isBuilderTextLeaf(node) || node instanceof AssembledPattern || ownTextLeaf(node) !== undefined;
+	return isBuilderTextLeaf(node) || storageNodeOf(node) instanceof AssembledPattern || ownTextLeaf(node) !== undefined;
 }
 
 export function isFlatLeafOrKeyword(
@@ -139,8 +141,10 @@ function deriveFlattenedVariantParents(
 	const out: FlattenedVariantParent[] = [];
 	const keyByParent = new Map<string, string>();
 	const pending = [...nodeMap.nodes].filter(
-		(entry): entry is [string, AssembledSupertype] =>
-			entry[1] instanceof AssembledSupertype && entry[1].declared && entry[1].subtypes.filter(isNodeRef).length >= 2
+		(entry): entry is [string, AssembledSupertype] => {
+			const entryStorage = storageNodeOf(entry[1]);
+			return entryStorage instanceof AssembledSupertype && entryStorage.declared && entryStorage.subtypes.filter(isNodeRef).length >= 2;
+		}
 	);
 	const routesOf = (kind: string, node: AssembledSupertype): FlattenedVariantRoute[] | 'wait' | null => {
 		const routes: FlattenedVariantRoute[] = [];
@@ -150,14 +154,15 @@ function deriveFlattenedVariantParents(
 			const child = nodeMap.nodes.get(childKind);
 			if (ref.variantOf !== kind || ref.variant === undefined || child === undefined) return null;
 			const nestedParentKey = keyByParent.get(childKind);
-			const facts = { ...(ref.default ? { default: true as const } : {}), ...(child instanceof AssembledPunctuation && child.unbuildable ? { unbuildable: true as const } : {}) };
+			const childStorage = storageNodeOf(child);
+			const facts = { ...(ref.default ? { default: true as const } : {}), ...(childStorage instanceof AssembledPunctuation && childStorage.unbuildable ? { unbuildable: true as const } : {}) };
 			if (nestedParentKey !== undefined) {
 				routes.push({ name: lowerCamelCase(ref.variant), child, nestedParentKey, ...facts });
 			} else if (child.rawFactoryName !== undefined) {
 				routes.push({ name: lowerCamelCase(ref.variant), child, ...facts });
-			} else if (child instanceof AssembledSupertype && pending.some(([k]) => k === childKind)) {
+			} else if (storageNodeOf(child) instanceof AssembledSupertype && pending.some(([k]) => k === childKind)) {
 				waiting = true;
-			} else if (isKindIdStored(child) && !(child instanceof AssembledEnum)) {
+			} else if (isKindIdStored(child) && !(storageNodeOf(child) instanceof AssembledEnum)) {
 				routes.push({ name: lowerCamelCase(ref.variant), child, leaf: true, ...facts });
 			} else {
 				return null;
@@ -193,7 +198,7 @@ function deriveFlattenedVariantParents(
 
 export function isHoistedCompound(node: AssembledNode): boolean {
 	return (
-		node instanceof AbstractAssembledCompound && !(node instanceof AssembledList) && !node.ownSurface
+		storageNodeOf(node) instanceof AbstractAssembledCompound && !(storageNodeOf(node) instanceof AssembledList) && !node.ownSurface
 	);
 }
 
@@ -208,11 +213,12 @@ export function variantAliasWires(
 	isEmitted: (kind: string) => boolean,
 	subs: readonly SubFactory[]
 ): readonly AliasWire[] {
-	if (!(node instanceof AbstractAssembledCompound)) return [];
+	const nodeStorage = storageNodeOf(node);
+	if (!(nodeStorage instanceof AbstractAssembledCompound)) return [];
 	const claimedNames = new Set(subs.map((s) => s.name));
 	const claimedKinds = new Set(subs.flatMap((s) => (s.arm.via === 'node' ? [s.arm.child.kind] : [])));
 	const aliases: AliasWire[] = [];
-	for (const variantChild of node.variantChildKinds) {
+	for (const variantChild of nodeStorage.variantChildKinds) {
 		if (isBlankVariantName(variantChild.name)) continue;
 		const visible = variantChild.kind;
 		const child = nodeMap.nodes.get(visible) ?? nodeMap.nodes.get(`_${visible}`);
@@ -226,7 +232,9 @@ export function variantAliasWires(
 }
 
 export function isNamespaceArm(sub: SubFactory): boolean {
-	return sub.arm.via === 'node' && sub.arm.path.length === 0 && sub.arm.child instanceof AssembledSupertype && sub.arm.child.defaultVariantSubtype === undefined;
+	if (sub.arm.via !== 'node' || sub.arm.path.length !== 0) return false;
+	const child = storageNodeOf(sub.arm.child);
+	return child instanceof AssembledSupertype && child.defaultVariantSubtype === undefined;
 }
 
 export interface FormRoute {
@@ -401,10 +409,11 @@ function deriveArmRoutes(
 				const emitted = hasArms(sub.arm.child.kind);
 				const step = sub.arm.path[0]!;
 				const child = sub.arm.child;
+				const childStorage = storageNodeOf(child);
 				const present =
 					emitted !== undefined
 						? emitted.subs.some((e) => e.name === step) || emitted.aliases.some((a) => a.name === step)
-						: child instanceof AssembledSupertype && variantArmsOf(child).some((arm) => arm.name === step);
+						: childStorage instanceof AssembledSupertype && variantArmsOf(childStorage).some((arm) => arm.name === step);
 				if (!present) {
 					mismatched.push(sub);
 					return false;
@@ -475,7 +484,7 @@ function deriveIrPlan(
 
 	const groups: IrGroup[] = [];
 	for (const [kind, node] of nodeMap.nodes) {
-		if (!isAuthoredSupertype(node) || flattenedKinds.has(kind)) continue;
+		if (node.modelType === 'alias' || !isAuthoredSupertype(node) || flattenedKinds.has(kind)) continue;
 		const groupName = node.irKey;
 		if (groupName === undefined || !isValidIdent(groupName) || usedGroupNames.has(groupName)) continue;
 		const members: IrMember[] = [];
@@ -494,8 +503,8 @@ function deriveIrPlan(
 			}
 			if (sub.factoryInline) continue;
 			if (!sub.rawFactoryName) continue;
-			if (sub instanceof AssembledSupertype || isBuilderlessPunctuationLeaf(sub)) continue;
-			if ((sub instanceof AbstractAssembledCompound || sub instanceof AssembledList) && !hasOneSurface(sub) && !bundleKeyByKind.has(subKind))
+			if (storageNodeOf(sub) instanceof AssembledSupertype || isBuilderlessPunctuationLeaf(sub)) continue;
+			if ((storageNodeOf(sub) instanceof AbstractAssembledCompound || storageNodeOf(sub) instanceof AssembledList) && !hasOneSurface(sub) && !bundleKeyByKind.has(subKind))
 				continue;
 			if (!hasCatalogEntry(kindEntries, subKind)) continue;
 			const memberKey = memberKeyFor(subKind, kind);
@@ -503,7 +512,7 @@ function deriveIrPlan(
 			usedMemberKeys.add(memberKey);
 			if (hasOneSurface(sub)) {
 				members.push({ key: memberKey, node: sub, factory: sub.rawFactoryName });
-			} else if (sub instanceof AbstractAssembledCompound || sub instanceof AssembledList) {
+			} else if (storageNodeOf(sub) instanceof AbstractAssembledCompound || storageNodeOf(sub) instanceof AssembledList) {
 				if (!sub.fromFunctionName) continue;
 				const bundleKey = bundleKeyByKind.get(subKind);
 				if (bundleKey === undefined) {
@@ -542,7 +551,7 @@ function deriveIrPlan(
 		bundles: flat(bundles, (entry) => entry.exportName),
 		keywords: leaves(isBuilderTextLeaf),
 		ownText: flat(ownText, (entry) => entry.node.rawFactoryName!),
-		patterns: leaves((node) => node instanceof AssembledPattern)
+		patterns: leaves((node) => storageNodeOf(node) instanceof AssembledPattern)
 	};
 }
 

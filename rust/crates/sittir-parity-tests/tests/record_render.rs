@@ -570,3 +570,53 @@ fn a_record_rendered_as_a_render_root_keeps_line_breaks_between_unmodified_contr
     let record = *over.records.get(&node_spanning(&tree, source, "try_statement", source)).expect("a statement record");
     assert_eq!(over.render_at(record, ChangedEdges { leading: true, trailing: true }, &options, false).expect("the root render"), source);
 }
+
+#[test]
+fn a_parsed_dash_in_a_class_range_takes_the_sites_a_dash_takes_in_both_storages() {
+    use sittir_regex::render::{kind_ids, options};
+    fn spaced() -> ResolvedOptions {
+        let serde_json::Value::Object(settings) = serde_json::json!({"classRange": {"dash": {"before": kind_ids::_NEWLINE.0}}}) else { unreachable!() };
+        options::Options::read(&settings).expect("the settings read").resolve(&options::defaults()).expect("the dash sites admit a newline")
+    }
+    type Regex = Renders<sittir_regex::RegexGrammar, sittir_regex::render::AnyNode>;
+    let renders: Regex = Renders { grammar: sittir_regex::RegexGrammar, options: spaced, native: sittir_regex::render::render_node_parts };
+    let mut engine = renders.engine();
+    let options = engine.options().clone();
+    for (source, expected) in [("[--/]", "[\n-\n-/]"), ("[a-z]", "[a-z]")] {
+        let tree = Regex::parse(&mut engine, source);
+        let over = renders.read(&tree);
+        let index = index_of(&tree, kind_ids::CHARACTER_CLASS, 0);
+        let alike = renders.node_alike(&tree, &over, index, &options, true).expect("both storages render");
+        assert_eq!(alike, NodeAlike::Rendered, "{source:?}");
+        let native = renders.native(&tree, index, &options, true).expect("a character class").expect("a render");
+        assert_eq!(native, expected, "{source:?}");
+    }
+}
+
+#[test]
+fn this_written_as_a_type_reads_in_both_storages() {
+    type TypeScript = Renders<sittir_typescript::TypeScriptGrammar, sittir_typescript::render::AnyNode>;
+    let renders: TypeScript = Renders { grammar: sittir_typescript::TypeScriptGrammar, options: sittir_typescript::render::options::defaults, native: sittir_typescript::render::render_node_parts };
+    let mut engine = renders.engine();
+    for source in ["function f(): this {}\n", "let a: this;\n", "class C { m(): this {} }\n"] {
+        let tree = TypeScript::parse(&mut engine, source);
+        let seating = tree.seating();
+        let whole: Result<sittir_typescript::render::AnyNode, _> = read_at(&mut seating.cursor(NodeIndex::ROOT), &mut seating.ctx(), NodeIndex::ROOT, Depth::Levels(std::num::NonZeroU32::MAX));
+        assert_eq!(whole.map(|_| ()).map_err(|refusal| format!("{refusal:?}")), Ok(()), "{source:?}: the whole native read");
+        assert_eq!(renders.renders_alike(source), Ok(Alike::Rendered), "{source:?}");
+    }
+}
+
+#[test]
+fn a_type_name_written_as_a_type_reads_in_both_storages() {
+    type TypeScript = Renders<sittir_typescript::TypeScriptGrammar, sittir_typescript::render::AnyNode>;
+    let renders: TypeScript = Renders { grammar: sittir_typescript::TypeScriptGrammar, options: sittir_typescript::render::options::defaults, native: sittir_typescript::render::render_node_parts };
+    let mut engine = renders.engine();
+    for source in ["let a: Foo;\n", "function f(): Foo {}\n", "class C implements Foo {}\n"] {
+        let tree = TypeScript::parse(&mut engine, source);
+        let seating = tree.seating();
+        let whole: Result<sittir_typescript::render::AnyNode, _> = read_at(&mut seating.cursor(NodeIndex::ROOT), &mut seating.ctx(), NodeIndex::ROOT, Depth::Levels(std::num::NonZeroU32::MAX));
+        assert_eq!(whole.map(|_| ()).map_err(|refusal| format!("{refusal:?}")), Ok(()), "{source:?}: the whole native read");
+        assert_eq!(renders.renders_alike(source), Ok(Alike::Rendered), "{source:?}");
+    }
+}

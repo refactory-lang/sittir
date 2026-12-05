@@ -1124,7 +1124,7 @@ export async function emitFactorySourceText(
 		leafPatterns: model.leafPatterns,
 		leafFindings,
 		enumKinds: new Set(Object.keys(model.modelTypes).filter((k) => model.modelTypes[k] === 'enum')),
-		aliasKinds: new Set(Object.keys(model.modelTypes).filter((k) => model.modelTypes[k] === 'alias')),
+		aliasKinds: new Set(Object.keys(model.modelTypes).filter((k) => model.modelTypes[k] === 'supertypeEnvelope')),
 		slotStorage: withPublicNames(model.slotStorage),
 		memberIdOfText: (text) => findEntryForLiteralText(catalog, text)?.id,
 		source,

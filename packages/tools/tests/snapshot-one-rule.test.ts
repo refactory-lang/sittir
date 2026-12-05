@@ -46,13 +46,13 @@ describe('a parsed snapshot takes no tree', () => {
 	}, 120_000);
 });
 
-describe('an alias content snapshots as itself', () => {
-	it.each(STORAGES)('%s: a type identifier content keeps its own kind and text, though it shares its envelope row', async (nodeStorage) => {
-		using ts = await createEngine(typescript, { nodeStorage });
-		const root = ts.parse('class A {}\n', WHOLE);
-		const envelope = kindIn(root, ts.kinds.TypeIdentifier);
+describe('an envelope content snapshots as itself', () => {
+	it.each(STORAGES)('%s: an as-pattern target content keeps its own kind and text', async (nodeStorage) => {
+		using py = await createEngine(python, { nodeStorage });
+		const root = py.parse('with a as b:\n    pass\n', WHOLE);
+		const envelope = kindIn(root, py.kinds.AsPatternTarget);
 		const [, content] = storedSlotValues(envelope).find(([key]) => key === '_content')!;
-		expect(snapshotOf(content as object)).toEqual({ $type: ts.kinds.Identifier, $_layout: { span: { start: { row: 0, column: 0 }, end: { row: 0, column: 1 } } }, $text: 'A' });
+		expect(snapshotOf(content as object)).toEqual({ $type: py.kinds.Identifier, $_layout: { span: { start: { row: 0, column: 0 }, end: { row: 0, column: 1 } } }, $text: 'b' });
 	});
 });
 

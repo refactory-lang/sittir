@@ -975,6 +975,7 @@ export interface Ir<Table extends AnyTable> {
 		readonly unit: typeof F.buildUnitType;
 		readonly array: Table['buildArrayType'];
 		readonly function: Routes<Table>['functionType'];
+		readonly identifier: typeof F.buildIdentifier;
 		readonly macroInvocation: Table['buildMacroInvocation'];
 		readonly never: typeof F.buildNeverType;
 		readonly dynamic: Table['buildDynamicType'];
@@ -1984,6 +1985,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			unit: F.buildUnitType,
 			array: $at('buildArrayType'),
 			function: functionType,
+			identifier: F.buildIdentifier,
 			macroInvocation: $at('buildMacroInvocation'),
 			never: F.buildNeverType,
 			dynamic: $at('buildDynamicType'),

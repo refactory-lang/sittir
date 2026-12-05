@@ -1160,8 +1160,8 @@ mod tests {
         let out = expand(&parse_quote! {
             #[node(choice)]
             pub enum PropertyNodeSlot {
-                #[kind(kind::_PROPERTY_IDENTIFIER, display, decodes(kind::GET_KEYWORD, kind::SET_KEYWORD))]
-                PropertyIdentifier(PropertyIdentifierNode),
+                #[kind(kind::IDENTIFIER, display, decodes(kind::GET_KEYWORD, kind::SET_KEYWORD))]
+                Identifier(IdentifierNode),
                 #[kind(kind::PRIVATE_PROPERTY_IDENTIFIER)]
                 PrivatePropertyIdentifier(PrivatePropertyIdentifierNode),
                 #[node(blank)]
@@ -1171,7 +1171,7 @@ mod tests {
         assert!(has(&out, "match __variant(id, id) { ::core::option::Option::Some(0u16) => return"));
         assert!(has(&out, "if [kind::GET_KEYWORD, kind::SET_KEYWORD].contains(&id)"));
         assert!(has(&out, "if id == ::sittir_core::types::KindId::BLANK { return ::core::result::Result::Ok(::sittir_core::codec::Begun::Whole(PropertyNodeSlot::Blank)); }"));
-        assert!(has(&out, "::sittir_core::codec::Begun::Waits(wait) => ::sittir_core::codec::Begun::Waits(__DecodeWait::PropertyIdentifier(wait)),"));
+        assert!(has(&out, "::sittir_core::codec::Begun::Waits(wait) => ::sittir_core::codec::Begun::Waits(__DecodeWait::Identifier(wait)),"));
         assert!(has(&out, "::sittir_core::boundary::unknown_kind_named(id,"));
         assert!(has(&out, "::core::matches!(__variant(id, id), ::core::option::Option::Some(0u16 | 1u16)) || [kind::GET_KEYWORD, kind::SET_KEYWORD].contains(&id) || id == ::sittir_core::types::KindId::BLANK"));
         assert!(!has(&out, "if let ::core::result::Result::Ok("));

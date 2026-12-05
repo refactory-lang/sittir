@@ -1850,10 +1850,6 @@ keeps its whole-text pattern row, and a visible external scanner token authors i
 factory-bearing pattern leaf has one; a leaf with a factory and no pattern is an emitter error, never a last resort.
 ```
 
-### `packages/codegen/src/emitters/shared.ts::aliasPatternLeaf`
-
-The pattern leaf an AssembledAlias wraps when its single slot holds exactly one kind and that kind is a pattern leaf with a raw factory. `buildLeafRegistryEntries` gives such an alias a registry row with the leaf's anchored pattern and a factory that builds the leaf and then the alias, so a bare string resolves to the alias in the leaf pass exactly as it would to the leaf.
-
 ### `packages/codegen/src/emitters/from.ts::bareSlotKinds`
 
 The concrete kinds a kind's bare-value slot admits (supertypes expanded; a list's transparent content kinds), or undefined when the kind takes no bare value.
@@ -2291,6 +2287,22 @@ Every kind with a parser id that a kind id alone renders as text (`compiler/mode
  */
 ```
 
+### `packages/codegen/src/emitters/kind-id-rust.ts::decidedKindOf`
+
+The kind a node with a grammar id and a display id stamps, as codegen's one fact for it: the display id where the grammar claims the node by it (`displayClaimedIds`), or where the node is a token the display id folds (`shownFolds`), and the grammar id everywhere else. A folded token is one the native node of the display kind already claims by its grammar id, so a row holds the kind the read stamps. The `decided_kind` match in each grammar's `kind_ids.rs` prints these arm sets, and the boundary arms are keyed by `of`.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKindCtx`
+
+What `decidedKindOf` reads besides the node map: the grammar's kind entries and the parser's fold table.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKinds`
+
+The arm sets of `decided_kind` and the function they encode: `claimed` display ids, the `folded` tokens by display, and `of`.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKinds::of`
+
+The kind a node with `grammar` and `display` ids stamps.
+
 ### `packages/codegen/src/emitters/kind-id-rust.ts::emitKindIdRust`
 
 ```text
@@ -2338,19 +2350,9 @@ Every kind with a parser id that a kind id alone renders as text (`compiler/mode
 
 `SURFACE_KINDS` also carries the depth pair's kind ids (`indent`, `dedent`, 0 for none, from `depthMembersOf`) so the trivia table reads every surface fact from the one constant.
 
+`SURFACE_KINDS.inner` lists the kinds a row holds that have an inner side: those whose template renders one (`innerRegions`), and each kind shown as one of them whose row keeps its own id (`decidedKindOf`). A parsed row names its decided kind, so a reader that tests that id and the row's stamp finds nothing for a union member unless the member is listed itself.
+
 Also emits `RELAXED_KEYWORDS`, the token ids of the keywords the grammar relaxes into its word rule (`relaxedKeywordIds`, from the node map's `relaxedLiterals`), and `relaxes(grammar, display)`, true for a node displayed as the word rule whose grammar id is one of them. The generated engine grammar returns it from `EngineGrammar::relaxes`, and `ReadCtx::stamped_kind` stamps such a node as the word rule.
-
-### `packages/codegen/src/emitters/kind-id-rust.ts::relaxedKeywordIds`
-
-The catalog ids of the tokens of a node map's `relaxedLiterals`: the keywords the grammar aliases to its word rule. Resolves each literal through `findKindEntryForLiteral`, preserving the canonical anonymous-token, literal-rule, then terminal precedence independently of catalog row order. Shared by the reader's relaxed-keyword table and identifier native node folding.
-
-### `packages/codegen/src/emitters/kind-id-rust.ts::relaxedDisplayIds`
-
-The display ids that stand for the word rule because the grammar aliases the word rule to them (`property_identifier`, `statement_identifier`), each with the ids of the keyword tokens aliased to it. A display with no catalog row or no token row is left out.
-
-### `packages/codegen/src/emitters/kind-id-rust.ts::relaxationTable`
-
-The one relaxation fact the generated reader, the identifier native node's folded tokens and the node model all read: the word rule's own display with its relaxed tokens, and each word-alias display with its tokens. The generated `relaxes` predicate and `relaxesOf` in the validators are the same test over this table.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::KindConstant`
 
@@ -3168,10 +3170,14 @@ an id are one pair, not a failure.
 ### `packages/codegen/src/emitters/render-module.ts::renderAnyNode`
 
 `AnyNode`: one payload variant per node that is not a fixed literal, one
-unit variant per fixed-literal kind (`collectFixedLiterals`), and `Verbatim`.
-Each kind id is claimed once: node claims first, then each literal's own id
-(`FixedLiteral.ownId`), and an id that alias-collapsed kinds share goes to its
-first claimant. Each claim prints as the variant's `#[kind]` line
+unit variant per fixed-literal kind and per fixed-text alias
+(`anyNodeUnitsOf`), and `Verbatim`.
+Each kind id is claimed once: node claims first, then each unit's claims, and
+an id that alias-collapsed kinds share goes to its first claimant. A fixed-text
+alias claims its own id, which its storage's variant then leaves out: a unit
+variant stores no id and the codec writes its first claim, so one variant
+claiming both would give a node read on its own (by its index) the storage's
+kind id. Each claim prints as the variant's `#[kind]` line
 (`variantKindLines`), which is what the derive's codec decodes from.
 
 `Verbatim` carries `#[node(error)]`, not `#[node(verbatim)]`: an
@@ -14119,11 +14125,7 @@ What the node printers share while they state the read facts: the facts' context
 
 Builds the `ReadPrint` of one emit: the names are the kind and field constants, and the list owners are the kinds whose read reaches their items.
 
-The fold table it reads is the parser's own plus `foldsWithRelaxed`: the relaxed keyword tokens fold into the word rule's native node, so a slot that holds the word rule admits a relaxed keyword node by its grammar id and reads it as the word.
-
-### `packages/codegen/src/emitters/render-module.ts::foldsWithRelaxed`
-
-The parser's fold table with the relaxed keyword tokens added under the word rule's kind id, which `foldedTokens` then lists on the word's node.
+The fold table it reads is `shownFolds`, the parser's own plus the relaxed keyword tokens: the relaxed keyword tokens fold into the word rule's native node, so a slot that holds the word rule admits a relaxed keyword node by its grammar id and reads it as the word.
 
 ### `packages/codegen/src/emitters/render-module.ts::admit`
 
@@ -14137,7 +14139,7 @@ pin check and printed in `decodes(…)`, ids the derive's codec decodes as the
 variant and its reader ignores. A variant the decode gives no id gets no line
 and is never read.
 
-### `packages/codegen/src/emitters/node-projection.ts::foldedTokens`
+### `packages/codegen/src/emitters/kind-id-rust.ts::foldedTokens`
 
 The raw string-literal symbols the parser folds into a kind's public symbol (`ts_symbol_map`), from the stamped fold table, restricted to kind rows that carry their literal text: a token the grammar writes twice gets a second raw symbol the parser reports under the first one's id, and the typed reader admits it as that kind. A folded raw symbol with no literal text is a lexical symbol of its own and is not admitted.
 
@@ -14577,6 +14579,10 @@ The options the node-model emitter takes.
 
 The node model as the emitter serializes it.
 
+### `packages/codegen/src/emitters/node-model.ts::SerializedNodeModel::reservedWordsets`
+
+Each of the grammar's reserved wordsets as its literal words, read once through `reservedWordset`. Word references in the model name their wordsets; this is where a reader of the serialized model finds the words.
+
 ### `packages/codegen/src/emitters/render-module.ts::RenderModuleBundle`
 
 The bundle the render-module emitter produces.
@@ -14612,6 +14618,16 @@ A kind's native node slots in number order, the list `nodeSlotNumbers` numbers (
 ### `packages/codegen/src/emitters/render-module.ts::StructSlot`
 
 A slot of a kind's native node struct: the model slot, the node that owns it (the kind itself, or the hidden helper its slot comes from), and whether the struct holds it optional although its model slot may be required, as it does a helper's slot.
+
+### `packages/codegen/src/emitters/render-module.ts::anyNodeUnitsOf`
+
+`AnyNode`'s unit variants: one per fixed-literal kind, then one per fixed-text
+alias, named by the alias and claiming its kind id alone. An alias variant
+renders and prepares as its storage's literal does (`FixedAlias.storageKind`),
+and answers `kind_in` with its own id. Every other enum names a fixed-text
+alias's node through its storage's literal (`fixedLiteralOf`); a supertype's
+conversion into `AnyNode` takes the unit that claims every id its variant
+claims.
 
 ### `packages/codegen/src/emitters/shared.ts::EnumArm`
 
@@ -14661,10 +14677,6 @@ The facts of a node with one sole slot.
 
 A literal carrying a tag that names its kind.
 
-### `packages/codegen/src/emitters/shared.ts::UnreservedWordFactory`
-
-The factory for a word that is not reserved.
-
 ### `packages/codegen/src/emitters/factory-map.ts::FactorySlotMeta::separator`
 
 The separator a factory slot takes.
@@ -14697,9 +14709,17 @@ One entry of the kind discriminant enum.
 
 The options the Rust kind-id emitter takes.
 
-### `packages/codegen/src/emitters/kind-id-rust.ts::RelaxationTable`
+### `packages/codegen/src/emitters/kind-id-rust.ts::relaxedWordTokenIds`
 
-The table of relaxations the Rust kind ids apply.
+The catalog ids of the tokens of `relaxedWordTexts`: the keyword tokens `decided_kind` reads as the word. A text with no catalog row is left out.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::shownFolds`
+
+The parser's fold table with the relaxed keyword tokens added under the word rule's kind id: what each shown kind admits by grammar id. The native node's `folded` list and `decided_kind` both read it.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::TokenFolds`
+
+A fold table: the raw symbol ids each shown kind id takes.
 
 ### `packages/codegen/src/emitters/node-model-read.ts::WrittenSlot::separator`
 

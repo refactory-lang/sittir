@@ -22,9 +22,9 @@ describe('where over a slot its kind reads without routing children', () => {
 	});
 
 	it('compares an envelope\'s content as the node itself', () => {
-		const SOURCE = 'struct Foo;\nstruct Bar;\n';
-		const types = () => rs.parse(SOURCE).$query().$descendants.ofType(K.TypeIdentifier);
-		expect([...types()].map((n) => textOf(SOURCE, n))).toEqual(['Foo', 'Bar']);
-		expect([...types().where((c) => c.content.eq('Bar'))].map((n) => textOf(SOURCE, n))).toEqual(['Bar']);
+		const SOURCE = 'fn f() { |foo| 1; |bar| 2; }\n';
+		const parameters = () => rs.parse(SOURCE).$query().$descendants.ofType(K.ClosureParameter);
+		expect([...parameters()].map((n) => textOf(SOURCE, n))).toEqual(['foo', 'bar']);
+		expect([...parameters().where((c) => c.content.eq('bar'))].map((n) => textOf(SOURCE, n))).toEqual(['bar']);
 	});
 });

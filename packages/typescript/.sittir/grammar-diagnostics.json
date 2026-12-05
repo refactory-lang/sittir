@@ -1237,49 +1237,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between object_assignment_pattern, _lhs_expression, export_statement_equals_export on '=' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "object_assignment_pattern",
-          "_lhs_expression",
-          "export_statement_equals_export"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "object_assignment_pattern"
-        ],
-        [
-          "_lhs_expression"
-        ],
-        [
-          "export_statement_equals_export",
-          "export_statement"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'{'",
-          "'export'"
-        ],
-        "lookahead": "'='",
-        "interpretations": [
-          "object_assignment_pattern",
-          "_lhs_expression",
-          "export_statement_equals_export"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
     "message": "conflict between object_assignment_pattern, _lhs_expression on '=' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -4772,14 +4729,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "identifier.label: arm 508 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "identifier.receiver: arm 279 builds through its holder"
   },
   {
@@ -4996,6 +4945,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.receiver: arm 509 builds through its holder"
+    "message": "type.receiver: arm 505 builds through its holder"
   }
 ]

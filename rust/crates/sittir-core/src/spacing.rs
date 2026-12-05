@@ -1445,7 +1445,7 @@ impl<'a, W: std::fmt::Write + ?Sized> SpacingWriter<'a, W> {
         let Some(arms) = [outer.stamp, outer.grammar].into_iter().find_map(|kind| options.boundary_arms(kind, side)) else {
             return;
         };
-        for mark in crate::options::ResolvedOptions::boundary_marks(arms, inner.display, inner.field) {
+        for mark in crate::options::ResolvedOptions::boundary_marks(arms, inner.stamp, inner.field) {
             match *mark {
                 crate::options::BoundaryMark::Site(site) if !self.moves_depth(options.site_arm(site).arm) => {
                     crate::render::RenderSink::site_at(self, site);

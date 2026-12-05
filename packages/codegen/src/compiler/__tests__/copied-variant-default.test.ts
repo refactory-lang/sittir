@@ -3,7 +3,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { compileGrammar } from '../compile.ts';
-import { AssembledSupertype, storageKindOfRef } from '../model/node-map.ts';
+import { AssembledSupertype, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
 import { grammarPackage } from '../../grammars.ts';
 
 const UPSTREAM = {
@@ -39,7 +39,8 @@ describe("a context's copy of a variant-bearing choice keeps its default", () =>
 		const { nodeMap } = await compileGrammar({ package: grammarPackage('python') });
 		const chosen = (kind: string) => {
 			const node = nodeMap.nodes.get(kind);
-			const ref = node instanceof AssembledSupertype ? node.defaultVariantSubtype : undefined;
+			const storage = node === undefined ? undefined : storageNodeOf(node);
+			const ref = storage instanceof AssembledSupertype ? storage.defaultVariantSubtype : undefined;
 			return ref === undefined ? undefined : storageKindOfRef(ref.node);
 		};
 		expect([chosen('_suite'), chosen('_suite_class_definition')]).toEqual(['suite_block', 'suite_block_class_declaration']);

@@ -5,7 +5,7 @@ import type { ParsedTree, TSNode } from './common.ts';
 const { isParserHiddenName } = await load('rulePatterns');
 
 const HOLE = '$r';
-const WRAPPER_MODEL_TYPES: ReadonlySet<string> = new Set(['list', 'alias', 'envelope']);
+const WRAPPER_MODEL_TYPES: ReadonlySet<string> = new Set(['list', 'supertypeEnvelope', 'envelope']);
 
 /** One corpus entry, parsed. */
 export interface DerivationTree {

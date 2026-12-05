@@ -272,11 +272,8 @@ export {
 	coerceToParametersElementsReceiver as buildParametersElementsReceiver,
 	coerceToParametersElementsReceiverGroup as buildParametersElementsReceiverGroup,
 	coerceToSelfModule as buildSelfModule,
-	coerceToTypeIdentifier as buildTypeIdentifier,
-	coerceToFieldIdentifier as buildFieldIdentifier,
 	coerceToCrateVisibilityModifier as buildCrateVisibilityModifier,
 	coerceToClosureParameter as buildClosureParameter,
-	coerceToShorthandFieldIdentifier as buildShorthandFieldIdentifier,
 	coerceToMethodDeclaration as buildMethodDeclaration,
 	coerceToSignatureMethodDeclaration as buildSignatureMethodDeclaration
 } from './coerce.js';

@@ -5,7 +5,7 @@ import { ruleListParts } from '../../../dsl/rule-patterns.ts';
 import { recordUnguardedDelimiters } from '../../assemble.ts';
 import { fromAssembleWarning } from '../../diagnostics/grammar-diagnostics.ts';
 import { contentLeavesOf, delimitedLeafVerdicts } from '../delimited.ts';
-import { AbstractAssembledCompound, AssembledLeaf, AssembledLexedPattern, AssembleDiagnosticsCollector } from '../node-map.ts';
+import { AbstractAssembledCompound, AssembledLeaf, AssembledLexedPattern, AssembleDiagnosticsCollector, storageNodeOf } from '../node-map.ts';
 import { stampDelimiterFacets } from '../delimiter-facets.ts';
 import { FactoryEmitter } from '../../../emitters/factories.ts';
 import { emitReadyModel } from '../../../__tests__/helpers/emit-ready-model.ts';
@@ -15,7 +15,10 @@ const COMPILE_TIMEOUT = 120_000;
 async function delimitedKinds(grammar: string) {
 	const { nodeMap } = await compileGrammar({ package: grammarPackage(grammar) });
 	return new Map(
-		[...nodeMap.nodes].flatMap(([kind, node]) => (node instanceof AbstractAssembledCompound && node.delimited !== undefined ? [[kind, node.delimited] as const] : []))
+		[...nodeMap.nodes].flatMap(([kind, node]) => {
+			const storage = storageNodeOf(node);
+			return storage instanceof AbstractAssembledCompound && storage.delimited !== undefined ? [[kind, storage.delimited] as const] : [];
+		})
 	);
 }
 
@@ -50,7 +53,8 @@ describe('the derived delimiters of a composite', () => {
 	it('stamps a string and a raw string with the delimiter facts their content derives, and not as delimited', async () => {
 		const facetsOf = async (grammar: string, kind: string) => {
 			const node = (await emitReadyModel(grammar)).nodeMap.nodes.get(kind);
-			return node instanceof AbstractAssembledCompound ? { delimited: node.delimited, facets: node.delimiterFacets } : undefined;
+			const storage = node === undefined ? undefined : storageNodeOf(node);
+			return storage instanceof AbstractAssembledCompound ? { delimited: storage.delimited, facets: storage.delimiterFacets } : undefined;
 		};
 		expect(await facetsOf('python', 'string')).toEqual({
 			delimited: undefined,
@@ -78,7 +82,8 @@ describe('the free text of a composite with derived delimiters', () => {
 	it('stamps the leaves that can hold another arm\'s opener and the characters they refuse', async () => {
 		const python = (await emitReadyModel('python')).nodeMap.nodes;
 		const string = python.get('string');
-		const freeText = string instanceof AbstractAssembledCompound ? string.freeText : undefined;
+		const stringStorage = string === undefined ? undefined : storageNodeOf(string);
+			const freeText = stringStorage instanceof AbstractAssembledCompound ? stringStorage.freeText : undefined;
 		expect(freeText).toMatchObject({ leaves: ['string_fragment'], excluded: [[123, 123], [125, 125]], gate: { token: 'string_start', facet: 'prefix' } });
 		const anyCase = (members: readonly string[]) => members.flatMap((member) => [...member].reduce<string[]>((spellings, char) => spellings.flatMap((s) => [s + char.toLowerCase(), s + char.toUpperCase()]), ['']));
 		const eitherOrder = (member: string) => (member.length === 2 ? [member, [...member].reverse().join('')] : [member]);
@@ -86,7 +91,8 @@ describe('the free text of a composite with derived delimiters', () => {
 		expect((python.get('string_fragment') as AssembledLeaf).freeText).toBe(true);
 		expect((python.get('escape_interpolation') as AssembledLeaf).freeText).toBeUndefined();
 		const raw = (await emitReadyModel('rust')).nodeMap.nodes.get('raw_string_literal');
-		expect(raw instanceof AbstractAssembledCompound ? raw.freeText : 'not a compound').toBeUndefined();
+		const rawStorage = raw === undefined ? undefined : storageNodeOf(raw);
+		expect(rawStorage instanceof AbstractAssembledCompound ? rawStorage.freeText : 'not a compound').toBeUndefined();
 	}, COMPILE_TIMEOUT);
 });
 
@@ -94,11 +100,13 @@ describe('the content a closer holds', () => {
 	it('stamps a closer\'s content facet with the one content leaf whose pattern holds every text the facet can', async () => {
 		const python = (await emitReadyModel('python')).nodeMap.nodes;
 		const end = python.get('string_end');
-		if (!(end instanceof AssembledLexedPattern)) throw new Error('string_end is not a lexed pattern');
-		expect(Object.fromEntries(end.slots.map((slot) => [slot.name, slot.contentLeaf]))).toEqual({ content: 'string_fragment', quote: undefined });
+		const endStorage = end === undefined ? undefined : storageNodeOf(end);
+		if (!(endStorage instanceof AssembledLexedPattern)) throw new Error('string_end is not a lexed pattern');
+		expect(Object.fromEntries(endStorage.slots.map((slot) => [slot.name, slot.contentLeaf]))).toEqual({ content: 'string_fragment', quote: undefined });
 		const string = python.get('string');
-		if (!(string instanceof AbstractAssembledCompound)) throw new Error('string is not a compound');
-		expect(contentLeavesOf(string, python, '\\{\\{')).toEqual(['escape_interpolation', 'string_fragment']);
+		const stringStorage = string === undefined ? undefined : storageNodeOf(string);
+		if (!(stringStorage instanceof AbstractAssembledCompound)) throw new Error('string is not a compound');
+		expect(contentLeavesOf(stringStorage, python, '\\{\\{')).toEqual(['escape_interpolation', 'string_fragment']);
 	}, COMPILE_TIMEOUT);
 });
 
@@ -121,8 +129,9 @@ describe('the facets of a delimiter token', () => {
 	it('fails generation, naming the composite, the token and the facet, when a facet is neither an input nor derivable', async () => {
 		const { nodeMap } = await emitReadyModel('python');
 		const start = nodeMap.nodes.get('string_start');
-		if (!(start instanceof AssembledLexedPattern)) throw new Error('string_start is not a lexed pattern');
-		const quote = start.slots.find((slot) => slot.name === 'quote')!;
+		const startStorage = start === undefined ? undefined : storageNodeOf(start);
+		if (!(startStorage instanceof AssembledLexedPattern)) throw new Error('string_start is not a lexed pattern');
+		const quote = startStorage.slots.find((slot) => slot.name === 'quote')!;
 		(quote as { registeredOption?: unknown }).registeredOption = undefined;
 		expect(() => stampDelimiterFacets(nodeMap)).toThrow("delimiters: 'string' is delimited by 'string_end', whose facet 'quote' is neither an input nor derivable");
 	}, COMPILE_TIMEOUT);

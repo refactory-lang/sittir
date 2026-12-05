@@ -13,7 +13,7 @@
  *   assemble-shape-census [--grammar <g>] [--all-grammars] [--format table|json] [--view constructor|simplified|both]
  */
 
-import { buildNodeMap } from '../codegen-surface.ts';
+import { buildNodeMap, storageNodeOf } from '../codegen-surface.ts';
 import type { AssembledNode } from '../codegen-surface.ts';
 import { stableGrammars } from '@sittir/codegen/grammars';
 
@@ -100,7 +100,7 @@ export function computeAssembleShapeCensus(
 	const simplifiedEntries = new Map<string, [string, unknown][]>();
 	for (const [kind, node] of nodes) {
 		const mt = node.modelType;
-		(constructorEntries.get(mt) ?? constructorEntries.set(mt, []).get(mt)!).push([kind, node.diagnosticRule]);
+		(constructorEntries.get(mt) ?? constructorEntries.set(mt, []).get(mt)!).push([kind, storageNodeOf(node).diagnosticRule]);
 		const simplified = simplifiedRuleOf(node);
 		if (simplified !== undefined) {
 			(simplifiedEntries.get(mt) ?? simplifiedEntries.set(mt, []).get(mt)!).push([kind, simplified]);

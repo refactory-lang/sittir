@@ -5,7 +5,7 @@ import { CHOICE, PATTERN, STRING, SYMBOL } from '../../types/rule-types.ts'; // 
 import type { RenderRule, SimplifiedRule } from '../../types/rule.ts';
 import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
 import { blockedRecords, undeclaredSeparatorDiagnostics } from '../diagnostics/grammar-diagnostics.ts';
-import { AssembledList, AssembledPattern, type AssembledNode, type SeparatedListElementRule } from '../model/node-map.ts';
+import { AssembledList, AssembledPattern, type AssembledNode, type SeparatedListElementRule, storageNodeOf } from '../model/node-map.ts';
 import { makeNodeMapWith } from '../../__tests__/helpers/node-map-fixtures.ts';
 
 const require = createRequire(import.meta.url);
@@ -33,7 +33,8 @@ describe('list separator and flank shapes are blocking records', () => {
 		).toEqual([]);
 		expect(records.every((d) => d.severity === 'error' && d.canProceed === false)).toBe(true);
 		const statements = nodeMap.nodes.get('statements');
-		const separatorArms = statements instanceof AssembledList && statements.separatorRule?.type === CHOICE ? statements.separatorRule.members : [];
+		const statementsStorage = statements === undefined ? undefined : storageNodeOf(statements);
+		const separatorArms = statementsStorage instanceof AssembledList && statementsStorage.separatorRule?.type === CHOICE ? statementsStorage.separatorRule.members : [];
 		expect(separatorArms.map((arm) => (arm.type === SYMBOL ? arm.name : arm.type === STRING ? arm.value : arm.type))).toEqual(['source_file_text', ';', '\0']);
 		expect(blockedRecords(records, {}), 'the seven undeclared separators; the headless repeat raises no flank record').toHaveLength(7);
 		const floors = Object.fromEntries(LIST_CODES.map((code) => [code, owners(code)]));

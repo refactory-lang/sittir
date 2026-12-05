@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { compileNodeMap } from '../src/codegen-surface.ts';
+import { compileNodeMap, storageNodeOf } from '../src/codegen-surface.ts';
 
 const nodeMap = await compileNodeMap('typescript');
-const slotOf = (kind: string, name: string) => nodeMap.nodes.get(kind)!.slots.find((slot) => slot.name === name)!;
+const slotsOf = (kind: string) => {
+	const node = storageNodeOf(nodeMap.nodes.get(kind)!);
+	if (!('slots' in node)) throw new Error(`Expected ${kind} to carry slots`);
+	return node.slots;
+};
+const slotOf = (kind: string, name: string) => slotsOf(kind).find((slot) => slot.name === name)!;
 
 describe('the wordsets a slot is stamped with', () => {
-	it('stamps an envelope content slot with the union of the wordsets of the slots that place it', () => {
-		expect(nodeMap.nodes.get('property_identifier')!.slots.map((slot) => slot.effectiveWordsets)).toEqual([['global', 'properties']]);
-	});
-
-	it('stamps a slot that no envelope places with its own set', () => {
+	it('stamps a slot with its own set', () => {
 		expect(slotOf('member_expression', 'property').effectiveWordsets).toEqual(['properties']);
 		expect(slotOf('nested_identifier', 'name').effectiveWordsets).toEqual(['global']);
 	});
@@ -18,9 +19,9 @@ describe('the wordsets a slot is stamped with', () => {
 		expect(nodeMap.wordLeafReserved).toEqual([]);
 	});
 
-	it('checks reserved text at a slot whose set differs from the leaf set, and only there', () => {
-		expect(slotOf('nested_identifier', 'name').checksReserved).toBe(true);
-		expect(slotOf('member_expression', 'property').checksReserved).toBe(true);
-		expect(slotOf('program', 'statements').checksReserved).toBe(false);
+	it('stamps the words a slot refuses beyond the leaf guard, and only there', () => {
+		expect(slotOf('nested_identifier', 'name').reservedWords).toContain('for');
+		expect(slotOf('member_expression', 'property').reservedWords).toBeUndefined();
+		expect(slotOf('program', 'statements').reservedWords).toBeUndefined();
 	});
 });

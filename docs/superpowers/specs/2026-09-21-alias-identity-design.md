@@ -9,10 +9,10 @@ symbol). Implementation plan to follow.
 - **What it holds.** The alias's own identity (kind, kind id, names, provenance), `modelType: 'alias'` and `storageTypeId`, and nothing of its storage's. It is generic in its storage's node type, `AssembledAlias<T>`, and reaches that node through `storageNode`, a lazily initialized getter that looks the storage up by `storageTypeId` in the type-id table on first read and keeps it (the maintainer: "storageNode: N let it be a generic parameter on the AssembledAlias", "storageNode would be lazy init getter probably"). A storage it can't find is the `alias-storage-missing` diagnostic. Nothing is copied and nothing inherits: the alias is not built on its storage as a prototype (the maintainer chose "Drop Object.create; lazy getter").
 - **The node map holds the alias.** It carries no shape, so code that reads a shape field (`slots` and the like) on a node that may be an alias fails to compile until it reads it through `storageNodeOf(node)`, which returns `storageNode` for an alias and the node otherwise (the maintainer: "we should get a compile time error for any non refactored spot"; "the point of giving it to haiku is so that it would make the changes in the 600 sites").
 - **Dispatch.** Logic is driven off the model type for a switch and the type id for a lookup (the maintainer: "Logic should be driven off modelType for switch / And typeId for lookup"). Each switch on model type has an `alias` case, and a switch that lacks it fails to compile. A class test stays an `instanceof`, asked of `storageNodeOf(node)` ("Or it can be an instance of on the storage node?"), and a comparison of model types reads the storage's through `storageNode`. A site that asks whether a node owns its layout asks `modelType !== 'alias'` ("LayoutNodeOf(node) is replaced with modelType !== 'alias'"), so every alias takes its storage's native layout, the three over a fixed-text leaf (`this_type`, `self_module`, `crate_visibility_modifier`) included. Nothing else dispatches on an alias ("we have to fix all the places where the code expects dispatch by aliasStorageOf, right? That's what I want to get rid of"): no `aliasStorageOf`, `aliasStorageNode` or `aliasDisplays`, no layout lookup, and no lookup of a storage by name.
-- **A leaf's stored kind is one of its row's two ids.** The read today stores, for some leaves, a kind neither the parser's raw id nor its shown id gives: raw `string_fragment`, `_block_comment_content` shown as `doc_comment`, and keywords read as `identifier` (view plan Task 5's census; the read-without-fixed-token-rows spec, "The one-word parsed cell"). Which of the two ids a slot holds is this spec's question, so it is settled here and lands with this change (the maintainer: "This of course intersects with design's/implements current work"). A keyword read as `identifier` is already settled by the relaxed-keywords spec (`specs/2026-10-13-relaxed-keywords-design.md`): tree-sitter issues it with `kind_id` = `identifier` and its keyword token as `grammar_id`, and it reads and builds as `identifier`. So for that class the row's shown id gives the kind.
+- **A leaf's stored kind is one of its row's two ids.** The read today stores, for some leaves, a kind neither the parser's raw id nor its shown id gives: raw `string_fragment`, `_block_comment_content` shown as `doc_comment`, and keywords read as `identifier` (view plan Task 5's census; the read-without-fixed-token-rows spec, "The one-word parsed cell"). Which of the two ids a slot holds is this spec's question, so it is settled here and lands with this change (the maintainer: "This of course intersects with design's/implements current work"). A keyword read as `identifier` is already settled by the relaxed-keywords spec (`specs/2026-10-13-relaxed-keywords-design.md`): tree-sitter issues it with `kind_id` = `identifier` and its keyword token as `grammar_id`, and it reads and builds as `identifier`. So for that class the row's shown id gives the kind. The rule, by model type: a leaf takes its shown id when that id's node is an alias (`AssembledAlias`) or the word rule under relaxation, and its raw id otherwise. In the other case the shown id is only tree-sitter's public symbol for a name several terminal storages share (typescript `string_fragment`, scm `identifier`, rust `string_content`, `_block_comment_content` under `doc_comment`), so it names a sibling member of a display union over terminals, which Amendment 2026-09-22 models as the storages' enum. The read already decides this once (`stamp`), and it writes that kind into the row in place of tree-sitter's shown id, as a built leaf's entry holds its kind (the maintainer: "Row holds the decided kind"). No new model type is needed. The decision is generated code, not a run-time table (the maintainer: "We don't need a runtime table it can be in the generated code explicitly right?"). Each grammar's crate emits its decided kind as an explicit match over the (grammar id, shown id) pairs that differ, from codegen's one relaxation and alias fact, in place of today's `stamp` over two predicates, where `relaxes` scans `RELAXED_KEYWORDS` and `RELAXED_DISPLAYS` at run time. The grammar-agnostic read reaches that function through one function pointer per node, and the read is then made generic over the grammar so the call is direct (the maintainer: "Make it generic"). That is its own change, in the native engine, after this one.
 - **The node model file** stays keyed by name: an alias entry holds its identity and its storage's kind name under `aliasStorage` ("Keep the name pointer"), and only the one resolving helper reads it.
 
-`AssembledAlias` replaces A.6's flat display, with its `aliasStorage` field and link's body copy, for all of them: the eight aliases of `identifier` and the ten A.6 flattened. Reserved words stay where they live, on the slot that holds the alias, each site checking its own set. The class that held aliases until now is renamed `AssembledSupertypeEnvelope` (the maintainer: "Rename the existing assembled alias"; not "wrapper", which the 2026-08-29 naming ruling rejected). It is an `AssembledEnvelope` for an alias over a supertype, which the parser does wrap (python `as_pattern_target`, rust `closure_parameter`). An alias over a hidden rule stays a plain `AssembledEnvelope` (typescript `lhs_expression`). sittir-design finalized it, and sittir-implement builds it from `plans/2026-12-02-alias-identity.md` as its own PR from master, before builders plan Task 9 (the maintainer: "After finalizing the change, sittir-design hands it to implement").
+`AssembledAlias` replaces A.6's flat display, with its `aliasStorage` field and link's body copy, for the ten A.6 flattened. The eight aliases of `identifier` (the word displays) are not kinds at all: see "The word displays are dropped" below. Reserved words stay where they live, on the slot that holds the alias, each site checking its own set. The class that held aliases until now is renamed `AssembledSupertypeEnvelope` (the maintainer: "Rename the existing assembled alias"; not "wrapper", which the 2026-08-29 naming ruling rejected). It is an `AssembledEnvelope` for an alias over a supertype, which the parser does wrap (python `as_pattern_target`, rust `closure_parameter`). An alias over a hidden rule stays a plain `AssembledEnvelope` (typescript `lhs_expression`). sittir-design finalized it, and sittir-implement builds it from `plans/2026-12-02-alias-identity.md` as its own PR from master, before builders plan Task 9 (the maintainer: "After finalizing the change, sittir-design hands it to implement").
 
 **Goal:** close every open alias defect on the identity model the repo
 already has: a parsed node carries two parser-issued identities, the grammar
@@ -437,16 +437,22 @@ read from stamped facts: the model's hidden and supertype flags.
   required child) and rust `closure_parameter` over `_pattern`. It keeps
   its one `content` slot.
 - **An alias over a visible kind** (`AssembledAlias`) is every other alias:
-  its storage is neither hidden nor a supertype. It is flat. The word
-  displays are among them: an alias whose storage is the grammar's `word`
-  rule, with any keyword tokens relaxed to it (the relaxed-keywords spec's
-  Recognition), is the word under the display's kind id, and each slot that
-  holds one checks its own stamped word set. The reader maps a relaxed
-  keyword token at a relaxation site back to the display. The word displays
-  are rust `field_identifier`, `shorthand_field_identifier` and
-  `type_identifier`, and typescript `property_identifier`,
-  `shorthand_property_identifier`, `shorthand_property_identifier_pattern`,
-  `statement_identifier` and `type_identifier`.
+  its storage is neither hidden nor a supertype. It is flat.
+- **The word displays are dropped** (2026-12-02). An alias whose storage is
+  the grammar's `word` rule differs from the word only in which keywords
+  its sites relax and reserve, and that differs by slot. So the slot holds
+  both sets, the relaxed keywords beside the reserved words it already
+  holds, and the display's kind is thrown away: such a node reads and builds
+  as `identifier` (the maintainer: "It's different by slot, so you would
+  want to add that to the slot itself and throw away the id in fact", and,
+  asked which id, "decide based on the approach we took for the portable
+  api? Which was dropping the kind", as the vocabulary maps each of these to
+  `identifier`). The word displays are rust `field_identifier`,
+  `shorthand_field_identifier` and `type_identifier`, and typescript
+  `property_identifier`, `shorthand_property_identifier`,
+  `shorthand_property_identifier_pattern`, `statement_identifier` and
+  `type_identifier`. A relaxed keyword at one of their sites reads as
+  `identifier` too. The display dies at the grammar layer, so both runs agree (the maintainer chose "Grammar layer, in enrich" over sittir-only inlining at link, which would leave the parser issuing the display and sittir mapping it): an enrich step rewrites each alias whose target is a word display to the word itself, and a keyword aliased to a display becomes the word's own relaxation, keeping any `reserved(...)` at the site. The parser then issues `identifier` there, and the read needs no mapping. Link attaches each site's relaxed and reserved word lists to the word's symbol reference, once (the maintainer: "Attach the word list to the symbol ref"), and every later phase reads them from it.
 
 **The rule.** On every low-level surface an alias over a visible kind is its storage's
 shape under the display's kind id. It has no `content` member, slot, wire
@@ -504,8 +510,10 @@ word displays over the word.
 | native | a leaf of the display kind; its storage token comes from the table |
 | record | the leaf layout with the display id; no content word |
 
-No alias in the four grammars has several terminal storages other than a
-word display's relaxed keywords, so no third shape is modelled.
+No display with a rule of its own has several terminal storages other than a
+word display's relaxed keywords, so no third shape is modelled. (A display union
+with no rule of its own, such as typescript `string_fragment`, is the storages'
+enum, per Amendment 2026-09-22.)
 
 #### What stays internal, and what goes
 
@@ -538,7 +546,8 @@ word display's relaxed keywords, so no third shape is modelled.
   carry its storage's members and no `content`, and `ir` has a key for it unless it is a word display.
 - A built alias over a visible kind and a read one are byte-identical per validation
   entry.
-- Each word display reads `$text`, builds from text and round-trips in
-  both storages, and each slot that holds one checks its own word set.
+- No word display is a kind: a node at a word display's site reads and
+  builds as `identifier` and round-trips in both storages, and each slot
+  that holds one checks its own relaxed and reserved sets.
 - Reading shape from an `AssembledAlias` is a compile error; every such
   read goes through `storageNodeOf`.
