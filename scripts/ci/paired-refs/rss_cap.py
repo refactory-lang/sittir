@@ -24,7 +24,7 @@ def resident(pid):
             if line.startswith('VmRSS:'):
                 return int(line.split()[1]) * 1024
     except FileNotFoundError:
-        pass
+        return 0
     return 0
 
 
