@@ -6,7 +6,8 @@ import {
 	AssembledBranch,
 	AbstractAssembledCompound,
 	AssembledPattern,
-	type AssembledNode
+	type AssembledNode,
+	storageNodeOf
 } from '../../compiler/model/node-map.ts';
 import type { SeqRule } from '../../types/rule.ts';
 import { kindIdTablesOf, makeNodeMapWith, withGeneratedIdTables, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
@@ -27,7 +28,7 @@ function makeHiddenGroupNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 function makeNoFactoryHiddenGroupNodeMap() {
 	const nodeMap = withGeneratedIdTables((kindEntries) => makeHiddenGroupNodeMap(kindEntries)).nodeMap;
 	const helper = nodeMap.nodes.get('_assignment_eq');
-	if (!helper || !(helper instanceof AbstractAssembledCompound) || !helper.seated)
+	if (!helper || !(storageNodeOf(helper) instanceof AbstractAssembledCompound) || !helper.seated)
 		throw new Error('Missing hidden helper group');
 	Object.defineProperty(helper, 'rawFactoryName', { value: undefined });
 	return nodeMap;

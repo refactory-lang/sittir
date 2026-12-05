@@ -223,7 +223,7 @@ fn edge_paths(name: &str, source: &str, nodes: &mut dyn Nodes<'_>, holders: &[No
         for side in [Side::Before, Side::After] {
             let mut counting = Counting { inner: &mut *nodes, listed: 0, edges: 0 };
             let mut path = Vec::new();
-            for_each_edge_part(&mut counting, &holder, side, &|grammar, _| grammar, &|_| None, &mut |level| path.push((level.grammar, level.display, level.field)));
+            for_each_edge_part(&mut counting, &holder, side, &|grammar, _| grammar, &|_, _, _| None, &|_| None, &mut |level| path.push((level.grammar, level.display, level.field)));
             assert!(
                 counting.listed == 0 && counting.edges <= path.len() + 1,
                 "{name} {source:?}: the edge on side {side:?} below {} lists no children and asks each level's child once",

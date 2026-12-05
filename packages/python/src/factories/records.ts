@@ -6561,8 +6561,8 @@ export function buildAsPattern(config: T.AsPattern.Config): T.AsPattern.Bound {
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 		[
 			[
-				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 69, 70,
-				71, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
+				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 67, 68,
+				69, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -6586,8 +6586,8 @@ function buildAsPattern$patch(source: object, config: T.AsPattern.Config): T.AsP
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 		[
 			[
-				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 69, 70,
-				71, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
+				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 67, 68,
+				69, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -6634,8 +6634,8 @@ function buildAsPattern$set(
 			const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 				[
 					[
-						218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 69,
-						70, 71, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
+						218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 67,
+						68, 69, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
 					],
 					(v: unknown) => buildAsPatternTarget(v as never)
 				]
@@ -20036,7 +20036,7 @@ export type _FactoryMap = typeof _factoryMap;
 
 export const builtViews: BuiltViews = Object.freeze({
 	withs: Object.freeze({
-		72: withComment,
+		71: withComment,
 		90: withIntegerHexLong,
 		91: withIntegerHexPlain,
 		92: withIntegerOctalLong,
@@ -20219,7 +20219,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		362: withNames
 	}),
 	words: Object.freeze({
-		72: 4,
+		71: 4,
 		90: 6,
 		91: 5,
 		92: 6,
@@ -20402,7 +20402,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		362: 3
 	}),
 	cells: Object.freeze({
-		72: 2,
+		71: 2,
 		90: 2,
 		91: 2,
 		92: 2,
@@ -20585,7 +20585,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		362: 2
 	}),
 	places: Object.freeze({
-		72: [[2, 2, 2, 4, 0, '_content']],
+		71: [[2, 2, 2, 4, 0, '_content']],
 		90: [
 			[2, 2, 2, 4, 0, '_radix_prefix'],
 			[4, 3, 2, 4, 0, '_content'],

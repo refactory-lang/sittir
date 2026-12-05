@@ -58,7 +58,7 @@ describe('bindingIssues', () => {
 		expect(await bindingIssues('rust', ['(generic_function function: (qualified_identifier))', '(generic_type type: (qualified_identifier))'].join('\n'))).toEqual([]);
 	}, FULL_PIPELINE_TIMEOUT);
 	it('reads each minted name by where it stands, however many the pattern holds', async () => {
-		const items = `(source_file ${Array.from({ length: 5 }, () => '(type_item type: (qualified_identifier name: (type_identifier)))').join(' ')})`;
+		const items = `(source_file ${Array.from({ length: 5 }, () => '(type_item type: (qualified_identifier name: (identifier)))').join(' ')})`;
 		expect(await bindingIssues('rust', items)).toEqual([]);
 		const issues = await bindingIssues('rust', `(qualified_identifier ${Array.from({ length: 5 }, () => '(qualified_identifier)').join(' ')} (string_literal))`);
 		expect(issues.map((issue) => issue.line)).toEqual([1]);

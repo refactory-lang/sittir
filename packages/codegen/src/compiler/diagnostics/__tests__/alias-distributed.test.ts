@@ -137,8 +137,8 @@ describe('display-union-mixed', () => {
 describe('alias-inline-token', () => {
 	const body = { type: 'IMMEDIATE_TOKEN', content: { type: 'PATTERN', value: 'x+' } };
 	const other = { type: 'TOKEN', content: { type: 'PATTERN', value: 'y+' } };
-	const inlineToken = (rules: Record<string, unknown>, word?: string) =>
-		diagnoseInlineTokenAliases({ grammar: 'demo', symbols: symbolsOf(rules), word });
+	const inlineToken = (rules: Record<string, unknown>) =>
+		diagnoseInlineTokenAliases({ grammar: 'demo', symbols: symbolsOf(rules) });
 
 	it('names a display that is also a terminal rule', () => {
 		const out = inlineToken({ p: alias(body, 'content'), content: P('z') });
@@ -150,12 +150,6 @@ describe('alias-inline-token', () => {
 		const out = inlineToken({ p: alias(body, 'content'), content: { type: 'SEQ', members: [S('a'), sym('p')] } });
 		expect(out).toHaveLength(1);
 		expect(out[0]!.details).toMatchObject({ reason: 'display-is-rule' });
-	});
-	it('names a display of the word rule', () => {
-		const out = inlineToken({ p: alias(body, 'content'), q: alias(sym('ident'), 'content'), ident: P('[a-z]+') }, 'ident');
-		expect(out).toHaveLength(1);
-		expect(out[0]!.details).toMatchObject({ reason: 'word-display' });
-		expect(out[0]!.message).toMatch(/'content' is a display of the word rule/);
 	});
 	it('names a hidden name taken with a different body and proposes another name', () => {
 		const out = inlineToken({ p: alias(body, 'content'), _content: P('y') });
@@ -185,6 +179,6 @@ describe('alias-inline-token', () => {
 	});
 	it('is silent on a literal alias whose display is a terminal rule or the word rule, which reads as the display kind', () => {
 		expect(inlineToken({ p: alias(S('a'), 'content'), content: P('z') })).toEqual([]);
-		expect(inlineToken({ p: alias(S('a'), 'content'), q: alias(sym('ident'), 'content'), ident: P('[a-z]+') }, 'ident')).toEqual([]);
+		expect(inlineToken({ p: alias(S('a'), 'content'), q: alias(sym('ident'), 'content'), ident: P('[a-z]+') })).toEqual([]);
 	});
 });

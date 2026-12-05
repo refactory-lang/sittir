@@ -23,12 +23,5 @@ describe('a node read one level down, through the slot readers', () => {
 			expect(rendered).toBe('let x = a + b;');
 			dispose();
 		});
-
-		it(`${nodeStorage}: materializes an alias envelope's content, which shares its envelope's row`, async () => {
-			const { data, rendered, dispose } = await shallow(nodeStorage, 'type_identifier', 'type T = A;');
-			expect(isCoordinate(data._content)).toBe(false);
-			expect(rendered).toBe('T');
-			dispose();
-		});
 	}
 });

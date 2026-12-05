@@ -5,7 +5,8 @@ import {
 	AssembledEnum,
 	AssembledKeyword,
 	AssembledPattern,
-	AssembledSupertype
+	AssembledSupertype,
+	storageNodeOf
 } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
@@ -58,7 +59,7 @@ describe('enum and keyword arms reached through a supertype', () => {
 	it('enumArmsOf lists the enum members and the keyword, and notes the pattern as a node arm', () => {
 		const nodeMap = makeTokenTreeNodeMap();
 		const tree = nodeMap.nodes.get('token_tree')!;
-		const slot = tree.slots.find((s) => s.name === 'tokens')!;
+		const slot = storageNodeOf(tree).slots.find((s) => s.name === 'tokens')!;
 		const arms = enumArmsOf(slot, nodeMap);
 		expect(arms.arms.map((a) => [a.kind, a.id, a.text])).toEqual([
 			['self', 3, 'self'],
@@ -72,7 +73,7 @@ describe('enum and keyword arms reached through a supertype', () => {
 
 	it('the slot classifies mixedEnum with the members as its enum kinds', () => {
 		const nodeMap = makeTokenTreeNodeMap();
-		const slot = nodeMap.nodes.get('token_tree')!.slots.find((s) => s.name === 'tokens')!;
+		const slot = storageNodeOf(nodeMap.nodes.get('token_tree')!).slots.find((s) => s.name === 'tokens')!;
 		const info = resolveFieldStorageInfo(slot, nodeMap);
 		expect(info.kind).toBe('mixedEnum');
 		expect(info.enumKinds).toEqual(['self', 'u8', 'bool']);
@@ -86,7 +87,7 @@ describe('enum and keyword arms reached through a supertype', () => {
 
 	it('the wrap text→id pairs come from the same walk', () => {
 		const nodeMap = makeTokenTreeNodeMap();
-		const slot = nodeMap.nodes.get('token_tree')!.slots.find((s) => s.name === 'tokens')!;
+		const slot = storageNodeOf(nodeMap.nodes.get('token_tree')!).slots.find((s) => s.name === 'tokens')!;
 		expect(kindEnumTextIdPairs(slot, nodeMap, kindEntries)).toEqual([
 			['self', 3],
 			['u8', 1],

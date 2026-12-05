@@ -1128,7 +1128,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		}
 		const shape = shapeOf(arm.builder);
 		if (shape === 'text' && textValues.has(path) && arm.slots.length === 0 && arm.presets.length === 0 && Object.keys(arm.flags).length === 0) return [ret(call(builderRef(arm.builder), givenText(path, input())))];
-		if (shape === 'text' || shape === 'placed') return fail(`arm ${arm.kind}'s builder takes its text`);
+		if (shape === 'text') return fail(`arm ${arm.kind}'s builder takes its text`);
 		if (arm.owners === undefined) return [ret(formBuilt(path, arm, arm.builder, arm.slots, input))];
 		const onlyItem = (i: number): boolean => buildsOnlyItem(arm, arm.slots[i]!);
 		const routes = new Map<string, number>();

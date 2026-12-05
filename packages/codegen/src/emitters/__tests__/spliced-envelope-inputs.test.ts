@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { widenSlotInputs } from '../factories.ts';
+import { storageNodeOf } from '../../compiler/model/node-map.ts';
 
 const upstream = {
 	extras: '/\\s/',
@@ -21,7 +22,7 @@ const modelOf = async () => assemblePredicted(await evaluateTempGrammar(upstream
 describe('a slot that splices a materialized hidden rule takes its envelope', () => {
 	it('stamps the spliced slots and not the alias site that holds the envelope itself', async () => {
 		const nodeMap = await modelOf();
-		const stamps = (kind: string) => nodeMap.nodes.get(kind)!.slots.map((slot) => [slot.propertyName, slot.splicedEnvelope]);
+		const stamps = (kind: string) => storageNodeOf(nodeMap.nodes.get(kind)!).slots.map((slot) => [slot.propertyName, slot.splicedEnvelope]);
 		expect(stamps('pair')).toEqual([
 			['left', '_e'],
 			['right', '_e']

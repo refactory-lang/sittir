@@ -263,3 +263,5 @@ export async function compileGrammarOf(grammar: string, options: { readonly unbo
 		evaluation: { unbound: options.unbound }
 	});
 }
+
+export const { storageNodeOf } = await load('modelNodeMap');

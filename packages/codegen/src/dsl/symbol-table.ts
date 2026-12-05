@@ -531,13 +531,29 @@ export function symbolNameIsNotable(
 	return symbolName !== undefined && (symbolName !== kind || literalRule === true);
 }
 
+function unionFoldsOf(
+	entries: readonly (readonly [string, GeneratedIdEntry])[],
+	folds: ReadonlyMap<number, readonly number[]>
+): ReadonlyMap<number, number> {
+	const byId = new Map(entries.flatMap(([, entry]) => (entry.id === undefined ? [] : [[entry.id, entry] as const])));
+	const named = (id: number): boolean => byId.has(id) && byId.get(id)!.parser?.anon !== true;
+	const unions = new Map<number, number>();
+	for (const [shown, raws] of folds) {
+		if (!named(shown)) continue;
+		for (const raw of raws) if (named(raw) && byId.get(raw)!.parser?.keyword !== true) unions.set(raw, shown);
+	}
+	return unions;
+}
+
 export function collectGeneratedKindEntries(tables: Omit<GeneratedIdTables, 'parser'>): readonly GeneratedKindEntry[] {
-	return toEntries(tables.kindIds)
+	const rows = toEntries(tables.kindIds);
+	const unions = unionFoldsOf(rows, tables.folds);
+	return rows
 		.filter(([, entry]) => entry.id !== undefined)
 		.map(([kind, entry]) => ({
 			kind,
 			id: entry.id!,
-			parseId: entry.parseId,
+			parseId: unions.get(entry.parseId ?? entry.id!) ?? entry.parseId,
 			parseName: entry.parseName,
 			symbolName: symbolNameIsNotable(entry.parser?.symbolName, kind, entry.parser?.literalRule)
 				? entry.parser?.symbolName
@@ -1217,9 +1233,64 @@ function clearDefaultAliases(
 }
 
 export interface PredictedSymbolTable extends ParserSymbolTable {
+	readonly folds: ReadonlyMap<number, readonly number[]>;
 	readonly undefinedNames: readonly string[];
 	readonly fields: ReadonlyMap<string, CEnumEntry>;
 	readonly fieldNames: ReadonlyMap<string, string>;
+}
+
+const SymbolType = { External: 0, Terminal: 3, NonTerminal: 4 } as const;
+
+interface PredictedSymbolOrder {
+	readonly type: number;
+	readonly index: number;
+}
+
+interface FoldFacts {
+	readonly aliasOf: (key: string) => AliasFact | undefined;
+	readonly metadataOf: (key: string) => { readonly name: string; readonly kind: Variable['kind'] };
+	readonly symbolOf: (key: string) => PredictedSymbolOrder;
+	readonly idOf: (key: string) => number;
+}
+
+function predictedFolds(order: readonly string[], facts: FoldFacts): ReadonlyMap<number, readonly number[]> {
+	const precedes = (a: string, b: string): boolean => {
+		const x = facts.symbolOf(a);
+		const y = facts.symbolOf(b);
+		return x.type === y.type ? x.index < y.index : x.type < y.type;
+	};
+	const sameMetadata = (key: string, name: string, kind: Variable['kind']): boolean => {
+		const metadata = facts.metadataOf(key);
+		return metadata.name === name && metadata.kind === kind;
+	};
+	const mapped = new Map<string, string>();
+	for (const symbol of order) {
+		const alias = facts.aliasOf(symbol);
+		let mapping = symbol;
+		if (alias !== undefined) {
+			for (const other of order) {
+				const otherAlias = facts.aliasOf(other);
+				if (otherAlias !== undefined) {
+					if (precedes(other, mapping) && sameShape(otherAlias, alias)) mapping = other;
+				} else if (sameMetadata(other, alias.value, alias.named ? 'named' : 'anonymous')) {
+					mapping = other;
+					break;
+				}
+			}
+		} else if (facts.symbolOf(symbol).type === SymbolType.Terminal) {
+			const { name, kind } = facts.metadataOf(symbol);
+			const first = order.find((other) => sameMetadata(other, name, kind));
+			if (first !== undefined && mapped.get(first) !== symbol) mapping = first;
+		}
+		mapped.set(symbol, mapping);
+	}
+	const folds = new Map<number, number[]>();
+	for (const [symbol, mapping] of mapped) {
+		if (mapping === symbol) continue;
+		const shown = facts.idOf(mapping);
+		folds.set(shown, [...(folds.get(shown) ?? []), facts.idOf(symbol)]);
+	}
+	return folds;
 }
 
 export function predictSymbolTable(grammar: PredictedGrammar): PredictedSymbolTable {
@@ -1371,9 +1442,23 @@ export function predictSymbolTable(grammar: PredictedGrammar): PredictedSymbolTa
 		visible.set(cName, true);
 		namedFlags.set(cName, alias.named);
 	}
+	const idOf = new Map(order.map((key) => [key, symbols.get(cNameOf.get(key)!)!.id]));
+	const syntaxIndex = new Map(syntax.map((variable, index) => [`nt:${variable.name}`, index]));
+	const folds = predictedFolds(order, {
+		aliasOf: (key) => defaults.get(key),
+		metadataOf: variableOf,
+		symbolOf: (key) =>
+			key.startsWith('ext:')
+				? { type: SymbolType.External, index: Number(key.slice(4)) }
+				: key.startsWith('t:')
+					? { type: SymbolType.Terminal, index: Number(key.slice(2)) }
+					: { type: SymbolType.NonTerminal, index: syntaxIndex.get(key)! },
+		idOf: (key) => idOf.get(key)!
+	});
 	return {
 		symbols,
 		names,
+		folds,
 		facts: {
 			aliasedNonTerminals: aliasedNonTerminalCNames,
 			visible,
@@ -1494,7 +1579,7 @@ export function predictKindCatalog(grammar: PredictableGrammar): PredictedKindCa
 		{
 			kindIds,
 			fieldIds: joinIdNames(table.fields, table.fieldNames, deriveFieldRuntimeName).ids,
-			folds: new Map(),
+			folds: table.folds,
 			sourceArtifact: 'predicted',
 			parser: null
 		},

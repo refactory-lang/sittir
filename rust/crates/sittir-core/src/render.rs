@@ -143,8 +143,8 @@ impl WhitespaceTable {
 }
 
 /// One node of a coordinate's edge chain (`SourceTable::for_each_edge_level`):
-/// the kind a read stamps it with, its grammar kind, the kind the parser shows
-/// it as (`read::display_id`, which its holder's boundary arm names it by),
+/// the kind a read stamps it with, which its holder's boundary arm names it
+/// by, its grammar kind, the kind the parser shows it as (`read::display_id`),
 /// and the field its holder tags it with (none at the coordinate's own level).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EdgeLevel {

@@ -29,11 +29,11 @@ export type HeldNoneTypedOrUntyped = Expect<Equals<FormsHolding<T.CallExpression
 if (is.callExpressionCall(call)) call.$with.arguments(args);
 
 declare const breakStatement: T.BreakStatement.Parsed;
-declare const label: T.StatementIdentifier.Parsed;
+declare const label: T.Identifier.Parsed;
 
 // An optional slot's clearing overload takes no argument, so it admits nothing.
 export type OptionalRejects = Expect<Equals<FormsHolding<T.BreakStatement.Parsed, 'label', T.Number.Parsed>, never>>;
-export type OptionalAdmits = Expect<Equals<FormsHolding<T.BreakStatement.Parsed, 'label', T.StatementIdentifier.Parsed>, T.BreakStatement.Parsed>>;
+export type OptionalAdmits = Expect<Equals<FormsHolding<T.BreakStatement.Parsed, 'label', T.Identifier.Parsed>, T.BreakStatement.Parsed>>;
 // A list slot's setter takes the node as well as items.
 export type ListAdmits = Expect<
 	Equals<FormsHolding<T.CallExpression.Parsed, 'typeArguments', T.TypeArguments.Parsed>['$type'], TSKindId.CallExpressionCall | TSKindId.CallExpressionMember>

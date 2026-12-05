@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { evaluateSittirGrammar } from '../../../__tests__/helpers/sittir-grammar.ts';
 import { compileGrammar } from '../../compile.ts';
 import { grammarPackage } from '../../../grammars.ts';
-import { AbstractAssembledCompound } from '../node-map.ts';
+import { AbstractAssembledCompound, storageNodeOf } from '../node-map.ts';
 import type { NodeMap } from '../../types.ts';
 
 const require = createRequire(import.meta.url);
@@ -24,7 +24,8 @@ function nodeMapOf(grammar: string): Promise<NodeMap> {
 
 function fullFormOf(nodeMap: NodeMap, kind: string): unknown {
 	const node = nodeMap.nodes.get(kind);
-	return node instanceof AbstractAssembledCompound ? node.fullForm : undefined;
+	const storage = node === undefined ? undefined : storageNodeOf(node);
+	return storage instanceof AbstractAssembledCompound ? storage.fullForm : undefined;
 }
 
 describe('full form stamp', () => {
@@ -70,7 +71,8 @@ describe('full form stamp', () => {
 		const raw = await evaluateSittirGrammar(require.resolve('tree-sitter-go/grammar.js'), 'go');
 		const { nodeMap } = diagnosePredicted(raw);
 		expect(fullFormOf(nodeMap, 'rune_literal_arm2_arm5')).toEqual({ open: { texts: ["'\\"] }, close: { texts: ["'"] } });
-		const content = nodeMap.nodes.get('rune_literal_arm2_arm5')?.slots.find((slot) => slot.name === 'content');
+		const runeNode = nodeMap.nodes.get('rune_literal_arm2_arm5');
+		const content = runeNode === undefined ? undefined : storageNodeOf(runeNode).slots.find((slot) => slot.name === 'content');
 		expect(content?.values.map((value) => ('value' in value ? [value.value, value.resolvedKind] : undefined))).toEqual(
 			['a', 'b', 'f', 'n', 'r', 't', 'v', '\\', "'", '"'].map((text) => [text, undefined])
 		);

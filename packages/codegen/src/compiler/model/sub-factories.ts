@@ -3,6 +3,7 @@ import type { PortableMountCall } from '@sittir/types';
 import type { NodeMap } from '../types.ts';
 import { EmitHaltedError, type GrammarDiagnostic } from '../../types/diagnostics.ts';
 import {
+	storageNodeOf,
 	AbstractAssembledCompound,
 	AssembledList,
 	AssembledSupertype,
@@ -92,9 +93,10 @@ function kindOfValue(value: NodeOrTerminal): string | undefined {
 
 function isInlinedMember(value: LabelledValue, nodeMap: NodeMap): boolean {
 	const owner = nodeMap.nodes.get(value.variantOf ?? '');
-	if (!(owner instanceof AssembledSupertype)) return false;
+	const ownerStorage = storageNodeOf(owner);
+	if (!(ownerStorage instanceof AssembledSupertype)) return false;
 	const kind = kindOfValue(value);
-	return owner.subtypes.some((member) => kindOfValue(member) === kind);
+	return ownerStorage.subtypes.some((member) => kindOfValue(member) === kind);
 }
 
 function seatsInlinedLabel(slot: AssembledNonterminal, value: LabelledValue, nodeMap: NodeMap): boolean {
@@ -105,7 +107,8 @@ function armValuesOf(slot: AssembledNonterminal, nodeMap: NodeMap): readonly Lab
 	const out: LabelledValue[] = [];
 	for (const value of slot.values) {
 		const child = isNodeRef(value) ? nodeMap.nodes.get(sourceKindOfRef(value)) : undefined;
-		const variants = child instanceof AssembledSupertype ? child.variantSubtypes : undefined;
+		const childStorage = storageNodeOf(child);
+		const variants = childStorage instanceof AssembledSupertype ? childStorage.variantSubtypes : undefined;
 		const mounts = isLabelled(value) ? !isInlinedMember(value, nodeMap) && seatsInlinedLabel(slot, value, nodeMap) : variants !== undefined && slot.isUnnamed;
 		if (!mounts) continue;
 		if (variants === undefined) {
@@ -130,7 +133,8 @@ export function variantArmsOf(node: AssembledSupertype): readonly { readonly nam
 }
 
 function isCallableArm(child: AssembledNode, isEmitted: IsEmittedPredicate): boolean {
-	if (child instanceof AssembledSupertype) return child.variantSubtypes !== undefined;
+	const childStorage = storageNodeOf(child);
+	if (childStorage instanceof AssembledSupertype) return childStorage.variantSubtypes !== undefined;
 	return child.rawFactoryName !== undefined && isEmitted(child.kind) && (isSlotBearingCompound(child) || isTextLeaf(child));
 }
 
@@ -141,8 +145,9 @@ interface InnerArm {
 }
 
 function innerArmsOf(child: AssembledNode, nodeMap: NodeMap, isEmitted: IsEmittedPredicate, visiting: ReadonlySet<string>): readonly InnerArm[] {
-	if (child instanceof AssembledSupertype) {
-		return variantArmsOf(child).flatMap(({ name, ref }) => {
+	const childStorage = storageNodeOf(child);
+	if (childStorage instanceof AssembledSupertype) {
+		return variantArmsOf(childStorage).flatMap(({ name, ref }) => {
 			const leaf = nodeMap.nodes.get(storageKindOfRef(ref.node));
 			return leaf === undefined ? [] : [{ name, depth: DIRECT, leaf }];
 		});
@@ -179,14 +184,15 @@ function derive(
 	isEmitted: IsEmittedPredicate,
 	visiting: ReadonlySet<string>
 ): SubFactorySet {
-	if (!isSlotBearingCompound(node) || node instanceof AssembledList) return EMPTY;
+	const nodeStorage = storageNodeOf(node);
+	if (!isSlotBearingCompound(nodeStorage) || nodeStorage instanceof AssembledList) return EMPTY;
 	if (node.rawFactoryName === undefined) return EMPTY;
 	const nextVisiting = new Set([...visiting, node.kind]);
 	const direct: SubFactory[] = [];
-	for (const slot of node.slots) {
+	for (const slot of nodeStorage.slots) {
 		if (isMultiple(slot)) continue;
-		const sitsBeside = node.sittingBeside(slot);
-		const residual = node.configSlots.filter((f) => f !== slot && sitsBeside(f));
+		const sitsBeside = nodeStorage.sittingBeside(slot);
+		const residual = nodeStorage.configSlots.filter((f) => f !== slot && sitsBeside(f));
 		for (const value of armValuesOf(slot, nodeMap)) {
 			const name = lowerCamelCase(value.variant);
 			const storage = textStorageOf(value, nodeMap);
@@ -202,12 +208,12 @@ function derive(
 			}
 		}
 	}
-	for (const slot of node.slots) {
+	for (const slot of nodeStorage.slots) {
 		if (isMultiple(slot)) continue;
 		const group = forwardedGroupOf(slot, nodeMap);
 		if (group === undefined || !isCallableArm(group, isEmitted)) continue;
-		const sitsBeside = node.sittingBeside(slot);
-		const residual = node.configSlots.filter((f) => f !== slot && sitsBeside(f));
+		const sitsBeside = nodeStorage.sittingBeside(slot);
+		const residual = nodeStorage.configSlots.filter((f) => f !== slot && sitsBeside(f));
 		direct.push({ name: slot.propertyName, slot, residual, arm: { via: 'node', child: group, path: [], variantOf: node.kind }, depth: DIRECT, merges: false });
 	}
 	const nested = direct.flatMap((host) => nestedArmsOf(host, nodeMap, isEmitted, nextVisiting));
@@ -307,7 +313,8 @@ function isHoistedAt(value: NodeBackedRef, group: AssembledNode | undefined, own
 }
 
 function isDelimiterOf(group: AssembledNode | undefined, owner: AssembledNode | undefined): boolean {
-	return group instanceof AbstractAssembledCompound && group.delimiterOf !== undefined && group.delimiterOf === owner?.kind;
+	const groupStorage = storageNodeOf(group);
+	return groupStorage instanceof AbstractAssembledCompound && groupStorage.delimiterOf !== undefined && groupStorage.delimiterOf === owner?.kind;
 }
 
 export interface FlattenKey {
@@ -344,21 +351,23 @@ function seatKeySpellsSeat(grammar: string, owner: string, group: string, seat: 
 }
 
 export function flattenSeatsOf(node: AssembledNode, nodeMap: NodeMap): readonly FlattenedSeat[] {
-	if (!isSlotBearingCompound(node) || node instanceof AssembledList) return [];
+	const nodeStorage = storageNodeOf(node);
+	if (!isSlotBearingCompound(nodeStorage) || nodeStorage instanceof AssembledList) return [];
 	if (node.rawFactoryName === undefined) return [];
 	const found: (FlattenSeat & { readonly fields: readonly string[] })[] = [];
-	for (const slot of node.slots) {
+	for (const slot of nodeStorage.slots) {
 		if (isMultiple(slot) || slot.values.length !== 1) continue;
 		const value = slot.values[0]!;
 		if (!isNodeRef(value)) continue;
 		if (value.variant !== undefined) continue;
 		const group = nodeMap.nodes.get(storageKindOfRef(value.node));
-		if (!(group instanceof AbstractAssembledCompound) || !isHoistedAt(value, group, node)) continue;
+		const groupStorage = storageNodeOf(group);
+		if (group === undefined || !(groupStorage instanceof AbstractAssembledCompound) || !isHoistedAt(value, group, node)) continue;
 		if (group.rawFactoryName === undefined) continue;
 		const shape = classifyFactoryShape(group, nodeMap);
 		const direct = shape === 'direct' ? resolveDirectFactorySlot(group, nodeMap) : undefined;
 		const fields = isDelimiterOf(group, node)
-			? group.configSlots.map((slot) => slot.propertyName)
+			? groupStorage.configSlots.map((slot) => slot.propertyName)
 			: shape === 'config'
 				? configKeysOf(group)
 				: direct === undefined
@@ -372,7 +381,7 @@ export function flattenSeatsOf(node: AssembledNode, nodeMap: NodeMap): readonly 
 			throw new EmitHaltedError([seatKeySpellsSeat(nodeMap.name, node.kind, seat.group.kind, seat.slot.propertyName)]);
 		}
 		const taken = new Set([
-			...node.slots.map((other) => other.propertyName),
+			...nodeStorage.slots.map((other) => other.propertyName),
 			...found.filter((other) => other.slot !== seat.slot).flatMap((other) => other.fields)
 		]);
 		return {
@@ -385,7 +394,7 @@ export function flattenSeatsOf(node: AssembledNode, nodeMap: NodeMap): readonly 
 	for (const seat of seats) {
 		for (const { key, field } of seat.keys) {
 			const holder = claimed.get(key);
-			if (holder !== undefined || node.slots.some((slot) => slot.propertyName === key)) {
+			if (holder !== undefined || nodeStorage.slots.some((slot) => slot.propertyName === key)) {
 				throw new Error(
 					`flattenSeatsOf: '${node.kind}' seats '${seat.group.kind}' in '${seat.slot.propertyName}', and the group's key '${field}' collides with ${holder === undefined ? 'another slot of the parent' : `a key of '${holder.group.kind}'`} even as '${key}'`
 				);
@@ -407,16 +416,17 @@ export function emittedElementsSeats(
 }
 
 export function elementsSeatOf(node: AssembledNode, nodeMap: NodeMap): readonly FlattenSeat[] {
-	if (!isSlotBearingCompound(node)) return [];
+	const nodeStorage = storageNodeOf(node);
+	if (!isSlotBearingCompound(nodeStorage)) return [];
 	if (node.rawFactoryName === undefined) return [];
 	const seats: FlattenSeat[] = [];
-	for (const slot of node.slots) {
+	for (const slot of nodeStorage.slots) {
 		if (!isMultiple(slot) || slot.values.length === 0) continue;
 		const groups: AssembledNode[] = [];
 		for (const value of slot.values) {
 			if (!isNodeRef(value)) continue;
 			const child = nodeMap.nodes.get(storageKindOfRef(value.node));
-			if (!(child instanceof AbstractAssembledCompound) || !child.seated) continue;
+			if (child === undefined || !(storageNodeOf(child) instanceof AbstractAssembledCompound) || !child.seated) continue;
 			if (child.rawFactoryName === undefined || classifyFactoryShape(child, nodeMap) !== 'config') continue;
 			groups.push(child);
 		}
@@ -426,12 +436,13 @@ export function elementsSeatOf(node: AssembledNode, nodeMap: NodeMap): readonly 
 }
 
 export function tupleSeatOf(node: AssembledNode, nodeMap: NodeMap): readonly FlattenSeat[] {
-	if (!isSlotBearingCompound(node) || node instanceof AssembledList) return [];
+	const nodeStorage = storageNodeOf(node);
+	if (!isSlotBearingCompound(nodeStorage) || nodeStorage instanceof AssembledList) return [];
 	if (node.rawFactoryName === undefined) return [];
 	const parentShape = classifyFactoryShape(node, nodeMap);
 	if (parentShape !== 'config' && parentShape !== 'forwarded') return [];
 	const seats: FlattenSeat[] = [];
-	for (const slot of node.slots) {
+	for (const slot of nodeStorage.slots) {
 		if (isMultiple(slot) || slot.values.length !== 1) continue;
 		const value = slot.values[0]!;
 		if (!isNodeRef(value)) continue;
@@ -525,7 +536,7 @@ export function mountCallOf(sub: SubFactory, nodeMap: NodeMap): PortableMountCal
 	if (sub.arm.via === 'value') return sub.residual.length === 0 ? 'none' : 'holder';
 	if (sub.residual.length === 0) return 'child';
 	if (sub.arm.path.length === 0 && sub.merges) return 'merge';
-	if (sub.arm.child.parameterless) return 'holder';
+	if (storageNodeOf(sub.arm.child).parameterless) return 'holder';
 	return seatsConfigChild(sub, nodeMap) ? 'keyed' : 'keyedArgs';
 }
 
@@ -538,7 +549,8 @@ export function seatsConfigChild(sub: SubFactory, nodeMap: NodeMap): boolean {
 }
 
 export function configKeysOf(node: AssembledNode): readonly string[] {
-	return isSlotBearingCompound(node) ? node.slots.map((f) => f.propertyName) : [];
+	const nodeStorage = storageNodeOf(node);
+	return isSlotBearingCompound(nodeStorage) ? nodeStorage.slots.map((f) => f.propertyName) : [];
 }
 
 export function subFactoriesOf(node: AssembledNode, nodeMap: NodeMap, opts: SubFactoryOptions = {}): SubFactorySet {

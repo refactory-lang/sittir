@@ -2,6 +2,7 @@ import type { RenderRule } from '../../types/rule.ts';
 import type { ReservedWordsets } from '../types.ts';
 import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import {
+	storageNodeOf,
 	AbstractAssembledCompound,
 	AssembledPattern,
 	isFixedTextLeaf,
@@ -48,9 +49,10 @@ class DelimitedFacts {
 		this.leaders.set(kind, CharSet.EMPTY);
 		const node = this.nodes.get(kind);
 		let result = CharSet.EMPTY;
-		if (node instanceof AssembledPattern) result = patternLeaders(node.textPattern);
-		else if (node !== undefined && isFixedTextLeaf(node)) result = firstChars(node.text);
-		else if (node instanceof AbstractAssembledCompound) result = this.leadersOfRule(node.renderRule);
+		const nodeStorage = storageNodeOf(node);
+		if (nodeStorage instanceof AssembledPattern) result = patternLeaders(nodeStorage.textPattern);
+		else if (nodeStorage !== undefined && isFixedTextLeaf(nodeStorage)) result = firstChars(nodeStorage.text);
+		else if (nodeStorage instanceof AbstractAssembledCompound) result = this.leadersOfRule(nodeStorage.renderRule);
 		this.leaders.set(kind, result);
 		return result;
 	}
@@ -78,9 +80,10 @@ class DelimitedFacts {
 		if (rule.type === CHOICE) return rule.members.flatMap((arm) => this.alternatives(arm, seen));
 		if (rule.type === SYMBOL) {
 			const node = this.nodes.get(rule.name);
-			if (node instanceof AbstractAssembledCompound && node.renderRule.type === CHOICE && !seen.has(rule.name)) {
+			const nodeStorage = storageNodeOf(node);
+			if (nodeStorage instanceof AbstractAssembledCompound && nodeStorage.renderRule.type === CHOICE && !seen.has(rule.name)) {
 				seen.add(rule.name);
-				return this.alternatives(node.renderRule, seen);
+				return this.alternatives(nodeStorage.renderRule, seen);
 			}
 			return [rule];
 		}
@@ -93,10 +96,11 @@ class DelimitedFacts {
 		if (rule.type === PATTERN) return 1;
 		if (rule.type === SYMBOL) {
 			const node = this.nodes.get(rule.name);
-			if (node instanceof AssembledPattern) return 1;
-			if (!(node instanceof AbstractAssembledCompound) || seen.has(rule.name)) return 0;
+			const nodeStorage = storageNodeOf(node);
+			if (nodeStorage instanceof AssembledPattern) return 1;
+			if (!(nodeStorage instanceof AbstractAssembledCompound) || seen.has(rule.name)) return 0;
 			seen.add(rule.name);
-			return this.variableLeaves(node.renderRule, seen);
+			return this.variableLeaves(nodeStorage.renderRule, seen);
 		}
 		return rule.type === CHOICE
 			? Math.max(0, ...rule.members.map((member) => this.variableLeaves(member, new Set(seen))))
@@ -108,10 +112,11 @@ class DelimitedFacts {
 		if (rule.type === PATTERN) return [{ name: undefined, pattern: rule.value }];
 		if (rule.type === SYMBOL) {
 			const node = this.nodes.get(rule.name);
-			if (node instanceof AssembledPattern) return [{ name: rule.name, pattern: node.textPattern }];
-			if (!(node instanceof AbstractAssembledCompound) || seen.has(rule.name)) return [];
+			const nodeStorage = storageNodeOf(node);
+			if (nodeStorage instanceof AssembledPattern) return [{ name: rule.name, pattern: nodeStorage.textPattern }];
+			if (!(nodeStorage instanceof AbstractAssembledCompound) || seen.has(rule.name)) return [];
 			seen.add(rule.name);
-			return this.textLeaves(node.renderRule, seen);
+			return this.textLeaves(nodeStorage.renderRule, seen);
 		}
 		return childRules(rule).flatMap((child) => this.textLeaves(child, new Set(seen)));
 	}
@@ -120,10 +125,11 @@ class DelimitedFacts {
 		if (rule.type === STRING || rule.type === PATTERN) return true;
 		if (rule.type === SYMBOL) {
 			const node = this.nodes.get(rule.name);
-			if (node instanceof AssembledPattern || (node !== undefined && isFixedTextLeaf(node))) return true;
-			if (!(node instanceof AbstractAssembledCompound) || seen.has(rule.name)) return false;
+			const nodeStorage = storageNodeOf(node);
+			if (nodeStorage instanceof AssembledPattern || (node !== undefined && isFixedTextLeaf(node))) return true;
+			if (!(nodeStorage instanceof AbstractAssembledCompound) || seen.has(rule.name)) return false;
 			seen.add(rule.name);
-			return this.isText(node.renderRule, seen);
+			return this.isText(nodeStorage.renderRule, seen);
 		}
 		return childRules(rule).every((child) => this.isText(child, seen));
 	}
@@ -135,7 +141,8 @@ function endOf(member: RenderRule, nodes: ReadonlyMap<string, AssembledNode>): D
 	if (member.type !== SYMBOL) return undefined;
 	const node = nodes.get(member.name);
 	if (node === undefined) return undefined;
-	if (isFixedTextLeaf(node)) return { text: node.text };
+	const nodeStorage = storageNodeOf(node);
+	if (isFixedTextLeaf(nodeStorage)) return { text: nodeStorage.text };
 	return isLexicalToken(node) ? { slot: member.fieldName ?? member.name } : undefined;
 }
 
@@ -261,7 +268,8 @@ function reservedTexts(reserved: ReservedWordsets | undefined, nodes: ReadonlyMa
 		if (entry.type === STRING) texts.add(entry.value);
 		else if (entry.type === SYMBOL) {
 			const node = nodes.get(entry.name);
-			if (node !== undefined && isFixedTextLeaf(node)) texts.add(node.text);
+			const nodeStorage = storageNodeOf(node);
+			if (nodeStorage !== undefined && isFixedTextLeaf(nodeStorage)) texts.add(nodeStorage.text);
 		}
 	}
 	return texts;
@@ -288,7 +296,7 @@ export function stampDelimited(nodes: ReadonlyMap<string, AssembledNode>, wordMa
 	const isWordChar = wordCharPredicate(wordMatcher);
 	const derived = delimiterOwners(nodes);
 	for (const node of nodes.values()) {
-		if (!(node instanceof AbstractAssembledCompound) || derived.has(node.kind)) continue;
+		if (node.modelType === 'alias' || !(node instanceof AbstractAssembledCompound) || derived.has(node.kind)) continue;
 		const delimited = delimitedVerdictOf(node, facts, nodes, isWordChar)?.delimited;
 		node.delimited = delimited && { ...delimited, excluded: CharSet.of(delimited.excluded).union(lineBreaks).ranges };
 	}
@@ -305,8 +313,9 @@ export function delimitedLeafVerdicts(
 	const derived = delimiterOwners(nodes);
 	const out: DelimitedLeafVerdict[] = [];
 	for (const [kind, node] of nodes) {
-		if (!(node instanceof AbstractAssembledCompound) || derived.has(kind)) continue;
-		const skipped = delimitedVerdictOf(node, facts, nodes, isWordChar)?.skipped;
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AbstractAssembledCompound) || derived.has(kind)) continue;
+		const skipped = delimitedVerdictOf(nodeStorage, facts, nodes, isWordChar)?.skipped;
 		if (skipped === undefined) continue;
 		const leaves = new Map(skipped.content.flatMap((arm) => facts.textLeaves(arm)).map((leaf) => [leaf.name ?? `/${leaf.pattern}/`, leaf]));
 		for (const [leafName, leaf] of leaves) {

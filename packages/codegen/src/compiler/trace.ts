@@ -1,5 +1,5 @@
 import type { AnyRule } from '../types/rule.ts';
-import type { AssembledNode } from './model/node-map.ts';
+import { storageNodeOf, type AssembledNode } from './model/node-map.ts';
 
 const FLAG = 'SITTIR_TRACE';
 
@@ -37,7 +37,7 @@ export function traceAssembleNodes(phase: string, nodes: Map<string, AssembledNo
 		}
 		console.error(`[sittir-trace] ${phase}: '${k}'`);
 		console.error(`  modelType=${node.modelType} typeName=${node.typeName}`);
-		const slots = node.slots;
+		const slots = storageNodeOf(node).slots;
 		if (slots.length > 0) console.error(`  slots=${JSON.stringify(slots.map((f) => f.name))}`);
 	}
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compileGrammar } from '../compiler/compile.ts';
 import { loadPackageIdTables } from '../compiler/generated-metadata.ts';
-import { AssembledSupertype } from '../compiler/model/node-map.ts';
+import { AssembledSupertype, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { AssembledNodeMap } from '../compiler/assemble.ts';
 import { grammarPackage } from '../grammars.ts';
 import { FULL_PIPELINE_TIMEOUT } from './helpers/timeouts.ts';
@@ -27,7 +27,7 @@ const CEILINGS: Record<string, number> = {
 
 function phantomKinds(nodeMap: AssembledNodeMap): string[] {
 	return [...nodeMap.nodes]
-		.filter(([, node]) => !(node instanceof AssembledSupertype) && node.kindId === undefined)
+		.filter(([, node]) => !(storageNodeOf(node) instanceof AssembledSupertype) && node.kindId === undefined)
 		.map(([kind]) => kind)
 		.sort();
 }

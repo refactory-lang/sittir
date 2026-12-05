@@ -828,7 +828,7 @@ export function wrapImportAttribute(data: T.ImportAttribute, tree: TreeHandle): 
 				hydrateSlot<T.Object>(this, '_object', tree),
 				[
 					function (this: object) {
-						return hydrateSlots<T.Pair | T.SpreadElement | T.MethodDefinition | T.ShorthandPropertyIdentifier>(
+						return hydrateSlots<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>(
 							this,
 							'_properties',
 							tree
@@ -2013,7 +2013,7 @@ export function wrapBreakStatement(data: T.BreakStatement, tree: TreeHandle): T.
 		...data,
 		$type: TSKindId.BreakStatement as const,
 		label() {
-			return hydrateSlot<T.StatementIdentifier | undefined>(this, '_label', tree);
+			return hydrateSlot<T.Identifier | undefined>(this, '_label', tree);
 		},
 		terminator() {
 			return this._terminator;
@@ -2078,7 +2078,7 @@ export function wrapContinueStatement(data: T.ContinueStatement, tree: TreeHandl
 		...data,
 		$type: TSKindId.ContinueStatement as const,
 		label() {
-			return hydrateSlot<T.StatementIdentifier | undefined>(this, '_label', tree);
+			return hydrateSlot<T.Identifier | undefined>(this, '_label', tree);
 		},
 		terminator() {
 			return this._terminator;
@@ -2328,7 +2328,7 @@ export function wrapLabeledStatement(data: T.LabeledStatement, tree: TreeHandle)
 		...data,
 		$type: TSKindId.LabeledStatement as const,
 		label() {
-			return hydrateSlot<T.StatementIdentifier>(this, '_label', tree);
+			return hydrateSlot<T.Identifier>(this, '_label', tree);
 		},
 		body() {
 			return hydrateSlot<T.Statement>(this, '_body', tree);
@@ -2778,11 +2778,7 @@ export function wrapObject(data: T.Object, tree: TreeHandle): T.Object.Parsed {
 		...data,
 		$type: TSKindId.Object as const,
 		properties() {
-			return hydrateSlots<T.Pair | T.SpreadElement | T.MethodDefinition | T.ShorthandPropertyIdentifier>(
-				this,
-				'_properties',
-				tree
-			);
+			return hydrateSlots<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>(this, '_properties', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -2831,9 +2827,11 @@ export function wrapObjectPattern(data: T.ObjectPattern, tree: TreeHandle): T.Ob
 		...data,
 		$type: TSKindId.ObjectPattern as const,
 		properties() {
-			return hydrateSlots<
-				T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.ShorthandPropertyIdentifierPattern
-			>(this, '_properties', tree);
+			return hydrateSlots<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>(
+				this,
+				'_properties',
+				tree
+			);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -2946,7 +2944,7 @@ export function wrapObjectAssignmentPattern(
 		...data,
 		$type: TSKindId.ObjectAssignmentPattern as const,
 		left() {
-			return hydrateSlot<T.ShorthandPropertyIdentifierPattern | T.ObjectPattern | T.ArrayPattern>(this, '_left', tree);
+			return hydrateSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, '_left', tree);
 		},
 		right() {
 			return hydrateSlot<T.Expression>(this, '_right', tree);
@@ -3115,7 +3113,7 @@ export function wrapNestedIdentifier(data: T.NestedIdentifier, tree: TreeHandle)
 			return hydrateSlot<T.Identifier | T.NestedIdentifier>(this, '_qualifier', tree);
 		},
 		name() {
-			return hydrateSlot<T.PropertyIdentifier>(this, '_name', tree);
+			return hydrateSlot<T.Identifier>(this, '_name', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -3193,7 +3191,7 @@ export function wrapClass(data: T.Class, tree: TreeHandle): T.Class.Parsed {
 			);
 		},
 		name() {
-			return hydrateSlot<T.TypeIdentifier | undefined>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | undefined>(this, '_name', tree);
 		},
 		typeParameters() {
 			return hoistRead(
@@ -3431,7 +3429,7 @@ export function wrapClassDeclaration(data: T.ClassDeclaration, tree: TreeHandle)
 			);
 		},
 		name() {
-			return hydrateSlot<T.TypeIdentifier>(this, '_name', tree);
+			return hydrateSlot<T.Identifier>(this, '_name', tree);
 		},
 		typeParameters() {
 			return hoistRead(
@@ -4930,7 +4928,7 @@ export function wrapMemberExpression(data: T.MemberExpression, tree: TreeHandle)
 			return this._operator;
 		},
 		property() {
-			return hydrateSlot<T.PrivatePropertyIdentifier | T.PropertyIdentifier>(this, '_property', tree);
+			return hydrateSlot<T.PrivatePropertyIdentifier | T.Identifier>(this, '_property', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -5903,7 +5901,7 @@ export function wrapDecoratorMemberExpression(
 			return hydrateSlot<T.Identifier | TSKindId.Super | T.DecoratorMemberExpression>(this, '_object', tree);
 		},
 		property() {
-			return hydrateSlot<T.PropertyIdentifier>(this, '_property', tree);
+			return hydrateSlot<T.Identifier>(this, '_property', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -6361,9 +6359,11 @@ export function wrapPair(data: T.Pair, tree: TreeHandle): T.Pair.Parsed {
 		...data,
 		$type: TSKindId.Pair as const,
 		key() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_key', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_key',
+				tree
+			);
 		},
 		value() {
 			return hydrateSlot<T.Expression>(this, '_value', tree);
@@ -6417,9 +6417,11 @@ export function wrapPairPattern(data: T.PairPattern, tree: TreeHandle): T.PairPa
 		...data,
 		$type: TSKindId.PairPattern as const,
 		key() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_key', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_key',
+				tree
+			);
 		},
 		value() {
 			return hydrateSlot<T.Pattern | T.AssignmentPattern>(this, '_value', tree);
@@ -7539,7 +7541,7 @@ export function wrapAbstractClassDeclaration(
 			);
 		},
 		name() {
-			return hydrateSlot<T.TypeIdentifier>(this, '_name', tree);
+			return hydrateSlot<T.Identifier>(this, '_name', tree);
 		},
 		typeParameters() {
 			return hoistRead(
@@ -7975,7 +7977,7 @@ export function wrapNestedTypeIdentifier(
 			return hydrateSlot<T.Identifier | T.NestedIdentifier>(this, '_qualifier', tree);
 		},
 		name() {
-			return hydrateSlot<T.TypeIdentifier>(this, '_name', tree);
+			return hydrateSlot<T.Identifier>(this, '_name', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -8043,7 +8045,7 @@ export function wrapInterfaceDeclaration(
 		...data,
 		$type: TSKindId.InterfaceDeclaration as const,
 		name() {
-			return hydrateSlot<T.TypeIdentifier>(this, '_name', tree);
+			return hydrateSlot<T.Identifier>(this, '_name', tree);
 		},
 		typeParameters() {
 			return hoistRead(
@@ -8057,7 +8059,7 @@ export function wrapInterfaceDeclaration(
 				hydrateSlot<T.ExtendsTypeClause | undefined>(this, '_extends_type_clause', tree),
 				[
 					function (this: object) {
-						return hydrateSlots<T.TypeIdentifier | T.NestedTypeIdentifier | T.GenericType>(this, '_type', tree);
+						return hydrateSlots<T.Identifier | T.NestedTypeIdentifier | T.GenericType>(this, '_type', tree);
 					}
 				],
 				true
@@ -8221,7 +8223,7 @@ export function wrapExtendsTypeClause(data: T.ExtendsTypeClause, tree: TreeHandl
 		...data,
 		$type: TSKindId.ExtendsTypeClause as const,
 		types() {
-			return hydrateSlots<T.TypeIdentifier | T.NestedTypeIdentifier | T.GenericType>(this, '_type', tree);
+			return hydrateSlots<T.Identifier | T.NestedTypeIdentifier | T.GenericType>(this, '_type', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -8500,9 +8502,11 @@ export function wrapEnumAssignment(data: T.EnumAssignment, tree: TreeHandle): T.
 		...data,
 		$type: TSKindId.EnumAssignment as const,
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		value() {
 			return hydrateSlot<T.Expression>(this, '_value', tree);
@@ -8563,7 +8567,7 @@ export function wrapTypeAliasDeclaration(
 		...data,
 		$type: TSKindId.TypeAliasDeclaration as const,
 		name() {
-			return hydrateSlot<T.TypeIdentifier>(this, '_name', tree);
+			return hydrateSlot<T.Identifier>(this, '_name', tree);
 		},
 		typeParameters() {
 			return hoistRead(
@@ -9334,7 +9338,7 @@ export function wrapTypeQueryMemberExpressionInTypeAnnotation(
 			>(this, '_object', tree);
 		},
 		property() {
-			return hydrateSlot<T.PrivatePropertyIdentifier | T.PropertyIdentifier>(this, '_property', tree);
+			return hydrateSlot<T.PrivatePropertyIdentifier | T.Identifier>(this, '_property', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -10214,7 +10218,7 @@ export function wrapInferType(data: T.InferType, tree: TreeHandle): T.InferType.
 		...data,
 		$type: TSKindId.InferType as const,
 		name() {
-			return hydrateSlot<T.TypeIdentifier>(this, '_name', tree);
+			return hydrateSlot<T.Identifier>(this, '_name', tree);
 		},
 		type() {
 			return hydrateSlot<T.Type | undefined>(this, '_type', tree);
@@ -10366,7 +10370,7 @@ export function wrapGenericType(data: T.GenericType, tree: TreeHandle): T.Generi
 		...data,
 		$type: TSKindId.GenericType as const,
 		name() {
-			return hydrateSlot<T.TypeIdentifier | T.NestedTypeIdentifier>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.NestedTypeIdentifier>(this, '_name', tree);
 		},
 		typeArguments() {
 			return hoistRead(
@@ -10598,7 +10602,7 @@ export function wrapTypeQueryMemberExpression(
 			return this._operator;
 		},
 		property() {
-			return hydrateSlot<T.PrivatePropertyIdentifier | T.PropertyIdentifier>(this, '_property', tree);
+			return hydrateSlot<T.PrivatePropertyIdentifier | T.Identifier>(this, '_property', tree);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -11137,7 +11141,7 @@ export function wrapMappedTypeClause(data: T.MappedTypeClause, tree: TreeHandle)
 		...data,
 		$type: TSKindId.MappedTypeClause as const,
 		name() {
-			return hydrateSlot<T.TypeIdentifier>(this, '_name', tree);
+			return hydrateSlot<T.Identifier>(this, '_name', tree);
 		},
 		type() {
 			return hydrateSlot<T.Type>(this, '_type', tree);
@@ -11753,9 +11757,11 @@ export function wrapPropertySignature(data: T.PropertySignature, tree: TreeHandl
 			return this._readonly;
 		},
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		optional() {
 			return this._optional;
@@ -12058,7 +12064,7 @@ export function wrapTypeParameter(data: T.TypeParameter, tree: TreeHandle): T.Ty
 			return this._const;
 		},
 		name() {
-			return hydrateSlot<T.TypeIdentifier>(this, '_name', tree);
+			return hydrateSlot<T.Identifier>(this, '_name', tree);
 		},
 		constraint() {
 			return hydrateSlot<T.Constraint | undefined>(this, '_constraint', tree);
@@ -13330,9 +13336,11 @@ export function wrapEnumBodyElementName(data: T.EnumBodyElementName, tree: TreeH
 		...data,
 		$type: TSKindId.EnumBodyElementName as const,
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		$with: undefined as unknown as object,
 		$render: () => renderText(handle, node),
@@ -14046,7 +14054,7 @@ export function wrapAmbientDeclarationModule(
 		...data,
 		$type: TSKindId.AmbientDeclarationModule as const,
 		name() {
-			return hydrateSlot<T.PropertyIdentifier>(this, '_name', tree);
+			return hydrateSlot<T.Identifier>(this, '_name', tree);
 		},
 		type() {
 			return hydrateSlot<T.Type>(this, '_type', tree);
@@ -19273,9 +19281,11 @@ export function wrapMethodDefinitionPlain(
 			return this._generator;
 		},
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		optional() {
 			return this._optional;
@@ -19601,9 +19611,11 @@ export function wrapMethodDefinitionGetter(
 			return this._override;
 		},
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		type() {
 			return hydrateSlot<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation | undefined>(
@@ -19749,9 +19761,11 @@ export function wrapMethodDefinitionSetter(
 			return this._override;
 		},
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		parameters() {
 			return hoistRead(
@@ -19936,9 +19950,11 @@ export function wrapMethodSignaturePlain(
 			return this._generator;
 		},
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		optional() {
 			return this._optional;
@@ -20248,9 +20264,11 @@ export function wrapMethodSignatureGetter(
 			return this._override;
 		},
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		type() {
 			return hydrateSlot<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation | undefined>(
@@ -20376,9 +20394,11 @@ export function wrapMethodSignatureSetter(
 			return this._override;
 		},
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		parameters() {
 			return hoistRead(
@@ -20534,9 +20554,11 @@ export function wrapAbstractMethodSignaturePlain(
 			return this._generator;
 		},
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		optional() {
 			return this._optional;
@@ -20820,9 +20842,11 @@ export function wrapAbstractMethodSignatureGetter(
 			return this._override;
 		},
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		type() {
 			return hydrateSlot<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation | undefined>(
@@ -20939,9 +20963,11 @@ export function wrapAbstractMethodSignatureSetter(
 			return this._override;
 		},
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		parameters() {
 			return hoistRead(
@@ -21119,9 +21145,11 @@ export function wrapPublicFieldDefinitionPlain(
 			return this._readonly;
 		},
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		optionality() {
 			return this._optionality;
@@ -21406,9 +21434,11 @@ export function wrapPublicFieldDefinitionAccessor(
 			return this._override;
 		},
 		name() {
-			return hydrateSlot<
-				T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName
-			>(this, '_name', tree);
+			return hydrateSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+				this,
+				'_name',
+				tree
+			);
 		},
 		type() {
 			return hoistRead(
@@ -22215,254 +22245,6 @@ function wrapFormalParametersElementsReceiverGroup$elements$native(this: object)
 	return hydrateSlot<T.FormalParametersElements | undefined>(this, '_elements', tree);
 }
 
-export function wrapStatementIdentifier(data: T.StatementIdentifier, tree: TreeHandle): T.StatementIdentifier.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.StatementIdentifier as const,
-		content() {
-			return hydrateSlot<T.Identifier>(this, '_content', tree);
-		},
-		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[INPUT]: data,
-		[READ_TREE]: tree,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: wrapStatementIdentifier$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.StatementIdentifier.Parsed;
-}
-function wrapStatementIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.StatementIdentifier;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.StatementIdentifier['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapStatementIdentifier(
-						{ ...$edited(data), _content: admitSlot(handle, 'statement_identifier', 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`statement_identifier has no $with.${setter}`);
-}
-function wrapStatementIdentifier$with$content(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapStatementIdentifier$with(receiverOf(this, '$with.content'), 'content', args);
-}
-
-export function wrapShorthandPropertyIdentifier(
-	data: T.ShorthandPropertyIdentifier,
-	tree: TreeHandle
-): T.ShorthandPropertyIdentifier.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ShorthandPropertyIdentifier as const,
-		content() {
-			return hydrateSlot<T.Identifier>(this, '_content', tree);
-		},
-		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[INPUT]: data,
-		[READ_TREE]: tree,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: wrapShorthandPropertyIdentifier$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ShorthandPropertyIdentifier.Parsed;
-}
-function wrapShorthandPropertyIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ShorthandPropertyIdentifier;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ShorthandPropertyIdentifier['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapShorthandPropertyIdentifier(
-						{ ...$edited(data), _content: admitSlot(handle, 'shorthand_property_identifier', 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`shorthand_property_identifier has no $with.${setter}`);
-}
-function wrapShorthandPropertyIdentifier$with$content(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapShorthandPropertyIdentifier$with(receiverOf(this, '$with.content'), 'content', args);
-}
-
-export function wrapShorthandPropertyIdentifierPattern(
-	data: T.ShorthandPropertyIdentifierPattern,
-	tree: TreeHandle
-): T.ShorthandPropertyIdentifierPattern.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ShorthandPropertyIdentifierPattern as const,
-		content() {
-			return hydrateSlot<T.Identifier>(this, '_content', tree);
-		},
-		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[INPUT]: data,
-		[READ_TREE]: tree,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: wrapShorthandPropertyIdentifierPattern$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ShorthandPropertyIdentifierPattern.Parsed;
-}
-function wrapShorthandPropertyIdentifierPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ShorthandPropertyIdentifierPattern;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.ShorthandPropertyIdentifierPattern['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapShorthandPropertyIdentifierPattern(
-						{ ...$edited(data), _content: admitSlot(handle, 'shorthand_property_identifier_pattern', 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`shorthand_property_identifier_pattern has no $with.${setter}`);
-}
-function wrapShorthandPropertyIdentifierPattern$with$content(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapShorthandPropertyIdentifierPattern$with(receiverOf(this, '$with.content'), 'content', args);
-}
-
-export function wrapPropertyIdentifier(data: T.PropertyIdentifier, tree: TreeHandle): T.PropertyIdentifier.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.PropertyIdentifier as const,
-		content() {
-			return hydrateSlot<T.Identifier>(this, '_content', tree);
-		},
-		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[INPUT]: data,
-		[READ_TREE]: tree,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: wrapPropertyIdentifier$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.PropertyIdentifier.Parsed;
-}
-function wrapPropertyIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.PropertyIdentifier;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.PropertyIdentifier['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapPropertyIdentifier(
-						{ ...$edited(data), _content: admitSlot(handle, 'property_identifier', 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`property_identifier has no $with.${setter}`);
-}
-function wrapPropertyIdentifier$with$content(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapPropertyIdentifier$with(receiverOf(this, '$with.content'), 'content', args);
-}
-
-export function wrapTypeIdentifier(data: T.TypeIdentifier, tree: TreeHandle): T.TypeIdentifier.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.TypeIdentifier as const,
-		content() {
-			return hydrateSlot<T.Identifier>(this, '_content', tree);
-		},
-		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[INPUT]: data,
-		[READ_TREE]: tree,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: wrapTypeIdentifier$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.TypeIdentifier.Parsed;
-}
-function wrapTypeIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.TypeIdentifier;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.TypeIdentifier['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapTypeIdentifier({ ...$edited(data), _content: admitSlot(handle, 'type_identifier', 'content', v) }, tree)
-				)
-			);
-	}
-	throw new Error(`type_identifier has no $with.${setter}`);
-}
-function wrapTypeIdentifier$with$content(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapTypeIdentifier$with(receiverOf(this, '$with.content'), 'content', args);
-}
-
 export function wrapInterfaceBody(data: T.InterfaceBody, tree: TreeHandle): T.InterfaceBody.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -22945,14 +22727,7 @@ function viewImportAttribute$object(this: RecordHandle) {
 		viewSlot<T.Object>(this, 3, 3, 1, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Pair | T.SpreadElement | T.MethodDefinition | T.ShorthandPropertyIdentifier>(
-					this,
-					2,
-					1,
-					3,
-					1,
-					2
-				);
+				return viewSlots<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>(this, 2, 1, 3, 1, 2);
 			}
 		],
 		true
@@ -23512,7 +23287,7 @@ function viewWithStatement(data: RecordPosition, tree: TreeHandle): T.WithStatem
 }
 
 function viewBreakStatement$label(this: RecordHandle) {
-	return viewSlot<T.StatementIdentifier | undefined>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | undefined>(this, 2, 3, 1, 2);
 }
 function viewBreakStatement$terminator(this: RecordHandle) {
 	return childSlot(this, 5, 1, 2, 3);
@@ -23544,7 +23319,7 @@ function viewBreakStatement(data: RecordPosition, tree: TreeHandle): T.BreakStat
 }
 
 function viewContinueStatement$label(this: RecordHandle) {
-	return viewSlot<T.StatementIdentifier | undefined>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | undefined>(this, 2, 3, 1, 2);
 }
 function viewContinueStatement$terminator(this: RecordHandle) {
 	return childSlot(this, 5, 1, 2, 3);
@@ -23668,7 +23443,7 @@ function viewThrowStatement(data: RecordPosition, tree: TreeHandle): T.ThrowStat
 }
 
 function viewLabeledStatement$label(this: RecordHandle) {
-	return viewSlot<T.StatementIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
 }
 function viewLabeledStatement$body(this: RecordHandle) {
 	return viewSlot<T.Statement>(this, 5, 4, 3, 3);
@@ -23893,7 +23668,7 @@ function viewYieldExpression(data: RecordPosition, tree: TreeHandle): T.YieldExp
 }
 
 function viewObject$properties(this: RecordHandle) {
-	return viewSlots<T.Pair | T.SpreadElement | T.MethodDefinition | T.ShorthandPropertyIdentifier>(this, 2, 1, 3, 1, 2);
+	return viewSlots<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>(this, 2, 1, 3, 1, 2);
 }
 function viewObject(data: RecordPosition, tree: TreeHandle): T.Object.Parsed {
 	const node = {
@@ -23921,14 +23696,7 @@ function viewObject(data: RecordPosition, tree: TreeHandle): T.Object.Parsed {
 }
 
 function viewObjectPattern$properties(this: RecordHandle) {
-	return viewSlots<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.ShorthandPropertyIdentifierPattern>(
-		this,
-		2,
-		1,
-		3,
-		1,
-		2
-	);
+	return viewSlots<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>(this, 2, 1, 3, 1, 2);
 }
 function viewObjectPattern(data: RecordPosition, tree: TreeHandle): T.ObjectPattern.Parsed {
 	const node = {
@@ -23988,7 +23756,7 @@ function viewAssignmentPattern(data: RecordPosition, tree: TreeHandle): T.Assign
 }
 
 function viewObjectAssignmentPattern$left(this: RecordHandle) {
-	return viewSlot<T.ShorthandPropertyIdentifierPattern | T.ObjectPattern | T.ArrayPattern>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, 2, 3, 1, 2);
 }
 function viewObjectAssignmentPattern$right(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 5, 4, 3, 3);
@@ -24079,7 +23847,7 @@ function viewNestedIdentifier$qualifier(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.NestedIdentifier>(this, 2, 3, 1, 2);
 }
 function viewNestedIdentifier$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier>(this, 5, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 5, 3, 1, 3);
 }
 function viewNestedIdentifier(data: RecordPosition, tree: TreeHandle): T.NestedIdentifier.Parsed {
 	const node = {
@@ -24121,7 +23889,7 @@ function viewClass$decorators(this: RecordHandle) {
 	);
 }
 function viewClass$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | undefined>(this, 3, 3, 1, 3);
+	return viewSlot<T.Identifier | undefined>(this, 3, 3, 1, 3);
 }
 function viewClass$typeParameters(this: RecordHandle) {
 	return hoistRead(
@@ -24214,7 +23982,7 @@ function viewClassDeclaration$decorators(this: RecordHandle) {
 	);
 }
 function viewClassDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 3, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 3, 3, 1, 3);
 }
 function viewClassDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
@@ -24750,7 +24518,7 @@ function viewMemberExpression$operator(this: RecordHandle) {
 	return childSlot(this, 6, 1, 2, 3);
 }
 function viewMemberExpression$property(this: RecordHandle) {
-	return viewSlot<T.PrivatePropertyIdentifier | T.PropertyIdentifier>(this, 7, 3, 1, 4);
+	return viewSlot<T.PrivatePropertyIdentifier | T.Identifier>(this, 7, 3, 1, 4);
 }
 function viewMemberExpression(data: RecordPosition, tree: TreeHandle): T.MemberExpression.Parsed {
 	const node = {
@@ -25263,7 +25031,7 @@ function viewDecoratorMemberExpression$object(this: RecordHandle) {
 	return viewSlot<T.Identifier | TSKindId.Super | T.DecoratorMemberExpression>(this, 2, 4, 3, 2);
 }
 function viewDecoratorMemberExpression$property(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier>(this, 6, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 6, 3, 1, 3);
 }
 function viewDecoratorMemberExpression(data: RecordPosition, tree: TreeHandle): T.DecoratorMemberExpression.Parsed {
 	const node = {
@@ -25471,7 +25239,7 @@ function viewRestPattern(data: RecordPosition, tree: TreeHandle): T.RestPattern.
 }
 
 function viewPair$key(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		2,
 		3,
@@ -25509,7 +25277,7 @@ function viewPair(data: RecordPosition, tree: TreeHandle): T.Pair.Parsed {
 }
 
 function viewPairPattern$key(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		2,
 		3,
@@ -26006,7 +25774,7 @@ function viewAbstractClassDeclaration$decorators(this: RecordHandle) {
 	);
 }
 function viewAbstractClassDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 3, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 3, 3, 1, 3);
 }
 function viewAbstractClassDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
@@ -26189,7 +25957,7 @@ function viewNestedTypeIdentifier$qualifier(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.NestedIdentifier>(this, 2, 3, 1, 2);
 }
 function viewNestedTypeIdentifier$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 5, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 5, 3, 1, 3);
 }
 function viewNestedTypeIdentifier(data: RecordPosition, tree: TreeHandle): T.NestedTypeIdentifier.Parsed {
 	const node = {
@@ -26218,7 +25986,7 @@ function viewNestedTypeIdentifier(data: RecordPosition, tree: TreeHandle): T.Nes
 }
 
 function viewInterfaceDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
 }
 function viewInterfaceDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
@@ -26232,7 +26000,7 @@ function viewInterfaceDeclaration$extendsTypeClause(this: RecordHandle) {
 		viewSlot<T.ExtendsTypeClause | undefined>(this, 8, 3, 1, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.TypeIdentifier | T.NestedTypeIdentifier | T.GenericType>(this, 2, 1, 3, 1, 2);
+				return viewSlots<T.Identifier | T.NestedTypeIdentifier | T.GenericType>(this, 2, 1, 3, 1, 2);
 			}
 		],
 		true
@@ -26282,7 +26050,7 @@ function viewInterfaceDeclaration(data: RecordPosition, tree: TreeHandle): T.Int
 }
 
 function viewExtendsTypeClause$types(this: RecordHandle) {
-	return viewSlots<T.TypeIdentifier | T.NestedTypeIdentifier | T.GenericType>(this, 2, 1, 3, 1, 2);
+	return viewSlots<T.Identifier | T.NestedTypeIdentifier | T.GenericType>(this, 2, 1, 3, 1, 2);
 }
 function viewExtendsTypeClause(data: RecordPosition, tree: TreeHandle): T.ExtendsTypeClause.Parsed {
 	const node = {
@@ -26423,7 +26191,7 @@ function viewEnumBody(data: RecordPosition, tree: TreeHandle): T.EnumBody.Parsed
 }
 
 function viewEnumAssignment$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		2,
 		3,
@@ -26461,7 +26229,7 @@ function viewEnumAssignment(data: RecordPosition, tree: TreeHandle): T.EnumAssig
 }
 
 function viewTypeAliasDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
 }
 function viewTypeAliasDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
@@ -26801,7 +26569,7 @@ function viewTypeQueryMemberExpressionInTypeAnnotation$object(this: RecordHandle
 	>(this, 2, 4, 3, 2);
 }
 function viewTypeQueryMemberExpressionInTypeAnnotation$property(this: RecordHandle) {
-	return viewSlot<T.PrivatePropertyIdentifier | T.PropertyIdentifier>(this, 6, 3, 1, 3);
+	return viewSlot<T.PrivatePropertyIdentifier | T.Identifier>(this, 6, 3, 1, 3);
 }
 function viewTypeQueryMemberExpressionInTypeAnnotation(
 	data: RecordPosition,
@@ -27208,7 +26976,7 @@ function viewTemplateLiteralType(data: RecordPosition, tree: TreeHandle): T.Temp
 }
 
 function viewInferType$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
 }
 function viewInferType$type(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 5, 4, 3, 3);
@@ -27286,7 +27054,7 @@ function viewConditionalType(data: RecordPosition, tree: TreeHandle): T.Conditio
 }
 
 function viewGenericType$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier | T.NestedTypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | T.NestedTypeIdentifier>(this, 2, 3, 1, 2);
 }
 function viewGenericType$typeArguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeArguments>(this, 5, 3, 1, 3), [listElementsHop('types', 'items')], true);
@@ -27406,7 +27174,7 @@ function viewTypeQueryMemberExpression$operator(this: RecordHandle) {
 	return childSlot(this, 6, 1, 2, 3);
 }
 function viewTypeQueryMemberExpression$property(this: RecordHandle) {
-	return viewSlot<T.PrivatePropertyIdentifier | T.PropertyIdentifier>(this, 7, 3, 1, 4);
+	return viewSlot<T.PrivatePropertyIdentifier | T.Identifier>(this, 7, 3, 1, 4);
 }
 function viewTypeQueryMemberExpression(data: RecordPosition, tree: TreeHandle): T.TypeQueryMemberExpression.Parsed {
 	const node = {
@@ -27672,7 +27440,7 @@ function viewLookupType(data: RecordPosition, tree: TreeHandle): T.LookupType.Pa
 }
 
 function viewMappedTypeClause$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
 }
 function viewMappedTypeClause$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 5, 4, 3, 3);
@@ -27984,7 +27752,7 @@ function viewPropertySignature$readonly(this: RecordHandle) {
 	return recordFlag(this, 2, 2);
 }
 function viewPropertySignature$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		4,
 		3,
@@ -28132,7 +27900,7 @@ function viewTypeParameter$const(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewTypeParameter$name(this: RecordHandle) {
-	return viewSlot<T.TypeIdentifier>(this, 3, 3, 1, 3);
+	return viewSlot<T.Identifier>(this, 3, 3, 1, 3);
 }
 function viewTypeParameter$constraint(this: RecordHandle) {
 	return viewSlot<T.Constraint | undefined>(this, 6, 3, 1, 4);
@@ -28780,7 +28548,7 @@ function viewFormalParametersElements(data: RecordPosition, tree: TreeHandle): T
 }
 
 function viewEnumBodyElementName$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		2,
 		3,
@@ -29221,7 +28989,7 @@ function viewAmbientDeclarationGlobal(data: RecordPosition, tree: TreeHandle): T
 }
 
 function viewAmbientDeclarationModule$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
 }
 function viewAmbientDeclarationModule$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 5, 4, 3, 3);
@@ -31593,7 +31361,7 @@ function viewMethodDefinitionPlain$generator(this: RecordHandle) {
 	return recordFlag(this, 2, 4);
 }
 function viewMethodDefinitionPlain$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		4,
 		3,
@@ -31694,7 +31462,7 @@ function viewMethodDefinitionGetter$override(this: RecordHandle) {
 	return recordFlag(this, 2, 1);
 }
 function viewMethodDefinitionGetter$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		4,
 		3,
@@ -31756,7 +31524,7 @@ function viewMethodDefinitionSetter$override(this: RecordHandle) {
 	return recordFlag(this, 2, 1);
 }
 function viewMethodDefinitionSetter$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		4,
 		3,
@@ -31838,7 +31606,7 @@ function viewMethodSignaturePlain$generator(this: RecordHandle) {
 	return recordFlag(this, 2, 4);
 }
 function viewMethodSignaturePlain$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		4,
 		3,
@@ -31934,7 +31702,7 @@ function viewMethodSignatureGetter$override(this: RecordHandle) {
 	return recordFlag(this, 2, 1);
 }
 function viewMethodSignatureGetter$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		4,
 		3,
@@ -31991,7 +31759,7 @@ function viewMethodSignatureSetter$override(this: RecordHandle) {
 	return recordFlag(this, 2, 1);
 }
 function viewMethodSignatureSetter$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		4,
 		3,
@@ -32059,7 +31827,7 @@ function viewAbstractMethodSignaturePlain$generator(this: RecordHandle) {
 	return recordFlag(this, 2, 1);
 }
 function viewAbstractMethodSignaturePlain$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		4,
 		3,
@@ -32149,7 +31917,7 @@ function viewAbstractMethodSignatureGetter$override(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewAbstractMethodSignatureGetter$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		4,
 		3,
@@ -32204,7 +31972,7 @@ function viewAbstractMethodSignatureSetter$override(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewAbstractMethodSignatureSetter$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		4,
 		3,
@@ -32295,7 +32063,7 @@ function viewPublicFieldDefinitionPlain$readonly(this: RecordHandle) {
 	return recordFlag(this, 2, 4);
 }
 function viewPublicFieldDefinitionPlain$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		5,
 		3,
@@ -32400,7 +32168,7 @@ function viewPublicFieldDefinitionAccessor$override(this: RecordHandle) {
 	return recordFlag(this, 2, 2);
 }
 function viewPublicFieldDefinitionAccessor$name(this: RecordHandle) {
-	return viewSlot<T.PropertyIdentifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(
 		this,
 		5,
 		3,
@@ -32724,149 +32492,6 @@ function viewFormalParametersElementsReceiverGroup(
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewFormalParametersElementsReceiverGroup$listRead);
 	return node as unknown as T.FormalParametersElementsReceiverGroup.Parsed;
-}
-
-function viewStatementIdentifier$content(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
-}
-function viewStatementIdentifier(data: RecordPosition, tree: TreeHandle): T.StatementIdentifier.Parsed {
-	const node = {
-		$type: TSKindId.StatementIdentifier as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		content: viewStatementIdentifier$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.StatementIdentifier.Parsed;
-}
-
-function viewShorthandPropertyIdentifier$content(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
-}
-function viewShorthandPropertyIdentifier(data: RecordPosition, tree: TreeHandle): T.ShorthandPropertyIdentifier.Parsed {
-	const node = {
-		$type: TSKindId.ShorthandPropertyIdentifier as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		content: viewShorthandPropertyIdentifier$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ShorthandPropertyIdentifier.Parsed;
-}
-
-function viewShorthandPropertyIdentifierPattern$content(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
-}
-function viewShorthandPropertyIdentifierPattern(
-	data: RecordPosition,
-	tree: TreeHandle
-): T.ShorthandPropertyIdentifierPattern.Parsed {
-	const node = {
-		$type: TSKindId.ShorthandPropertyIdentifierPattern as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		content: viewShorthandPropertyIdentifierPattern$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ShorthandPropertyIdentifierPattern.Parsed;
-}
-
-function viewPropertyIdentifier$content(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
-}
-function viewPropertyIdentifier(data: RecordPosition, tree: TreeHandle): T.PropertyIdentifier.Parsed {
-	const node = {
-		$type: TSKindId.PropertyIdentifier as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		content: viewPropertyIdentifier$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.PropertyIdentifier.Parsed;
-}
-
-function viewTypeIdentifier$content(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
-}
-function viewTypeIdentifier(data: RecordPosition, tree: TreeHandle): T.TypeIdentifier.Parsed {
-	const node = {
-		$type: TSKindId.TypeIdentifier as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		content: viewTypeIdentifier$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.TypeIdentifier.Parsed;
 }
 
 function viewInterfaceBody$opening(this: RecordHandle) {
@@ -33579,13 +33204,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapFormalParametersElementsReceiver(d as unknown as T.FormalParametersElementsReceiver, t),
 	[TSKindId.FormalParametersElementsReceiverGroup]: (d, t) =>
 		wrapFormalParametersElementsReceiverGroup(d as unknown as T.FormalParametersElementsReceiverGroup, t),
-	[TSKindId.StatementIdentifier]: (d, t) => wrapStatementIdentifier(d as unknown as T.StatementIdentifier, t),
-	[TSKindId.ShorthandPropertyIdentifier]: (d, t) =>
-		wrapShorthandPropertyIdentifier(d as unknown as T.ShorthandPropertyIdentifier, t),
-	[TSKindId.ShorthandPropertyIdentifierPattern]: (d, t) =>
-		wrapShorthandPropertyIdentifierPattern(d as unknown as T.ShorthandPropertyIdentifierPattern, t),
-	[TSKindId.PropertyIdentifier]: (d, t) => wrapPropertyIdentifier(d as unknown as T.PropertyIdentifier, t),
-	[TSKindId.TypeIdentifier]: (d, t) => wrapTypeIdentifier(d as unknown as T.TypeIdentifier, t),
 	[TSKindId.InterfaceBody]: (d, t) => wrapInterfaceBody(d as unknown as T.InterfaceBody, t),
 	[TSKindId.UnescapedDoubleStringFragment]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.UnescapedSingleStringFragment]: (d, t) => wrapLeaf(d, t),
@@ -33836,11 +33454,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ReceiverParameterDeclaration]: viewReceiverParameterDeclaration,
 	[TSKindId.FormalParametersElementsReceiver]: viewFormalParametersElementsReceiver,
 	[TSKindId.FormalParametersElementsReceiverGroup]: viewFormalParametersElementsReceiverGroup,
-	[TSKindId.StatementIdentifier]: viewStatementIdentifier,
-	[TSKindId.ShorthandPropertyIdentifier]: viewShorthandPropertyIdentifier,
-	[TSKindId.ShorthandPropertyIdentifierPattern]: viewShorthandPropertyIdentifierPattern,
-	[TSKindId.PropertyIdentifier]: viewPropertyIdentifier,
-	[TSKindId.TypeIdentifier]: viewTypeIdentifier,
 	[TSKindId.InterfaceBody]: viewInterfaceBody
 };
 

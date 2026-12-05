@@ -9,13 +9,13 @@ const objects = await createEngine(rust, { nodeStorage: 'object' });
 const typeOf = (node: unknown): number => (node as { readonly $type: number }).$type;
 
 describe('ofType and is.* share one membership test', () => {
-	const SOURCE = 'fn f() { let a = 0..1; let b = 2..; let c = ..3; g(a.b, 1); }\n';
+	const SOURCE = 'fn f() { let a = 0..1; let b = 2..; let c = ..3; g(a.b, |p| p, 1); }\n';
 	const cases: readonly (readonly [string, number, (node: never) => boolean])[] = [
 		['a supertype', engine.kinds.Expression, engine.is.expression],
 		['a supertype of literals', engine.kinds.Literal, engine.is.literal],
 		['a polymorph', engine.kinds.RangeExpression, engine.is.rangeExpression],
 		['an arm', engine.kinds.RangeExpressionLowerBounded, engine.is.rangeExpressionLowerBounded],
-		['an alias display kind', engine.kinds.FieldIdentifier, engine.is.fieldIdentifier],
+		['an alias kind', engine.kinds.ClosureParameter, engine.is.closureParameter],
 		['a concrete kind', engine.kinds.LetDeclaration, engine.is.letDeclaration]
 	];
 
@@ -60,7 +60,7 @@ describe('ofType over a polymorph', () => {
 	});
 });
 
-describe('a coordinate stamps the grammar id, or the display id at an alias envelope', () => {
+describe('a coordinate stamps the grammar id, or the alias id at an alias envelope', () => {
 	type Read = { readonly $type?: number; readonly $_layout?: { readonly at?: { readonly $type: number; readonly $treeHandle: number } } };
 	const records = (value: unknown, out: Read[] = []): Read[] => {
 		if (Array.isArray(value)) for (const item of value) records(item, out);
@@ -72,19 +72,19 @@ describe('a coordinate stamps the grammar id, or the display id at an alias enve
 	};
 
 	it('on a read node and on a query coordinate alike', () => {
-		const source = 'fn f() { a.b; }\n';
+		const source = 'fn f() { g(|a| a); }\n';
 		const { root } = objects.diagnostics.parseAndRead(source, { depth: Infinity }) as unknown as { root: unknown };
 		const read = records(root);
-		const envelope = read.find((node) => node.$type === engine.kinds.FieldIdentifier);
-		const plain = read.find((node) => node.$type === engine.kinds.FieldExpression);
-		expect(envelope?.$_layout?.at?.$type).toBe(engine.kinds.FieldIdentifier);
-		expect(plain?.$_layout?.at?.$type).toBe(engine.kinds.FieldExpression);
+		const envelope = read.find((node) => node.$type === engine.kinds.ClosureParameter);
+		const plain = read.find((node) => node.$type === engine.kinds.CallExpression);
+		expect(envelope?.$_layout?.at?.$type).toBe(engine.kinds.ClosureParameter);
+		expect(plain?.$_layout?.at?.$type).toBe(engine.kinds.CallExpression);
 		const parsed = objects.parse(source, { depth: 1 });
 		const tree = treeOf(parsed);
 		const handle = (parsed as unknown as Read).$_layout?.at?.$treeHandle;
 		if (tree?.query === undefined || handle === undefined) throw new Error('expected a live tree');
 		const kinds = tree.query.descendants({ from: { handle }, limit: 100 }).items.flatMap((item) => (typeof item === 'number' ? [] : [item.$type]));
-		expect(kinds).toContain(engine.kinds.FieldIdentifier);
-		expect(kinds).toContain(engine.kinds.FieldExpression);
+		expect(kinds).toContain(engine.kinds.ClosureParameter);
+		expect(kinds).toContain(engine.kinds.CallExpression);
 	});
 });

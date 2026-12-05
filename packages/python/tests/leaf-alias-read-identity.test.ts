@@ -17,7 +17,7 @@ const kindsOf = (node: unknown, out: string[] = []): string[] => {
 };
 
 describe('a relaxed keyword used as a name reads and builds as the word rule', () => {
-	for (const word of ['print', 'exec', 'async', 'await', 'match', 'type']) {
+	for (const word of ['print', 'exec', 'match', 'type']) {
 		it(`reads \`${word} = 1\` as an identifier`, () => {
 			const source = `${word} = 1\n`;
 			const root = py.parse(source, { depth: Infinity });

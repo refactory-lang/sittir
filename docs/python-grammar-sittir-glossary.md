@@ -73,6 +73,17 @@ would fail to compile.
 				// '(' ... ')'. Split per variant so each owns its template.
 ```
 
+### `keyword_identifier` (`packages/python/grammar.sittir.ts`, `rules`)
+
+Upstream lets four soft and Python 2 words, and `type` and `match`, stand where
+an identifier does. `async` and `await` are dropped from that list: Python 3
+reserves both, so `x = async` and `await = 1` are not Python. The dropped texts
+are `accepts-invalid-syntax` witnesses.
+
+With no rule relaxing them, the identifier builder refuses both words, and the
+parser reads them only as keywords. Python 2 sources that use them as names no
+longer parse; `print` and `exec` are still admitted.
+
 ### `_match_block` (`packages/python/grammar.sittir.ts:111`)
 
 ```text

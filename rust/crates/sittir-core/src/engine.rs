@@ -37,15 +37,10 @@ pub trait EngineGrammar: Copy {
     fn render_module_hash(self) -> &'static str;
     /// The name of a kind of this grammar, for messages that name one.
     fn kind_name(kind: KindId) -> &'static str;
-    /// The display ids this grammar claims a node by (`ReadNode::shows`
-    /// of its nodes), which a coordinate stamps in place of the grammar id.
-    fn shows(self) -> fn(KindId) -> bool;
-    /// Whether a node with a grammar id and a display id is a keyword the
-    /// grammar relaxes into its word rule (`ReadCtx::relaxes`). A grammar that
-    /// relaxes no keyword claims none.
-    fn relaxes(self) -> fn(KindId, KindId) -> bool {
-        |_, _| false
-    }
+    /// The kind a node with a grammar id and a display id stamps: the display
+    /// id where this grammar claims the node by it or relaxes the keyword
+    /// into its word rule, the grammar id everywhere else.
+    fn decided_kind(self) -> fn(KindId, KindId) -> KindId;
     /// The grammar's trivia type: what a side of a parsed node holds.
     type Trivia: crate::trivia::FromTriviaText + crate::trivia::TriviaItem;
     /// The grammar's whitespace table.
@@ -384,6 +379,18 @@ pub struct ReadCaches {
     items: std::sync::Mutex<crate::heap::CountedMap<NodeIndex, Arc<Option<crate::read::Routed>>>>,
 }
 
+/// The id `holder`'s read stores `kid` as a unit by, when it stores it as
+/// one, and the route a `holder` that routes its children gives `kid`. A
+/// child routed to a slot takes that slot's id (`SlotUnit`); a flag's
+/// keyword, whose slot has none, and any other node take
+/// `EngineGrammar::unit_id`.
+pub fn unit_under<G: EngineGrammar>(grammar: G, nodes: &mut dyn Nodes<'_>, holder: &Kid, kid: &Kid) -> (Option<KindId>, Option<Result<crate::read::Route, crate::read::ReadError>>) {
+    let Some(crate::read::Router::Children(route, slot_unit, _)) = grammar.router(holder.grammar, holder.display) else { return (grammar.unit_id(nodes, kid), None) };
+    let routed = route(kid);
+    let in_slot = if let Ok(crate::read::Route::Slot { slot, .. }) = &routed { slot_unit(*slot, nodes, kid) } else { None };
+    (in_slot.or_else(|| grammar.unit_id(nodes, kid)), Some(routed))
+}
+
 /// What a call reads a parsed node through: a parsed tree in object
 /// storage, the records a read left of one source in arena storage. Every
 /// rule of reading a node is written once here, over what a backer answers.
@@ -624,7 +631,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
     }
 
     fn read_ctx(&self) -> crate::read::ReadCtx<'_> {
-        crate::read::ReadCtx::new(self.source(), self.handle_tree(), self.grammar().shows()).with_relaxes(self.grammar().relaxes()).with_names(self.node_names()).over_records(Self::OVER_RECORDS)
+        crate::read::ReadCtx::new(self.source(), self.handle_tree(), self.grammar().decided_kind()).with_names(self.node_names()).over_records(Self::OVER_RECORDS)
     }
 
     /// The bytes the node at `index` renders between as its source: its span
@@ -656,9 +663,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// its span from the node that holds it (`ReadCtx::hold`), its sides with
     /// each extra and `ERROR` as its text measured from there and the runs at
     /// the root's own outer edges dropped, its unit children's sides, and the
-    /// root's flanks. An alias envelope and its content share the envelope's
-    /// row, and a content an envelope reads through a hidden child keeps its
-    /// span alone. The root is measured from the byte `holder`, or, when
+    /// root's flanks. The root is measured from the byte `holder`, or, when
     /// absent, from where it or its leading side begins, whichever is first.
     /// When an `ERROR` holds the root, the one row is that `ERROR`'s, its span
     /// measured from `holder` or its own start. `None` past the tree's last
@@ -723,8 +728,8 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// The snapshot layout of the node `at`, read as `router` reads it,
     /// pushing those of the nodes under it onto `rows`. A routed node, a
     /// token interior and a text leaf hold the context while their children
-    /// are measured; an envelope holds nothing, and takes its content's
-    /// layout (`envelope_layout`).
+    /// are measured; an envelope holds nothing, and its content that is no
+    /// unit has a row of its own (`envelope_layout`).
     fn snapshot_layout(&self, seating: &Seating<'_, G, Self>, ctx: &mut crate::read::ReadCtx<'_>, at: Kid, router: Option<crate::read::Router>, rows: &mut crate::layout::SnapshotLayouts<G::Trivia>) -> Result<Box<crate::layout::NodeLayout<G::Trivia>>, crate::read::ReadError> {
         use crate::read::{ReadError, Route, Router};
         let origin = ctx.origin_of_kid(&at);
@@ -744,27 +749,12 @@ pub trait Backing<G: EngineGrammar>: Sized {
                 layout.units = units;
                 Ok(layout)
             }
-            Some(Router::Envelope { wraps_hidden, unit, inner }) => {
-                let content = if wraps_hidden {
-                    seating.navigated(|nodes| nodes.kids(at.index)).iter().find(|child| !child.entry()).copied().ok_or(ReadError::Unadmitted { kind: at.grammar, index: at.index })?
-                } else {
-                    at
-                };
-                let taken = if seating.navigated(|nodes| unit(nodes, &content)).is_some() {
-                    None
-                } else {
-                    let own = (content.index != at.index).then(|| {
-                        rows.push((content.index, Box::default()));
-                        rows.len() - 1
-                    });
-                    let mut layout = Some(crate::stack::grown(|| self.snapshot_layout(seating, ctx, content, inner(content.grammar, content.display), rows))?);
-                    let taken = crate::read::take_layout_keeping_at(&mut layout);
-                    if let Some(row) = own {
-                        rows[row].1 = layout.unwrap_or_default();
-                    }
-                    taken
-                };
-                Ok(crate::read::envelope_layout(taken, at.index, origin, None, ctx))
+            Some(Router::Envelope { unit, inner }) => {
+                let content = seating.navigated(|nodes| nodes.kids(at.index)).iter().find(|child| !child.entry()).copied().ok_or(ReadError::Unadmitted { kind: at.grammar, index: at.index })?;
+                if seating.navigated(|nodes| unit(nodes, &content)).is_none() {
+                    crate::stack::grown(|| self.snapshot_row(seating, ctx, content, inner(content.grammar, content.display), rows))?;
+                }
+                Ok(crate::read::envelope_layout(at.index, origin, None, ctx))
             }
             Some(Router::Interior(..)) | None => {
                 ctx.hold(&at, &seating.navigated(|nodes| nodes.kids(at.index)));
@@ -798,8 +788,9 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// (every one when `kinds` is empty) and that satisfy `plan`, and the
     /// path to resume after the last, when the walk stopped at `limit`. A
     /// node's stored id is the id its read stores: its unit id when the read
-    /// stores it as a unit (`EngineGrammar::unit_id`), which the walk yields
-    /// in place of the node, and otherwise its stamp. `resume` is the path of
+    /// stores it as a unit (`unit_under`), which the walk yields in place of
+    /// the node, and otherwise its stamp.
+    /// `resume` is the path of
     /// child indices, from the node at `index`, of the last node an earlier
     /// batch visited; the walk continues after it. `depth` bounds the levels
     /// walked below it (every level when absent). An extra is trivia: the
@@ -853,11 +844,10 @@ pub trait Backing<G: EngineGrammar>: Sized {
             if !kid.named || kid.extra || surface.is_depth_member(kid.grammar) || !(held_unit || kid.error() || self.grammar().admits(kid.grammar, kid.display)) {
                 continue;
             }
-            let unit = if held_unit { Some(kid.grammar) } else { self.grammar().unit_id(nodes, &kid) };
             let holder = levels.len().checked_sub(2).map_or(start, |above| levels[above].0[levels[above].1]);
-            if let (false, Some(crate::read::Router::Children(route, ..))) = (held_unit, router(&holder)) {
-                let routed = route(&kid);
-                let written_by_holder = if unit.is_some() { matches!(routed, Ok(crate::read::Route::Layout | crate::read::Route::Separator { .. })) } else { !kid.error() && !matches!(routed, Ok(crate::read::Route::Slot { .. })) };
+            let (unit, routed) = if held_unit { (Some(kid.grammar), None) } else { unit_under(self.grammar(), nodes, &holder, &kid) };
+            if let Some(routed) = routed.filter(|routed| !matches!(routed, Ok(crate::read::Route::Slot { .. }))) {
+                let written_by_holder = if unit.is_some() { matches!(routed, Ok(crate::read::Route::Layout | crate::read::Route::Separator { .. })) } else { !kid.error() };
                 if written_by_holder {
                     continue;
                 }
@@ -2679,7 +2669,8 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         f(crate::render::EdgeLevel { stamp: at.stamp.unwrap_or(kid.grammar), grammar: kid.grammar, display: kid.display, field: None });
         let (ctx, options) = (self.tree.read_ctx(), self.tree.options());
         let holder = Kid { start: at.span.start, end: at.span.end, ..kid };
-        crate::nodes::for_each_edge_part(&mut self.nodes, &holder, side, &|grammar, display| ctx.stamped_kind(grammar, display), &|kind| options.separator_of(kind), f);
+        let grammar = self.tree.grammar();
+        crate::nodes::for_each_edge_part(&mut self.nodes, &holder, side, &|grammar, display| ctx.stamped_kind(grammar, display), &|nodes, holder, child| unit_under(grammar, nodes, holder, child).0, &|kind| options.separator_of(kind), f);
     }
 
     fn spelled_end_kind(&mut self, at: Named) -> Option<KindId> {
@@ -3166,7 +3157,7 @@ impl<G: EngineGrammar> Engine<G> {
             writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;
             root
         } else {
-            let mut ctx = crate::read::ReadCtx::new(source, crate::types::TreeId(0), grammar.shows()).with_relaxes(grammar.relaxes()).with_read_options(&self.options);
+            let mut ctx = crate::read::ReadCtx::new(source, crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
             let (mut placed, mut apart) = (Vec::new(), Vec::new());
             let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(entry), grammar.surface_kinds(), &mut writer, &mut placed, &mut apart) {
                 Ok(root) => root,
@@ -3739,8 +3730,8 @@ mod tests {
             (crate::read::kind_name(&language, at.display) == Some("primitive_type")).then(|| crate::read::kind_named(&language, "u8", false))
         }
 
-        fn shows(self) -> fn(KindId) -> bool {
-            |_| false
+        fn decided_kind(self) -> fn(KindId, KindId) -> KindId {
+            |grammar, _| grammar
         }
 
         type Trivia = TestTrivia;

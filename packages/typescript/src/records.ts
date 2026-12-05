@@ -1242,14 +1242,5 @@ export const records = {
 		elements: { word: 2, width: 3, forms: 1, built: 2 }
 	},
 	TernaryQmarkNode: { words: 2, builtWords: 2 },
-	ErrorRecoveryNode: { words: 2, builtWords: 2 },
-	StatementIdentifierNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
-	ShorthandPropertyIdentifierNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
-	ShorthandPropertyIdentifierPatternNode: {
-		words: 5,
-		builtWords: 3,
-		content: { word: 2, width: 3, forms: 1, built: 2 }
-	},
-	PropertyIdentifierNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
-	TypeIdentifierNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } }
+	ErrorRecoveryNode: { words: 2, builtWords: 2 }
 } as const;
