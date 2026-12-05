@@ -230,7 +230,7 @@ const shapesOf = (slot: PortableSlotRoute): ReadonlySet<string> =>
 function undecidedShape(slots: readonly PortableSlotRoute[], a: readonly number[], b: readonly number[]): readonly string[] | undefined {
 	const routesIn = (owner: readonly number[], name: string): readonly PortableSlotRoute[] => owner.flatMap((i) => (slots[i]!.name === name ? [slots[i]!] : []));
 	const names = (owner: readonly number[]): ReadonlySet<string> => new Set(owner.map((i) => slots[i]!.name));
-	const onlyItem = (routes: readonly PortableSlotRoute[]): boolean => routes.some((slot) => buildsOnlyItem({ slots }, slot));
+	const onlyItem = (routes: readonly PortableSlotRoute[]): boolean => routes.some(buildsOnlyItem);
 	const overlaps = (name: string): boolean => {
 		if (onlyItem(routesIn(a, name)) !== onlyItem(routesIn(b, name))) return false;
 		const left = new Set(routesIn(a, name).flatMap((slot) => [...shapesOf(slot)]));

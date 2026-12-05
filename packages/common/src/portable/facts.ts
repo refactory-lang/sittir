@@ -58,8 +58,7 @@ export const builtSlots = (arm: Pick<PortableBuildArm, 'slots' | 'content'>): re
 
 const holdsList = (route: PortableSlotRoute): boolean => route.multiple || route.seats.some((seat) => seat.many === true);
 
-export const buildsOnlyItem = (arm: Pick<PortableBuildArm, 'slots'>, route: PortableSlotRoute): boolean =>
-	route.list === true && !holdsList(route) && arm.slots.some((other) => other.name === route.name && other.list === true && holdsList(other));
+export const buildsOnlyItem = (route: PortableSlotRoute): boolean => route.list === true && !holdsList(route);
 
 export const readsEmptyWhenAbsent = (arms: readonly Pick<PortableBuildArm, 'slots'>[], name: string): boolean =>
 	arms.every((arm) => arm.slots.some((route) => route.name === name) && arm.slots.every((route) => route.name !== name || (route.list === true && route.emptyContainer !== true)));

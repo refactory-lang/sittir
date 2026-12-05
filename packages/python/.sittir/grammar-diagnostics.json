@@ -675,14 +675,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.type_parameter: bounds is a list with no list container seat"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "element.comparator.comparison.equal: arm 312 builds through its holder"
   },
   {
@@ -1044,37 +1036,5 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.nullable: a preset at typeParameter.types.items that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-type",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "portable/build.ts:70737: TS2339 Property '$path' does not exist on type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)'."
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-type",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "portable/build.ts:70740: TS2345 Argument of type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)' is not assignable to parameter of type 'PathInput<PythonMap, \"statement.if\", \"if\">'."
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-type",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "portable/build.ts:73185: TS2339 Property '$path' does not exist on type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)'."
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-type",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "portable/build.ts:73188: TS2345 Argument of type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)' is not assignable to parameter of type 'PathInput<PythonMap, \"statement.if\", \"if\">'."
   }
 ]

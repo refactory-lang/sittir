@@ -43,6 +43,25 @@ const seated = <
 			readonly $type: T[number];
 	  }
 > => kinds.includes(typeof value === 'number' ? value : value.$type);
+const listed = <V>(
+	value: V
+): value is [
+	Exclude<
+		Extract<V, readonly unknown[]>,
+		| number
+		| {
+				readonly $type: number;
+		  }
+	>
+] extends [never]
+	? V & readonly never[]
+	: Exclude<
+			Extract<V, readonly unknown[]>,
+			| number
+			| {
+					readonly $type: number;
+			  }
+		> => Array.isArray(value);
 const unseated = (
 	owner: string,
 	value:
@@ -636,6 +655,51 @@ const declaration_parameter_variadic$150_type = (value: declaration_parameter_va
 			return type_pointer$159(value);
 		default:
 			return unbuilt('declaration.parameter.variadic.type', value);
+	}
+};
+type declaration_type_parameter$147_bounds$Item = PathInput<GoMap, 'clause.bounds'> | GoMap['nodes']['clause.bounds'];
+const declaration_type_parameter$147_bounds = (value: declaration_type_parameter$147_bounds$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type_parameter.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type_parameter.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [297])) return value;
+		return unseated('declaration.type_parameter.bounds', value);
+	}
+	return unbuilt('declaration.type_parameter.bounds', value);
+};
+const declaration_type_parameter$147_bounds$only = (
+	value: PathInput<GoMap, 'declaration.type_parameter'>['bounds']
+) => {
+	if (!listed(value) || value.length !== 1) return undefined;
+	const item = value[0];
+	if (item === undefined) return undefined;
+	return declaration_type_parameter$147_bounds(item);
+};
+type declaration_type_parameter$147_names$Item =
+	| Text<GoMap, 'identifier'>
+	| BuildInput<GoMap, 'identifier'>
+	| GoMap['nodes']['identifier'];
+const declaration_type_parameter$147_names = (value: declaration_type_parameter$147_names$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type_parameter.names', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.type_parameter.names', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('declaration.type_parameter.names', value);
 	}
 };
 type literal_character$103_content$Item = string | '"' | "'" | '\\' | 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v';
@@ -1902,6 +1966,22 @@ const declaration_parameter_variadic$150 = (
 				: declaration_parameter_variadic$150_type(input.type)
 	});
 };
+const declaration_type_parameter$147 = (
+	input: PathInput<GoMap, 'declaration.type_parameter'>
+): ReturnType<typeof b.typeParameterDeclaration> => {
+	const unroutedSlot = unroutedIn(input, ['bounds', 'names']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.type_parameter', unroutedSlot);
+	const bounds$only = declaration_type_parameter$147_bounds$only(input.bounds);
+	if (bounds$only !== undefined)
+		return b.typeParameterDeclaration({
+			names: nonEmpty(
+				'declaration.type_parameter.names',
+				(input.names ?? []).map(declaration_type_parameter$147_names)
+			),
+			bounds: bounds$only
+		});
+	throw new Error('declaration.type_parameter: no form of arm 147 takes the slots it states together');
+};
 const identifier$1 = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof b.identifier> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
@@ -2149,6 +2229,9 @@ const declaration_parameter = (input: PathInput<GoMap, 'declaration.parameter'>)
 const declaration_parameter_variadic = (input: PathInput<GoMap, 'declaration.parameter.variadic'>) => {
 	return declaration_parameter_variadic$150(input);
 };
+const declaration_type_parameter = (input: PathInput<GoMap, 'declaration.type_parameter'>) => {
+	return declaration_type_parameter$147(input);
+};
 const identifier = (input: PathInput<GoMap, 'identifier'>) => {
 	return identifier$1(input);
 };
@@ -2249,7 +2332,10 @@ const type_parenthesized = (input: PathInput<GoMap, 'type.parenthesized'>) => {
 export const portableBuild = {
 	clause: { import: { wildcard: clause_import_wildcard } },
 	comment: { block: comment_block, line: comment_line },
-	declaration: { parameter: Object.assign(declaration_parameter, { variadic: declaration_parameter_variadic }) },
+	declaration: {
+		parameter: Object.assign(declaration_parameter, { variadic: declaration_parameter_variadic }),
+		type_parameter: declaration_type_parameter
+	},
 	identifier: identifier,
 	literal: {
 		boolean: { false: literal_boolean_false, true: literal_boolean_true },

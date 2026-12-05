@@ -1891,14 +1891,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.if: alternative is a list with no list container seat"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "statement.import.package.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
   },
   {

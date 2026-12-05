@@ -685,14 +685,14 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				owner.flatMap((i) => {
 					const route = arm.slots[i]!;
 					const value = values.get(route.name);
-					return values.has(route.name) && unmet(route).length === 0 && (buildsOnlyItem(arm, route) ? onlyItemFits(route, value) : fitsShape(route, value)) ? [i] : [];
+					return values.has(route.name) && unmet(route).length === 0 && (buildsOnlyItem(route) ? onlyItemFits(route, value) : fitsShape(route, value)) ? [i] : [];
 				})
 			);
 			const takesAll = (fit: readonly number[], taken: readonly string[]): boolean => taken.every((name) => fit.some((i) => arm.slots[i]!.name === name));
 			const held = names.filter((name) => !emptyList(values.get(name)));
 			const whole = fitting.filter((fit) => takesAll(fit, names));
 			const found = whole.length > 0 ? whole : fitting.filter((fit) => takesAll(fit, held));
-			const onlyItem = (fit: readonly number[]): boolean => fit.some((i) => buildsOnlyItem(arm, arm.slots[i]!));
+			const onlyItem = (fit: readonly number[]): boolean => fit.some((i) => buildsOnlyItem(arm.slots[i]!));
 			const shapes = [...new Set((found.some(onlyItem) ? found.filter(onlyItem) : found).map((fit) => fit.join(' ')))];
 			if (shapes.length === 0) {
 				const alone = names.filter((name) => !fitting.some((fit) => fit.some((i) => arm.slots[i]!.name === name)));

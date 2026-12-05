@@ -1392,7 +1392,7 @@ const clause_let$288_value = (value: clause_let$288_value$Item) => {
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('clause.let.value', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -2023,7 +2023,7 @@ const clause_let_chain$289_left = (value: clause_let_chain$289_left$Item) => {
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('clause.let.chain.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -2648,7 +2648,7 @@ const clause_let_chain$289_rights = (value: clause_let_chain$289_rights$Item) =>
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('clause.let.chain.rights', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -3906,7 +3906,7 @@ const declaration_constant$205_value = (value: declaration_constant$205_value$It
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('declaration.constant.value', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -4782,7 +4782,7 @@ const declaration_member_enum_member$200_value = (value: declaration_member_enum
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('declaration.member.enum_member.value', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -8541,7 +8541,7 @@ const declaration_variable$206_value = (value: declaration_variable$206_value$It
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('declaration.variable.value', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -9633,7 +9633,7 @@ const declaration_variable$223_value = (value: declaration_variable$223_value$It
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('declaration.variable.value', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -10266,7 +10266,7 @@ const element_attributed$364_value = (value: element_attributed$364_value$Item) 
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('element.attributed.value', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -20727,7 +20727,7 @@ const element_struct_base$286_value = (value: element_struct_base$286_value$Item
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('element.struct.base.value', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -21473,7 +21473,7 @@ const element_struct_field$285_value = (value: element_struct_field$285_value$It
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('element.struct.field.value', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -22317,7 +22317,7 @@ const expression_assignment$271_left = (value: expression_assignment$271_left$It
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -22936,7 +22936,7 @@ const expression_assignment$271_right = (value: expression_assignment$271_right$
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -23555,7 +23555,7 @@ const expression_assignment_compound_add$272_left = (value: expression_assignmen
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.add.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -24174,7 +24174,7 @@ const expression_assignment_compound_add$272_right = (value: expression_assignme
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.add.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -24795,7 +24795,7 @@ const expression_assignment_compound_bitwise_and$272_left = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -25416,7 +25416,7 @@ const expression_assignment_compound_bitwise_and$272_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -26037,7 +26037,7 @@ const expression_assignment_compound_bitwise_or$272_left = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -26658,7 +26658,7 @@ const expression_assignment_compound_bitwise_or$272_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -27279,7 +27279,7 @@ const expression_assignment_compound_bitwise_xor$272_left = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -27900,7 +27900,7 @@ const expression_assignment_compound_bitwise_xor$272_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -28519,7 +28519,7 @@ const expression_assignment_compound_divide$272_left = (value: expression_assign
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.divide.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -29140,7 +29140,7 @@ const expression_assignment_compound_divide$272_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.divide.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -29759,7 +29759,7 @@ const expression_assignment_compound_modulo$272_left = (value: expression_assign
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.modulo.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -30380,7 +30380,7 @@ const expression_assignment_compound_modulo$272_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.modulo.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -31001,7 +31001,7 @@ const expression_assignment_compound_multiply$272_left = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.multiply.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -31622,7 +31622,7 @@ const expression_assignment_compound_multiply$272_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.multiply.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -32243,7 +32243,7 @@ const expression_assignment_compound_shift_left$272_left = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.shift_left.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -32864,7 +32864,7 @@ const expression_assignment_compound_shift_left$272_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.shift_left.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -33485,7 +33485,7 @@ const expression_assignment_compound_shift_right$272_left = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.shift_right.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -34106,7 +34106,7 @@ const expression_assignment_compound_shift_right$272_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.shift_right.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -34727,7 +34727,7 @@ const expression_assignment_compound_subtract$272_left = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.subtract.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -35348,7 +35348,7 @@ const expression_assignment_compound_subtract$272_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.assignment.compound.subtract.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -35967,7 +35967,7 @@ const expression_await$307_expression = (value: expression_await$307_expression$
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.await.expression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -36586,7 +36586,7 @@ const expression_binary_arithmetic_add$270_left = (value: expression_binary_arit
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.arithmetic.add.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -37205,7 +37205,7 @@ const expression_binary_arithmetic_add$270_right = (value: expression_binary_ari
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.arithmetic.add.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -37824,7 +37824,7 @@ const expression_binary_arithmetic_divide$270_left = (value: expression_binary_a
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.arithmetic.divide.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -38443,7 +38443,7 @@ const expression_binary_arithmetic_divide$270_right = (value: expression_binary_
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.arithmetic.divide.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -39062,7 +39062,7 @@ const expression_binary_arithmetic_modulo$270_left = (value: expression_binary_a
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.arithmetic.modulo.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -39681,7 +39681,7 @@ const expression_binary_arithmetic_modulo$270_right = (value: expression_binary_
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.arithmetic.modulo.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -40300,7 +40300,7 @@ const expression_binary_arithmetic_multiply$270_left = (value: expression_binary
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.arithmetic.multiply.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -40921,7 +40921,7 @@ const expression_binary_arithmetic_multiply$270_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.arithmetic.multiply.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -41540,7 +41540,7 @@ const expression_binary_arithmetic_subtract$270_left = (value: expression_binary
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.arithmetic.subtract.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -42161,7 +42161,7 @@ const expression_binary_arithmetic_subtract$270_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.arithmetic.subtract.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -42780,7 +42780,7 @@ const expression_binary_bitwise_and$270_left = (value: expression_binary_bitwise
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.bitwise.and.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -43399,7 +43399,7 @@ const expression_binary_bitwise_and$270_right = (value: expression_binary_bitwis
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.bitwise.and.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -44018,7 +44018,7 @@ const expression_binary_bitwise_or$270_left = (value: expression_binary_bitwise_
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.bitwise.or.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -44637,7 +44637,7 @@ const expression_binary_bitwise_or$270_right = (value: expression_binary_bitwise
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.bitwise.or.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -45256,7 +45256,7 @@ const expression_binary_bitwise_xor$270_left = (value: expression_binary_bitwise
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.bitwise.xor.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -45875,7 +45875,7 @@ const expression_binary_bitwise_xor$270_right = (value: expression_binary_bitwis
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.bitwise.xor.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -46494,7 +46494,7 @@ const expression_binary_comparison_equal$270_left = (value: expression_binary_co
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.comparison.equal.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -47113,7 +47113,7 @@ const expression_binary_comparison_equal$270_right = (value: expression_binary_c
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.comparison.equal.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -47732,7 +47732,7 @@ const expression_binary_comparison_greater$270_left = (value: expression_binary_
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.comparison.greater.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -48351,7 +48351,7 @@ const expression_binary_comparison_greater$270_right = (value: expression_binary
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.comparison.greater.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -48972,7 +48972,7 @@ const expression_binary_comparison_greater_equal$270_left = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.comparison.greater_equal.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -49593,7 +49593,7 @@ const expression_binary_comparison_greater_equal$270_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.comparison.greater_equal.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -50212,7 +50212,7 @@ const expression_binary_comparison_less$270_left = (value: expression_binary_com
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.comparison.less.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -50831,7 +50831,7 @@ const expression_binary_comparison_less$270_right = (value: expression_binary_co
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.comparison.less.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -51452,7 +51452,7 @@ const expression_binary_comparison_less_equal$270_left = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.comparison.less_equal.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -52073,7 +52073,7 @@ const expression_binary_comparison_less_equal$270_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.comparison.less_equal.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -52694,7 +52694,7 @@ const expression_binary_comparison_not_equal$270_left = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.comparison.not_equal.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -53315,7 +53315,7 @@ const expression_binary_comparison_not_equal$270_right = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.comparison.not_equal.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -53934,7 +53934,7 @@ const expression_binary_logical_and$270_left = (value: expression_binary_logical
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.logical.and.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -54553,7 +54553,7 @@ const expression_binary_logical_and$270_right = (value: expression_binary_logica
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.logical.and.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -55172,7 +55172,7 @@ const expression_binary_logical_or$270_left = (value: expression_binary_logical_
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.logical.or.left', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -55791,7 +55791,7 @@ const expression_binary_logical_or$270_right = (value: expression_binary_logical
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.logical.or.right', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -56410,7 +56410,7 @@ const expression_binary_shift_left$270_count = (value: expression_binary_shift_l
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.shift.left.count', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -57029,7 +57029,7 @@ const expression_binary_shift_left$270_operand = (value: expression_binary_shift
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.shift.left.operand', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -57648,7 +57648,7 @@ const expression_binary_shift_right$270_count = (value: expression_binary_shift_
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.shift.right.count', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -58267,7 +58267,7 @@ const expression_binary_shift_right$270_operand = (value: expression_binary_shif
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.binary.shift.right.operand', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -58951,7 +58951,7 @@ const expression_cast_conversion$273_expression = (value: expression_cast_conver
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.cast.conversion.expression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -59762,7 +59762,7 @@ const expression_collection_list$437_elements$item = (value: expression_collecti
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.collection.list.elements', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -60381,7 +60381,7 @@ const expression_collection_list_repeat$436_element = (value: expression_collect
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.collection.list.repeat.element', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -61000,7 +61000,7 @@ const expression_collection_list_repeat$436_length = (value: expression_collecti
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.collection.list.repeat.length', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -61690,7 +61690,7 @@ const expression_collection_tuple$280_elements$item = (value: expression_collect
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.collection.tuple.elements', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -63171,7 +63171,7 @@ const expression_lambda$370_statements = (value: expression_lambda$370_statement
 			return b.expressionStatement.withSemi(statement_continue$305(value));
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.lambda.statements', value);
+			return b.expressionStatement(statement_if$287(value));
 		case 'import':
 		case 'statement.import':
 			return statement_import$224(value);
@@ -63826,7 +63826,7 @@ const expression_lambda$370_trailingExpression = (value: expression_lambda$370_t
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.lambda.trailingExpression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -64442,7 +64442,7 @@ const expression_lambda$371_body = (value: expression_lambda$371_body$Item) => {
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.lambda.body', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -65684,7 +65684,7 @@ const expression_lambda$371_statements = (value: expression_lambda$371_statement
 			return b.expressionStatement.withSemi(statement_continue$305(value));
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.lambda.statements', value);
+			return b.expressionStatement(statement_if$287(value));
 		case 'import':
 		case 'statement.import':
 			return statement_import$224(value);
@@ -66339,7 +66339,7 @@ const expression_lambda$371_trailingExpression = (value: expression_lambda$371_t
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.lambda.trailingExpression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -66958,7 +66958,7 @@ const expression_member$308_object = (value: expression_member$308_object$Item) 
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.member.object', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -67628,7 +67628,7 @@ const expression_parenthesized$279_expression = (value: expression_parenthesized
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.parenthesized.expression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -68247,7 +68247,7 @@ const expression_propagate$268_argument = (value: expression_propagate$268_argum
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.propagate.argument', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -68866,7 +68866,7 @@ const expression_range$392_start = (value: expression_range$392_start$Item) => {
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.range.start', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -69485,7 +69485,7 @@ const expression_range$393_end = (value: expression_range$393_end$Item) => {
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.range.end', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -70104,7 +70104,7 @@ const expression_range_exclusive$391_end = (value: expression_range_exclusive$39
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.range.exclusive.end', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -70723,7 +70723,7 @@ const expression_range_exclusive$391_start = (value: expression_range_exclusive$
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.range.exclusive.start', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -71342,7 +71342,7 @@ const expression_range_exclusive$392_start = (value: expression_range_exclusive$
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.range.exclusive.start', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -71961,7 +71961,7 @@ const expression_range_exclusive$393_end = (value: expression_range_exclusive$39
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.range.exclusive.end', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -72580,7 +72580,7 @@ const expression_range_inclusive$391_end = (value: expression_range_inclusive$39
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.range.inclusive.end', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -73199,7 +73199,7 @@ const expression_range_inclusive$391_start = (value: expression_range_inclusive$
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.range.inclusive.start', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -73818,7 +73818,7 @@ const expression_range_inclusive_legacy$391_end = (value: expression_range_inclu
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.range.inclusive.legacy.end', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -74437,7 +74437,7 @@ const expression_range_inclusive_legacy$391_start = (value: expression_range_inc
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.range.inclusive.legacy.start', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -75056,7 +75056,7 @@ const expression_reference$372_argument = (value: expression_reference$372_argum
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.reference.argument', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -75675,7 +75675,7 @@ const expression_reference$373_argument = (value: expression_reference$373_argum
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.reference.argument', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -76294,7 +76294,7 @@ const expression_reference$374_argument = (value: expression_reference$374_argum
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.reference.argument', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -76913,7 +76913,7 @@ const expression_reference$375_argument = (value: expression_reference$375_argum
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.reference.argument', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -77532,7 +77532,7 @@ const expression_subscript$306_index = (value: expression_subscript$306_index$It
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.subscript.index', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -78151,7 +78151,7 @@ const expression_subscript$306_object = (value: expression_subscript$306_object$
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.subscript.object', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -78770,7 +78770,7 @@ const expression_unary_deref$267_argument = (value: expression_unary_deref$267_a
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.unary.deref.argument', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -79389,7 +79389,7 @@ const expression_unary_negation$267_argument = (value: expression_unary_negation
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.unary.negation.argument', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -80008,7 +80008,7 @@ const expression_unary_not$267_argument = (value: expression_unary_not$267_argum
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.unary.not.argument', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -80627,7 +80627,7 @@ const expression_yield$275_expression = (value: expression_yield$275_expression$
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('expression.yield.expression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -87112,7 +87112,7 @@ const statement_block$313_statements = (value: statement_block$313_statements$It
 			return b.expressionStatement.withSemi(statement_continue$305(value));
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.block.statements', value);
+			return b.expressionStatement(statement_if$287(value));
 		case 'import':
 		case 'statement.import':
 			return statement_import$224(value);
@@ -87767,7 +87767,7 @@ const statement_block$313_trailingExpression = (value: statement_block$313_trail
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.block.trailingExpression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -88938,7 +88938,7 @@ const statement_block_async$310_statements = (value: statement_block_async$310_s
 			return b.expressionStatement.withSemi(statement_continue$305(value));
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.block.async.statements', value);
+			return b.expressionStatement(statement_if$287(value));
 		case 'import':
 		case 'statement.import':
 			return statement_import$224(value);
@@ -89593,7 +89593,7 @@ const statement_block_async$310_trailingExpression = (value: statement_block_asy
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.block.async.trailingExpression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -90764,7 +90764,7 @@ const statement_block_const$300_statements = (value: statement_block_const$300_s
 			return b.expressionStatement.withSemi(statement_continue$305(value));
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.block.const.statements', value);
+			return b.expressionStatement(statement_if$287(value));
 		case 'import':
 		case 'statement.import':
 			return statement_import$224(value);
@@ -91419,7 +91419,7 @@ const statement_block_const$300_trailingExpression = (value: statement_block_con
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.block.const.trailingExpression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -92590,7 +92590,7 @@ const statement_block_generator$311_statements = (value: statement_block_generat
 			return b.expressionStatement.withSemi(statement_continue$305(value));
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.block.generator.statements', value);
+			return b.expressionStatement(statement_if$287(value));
 		case 'import':
 		case 'statement.import':
 			return statement_import$224(value);
@@ -93247,7 +93247,7 @@ const statement_block_generator$311_trailingExpression = (
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.block.generator.trailingExpression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -94418,7 +94418,7 @@ const statement_block_try$312_statements = (value: statement_block_try$312_state
 			return b.expressionStatement.withSemi(statement_continue$305(value));
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.block.try.statements', value);
+			return b.expressionStatement(statement_if$287(value));
 		case 'import':
 		case 'statement.import':
 			return statement_import$224(value);
@@ -95073,7 +95073,7 @@ const statement_block_try$312_trailingExpression = (value: statement_block_try$3
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.block.try.trailingExpression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -96244,7 +96244,7 @@ const statement_block_unsafe$309_statements = (value: statement_block_unsafe$309
 			return b.expressionStatement.withSemi(statement_continue$305(value));
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.block.unsafe.statements', value);
+			return b.expressionStatement(statement_if$287(value));
 		case 'import':
 		case 'statement.import':
 			return statement_import$224(value);
@@ -96899,7 +96899,7 @@ const statement_block_unsafe$309_trailingExpression = (value: statement_block_un
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.block.unsafe.trailingExpression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -97518,7 +97518,7 @@ const statement_break$304_expression = (value: statement_break$304_expression$It
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.break.expression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -97565,6 +97565,2498 @@ const statement_continue$305_label = (value: statement_continue$305_label$Item) 
 		return unseated('statement.continue.label', value);
 	}
 	return identifier_label$303(value);
+};
+type statement_if$287_alternative$Item =
+	| BuildInput<RustMap, 'statement.block'>
+	| TailInput<RustMap, 'statement.block', 'block'>
+	| RustMap['nodes']['statement.block']
+	| BuildInput<RustMap, 'statement.if'>
+	| TailInput<RustMap, 'statement.if', 'if'>
+	| RustMap['nodes']['statement.if'];
+const statement_if$287_alternative = (value: statement_if$287_alternative$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.if.alternative', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('statement.if.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [287, 313])) return b.elseClause(value);
+		return unseated('statement.if.alternative', value);
+	}
+	switch (value.$path) {
+		case 'block':
+		case 'statement.block':
+			return b.elseClause(statement_block$313(value));
+		case 'if':
+		case 'statement.if':
+			return b.elseClause(statement_if$287(value));
+		default:
+			return unbuilt('statement.if.alternative', value);
+	}
+};
+const statement_if$287_alternative$only = (value: PathInput<RustMap, 'statement.if'>['alternative']) => {
+	if (!listed(value) || value.length !== 1) return undefined;
+	const item = value[0];
+	if (item === undefined) return undefined;
+	return statement_if$287_alternative(item);
+};
+type statement_if$287_condition$Item =
+	| '()'
+	| 'false'
+	| 'self'
+	| 'true'
+	| Text<RustMap, 'expression.unit'>
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'clause.let'>
+	| TailInput<RustMap, 'clause.let', 'let'>
+	| RustMap['nodes']['clause.let']
+	| BuildInput<RustMap, 'clause.let.chain'>
+	| TailInput<RustMap, 'clause.let.chain', 'chain'>
+	| RustMap['nodes']['clause.let.chain']
+	| BuildInput<RustMap, 'expression.assignment'>
+	| TailInput<RustMap, 'expression.assignment', 'assignment'>
+	| RustMap['nodes']['expression.assignment']
+	| BuildInput<RustMap, 'expression.assignment.compound.add'>
+	| TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>
+	| RustMap['nodes']['expression.assignment.compound.add']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| BuildInput<RustMap, 'expression.assignment.compound.divide'>
+	| TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>
+	| RustMap['nodes']['expression.assignment.compound.divide']
+	| BuildInput<RustMap, 'expression.assignment.compound.modulo'>
+	| TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
+	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| BuildInput<RustMap, 'expression.assignment.compound.multiply'>
+	| TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
+	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| BuildInput<RustMap, 'expression.assignment.compound.shift_left'>
+	| TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>
+	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| BuildInput<RustMap, 'expression.assignment.compound.shift_right'>
+	| TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>
+	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| BuildInput<RustMap, 'expression.assignment.compound.subtract'>
+	| TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
+	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| BuildInput<RustMap, 'expression.await'>
+	| TailInput<RustMap, 'expression.await', 'await'>
+	| RustMap['nodes']['expression.await']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.add'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
+	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.divide'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
+	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
+	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
+	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
+	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| BuildInput<RustMap, 'expression.binary.bitwise.and'>
+	| TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>
+	| RustMap['nodes']['expression.binary.bitwise.and']
+	| BuildInput<RustMap, 'expression.binary.bitwise.or'>
+	| TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>
+	| RustMap['nodes']['expression.binary.bitwise.or']
+	| BuildInput<RustMap, 'expression.binary.bitwise.xor'>
+	| TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>
+	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| BuildInput<RustMap, 'expression.binary.comparison.equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>
+	| RustMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.greater'>
+	| TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>
+	| RustMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.less'>
+	| TailInput<RustMap, 'expression.binary.comparison.less', 'less'>
+	| RustMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<RustMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<RustMap, 'expression.binary.logical.and'>
+	| TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>
+	| RustMap['nodes']['expression.binary.logical.and']
+	| BuildInput<RustMap, 'expression.binary.logical.or'>
+	| TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>
+	| RustMap['nodes']['expression.binary.logical.or']
+	| BuildInput<RustMap, 'expression.binary.shift.left'>
+	| TailInput<RustMap, 'expression.binary.shift.left', 'left'>
+	| RustMap['nodes']['expression.binary.shift.left']
+	| BuildInput<RustMap, 'expression.binary.shift.right'>
+	| TailInput<RustMap, 'expression.binary.shift.right', 'right'>
+	| RustMap['nodes']['expression.binary.shift.right']
+	| BuildInput<RustMap, 'expression.call'>
+	| TailInput<RustMap, 'expression.call', 'call'>
+	| RustMap['nodes']['expression.call']
+	| BuildInput<RustMap, 'expression.call.macro'>
+	| TailInput<RustMap, 'expression.call.macro', 'macro'>
+	| RustMap['nodes']['expression.call.macro']
+	| BuildInput<RustMap, 'expression.call.member'>
+	| TailInput<RustMap, 'expression.call.member', 'call.member'>
+	| RustMap['nodes']['expression.call.member']
+	| BuildInput<RustMap, 'expression.call.qualified'>
+	| TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>
+	| RustMap['nodes']['expression.call.qualified']
+	| BuildInput<RustMap, 'expression.cast.conversion'>
+	| TailInput<RustMap, 'expression.cast.conversion', 'conversion'>
+	| RustMap['nodes']['expression.cast.conversion']
+	| BuildInput<RustMap, 'expression.collection.list'>
+	| TailInput<RustMap, 'expression.collection.list', 'list'>
+	| RustMap['nodes']['expression.collection.list']
+	| BuildInput<RustMap, 'expression.collection.list.repeat'>
+	| TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['expression.collection.list.repeat']
+	| BuildInput<RustMap, 'expression.collection.struct'>
+	| TailInput<RustMap, 'expression.collection.struct', 'struct'>
+	| RustMap['nodes']['expression.collection.struct']
+	| BuildInput<RustMap, 'expression.collection.tuple'>
+	| TailInput<RustMap, 'expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['expression.collection.tuple']
+	| BuildInput<RustMap, 'expression.instantiation'>
+	| TailInput<RustMap, 'expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['expression.instantiation']
+	| BuildInput<RustMap, 'expression.lambda'>
+	| TailInput<RustMap, 'expression.lambda', 'lambda'>
+	| RustMap['nodes']['expression.lambda']
+	| BuildInput<RustMap, 'expression.member'>
+	| RustMap['nodes']['expression.member']
+	| BuildInput<RustMap, 'expression.parenthesized'>
+	| TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['expression.parenthesized']
+	| BuildInput<RustMap, 'expression.propagate'>
+	| TailInput<RustMap, 'expression.propagate', 'propagate'>
+	| RustMap['nodes']['expression.propagate']
+	| BuildInput<RustMap, 'expression.range.exclusive'>
+	| TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>
+	| RustMap['nodes']['expression.range.exclusive']
+	| BuildInput<RustMap, 'expression.range.inclusive'>
+	| TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>
+	| RustMap['nodes']['expression.range.inclusive']
+	| BuildInput<RustMap, 'expression.range.inclusive.legacy'>
+	| TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>
+	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| BuildInput<RustMap, 'expression.reference'>
+	| TailInput<RustMap, 'expression.reference', 'reference'>
+	| RustMap['nodes']['expression.reference']
+	| BuildInput<RustMap, 'expression.subscript'>
+	| TailInput<RustMap, 'expression.subscript', 'subscript'>
+	| RustMap['nodes']['expression.subscript']
+	| BuildInput<RustMap, 'expression.unary.deref'>
+	| TailInput<RustMap, 'expression.unary.deref', 'deref'>
+	| RustMap['nodes']['expression.unary.deref']
+	| BuildInput<RustMap, 'expression.unary.negation'>
+	| TailInput<RustMap, 'expression.unary.negation', 'negation'>
+	| RustMap['nodes']['expression.unary.negation']
+	| BuildInput<RustMap, 'expression.unary.not'>
+	| TailInput<RustMap, 'expression.unary.not', 'not'>
+	| RustMap['nodes']['expression.unary.not']
+	| BuildInput<RustMap, 'expression.yield'>
+	| TailInput<RustMap, 'expression.yield', 'yield'>
+	| RustMap['nodes']['expression.yield']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.metavariable'>
+	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['identifier.metavariable']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| RustMap['nodes']['identifier.qualified']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'statement.block'>
+	| TailInput<RustMap, 'statement.block', 'block'>
+	| RustMap['nodes']['statement.block']
+	| BuildInput<RustMap, 'statement.block.async'>
+	| TailInput<RustMap, 'statement.block.async', 'async'>
+	| RustMap['nodes']['statement.block.async']
+	| BuildInput<RustMap, 'statement.block.const'>
+	| TailInput<RustMap, 'statement.block.const', 'const'>
+	| RustMap['nodes']['statement.block.const']
+	| BuildInput<RustMap, 'statement.block.generator'>
+	| TailInput<RustMap, 'statement.block.generator', 'generator'>
+	| RustMap['nodes']['statement.block.generator']
+	| BuildInput<RustMap, 'statement.block.try'>
+	| TailInput<RustMap, 'statement.block.try', 'try'>
+	| RustMap['nodes']['statement.block.try']
+	| BuildInput<RustMap, 'statement.block.unsafe'>
+	| TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>
+	| RustMap['nodes']['statement.block.unsafe']
+	| BuildInput<RustMap, 'statement.break'>
+	| TailInput<RustMap, 'statement.break', 'break'>
+	| RustMap['nodes']['statement.break']
+	| BuildInput<RustMap, 'statement.continue'>
+	| TailInput<RustMap, 'statement.continue', 'continue'>
+	| RustMap['nodes']['statement.continue']
+	| BuildInput<RustMap, 'statement.if'>
+	| TailInput<RustMap, 'statement.if', 'if'>
+	| RustMap['nodes']['statement.if']
+	| BuildInput<RustMap, 'statement.loop'>
+	| TailInput<RustMap, 'statement.loop', 'loop'>
+	| RustMap['nodes']['statement.loop']
+	| BuildInput<RustMap, 'statement.loop.for_each'>
+	| TailInput<RustMap, 'statement.loop.for_each', 'for_each'>
+	| RustMap['nodes']['statement.loop.for_each']
+	| BuildInput<RustMap, 'statement.loop.while'>
+	| TailInput<RustMap, 'statement.loop.while', 'while'>
+	| RustMap['nodes']['statement.loop.while']
+	| BuildInput<RustMap, 'statement.match'>
+	| TailInput<RustMap, 'statement.match', 'match'>
+	| RustMap['nodes']['statement.match']
+	| BuildInput<RustMap, 'statement.return'>
+	| TailInput<RustMap, 'statement.return', 'return'>
+	| RustMap['nodes']['statement.return'];
+const statement_if$287_condition = (value: statement_if$287_condition$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '()':
+				return 281;
+			case 'self':
+				return 128;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$141({ $path: 'literal.number.integer', $value: value });
+		}
+		return literal_number_float$162({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 118, 119, 128, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263, 266, 267,
+					268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 288, 289, 292, 297, 298, 299, 300,
+					301, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 368, 370, 371, 372, 373,
+					374, 375, 391, 392, 393, 394, 436, 437
+				]
+			)
+		)
+			return value;
+		return unseated('statement.if.condition', value);
+	}
+	switch (value.$path) {
+		case 'let':
+		case 'clause.let':
+			return clause_let$288(value);
+		case 'chain':
+		case 'clause.let.chain':
+			return clause_let_chain$289(value);
+		case 'assignment':
+		case 'expression.assignment':
+			return expression_assignment$271(value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$272(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$272(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$272(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$272(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$272(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$272(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$272(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$272(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$272(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$272(value);
+		case 'await':
+		case 'expression.await':
+			return expression_await$307(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$270(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$270(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$270(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$270(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$270(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$270(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$270(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$270(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$270(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$270(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$270(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$270(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$270(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$270(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$270(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$270(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return expression_binary_shift_left$270(value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return expression_binary_shift_right$270(value);
+		case 'call':
+		case 'expression.call':
+			return unbuilt('statement.if.condition', value);
+		case 'macro':
+		case 'expression.call.macro':
+			return expression_call_macro$259(value);
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('statement.if.condition', value);
+		case 'call.qualified':
+		case 'expression.call.qualified':
+			return unbuilt('statement.if.condition', value);
+		case 'conversion':
+		case 'expression.cast.conversion':
+			return expression_cast_conversion$273(value);
+		case 'list':
+		case 'expression.collection.list':
+			return expression_collection_list$437(value);
+		case 'repeat':
+		case 'expression.collection.list.repeat':
+			return expression_collection_list_repeat$436(value);
+		case 'struct':
+		case 'expression.collection.struct':
+			return expression_collection_struct$282(value);
+		case 'tuple':
+		case 'expression.collection.tuple':
+			return expression_collection_tuple$280(value);
+		case 'instantiation':
+		case 'expression.instantiation':
+			return expression_instantiation$245(value);
+		case 'lambda':
+		case 'expression.lambda':
+			if (
+				(listed(value.parameters)
+					? value.parameters.every(
+							(item) => typeof item !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+						)
+					: typeof value.parameters !== 'string' ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.parameters)) &&
+				(typeof value.body !== 'string' ||
+					['()', '_', 'self'].includes(value.body) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.body)) &&
+				(value.statements ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						['()', ';', 'self'].includes(item) ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+				) &&
+				(typeof value.trailingExpression !== 'string' ||
+					['()', 'self'].includes(value.trailingExpression) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.trailingExpression)) &&
+				value.parameters !== undefined &&
+				value.returnType === undefined
+			)
+				return expression_lambda$371(value);
+			return expression_lambda$370(value);
+		case 'expression.member':
+			return expression_member$308(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$279(value);
+		case 'propagate':
+		case 'expression.propagate':
+			return expression_propagate$268(value);
+		case 'exclusive':
+		case 'expression.range.exclusive':
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$392(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$393(value);
+			return expression_range_exclusive$391(value);
+		case 'inclusive':
+		case 'expression.range.inclusive':
+			return expression_range_inclusive$391(value);
+		case 'legacy':
+		case 'expression.range.inclusive.legacy':
+			return expression_range_inclusive_legacy$391(value);
+		case 'reference':
+		case 'expression.reference':
+			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+				return expression_reference$374(value);
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return expression_reference$373(value);
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				!(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return expression_reference$372(value);
+			return expression_reference$375(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$306(value);
+		case 'deref':
+		case 'expression.unary.deref':
+			return expression_unary_deref$267(value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return expression_unary_negation$267(value);
+		case 'not':
+		case 'expression.unary.not':
+			return expression_unary_not$267(value);
+		case 'yield':
+		case 'expression.yield':
+			return expression_yield$275(value);
+		case 'identifier':
+			return identifier$1(value);
+		case 'metavariable':
+		case 'identifier.metavariable': {
+			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
+			return identifier_metavariable$131(value);
+		}
+		case 'identifier.qualified':
+			return identifier_qualified$263(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$119(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$118(value);
+		case 'character':
+		case 'literal.character':
+			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+				return literal_character$145(value);
+			if (
+				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return literal_character$150(value);
+			if (
+				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return literal_character$147(value);
+			if (
+				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return literal_character$149(value);
+			if (
+				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return literal_character$148(value);
+			return unbuilt('statement.if.condition', value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$162(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$141(value);
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$143(value);
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$142(value);
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$144(value);
+		case 'string':
+		case 'literal.string':
+			return literal_string$332(value);
+		case 'bytes':
+		case 'literal.string.bytes':
+			return literal_string_bytes$332(value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return literal_string_bytes_raw$333(value);
+		case 'c':
+		case 'literal.string.c':
+			return literal_string_c$332(value);
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return literal_string_c_raw$333(value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return literal_string_raw$333(value);
+		case 'block':
+		case 'statement.block':
+			return statement_block$313(value);
+		case 'async':
+		case 'statement.block.async':
+			return statement_block_async$310(value);
+		case 'const':
+		case 'statement.block.const':
+			return statement_block_const$300(value);
+		case 'generator':
+		case 'statement.block.generator':
+			return statement_block_generator$311(value);
+		case 'try':
+		case 'statement.block.try':
+			return statement_block_try$312(value);
+		case 'unsafe':
+		case 'statement.block.unsafe':
+			return statement_block_unsafe$309(value);
+		case 'break':
+		case 'statement.break':
+			return statement_break$304(value);
+		case 'continue':
+		case 'statement.continue':
+			return statement_continue$305(value);
+		case 'if':
+		case 'statement.if':
+			return statement_if$287(value);
+		case 'loop':
+		case 'statement.loop':
+			return statement_loop$298(value);
+		case 'for_each':
+		case 'statement.loop.for_each':
+			return statement_loop_for_each$299(value);
+		case 'while':
+		case 'statement.loop.while':
+			return statement_loop_while$297(value);
+		case 'match':
+		case 'statement.match':
+			return unbuilt('statement.if.condition', value);
+		case 'return':
+		case 'statement.return':
+			return statement_return$274(value);
+		default:
+			return unbuilt('statement.if.condition', value);
+	}
+};
+type statement_if$287_statements$Item =
+	| '()'
+	| ';'
+	| 'false'
+	| 'self'
+	| 'true'
+	| Text<RustMap, 'expression.unit'>
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'statement.empty'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'attribute'>
+	| RustMap['nodes']['attribute']
+	| BuildInput<RustMap, 'declaration.constant'>
+	| TailInput<RustMap, 'declaration.constant', 'constant'>
+	| RustMap['nodes']['declaration.constant']
+	| BuildInput<RustMap, 'declaration.constant.private'>
+	| TailInput<RustMap, 'declaration.constant.private', 'constant.private'>
+	| RustMap['nodes']['declaration.constant.private']
+	| BuildInput<RustMap, 'declaration.constant.public'>
+	| TailInput<RustMap, 'declaration.constant.public', 'constant.public'>
+	| RustMap['nodes']['declaration.constant.public']
+	| BuildInput<RustMap, 'declaration.constant.public.internal'>
+	| TailInput<RustMap, 'declaration.constant.public.internal', 'constant.public.internal'>
+	| RustMap['nodes']['declaration.constant.public.internal']
+	| BuildInput<RustMap, 'declaration.constant.public.parent'>
+	| TailInput<RustMap, 'declaration.constant.public.parent', 'constant.public.parent'>
+	| RustMap['nodes']['declaration.constant.public.parent']
+	| BuildInput<RustMap, 'declaration.constant.public.restricted'>
+	| TailInput<RustMap, 'declaration.constant.public.restricted', 'constant.public.restricted'>
+	| RustMap['nodes']['declaration.constant.public.restricted']
+	| BuildInput<RustMap, 'declaration.extension'>
+	| TailInput<RustMap, 'declaration.extension', 'extension'>
+	| RustMap['nodes']['declaration.extension']
+	| BuildInput<RustMap, 'declaration.extension.conformance'>
+	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
+	| RustMap['nodes']['declaration.extension.conformance']
+	| BuildInput<RustMap, 'declaration.function'>
+	| TailInput<RustMap, 'declaration.function', 'function'>
+	| RustMap['nodes']['declaration.function']
+	| BuildInput<RustMap, 'declaration.function.private'>
+	| TailInput<RustMap, 'declaration.function.private', 'function.private'>
+	| RustMap['nodes']['declaration.function.private']
+	| BuildInput<RustMap, 'declaration.function.public'>
+	| TailInput<RustMap, 'declaration.function.public', 'function.public'>
+	| RustMap['nodes']['declaration.function.public']
+	| BuildInput<RustMap, 'declaration.function.public.internal'>
+	| TailInput<RustMap, 'declaration.function.public.internal', 'function.public.internal'>
+	| RustMap['nodes']['declaration.function.public.internal']
+	| BuildInput<RustMap, 'declaration.function.public.parent'>
+	| TailInput<RustMap, 'declaration.function.public.parent', 'function.public.parent'>
+	| RustMap['nodes']['declaration.function.public.parent']
+	| BuildInput<RustMap, 'declaration.function.public.restricted'>
+	| TailInput<RustMap, 'declaration.function.public.restricted', 'function.public.restricted'>
+	| RustMap['nodes']['declaration.function.public.restricted']
+	| BuildInput<RustMap, 'declaration.function.signature'>
+	| TailInput<RustMap, 'declaration.function.signature', 'signature'>
+	| RustMap['nodes']['declaration.function.signature']
+	| BuildInput<RustMap, 'declaration.function.signature.private'>
+	| TailInput<RustMap, 'declaration.function.signature.private', 'signature.private'>
+	| RustMap['nodes']['declaration.function.signature.private']
+	| BuildInput<RustMap, 'declaration.function.signature.public'>
+	| TailInput<RustMap, 'declaration.function.signature.public', 'signature.public'>
+	| RustMap['nodes']['declaration.function.signature.public']
+	| BuildInput<RustMap, 'declaration.function.signature.public.internal'>
+	| TailInput<RustMap, 'declaration.function.signature.public.internal', 'signature.public.internal'>
+	| RustMap['nodes']['declaration.function.signature.public.internal']
+	| BuildInput<RustMap, 'declaration.function.signature.public.parent'>
+	| TailInput<RustMap, 'declaration.function.signature.public.parent', 'signature.public.parent'>
+	| RustMap['nodes']['declaration.function.signature.public.parent']
+	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
+	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
+	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.macro.brace'>
+	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| RustMap['nodes']['declaration.macro.brace']
+	| BuildInput<RustMap, 'declaration.macro.bracket'>
+	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| RustMap['nodes']['declaration.macro.bracket']
+	| BuildInput<RustMap, 'declaration.macro.paren'>
+	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| RustMap['nodes']['declaration.macro.paren']
+	| BuildInput<RustMap, 'declaration.module'>
+	| TailInput<RustMap, 'declaration.module', 'module'>
+	| RustMap['nodes']['declaration.module']
+	| BuildInput<RustMap, 'declaration.module.foreign'>
+	| TailInput<RustMap, 'declaration.module.foreign', 'foreign'>
+	| RustMap['nodes']['declaration.module.foreign']
+	| BuildInput<RustMap, 'declaration.module.private'>
+	| TailInput<RustMap, 'declaration.module.private', 'module.private'>
+	| RustMap['nodes']['declaration.module.private']
+	| BuildInput<RustMap, 'declaration.module.public'>
+	| TailInput<RustMap, 'declaration.module.public', 'module.public'>
+	| RustMap['nodes']['declaration.module.public']
+	| BuildInput<RustMap, 'declaration.module.public.internal'>
+	| TailInput<RustMap, 'declaration.module.public.internal', 'module.public.internal'>
+	| RustMap['nodes']['declaration.module.public.internal']
+	| BuildInput<RustMap, 'declaration.module.public.parent'>
+	| TailInput<RustMap, 'declaration.module.public.parent', 'module.public.parent'>
+	| RustMap['nodes']['declaration.module.public.parent']
+	| BuildInput<RustMap, 'declaration.module.public.restricted'>
+	| TailInput<RustMap, 'declaration.module.public.restricted', 'module.public.restricted'>
+	| RustMap['nodes']['declaration.module.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.enum'>
+	| TailInput<RustMap, 'declaration.type.enum', 'enum'>
+	| RustMap['nodes']['declaration.type.enum']
+	| BuildInput<RustMap, 'declaration.type.enum.private'>
+	| TailInput<RustMap, 'declaration.type.enum.private', 'enum.private'>
+	| RustMap['nodes']['declaration.type.enum.private']
+	| BuildInput<RustMap, 'declaration.type.enum.public'>
+	| TailInput<RustMap, 'declaration.type.enum.public', 'enum.public'>
+	| RustMap['nodes']['declaration.type.enum.public']
+	| BuildInput<RustMap, 'declaration.type.enum.public.internal'>
+	| TailInput<RustMap, 'declaration.type.enum.public.internal', 'enum.public.internal'>
+	| RustMap['nodes']['declaration.type.enum.public.internal']
+	| BuildInput<RustMap, 'declaration.type.enum.public.parent'>
+	| TailInput<RustMap, 'declaration.type.enum.public.parent', 'enum.public.parent'>
+	| RustMap['nodes']['declaration.type.enum.public.parent']
+	| BuildInput<RustMap, 'declaration.type.enum.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.enum.public.restricted', 'enum.public.restricted'>
+	| RustMap['nodes']['declaration.type.enum.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.interface.trait'>
+	| TailInput<RustMap, 'declaration.type.interface.trait', 'trait'>
+	| RustMap['nodes']['declaration.type.interface.trait']
+	| BuildInput<RustMap, 'declaration.type.interface.trait.private'>
+	| TailInput<RustMap, 'declaration.type.interface.trait.private', 'trait.private'>
+	| RustMap['nodes']['declaration.type.interface.trait.private']
+	| BuildInput<RustMap, 'declaration.type.interface.trait.public'>
+	| TailInput<RustMap, 'declaration.type.interface.trait.public', 'trait.public'>
+	| RustMap['nodes']['declaration.type.interface.trait.public']
+	| BuildInput<RustMap, 'declaration.type.interface.trait.public.internal'>
+	| TailInput<RustMap, 'declaration.type.interface.trait.public.internal', 'trait.public.internal'>
+	| RustMap['nodes']['declaration.type.interface.trait.public.internal']
+	| BuildInput<RustMap, 'declaration.type.interface.trait.public.parent'>
+	| TailInput<RustMap, 'declaration.type.interface.trait.public.parent', 'trait.public.parent'>
+	| RustMap['nodes']['declaration.type.interface.trait.public.parent']
+	| BuildInput<RustMap, 'declaration.type.interface.trait.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.interface.trait.public.restricted', 'trait.public.restricted'>
+	| RustMap['nodes']['declaration.type.interface.trait.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.struct'>
+	| TailInput<RustMap, 'declaration.type.struct', 'type.struct'>
+	| RustMap['nodes']['declaration.type.struct']
+	| BuildInput<RustMap, 'declaration.type.struct.private'>
+	| TailInput<RustMap, 'declaration.type.struct.private', 'struct.private'>
+	| RustMap['nodes']['declaration.type.struct.private']
+	| BuildInput<RustMap, 'declaration.type.struct.public'>
+	| TailInput<RustMap, 'declaration.type.struct.public', 'struct.public'>
+	| RustMap['nodes']['declaration.type.struct.public']
+	| BuildInput<RustMap, 'declaration.type.struct.public.internal'>
+	| TailInput<RustMap, 'declaration.type.struct.public.internal', 'struct.public.internal'>
+	| RustMap['nodes']['declaration.type.struct.public.internal']
+	| BuildInput<RustMap, 'declaration.type.struct.public.parent'>
+	| TailInput<RustMap, 'declaration.type.struct.public.parent', 'struct.public.parent'>
+	| RustMap['nodes']['declaration.type.struct.public.parent']
+	| BuildInput<RustMap, 'declaration.type.struct.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.struct.public.restricted', 'struct.public.restricted'>
+	| RustMap['nodes']['declaration.type.struct.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.struct.tuple'>
+	| TailInput<RustMap, 'declaration.type.struct.tuple', 'struct.tuple'>
+	| RustMap['nodes']['declaration.type.struct.tuple']
+	| BuildInput<RustMap, 'declaration.type.struct.tuple.private'>
+	| TailInput<RustMap, 'declaration.type.struct.tuple.private', 'tuple.private'>
+	| RustMap['nodes']['declaration.type.struct.tuple.private']
+	| BuildInput<RustMap, 'declaration.type.struct.tuple.public'>
+	| TailInput<RustMap, 'declaration.type.struct.tuple.public', 'tuple.public'>
+	| RustMap['nodes']['declaration.type.struct.tuple.public']
+	| BuildInput<RustMap, 'declaration.type.struct.tuple.public.internal'>
+	| TailInput<RustMap, 'declaration.type.struct.tuple.public.internal', 'tuple.public.internal'>
+	| RustMap['nodes']['declaration.type.struct.tuple.public.internal']
+	| BuildInput<RustMap, 'declaration.type.struct.tuple.public.parent'>
+	| TailInput<RustMap, 'declaration.type.struct.tuple.public.parent', 'tuple.public.parent'>
+	| RustMap['nodes']['declaration.type.struct.tuple.public.parent']
+	| BuildInput<RustMap, 'declaration.type.struct.tuple.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.struct.tuple.public.restricted', 'tuple.public.restricted'>
+	| RustMap['nodes']['declaration.type.struct.tuple.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.struct.unit'>
+	| TailInput<RustMap, 'declaration.type.struct.unit', 'struct.unit'>
+	| RustMap['nodes']['declaration.type.struct.unit']
+	| BuildInput<RustMap, 'declaration.type.struct.unit.private'>
+	| TailInput<RustMap, 'declaration.type.struct.unit.private', 'unit.private'>
+	| RustMap['nodes']['declaration.type.struct.unit.private']
+	| BuildInput<RustMap, 'declaration.type.struct.unit.public'>
+	| TailInput<RustMap, 'declaration.type.struct.unit.public', 'unit.public'>
+	| RustMap['nodes']['declaration.type.struct.unit.public']
+	| BuildInput<RustMap, 'declaration.type.struct.unit.public.internal'>
+	| TailInput<RustMap, 'declaration.type.struct.unit.public.internal', 'unit.public.internal'>
+	| RustMap['nodes']['declaration.type.struct.unit.public.internal']
+	| BuildInput<RustMap, 'declaration.type.struct.unit.public.parent'>
+	| TailInput<RustMap, 'declaration.type.struct.unit.public.parent', 'unit.public.parent'>
+	| RustMap['nodes']['declaration.type.struct.unit.public.parent']
+	| BuildInput<RustMap, 'declaration.type.struct.unit.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.struct.unit.public.restricted', 'unit.public.restricted'>
+	| RustMap['nodes']['declaration.type.struct.unit.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.type_alias'>
+	| TailInput<RustMap, 'declaration.type.type_alias', 'type_alias'>
+	| RustMap['nodes']['declaration.type.type_alias']
+	| BuildInput<RustMap, 'declaration.type.type_alias.associated'>
+	| TailInput<RustMap, 'declaration.type.type_alias.associated', 'associated'>
+	| RustMap['nodes']['declaration.type.type_alias.associated']
+	| BuildInput<RustMap, 'declaration.type.type_alias.private'>
+	| TailInput<RustMap, 'declaration.type.type_alias.private', 'type_alias.private'>
+	| RustMap['nodes']['declaration.type.type_alias.private']
+	| BuildInput<RustMap, 'declaration.type.type_alias.public'>
+	| TailInput<RustMap, 'declaration.type.type_alias.public', 'type_alias.public'>
+	| RustMap['nodes']['declaration.type.type_alias.public']
+	| BuildInput<RustMap, 'declaration.type.type_alias.public.internal'>
+	| TailInput<RustMap, 'declaration.type.type_alias.public.internal', 'type_alias.public.internal'>
+	| RustMap['nodes']['declaration.type.type_alias.public.internal']
+	| BuildInput<RustMap, 'declaration.type.type_alias.public.parent'>
+	| TailInput<RustMap, 'declaration.type.type_alias.public.parent', 'type_alias.public.parent'>
+	| RustMap['nodes']['declaration.type.type_alias.public.parent']
+	| BuildInput<RustMap, 'declaration.type.type_alias.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.type_alias.public.restricted', 'type_alias.public.restricted'>
+	| RustMap['nodes']['declaration.type.type_alias.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.union'>
+	| TailInput<RustMap, 'declaration.type.union', 'union'>
+	| RustMap['nodes']['declaration.type.union']
+	| BuildInput<RustMap, 'declaration.type.union.private'>
+	| TailInput<RustMap, 'declaration.type.union.private', 'union.private'>
+	| RustMap['nodes']['declaration.type.union.private']
+	| BuildInput<RustMap, 'declaration.type.union.public'>
+	| TailInput<RustMap, 'declaration.type.union.public', 'union.public'>
+	| RustMap['nodes']['declaration.type.union.public']
+	| BuildInput<RustMap, 'declaration.type.union.public.internal'>
+	| TailInput<RustMap, 'declaration.type.union.public.internal', 'union.public.internal'>
+	| RustMap['nodes']['declaration.type.union.public.internal']
+	| BuildInput<RustMap, 'declaration.type.union.public.parent'>
+	| TailInput<RustMap, 'declaration.type.union.public.parent', 'union.public.parent'>
+	| RustMap['nodes']['declaration.type.union.public.parent']
+	| BuildInput<RustMap, 'declaration.type.union.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.union.public.restricted', 'union.public.restricted'>
+	| RustMap['nodes']['declaration.type.union.public.restricted']
+	| BuildInput<RustMap, 'declaration.variable'>
+	| TailInput<RustMap, 'declaration.variable', 'variable'>
+	| RustMap['nodes']['declaration.variable']
+	| BuildInput<RustMap, 'declaration.variable.private'>
+	| TailInput<RustMap, 'declaration.variable.private', 'variable.private'>
+	| RustMap['nodes']['declaration.variable.private']
+	| BuildInput<RustMap, 'declaration.variable.public'>
+	| TailInput<RustMap, 'declaration.variable.public', 'variable.public'>
+	| RustMap['nodes']['declaration.variable.public']
+	| BuildInput<RustMap, 'declaration.variable.public.internal'>
+	| TailInput<RustMap, 'declaration.variable.public.internal', 'variable.public.internal'>
+	| RustMap['nodes']['declaration.variable.public.internal']
+	| BuildInput<RustMap, 'declaration.variable.public.parent'>
+	| TailInput<RustMap, 'declaration.variable.public.parent', 'variable.public.parent'>
+	| RustMap['nodes']['declaration.variable.public.parent']
+	| BuildInput<RustMap, 'declaration.variable.public.restricted'>
+	| TailInput<RustMap, 'declaration.variable.public.restricted', 'variable.public.restricted'>
+	| RustMap['nodes']['declaration.variable.public.restricted']
+	| BuildInput<RustMap, 'expression.assignment'>
+	| TailInput<RustMap, 'expression.assignment', 'assignment'>
+	| RustMap['nodes']['expression.assignment']
+	| BuildInput<RustMap, 'expression.assignment.compound.add'>
+	| TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>
+	| RustMap['nodes']['expression.assignment.compound.add']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| BuildInput<RustMap, 'expression.assignment.compound.divide'>
+	| TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>
+	| RustMap['nodes']['expression.assignment.compound.divide']
+	| BuildInput<RustMap, 'expression.assignment.compound.modulo'>
+	| TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
+	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| BuildInput<RustMap, 'expression.assignment.compound.multiply'>
+	| TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
+	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| BuildInput<RustMap, 'expression.assignment.compound.shift_left'>
+	| TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>
+	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| BuildInput<RustMap, 'expression.assignment.compound.shift_right'>
+	| TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>
+	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| BuildInput<RustMap, 'expression.assignment.compound.subtract'>
+	| TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
+	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| BuildInput<RustMap, 'expression.await'>
+	| TailInput<RustMap, 'expression.await', 'await'>
+	| RustMap['nodes']['expression.await']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.add'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
+	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.divide'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
+	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
+	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
+	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
+	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| BuildInput<RustMap, 'expression.binary.bitwise.and'>
+	| TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>
+	| RustMap['nodes']['expression.binary.bitwise.and']
+	| BuildInput<RustMap, 'expression.binary.bitwise.or'>
+	| TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>
+	| RustMap['nodes']['expression.binary.bitwise.or']
+	| BuildInput<RustMap, 'expression.binary.bitwise.xor'>
+	| TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>
+	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| BuildInput<RustMap, 'expression.binary.comparison.equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>
+	| RustMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.greater'>
+	| TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>
+	| RustMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.less'>
+	| TailInput<RustMap, 'expression.binary.comparison.less', 'less'>
+	| RustMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<RustMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<RustMap, 'expression.binary.logical.and'>
+	| TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>
+	| RustMap['nodes']['expression.binary.logical.and']
+	| BuildInput<RustMap, 'expression.binary.logical.or'>
+	| TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>
+	| RustMap['nodes']['expression.binary.logical.or']
+	| BuildInput<RustMap, 'expression.binary.shift.left'>
+	| TailInput<RustMap, 'expression.binary.shift.left', 'left'>
+	| RustMap['nodes']['expression.binary.shift.left']
+	| BuildInput<RustMap, 'expression.binary.shift.right'>
+	| TailInput<RustMap, 'expression.binary.shift.right', 'right'>
+	| RustMap['nodes']['expression.binary.shift.right']
+	| BuildInput<RustMap, 'expression.call'>
+	| TailInput<RustMap, 'expression.call', 'call'>
+	| RustMap['nodes']['expression.call']
+	| BuildInput<RustMap, 'expression.call.macro'>
+	| TailInput<RustMap, 'expression.call.macro', 'macro'>
+	| RustMap['nodes']['expression.call.macro']
+	| BuildInput<RustMap, 'expression.call.member'>
+	| TailInput<RustMap, 'expression.call.member', 'call.member'>
+	| RustMap['nodes']['expression.call.member']
+	| BuildInput<RustMap, 'expression.call.qualified'>
+	| TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>
+	| RustMap['nodes']['expression.call.qualified']
+	| BuildInput<RustMap, 'expression.cast.conversion'>
+	| TailInput<RustMap, 'expression.cast.conversion', 'conversion'>
+	| RustMap['nodes']['expression.cast.conversion']
+	| BuildInput<RustMap, 'expression.collection.list'>
+	| TailInput<RustMap, 'expression.collection.list', 'list'>
+	| RustMap['nodes']['expression.collection.list']
+	| BuildInput<RustMap, 'expression.collection.list.repeat'>
+	| TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['expression.collection.list.repeat']
+	| BuildInput<RustMap, 'expression.collection.struct'>
+	| TailInput<RustMap, 'expression.collection.struct', 'collection.struct'>
+	| RustMap['nodes']['expression.collection.struct']
+	| BuildInput<RustMap, 'expression.collection.tuple'>
+	| TailInput<RustMap, 'expression.collection.tuple', 'collection.tuple'>
+	| RustMap['nodes']['expression.collection.tuple']
+	| BuildInput<RustMap, 'expression.instantiation'>
+	| TailInput<RustMap, 'expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['expression.instantiation']
+	| BuildInput<RustMap, 'expression.lambda'>
+	| TailInput<RustMap, 'expression.lambda', 'lambda'>
+	| RustMap['nodes']['expression.lambda']
+	| BuildInput<RustMap, 'expression.member'>
+	| RustMap['nodes']['expression.member']
+	| BuildInput<RustMap, 'expression.parenthesized'>
+	| TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['expression.parenthesized']
+	| BuildInput<RustMap, 'expression.propagate'>
+	| TailInput<RustMap, 'expression.propagate', 'propagate'>
+	| RustMap['nodes']['expression.propagate']
+	| BuildInput<RustMap, 'expression.range.exclusive'>
+	| TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>
+	| RustMap['nodes']['expression.range.exclusive']
+	| BuildInput<RustMap, 'expression.range.inclusive'>
+	| TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>
+	| RustMap['nodes']['expression.range.inclusive']
+	| BuildInput<RustMap, 'expression.range.inclusive.legacy'>
+	| TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>
+	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| BuildInput<RustMap, 'expression.reference'>
+	| TailInput<RustMap, 'expression.reference', 'reference'>
+	| RustMap['nodes']['expression.reference']
+	| BuildInput<RustMap, 'expression.subscript'>
+	| TailInput<RustMap, 'expression.subscript', 'subscript'>
+	| RustMap['nodes']['expression.subscript']
+	| BuildInput<RustMap, 'expression.unary.deref'>
+	| TailInput<RustMap, 'expression.unary.deref', 'deref'>
+	| RustMap['nodes']['expression.unary.deref']
+	| BuildInput<RustMap, 'expression.unary.negation'>
+	| TailInput<RustMap, 'expression.unary.negation', 'negation'>
+	| RustMap['nodes']['expression.unary.negation']
+	| BuildInput<RustMap, 'expression.unary.not'>
+	| TailInput<RustMap, 'expression.unary.not', 'not'>
+	| RustMap['nodes']['expression.unary.not']
+	| BuildInput<RustMap, 'expression.yield'>
+	| TailInput<RustMap, 'expression.yield', 'yield'>
+	| RustMap['nodes']['expression.yield']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.metavariable'>
+	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['identifier.metavariable']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| RustMap['nodes']['identifier.qualified']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'statement.block'>
+	| TailInput<RustMap, 'statement.block', 'block'>
+	| RustMap['nodes']['statement.block']
+	| BuildInput<RustMap, 'statement.block.async'>
+	| TailInput<RustMap, 'statement.block.async', 'async'>
+	| RustMap['nodes']['statement.block.async']
+	| BuildInput<RustMap, 'statement.block.const'>
+	| TailInput<RustMap, 'statement.block.const', 'const'>
+	| RustMap['nodes']['statement.block.const']
+	| BuildInput<RustMap, 'statement.block.generator'>
+	| TailInput<RustMap, 'statement.block.generator', 'generator'>
+	| RustMap['nodes']['statement.block.generator']
+	| BuildInput<RustMap, 'statement.block.try'>
+	| TailInput<RustMap, 'statement.block.try', 'try'>
+	| RustMap['nodes']['statement.block.try']
+	| BuildInput<RustMap, 'statement.block.unsafe'>
+	| TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>
+	| RustMap['nodes']['statement.block.unsafe']
+	| BuildInput<RustMap, 'statement.break'>
+	| TailInput<RustMap, 'statement.break', 'break'>
+	| RustMap['nodes']['statement.break']
+	| BuildInput<RustMap, 'statement.continue'>
+	| TailInput<RustMap, 'statement.continue', 'continue'>
+	| RustMap['nodes']['statement.continue']
+	| BuildInput<RustMap, 'statement.if'>
+	| TailInput<RustMap, 'statement.if', 'if'>
+	| RustMap['nodes']['statement.if']
+	| BuildInput<RustMap, 'statement.import'>
+	| TailInput<RustMap, 'statement.import', 'import'>
+	| RustMap['nodes']['statement.import']
+	| BuildInput<RustMap, 'statement.import.package'>
+	| TailInput<RustMap, 'statement.import.package', 'package'>
+	| RustMap['nodes']['statement.import.package']
+	| BuildInput<RustMap, 'statement.import.package.private'>
+	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
+	| RustMap['nodes']['statement.import.package.private']
+	| BuildInput<RustMap, 'statement.import.package.public'>
+	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
+	| RustMap['nodes']['statement.import.package.public']
+	| BuildInput<RustMap, 'statement.import.package.public.internal'>
+	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['statement.import.package.public.internal']
+	| BuildInput<RustMap, 'statement.import.package.public.parent'>
+	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['statement.import.package.public.parent']
+	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
+	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['statement.import.package.public.restricted']
+	| BuildInput<RustMap, 'statement.import.private'>
+	| TailInput<RustMap, 'statement.import.private', 'import.private'>
+	| RustMap['nodes']['statement.import.private']
+	| BuildInput<RustMap, 'statement.import.public'>
+	| TailInput<RustMap, 'statement.import.public', 'import.public'>
+	| RustMap['nodes']['statement.import.public']
+	| BuildInput<RustMap, 'statement.import.public.internal'>
+	| TailInput<RustMap, 'statement.import.public.internal', 'import.public.internal'>
+	| RustMap['nodes']['statement.import.public.internal']
+	| BuildInput<RustMap, 'statement.import.public.parent'>
+	| TailInput<RustMap, 'statement.import.public.parent', 'import.public.parent'>
+	| RustMap['nodes']['statement.import.public.parent']
+	| BuildInput<RustMap, 'statement.import.public.restricted'>
+	| TailInput<RustMap, 'statement.import.public.restricted', 'import.public.restricted'>
+	| RustMap['nodes']['statement.import.public.restricted']
+	| BuildInput<RustMap, 'statement.loop'>
+	| TailInput<RustMap, 'statement.loop', 'loop'>
+	| RustMap['nodes']['statement.loop']
+	| BuildInput<RustMap, 'statement.loop.for_each'>
+	| TailInput<RustMap, 'statement.loop.for_each', 'for_each'>
+	| RustMap['nodes']['statement.loop.for_each']
+	| BuildInput<RustMap, 'statement.loop.while'>
+	| TailInput<RustMap, 'statement.loop.while', 'while'>
+	| RustMap['nodes']['statement.loop.while']
+	| BuildInput<RustMap, 'statement.match'>
+	| TailInput<RustMap, 'statement.match', 'match'>
+	| RustMap['nodes']['statement.match']
+	| BuildInput<RustMap, 'statement.return'>
+	| TailInput<RustMap, 'statement.return', 'return'>
+	| RustMap['nodes']['statement.return'];
+const statement_if$287_statements = (value: statement_if$287_statements$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case ';':
+				return 178;
+			case '()':
+				return b.expressionStatement.withSemi(281);
+			case 'self':
+				return b.expressionStatement.withSemi(128);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.expressionStatement.withSemi(b.identifier(value));
+				return b.expressionStatement.withSemi(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.expressionStatement.withSemi(
+				literal_number_integer$141({ $path: 'literal.number.integer', $value: value })
+			);
+		}
+		return b.expressionStatement.withSemi(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.expressionStatement.withSemi(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.expressionStatement.withSemi(
+				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
+			);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 213, 214, 215, 223, 224, 259, 378, 379,
+					385, 386, 396, 397, 417, 418, 419, 423, 424, 425
+				]
+			)
+		)
+			return value;
+		if (seated(value, [287, 292, 297, 298, 299, 300, 309, 310, 311, 312, 313])) return b.expressionStatement(value);
+		if (
+			seated(
+				value,
+				[
+					1, 118, 119, 128, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 263, 266, 267, 268,
+					269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 301, 304, 305, 306, 307, 308, 328, 331, 332,
+					333, 334, 336, 368, 370, 371, 372, 373, 374, 375, 391, 392, 393, 394, 436, 437
+				]
+			)
+		)
+			return b.expressionStatement.withSemi(value);
+		if (seated(value, [192])) return b.attributeItem(value);
+		return unseated('statement.if.statements', value);
+	}
+	switch (value.$path) {
+		case 'attribute':
+			return unbuilt('statement.if.statements', value);
+		case 'constant':
+		case 'declaration.constant':
+			return declaration_constant$205(value);
+		case 'constant.private':
+		case 'declaration.constant.private':
+			return unbuilt('statement.if.statements', value);
+		case 'constant.public':
+		case 'declaration.constant.public':
+			return unbuilt('statement.if.statements', value);
+		case 'constant.public.internal':
+		case 'declaration.constant.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'constant.public.parent':
+		case 'declaration.constant.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'constant.public.restricted':
+		case 'declaration.constant.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'extension':
+		case 'declaration.extension':
+			return unbuilt('statement.if.statements', value);
+		case 'conformance':
+		case 'declaration.extension.conformance':
+			return unbuilt('statement.if.statements', value);
+		case 'function':
+		case 'declaration.function':
+			return unbuilt('statement.if.statements', value);
+		case 'function.private':
+		case 'declaration.function.private':
+			return unbuilt('statement.if.statements', value);
+		case 'function.public':
+		case 'declaration.function.public':
+			return unbuilt('statement.if.statements', value);
+		case 'function.public.internal':
+		case 'declaration.function.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'function.public.parent':
+		case 'declaration.function.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'function.public.restricted':
+		case 'declaration.function.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'signature':
+		case 'declaration.function.signature':
+			return unbuilt('statement.if.statements', value);
+		case 'signature.private':
+		case 'declaration.function.signature.private':
+			return unbuilt('statement.if.statements', value);
+		case 'signature.public':
+		case 'declaration.function.signature.public':
+			return unbuilt('statement.if.statements', value);
+		case 'signature.public.internal':
+		case 'declaration.function.signature.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'signature.public.parent':
+		case 'declaration.function.signature.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'signature.public.restricted':
+		case 'declaration.function.signature.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'brace':
+		case 'declaration.macro.brace':
+			return declaration_macro_brace$419(value);
+		case 'bracket':
+		case 'declaration.macro.bracket':
+			return declaration_macro_bracket$418(value);
+		case 'paren':
+		case 'declaration.macro.paren':
+			return declaration_macro_paren$417(value);
+		case 'module':
+		case 'declaration.module':
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$385(value);
+			return declaration_module$386(value);
+		case 'foreign':
+		case 'declaration.module.foreign':
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$396(value);
+			return declaration_module_foreign$397(value);
+		case 'module.private':
+		case 'declaration.module.private':
+			return unbuilt('statement.if.statements', value);
+		case 'module.public':
+		case 'declaration.module.public':
+			return unbuilt('statement.if.statements', value);
+		case 'module.public.internal':
+		case 'declaration.module.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'module.public.parent':
+		case 'declaration.module.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'module.public.restricted':
+		case 'declaration.module.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'enum':
+		case 'declaration.type.enum':
+			return unbuilt('statement.if.statements', value);
+		case 'enum.private':
+		case 'declaration.type.enum.private':
+			return unbuilt('statement.if.statements', value);
+		case 'enum.public':
+		case 'declaration.type.enum.public':
+			return unbuilt('statement.if.statements', value);
+		case 'enum.public.internal':
+		case 'declaration.type.enum.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'enum.public.parent':
+		case 'declaration.type.enum.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'enum.public.restricted':
+		case 'declaration.type.enum.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'trait':
+		case 'declaration.type.interface.trait':
+			return unbuilt('statement.if.statements', value);
+		case 'trait.private':
+		case 'declaration.type.interface.trait.private':
+			return unbuilt('statement.if.statements', value);
+		case 'trait.public':
+		case 'declaration.type.interface.trait.public':
+			return unbuilt('statement.if.statements', value);
+		case 'trait.public.internal':
+		case 'declaration.type.interface.trait.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'trait.public.parent':
+		case 'declaration.type.interface.trait.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'trait.public.restricted':
+		case 'declaration.type.interface.trait.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'type.struct':
+		case 'declaration.type.struct':
+			return unbuilt('statement.if.statements', value);
+		case 'struct.private':
+		case 'declaration.type.struct.private':
+			return unbuilt('statement.if.statements', value);
+		case 'struct.public':
+		case 'declaration.type.struct.public':
+			return unbuilt('statement.if.statements', value);
+		case 'struct.public.internal':
+		case 'declaration.type.struct.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'struct.public.parent':
+		case 'declaration.type.struct.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'struct.public.restricted':
+		case 'declaration.type.struct.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'struct.tuple':
+		case 'declaration.type.struct.tuple':
+			return unbuilt('statement.if.statements', value);
+		case 'tuple.private':
+		case 'declaration.type.struct.tuple.private':
+			return unbuilt('statement.if.statements', value);
+		case 'tuple.public':
+		case 'declaration.type.struct.tuple.public':
+			return unbuilt('statement.if.statements', value);
+		case 'tuple.public.internal':
+		case 'declaration.type.struct.tuple.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'tuple.public.parent':
+		case 'declaration.type.struct.tuple.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'tuple.public.restricted':
+		case 'declaration.type.struct.tuple.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'struct.unit':
+		case 'declaration.type.struct.unit':
+			return unbuilt('statement.if.statements', value);
+		case 'unit.private':
+		case 'declaration.type.struct.unit.private':
+			return unbuilt('statement.if.statements', value);
+		case 'unit.public':
+		case 'declaration.type.struct.unit.public':
+			return unbuilt('statement.if.statements', value);
+		case 'unit.public.internal':
+		case 'declaration.type.struct.unit.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'unit.public.parent':
+		case 'declaration.type.struct.unit.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'unit.public.restricted':
+		case 'declaration.type.struct.unit.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'type_alias':
+		case 'declaration.type.type_alias':
+			return unbuilt('statement.if.statements', value);
+		case 'associated':
+		case 'declaration.type.type_alias.associated':
+			return unbuilt('statement.if.statements', value);
+		case 'type_alias.private':
+		case 'declaration.type.type_alias.private':
+			return unbuilt('statement.if.statements', value);
+		case 'type_alias.public':
+		case 'declaration.type.type_alias.public':
+			return unbuilt('statement.if.statements', value);
+		case 'type_alias.public.internal':
+		case 'declaration.type.type_alias.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'type_alias.public.parent':
+		case 'declaration.type.type_alias.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'type_alias.public.restricted':
+		case 'declaration.type.type_alias.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'union':
+		case 'declaration.type.union':
+			return unbuilt('statement.if.statements', value);
+		case 'union.private':
+		case 'declaration.type.union.private':
+			return unbuilt('statement.if.statements', value);
+		case 'union.public':
+		case 'declaration.type.union.public':
+			return unbuilt('statement.if.statements', value);
+		case 'union.public.internal':
+		case 'declaration.type.union.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'union.public.parent':
+		case 'declaration.type.union.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'union.public.restricted':
+		case 'declaration.type.union.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'variable':
+		case 'declaration.variable':
+			if (
+				(value.$flags ?? []).includes('static') &&
+				value.name !== undefined &&
+				value.type !== undefined &&
+				value.alternative === undefined
+			)
+				return declaration_variable$206(value);
+			return declaration_variable$223(value);
+		case 'variable.private':
+		case 'declaration.variable.private':
+			return unbuilt('statement.if.statements', value);
+		case 'variable.public':
+		case 'declaration.variable.public':
+			return unbuilt('statement.if.statements', value);
+		case 'variable.public.internal':
+		case 'declaration.variable.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'variable.public.parent':
+		case 'declaration.variable.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'variable.public.restricted':
+		case 'declaration.variable.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'assignment':
+		case 'expression.assignment':
+			return b.expressionStatement.withSemi(expression_assignment$271(value));
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return b.expressionStatement.withSemi(expression_assignment_compound_add$272(value));
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return b.expressionStatement.withSemi(expression_assignment_compound_bitwise_and$272(value));
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return b.expressionStatement.withSemi(expression_assignment_compound_bitwise_or$272(value));
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return b.expressionStatement.withSemi(expression_assignment_compound_bitwise_xor$272(value));
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return b.expressionStatement.withSemi(expression_assignment_compound_divide$272(value));
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return b.expressionStatement.withSemi(expression_assignment_compound_modulo$272(value));
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return b.expressionStatement.withSemi(expression_assignment_compound_multiply$272(value));
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return b.expressionStatement.withSemi(expression_assignment_compound_shift_left$272(value));
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return b.expressionStatement.withSemi(expression_assignment_compound_shift_right$272(value));
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return b.expressionStatement.withSemi(expression_assignment_compound_subtract$272(value));
+		case 'await':
+		case 'expression.await':
+			return b.expressionStatement.withSemi(expression_await$307(value));
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return b.expressionStatement.withSemi(expression_binary_arithmetic_add$270(value));
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.expressionStatement.withSemi(expression_binary_arithmetic_divide$270(value));
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.expressionStatement.withSemi(expression_binary_arithmetic_modulo$270(value));
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.expressionStatement.withSemi(expression_binary_arithmetic_multiply$270(value));
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.expressionStatement.withSemi(expression_binary_arithmetic_subtract$270(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.expressionStatement.withSemi(expression_binary_bitwise_and$270(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.expressionStatement.withSemi(expression_binary_bitwise_or$270(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.expressionStatement.withSemi(expression_binary_bitwise_xor$270(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return b.expressionStatement.withSemi(expression_binary_comparison_equal$270(value));
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return b.expressionStatement.withSemi(expression_binary_comparison_greater$270(value));
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return b.expressionStatement.withSemi(expression_binary_comparison_greater_equal$270(value));
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return b.expressionStatement.withSemi(expression_binary_comparison_less$270(value));
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return b.expressionStatement.withSemi(expression_binary_comparison_less_equal$270(value));
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return b.expressionStatement.withSemi(expression_binary_comparison_not_equal$270(value));
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.expressionStatement.withSemi(expression_binary_logical_and$270(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.expressionStatement.withSemi(expression_binary_logical_or$270(value));
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.expressionStatement.withSemi(expression_binary_shift_left$270(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.expressionStatement.withSemi(expression_binary_shift_right$270(value));
+		case 'call':
+		case 'expression.call':
+			return unbuilt('statement.if.statements', value);
+		case 'macro':
+		case 'expression.call.macro': {
+			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$259(value);
+			if ((value.$flags ?? []).includes('terminated'))
+				return b.expressionStatement.withSemi(expression_call_macro$259(withoutFlags(value, ['terminated'])));
+			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+		}
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('statement.if.statements', value);
+		case 'call.qualified':
+		case 'expression.call.qualified':
+			return unbuilt('statement.if.statements', value);
+		case 'conversion':
+		case 'expression.cast.conversion':
+			return b.expressionStatement.withSemi(expression_cast_conversion$273(value));
+		case 'list':
+		case 'expression.collection.list':
+			return b.expressionStatement.withSemi(expression_collection_list$437(value));
+		case 'repeat':
+		case 'expression.collection.list.repeat':
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$436(value));
+		case 'collection.struct':
+		case 'expression.collection.struct':
+			return b.expressionStatement.withSemi(expression_collection_struct$282(value));
+		case 'collection.tuple':
+		case 'expression.collection.tuple':
+			return b.expressionStatement.withSemi(expression_collection_tuple$280(value));
+		case 'instantiation':
+		case 'expression.instantiation':
+			return b.expressionStatement.withSemi(expression_instantiation$245(value));
+		case 'lambda':
+		case 'expression.lambda':
+			if (
+				(listed(value.parameters)
+					? value.parameters.every(
+							(item) => typeof item !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+						)
+					: typeof value.parameters !== 'string' ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.parameters)) &&
+				(typeof value.body !== 'string' ||
+					['()', '_', 'self'].includes(value.body) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.body)) &&
+				(value.statements ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						['()', ';', 'self'].includes(item) ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+				) &&
+				(typeof value.trailingExpression !== 'string' ||
+					['()', 'self'].includes(value.trailingExpression) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.trailingExpression)) &&
+				value.parameters !== undefined &&
+				value.returnType === undefined
+			)
+				return b.expressionStatement.withSemi(expression_lambda$371(value));
+			return b.expressionStatement.withSemi(expression_lambda$370(value));
+		case 'expression.member':
+			return b.expressionStatement.withSemi(expression_member$308(value));
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.expressionStatement.withSemi(expression_parenthesized$279(value));
+		case 'propagate':
+		case 'expression.propagate':
+			return b.expressionStatement.withSemi(expression_propagate$268(value));
+		case 'exclusive':
+		case 'expression.range.exclusive':
+			if (value.end === undefined && value.start === undefined)
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			if (value.start !== undefined && value.end === undefined)
+				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
+			if (value.end !== undefined && value.start === undefined)
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+		case 'inclusive':
+		case 'expression.range.inclusive':
+			return b.expressionStatement.withSemi(expression_range_inclusive$391(value));
+		case 'legacy':
+		case 'expression.range.inclusive.legacy':
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$391(value));
+		case 'reference':
+		case 'expression.reference':
+			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+				return b.expressionStatement.withSemi(expression_reference$374(value));
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return b.expressionStatement.withSemi(expression_reference$373(value));
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				!(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return b.expressionStatement.withSemi(expression_reference$372(value));
+			return b.expressionStatement.withSemi(expression_reference$375(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.expressionStatement.withSemi(expression_subscript$306(value));
+		case 'deref':
+		case 'expression.unary.deref':
+			return b.expressionStatement.withSemi(expression_unary_deref$267(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.expressionStatement.withSemi(expression_unary_negation$267(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.expressionStatement.withSemi(expression_unary_not$267(value));
+		case 'yield':
+		case 'expression.yield':
+			return b.expressionStatement.withSemi(expression_yield$275(value));
+		case 'identifier':
+			return b.expressionStatement.withSemi(identifier$1(value));
+		case 'metavariable':
+		case 'identifier.metavariable': {
+			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
+			return b.expressionStatement.withSemi(identifier_metavariable$131(value));
+		}
+		case 'identifier.qualified':
+			return b.expressionStatement.withSemi(identifier_qualified$263(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.expressionStatement.withSemi(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+				return b.expressionStatement.withSemi(literal_character$145(value));
+			if (
+				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.expressionStatement.withSemi(literal_character$150(value));
+			if (
+				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.expressionStatement.withSemi(literal_character$147(value));
+			if (
+				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.expressionStatement.withSemi(literal_character$149(value));
+			if (
+				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.expressionStatement.withSemi(literal_character$148(value));
+			return unbuilt('statement.if.statements', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.expressionStatement.withSemi(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.expressionStatement.withSemi(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.expressionStatement.withSemi(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.expressionStatement.withSemi(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.expressionStatement.withSemi(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.expressionStatement.withSemi(literal_string$332(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.expressionStatement.withSemi(literal_string_bytes$332(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$333(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.expressionStatement.withSemi(literal_string_c$332(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.expressionStatement.withSemi(literal_string_c_raw$333(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.expressionStatement.withSemi(literal_string_raw$333(value));
+		case 'block':
+		case 'statement.block':
+			return b.expressionStatement(statement_block$313(value));
+		case 'async':
+		case 'statement.block.async':
+			return b.expressionStatement(statement_block_async$310(value));
+		case 'const':
+		case 'statement.block.const':
+			return b.expressionStatement(statement_block_const$300(value));
+		case 'generator':
+		case 'statement.block.generator':
+			return b.expressionStatement(statement_block_generator$311(value));
+		case 'try':
+		case 'statement.block.try':
+			return b.expressionStatement(statement_block_try$312(value));
+		case 'unsafe':
+		case 'statement.block.unsafe':
+			return b.expressionStatement(statement_block_unsafe$309(value));
+		case 'break':
+		case 'statement.break':
+			return b.expressionStatement.withSemi(statement_break$304(value));
+		case 'continue':
+		case 'statement.continue':
+			return b.expressionStatement.withSemi(statement_continue$305(value));
+		case 'if':
+		case 'statement.if':
+			return b.expressionStatement(statement_if$287(value));
+		case 'import':
+		case 'statement.import':
+			return statement_import$224(value);
+		case 'package':
+		case 'statement.import.package':
+			return statement_import_package$204(value);
+		case 'package.private':
+		case 'statement.import.package.private':
+			return unbuilt('statement.if.statements', value);
+		case 'package.public':
+		case 'statement.import.package.public':
+			return unbuilt('statement.if.statements', value);
+		case 'package.public.internal':
+		case 'statement.import.package.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'package.public.parent':
+		case 'statement.import.package.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'package.public.restricted':
+		case 'statement.import.package.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'import.private':
+		case 'statement.import.private':
+			return unbuilt('statement.if.statements', value);
+		case 'import.public':
+		case 'statement.import.public':
+			return unbuilt('statement.if.statements', value);
+		case 'import.public.internal':
+		case 'statement.import.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'import.public.parent':
+		case 'statement.import.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'import.public.restricted':
+		case 'statement.import.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'loop':
+		case 'statement.loop':
+			return b.expressionStatement(statement_loop$298(value));
+		case 'for_each':
+		case 'statement.loop.for_each':
+			return b.expressionStatement(statement_loop_for_each$299(value));
+		case 'while':
+		case 'statement.loop.while':
+			return b.expressionStatement(statement_loop_while$297(value));
+		case 'match':
+		case 'statement.match':
+			return unbuilt('statement.if.statements', value);
+		case 'return':
+		case 'statement.return':
+			return b.expressionStatement.withSemi(statement_return$274(value));
+		default:
+			return unbuilt('statement.if.statements', value);
+	}
+};
+type statement_if$287_trailingExpression$Item =
+	| '()'
+	| 'false'
+	| 'self'
+	| 'true'
+	| Text<RustMap, 'expression.unit'>
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'expression.assignment'>
+	| TailInput<RustMap, 'expression.assignment', 'assignment'>
+	| RustMap['nodes']['expression.assignment']
+	| BuildInput<RustMap, 'expression.assignment.compound.add'>
+	| TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>
+	| RustMap['nodes']['expression.assignment.compound.add']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| BuildInput<RustMap, 'expression.assignment.compound.divide'>
+	| TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>
+	| RustMap['nodes']['expression.assignment.compound.divide']
+	| BuildInput<RustMap, 'expression.assignment.compound.modulo'>
+	| TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
+	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| BuildInput<RustMap, 'expression.assignment.compound.multiply'>
+	| TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
+	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| BuildInput<RustMap, 'expression.assignment.compound.shift_left'>
+	| TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>
+	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| BuildInput<RustMap, 'expression.assignment.compound.shift_right'>
+	| TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>
+	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| BuildInput<RustMap, 'expression.assignment.compound.subtract'>
+	| TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
+	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| BuildInput<RustMap, 'expression.await'>
+	| TailInput<RustMap, 'expression.await', 'await'>
+	| RustMap['nodes']['expression.await']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.add'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
+	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.divide'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
+	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
+	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
+	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
+	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| BuildInput<RustMap, 'expression.binary.bitwise.and'>
+	| TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>
+	| RustMap['nodes']['expression.binary.bitwise.and']
+	| BuildInput<RustMap, 'expression.binary.bitwise.or'>
+	| TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>
+	| RustMap['nodes']['expression.binary.bitwise.or']
+	| BuildInput<RustMap, 'expression.binary.bitwise.xor'>
+	| TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>
+	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| BuildInput<RustMap, 'expression.binary.comparison.equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>
+	| RustMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.greater'>
+	| TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>
+	| RustMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.less'>
+	| TailInput<RustMap, 'expression.binary.comparison.less', 'less'>
+	| RustMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<RustMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<RustMap, 'expression.binary.logical.and'>
+	| TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>
+	| RustMap['nodes']['expression.binary.logical.and']
+	| BuildInput<RustMap, 'expression.binary.logical.or'>
+	| TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>
+	| RustMap['nodes']['expression.binary.logical.or']
+	| BuildInput<RustMap, 'expression.binary.shift.left'>
+	| TailInput<RustMap, 'expression.binary.shift.left', 'left'>
+	| RustMap['nodes']['expression.binary.shift.left']
+	| BuildInput<RustMap, 'expression.binary.shift.right'>
+	| TailInput<RustMap, 'expression.binary.shift.right', 'right'>
+	| RustMap['nodes']['expression.binary.shift.right']
+	| BuildInput<RustMap, 'expression.call'>
+	| TailInput<RustMap, 'expression.call', 'call'>
+	| RustMap['nodes']['expression.call']
+	| BuildInput<RustMap, 'expression.call.macro'>
+	| TailInput<RustMap, 'expression.call.macro', 'macro'>
+	| RustMap['nodes']['expression.call.macro']
+	| BuildInput<RustMap, 'expression.call.member'>
+	| TailInput<RustMap, 'expression.call.member', 'call.member'>
+	| RustMap['nodes']['expression.call.member']
+	| BuildInput<RustMap, 'expression.call.qualified'>
+	| TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>
+	| RustMap['nodes']['expression.call.qualified']
+	| BuildInput<RustMap, 'expression.cast.conversion'>
+	| TailInput<RustMap, 'expression.cast.conversion', 'conversion'>
+	| RustMap['nodes']['expression.cast.conversion']
+	| BuildInput<RustMap, 'expression.collection.list'>
+	| TailInput<RustMap, 'expression.collection.list', 'list'>
+	| RustMap['nodes']['expression.collection.list']
+	| BuildInput<RustMap, 'expression.collection.list.repeat'>
+	| TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['expression.collection.list.repeat']
+	| BuildInput<RustMap, 'expression.collection.struct'>
+	| TailInput<RustMap, 'expression.collection.struct', 'struct'>
+	| RustMap['nodes']['expression.collection.struct']
+	| BuildInput<RustMap, 'expression.collection.tuple'>
+	| TailInput<RustMap, 'expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['expression.collection.tuple']
+	| BuildInput<RustMap, 'expression.instantiation'>
+	| TailInput<RustMap, 'expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['expression.instantiation']
+	| BuildInput<RustMap, 'expression.lambda'>
+	| TailInput<RustMap, 'expression.lambda', 'lambda'>
+	| RustMap['nodes']['expression.lambda']
+	| BuildInput<RustMap, 'expression.member'>
+	| RustMap['nodes']['expression.member']
+	| BuildInput<RustMap, 'expression.parenthesized'>
+	| TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['expression.parenthesized']
+	| BuildInput<RustMap, 'expression.propagate'>
+	| TailInput<RustMap, 'expression.propagate', 'propagate'>
+	| RustMap['nodes']['expression.propagate']
+	| BuildInput<RustMap, 'expression.range.exclusive'>
+	| TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>
+	| RustMap['nodes']['expression.range.exclusive']
+	| BuildInput<RustMap, 'expression.range.inclusive'>
+	| TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>
+	| RustMap['nodes']['expression.range.inclusive']
+	| BuildInput<RustMap, 'expression.range.inclusive.legacy'>
+	| TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>
+	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| BuildInput<RustMap, 'expression.reference'>
+	| TailInput<RustMap, 'expression.reference', 'reference'>
+	| RustMap['nodes']['expression.reference']
+	| BuildInput<RustMap, 'expression.subscript'>
+	| TailInput<RustMap, 'expression.subscript', 'subscript'>
+	| RustMap['nodes']['expression.subscript']
+	| BuildInput<RustMap, 'expression.unary.deref'>
+	| TailInput<RustMap, 'expression.unary.deref', 'deref'>
+	| RustMap['nodes']['expression.unary.deref']
+	| BuildInput<RustMap, 'expression.unary.negation'>
+	| TailInput<RustMap, 'expression.unary.negation', 'negation'>
+	| RustMap['nodes']['expression.unary.negation']
+	| BuildInput<RustMap, 'expression.unary.not'>
+	| TailInput<RustMap, 'expression.unary.not', 'not'>
+	| RustMap['nodes']['expression.unary.not']
+	| BuildInput<RustMap, 'expression.yield'>
+	| TailInput<RustMap, 'expression.yield', 'yield'>
+	| RustMap['nodes']['expression.yield']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.metavariable'>
+	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['identifier.metavariable']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| RustMap['nodes']['identifier.qualified']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'statement.block'>
+	| TailInput<RustMap, 'statement.block', 'block'>
+	| RustMap['nodes']['statement.block']
+	| BuildInput<RustMap, 'statement.block.async'>
+	| TailInput<RustMap, 'statement.block.async', 'async'>
+	| RustMap['nodes']['statement.block.async']
+	| BuildInput<RustMap, 'statement.block.const'>
+	| TailInput<RustMap, 'statement.block.const', 'const'>
+	| RustMap['nodes']['statement.block.const']
+	| BuildInput<RustMap, 'statement.block.generator'>
+	| TailInput<RustMap, 'statement.block.generator', 'generator'>
+	| RustMap['nodes']['statement.block.generator']
+	| BuildInput<RustMap, 'statement.block.try'>
+	| TailInput<RustMap, 'statement.block.try', 'try'>
+	| RustMap['nodes']['statement.block.try']
+	| BuildInput<RustMap, 'statement.block.unsafe'>
+	| TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>
+	| RustMap['nodes']['statement.block.unsafe']
+	| BuildInput<RustMap, 'statement.break'>
+	| TailInput<RustMap, 'statement.break', 'break'>
+	| RustMap['nodes']['statement.break']
+	| BuildInput<RustMap, 'statement.continue'>
+	| TailInput<RustMap, 'statement.continue', 'continue'>
+	| RustMap['nodes']['statement.continue']
+	| BuildInput<RustMap, 'statement.if'>
+	| TailInput<RustMap, 'statement.if', 'if'>
+	| RustMap['nodes']['statement.if']
+	| BuildInput<RustMap, 'statement.loop'>
+	| TailInput<RustMap, 'statement.loop', 'loop'>
+	| RustMap['nodes']['statement.loop']
+	| BuildInput<RustMap, 'statement.loop.for_each'>
+	| TailInput<RustMap, 'statement.loop.for_each', 'for_each'>
+	| RustMap['nodes']['statement.loop.for_each']
+	| BuildInput<RustMap, 'statement.loop.while'>
+	| TailInput<RustMap, 'statement.loop.while', 'while'>
+	| RustMap['nodes']['statement.loop.while']
+	| BuildInput<RustMap, 'statement.match'>
+	| TailInput<RustMap, 'statement.match', 'match'>
+	| RustMap['nodes']['statement.match']
+	| BuildInput<RustMap, 'statement.return'>
+	| TailInput<RustMap, 'statement.return', 'return'>
+	| RustMap['nodes']['statement.return'];
+const statement_if$287_trailingExpression = (value: statement_if$287_trailingExpression$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '()':
+				return 281;
+			case 'self':
+				return 128;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$141({ $path: 'literal.number.integer', $value: value });
+		}
+		return literal_number_float$162({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 118, 119, 128, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 245, 258, 259, 263, 266, 267,
+					268, 269, 270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 281, 282, 287, 292, 297, 298, 299, 300, 301, 304,
+					305, 306, 307, 308, 309, 310, 311, 312, 313, 328, 331, 332, 333, 334, 336, 368, 370, 371, 372, 373, 374, 375,
+					391, 392, 393, 394, 436, 437
+				]
+			)
+		)
+			return value;
+		return unseated('statement.if.trailingExpression', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return expression_assignment$271(value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$272(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$272(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$272(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$272(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$272(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$272(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$272(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$272(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$272(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$272(value);
+		case 'await':
+		case 'expression.await':
+			return expression_await$307(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$270(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$270(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$270(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$270(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$270(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$270(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$270(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$270(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$270(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$270(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$270(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$270(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$270(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$270(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$270(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$270(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return expression_binary_shift_left$270(value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return expression_binary_shift_right$270(value);
+		case 'call':
+		case 'expression.call':
+			return unbuilt('statement.if.trailingExpression', value);
+		case 'macro':
+		case 'expression.call.macro':
+			return expression_call_macro$259(value);
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('statement.if.trailingExpression', value);
+		case 'call.qualified':
+		case 'expression.call.qualified':
+			return unbuilt('statement.if.trailingExpression', value);
+		case 'conversion':
+		case 'expression.cast.conversion':
+			return expression_cast_conversion$273(value);
+		case 'list':
+		case 'expression.collection.list':
+			return expression_collection_list$437(value);
+		case 'repeat':
+		case 'expression.collection.list.repeat':
+			return expression_collection_list_repeat$436(value);
+		case 'struct':
+		case 'expression.collection.struct':
+			return expression_collection_struct$282(value);
+		case 'tuple':
+		case 'expression.collection.tuple':
+			return expression_collection_tuple$280(value);
+		case 'instantiation':
+		case 'expression.instantiation':
+			return expression_instantiation$245(value);
+		case 'lambda':
+		case 'expression.lambda':
+			if (
+				(listed(value.parameters)
+					? value.parameters.every(
+							(item) => typeof item !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+						)
+					: typeof value.parameters !== 'string' ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.parameters)) &&
+				(typeof value.body !== 'string' ||
+					['()', '_', 'self'].includes(value.body) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.body)) &&
+				(value.statements ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						['()', ';', 'self'].includes(item) ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+				) &&
+				(typeof value.trailingExpression !== 'string' ||
+					['()', 'self'].includes(value.trailingExpression) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.trailingExpression)) &&
+				value.parameters !== undefined &&
+				value.returnType === undefined
+			)
+				return expression_lambda$371(value);
+			return expression_lambda$370(value);
+		case 'expression.member':
+			return expression_member$308(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$279(value);
+		case 'propagate':
+		case 'expression.propagate':
+			return expression_propagate$268(value);
+		case 'exclusive':
+		case 'expression.range.exclusive':
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$392(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$393(value);
+			return expression_range_exclusive$391(value);
+		case 'inclusive':
+		case 'expression.range.inclusive':
+			return expression_range_inclusive$391(value);
+		case 'legacy':
+		case 'expression.range.inclusive.legacy':
+			return expression_range_inclusive_legacy$391(value);
+		case 'reference':
+		case 'expression.reference':
+			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+				return expression_reference$374(value);
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return expression_reference$373(value);
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				!(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return expression_reference$372(value);
+			return expression_reference$375(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$306(value);
+		case 'deref':
+		case 'expression.unary.deref':
+			return expression_unary_deref$267(value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return expression_unary_negation$267(value);
+		case 'not':
+		case 'expression.unary.not':
+			return expression_unary_not$267(value);
+		case 'yield':
+		case 'expression.yield':
+			return expression_yield$275(value);
+		case 'identifier':
+			return identifier$1(value);
+		case 'metavariable':
+		case 'identifier.metavariable': {
+			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
+			return identifier_metavariable$131(value);
+		}
+		case 'identifier.qualified':
+			return identifier_qualified$263(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$119(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$118(value);
+		case 'character':
+		case 'literal.character':
+			if ((typeof value.content !== 'string' || /^(?:(?:[^\\']))$/u.test(value.content)) && value.content !== undefined)
+				return literal_character$145(value);
+			if (
+				(typeof value.content !== 'string' || /^(?:\\(?:x[0-9a-fA-F]{2}))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return literal_character$150(value);
+			if (
+				(typeof value.content !== 'string' || /^(?:\\(?:[^xu]))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return literal_character$147(value);
+			if (
+				(typeof value.content !== 'string' || /^(?:\\(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return literal_character$149(value);
+			if (
+				(typeof value.content !== 'string' || /^(?:\\(?:u[0-9a-fA-F]{4}))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return literal_character$148(value);
+			return unbuilt('statement.if.trailingExpression', value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$162(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$141(value);
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$143(value);
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$142(value);
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$144(value);
+		case 'string':
+		case 'literal.string':
+			return literal_string$332(value);
+		case 'bytes':
+		case 'literal.string.bytes':
+			return literal_string_bytes$332(value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return literal_string_bytes_raw$333(value);
+		case 'c':
+		case 'literal.string.c':
+			return literal_string_c$332(value);
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return literal_string_c_raw$333(value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return literal_string_raw$333(value);
+		case 'block':
+		case 'statement.block':
+			return statement_block$313(value);
+		case 'async':
+		case 'statement.block.async':
+			return statement_block_async$310(value);
+		case 'const':
+		case 'statement.block.const':
+			return statement_block_const$300(value);
+		case 'generator':
+		case 'statement.block.generator':
+			return statement_block_generator$311(value);
+		case 'try':
+		case 'statement.block.try':
+			return statement_block_try$312(value);
+		case 'unsafe':
+		case 'statement.block.unsafe':
+			return statement_block_unsafe$309(value);
+		case 'break':
+		case 'statement.break':
+			return statement_break$304(value);
+		case 'continue':
+		case 'statement.continue':
+			return statement_continue$305(value);
+		case 'if':
+		case 'statement.if':
+			return statement_if$287(value);
+		case 'loop':
+		case 'statement.loop':
+			return statement_loop$298(value);
+		case 'for_each':
+		case 'statement.loop.for_each':
+			return statement_loop_for_each$299(value);
+		case 'while':
+		case 'statement.loop.while':
+			return statement_loop_while$297(value);
+		case 'match':
+		case 'statement.match':
+			return unbuilt('statement.if.trailingExpression', value);
+		case 'return':
+		case 'statement.return':
+			return statement_return$274(value);
+		default:
+			return unbuilt('statement.if.trailingExpression', value);
+	}
 };
 type statement_import$224_argument$Item =
 	| 'crate'
@@ -98850,7 +101342,7 @@ const statement_loop$298_statements = (value: statement_loop$298_statements$Item
 			return b.expressionStatement.withSemi(statement_continue$305(value));
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.loop.statements', value);
+			return b.expressionStatement(statement_if$287(value));
 		case 'import':
 		case 'statement.import':
 			return statement_import$224(value);
@@ -99505,7 +101997,7 @@ const statement_loop$298_trailingExpression = (value: statement_loop$298_trailin
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.loop.trailingExpression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -100124,7 +102616,7 @@ const statement_loop_for_each$299_iterable = (value: statement_loop_for_each$299
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.loop.for_each.iterable', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -101311,7 +103803,7 @@ const statement_loop_for_each$299_statements = (value: statement_loop_for_each$2
 			return b.expressionStatement.withSemi(statement_continue$305(value));
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.loop.for_each.statements', value);
+			return b.expressionStatement(statement_if$287(value));
 		case 'import':
 		case 'statement.import':
 			return statement_import$224(value);
@@ -102237,7 +104729,7 @@ const statement_loop_for_each$299_trailingExpression = (value: statement_loop_fo
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.loop.for_each.trailingExpression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -102868,7 +105360,7 @@ const statement_loop_while$297_condition = (value: statement_loop_while$297_cond
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.loop.while.condition', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -104055,7 +106547,7 @@ const statement_loop_while$297_statements = (value: statement_loop_while$297_sta
 			return b.expressionStatement.withSemi(statement_continue$305(value));
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.loop.while.statements', value);
+			return b.expressionStatement(statement_if$287(value));
 		case 'import':
 		case 'statement.import':
 			return statement_import$224(value);
@@ -104710,7 +107202,7 @@ const statement_loop_while$297_trailingExpression = (value: statement_loop_while
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.loop.while.trailingExpression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -105329,7 +107821,7 @@ const statement_return$274_expression = (value: statement_return$274_expression$
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('statement.return.expression', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -106134,7 +108626,7 @@ const type_array$240_length = (value: type_array$240_length$Item) => {
 			return statement_continue$305(value);
 		case 'if':
 		case 'statement.if':
-			return unbuilt('type.array.length', value);
+			return statement_if$287(value);
 		case 'loop':
 		case 'statement.loop':
 			return statement_loop$298(value);
@@ -110094,6 +112586,24 @@ const statement_continue$305 = (
 	if (unroutedSlot !== undefined) return unrouted('statement.continue', unroutedSlot);
 	return b.continueExpression(input.label === undefined ? undefined : statement_continue$305_label(input.label));
 };
+const statement_if$287 = (input: PathInput<RustMap, 'statement.if', 'if'>): ReturnType<typeof b.ifExpression> => {
+	const unroutedSlot = unroutedIn(input, ['alternative', 'condition', 'statements', 'trailingExpression']);
+	if (unroutedSlot !== undefined) return unrouted('statement.if', unroutedSlot);
+	const alternative$only = statement_if$287_alternative$only(input.alternative);
+	if (alternative$only !== undefined || (input.alternative ?? []).length === 0)
+		return b.ifExpression({
+			condition: statement_if$287_condition(input.condition),
+			consequence: b.block({
+				statements: (input.statements ?? []).map(statement_if$287_statements),
+				trailingExpression:
+					input.trailingExpression === undefined
+						? undefined
+						: statement_if$287_trailingExpression(input.trailingExpression)
+			}),
+			alternative: alternative$only
+		});
+	throw new Error('statement.if: no form of arm 287 takes the slots it states together');
+};
 const statement_import$224 = (
 	input: PathInput<RustMap, 'statement.import', 'import'>
 ): ReturnType<typeof b.useDeclaration> => {
@@ -111452,6 +113962,9 @@ const statement_break = (input: PathInput<RustMap, 'statement.break'>) => {
 const statement_continue = (input: PathInput<RustMap, 'statement.continue'>) => {
 	return statement_continue$305(input);
 };
+const statement_if = (input: PathInput<RustMap, 'statement.if'>) => {
+	return statement_if$287(input);
+};
 const statement_import = (input: PathInput<RustMap, 'statement.import'>) => {
 	return statement_import$224(input);
 };
@@ -111665,6 +114178,7 @@ export const portableBuild = {
 		}),
 		break: statement_break,
 		continue: statement_continue,
+		if: statement_if,
 		import: Object.assign(statement_import, { package: statement_import_package }),
 		loop: Object.assign(statement_loop, { for_each: statement_loop_for_each, while: statement_loop_while }),
 		return: statement_return

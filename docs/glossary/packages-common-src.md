@@ -807,7 +807,7 @@ The read entries that hold for a value, every condition of each (`conditionHolds
 
 ### `packages/common/src/portable/facts.ts::buildsOnlyItem`
 
-Whether a route builds a list slot's only item: the slot's declared arity is a list (`list`), the route's form holds one node, and another route of the same slot in the arm holds the list. Such a route seats only the kinds its bindings capture names (an `else` holding one `if`), and a slot whose only item is one of them builds through it; any other value builds through the list form. The interpreter's owner choice and the build table's undecided-owner check read it here. The generated build's emitter keeps the same one-line test, since the pinned emitter imports nothing from `@sittir/common`; the generated-build parity test holds the two equal.
+Whether a route builds a list slot's only item: the slot's declared arity is a list (`list`) and the route's form holds one node. A one-item list builds through the route its item's kind takes. Beside a route that holds the list, such a route seats only the kinds its bindings capture names (an `else` holding one `if`), and any other value builds through the list form. Where no route of the slot holds the list, a list of any other length has no form and is refused: rust's `else` holds one block or one `if`, and typescript's `catch` and a type parameter's bound are one node each. The interpreter's owner choice and the build table's undecided-owner check read it here. The generated build's emitter keeps the same one-line test, since the pinned emitter imports nothing from `@sittir/common`; the generated-build parity test holds the two equal.
 
 ### `packages/common/src/portable/facts.ts::readsEmptyWhenAbsent`
 
