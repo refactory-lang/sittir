@@ -1381,7 +1381,7 @@ The address of the record a record view names, once the words view the view carr
 
 ### `packages/common/src/built-arena.ts::Arena::refuseReleasedView`
 
-The check the resolvers of a view make (`Arena::liveAt`, `refuseReleasedCoordinate`), with the view's memo `passed`: a record view's slot cache or a parsed leaf's coordinate, each keeping the release count it last passed at (`RELEASE_COUNT`). While the arena's release count equals the memo's, nothing was released since, and it returns. Otherwise it asks whether the arena's engine lives, and while it does it is `refuseReleasedRead`'s check, and a pass stamps the memo. Once the engine is disposed (which detaches every chunk's view and moves the count), a view of its arena is left to the refusal that names the cause: a render through another engine reaches the native refusal of a released arena by name, and a read of its words refuses in the chunk lookup. `refuseRender` defers to the engine the same way.
+The check the resolvers of a view make (`Arena::liveAt`, `refuseReleasedCoordinate`), with the view's memo `passed`: a record view's slot cache or a parsed leaf's coordinate, each keeping the release count it last passed at (`RELEASE_COUNT`). While the arena's release count equals the memo's, nothing a view names was released since, and it returns. Otherwise it asks whether the arena's engine lives, and while it does it is `refuseReleasedRead`'s check, and a pass stamps the memo. Once the engine is disposed (which detaches every chunk's view and moves the count), a view of its arena is left to the refusal that names the cause: a render through another engine reaches the native refusal of a released arena by name, and a read of its words refuses in the chunk lookup. `refuseRender` defers to the engine the same way.
 
 ### `packages/common/src/built-arena.ts::Arena::refuseReleasedRead`
 
@@ -1389,11 +1389,15 @@ The check every arena read through a view makes before it reads: a record view's
 
 ### `packages/common/src/built-arena.ts::Arena::releaseCount`
 
-How many releases the arena has queued (`#release`), plus one for its engine's dispose (`engineDisposed`); it only grows. A release counts when it is queued, before it crosses to native, so the next read runs the full check, which crosses it first. A view that passed the release check keeps the count it passed at (`RELEASE_COUNT`) and skips the check while the count is unchanged.
+How many releases the arena has queued (`#release`) that can free what a view names, plus one for its engine's dispose (`engineDisposed`); it only grows. A release counts when it is queued, before it crosses to native, so the next read runs the full check, which crosses it first. The release of a side record of rows that `#writeOver` writes anew while only its record holds it is not counted: its rows and the side record under it move to the new one, and its own words are blanked first, so its release frees only those words, whatever drops cross to native before it. A view that passed the release check keeps the count it passed at (`RELEASE_COUNT`) and skips the check while the count is unchanged.
 
 ### `packages/common/src/built-arena.ts::Arena::engineDisposed`
 
 Counts the engine's dispose as a release (`releaseCount`). The engine's `dispose` calls it before it drops the native engine (`assembleEngine`), so every view that skips the release check by its kept count checks again on its next read, and refuses once the dispose has detached its chunk's view.
+
+### `packages/common/src/built-arena.ts::Arena::drop`
+
+Drops one count of the entry at `at`, which `held` names the form of (`#dropCount`). The release it queues moves the release count (`releaseCount`) unless `movesCount` is false. Only `#writeOver` passes false, for a side record it blanked, whose release can free nothing a view names.
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
@@ -1859,7 +1863,7 @@ The symbol a leaf literal keeps its text under; the mark `isLeafLiteral` tests.
 
 ### `packages/common/src/handle.ts::RELEASE_COUNT`
 
-The arena's release count (`Arena::releaseCount`) a view last passed the release check at (`Arena::refuseReleasedRead`): a leaf's, which its maker (`LeafMaker`) stamps with the count its holder was read live at; a parsed leaf's coordinate's, which `parsedLeaf` stamps with the count its caller passes; and a record view's slot cache's (`$cache`), which `cacheOf` stamps when it makes the cache. While the arena's count equals it, no record was released and no engine disposed since, so a placed leaf's text (`leafText`), `refuseReleasedLeaf`, a parsed leaf's text (`parsedLeaf`), `liveWords` and `Arena::refuseReleasedView` skip the check; when it differs they check, and a pass stamps the current count.
+The arena's release count (`Arena::releaseCount`) a view last passed the release check at (`Arena::refuseReleasedRead`): a leaf's, which its maker (`LeafMaker`) stamps with the count its holder was read live at; a parsed leaf's coordinate's, which `parsedLeaf` stamps with the count its caller passes; and a record view's slot cache's (`$cache`), which `cacheOf` stamps when it makes the cache. While the arena's count equals it, no release that can free what a view names was queued and no engine disposed since, so a placed leaf's text (`leafText`), `refuseReleasedLeaf`, a parsed leaf's text (`parsedLeaf`), `liveWords` and `Arena::refuseReleasedView` skip the check; when it differs they check, and a pass stamps the current count.
 
 ### `packages/common/src/handle.ts::WITH`
 

@@ -310,7 +310,7 @@ export class Arena {
 	readonly #tables: (CountTable | undefined)[] = [];
 	readonly #cells: (Uint32Array | undefined)[] = [];
 	readonly #bump: ArenaRecords['bump'];
-	readonly #release: ArenaRecords['release'];
+	readonly #release: (at: number, held: number, movesCount: boolean) => void;
 	readonly #cross: ArenaRecords['cross'];
 	#releaseCount = 0;
 	readonly #wordMask: number;
@@ -347,8 +347,8 @@ export class Arena {
 		this.owner = owner;
 		this.kinds = kinds;
 		this.#bump = bump;
-		this.#release = (at, held) => {
-			this.#releaseCount++;
+		this.#release = (at, held, movesCount) => {
+			if (movesCount) this.#releaseCount++;
 			release(at, held);
 		};
 		this.#cross = cross;
@@ -752,15 +752,14 @@ export class Arena {
 			const cells = this.#cells[chunk];
 			if (cells === undefined || cells.length === 0) throw new Error(releasedRecord(at));
 			if (cells[0]! > 1) cells[0] = cells[0]! - 1;
-			else this.#release(at, this.format.held.text);
+			else this.#release(at, this.format.held.text, true);
 			return;
 		}
 		this.drop(at, list ? this.format.held.run : this.format.held.record);
 	}
 
-	/** Drops one count of the entry at `at`, which `held` names the form of. */
-	drop(at: number, held: number): void {
-		this.#dropCount(this.#countAt(at), at, held);
+	drop(at: number, held: number, movesCount = true): void {
+		this.#dropCount(this.#countAt(at), at, held, movesCount);
 	}
 
 	/** Releases the count the handle of the record at `at` holds, a builder's or a parse's root's, a no-op when the handle holds none or its chunk was freed. */
@@ -778,15 +777,15 @@ export class Arena {
 		this.#dropCount(counted, at, this.format.held.record);
 	}
 
-	#dropCount({ counts, index }: CountAt, at: number, held: number): void {
+	#dropCount({ counts, index }: CountAt, at: number, held: number, movesCount = true): void {
 		const byte = counts[index]!;
 		const count = byte & this.format.countSaturated;
 		if (count === 0 || count === this.format.countSaturated) {
-			this.#release(at, held);
+			this.#release(at, held, movesCount);
 			return;
 		}
 		counts[index] = byte - 1;
-		if (count === 1) this.#release(at, held | this.format.held.dropped);
+		if (count === 1) this.#release(at, held | this.format.held.dropped, movesCount);
 	}
 
 	/** Releases what the handle `node` holds: its record's count, the count of the parse's root a wrapper with no view of its record holds, or for a leaf not yet placed, the count it holds of each built record its sides park. A record already released, or its count already placed, is passed over, and so is a handle whose record's chunk was freed. A record handle also drops the views its reads cached, so a released view a caller still holds keeps none of its children. */
@@ -1284,7 +1283,7 @@ export class Arena {
 		return builtCell(run.at);
 	}
 
-	/** The record at `at`, whose side word names `side` with the rows `old`, holds `rows`, each row new to it placed and held once. A side record of rows names the one it was written over. One held only by `at`, of the same fields, is written in place and the rows it no longer names dropped; any other is written anew, holding once more each row it keeps and the one under it, and `at`'s count of the old given back. */
+	/** The record at `at`, whose side word names `side` with the rows `old`, holds `rows`, each row new to it placed and held once. A side record of rows names the one it was written over. One held only by `at`, of the same fields, is written in place and the rows it no longer names dropped. One held only by `at`, of other fields, is written anew: the rows it keeps and the one under it move to the new one with their counts, the rows it no longer names are dropped, and its row cells are blanked and its `next` cleared, so its release frees only its own words and does not move the release count (`releaseCount`), whatever drops cross to native before it. Any other is written anew, holding once more each row it keeps and the one under it, and `at`'s count of the old given back. */
 	#writeOver(at: number, side: number, old: SideRows | undefined, rows: EditableRows): void {
 		rows.next = old === undefined ? side : old.next;
 		if (old === undefined) {
@@ -1301,9 +1300,19 @@ export class Arena {
 		const was = rowCells(old);
 		const now = rowCells(rows);
 		const sameFields = words.length === this.#rowWords(old).length && old.sites.length === rows.sites.length && old.sites.every(([key], n) => rows.sites[n]![0] === key) && (['leading', 'trailing', 'inner'] as const).every((name) => (old[name] === undefined) === (rows[name] === undefined));
-		if (sameFields && this.#countOf(side) === 1) {
+		const heldOnce = this.#countOf(side) === 1;
+		if (sameFields && heldOnce) {
 			this.#chunk(side, words.length).set(words, wordOf(side, this.format));
 			for (let n = 0; n < was.length; n++) if (was[n] !== now[n] && was[n] !== 0) this.drop(was[n]! >>> 2, this.format.held.run);
+			return;
+		}
+		if (heldOnce) {
+			this.#setSideWord(at, this.push(words, 1));
+			for (const cell of was) if (cell !== 0 && !now.includes(cell)) this.drop(cell >>> 2, this.format.held.run);
+			const blank = (cell: number | undefined): number | undefined => (cell === undefined ? undefined : 0);
+			const blanked = this.#rowWords({ next: 0, leading: blank(old.leading), trailing: blank(old.trailing), inner: blank(old.inner), sites: old.sites.map(([key]) => [key, 0] as const) });
+			this.#chunk(side, blanked.length).set(blanked, wordOf(side, this.format));
+			this.drop(side, this.format.held.side, false);
 			return;
 		}
 		for (const cell of now) if (cell !== 0 && was.includes(cell)) this.hold(cell >>> 2);

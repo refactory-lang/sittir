@@ -2,6 +2,7 @@ import { setImmediate as nextTurn } from 'node:timers/promises';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { recordOf } from '@sittir/common/utils';
+import { arenaRefOf } from '../../common/src/built-ref.ts';
 import rust from '../src/index.ts';
 
 type Node = { [member: string]: any } & Disposable;
@@ -203,4 +204,35 @@ describe('a view after its chunk is freed, arena storage', () => {
 		const queried = fresh.$query().$descendants.ofType(rs.kinds.FunctionItem).at(0);
 		expect([queried === freshItem, queried.$equals(freshItem), freshItem.$equals(queried)]).toEqual([false, true, true]);
 	}, 120_000);
+});
+
+describe('the release count across a side written over, arena storage', () => {
+	type SideWriter = { readonly releaseCount: number; writeSide(at: number, side: 'leading' | 'trailing', entries: readonly object[]): void };
+	const builtFn = (rs: Node, name: string): Node => rs.build.functionItem({ name: rs.build.identifier(name), parameters: rs.build.parameters(), body: rs.build.block() });
+
+	it('a side written over that keeps every row it held leaves the count', async () => {
+		using rs = await arenaEngine();
+		const fn = builtFn(rs, 'f').$trivia.leading(rs.build.comment(' a'));
+		const name = fn.name();
+		expect(name.$text()).toBe('f');
+		const { arena } = arenaRefOf(fn)! as unknown as { arena: SideWriter };
+		const count = arena.releaseCount;
+		fn.$trivia.trailing(rs.build.comment(' b'));
+		expect(arena.releaseCount).toBe(count);
+		expect([name.$text(), fn.$trivia.leading().length, fn.$trivia.trailing().length]).toEqual(['f', 1, 1]);
+	});
+
+	it('a view of a record a row held refuses once a later write drops the row, an earlier write over having kept it', async () => {
+		using rs = await arenaEngine();
+		const fn = builtFn(rs, 'f');
+		const held = builtFn(rs, 'g');
+		const name = held.name();
+		const { arena, at } = arenaRefOf(fn)! as unknown as { arena: SideWriter; at: number };
+		arena.writeSide(at, 'leading', [{ $record: arenaRefOf(held)!.at, $type: rs.kinds.FunctionItem }]);
+		expect(name.$text()).toBe('g');
+		fn.$trivia.trailing(rs.build.comment(' b'));
+		arena.writeSide(at, 'leading', []);
+		expect(() => name.$text()).toThrow(RELEASED);
+		expect(fn.$trivia.trailing()).toHaveLength(1);
+	});
 });
