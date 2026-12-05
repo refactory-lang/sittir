@@ -436,7 +436,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			return and([...stated(test.required).map((name) => binary(statedValue(path, value, name), '!==', id('undefined'))), ...stated(test.absent).map((name) => binary(statedValue(path, value, name), '===', id('undefined')))]);
 		if ('empty' in test) return and(stated(test.empty).map((name) => binary(dot(listOf(dot(value, name)), 'length'), '===', num(0))));
 		if ('flag' in test) return test.set ? flagged(value, test.flag) : t.unaryExpression({ operator: '!', argument: flagged(value, test.flag) });
-		if ('text' in test) return binary(dot(value, '$value'), '===', str(test.text));
+		if ('text' in test) return statesName(path, '$value') ? binary(dot(value, '$value'), '===', str(test.text)) : fail(`${path} picks its arms by a text its input does not state`);
 		if ('literal' in test) return call(id(uses('literalValueIs')), dot(value, '$value'), typeof test.literal === 'number' ? num(test.literal) : test.literal ? t.true : t.false);
 		if ('spelled' in test) return binary(statedValue(path, value, test.spelled), '===', str(test.value));
 		if ('variant' in test) return spelledBy(path, arm, value);
@@ -1198,8 +1198,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 
 	const armBody = (path: string, arm: PortableBuildArm, input: () => Built<B['identifier']>): Statement[] => {
-		if (arm.literal !== undefined) {
-			if (arm.slots.length > 0 || arm.presets.length > 0 || Object.keys(arm.flags).length > 0 || arm.content !== undefined) return fail(`literal arm ${arm.kind} takes slots`);
+		if (arm.builder === undefined && arm.seated === undefined) {
+			if (arm.slots.length > 0 || arm.presets.length > 0 || Object.keys(arm.flags).length > 0 || arm.content !== undefined) return fail(`fixed-text arm ${arm.kind} takes slots`);
 			return [ret(num(arm.kind))];
 		}
 		if (arm.builder === undefined) return fail(`arm ${arm.kind} builds through its holder`);

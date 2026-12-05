@@ -423,6 +423,31 @@ describe('a path whose arms no test tells apart', () => {
 	});
 });
 
+describe('a fixed-text arm builds as its kind id', () => {
+	it.each([
+		['python', { $path: 'statement.break' }, 'break'],
+		['python', { $path: 'statement.empty' }, 'pass'],
+		['rust', { $path: 'type.primitive.string' }, 'str'],
+		['rust', { $path: 'identifier.receiver' }, 'self'],
+		['typescript', { $path: 'statement.empty' }, ';'],
+		['typescript', { $path: 'identifier.super' }, 'super'],
+		['typescript', { $path: 'identifier.receiver' }, 'this'],
+		['typescript', { $path: 'clause.case.label.default' }, 'default'],
+		['typescript', { $path: 'type.primitive.string' }, 'string']
+	] as const)('%s: %j builds at the root in both builds', async (grammar, structure, rendered) => {
+		expect(await bothBuilds(grammar, structure)).toEqual([rendered, rendered]);
+	});
+
+	it.each([
+		[{ $path: 'clause.export.specifier', name: { $path: 'identifier', $value: 'x' } }, 'x'],
+		[{ $path: 'clause.export.specifier', name: { $path: 'identifier', $value: 'default' } }, 'default'],
+		[{ $path: 'clause.export.specifier', name: 'x', alias: { $path: 'identifier', $value: 'y' } }, 'x as y'],
+		[{ $path: 'clause.export.namespace', moduleExportName: { $path: 'identifier', $value: 'x' } }, '* as x']
+	] as const)('typescript: %j builds where a fixed-text arm shares its path, in both builds', async (structure, rendered) => {
+		expect(await bothBuilds('typescript', structure)).toEqual([rendered, rendered]);
+	});
+});
+
 describe('rust value blocks hold statements and a tail value', () => {
 	it.each([
 		['fn f() { unsafe { a; b } }\n', 'statement.block.unsafe', { statements: ['a'], trailingExpression: 'b' }, 'unsafe {\n    a;\n    b\n}'],

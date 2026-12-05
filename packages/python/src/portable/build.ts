@@ -89328,6 +89328,11 @@ const clause_import_relative$138 = (
 		level: clause_import_relative$138_level(input.level)
 	});
 };
+const clause_import_wildcard$143 = (input: PathInput<PythonMap, 'clause.import.wildcard', 'wildcard'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('clause.import.wildcard', unroutedSlot);
+	return 143;
+};
 const comment_line$73 = (input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('comment.line', unroutedSlot);
@@ -91109,6 +91114,11 @@ const pattern_tuple_bare$281 = (
 				...nonEmpty('pattern.tuple.bare.elements', (input.elements ?? []).map(pattern_tuple_bare$281_elements))
 			);
 };
+const pattern_wildcard$290 = (input: PathInput<PythonMap, 'pattern.wildcard', 'wildcard'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('pattern.wildcard', unroutedSlot);
+	return 290;
+};
 const statement_assert$146 = (
 	input: PathInput<PythonMap, 'statement.assert', 'assert'>
 ): ReturnType<typeof b.assertStatement> => {
@@ -91119,12 +91129,27 @@ const statement_assert$146 = (
 		message: input.message === undefined ? undefined : statement_assert$146_message(input.message)
 	});
 };
+const statement_break$154 = (input: PathInput<PythonMap, 'statement.break', 'break'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('statement.break', unroutedSlot);
+	return 154;
+};
+const statement_continue$155 = (input: PathInput<PythonMap, 'statement.continue', 'continue'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('statement.continue', unroutedSlot);
+	return 155;
+};
 const statement_delete$151 = (
 	input: PathInput<PythonMap, 'statement.delete', 'delete'>
 ): ReturnType<typeof b.deleteStatement> => {
 	const unroutedSlot = unroutedIn(input, ['expressions']);
 	if (unroutedSlot !== undefined) return unrouted('statement.delete', unroutedSlot);
 	return b.deleteStatement(statement_delete$151_expressions(input.expressions));
+};
+const statement_empty$153 = (input: PathInput<PythonMap, 'statement.empty', 'empty'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('statement.empty', unroutedSlot);
+	return 153;
 };
 const statement_exec$177 = (
 	input: PathInput<PythonMap, 'statement.exec', 'exec'>
@@ -91496,6 +91521,9 @@ const clause_import_alias = (input: PathInput<PythonMap, 'clause.import.alias'>)
 };
 const clause_import_relative = (input: PathInput<PythonMap, 'clause.import.relative'>) => {
 	return clause_import_relative$138(input);
+};
+const clause_import_wildcard = (input: PathInput<PythonMap, 'clause.import.wildcard'>) => {
+	return clause_import_wildcard$143(input);
 };
 const comment_line = (input: PathInput<PythonMap, 'comment.line'>) => {
 	return comment_line$73(input);
@@ -91973,11 +92001,23 @@ const pattern_or = (input: PathInput<PythonMap, 'pattern.or'>) => {
 const pattern_struct_field = (input: PathInput<PythonMap, 'pattern.struct.field'>) => {
 	return pattern_struct_field$194(input);
 };
+const pattern_wildcard = (input: PathInput<PythonMap, 'pattern.wildcard'>) => {
+	return pattern_wildcard$290(input);
+};
 const statement_assert = (input: PathInput<PythonMap, 'statement.assert'>) => {
 	return statement_assert$146(input);
 };
+const statement_break = (input: PathInput<PythonMap, 'statement.break'>) => {
+	return statement_break$154(input);
+};
+const statement_continue = (input: PathInput<PythonMap, 'statement.continue'>) => {
+	return statement_continue$155(input);
+};
 const statement_delete = (input: PathInput<PythonMap, 'statement.delete'>) => {
 	return statement_delete$151(input);
+};
+const statement_empty = (input: PathInput<PythonMap, 'statement.empty'>) => {
+	return statement_empty$153(input);
 };
 const statement_exec = (input: PathInput<PythonMap, 'statement.exec'>) => {
 	return statement_exec$177(input);
@@ -92032,7 +92072,7 @@ export const portableBuild = {
 	clause: {
 		case: { match: clause_case_match },
 		comprehension: { for: clause_comprehension_for, if: clause_comprehension_if },
-		import: { alias: clause_import_alias, relative: clause_import_relative }
+		import: { alias: clause_import_alias, relative: clause_import_relative, wildcard: clause_import_wildcard }
 	},
 	comment: { line: comment_line },
 	declaration: {
@@ -92163,11 +92203,15 @@ export const portableBuild = {
 		complex: { add: pattern_complex_add, subtract: pattern_complex_subtract },
 		map: pattern_map,
 		or: pattern_or,
-		struct: { field: pattern_struct_field }
+		struct: { field: pattern_struct_field },
+		wildcard: pattern_wildcard
 	},
 	statement: {
 		assert: statement_assert,
+		break: statement_break,
+		continue: statement_continue,
 		delete: statement_delete,
+		empty: statement_empty,
 		exec: statement_exec,
 		global: statement_global,
 		import: Object.assign(statement_import, { future: statement_import_future }),

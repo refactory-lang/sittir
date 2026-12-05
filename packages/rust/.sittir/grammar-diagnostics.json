@@ -1763,7 +1763,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.macro.fragment: arm 12 builds through its holder"
+    "message": "element.macro.fragment: element.macro.fragment picks its arms by a text its input does not state"
   },
   {
     "scope": "grammar",
@@ -1803,23 +1803,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.unit: arm 281 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "file: shebang has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "identifier.receiver: arm 128 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1843,7 +1827,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "modifier.visibility.public.internal: arm 478 builds through its holder"
+    "message": "modifier.visibility.public.internal: modifier.visibility.public.internal picks its arms by a text its input does not state"
   },
   {
     "scope": "grammar",
@@ -1860,30 +1844,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "modifier.visibility.public.restricted: scope's step at visibilityModifierPubScope is not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.struct.rest: arm 321 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.wildcard: arm 435 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.empty: arm 178 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1995,7 +1955,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive: arm 59 builds through its holder"
+    "message": "type.primitive: type.primitive picks its arms by a text its input does not state"
   },
   {
     "scope": "grammar",
@@ -2003,7 +1963,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.boolean: arm 73 builds through its holder"
+    "message": "type.primitive.integral.int128: type.primitive.integral.int128 picks its arms by a text its input does not state"
   },
   {
     "scope": "grammar",
@@ -2011,7 +1971,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.character: arm 75 builds through its holder"
+    "message": "type.primitive.integral.int16: type.primitive.integral.int16 picks its arms by a text its input does not state"
   },
   {
     "scope": "grammar",
@@ -2019,7 +1979,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.floating.float32: arm 71 builds through its holder"
+    "message": "type.primitive.integral.int32: type.primitive.integral.int32 picks its arms by a text its input does not state"
   },
   {
     "scope": "grammar",
@@ -2027,7 +1987,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.floating.float64: arm 72 builds through its holder"
+    "message": "type.primitive.integral.int64: type.primitive.integral.int64 picks its arms by a text its input does not state"
   },
   {
     "scope": "grammar",
@@ -2035,7 +1995,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.integral.int128: arm 67 builds through its holder"
+    "message": "type.primitive.integral.int8: type.primitive.integral.int8 picks its arms by a text its input does not state"
   },
   {
     "scope": "grammar",
@@ -2043,62 +2003,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.integral.int16: arm 61 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.int32: arm 63 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.int64: arm 65 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.int8: arm 59 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.size: arm 69 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.never: arm 254 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.string: arm 74 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.unit: arm 244 builds through its holder"
+    "message": "type.primitive.integral.size: type.primitive.integral.size picks its arms by a text its input does not state"
   }
 ]

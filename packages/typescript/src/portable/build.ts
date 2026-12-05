@@ -4040,7 +4040,8 @@ const clause_export_namespace$191_moduleExportName = (value: clause_export_names
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.export.namespace.moduleExportName', value);
+			if (value.$value === 'default') return identifier$9(value);
+			return identifier$1(value);
 		case undefined:
 		case 'string':
 		case 'literal.string':
@@ -4083,7 +4084,8 @@ const clause_export_specifier$193_alias = (value: clause_export_specifier$193_al
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.export.specifier.alias', value);
+			if (value.$value === 'default') return identifier$9(value);
+			return identifier$1(value);
 		case undefined:
 		case 'string':
 		case 'literal.string':
@@ -4126,7 +4128,8 @@ const clause_export_specifier$193_name = (value: clause_export_specifier$193_nam
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.export.specifier.name', value);
+			if (value.$value === 'default') return identifier$9(value);
+			return identifier$1(value);
 		case undefined:
 		case 'string':
 		case 'literal.string':
@@ -4677,7 +4680,8 @@ const clause_import_specifier$418_name = (value: clause_import_specifier$418_nam
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.import.specifier.name', value);
+			if (value.$value === 'default') return identifier$9(value);
+			return identifier$1(value);
 		case undefined:
 		case 'string':
 		case 'literal.string':
@@ -127479,6 +127483,11 @@ const attribute_parenthesized$303 = (
 	if (unroutedSlot !== undefined) return unrouted('attribute.parenthesized', unroutedSlot);
 	return b.decoratorParenthesizedExpression(attribute_parenthesized$303_expression(input.expression));
 };
+const clause_case_label_default$407 = (input: PathInput<TypeScriptMap, 'clause.case.label.default', 'default'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('clause.case.label.default', unroutedSlot);
+	return 407;
+};
 const clause_case_switch$229 = (
 	input: PathInput<TypeScriptMap, 'clause.case.switch'>
 ): ReturnType<typeof b.switchCase> => {
@@ -129081,6 +129090,13 @@ const expression_call_construct_bare$256 = (
 					)
 	});
 };
+const expression_call_import$196 = (
+	input: PathInput<TypeScriptMap, 'expression.call.import', 'call.import' | 'import'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('expression.call.import', unroutedSlot);
+	return 196;
+};
 const expression_call_template$425 = (
 	input: PathInput<TypeScriptMap, 'expression.call.template', 'template'>
 ): ReturnType<typeof b.callExpressionTemplateCall> => {
@@ -129350,6 +129366,11 @@ const identifier$1 = (input: PathInput<TypeScriptMap, 'identifier'>): ReturnType
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
+const identifier$9 = (input: PathInput<TypeScriptMap, 'identifier'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
+	return 9;
+};
 const identifier_qualified$243 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 ): ReturnType<typeof b.nestedIdentifier> => {
@@ -129402,6 +129423,16 @@ const identifier_qualified$353 = (
 		property: identifier_qualified$353_name(input.name),
 		operator: 63
 	});
+};
+const identifier_receiver$278 = (input: PathInput<TypeScriptMap, 'identifier.receiver', 'receiver'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('identifier.receiver', unroutedSlot);
+	return 278;
+};
+const identifier_super$279 = (input: PathInput<TypeScriptMap, 'identifier.super', 'super'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('identifier.super', unroutedSlot);
+	return 279;
 };
 const literal_boolean_false$281 = (input: PathInput<TypeScriptMap, 'literal.boolean.false', 'false'>) => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -129652,6 +129683,21 @@ const literal_string_text$99 = (
 	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
 	return b.unescapedDoubleStringFragment(typeof input === 'string' ? input : input.$value);
 };
+const modifier_visibility_private$34 = (input: PathInput<TypeScriptMap, 'modifier.visibility.private'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('modifier.visibility.private', unroutedSlot);
+	return 34;
+};
+const modifier_visibility_protected$35 = (input: PathInput<TypeScriptMap, 'modifier.visibility.protected'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('modifier.visibility.protected', unroutedSlot);
+	return 35;
+};
+const modifier_visibility_public$33 = (input: PathInput<TypeScriptMap, 'modifier.visibility.public'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('modifier.visibility.public', unroutedSlot);
+	return 33;
+};
 const pattern_assignment$239 = (
 	input: PathInput<TypeScriptMap, 'pattern.assignment', 'assignment'>
 ): ReturnType<typeof b.assignmentPattern> => {
@@ -129720,6 +129766,11 @@ const statement_debugger$223 = (
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('statement.debugger', unroutedSlot);
 	return b.debuggerStatement({});
+};
+const statement_empty$226 = (input: PathInput<TypeScriptMap, 'statement.empty', 'empty'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('statement.empty', unroutedSlot);
+	return 226;
 };
 const statement_export$422 = (
 	input: PathInput<TypeScriptMap, 'statement.export', 'export'>
@@ -130007,6 +130058,11 @@ const type_conditional$349 = (
 		alternative: type_conditional$349_alternative(input.alternative)
 	});
 };
+const type_existential$363 = (input: PathInput<TypeScriptMap, 'type.existential', 'existential'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.existential', unroutedSlot);
+	return 363;
+};
 const type_generic$350 = (
 	input: PathInput<TypeScriptMap, 'type.generic', 'generic'>
 ): ReturnType<typeof b.genericType> => {
@@ -130128,6 +130184,50 @@ const type_predicate_asserts$336 = (
 	if (unroutedSlot !== undefined) return unrouted('type.predicate.asserts', unroutedSlot);
 	return b.asserts(type_predicate_asserts$336_value(input.value));
 };
+const type_primitive_boolean$41 = (input: PathInput<TypeScriptMap, 'type.primitive.boolean', 'boolean'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.boolean', unroutedSlot);
+	return 41;
+};
+const type_primitive_floating_float64$40 = (
+	input: PathInput<TypeScriptMap, 'type.primitive.floating.float64', 'float64'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float64', unroutedSlot);
+	return 40;
+};
+const type_primitive_never$126 = (input: PathInput<TypeScriptMap, 'type.primitive.never', 'never'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.never', unroutedSlot);
+	return 126;
+};
+const type_primitive_object$45 = (
+	input: PathInput<TypeScriptMap, 'type.primitive.object', 'object' | 'primitive.object'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.object', unroutedSlot);
+	return 45;
+};
+const type_primitive_string$42 = (input: PathInput<TypeScriptMap, 'type.primitive.string', 'string'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.string', unroutedSlot);
+	return 42;
+};
+const type_primitive_unchecked$39 = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked', 'unchecked'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.unchecked', unroutedSlot);
+	return 39;
+};
+const type_primitive_unknown$125 = (input: PathInput<TypeScriptMap, 'type.primitive.unknown', 'unknown'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.unknown', unroutedSlot);
+	return 125;
+};
+const type_primitive_void$78 = (input: PathInput<TypeScriptMap, 'type.primitive.void', 'void'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.void', unroutedSlot);
+	return 78;
+};
 const type_query$357 = (input: PathInput<TypeScriptMap, 'type.query', 'query'>): ReturnType<typeof b.typeQuery> => {
 	const unroutedSlot = unroutedIn(input, ['expression']);
 	if (unroutedSlot !== undefined) return unrouted('type.query', unroutedSlot);
@@ -130139,6 +130239,11 @@ const type_readonly$379 = (
 	const unroutedSlot = unroutedIn(input, ['type']);
 	if (unroutedSlot !== undefined) return unrouted('type.readonly', unroutedSlot);
 	return b.readonlyType(type_readonly$379_type(input.type));
+};
+const type_receiver$512 = (input: PathInput<TypeScriptMap, 'type.receiver', 'receiver'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.receiver', unroutedSlot);
+	return 512;
 };
 const type_rest$342 = (input: PathInput<TypeScriptMap, 'type.rest', 'rest'>): ReturnType<typeof b.restType> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
@@ -130182,6 +130287,9 @@ const attribute_member = (input: PathInput<TypeScriptMap, 'attribute.member'>) =
 };
 const attribute_parenthesized = (input: PathInput<TypeScriptMap, 'attribute.parenthesized'>) => {
 	return attribute_parenthesized$303(input);
+};
+const clause_case_label_default = (input: PathInput<TypeScriptMap, 'clause.case.label.default'>) => {
+	return clause_case_label_default$407(input);
 };
 const clause_case_switch = (input: PathInput<TypeScriptMap, 'clause.case.switch'>) => {
 	if (input.labels === 'default') return clause_case_switch$230(input);
@@ -130515,6 +130623,9 @@ const expression_call_construct = (input: PathInput<TypeScriptMap, 'expression.c
 const expression_call_construct_bare = (input: PathInput<TypeScriptMap, 'expression.call.construct.bare'>) => {
 	return expression_call_construct_bare$256(input);
 };
+const expression_call_import = (input: PathInput<TypeScriptMap, 'expression.call.import'>) => {
+	return expression_call_import$196(input);
+};
 const expression_call_template = (input: PathInput<TypeScriptMap, 'expression.call.template'>) => {
 	return expression_call_template$425(input);
 };
@@ -130600,6 +130711,12 @@ const expression_yield = (input: PathInput<TypeScriptMap, 'expression.yield'>) =
 const identifier = (input: PathInput<TypeScriptMap, 'identifier'>) => {
 	return identifier$1(input);
 };
+const identifier_receiver = (input: PathInput<TypeScriptMap, 'identifier.receiver'>) => {
+	return identifier_receiver$278(input);
+};
+const identifier_super = (input: PathInput<TypeScriptMap, 'identifier.super'>) => {
+	return identifier_super$279(input);
+};
 const literal_boolean_false = (input: PathInput<TypeScriptMap, 'literal.boolean.false'>) => {
 	return literal_boolean_false$281(input);
 };
@@ -130679,6 +130796,15 @@ const literal_string_interpolated = (input: PathInput<TypeScriptMap, 'literal.st
 const literal_string_text = (input: PathInput<TypeScriptMap, 'literal.string.text'>) => {
 	return literal_string_text$175(input);
 };
+const modifier_visibility_private = (input: PathInput<TypeScriptMap, 'modifier.visibility.private'>) => {
+	return modifier_visibility_private$34(input);
+};
+const modifier_visibility_protected = (input: PathInput<TypeScriptMap, 'modifier.visibility.protected'>) => {
+	return modifier_visibility_protected$35(input);
+};
+const modifier_visibility_public = (input: PathInput<TypeScriptMap, 'modifier.visibility.public'>) => {
+	return modifier_visibility_public$33(input);
+};
 const pattern_assignment = (input: PathInput<TypeScriptMap, 'pattern.assignment'>) => {
 	return pattern_assignment$239(input);
 };
@@ -130706,6 +130832,9 @@ const statement_continue = (input: PathInput<TypeScriptMap, 'statement.continue'
 };
 const statement_debugger = (input: PathInput<TypeScriptMap, 'statement.debugger'>) => {
 	return statement_debugger$223(input);
+};
+const statement_empty = (input: PathInput<TypeScriptMap, 'statement.empty'>) => {
+	return statement_empty$226(input);
 };
 const statement_if = (input: PathInput<TypeScriptMap, 'statement.if'>) => {
 	return statement_if$212(input);
@@ -130757,6 +130886,9 @@ const type_array = (input: PathInput<TypeScriptMap, 'type.array'>) => {
 const type_conditional = (input: PathInput<TypeScriptMap, 'type.conditional'>) => {
 	return type_conditional$349(input);
 };
+const type_existential = (input: PathInput<TypeScriptMap, 'type.existential'>) => {
+	return type_existential$363(input);
+};
 const type_generic = (input: PathInput<TypeScriptMap, 'type.generic'>) => {
 	return type_generic$350(input);
 };
@@ -130793,11 +130925,38 @@ const type_predicate = (input: PathInput<TypeScriptMap, 'type.predicate'>) => {
 const type_predicate_asserts = (input: PathInput<TypeScriptMap, 'type.predicate.asserts'>) => {
 	return type_predicate_asserts$336(input);
 };
+const type_primitive_boolean = (input: PathInput<TypeScriptMap, 'type.primitive.boolean'>) => {
+	return type_primitive_boolean$41(input);
+};
+const type_primitive_floating_float64 = (input: PathInput<TypeScriptMap, 'type.primitive.floating.float64'>) => {
+	return type_primitive_floating_float64$40(input);
+};
+const type_primitive_never = (input: PathInput<TypeScriptMap, 'type.primitive.never'>) => {
+	return type_primitive_never$126(input);
+};
+const type_primitive_object = (input: PathInput<TypeScriptMap, 'type.primitive.object'>) => {
+	return type_primitive_object$45(input);
+};
+const type_primitive_string = (input: PathInput<TypeScriptMap, 'type.primitive.string'>) => {
+	return type_primitive_string$42(input);
+};
+const type_primitive_unchecked = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked'>) => {
+	return type_primitive_unchecked$39(input);
+};
+const type_primitive_unknown = (input: PathInput<TypeScriptMap, 'type.primitive.unknown'>) => {
+	return type_primitive_unknown$125(input);
+};
+const type_primitive_void = (input: PathInput<TypeScriptMap, 'type.primitive.void'>) => {
+	return type_primitive_void$78(input);
+};
 const type_query = (input: PathInput<TypeScriptMap, 'type.query'>) => {
 	return type_query$357(input);
 };
 const type_readonly = (input: PathInput<TypeScriptMap, 'type.readonly'>) => {
 	return type_readonly$379(input);
+};
+const type_receiver = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
+	return type_receiver$512(input);
 };
 const type_rest = (input: PathInput<TypeScriptMap, 'type.rest'>) => {
 	return type_rest$342(input);
@@ -130814,7 +130973,7 @@ const type_union = (input: PathInput<TypeScriptMap, 'type.union'>) => {
 export const portableBuild = {
 	attribute: { call: attribute_call, member: attribute_member, parenthesized: attribute_parenthesized },
 	clause: {
-		case: { switch: clause_case_switch },
+		case: { label: { default: clause_case_label_default }, switch: clause_case_switch },
 		default: clause_default,
 		export: Object.assign(clause_export, { namespace: clause_export_namespace, specifier: clause_export_specifier }),
 		extends: Object.assign(clause_extends, { type: clause_extends_type }),
@@ -130917,6 +131076,7 @@ export const portableBuild = {
 		},
 		call: Object.assign(expression_call, {
 			construct: Object.assign(expression_call_construct, { bare: expression_call_construct_bare }),
+			import: expression_call_import,
 			template: expression_call_template
 		}),
 		cast: {
@@ -130943,7 +131103,7 @@ export const portableBuild = {
 		update: { decrement: expression_update_decrement, increment: expression_update_increment },
 		yield: expression_yield
 	},
-	identifier: identifier,
+	identifier: Object.assign(identifier, { receiver: identifier_receiver, super: identifier_super }),
 	literal: {
 		boolean: { false: literal_boolean_false, true: literal_boolean_true },
 		null: Object.assign(literal_null, { undefined: literal_null_undefined }),
@@ -130971,6 +131131,13 @@ export const portableBuild = {
 			text: literal_string_text
 		})
 	},
+	modifier: {
+		visibility: {
+			private: modifier_visibility_private,
+			protected: modifier_visibility_protected,
+			public: modifier_visibility_public
+		}
+	},
 	pattern: {
 		assignment: pattern_assignment,
 		list: pattern_list,
@@ -130982,6 +131149,7 @@ export const portableBuild = {
 		break: statement_break,
 		continue: statement_continue,
 		debugger: statement_debugger,
+		empty: statement_empty,
 		if: statement_if,
 		import: { alias: statement_import_alias },
 		labeled: statement_labeled,
@@ -131000,6 +131168,7 @@ export const portableBuild = {
 	type: {
 		array: type_array,
 		conditional: type_conditional,
+		existential: type_existential,
 		generic: type_generic,
 		index_query: type_index_query,
 		infer: type_infer,
@@ -131011,8 +131180,19 @@ export const portableBuild = {
 		optional: type_optional,
 		parenthesized: type_parenthesized,
 		predicate: Object.assign(type_predicate, { asserts: type_predicate_asserts }),
+		primitive: {
+			boolean: type_primitive_boolean,
+			floating: { float64: type_primitive_floating_float64 },
+			never: type_primitive_never,
+			object: type_primitive_object,
+			string: type_primitive_string,
+			unchecked: type_primitive_unchecked,
+			unknown: type_primitive_unknown,
+			void: type_primitive_void
+		},
 		query: type_query,
 		readonly: type_readonly,
+		receiver: type_receiver,
 		rest: type_rest,
 		template: type_template,
 		tuple: type_tuple,

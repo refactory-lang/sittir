@@ -2171,6 +2171,11 @@ const literal_string_text$75 = (
 	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
 	return b.interpretedStringLiteralContent(typeof input === 'string' ? input : input.$value);
 };
+const pattern_wildcard$6 = (input: PathInput<GoMap, 'pattern.wildcard'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('pattern.wildcard', unroutedSlot);
+	return 6;
+};
 const statement_break$188 = (input: PathInput<GoMap, 'statement.break'>): ReturnType<typeof b.breakStatement> => {
 	const unroutedSlot = unroutedIn(input, ['label']);
 	if (unroutedSlot !== undefined) return unrouted('statement.break', unroutedSlot);
@@ -2182,6 +2187,11 @@ const statement_continue$189 = (
 	const unroutedSlot = unroutedIn(input, ['label']);
 	if (unroutedSlot !== undefined) return unrouted('statement.continue', unroutedSlot);
 	return b.continueStatement(input.label === undefined ? undefined : statement_continue$189_label(input.label));
+};
+const statement_empty$176 = (input: PathInput<GoMap, 'statement.empty'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('statement.empty', unroutedSlot);
+	return 176;
 };
 const type_array$162 = (input: PathInput<GoMap, 'type.array', 'array'>): ReturnType<typeof b.sliceType> => {
 	const unroutedSlot = unroutedIn(input, ['element']);
@@ -2317,11 +2327,17 @@ const literal_string_escape = (input: PathInput<GoMap, 'literal.string.escape'>)
 const literal_string_raw = (input: PathInput<GoMap, 'literal.string.raw'>) => {
 	return literal_string_raw$226(input);
 };
+const pattern_wildcard = (input: PathInput<GoMap, 'pattern.wildcard'>) => {
+	return pattern_wildcard$6(input);
+};
 const statement_break = (input: PathInput<GoMap, 'statement.break'>) => {
 	return statement_break$188(input);
 };
 const statement_continue = (input: PathInput<GoMap, 'statement.continue'>) => {
 	return statement_continue$189(input);
+};
+const statement_empty = (input: PathInput<GoMap, 'statement.empty'>) => {
+	return statement_empty$176(input);
 };
 const type_generic = (input: PathInput<GoMap, 'type.generic'>) => {
 	return type_generic$157(input);
@@ -2351,6 +2367,7 @@ export const portableBuild = {
 		},
 		string: Object.assign(literal_string, { escape: literal_string_escape, raw: literal_string_raw })
 	},
-	statement: { break: statement_break, continue: statement_continue },
+	pattern: { wildcard: pattern_wildcard },
+	statement: { break: statement_break, continue: statement_continue, empty: statement_empty },
 	type: { generic: type_generic, parenthesized: type_parenthesized }
 };

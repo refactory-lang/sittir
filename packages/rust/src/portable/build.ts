@@ -346,7 +346,10 @@ const clause_import_alias$228_name = (value: clause_import_alias$228_name$Item) 
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.import.alias.name', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -443,7 +446,10 @@ const clause_import_list$227_useClauses$item = (value: clause_import_list$227_us
 		case 'clause.import.wildcard':
 			return unbuilt('clause.import.list.useClauses', value);
 		case 'identifier':
-			return unbuilt('clause.import.list.useClauses', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -508,7 +514,10 @@ const clause_import_list_scoped$226_path = (value: clause_import_list_scoped$226
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.import.list.scoped.path', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -10822,7 +10831,9 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$409(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_repetition.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -11362,7 +11373,9 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$406(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_repetition.pattern.tokenPatterns', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -11846,7 +11859,9 @@ const element_macro_token_tree$409_tokens = (value: element_macro_token_tree$409
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$409(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -12330,7 +12345,9 @@ const element_macro_token_tree$410_tokens = (value: element_macro_token_tree$410
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$409(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -12814,7 +12831,9 @@ const element_macro_token_tree$411_tokens = (value: element_macro_token_tree$411
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$409(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -13298,7 +13317,9 @@ const element_macro_token_tree_brace$411_tokens = (value: element_macro_token_tr
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$409(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.brace.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -13782,7 +13803,9 @@ const element_macro_token_tree_bracket$410_tokens = (value: element_macro_token_
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$409(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.bracket.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -14260,7 +14283,9 @@ const element_macro_token_tree_delimited$412_tokens = (value: element_macro_toke
 		case 'element.macro.token_tree.delimited.paren':
 			return element_macro_token_tree_delimited_paren$412(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -14733,7 +14758,9 @@ const element_macro_token_tree_delimited$413_tokens = (value: element_macro_toke
 		case 'element.macro.token_tree.delimited.paren':
 			return element_macro_token_tree_delimited_paren$412(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -15206,7 +15233,9 @@ const element_macro_token_tree_delimited$414_tokens = (value: element_macro_toke
 		case 'element.macro.token_tree.delimited.paren':
 			return element_macro_token_tree_delimited_paren$412(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -15681,7 +15710,9 @@ const element_macro_token_tree_delimited_brace$414_tokens = (
 		case 'element.macro.token_tree.delimited.paren':
 			return element_macro_token_tree_delimited_paren$412(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.delimited.brace.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -16156,7 +16187,9 @@ const element_macro_token_tree_delimited_bracket$413_tokens = (
 		case 'element.macro.token_tree.delimited.paren':
 			return element_macro_token_tree_delimited_paren$412(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.delimited.bracket.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -16631,7 +16664,9 @@ const element_macro_token_tree_delimited_paren$412_tokens = (
 		case 'element.macro.token_tree.delimited.paren':
 			return element_macro_token_tree_delimited_paren$412(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.delimited.paren.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -17110,7 +17145,9 @@ const element_macro_token_tree_paren$409_tokens = (value: element_macro_token_tr
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$409(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.paren.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -17600,7 +17637,9 @@ const element_macro_token_tree_pattern$406_tokens = (value: element_macro_token_
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$406(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -18090,7 +18129,9 @@ const element_macro_token_tree_pattern$407_tokens = (value: element_macro_token_
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$406(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -18580,7 +18621,9 @@ const element_macro_token_tree_pattern$408_tokens = (value: element_macro_token_
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$406(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -19072,7 +19115,9 @@ const element_macro_token_tree_pattern_brace$408_tokens = (
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$406(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.pattern.brace.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -19564,7 +19609,9 @@ const element_macro_token_tree_pattern_bracket$407_tokens = (
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$406(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.pattern.bracket.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -20056,7 +20103,9 @@ const element_macro_token_tree_pattern_paren$406_tokens = (
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$406(value);
 		case 'identifier':
-			return unbuilt('element.macro.token_tree.pattern.paren.tokens', value);
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -80717,7 +80766,8 @@ const identifier_qualified$263_name = (value: identifier_qualified$263_name$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
+			if (value.$value === 'super') return identifier$129(value);
+			return identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -80767,7 +80817,10 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263_qual
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.qualifier', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -80858,7 +80911,10 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$264_qual
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.qualifier', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -80949,7 +81005,10 @@ const identifier_qualified$265_qualifier = (value: identifier_qualified$265_qual
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.qualifier', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -83317,7 +83376,10 @@ const pattern_range$422_start = (value: pattern_range$422_start$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.range.start', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -83501,7 +83563,10 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$420_end$
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.range.exclusive.end', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -83685,7 +83750,10 @@ const pattern_range_exclusive$421_end = (value: pattern_range_exclusive$421_end$
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.range.exclusive.end', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -83869,7 +83937,10 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$421_st
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.range.exclusive.start', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -84053,7 +84124,10 @@ const pattern_range_exclusive$422_start = (value: pattern_range_exclusive$422_st
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.range.exclusive.start', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -84237,7 +84311,10 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$420_end$
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.range.inclusive.end', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -84421,7 +84498,10 @@ const pattern_range_inclusive$421_end = (value: pattern_range_inclusive$421_end$
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.range.inclusive.end', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -84605,7 +84685,10 @@ const pattern_range_inclusive$421_start = (value: pattern_range_inclusive$421_st
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.range.inclusive.start', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -84789,7 +84872,10 @@ const pattern_range_inclusive_legacy$421_end = (value: pattern_range_inclusive_l
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.range.inclusive.legacy.end', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -84973,7 +85059,10 @@ const pattern_range_inclusive_legacy$421_start = (value: pattern_range_inclusive
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.range.inclusive.legacy.start', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -100118,7 +100207,10 @@ const statement_import$224_argument = (value: statement_import$224_argument$Item
 		case 'clause.import.wildcard':
 			return unbuilt('statement.import.argument', value);
 		case 'identifier':
-			return unbuilt('statement.import.argument', value);
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$482(value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -111949,6 +112041,11 @@ const expression_unary_not$267 = (
 	if (unroutedSlot !== undefined) return unrouted('expression.unary.not', unroutedSlot);
 	return b.unaryExpression({ argument: expression_unary_not$267_argument(input.argument), operator: 30 });
 };
+const expression_unit$281 = (input: PathInput<RustMap, 'expression.unit', 'unit'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('expression.unit', unroutedSlot);
+	return 281;
+};
 const expression_yield$275 = (
 	input: PathInput<RustMap, 'expression.yield', 'yield'>
 ): ReturnType<typeof b.yieldExpression> => {
@@ -111962,6 +112059,21 @@ const identifier$1 = (input: PathInput<RustMap, 'identifier'>): ReturnType<typeo
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
+};
+const identifier$129 = (input: PathInput<RustMap, 'identifier'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
+	return 129;
+};
+const identifier$130 = (input: PathInput<RustMap, 'identifier'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
+	return 130;
+};
+const identifier$482 = (input: PathInput<RustMap, 'identifier'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
+	return 482;
 };
 const identifier_label$303 = (input: PathInput<RustMap, 'identifier.label'>): ReturnType<typeof b.label> => {
 	const unroutedSlot = unroutedIn(input, ['name']);
@@ -112012,6 +112124,11 @@ const identifier_qualified$265 = (
 		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$265_qualifier(input.qualifier),
 		name: identifier_qualified$265_name(input.name)
 	});
+};
+const identifier_receiver$128 = (input: PathInput<RustMap, 'identifier.receiver', 'receiver'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('identifier.receiver', unroutedSlot);
+	return 128;
 };
 const literal_boolean$118 = (input: PathInput<RustMap, 'literal.boolean'>) => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -112466,6 +112583,11 @@ const pattern_struct_field$416 = (
 		byReference: (input.$flags ?? []).includes('byReference')
 	});
 };
+const pattern_struct_rest$321 = (input: PathInput<RustMap, 'pattern.struct.rest', 'rest'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('pattern.struct.rest', unroutedSlot);
+	return 321;
+};
 const pattern_tuple$316 = (input: PathInput<RustMap, 'pattern.tuple', 'tuple'>): ReturnType<typeof b.tuplePattern> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.tuple', unroutedSlot);
@@ -112479,6 +112601,11 @@ const pattern_tuple$316 = (input: PathInput<RustMap, 'pattern.tuple', 'tuple'>):
 					...elements$rest.map(pattern_tuple$316_elements$item)
 				)
 	);
+};
+const pattern_wildcard$435 = (input: PathInput<RustMap, 'pattern.wildcard', 'wildcard'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('pattern.wildcard', unroutedSlot);
+	return 435;
 };
 const statement_block$313 = (input: PathInput<RustMap, 'statement.block', 'block'>): ReturnType<typeof b.block> => {
 	const unroutedSlot = unroutedIn(input, ['label', 'statements', 'trailingExpression']);
@@ -112585,6 +112712,11 @@ const statement_continue$305 = (
 	const unroutedSlot = unroutedIn(input, ['label']);
 	if (unroutedSlot !== undefined) return unrouted('statement.continue', unroutedSlot);
 	return b.continueExpression(input.label === undefined ? undefined : statement_continue$305_label(input.label));
+};
+const statement_empty$178 = (input: PathInput<RustMap, 'statement.empty', 'empty'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('statement.empty', unroutedSlot);
+	return 178;
 };
 const statement_if$287 = (input: PathInput<RustMap, 'statement.if', 'if'>): ReturnType<typeof b.ifExpression> => {
 	const unroutedSlot = unroutedIn(input, ['alternative', 'condition', 'statements', 'trailingExpression']);
@@ -112761,6 +112893,44 @@ const type_pointer$390 = (
 	if (unroutedSlot !== undefined) return unrouted('type.pointer', unroutedSlot);
 	return b.pointerTypeMut(type_pointer$390_type(input.type));
 };
+const type_primitive_boolean$73 = (input: PathInput<RustMap, 'type.primitive.boolean', 'boolean'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.boolean', unroutedSlot);
+	return 73;
+};
+const type_primitive_character$75 = (
+	input: PathInput<RustMap, 'type.primitive.character', 'character' | 'primitive.character'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.character', unroutedSlot);
+	return 75;
+};
+const type_primitive_floating_float32$71 = (
+	input: PathInput<RustMap, 'type.primitive.floating.float32', 'float32'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float32', unroutedSlot);
+	return 71;
+};
+const type_primitive_floating_float64$72 = (
+	input: PathInput<RustMap, 'type.primitive.floating.float64', 'float64'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float64', unroutedSlot);
+	return 72;
+};
+const type_primitive_never$254 = (input: PathInput<RustMap, 'type.primitive.never', 'never'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.never', unroutedSlot);
+	return 254;
+};
+const type_primitive_string$74 = (
+	input: PathInput<RustMap, 'type.primitive.string', 'primitive.string' | 'string'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.string', unroutedSlot);
+	return 74;
+};
 const type_qualified$238 = (input: PathInput<RustMap, 'type.qualified'>): ReturnType<typeof b.qualifiedType> => {
 	const unroutedSlot = unroutedIn(input, ['alias', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('type.qualified', unroutedSlot);
@@ -112781,6 +112951,11 @@ const type_tuple$243 = (input: PathInput<RustMap, 'type.tuple', 'tuple'>): Retur
 	const unroutedSlot = unroutedIn(input, ['types']);
 	if (unroutedSlot !== undefined) return unrouted('type.tuple', unroutedSlot);
 	return b.tupleType(b.types(...nonEmpty('type.tuple.types', (input.types ?? []).map(type_tuple$243_types$item))));
+};
+const type_unit$244 = (input: PathInput<RustMap, 'type.unit', 'unit'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.unit', unroutedSlot);
+	return 244;
 };
 const clause_bounds_removed = (input: PathInput<RustMap, 'clause.bounds.removed'>) => {
 	return clause_bounds_removed$218(input);
@@ -113800,6 +113975,9 @@ const expression_unary_negation = (input: PathInput<RustMap, 'expression.unary.n
 const expression_unary_not = (input: PathInput<RustMap, 'expression.unary.not'>) => {
 	return expression_unary_not$267(input);
 };
+const expression_unit = (input: PathInput<RustMap, 'expression.unit'>) => {
+	return expression_unit$281(input);
+};
 const expression_yield = (input: PathInput<RustMap, 'expression.yield'>) => {
 	return expression_yield$275(input);
 };
@@ -113815,6 +113993,9 @@ const identifier_lifetime = (input: PathInput<RustMap, 'identifier.lifetime'>) =
 const identifier_metavariable = (input: PathInput<RustMap, 'identifier.metavariable'>) => {
 	if (input.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
 	return identifier_metavariable$131(input);
+};
+const identifier_receiver = (input: PathInput<RustMap, 'identifier.receiver'>) => {
+	return identifier_receiver$128(input);
 };
 const literal_boolean = (input: PathInput<RustMap, 'literal.boolean'>) => {
 	if (literalValueIs(input.$value, true)) return literal_boolean$118(input);
@@ -113935,8 +114116,14 @@ const pattern_struct_field = (input: PathInput<RustMap, 'pattern.struct.field'>)
 	if (input.name !== undefined && input.pattern === undefined) return pattern_struct_field$415(input);
 	return pattern_struct_field$416(input);
 };
+const pattern_struct_rest = (input: PathInput<RustMap, 'pattern.struct.rest'>) => {
+	return pattern_struct_rest$321(input);
+};
 const pattern_tuple = (input: PathInput<RustMap, 'pattern.tuple'>) => {
 	return pattern_tuple$316(input);
+};
+const pattern_wildcard = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
+	return pattern_wildcard$435(input);
 };
 const statement_block = (input: PathInput<RustMap, 'statement.block'>) => {
 	return statement_block$313(input);
@@ -113961,6 +114148,9 @@ const statement_break = (input: PathInput<RustMap, 'statement.break'>) => {
 };
 const statement_continue = (input: PathInput<RustMap, 'statement.continue'>) => {
 	return statement_continue$305(input);
+};
+const statement_empty = (input: PathInput<RustMap, 'statement.empty'>) => {
+	return statement_empty$178(input);
 };
 const statement_if = (input: PathInput<RustMap, 'statement.if'>) => {
 	return statement_if$287(input);
@@ -114005,6 +114195,24 @@ const type_pointer = (input: PathInput<RustMap, 'type.pointer'>) => {
 	if ((input.$flags ?? []).includes('writable') && input.type !== undefined) return type_pointer$390(input);
 	return type_pointer$389(input);
 };
+const type_primitive_boolean = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
+	return type_primitive_boolean$73(input);
+};
+const type_primitive_character = (input: PathInput<RustMap, 'type.primitive.character'>) => {
+	return type_primitive_character$75(input);
+};
+const type_primitive_floating_float32 = (input: PathInput<RustMap, 'type.primitive.floating.float32'>) => {
+	return type_primitive_floating_float32$71(input);
+};
+const type_primitive_floating_float64 = (input: PathInput<RustMap, 'type.primitive.floating.float64'>) => {
+	return type_primitive_floating_float64$72(input);
+};
+const type_primitive_never = (input: PathInput<RustMap, 'type.primitive.never'>) => {
+	return type_primitive_never$254(input);
+};
+const type_primitive_string = (input: PathInput<RustMap, 'type.primitive.string'>) => {
+	return type_primitive_string$74(input);
+};
 const type_qualified = (input: PathInput<RustMap, 'type.qualified'>) => {
 	return type_qualified$238(input);
 };
@@ -114013,6 +114221,9 @@ const type_reference = (input: PathInput<RustMap, 'type.reference'>) => {
 };
 const type_tuple = (input: PathInput<RustMap, 'type.tuple'>) => {
 	return type_tuple$243(input);
+};
+const type_unit = (input: PathInput<RustMap, 'type.unit'>) => {
+	return type_unit$244(input);
 };
 export const portableBuild = {
 	clause: {
@@ -114127,12 +114338,14 @@ export const portableBuild = {
 		reference: expression_reference,
 		subscript: expression_subscript,
 		unary: { deref: expression_unary_deref, negation: expression_unary_negation, not: expression_unary_not },
+		unit: expression_unit,
 		yield: expression_yield
 	},
 	identifier: Object.assign(identifier, {
 		label: identifier_label,
 		lifetime: identifier_lifetime,
-		metavariable: identifier_metavariable
+		metavariable: identifier_metavariable,
+		receiver: identifier_receiver
 	}),
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
@@ -114165,8 +114378,9 @@ export const portableBuild = {
 			inclusive: Object.assign(pattern_range_inclusive, { legacy: pattern_range_inclusive_legacy })
 		}),
 		reference: Object.assign(pattern_reference, { value: pattern_reference_value }),
-		struct: { field: pattern_struct_field },
-		tuple: pattern_tuple
+		struct: { field: pattern_struct_field, rest: pattern_struct_rest },
+		tuple: pattern_tuple,
+		wildcard: pattern_wildcard
 	},
 	statement: {
 		block: Object.assign(statement_block, {
@@ -114178,6 +114392,7 @@ export const portableBuild = {
 		}),
 		break: statement_break,
 		continue: statement_continue,
+		empty: statement_empty,
 		if: statement_if,
 		import: Object.assign(statement_import, { package: statement_import_package }),
 		loop: Object.assign(statement_loop, { for_each: statement_loop_for_each, while: statement_loop_while }),
@@ -114190,8 +114405,16 @@ export const portableBuild = {
 		dynamic: type_dynamic,
 		generic: Object.assign(type_generic, { turbofish: type_generic_turbofish }),
 		pointer: type_pointer,
+		primitive: {
+			boolean: type_primitive_boolean,
+			character: type_primitive_character,
+			floating: { float32: type_primitive_floating_float32, float64: type_primitive_floating_float64 },
+			never: type_primitive_never,
+			string: type_primitive_string
+		},
 		qualified: type_qualified,
 		reference: type_reference,
-		tuple: type_tuple
+		tuple: type_tuple,
+		unit: type_unit
 	}
 };

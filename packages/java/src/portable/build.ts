@@ -27261,6 +27261,16 @@ const identifier$1 = (input: PathInput<JavaMap, 'identifier'>): ReturnType<typeo
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
+const identifier_receiver$115 = (input: PathInput<JavaMap, 'identifier.receiver', 'receiver'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('identifier.receiver', unroutedSlot);
+	return 115;
+};
+const identifier_super$116 = (input: PathInput<JavaMap, 'identifier.super', 'super'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('identifier.super', unroutedSlot);
+	return 116;
+};
 const literal_boolean_false$6 = (input: PathInput<JavaMap, 'literal.boolean.false', 'false'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.false', unroutedSlot);
@@ -27403,6 +27413,11 @@ const literal_string_text$168 = (
 	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
 	return b.multilineStringFragment(typeof input === 'string' ? input : input.$value);
 };
+const pattern_wildcard$67 = (input: PathInput<JavaMap, 'pattern.wildcard', 'wildcard'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('pattern.wildcard', unroutedSlot);
+	return 67;
+};
 const statement_block$211 = (input: PathInput<JavaMap, 'statement.block', 'block'>): ReturnType<typeof b.block> => {
 	const unroutedSlot = unroutedIn(input, ['statements']);
 	if (unroutedSlot !== undefined) return unrouted('statement.block', unroutedSlot);
@@ -27461,6 +27476,57 @@ const statement_try$333 = (
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('statement.try', unroutedSlot);
 	return b.tryStatementFinally({});
+};
+const type_primitive_boolean$109 = (input: PathInput<JavaMap, 'type.primitive.boolean', 'boolean'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.boolean', unroutedSlot);
+	return 109;
+};
+const type_primitive_character$106 = (
+	input: PathInput<JavaMap, 'type.primitive.character', 'character' | 'primitive.character'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.character', unroutedSlot);
+	return 106;
+};
+const type_primitive_floating_float32$107 = (
+	input: PathInput<JavaMap, 'type.primitive.floating.float32', 'float32'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float32', unroutedSlot);
+	return 107;
+};
+const type_primitive_floating_float64$108 = (
+	input: PathInput<JavaMap, 'type.primitive.floating.float64', 'float64'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float64', unroutedSlot);
+	return 108;
+};
+const type_primitive_integral_int16$103 = (input: PathInput<JavaMap, 'type.primitive.integral.int16', 'int16'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int16', unroutedSlot);
+	return 103;
+};
+const type_primitive_integral_int32$104 = (input: PathInput<JavaMap, 'type.primitive.integral.int32', 'int32'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int32', unroutedSlot);
+	return 104;
+};
+const type_primitive_integral_int64$105 = (input: PathInput<JavaMap, 'type.primitive.integral.int64', 'int64'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int64', unroutedSlot);
+	return 105;
+};
+const type_primitive_integral_int8$102 = (input: PathInput<JavaMap, 'type.primitive.integral.int8', 'int8'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int8', unroutedSlot);
+	return 102;
+};
+const type_primitive_void$110 = (input: PathInput<JavaMap, 'type.primitive.void', 'void'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.void', unroutedSlot);
+	return 110;
 };
 const clause_import_wildcard = (input: PathInput<JavaMap, 'clause.import.wildcard'>) => {
 	return clause_import_wildcard$253(input);
@@ -27612,6 +27678,12 @@ const expression_parenthesized = (input: PathInput<JavaMap, 'expression.parenthe
 const identifier = (input: PathInput<JavaMap, 'identifier'>) => {
 	return identifier$1(input);
 };
+const identifier_receiver = (input: PathInput<JavaMap, 'identifier.receiver'>) => {
+	return identifier_receiver$115(input);
+};
+const identifier_super = (input: PathInput<JavaMap, 'identifier.super'>) => {
+	return identifier_super$116(input);
+};
 const literal_boolean_false = (input: PathInput<JavaMap, 'literal.boolean.false'>) => {
 	return literal_boolean_false$6(input);
 };
@@ -27664,6 +27736,9 @@ const literal_string_escape = (input: PathInput<JavaMap, 'literal.string.escape'
 const literal_string_multiline = (input: PathInput<JavaMap, 'literal.string.multiline'>) => {
 	return literal_string_multiline$331(input);
 };
+const pattern_wildcard = (input: PathInput<JavaMap, 'pattern.wildcard'>) => {
+	return pattern_wildcard$67(input);
+};
 const statement_block = (input: PathInput<JavaMap, 'statement.block'>) => {
 	return statement_block$211(input);
 };
@@ -27684,6 +27759,33 @@ const statement_throw = (input: PathInput<JavaMap, 'statement.throw'>) => {
 };
 const statement_try = (input: PathInput<JavaMap, 'statement.try'>) => {
 	return statement_try$333(input);
+};
+const type_primitive_boolean = (input: PathInput<JavaMap, 'type.primitive.boolean'>) => {
+	return type_primitive_boolean$109(input);
+};
+const type_primitive_character = (input: PathInput<JavaMap, 'type.primitive.character'>) => {
+	return type_primitive_character$106(input);
+};
+const type_primitive_floating_float32 = (input: PathInput<JavaMap, 'type.primitive.floating.float32'>) => {
+	return type_primitive_floating_float32$107(input);
+};
+const type_primitive_floating_float64 = (input: PathInput<JavaMap, 'type.primitive.floating.float64'>) => {
+	return type_primitive_floating_float64$108(input);
+};
+const type_primitive_integral_int16 = (input: PathInput<JavaMap, 'type.primitive.integral.int16'>) => {
+	return type_primitive_integral_int16$103(input);
+};
+const type_primitive_integral_int32 = (input: PathInput<JavaMap, 'type.primitive.integral.int32'>) => {
+	return type_primitive_integral_int32$104(input);
+};
+const type_primitive_integral_int64 = (input: PathInput<JavaMap, 'type.primitive.integral.int64'>) => {
+	return type_primitive_integral_int64$105(input);
+};
+const type_primitive_integral_int8 = (input: PathInput<JavaMap, 'type.primitive.integral.int8'>) => {
+	return type_primitive_integral_int8$102(input);
+};
+const type_primitive_void = (input: PathInput<JavaMap, 'type.primitive.void'>) => {
+	return type_primitive_void$110(input);
 };
 export const portableBuild = {
 	clause: { import: { wildcard: clause_import_wildcard } },
@@ -27735,7 +27837,7 @@ export const portableBuild = {
 		member_reference: expression_member_reference,
 		parenthesized: expression_parenthesized
 	},
-	identifier: identifier,
+	identifier: Object.assign(identifier, { receiver: identifier_receiver, super: identifier_super }),
 	literal: {
 		boolean: { false: literal_boolean_false, true: literal_boolean_true },
 		character: literal_character,
@@ -27750,6 +27852,7 @@ export const portableBuild = {
 		},
 		string: Object.assign(literal_string, { escape: literal_string_escape, multiline: literal_string_multiline })
 	},
+	pattern: { wildcard: pattern_wildcard },
 	statement: {
 		block: statement_block,
 		break: statement_break,
@@ -27758,5 +27861,19 @@ export const portableBuild = {
 		return: statement_return,
 		throw: statement_throw,
 		try: statement_try
+	},
+	type: {
+		primitive: {
+			boolean: type_primitive_boolean,
+			character: type_primitive_character,
+			floating: { float32: type_primitive_floating_float32, float64: type_primitive_floating_float64 },
+			integral: {
+				int16: type_primitive_integral_int16,
+				int32: type_primitive_integral_int32,
+				int64: type_primitive_integral_int64,
+				int8: type_primitive_integral_int8
+			},
+			void: type_primitive_void
+		}
 	}
 };

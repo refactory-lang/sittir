@@ -52,7 +52,7 @@ describe('the pinned child emits a portable build module', () => {
 						root: true,
 						arms: [
 							{ kind: 2, builder: 'breakStatement', when: [{ flag: 'loud', set: true }], slots: [], presets: [], flags: {} },
-							{ kind: 3, when: [], slots: [], presets: [], flags: {} }
+							{ kind: 3, seated: 'config', when: [], slots: [], presets: [], flags: {} }
 						]
 					}
 				}
