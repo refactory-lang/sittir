@@ -124,14 +124,12 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	factoryName: string | undefined;
 	irKey: string;
 	readonly annotations: RuleAnnotations | undefined;
-	readonly ruleMetadata = undefined;
 	typeKey: string | undefined = undefined;
 	builderPath: /* the base's type */ | undefined = undefined;
 	builderPathAlternates: /* the base's type */ | undefined = undefined;
 	userFacing = true;
 	factoryInline = false;
 	triviaInterior = false;
-	readonly foldsFixedWord = false;
 	grammarRoot = false;
 	externalRole: /* the base's type */ | undefined = undefined;
 	readonly variantChildKinds: readonly string[] = [];
@@ -210,7 +208,7 @@ export function aliasesByStorage(nodeMap: Pick<NodeMap, 'nodes'>): ReadonlyMap<n
 
 ## What the alias declares
 
-Every member a site reads without knowing whether the node is an alias is declared on `AssembledAlias`, with its initial value. A member the base lets assemble's passes write is writable on the alias too. The pass writes the alias's own fact, as it wrote master's display node:
+A member that is the alias's own fact is declared on `AssembledAlias`, with its initial value: its identity, what derives from its identity, and what assemble's passes write per kind. A member that is a fact of the storage, derived from its rule or its shape, is not redeclared on the alias, even where a site reads it without knowing whether the node is an alias: that site reads it through `storageNodeOf` (12-05). A member the base lets assemble's passes write is writable on the alias too. The pass writes the alias's own fact, as it wrote master's display node:
 - `externalRole` (`assemble.ts` ~407);
 - `factoryInline` (`stampFactoryInline`, ~501);
 - `userFacing` (`markUserFacing`, ~831, ~834);
@@ -225,15 +223,19 @@ Every member a site reads without knowing whether the node is an alias is declar
 | `storageTypeId`, `storageNode` | the storage's kind id, and the storage node from the table |
 | `kind`, `kindEntry`, `seated`, `ownSurface`, `renamedFrom`, `splitFrom`, `variantOf`, `display`, `typeName`, `factoryName`, `hidden`, `irKey`, `annotations` | the alias's identity |
 | `kindId`, `surfaceHidden`, `rawFactoryName`, `configTypeName`, `fromInputTypeName`, `fromFunctionName` | derived from the identity, by the same functions the base uses |
-| `ruleMetadata` | `undefined` |
 | `typeKey`, `builderPath`, `builderPathAlternates` | `undefined`; ir-surface writes them per kind later |
-| `userFacing`, `factoryInline`, `triviaInterior`, `foldsFixedWord`, `grammarRoot` | `true`, `false`, `false`, `false`, `false` |
+| `userFacing`, `factoryInline`, `triviaInterior`, `grammarRoot` | `true`, `false`, `false`, `false` |
 | `externalRole` | `undefined` |
 | `variantChildKinds` | `[]`. Assemble refuses an alias with variant children (`alias-variant-parent`). |
 
 For a member no pass writes, the value holds for all 10 aliases. If one of them needs a different value, that's Stop rule 8.
 
-Every other member of a node class is the storage's shape, and the alias doesn't have it. That includes `unit`: whether a kind is a fixed-text unit is its storage's shape, and `this_type`, `self_module` and `crate_visibility_modifier` read `true` through their keyword storage, as they do on master. The compiler finds each read of one on a node that may be an alias (TS2339), and R5 sends it through `storageNodeOf`. A count by name on master finds about 243 such reads in 58 files (`slots` 228, `argumentOptional` 5, `parameterless` 4, `endTerminals` 2, `diagnosticRule` 2, `leadingTerminals` 1, `transparent` 1), an upper bound; the compiler's list is the work list.
+Every other member of a node class is the storage's shape, and the alias doesn't have it. That includes `unit`: whether a kind is a fixed-text unit is its storage's shape, and `this_type`, `self_module` and `crate_visibility_modifier` read `true` through their keyword storage, as they do on master. It also includes three members the alias once redeclared (12-05):
+- `foldsFixedWord`, which assemble derives from the storage's render rule. `from.ts`'s `bareAcceptClosure` and `types.ts`'s `heldBare` read it through `storageNodeOf`.
+- `ruleMetadata`, its rule's metadata.
+- `delimited`, the storage's delimited verdict. `stampDelimited` skips an alias, as `stampFixedWordFolds` does: the storage's own visit stamps it, and every reader already asks the storage.
+
+The compiler finds each read of one on a node that may be an alias (TS2339), and R5 sends it through `storageNodeOf`. A count by name on master finds about 243 such reads in 58 files (`slots` 228, `argumentOptional` 5, `parameterless` 4, `endTerminals` 2, `diagnosticRule` 2, `leadingTerminals` 1, `transparent` 1), an upper bound; the compiler's list is the work list.
 
 A.6's display-site facts:
 - **Memberships:** kind-keyed on the supertype node and tables.
@@ -427,9 +429,8 @@ describe('an alias over a visible kind is an AssembledAlias', () => {
 		expect(alias.kind).toBe('interface_body');
 		expect(alias.kindId).not.toBe(storage.kindId);
 		expect(alias.typeName).not.toBe(storage.typeName);
-		expect(alias.ruleMetadata).toBeUndefined();
 		expect(alias.annotations).toBe(nodeMap.normalizedRules!['interface_body']!.annotations);
-		expect('slots' in alias).toBe(false);
+		for (const storageFact of ['slots', 'ruleMetadata', 'foldsFixedWord', 'delimited']) expect(storageFact in alias).toBe(false);
 		expect(Object.getPrototypeOf(alias)).toBe(AssembledAlias.prototype);
 	});
 
