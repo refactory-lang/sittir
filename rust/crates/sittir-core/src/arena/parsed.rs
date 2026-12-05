@@ -133,9 +133,9 @@ pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut d
     aligned
 }
 
-/// Whether each leaf and unit cell of the record at `at` in `arena`, and of
-/// each content read from the same node, names a node of `runs` by its
-/// holder's run (`RunNodes::row_index`): a leaf one of the cell's span.
+/// Whether each leaf and unit cell of the record at `at` in `arena` names a
+/// node of `runs` by its holder's run (`RunNodes::row_index`): a leaf one of
+/// the cell's span.
 fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn ArenaRead, at: Address, bits: u32) -> Result<bool, super::ArenaError> {
     let cells = parsed_cells::<N>(arena, at, bits)?;
     let own = runs.index_of(at)?;
@@ -150,7 +150,6 @@ fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn A
                 let index = runs.row_index(at, row.0)?;
                 (!runs.missing(index) || runs.kid(index).display == kind) && (index == own || runs.parent(index).is_some())
             }
-            Cell::Child { at: content, .. } if runs.index_of(content)? == own => cells_name_rows::<N>(runs, arena, content, bits)?,
             _ => true,
         };
         if !named {

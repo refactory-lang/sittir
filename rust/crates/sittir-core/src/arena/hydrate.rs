@@ -432,7 +432,7 @@ impl OpenRun {
         if let Some(found) = self.early.iter().position(|&(index, ..)| index == kid.index) {
             let (_, at, edges) = self.early.swap_remove(found);
             self.passes.extend(edges.map(|edges| (self.entries.len(), edges)));
-            self.entries.push(RunEntry::Record { at, shared: false });
+            self.entries.push(RunEntry::Record { at });
             self.beside.push(beside);
             self.numbered = false;
             return;
@@ -449,23 +449,15 @@ impl OpenRun {
     }
 
     /// Names the record at `at` of the child at `index`, whose walk ended:
-    /// in place of its row when the walk met it last, as a content of the
-    /// record's own node when it is that node, else kept until the walk
-    /// meets it.
+    /// in place of its row when the walk met it last, else kept until the
+    /// walk meets it.
     /// `depth` is the child's depth move and `own` its own kind's share,
-    /// which this run counted already when it met the child or is the same
-    /// node.
+    /// which this run counted already when it met the child.
     fn name(&mut self, index: Option<NodeIndex>, at: Address, depth: i32, own: i32, edges: Option<Edges>) {
         match (index, self.last) {
-            (Some(index), _) if self.index == Some(index) => {
-                self.entries.push(RunEntry::Record { at, shared: true });
-                self.beside.push(Beside { kind: KindId::BLANK, holder: false, aside: true, extra: None, span: Span { start: 0, end: 0 }, fixed_token_or_flag: false, flag: false, kept: true });
-                self.numbered = false;
-                self.depth += depth - own;
-            }
             (Some(index), Some((last, entry))) if last == index && entry + 1 == self.entries.len() => {
                 self.rows.pop_if(|&mut (open, _)| open == entry);
-                self.entries[entry] = RunEntry::Record { at, shared: false };
+                self.entries[entry] = RunEntry::Record { at };
                 self.numbered = false;
                 self.passes.extend(edges.map(|edges| (entry, edges)));
                 self.depth += depth - own;
@@ -1046,7 +1038,6 @@ impl<'a> Hydration<'a> {
                 };
                 let holder = self.open.last_mut();
                 let parent = holder.as_ref().map(|holder| holder.at);
-                let content = holder.as_ref().is_some_and(|holder| run.index.is_some() && holder.index == run.index);
                 let held_by_error = !self.errors.is_empty();
                 if let Some(holder) = holder {
                     holder.name(run.index, draft.at, run.depth, run.own, edges);
@@ -1063,7 +1054,7 @@ impl<'a> Hydration<'a> {
                     }
                 }
                 let entries = run.written_run();
-                let record = SideRecord { parent, content, held_by_error, node: run.facts, source: self.source.map(|source| source.0), depth: run.depth, run: entries, ..side.clone() };
+                let record = SideRecord { parent, held_by_error, node: run.facts, source: self.source.map(|source| source.0), depth: run.depth, run: entries, ..side.clone() };
                 let at = record.write_in(&mut *self.tree);
                 run.entries = record.run;
                 self.spare.push(run);
