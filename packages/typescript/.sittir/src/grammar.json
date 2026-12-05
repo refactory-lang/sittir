@@ -938,37 +938,52 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "FIELD",
-          "name": "kind",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "using"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "using_declaration_arm",
-                "metadata": {
-                  "symbolSource": "group-lift"
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "async",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_kw_await"
+                  },
+                  "metadata": {
+                    "fieldSource": "override"
+                  }
+                },
+                {
+                  "type": "BLANK"
                 }
+              ]
+            },
+            {
+              "type": "FIELD",
+              "name": "disposable",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_disposable"
+              },
+              "metadata": {
+                "fieldSource": "override"
               }
-            ]
-          }
+            }
+          ]
         },
         {
           "type": "SEQ",
           "members": [
             {
               "type": "FIELD",
-              "name": "variable_declarator",
+              "name": "declarators",
               "content": {
                 "type": "SYMBOL",
                 "name": "variable_declarator"
               },
               "metadata": {
-                "fieldSource": "enriched"
+                "fieldSource": "override"
               }
             },
             {
@@ -982,13 +997,13 @@
                   },
                   {
                     "type": "FIELD",
-                    "name": "variable_declarator",
+                    "name": "declarators",
                     "content": {
                       "type": "SYMBOL",
                       "name": "variable_declarator"
                     },
                     "metadata": {
-                      "fieldSource": "enriched"
+                      "fieldSource": "override"
                     }
                   }
                 ]
@@ -997,8 +1012,15 @@
           ]
         },
         {
-          "type": "SYMBOL",
-          "name": "_semicolon"
+          "type": "FIELD",
+          "name": "terminator",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_semicolon"
+          },
+          "metadata": {
+            "fieldSource": "override"
+          }
         }
       ]
     },
@@ -12912,22 +12934,6 @@
         "hoisted": true
       }
     },
-    "using_declaration_arm": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "await"
-        },
-        {
-          "type": "STRING",
-          "value": "using"
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
     "catch_clause_group": {
       "type": "SEQ",
       "members": [
@@ -17098,20 +17104,30 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "FIELD",
-          "name": "kind",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "using"
-              },
-              {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "async",
+              "content": {
                 "type": "SYMBOL",
-                "name": "using_declaration_arm"
+                "name": "_kw_await"
+              },
+              "metadata": {
+                "fieldSource": "override"
               }
-            ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "disposable",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_kw_disposable"
           },
           "metadata": {
             "fieldSource": "override"
@@ -19014,24 +19030,39 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "FIELD",
-          "name": "kind",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "using"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "using_declaration_arm",
-                "metadata": {
-                  "symbolSource": "group-lift"
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "async",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_kw_await"
+                  },
+                  "metadata": {
+                    "fieldSource": "override"
+                  }
+                },
+                {
+                  "type": "BLANK"
                 }
+              ]
+            },
+            {
+              "type": "FIELD",
+              "name": "disposable",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_disposable"
+              },
+              "metadata": {
+                "fieldSource": "override"
               }
-            ]
-          }
+            }
+          ]
         },
         {
           "type": "FIELD",
@@ -19167,6 +19198,10 @@
           "value": "dedent"
         }
       ]
+    },
+    "_kw_disposable": {
+      "type": "STRING",
+      "value": "using"
     },
     "_kw_generator": {
       "type": "STRING",
@@ -19894,10 +19929,6 @@
     [
       "primary_expression",
       "primary_type"
-    ],
-    [
-      "primary_expression",
-      "using_declaration_arm"
     ],
     [
       "primary_type",
@@ -21357,6 +21388,7 @@
     "_kw_accessor_kind_get",
     "_kw_accessor_kind_set",
     "_kw_type",
+    "_kw_disposable",
     "_kw_optional_chain",
     "_kw_generator",
     "_kw_definite"

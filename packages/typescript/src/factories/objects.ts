@@ -1217,52 +1217,34 @@ function buildLexicalDeclaration$with$terminator(this: Received<Held>, ...args: 
 	return buildLexicalDeclaration$with(receiverOf(this, '$with.terminator'), 'terminator', args);
 }
 
-export function buildUsingDeclaration<
-	VariableDeclaratorsSlot extends OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>['variableDeclarators']
->(
-	config: RefusingConfig<
-		| (OmitEach<OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>,
-		{ variableDeclarators: VariableDeclaratorsSlot }
-	>,
+export function buildUsingDeclaration<DeclaratorsSlot extends T.UsingDeclaration.Config['declarators']>(
+	config: RefusingConfig<T.UsingDeclaration.Config, { declarators: DeclaratorsSlot }>,
 	options?: T.UsingDeclaration.Options
 ): T.UsingDeclaration.Bound;
 export function buildUsingDeclaration(
-	config:
-		| (OmitEach<OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>,
+	config: T.UsingDeclaration.Config,
 	options?: T.UsingDeclaration.Options
 ): T.UsingDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.UsingDeclaration, [config]);
-	const _pinned: Partial<OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>> = config;
-	const _kind =
-		_pinned.kind === undefined
-			? (TSKindId.UsingKeyword as const)
-			: kindIdStorage<NonNullable<T.UsingDeclaration['_kind']>>(_pinned.kind);
-	const _variable_declarator = listStorage<NonNullable<T.UsingDeclaration['_variable_declarator']>>(
-		config.variableDeclarators
-	);
-	const _automatic_semicolon = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_automatic_semicolon']>>(
-		options?.automaticSemicolon,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
+	const _async = strictBooleanStorage(config.async);
+	const _declarators = listStorage<NonNullable<T.UsingDeclaration['_declarators']>>(config.declarators);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'using_declaration', {
-			kind: _kind,
-			variableDeclarators: _variable_declarator,
-			automaticSemicolon: _automatic_semicolon
-		});
+		admitChildren(handle, 'using_declaration', { async: _async, declarators: _declarators, terminator: _terminator });
 	const node = {
 		$type: TSKindId.UsingDeclaration as const,
-		_kind,
-		_variable_declarator,
-		_automatic_semicolon,
+		_async,
+		_declarators,
+		_terminator,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		kind: () => _kind,
-		variableDeclarators: () => hydrateStoredSlots(node, '_variable_declarator'),
-		automaticSemicolon: () => _automatic_semicolon,
+		async: () => _async,
+		declarators: () => hydrateStoredSlots(node, '_declarators'),
+		terminator: () => _terminator,
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -1276,8 +1258,9 @@ export function buildUsingDeclaration(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		variableDeclarators: buildUsingDeclaration$with$variableDeclarators,
-		automaticSemicolon: buildUsingDeclaration$with$automaticSemicolon,
+		async: buildUsingDeclaration$with$async,
+		declarators: buildUsingDeclaration$with$declarators,
+		terminator: buildUsingDeclaration$with$terminator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1286,197 +1269,34 @@ export function buildUsingDeclaration(
 
 function buildUsingDeclaration$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>;
+	const config = node[INPUT] as T.UsingDeclaration.Config;
 	const options = node[OPTIONS] as T.UsingDeclaration.Options;
 	switch (setter) {
-		case 'variableDeclarators':
+		case 'async':
+			return applySetter(args, (value?: Admit<NonNullable<T.UsingDeclaration.Config>['async']>) =>
+				rebuilt(node, handle, () => buildUsingDeclaration({ ...config, async: value }, options))
+			);
+		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					buildUsingDeclaration({ ...config, variableDeclarators: restItems('variableDeclarators', values) }, options)
+					buildUsingDeclaration({ ...config, declarators: restItems('declarators', values) }, options)
 				)
 			);
-		case 'automaticSemicolon':
+		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
-				rebuilt(node, handle, () => buildUsingDeclaration(config, { ...options, automaticSemicolon: spelling }))
+				rebuilt(node, handle, () => buildUsingDeclaration(config, { ...options, terminator: spelling }))
 			);
 	}
 	throw new Error(`using_declaration has no $with.${setter}`);
 }
-function buildUsingDeclaration$with$variableDeclarators(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildUsingDeclaration$with(receiverOf(this, '$with.variableDeclarators'), 'variableDeclarators', args);
+function buildUsingDeclaration$with$async(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildUsingDeclaration$with(receiverOf(this, '$with.async'), 'async', args);
 }
-function buildUsingDeclaration$with$automaticSemicolon(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildUsingDeclaration$with(receiverOf(this, '$with.automaticSemicolon'), 'automaticSemicolon', args);
+function buildUsingDeclaration$with$declarators(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildUsingDeclaration$with(receiverOf(this, '$with.declarators'), 'declarators', args);
 }
-
-export function buildUsingDeclarationPlain<
-	VariableDeclaratorsSlot extends T.UsingDeclaration.Plain.Config['variableDeclarators']
->(
-	config: RefusingConfig<T.UsingDeclaration.Plain.Config, { variableDeclarators: VariableDeclaratorsSlot }>,
-	options?: T.UsingDeclaration.Plain.Options
-): T.UsingDeclaration.Plain.Bound;
-export function buildUsingDeclarationPlain(
-	config: T.UsingDeclaration.Plain.Config,
-	options?: T.UsingDeclaration.Plain.Options
-): T.UsingDeclaration.Plain.Bound {
-	currentHandle()?.admit?.(TSKindId.UsingDeclaration, [config], ['variableDeclarators']);
-	const _kind = TSKindId.UsingKeyword as const;
-	const _variable_declarator = listStorage<NonNullable<T.UsingDeclaration['_variable_declarator']>>(
-		config.variableDeclarators
-	);
-	const _automatic_semicolon = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_automatic_semicolon']>>(
-		options?.automaticSemicolon,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'using_declaration', {
-			kind: _kind,
-			variableDeclarators: _variable_declarator,
-			automaticSemicolon: _automatic_semicolon
-		});
-	const node = {
-		$type: TSKindId.UsingDeclaration as const,
-		_kind,
-		_variable_declarator,
-		_automatic_semicolon,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		kind: () => _kind,
-		variableDeclarators: () => hydrateStoredSlots(node, '_variable_declarator'),
-		automaticSemicolon: () => _automatic_semicolon,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && (() => handle.current),
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[OPTIONS]: options,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		variableDeclarators: buildUsingDeclarationPlain$with$variableDeclarators,
-		automaticSemicolon: buildUsingDeclarationPlain$with$automaticSemicolon,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.UsingDeclaration.Plain.Bound;
-}
-
-function buildUsingDeclarationPlain$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.UsingDeclaration.Plain.Config;
-	const options = node[OPTIONS] as T.UsingDeclaration.Plain.Options;
-	switch (setter) {
-		case 'variableDeclarators':
-			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
-				rebuilt(node, handle, () =>
-					buildUsingDeclarationPlain(
-						{ ...config, variableDeclarators: restItems('variableDeclarators', values) },
-						options
-					)
-				)
-			);
-		case 'automaticSemicolon':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
-				rebuilt(node, handle, () => buildUsingDeclarationPlain(config, { ...options, automaticSemicolon: spelling }))
-			);
-	}
-	throw new Error(`using_declaration has no $with.${setter}`);
-}
-function buildUsingDeclarationPlain$with$variableDeclarators(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildUsingDeclarationPlain$with(receiverOf(this, '$with.variableDeclarators'), 'variableDeclarators', args);
-}
-function buildUsingDeclarationPlain$with$automaticSemicolon(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildUsingDeclarationPlain$with(receiverOf(this, '$with.automaticSemicolon'), 'automaticSemicolon', args);
-}
-
-export function buildUsingDeclarationAwait<
-	VariableDeclaratorsSlot extends T.UsingDeclaration.Await.Config['variableDeclarators']
->(
-	config: RefusingConfig<T.UsingDeclaration.Await.Config, { variableDeclarators: VariableDeclaratorsSlot }>,
-	options?: T.UsingDeclaration.Await.Options
-): T.UsingDeclaration.Await.Bound;
-export function buildUsingDeclarationAwait(
-	config: T.UsingDeclaration.Await.Config,
-	options?: T.UsingDeclaration.Await.Options
-): T.UsingDeclaration.Await.Bound {
-	currentHandle()?.admit?.(TSKindId.UsingDeclaration, [config], ['variableDeclarators']);
-	const _kind = TSKindId.UsingDeclarationArm as const;
-	const _variable_declarator = listStorage<NonNullable<T.UsingDeclaration['_variable_declarator']>>(
-		config.variableDeclarators
-	);
-	const _automatic_semicolon = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_automatic_semicolon']>>(
-		options?.automaticSemicolon,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'using_declaration', {
-			kind: _kind,
-			variableDeclarators: _variable_declarator,
-			automaticSemicolon: _automatic_semicolon
-		});
-	const node = {
-		$type: TSKindId.UsingDeclaration as const,
-		_kind,
-		_variable_declarator,
-		_automatic_semicolon,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		kind: () => _kind,
-		variableDeclarators: () => hydrateStoredSlots(node, '_variable_declarator'),
-		automaticSemicolon: () => _automatic_semicolon,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && (() => handle.current),
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[OPTIONS]: options,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		variableDeclarators: buildUsingDeclarationAwait$with$variableDeclarators,
-		automaticSemicolon: buildUsingDeclarationAwait$with$automaticSemicolon,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.UsingDeclaration.Await.Bound;
-}
-
-function buildUsingDeclarationAwait$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.UsingDeclaration.Await.Config;
-	const options = node[OPTIONS] as T.UsingDeclaration.Await.Options;
-	switch (setter) {
-		case 'variableDeclarators':
-			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
-				rebuilt(node, handle, () =>
-					buildUsingDeclarationAwait(
-						{ ...config, variableDeclarators: restItems('variableDeclarators', values) },
-						options
-					)
-				)
-			);
-		case 'automaticSemicolon':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
-				rebuilt(node, handle, () => buildUsingDeclarationAwait(config, { ...options, automaticSemicolon: spelling }))
-			);
-	}
-	throw new Error(`using_declaration has no $with.${setter}`);
-}
-function buildUsingDeclarationAwait$with$variableDeclarators(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildUsingDeclarationAwait$with(receiverOf(this, '$with.variableDeclarators'), 'variableDeclarators', args);
-}
-function buildUsingDeclarationAwait$with$automaticSemicolon(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildUsingDeclarationAwait$with(receiverOf(this, '$with.automaticSemicolon'), 'automaticSemicolon', args);
+function buildUsingDeclaration$with$terminator(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildUsingDeclaration$with(receiverOf(this, '$with.terminator'), 'terminator', args);
 }
 
 export function buildStatementBlock(): T.EmptyStatementBlock;
@@ -15042,8 +14862,6 @@ function buildImportClauseGroup$with$content(this: Received<Held>, ...args: unkn
 	return buildImportClauseGroup$with(receiverOf(this, '$with.content'), 'content', args);
 }
 
-export const buildUsingDeclarationArm: TSKindId.UsingDeclarationArm = TSKindId.UsingDeclarationArm;
-
 export function buildCatchClauseGroup<
 	ParameterSlot extends T.CatchClauseGroup.Config['parameter'],
 	TypeSlot extends T.CatchClauseGroup.Config['type']
@@ -19731,28 +19549,16 @@ function buildForDeclarationLetConstKind$with$terminator(this: Received<Held>, .
 	return buildForDeclarationLetConstKind$with(receiverOf(this, '$with.terminator'), 'terminator', args);
 }
 
-export function buildForDeclarationUsingKind<
-	NameSlot extends OmitEach<ConfigOf<T.ForDeclarationUsingKind>, 'terminator'>['name']
->(
-	config: RefusingConfig<
-		| (OmitEach<OmitEach<ConfigOf<T.ForDeclarationUsingKind>, 'terminator'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.ForDeclarationUsingKind>, 'terminator'>,
-		{ name: NameSlot }
-	>,
+export function buildForDeclarationUsingKind<NameSlot extends T.ForDeclarationUsingKind.Config['name']>(
+	config: RefusingConfig<T.ForDeclarationUsingKind.Config, { name: NameSlot }>,
 	options?: T.ForDeclarationUsingKind.Options
 ): T.ForDeclarationUsingKind.Bound;
 export function buildForDeclarationUsingKind(
-	config:
-		| (OmitEach<OmitEach<ConfigOf<T.ForDeclarationUsingKind>, 'terminator'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.ForDeclarationUsingKind>, 'terminator'>,
+	config: T.ForDeclarationUsingKind.Config,
 	options?: T.ForDeclarationUsingKind.Options
 ): T.ForDeclarationUsingKind.Bound {
 	currentHandle()?.admit?.(TSKindId.ForDeclarationUsingKind, [config]);
-	const _pinned: Partial<OmitEach<ConfigOf<T.ForDeclarationUsingKind>, 'terminator'>> = config;
-	const _kind =
-		_pinned.kind === undefined
-			? (TSKindId.UsingKeyword as const)
-			: kindIdStorage<NonNullable<T.ForDeclarationUsingKind['_kind']>>(_pinned.kind);
+	const _async = strictBooleanStorage(config.async);
 	const _name = rejectReservedText(
 		config.name,
 		'ForDeclarationUsingKind.name',
@@ -19765,15 +19571,15 @@ export function buildForDeclarationUsingKind(
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_declaration_using_kind', { kind: _kind, name: _name, terminator: _terminator });
+		admitChildren(handle, 'for_declaration_using_kind', { async: _async, name: _name, terminator: _terminator });
 	const node = {
 		$type: TSKindId.ForDeclarationUsingKind as const,
-		_kind,
+		_async,
 		_name,
 		_terminator,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		kind: () => _kind,
+		async: () => _async,
 		name: () => hydrateStoredSlot(node, '_name'),
 		terminator: () => blankArmRead(_terminator),
 		$render: () => renderText(handle, node),
@@ -19789,6 +19595,7 @@ export function buildForDeclarationUsingKind(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
+		async: buildForDeclarationUsingKind$with$async,
 		name: buildForDeclarationUsingKind$with$name,
 		terminator: buildForDeclarationUsingKind$with$terminator,
 		[RECEIVER]: node
@@ -19799,9 +19606,13 @@ export function buildForDeclarationUsingKind(
 
 function buildForDeclarationUsingKind$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as OmitEach<ConfigOf<T.ForDeclarationUsingKind>, 'terminator'>;
+	const config = node[INPUT] as T.ForDeclarationUsingKind.Config;
 	const options = node[OPTIONS] as T.ForDeclarationUsingKind.Options;
 	switch (setter) {
+		case 'async':
+			return applySetter(args, (value?: Admit<NonNullable<T.ForDeclarationUsingKind.Config>['async']>) =>
+				rebuilt(node, handle, () => buildForDeclarationUsingKind({ ...config, async: value }, options))
+			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
 				rebuilt(node, handle, () => buildForDeclarationUsingKind({ ...config, name: value }, options))
@@ -19813,165 +19624,14 @@ function buildForDeclarationUsingKind$with(node: Held, setter: string, args: rea
 	}
 	throw new Error(`for_declaration_using_kind has no $with.${setter}`);
 }
+function buildForDeclarationUsingKind$with$async(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildForDeclarationUsingKind$with(receiverOf(this, '$with.async'), 'async', args);
+}
 function buildForDeclarationUsingKind$with$name(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildForDeclarationUsingKind$with(receiverOf(this, '$with.name'), 'name', args);
 }
 function buildForDeclarationUsingKind$with$terminator(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildForDeclarationUsingKind$with(receiverOf(this, '$with.terminator'), 'terminator', args);
-}
-
-export function buildForDeclarationUsingKindPlain<NameSlot extends T.ForDeclarationUsingKind.Plain.Config['name']>(
-	config: RefusingConfig<T.ForDeclarationUsingKind.Plain.Config, { name: NameSlot }>,
-	options?: T.ForDeclarationUsingKind.Plain.Options
-): T.ForDeclarationUsingKind.Plain.Bound;
-export function buildForDeclarationUsingKindPlain(
-	config: T.ForDeclarationUsingKind.Plain.Config,
-	options?: T.ForDeclarationUsingKind.Plain.Options
-): T.ForDeclarationUsingKind.Plain.Bound {
-	currentHandle()?.admit?.(TSKindId.ForDeclarationUsingKind, [config], ['name']);
-	const _kind = TSKindId.UsingKeyword as const;
-	const _name = rejectReservedText(
-		config.name,
-		'ForDeclarationUsingKind.name',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationUsingKind['_terminator']>>(
-		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'for_declaration_using_kind', { kind: _kind, name: _name, terminator: _terminator });
-	const node = {
-		$type: TSKindId.ForDeclarationUsingKind as const,
-		_kind,
-		_name,
-		_terminator,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		kind: () => _kind,
-		name: () => hydrateStoredSlot(node, '_name'),
-		terminator: () => blankArmRead(_terminator),
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && (() => handle.current),
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[OPTIONS]: options,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		name: buildForDeclarationUsingKindPlain$with$name,
-		terminator: buildForDeclarationUsingKindPlain$with$terminator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForDeclarationUsingKind.Plain.Bound;
-}
-
-function buildForDeclarationUsingKindPlain$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ForDeclarationUsingKind.Plain.Config;
-	const options = node[OPTIONS] as T.ForDeclarationUsingKind.Plain.Options;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
-				rebuilt(node, handle, () => buildForDeclarationUsingKindPlain({ ...config, name: value }, options))
-			);
-		case 'terminator':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
-				rebuilt(node, handle, () => buildForDeclarationUsingKindPlain(config, { ...options, terminator: spelling }))
-			);
-	}
-	throw new Error(`for_declaration_using_kind has no $with.${setter}`);
-}
-function buildForDeclarationUsingKindPlain$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildForDeclarationUsingKindPlain$with(receiverOf(this, '$with.name'), 'name', args);
-}
-function buildForDeclarationUsingKindPlain$with$terminator(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildForDeclarationUsingKindPlain$with(receiverOf(this, '$with.terminator'), 'terminator', args);
-}
-
-export function buildForDeclarationUsingKindAwait<NameSlot extends T.ForDeclarationUsingKind.Await.Config['name']>(
-	config: RefusingConfig<T.ForDeclarationUsingKind.Await.Config, { name: NameSlot }>,
-	options?: T.ForDeclarationUsingKind.Await.Options
-): T.ForDeclarationUsingKind.Await.Bound;
-export function buildForDeclarationUsingKindAwait(
-	config: T.ForDeclarationUsingKind.Await.Config,
-	options?: T.ForDeclarationUsingKind.Await.Options
-): T.ForDeclarationUsingKind.Await.Bound {
-	currentHandle()?.admit?.(TSKindId.ForDeclarationUsingKind, [config], ['name']);
-	const _kind = TSKindId.UsingDeclarationArm as const;
-	const _name = rejectReservedText(
-		config.name,
-		'ForDeclarationUsingKind.name',
-		TSKindId.Identifier,
-		_reservedWords_buildIdentifier
-	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationUsingKind['_terminator']>>(
-		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'for_declaration_using_kind', { kind: _kind, name: _name, terminator: _terminator });
-	const node = {
-		$type: TSKindId.ForDeclarationUsingKind as const,
-		_kind,
-		_name,
-		_terminator,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		kind: () => _kind,
-		name: () => hydrateStoredSlot(node, '_name'),
-		terminator: () => blankArmRead(_terminator),
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && (() => handle.current),
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[OPTIONS]: options,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		name: buildForDeclarationUsingKindAwait$with$name,
-		terminator: buildForDeclarationUsingKindAwait$with$terminator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForDeclarationUsingKind.Await.Bound;
-}
-
-function buildForDeclarationUsingKindAwait$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ForDeclarationUsingKind.Await.Config;
-	const options = node[OPTIONS] as T.ForDeclarationUsingKind.Await.Options;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
-				rebuilt(node, handle, () => buildForDeclarationUsingKindAwait({ ...config, name: value }, options))
-			);
-		case 'terminator':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
-				rebuilt(node, handle, () => buildForDeclarationUsingKindAwait(config, { ...options, terminator: spelling }))
-			);
-	}
-	throw new Error(`for_declaration_using_kind has no $with.${setter}`);
-}
-function buildForDeclarationUsingKindAwait$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildForDeclarationUsingKindAwait$with(receiverOf(this, '$with.name'), 'name', args);
-}
-function buildForDeclarationUsingKindAwait$with$terminator(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildForDeclarationUsingKindAwait$with(receiverOf(this, '$with.terminator'), 'terminator', args);
 }
 
 export function buildForInitializerLetConstKind<
@@ -20092,18 +19752,18 @@ export function buildForInitializerUsingKind(
 	config: T.ForInitializerUsingKind.Config
 ): T.ForInitializerUsingKind.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInitializerUsingKind, [config]);
-	const _kind = kindIdStorage<NonNullable<T.ForInitializerUsingKind['_kind']>>(config.kind);
+	const _async = strictBooleanStorage(config.async);
 	const _declarators = listStorage<NonNullable<T.ForInitializerUsingKind['_declarators']>>(config.declarators);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_initializer_using_kind', { kind: _kind, declarators: _declarators });
+		admitChildren(handle, 'for_initializer_using_kind', { async: _async, declarators: _declarators });
 	const node = {
 		$type: TSKindId.ForInitializerUsingKind as const,
-		_kind,
+		_async,
 		_declarators,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		kind: () => _kind,
+		async: () => _async,
 		declarators: () => hydrateStoredSlots(node, '_declarators'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
@@ -20117,7 +19777,7 @@ export function buildForInitializerUsingKind(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		kind: buildForInitializerUsingKind$with$kind,
+		async: buildForInitializerUsingKind$with$async,
 		declarators: buildForInitializerUsingKind$with$declarators,
 		[RECEIVER]: node
 	};
@@ -20129,9 +19789,9 @@ function buildForInitializerUsingKind$with(node: Held, setter: string, args: rea
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ForInitializerUsingKind.Config;
 	switch (setter) {
-		case 'kind':
-			return applySetter(args, (value: Admit<NonNullable<T.ForInitializerUsingKind.Config>['kind']>) =>
-				rebuilt(node, handle, () => buildForInitializerUsingKind({ ...config, kind: value }))
+		case 'async':
+			return applySetter(args, (value?: Admit<NonNullable<T.ForInitializerUsingKind.Config>['async']>) =>
+				rebuilt(node, handle, () => buildForInitializerUsingKind({ ...config, async: value }))
 			);
 		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
@@ -20142,8 +19802,8 @@ function buildForInitializerUsingKind$with(node: Held, setter: string, args: rea
 	}
 	throw new Error(`for_initializer_using_kind has no $with.${setter}`);
 }
-function buildForInitializerUsingKind$with$kind(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildForInitializerUsingKind$with(receiverOf(this, '$with.kind'), 'kind', args);
+function buildForInitializerUsingKind$with$async(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildForInitializerUsingKind$with(receiverOf(this, '$with.async'), 'async', args);
 }
 function buildForInitializerUsingKind$with$declarators(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildForInitializerUsingKind$with(receiverOf(this, '$with.declarators'), 'declarators', args);
@@ -24038,7 +23698,6 @@ export type FluentKindMap = {
 	type_parameters_elements: T.TypeParametersElements.Bound;
 	tuple_type_members: T.TupleTypeMembers.Bound;
 	import_clause_group: T.ImportClauseGroup.Bound;
-	using_declaration_arm: T.UsingDeclarationArm;
 	catch_clause_group: T.CatchClauseGroup.Bound;
 	_get_accessor_signature: T.GetAccessorSignature.Bound;
 	ambient_declaration_global: T.AmbientDeclarationGlobal.Bound;
@@ -24322,7 +23981,6 @@ export const _factoryMap = {
 	type_parameters_elements: buildTypeParametersElements,
 	tuple_type_members: buildTupleTypeMembers,
 	import_clause_group: buildImportClauseGroup,
-	using_declaration_arm: buildUsingDeclarationArm,
 	catch_clause_group: buildCatchClauseGroup,
 	_get_accessor_signature: buildGetAccessorSignature,
 	ambient_declaration_global: buildAmbientDeclarationGlobal,

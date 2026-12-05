@@ -17,8 +17,6 @@ describe.each(STORAGES)('a refine site builds its default form bare and each nam
 	const k = ts.kinds;
 	const object = build.identifier('a');
 	const property = build.identifier('b');
-	const declarators = [build.variableDeclaratorPlain({ name: build.identifier('x'), value: build.identifier('y') })] as const;
-	const binding = build.identifier('x');
 
 	const statementOf = (source: string): any => ts.parse(`${source}\n`).statements()[0];
 
@@ -37,43 +35,6 @@ describe.each(STORAGES)('a refine site builds its default form bare and each nam
 			const parsed = readBack(text);
 			expect(parsed.$type).toBe(built.$type);
 			expect(parsed.operator()).toBe(built.operator());
-		});
-	});
-
-	describe('using_declaration', () => {
-		it.each([
-			['bare', () => build.usingDeclaration({ variableDeclarators: declarators }), 'using x = y;'],
-			['plain', () => build.usingDeclaration.plain({ variableDeclarators: declarators }), 'using x = y;'],
-			['await', () => build.usingDeclaration.await({ variableDeclarators: declarators }), 'await using x = y;'],
-			['bare given the pinned kind', () => build.usingDeclaration({ kind: 'await using', variableDeclarators: declarators }), 'await using x = y;']
-		])('%s renders its text and reads back as the same form', (_, make, text) => {
-			const built = make();
-			expect(built.$render()).toBe(text);
-			const parsed = statementOf(text);
-			expect(parsed.$type).toBe(built.$type);
-			expect(parsed.kind()).toBe(built.kind());
-		});
-
-		it('refuses a pinned kind that names no form', () => {
-			// @ts-expect-error 'await' is not a form of the kind field
-			expect(() => build.usingDeclaration({ kind: 'await', variableDeclarators: declarators })).toThrow('expected one of: using, await using');
-		});
-	});
-
-	describe('for_declaration_using_kind', () => {
-		const declarationOf = (text: string) => statementOf(`for (${text} of xs) {}`).target();
-
-		it.each([
-			['bare', () => build.forDeclarationUsingKind({ name: binding }), 'using x'],
-			['plain', () => build.forDeclarationUsingKind.plain({ name: binding }), 'using x'],
-			['await', () => build.forDeclarationUsingKind.await({ name: binding }), 'await using x'],
-			['bare given the pinned kind', () => build.forDeclarationUsingKind({ kind: 'await using', name: binding }), 'await using x']
-		])('%s renders its text and reads back as the same form', (_, make, text) => {
-			const built = make();
-			expect(built.$render()).toBe(text);
-			const parsed = declarationOf(text);
-			expect(parsed.$type).toBe(built.$type);
-			expect(parsed.kind()).toBe(built.kind());
 		});
 	});
 

@@ -370,15 +370,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.usingDeclaration(
 				{
-					kind: 'using',
-					variableDeclarators: [
+					declarators: [
 						{
 							$type: TSKindId.VariableDeclaratorPlain,
 							name: { $type: TSKindId.Identifier, text: 'test' } as never
 						} as never
 					]
 				},
-				{ automaticSemicolon: TSKindId.AutomaticSemicolon }
+				{ terminator: TSKindId.AutomaticSemicolon }
 			);
 			expect(node.$type).toBe(TSKindId.UsingDeclaration);
 			expectBuiltNode(node);
@@ -386,51 +385,17 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.usingDeclaration(
 				{
-					kind: 'using',
-					variableDeclarators: [
+					declarators: [
 						{
 							$type: TSKindId.VariableDeclaratorPlain,
 							name: { $type: TSKindId.Identifier, text: 'test' } as never
 						} as never
 					]
 				},
-				{ automaticSemicolon: TSKindId.AutomaticSemicolon }
+				{ terminator: TSKindId.AutomaticSemicolon }
 			);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('using_declaration sub-factories', () => {
-		it('automaticSemicolon builds the parent', () => {
-			const node = ir.usingDeclaration.automaticSemicolon({
-				kind: 'using',
-				variableDeclarators: [
-					{
-						$type: TSKindId.VariableDeclaratorPlain,
-						name: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.UsingDeclaration);
-			const seated = (node as any).automaticSemicolon();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.AutomaticSemicolon);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('semi builds the parent', () => {
-			const node = ir.usingDeclaration.semi({
-				kind: 'using',
-				variableDeclarators: [
-					{
-						$type: TSKindId.VariableDeclaratorPlain,
-						name: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.UsingDeclaration);
-			const seated = (node as any).automaticSemicolon();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Semi);
-			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -2048,15 +2013,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('using builds the parent', () => {
 			const node = ir.ambientDeclaration.using(
 				{
-					kind: 'using',
-					variableDeclarators: [
+					declarators: [
 						{
 							$type: TSKindId.VariableDeclaratorPlain,
 							name: { $type: TSKindId.Identifier, text: 'test' } as never
 						} as never
 					]
 				},
-				{ automaticSemicolon: TSKindId.AutomaticSemicolon }
+				{ terminator: TSKindId.AutomaticSemicolon }
 			);
 			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
 			expect((node as any).content()?.$type).toBe(TSKindId.UsingDeclaration);
@@ -2149,34 +2113,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.ambientDeclaration.global({ $type: TSKindId.StatementBlock, statements: [] } as never);
 			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
 			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclarationGlobal);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('using.automaticSemicolon builds the parent', () => {
-			const node = ir.ambientDeclaration.using.automaticSemicolon({
-				kind: 'using',
-				variableDeclarators: [
-					{
-						$type: TSKindId.VariableDeclaratorPlain,
-						name: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.UsingDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('using.semi builds the parent', () => {
-			const node = ir.ambientDeclaration.using.semi({
-				kind: 'using',
-				variableDeclarators: [
-					{
-						$type: TSKindId.VariableDeclaratorPlain,
-						name: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.UsingDeclaration);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('module builds the ambient_declaration_module form', () => {
@@ -3467,12 +3403,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('using_declaration_arm', () => {
-		it('is the kind id', () => {
-			expect(ir.usingDeclarationArm).toBe(TSKindId.UsingDeclarationArm);
-		});
-	});
-
 	describe('ambient_declaration_global', () => {
 		it('factory produces correct type', () => {
 			const node = ir.ambientDeclarationGlobal({
@@ -4421,8 +4351,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('using builds the parent', () => {
 			const node = ir.exportStatementDefaultDeclaration.using({
-				kind: 'using',
-				variableDeclarators: [
+				declarators: [
 					{
 						$type: TSKindId.VariableDeclaratorPlain,
 						name: { $type: TSKindId.Identifier, text: 'test' } as never
@@ -4534,42 +4463,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefaultKw);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('using.automaticSemicolon builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.using.automaticSemicolon({
-				content: [
-					{
-						kind: 'using',
-						variableDeclarators: [
-							{
-								$type: TSKindId.VariableDeclaratorPlain,
-								name: { $type: TSKindId.Identifier, text: 'test' } as never
-							} as never
-						]
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.UsingDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('using.semi builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.using.semi({
-				content: [
-					{
-						kind: 'using',
-						variableDeclarators: [
-							{
-								$type: TSKindId.VariableDeclaratorPlain,
-								name: { $type: TSKindId.Identifier, text: 'test' } as never
-							} as never
-						]
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.UsingDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 		it('ambient.function builds the parent', () => {
 			const node = ir.exportStatementDefaultDeclaration.ambient.function({
 				content: [
@@ -4652,15 +4545,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.exportStatementDefaultDeclaration.ambient.using({
 				content: [
 					{
-						kind: 'using',
-						variableDeclarators: [
+						declarators: [
 							{
 								$type: TSKindId.VariableDeclaratorPlain,
 								name: { $type: TSKindId.Identifier, text: 'test' } as never
 							} as never
 						]
 					},
-					{ automaticSemicolon: TSKindId.AutomaticSemicolon }
+					{ terminator: TSKindId.AutomaticSemicolon }
 				]
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
@@ -4780,42 +4672,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('ambient.using.automaticSemicolon builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.using.automaticSemicolon({
-				content: [
-					{
-						kind: 'using',
-						variableDeclarators: [
-							{
-								$type: TSKindId.VariableDeclaratorPlain,
-								name: { $type: TSKindId.Identifier, text: 'test' } as never
-							} as never
-						]
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.using.semi builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.using.semi({
-				content: [
-					{
-						kind: 'using',
-						variableDeclarators: [
-							{
-								$type: TSKindId.VariableDeclaratorPlain,
-								name: { $type: TSKindId.Identifier, text: 'test' } as never
-							} as never
-						]
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 		it('defaultKw.function builds the parent', () => {
 			const node = ir.exportStatementDefaultDeclaration.defaultKw.function({
 				content: [
@@ -4898,15 +4754,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.exportStatementDefaultDeclaration.defaultKw.using({
 				content: [
 					{
-						kind: 'using',
-						variableDeclarators: [
+						declarators: [
 							{
 								$type: TSKindId.VariableDeclaratorPlain,
 								name: { $type: TSKindId.Identifier, text: 'test' } as never
 							} as never
 						]
 					},
-					{ automaticSemicolon: TSKindId.AutomaticSemicolon }
+					{ terminator: TSKindId.AutomaticSemicolon }
 				]
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
@@ -5032,42 +4887,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefaultKw);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('defaultKw.using.automaticSemicolon builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.defaultKw.using.automaticSemicolon({
-				content: [
-					{
-						kind: 'using',
-						variableDeclarators: [
-							{
-								$type: TSKindId.VariableDeclaratorPlain,
-								name: { $type: TSKindId.Identifier, text: 'test' } as never
-							} as never
-						]
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefaultKw);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('defaultKw.using.semi builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.defaultKw.using.semi({
-				content: [
-					{
-						kind: 'using',
-						variableDeclarators: [
-							{
-								$type: TSKindId.VariableDeclaratorPlain,
-								name: { $type: TSKindId.Identifier, text: 'test' } as never
-							} as never
-						]
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefaultKw);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 		it('defaultKw.ambient.function builds the parent', () => {
 			const node = ir.exportStatementDefaultDeclaration.defaultKw.ambient.function({
 				content: [
@@ -5150,15 +4969,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.exportStatementDefaultDeclaration.defaultKw.ambient.using({
 				content: [
 					{
-						kind: 'using',
-						variableDeclarators: [
+						declarators: [
 							{
 								$type: TSKindId.VariableDeclaratorPlain,
 								name: { $type: TSKindId.Identifier, text: 'test' } as never
 							} as never
 						]
 					},
-					{ automaticSemicolon: TSKindId.AutomaticSemicolon }
+					{ terminator: TSKindId.AutomaticSemicolon }
 				]
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
@@ -5278,42 +5096,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefaultKw);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('defaultKw.ambient.using.automaticSemicolon builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.defaultKw.ambient.using.automaticSemicolon({
-				content: [
-					{
-						kind: 'using',
-						variableDeclarators: [
-							{
-								$type: TSKindId.VariableDeclaratorPlain,
-								name: { $type: TSKindId.Identifier, text: 'test' } as never
-							} as never
-						]
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefaultKw);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('defaultKw.ambient.using.semi builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.defaultKw.ambient.using.semi({
-				content: [
-					{
-						kind: 'using',
-						variableDeclarators: [
-							{
-								$type: TSKindId.VariableDeclaratorPlain,
-								name: { $type: TSKindId.Identifier, text: 'test' } as never
-							} as never
-						]
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefaultKw);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 		it('defaultKw.value.automaticSemicolon builds the parent', () => {
 			const node = ir.exportStatementDefaultDeclaration.defaultKw.value.automaticSemicolon({
 				content: [{ value: TSKindId.Undefined as never }]
@@ -5410,18 +5192,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('for_declaration_using_kind', () => {
 		it('factory produces correct type', () => {
-			const node = ir.forDeclarationUsingKind({
-				kind: 'using',
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
+			const node = ir.forDeclarationUsingKind({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
 			expect(node.$type).toBe(TSKindId.ForDeclarationUsingKind);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.forDeclarationUsingKind({
-				kind: 'using',
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
+			const node = ir.forDeclarationUsingKind({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -5485,7 +5261,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('for_initializer_using_kind', () => {
 		it('factory produces correct type', () => {
 			const node = ir.forInitializerUsingKind({
-				kind: 'using',
 				declarators: [
 					{
 						$type: TSKindId.VariableDeclaratorPlain,
@@ -5498,7 +5273,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.forInitializerUsingKind({
-				kind: 'using',
 				declarators: [
 					{
 						$type: TSKindId.VariableDeclaratorPlain,

@@ -13,8 +13,6 @@ const engines = new Map(await Promise.all(STORAGES.map(async ([name, storage]) =
 
 const REMOVED: readonly (readonly [string, readonly string[]])[] = [
 	['memberExpression', ['operator']],
-	['usingDeclaration', ['kind']],
-	['forDeclarationUsingKind', ['kind']],
 	['objectType', ['opening', 'closing']],
 	['interfaceBody', ['opening', 'closing']]
 ];
@@ -24,14 +22,11 @@ describe.each(STORAGES)('a field a refine form pins has no $with setter, in %s',
 	const { build } = ts;
 	const object = build.identifier('a');
 	const property = build.identifier('b');
-	const declarators = [build.variableDeclaratorPlain({ name: build.identifier('x'), value: build.identifier('y') })] as const;
 	const member = () => build.propertySignature({ name: 'x' });
 	const content = () => build.objectType({ members: [member()] as any }).members();
 
 	const built: Record<string, () => { readonly $with: Record<string, unknown> }> = {
 		memberExpression: () => build.memberExpression({ object, property }),
-		usingDeclaration: () => build.usingDeclaration({ variableDeclarators: declarators }),
-		forDeclarationUsingKind: () => build.forDeclarationUsingKind({ name: build.identifier('x') }),
 		objectType: () => build.objectType({ members: content() }),
 		interfaceBody: () => build.interfaceBody({ members: content() })
 	};
@@ -41,9 +36,9 @@ describe.each(STORAGES)('a field a refine form pins has no $with setter, in %s',
 	});
 
 	it('has none on a parsed node either', () => {
-		const statement: any = ts.parse('type T = { a: 1 };\ninterface I { a: 1 }\nx.y;\nusing z = w;\nfor (using v of vs) {}\n').statements();
-		const [alias, declaration, expression, using, loop] = [statement[0], statement[1], statement[2].expression(), statement[3], statement[4]];
-		const parsed = { objectType: alias.value(), interfaceBody: declaration.body(), memberExpression: expression, usingDeclaration: using, forDeclarationUsingKind: loop.target() };
+		const statement: any = ts.parse('type T = { a: 1 };\ninterface I { a: 1 }\nx.y;\n').statements();
+		const [alias, declaration, expression] = [statement[0], statement[1], statement[2].expression()];
+		const parsed = { objectType: alias.value(), interfaceBody: declaration.body(), memberExpression: expression };
 		for (const [kind, node] of Object.entries(parsed)) {
 			for (const field of REMOVED.find(([removed]) => removed === kind)![1]) expect(field in node.$with).toBe(false);
 		}
@@ -54,8 +49,6 @@ describe.each(STORAGES)('a field a refine form pins has no $with setter, in %s',
 		expect('members' in built.interfaceBody!().$with).toBe(true);
 		expect('object' in built.memberExpression!().$with).toBe(true);
 		expect('property' in built.memberExpression!().$with).toBe(true);
-		expect('variableDeclarators' in built.usingDeclaration!().$with).toBe(true);
-		expect('name' in built.forDeclarationUsingKind!().$with).toBe(true);
 	});
 
 	it.each([
@@ -72,6 +65,5 @@ describe.each(STORAGES)('a field a refine form pins has no $with setter, in %s',
 	it('switches form by building with the other form builder', () => {
 		expect(build.objectType.flow({ members: content() }).$render()).toBe('{|\n  x;\n|}');
 		expect(build.memberExpression.optional({ object, property }).$render()).toBe('a?.b');
-		expect(build.usingDeclaration.await({ variableDeclarators: declarators }).$render()).toBe('await using x = y;');
 	});
 });

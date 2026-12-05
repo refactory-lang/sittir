@@ -18,10 +18,6 @@ export interface Routes<Table extends AnyTable> {
 		readonly curly: typeof F.buildObjectTypeCurly;
 		readonly flow: typeof F.buildObjectTypeFlow;
 	};
-	readonly forDeclarationUsingKind: Table['buildForDeclarationUsingKind'] & {
-		readonly plain: typeof F.buildForDeclarationUsingKindPlain;
-		readonly await: typeof F.buildForDeclarationUsingKindAwait;
-	};
 	readonly interfaceBody: Table['buildInterfaceBody'] & {
 		readonly curly: typeof F.buildInterfaceBodyCurly;
 		readonly flow: typeof F.buildInterfaceBodyFlow;
@@ -142,24 +138,6 @@ export interface Routes<Table extends AnyTable> {
 				readonly namedImports: Routes<Table>['importClause$defaultImport$importClauseGroup$namedImports'];
 			};
 		};
-	};
-	readonly usingDeclaration$automaticSemicolon: <
-		const V extends OmitEach<ArgsOf<Table['buildUsingDeclaration']>[0], 'automaticSemicolon'>
-	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildUsingDeclaration']>[0], 'automaticSemicolon'>>,
-		options?: OptionsArg<Table['buildUsingDeclaration']>
-	) => ReturnType<Table['buildUsingDeclaration']>;
-	readonly usingDeclaration$semi: <
-		const V extends OmitEach<ArgsOf<Table['buildUsingDeclaration']>[0], 'automaticSemicolon'>
-	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildUsingDeclaration']>[0], 'automaticSemicolon'>>,
-		options?: OptionsArg<Table['buildUsingDeclaration']>
-	) => ReturnType<Table['buildUsingDeclaration']>;
-	readonly usingDeclaration: Table['buildUsingDeclaration'] & {
-		readonly plain: typeof F.buildUsingDeclarationPlain;
-		readonly await: typeof F.buildUsingDeclarationAwait;
-		readonly automaticSemicolon: Routes<Table>['usingDeclaration$automaticSemicolon'];
-		readonly semi: Routes<Table>['usingDeclaration$semi'];
 	};
 	readonly catchClause: Table['catchClause$seated'];
 	readonly classHeritage$extendsClause: Seat<
@@ -310,24 +288,13 @@ export interface Routes<Table extends AnyTable> {
 		ArgsOf<Table['buildAmbientDeclarationGlobal']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
-	readonly ambientDeclaration$using$automaticSemicolon: Seat<
-		ArgsOf<Routes<Table>['usingDeclaration$automaticSemicolon']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
-	readonly ambientDeclaration$using$semi: Seat<
-		ArgsOf<Routes<Table>['usingDeclaration$semi']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
-	>;
 	readonly ambientDeclaration: Table['buildAmbientDeclaration'] & {
 		readonly function: Routes<Table>['ambientDeclaration$function'];
 		readonly generatorFunction: Routes<Table>['ambientDeclaration$generatorFunction'];
 		readonly class: Routes<Table>['ambientDeclaration$class'];
 		readonly lexical: Routes<Table>['ambientDeclaration$lexical'];
 		readonly variable: Routes<Table>['ambientDeclaration$variable'];
-		readonly using: Routes<Table>['ambientDeclaration$using'] & {
-			readonly automaticSemicolon: Routes<Table>['ambientDeclaration$using$automaticSemicolon'];
-			readonly semi: Routes<Table>['ambientDeclaration$using$semi'];
-		};
+		readonly using: Routes<Table>['ambientDeclaration$using'];
 		readonly functionSignature: Routes<Table>['ambientDeclaration$functionSignature'];
 		readonly abstractClass: Routes<Table>['ambientDeclaration$abstractClass'];
 		readonly internalModule: Routes<Table>['ambientDeclaration$internalModule'];
@@ -564,14 +531,6 @@ export interface Routes<Table extends AnyTable> {
 		ArgsOf<Table['buildExportStatementDefaultDeclarationDefaultKwValue']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$using$automaticSemicolon: Seat<
-		ArgsOf<Routes<Table>['usingDeclaration$automaticSemicolon']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$using$semi: Seat<
-		ArgsOf<Routes<Table>['usingDeclaration$semi']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$function: Seat<
 		ArgsOf<Routes<Table>['ambientDeclaration$function']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
@@ -593,12 +552,7 @@ export interface Routes<Table extends AnyTable> {
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$using: Seat<
-		ArgsOf<
-			Routes<Table>['ambientDeclaration$using'] & {
-				readonly automaticSemicolon: Routes<Table>['ambientDeclaration$using$automaticSemicolon'];
-				readonly semi: Routes<Table>['ambientDeclaration$using$semi'];
-			}
-		>,
+		ArgsOf<Routes<Table>['ambientDeclaration$using']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature: Seat<
@@ -637,14 +591,6 @@ export interface Routes<Table extends AnyTable> {
 		ArgsOf<Routes<Table>['ambientDeclaration$global']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$using$automaticSemicolon: Seat<
-		ArgsOf<Routes<Table>['ambientDeclaration$using$automaticSemicolon']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$ambient$using$semi: Seat<
-		ArgsOf<Routes<Table>['ambientDeclaration$using$semi']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon: Seat<
 		ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKwValue$automaticSemicolon']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
@@ -659,10 +605,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly class: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$class'];
 		readonly lexical: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$lexical'];
 		readonly variable: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$variable'];
-		readonly using: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using'] & {
-			readonly automaticSemicolon: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using$automaticSemicolon'];
-			readonly semi: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using$semi'];
-		};
+		readonly using: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using'];
 		readonly functionSignature: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$functionSignature'];
 		readonly abstractClass: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$abstractClass'];
 		readonly module: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$module'];
@@ -677,10 +620,7 @@ export interface Routes<Table extends AnyTable> {
 			readonly class: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$class'];
 			readonly lexical: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical'];
 			readonly variable: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$variable'];
-			readonly using: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using'] & {
-				readonly automaticSemicolon: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$automaticSemicolon'];
-				readonly semi: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$semi'];
-			};
+			readonly using: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using'];
 			readonly functionSignature: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature'];
 			readonly abstractClass: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass'];
 			readonly internalModule: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule'];
@@ -898,34 +838,6 @@ export interface Routes<Table extends AnyTable> {
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$using$automaticSemicolon: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['usingDeclaration$automaticSemicolon']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['usingDeclaration$automaticSemicolon']>;
-				}
-			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$using$semi: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['usingDeclaration$semi']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['usingDeclaration$semi']>;
-				}
-			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$function: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
 			content: ArgsOf<Routes<Table>['ambientDeclaration$function']>;
@@ -998,24 +910,14 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$using: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<
-				Routes<Table>['ambientDeclaration$using'] & {
-					readonly automaticSemicolon: Routes<Table>['ambientDeclaration$using$automaticSemicolon'];
-					readonly semi: Routes<Table>['ambientDeclaration$using$semi'];
-				}
-			>;
+			content: ArgsOf<Routes<Table>['ambientDeclaration$using']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<
-						Routes<Table>['ambientDeclaration$using'] & {
-							readonly automaticSemicolon: Routes<Table>['ambientDeclaration$using$automaticSemicolon'];
-							readonly semi: Routes<Table>['ambientDeclaration$using$semi'];
-						}
-					>;
+					content: ArgsOf<Routes<Table>['ambientDeclaration$using']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
@@ -1146,34 +1048,6 @@ export interface Routes<Table extends AnyTable> {
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$using$automaticSemicolon: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['ambientDeclaration$using$automaticSemicolon']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['ambientDeclaration$using$automaticSemicolon']>;
-				}
-			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$ambient$using$semi: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['ambientDeclaration$using$semi']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['ambientDeclaration$using$semi']>;
-				}
-			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$function: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
 			content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$function']>;
@@ -1246,24 +1120,14 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$using: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<
-				Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using'] & {
-					readonly automaticSemicolon: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using$automaticSemicolon'];
-					readonly semi: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using$semi'];
-				}
-			>;
+			content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<
-						Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using'] & {
-							readonly automaticSemicolon: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using$automaticSemicolon'];
-							readonly semi: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using$semi'];
-						}
-					>;
+					content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
@@ -1389,10 +1253,7 @@ export interface Routes<Table extends AnyTable> {
 					readonly class: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$class'];
 					readonly lexical: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical'];
 					readonly variable: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$variable'];
-					readonly using: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using'] & {
-						readonly automaticSemicolon: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$automaticSemicolon'];
-						readonly semi: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$semi'];
-					};
+					readonly using: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using'];
 					readonly functionSignature: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature'];
 					readonly abstractClass: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass'];
 					readonly internalModule: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule'];
@@ -1417,10 +1278,7 @@ export interface Routes<Table extends AnyTable> {
 							readonly class: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$class'];
 							readonly lexical: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical'];
 							readonly variable: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$variable'];
-							readonly using: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using'] & {
-								readonly automaticSemicolon: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$automaticSemicolon'];
-								readonly semi: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$semi'];
-							};
+							readonly using: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using'];
 							readonly functionSignature: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature'];
 							readonly abstractClass: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass'];
 							readonly internalModule: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule'];
@@ -1456,34 +1314,6 @@ export interface Routes<Table extends AnyTable> {
 							readonly semi: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value$semi'];
 						}
 					>;
-				}
-			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$using$automaticSemicolon: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using$automaticSemicolon']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using$automaticSemicolon']>;
-				}
-			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$using$semi: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using$semi']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using$semi']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
@@ -1560,24 +1390,14 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$using: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<
-				Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using'] & {
-					readonly automaticSemicolon: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$automaticSemicolon'];
-					readonly semi: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$semi'];
-				}
-			>;
+			content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<
-						Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using'] & {
-							readonly automaticSemicolon: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$automaticSemicolon'];
-							readonly semi: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$semi'];
-						}
-					>;
+					content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
@@ -1708,34 +1528,6 @@ export interface Routes<Table extends AnyTable> {
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$using$automaticSemicolon: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$automaticSemicolon']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$automaticSemicolon']>;
-				}
-			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$ambient$using$semi: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$semi']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$semi']>;
-				}
-			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$value$automaticSemicolon: <
 		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
 			content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon']>;
@@ -1770,10 +1562,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly class: Routes<Table>['exportStatementDefaultDeclaration$class'];
 		readonly lexical: Routes<Table>['exportStatementDefaultDeclaration$lexical'];
 		readonly variable: Routes<Table>['exportStatementDefaultDeclaration$variable'];
-		readonly using: Routes<Table>['exportStatementDefaultDeclaration$using'] & {
-			readonly automaticSemicolon: Routes<Table>['exportStatementDefaultDeclaration$using$automaticSemicolon'];
-			readonly semi: Routes<Table>['exportStatementDefaultDeclaration$using$semi'];
-		};
+		readonly using: Routes<Table>['exportStatementDefaultDeclaration$using'];
 		readonly functionSignature: Routes<Table>['exportStatementDefaultDeclaration$functionSignature'];
 		readonly abstractClass: Routes<Table>['exportStatementDefaultDeclaration$abstractClass'];
 		readonly module: Routes<Table>['exportStatementDefaultDeclaration$module'];
@@ -1788,10 +1577,7 @@ export interface Routes<Table extends AnyTable> {
 			readonly class: Routes<Table>['exportStatementDefaultDeclaration$ambient$class'];
 			readonly lexical: Routes<Table>['exportStatementDefaultDeclaration$ambient$lexical'];
 			readonly variable: Routes<Table>['exportStatementDefaultDeclaration$ambient$variable'];
-			readonly using: Routes<Table>['exportStatementDefaultDeclaration$ambient$using'] & {
-				readonly automaticSemicolon: Routes<Table>['exportStatementDefaultDeclaration$ambient$using$automaticSemicolon'];
-				readonly semi: Routes<Table>['exportStatementDefaultDeclaration$ambient$using$semi'];
-			};
+			readonly using: Routes<Table>['exportStatementDefaultDeclaration$ambient$using'];
 			readonly functionSignature: Routes<Table>['exportStatementDefaultDeclaration$ambient$functionSignature'];
 			readonly abstractClass: Routes<Table>['exportStatementDefaultDeclaration$ambient$abstractClass'];
 			readonly internalModule: Routes<Table>['exportStatementDefaultDeclaration$ambient$internalModule'];
@@ -1808,10 +1594,7 @@ export interface Routes<Table extends AnyTable> {
 			readonly class: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$class'];
 			readonly lexical: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$lexical'];
 			readonly variable: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$variable'];
-			readonly using: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$using'] & {
-				readonly automaticSemicolon: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$using$automaticSemicolon'];
-				readonly semi: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$using$semi'];
-			};
+			readonly using: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$using'];
 			readonly functionSignature: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$functionSignature'];
 			readonly abstractClass: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$abstractClass'];
 			readonly module: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$module'];
@@ -1826,10 +1609,7 @@ export interface Routes<Table extends AnyTable> {
 				readonly class: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$class'];
 				readonly lexical: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$lexical'];
 				readonly variable: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$variable'];
-				readonly using: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$using'] & {
-					readonly automaticSemicolon: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$using$automaticSemicolon'];
-					readonly semi: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$using$semi'];
-				};
+				readonly using: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$using'];
 				readonly functionSignature: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$functionSignature'];
 				readonly abstractClass: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$abstractClass'];
 				readonly internalModule: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$internalModule'];
@@ -1860,7 +1640,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly class: Table['buildClassDeclaration'];
 		readonly lexical: Table['buildLexicalDeclaration'];
 		readonly variable: Table['buildVariableDeclaration'];
-		readonly using: Routes<Table>['usingDeclaration'];
+		readonly using: Table['buildUsingDeclaration'];
 		readonly functionSignature: Table['buildFunctionSignature'];
 		readonly abstractClass: Table['buildAbstractClassDeclaration'];
 		readonly module: Table['buildModule'];
@@ -2128,7 +1908,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly forDeclaration: {
 		readonly varKind: Table['buildForDeclarationVarKind'];
 		readonly letConstKind: Table['buildForDeclarationLetConstKind'];
-		readonly usingKind: Routes<Table>['forDeclarationUsingKind'];
+		readonly usingKind: Table['buildForDeclarationUsingKind'];
 	};
 	readonly numberBigint: typeof F.buildNumberBigintDecimal & {
 		readonly hex: typeof F.buildNumberBigintHex;
@@ -2264,7 +2044,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly expressionStatement: Table['buildExpressionStatement'];
 	readonly variableDeclaration: Table['buildVariableDeclaration'];
 	readonly lexicalDeclaration: Table['buildLexicalDeclaration'];
-	readonly usingDeclaration: Routes<Table>['usingDeclaration'];
+	readonly usingDeclaration: Table['buildUsingDeclaration'];
 	readonly statementBlock: Table['buildStatementBlock'];
 	readonly elseClause: Table['buildElseClause'];
 	readonly ifStatement: Table['buildIfStatement'];
@@ -2441,7 +2221,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly variableDeclaratorDefinite: Table['buildVariableDeclaratorDefinite'];
 	readonly forDeclarationVarKind: Table['buildForDeclarationVarKind'];
 	readonly forDeclarationLetConstKind: Table['buildForDeclarationLetConstKind'];
-	readonly forDeclarationUsingKind: Routes<Table>['forDeclarationUsingKind'];
+	readonly forDeclarationUsingKind: Table['buildForDeclarationUsingKind'];
 	readonly forInitializerLetConstKind: Table['buildForInitializerLetConstKind'];
 	readonly forInitializerVarKind: Table['buildForInitializerVarKind'];
 	readonly forInitializerUsingKind: Table['buildForInitializerUsingKind'];
@@ -2498,7 +2278,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly undefined: typeof F.buildUndefined;
 	readonly overrideModifier: typeof F.buildOverrideModifier;
 	readonly existentialType: typeof F.buildExistentialType;
-	readonly usingDeclarationArm: typeof F.buildUsingDeclarationArm;
 	readonly defaultCaseLabel: typeof F.buildDefaultCaseLabel;
 	readonly emptyMember: typeof F.buildEmptyMember;
 	readonly optionalChainMarker: typeof F.buildOptionalChainMarker;
@@ -2619,12 +2398,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			flow: F.buildObjectTypeFlow
 		} as const)
 	);
-	const forDeclarationUsingKind: Routes<Table>['forDeclarationUsingKind'] = Object.freeze(
-		Object.assign(delegate($at('buildForDeclarationUsingKind')), {
-			plain: F.buildForDeclarationUsingKindPlain,
-			await: F.buildForDeclarationUsingKindAwait
-		} as const)
-	);
 	const interfaceBody: Routes<Table>['interfaceBody'] = Object.freeze(
 		Object.assign(delegate($at('buildInterfaceBody')), {
 			curly: F.buildInterfaceBodyCurly,
@@ -2711,20 +2484,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 					)
 				} as const)
 			)
-		} as const)
-	);
-	const usingDeclaration$automaticSemicolon: Routes<Table>['usingDeclaration$automaticSemicolon'] =
-		K.usingDeclaration$automaticSemicolon($at('buildUsingDeclaration'), TSKindId.AutomaticSemicolon);
-	const usingDeclaration$semi: Routes<Table>['usingDeclaration$semi'] = K.usingDeclaration$semi(
-		$at('buildUsingDeclaration'),
-		TSKindId.Semi
-	);
-	const usingDeclaration: Routes<Table>['usingDeclaration'] = Object.freeze(
-		Object.assign(delegate($at('buildUsingDeclaration')), {
-			plain: F.buildUsingDeclarationPlain,
-			await: F.buildUsingDeclarationAwait,
-			automaticSemicolon: usingDeclaration$automaticSemicolon,
-			semi: usingDeclaration$semi
 		} as const)
 	);
 	const catchClause: Routes<Table>['catchClause'] = $at('catchClause$seated');
@@ -2854,12 +2613,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		F.buildAmbientDeclaration,
 		$at('buildAmbientDeclarationGlobal')
 	);
-	const ambientDeclaration$using$automaticSemicolon: Routes<Table>['ambientDeclaration$using$automaticSemicolon'] =
-		K.ambientDeclaration$using$automaticSemicolon(F.buildAmbientDeclaration, usingDeclaration.automaticSemicolon);
-	const ambientDeclaration$using$semi: Routes<Table>['ambientDeclaration$using$semi'] = K.ambientDeclaration$using$semi(
-		F.buildAmbientDeclaration,
-		usingDeclaration.semi
-	);
 	const ambientDeclaration: Routes<Table>['ambientDeclaration'] = Object.freeze(
 		Object.assign(delegate($at('buildAmbientDeclaration')), {
 			function: ambientDeclaration$function,
@@ -2867,12 +2620,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			class: ambientDeclaration$class,
 			lexical: ambientDeclaration$lexical,
 			variable: ambientDeclaration$variable,
-			using: Object.freeze(
-				Object.assign(ambientDeclaration$using, {
-					automaticSemicolon: ambientDeclaration$using$automaticSemicolon,
-					semi: ambientDeclaration$using$semi
-				} as const)
-			),
+			using: ambientDeclaration$using,
 			functionSignature: ambientDeclaration$functionSignature,
 			abstractClass: ambientDeclaration$abstractClass,
 			internalModule: ambientDeclaration$internalModule,
@@ -3076,16 +2824,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			F.buildExportStatementDefaultDeclarationDefaultKw,
 			$at('buildExportStatementDefaultDeclarationDefaultKwValue')
 		);
-	const exportStatementDefaultDeclarationDefaultKw$using$automaticSemicolon: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using$automaticSemicolon'] =
-		K.exportStatementDefaultDeclarationDefaultKw$using$automaticSemicolon(
-			F.buildExportStatementDefaultDeclarationDefaultKw,
-			usingDeclaration.automaticSemicolon
-		);
-	const exportStatementDefaultDeclarationDefaultKw$using$semi: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using$semi'] =
-		K.exportStatementDefaultDeclarationDefaultKw$using$semi(
-			F.buildExportStatementDefaultDeclarationDefaultKw,
-			usingDeclaration.semi
-		);
 	const exportStatementDefaultDeclarationDefaultKw$ambient$function: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$function'] =
 		K.exportStatementDefaultDeclarationDefaultKw$ambient$function(
 			F.buildExportStatementDefaultDeclarationDefaultKw,
@@ -3161,16 +2899,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			F.buildExportStatementDefaultDeclarationDefaultKw,
 			ambientDeclaration.global
 		);
-	const exportStatementDefaultDeclarationDefaultKw$ambient$using$automaticSemicolon: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$automaticSemicolon'] =
-		K.exportStatementDefaultDeclarationDefaultKw$ambient$using$automaticSemicolon(
-			F.buildExportStatementDefaultDeclarationDefaultKw,
-			ambientDeclaration.using.automaticSemicolon
-		);
-	const exportStatementDefaultDeclarationDefaultKw$ambient$using$semi: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using$semi'] =
-		K.exportStatementDefaultDeclarationDefaultKw$ambient$using$semi(
-			F.buildExportStatementDefaultDeclarationDefaultKw,
-			ambientDeclaration.using.semi
-		);
 	const exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon'] =
 		K.exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon(
 			F.buildExportStatementDefaultDeclarationDefaultKw,
@@ -3188,12 +2916,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			class: exportStatementDefaultDeclarationDefaultKw$class,
 			lexical: exportStatementDefaultDeclarationDefaultKw$lexical,
 			variable: exportStatementDefaultDeclarationDefaultKw$variable,
-			using: Object.freeze(
-				Object.assign(exportStatementDefaultDeclarationDefaultKw$using, {
-					automaticSemicolon: exportStatementDefaultDeclarationDefaultKw$using$automaticSemicolon,
-					semi: exportStatementDefaultDeclarationDefaultKw$using$semi
-				} as const)
-			),
+			using: exportStatementDefaultDeclarationDefaultKw$using,
 			functionSignature: exportStatementDefaultDeclarationDefaultKw$functionSignature,
 			abstractClass: exportStatementDefaultDeclarationDefaultKw$abstractClass,
 			module: exportStatementDefaultDeclarationDefaultKw$module,
@@ -3209,12 +2932,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 					class: exportStatementDefaultDeclarationDefaultKw$ambient$class,
 					lexical: exportStatementDefaultDeclarationDefaultKw$ambient$lexical,
 					variable: exportStatementDefaultDeclarationDefaultKw$ambient$variable,
-					using: Object.freeze(
-						Object.assign(exportStatementDefaultDeclarationDefaultKw$ambient$using, {
-							automaticSemicolon: exportStatementDefaultDeclarationDefaultKw$ambient$using$automaticSemicolon,
-							semi: exportStatementDefaultDeclarationDefaultKw$ambient$using$semi
-						} as const)
-					),
+					using: exportStatementDefaultDeclarationDefaultKw$ambient$using,
 					functionSignature: exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature,
 					abstractClass: exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass,
 					internalModule: exportStatementDefaultDeclarationDefaultKw$ambient$internalModule,
@@ -3310,16 +3028,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			$at('buildExportStatementDefaultDeclaration'),
 			$at('buildExportStatementDefaultDeclarationDefaultKw')
 		);
-	const exportStatementDefaultDeclaration$using$automaticSemicolon: Routes<Table>['exportStatementDefaultDeclaration$using$automaticSemicolon'] =
-		K.exportStatementDefaultDeclaration$using$automaticSemicolon(
-			$at('buildExportStatementDefaultDeclaration'),
-			usingDeclaration.automaticSemicolon
-		);
-	const exportStatementDefaultDeclaration$using$semi: Routes<Table>['exportStatementDefaultDeclaration$using$semi'] =
-		K.exportStatementDefaultDeclaration$using$semi(
-			$at('buildExportStatementDefaultDeclaration'),
-			usingDeclaration.semi
-		);
 	const exportStatementDefaultDeclaration$ambient$function: Routes<Table>['exportStatementDefaultDeclaration$ambient$function'] =
 		K.exportStatementDefaultDeclaration$ambient$function(
 			$at('buildExportStatementDefaultDeclaration'),
@@ -3394,16 +3102,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		K.exportStatementDefaultDeclaration$ambient$global(
 			$at('buildExportStatementDefaultDeclaration'),
 			ambientDeclaration.global
-		);
-	const exportStatementDefaultDeclaration$ambient$using$automaticSemicolon: Routes<Table>['exportStatementDefaultDeclaration$ambient$using$automaticSemicolon'] =
-		K.exportStatementDefaultDeclaration$ambient$using$automaticSemicolon(
-			$at('buildExportStatementDefaultDeclaration'),
-			ambientDeclaration.using.automaticSemicolon
-		);
-	const exportStatementDefaultDeclaration$ambient$using$semi: Routes<Table>['exportStatementDefaultDeclaration$ambient$using$semi'] =
-		K.exportStatementDefaultDeclaration$ambient$using$semi(
-			$at('buildExportStatementDefaultDeclaration'),
-			ambientDeclaration.using.semi
 		);
 	const exportStatementDefaultDeclaration$defaultKw$function: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$function'] =
 		K.exportStatementDefaultDeclaration$defaultKw$function(
@@ -3485,16 +3183,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			$at('buildExportStatementDefaultDeclaration'),
 			exportStatementDefaultDeclarationDefaultKw.value
 		);
-	const exportStatementDefaultDeclaration$defaultKw$using$automaticSemicolon: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$using$automaticSemicolon'] =
-		K.exportStatementDefaultDeclaration$defaultKw$using$automaticSemicolon(
-			$at('buildExportStatementDefaultDeclaration'),
-			exportStatementDefaultDeclarationDefaultKw.using.automaticSemicolon
-		);
-	const exportStatementDefaultDeclaration$defaultKw$using$semi: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$using$semi'] =
-		K.exportStatementDefaultDeclaration$defaultKw$using$semi(
-			$at('buildExportStatementDefaultDeclaration'),
-			exportStatementDefaultDeclarationDefaultKw.using.semi
-		);
 	const exportStatementDefaultDeclaration$defaultKw$ambient$function: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$function'] =
 		K.exportStatementDefaultDeclaration$defaultKw$ambient$function(
 			$at('buildExportStatementDefaultDeclaration'),
@@ -3570,16 +3258,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			$at('buildExportStatementDefaultDeclaration'),
 			exportStatementDefaultDeclarationDefaultKw.ambient.global
 		);
-	const exportStatementDefaultDeclaration$defaultKw$ambient$using$automaticSemicolon: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$using$automaticSemicolon'] =
-		K.exportStatementDefaultDeclaration$defaultKw$ambient$using$automaticSemicolon(
-			$at('buildExportStatementDefaultDeclaration'),
-			exportStatementDefaultDeclarationDefaultKw.ambient.using.automaticSemicolon
-		);
-	const exportStatementDefaultDeclaration$defaultKw$ambient$using$semi: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$using$semi'] =
-		K.exportStatementDefaultDeclaration$defaultKw$ambient$using$semi(
-			$at('buildExportStatementDefaultDeclaration'),
-			exportStatementDefaultDeclarationDefaultKw.ambient.using.semi
-		);
 	const exportStatementDefaultDeclaration$defaultKw$value$automaticSemicolon: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$value$automaticSemicolon'] =
 		K.exportStatementDefaultDeclaration$defaultKw$value$automaticSemicolon(
 			$at('buildExportStatementDefaultDeclaration'),
@@ -3597,12 +3275,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			class: exportStatementDefaultDeclaration$class,
 			lexical: exportStatementDefaultDeclaration$lexical,
 			variable: exportStatementDefaultDeclaration$variable,
-			using: Object.freeze(
-				Object.assign(exportStatementDefaultDeclaration$using, {
-					automaticSemicolon: exportStatementDefaultDeclaration$using$automaticSemicolon,
-					semi: exportStatementDefaultDeclaration$using$semi
-				} as const)
-			),
+			using: exportStatementDefaultDeclaration$using,
 			functionSignature: exportStatementDefaultDeclaration$functionSignature,
 			abstractClass: exportStatementDefaultDeclaration$abstractClass,
 			module: exportStatementDefaultDeclaration$module,
@@ -3618,12 +3291,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 					class: exportStatementDefaultDeclaration$ambient$class,
 					lexical: exportStatementDefaultDeclaration$ambient$lexical,
 					variable: exportStatementDefaultDeclaration$ambient$variable,
-					using: Object.freeze(
-						Object.assign(exportStatementDefaultDeclaration$ambient$using, {
-							automaticSemicolon: exportStatementDefaultDeclaration$ambient$using$automaticSemicolon,
-							semi: exportStatementDefaultDeclaration$ambient$using$semi
-						} as const)
-					),
+					using: exportStatementDefaultDeclaration$ambient$using,
 					functionSignature: exportStatementDefaultDeclaration$ambient$functionSignature,
 					abstractClass: exportStatementDefaultDeclaration$ambient$abstractClass,
 					internalModule: exportStatementDefaultDeclaration$ambient$internalModule,
@@ -3642,12 +3310,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 					class: exportStatementDefaultDeclaration$defaultKw$class,
 					lexical: exportStatementDefaultDeclaration$defaultKw$lexical,
 					variable: exportStatementDefaultDeclaration$defaultKw$variable,
-					using: Object.freeze(
-						Object.assign(exportStatementDefaultDeclaration$defaultKw$using, {
-							automaticSemicolon: exportStatementDefaultDeclaration$defaultKw$using$automaticSemicolon,
-							semi: exportStatementDefaultDeclaration$defaultKw$using$semi
-						} as const)
-					),
+					using: exportStatementDefaultDeclaration$defaultKw$using,
 					functionSignature: exportStatementDefaultDeclaration$defaultKw$functionSignature,
 					abstractClass: exportStatementDefaultDeclaration$defaultKw$abstractClass,
 					module: exportStatementDefaultDeclaration$defaultKw$module,
@@ -3663,12 +3326,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 							class: exportStatementDefaultDeclaration$defaultKw$ambient$class,
 							lexical: exportStatementDefaultDeclaration$defaultKw$ambient$lexical,
 							variable: exportStatementDefaultDeclaration$defaultKw$ambient$variable,
-							using: Object.freeze(
-								Object.assign(exportStatementDefaultDeclaration$defaultKw$ambient$using, {
-									automaticSemicolon: exportStatementDefaultDeclaration$defaultKw$ambient$using$automaticSemicolon,
-									semi: exportStatementDefaultDeclaration$defaultKw$ambient$using$semi
-								} as const)
-							),
+							using: exportStatementDefaultDeclaration$defaultKw$ambient$using,
 							functionSignature: exportStatementDefaultDeclaration$defaultKw$ambient$functionSignature,
 							abstractClass: exportStatementDefaultDeclaration$defaultKw$ambient$abstractClass,
 							internalModule: exportStatementDefaultDeclaration$defaultKw$ambient$internalModule,
@@ -3709,7 +3367,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		class: $at('buildClassDeclaration'),
 		lexical: $at('buildLexicalDeclaration'),
 		variable: $at('buildVariableDeclaration'),
-		using: usingDeclaration,
+		using: $at('buildUsingDeclaration'),
 		functionSignature: $at('buildFunctionSignature'),
 		abstractClass: $at('buildAbstractClassDeclaration'),
 		module: $at('buildModule'),
@@ -3935,7 +3593,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	const forDeclaration: Routes<Table>['forDeclaration'] = Object.freeze({
 		varKind: $at('buildForDeclarationVarKind'),
 		letConstKind: $at('buildForDeclarationLetConstKind'),
-		usingKind: forDeclarationUsingKind
+		usingKind: $at('buildForDeclarationUsingKind')
 	} as const);
 	const numberBigint: Routes<Table>['numberBigint'] = Object.freeze(
 		Object.assign(delegate(F.buildNumberBigintDecimal), {
@@ -4109,7 +3767,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		expressionStatement: $at('buildExpressionStatement'),
 		variableDeclaration: $at('buildVariableDeclaration'),
 		lexicalDeclaration: $at('buildLexicalDeclaration'),
-		usingDeclaration: usingDeclaration,
+		usingDeclaration: $at('buildUsingDeclaration'),
 		statementBlock: $at('buildStatementBlock'),
 		elseClause: $at('buildElseClause'),
 		ifStatement: $at('buildIfStatement'),
@@ -4286,7 +3944,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		variableDeclaratorDefinite: $at('buildVariableDeclaratorDefinite'),
 		forDeclarationVarKind: $at('buildForDeclarationVarKind'),
 		forDeclarationLetConstKind: $at('buildForDeclarationLetConstKind'),
-		forDeclarationUsingKind: forDeclarationUsingKind,
+		forDeclarationUsingKind: $at('buildForDeclarationUsingKind'),
 		forInitializerLetConstKind: $at('buildForInitializerLetConstKind'),
 		forInitializerVarKind: $at('buildForInitializerVarKind'),
 		forInitializerUsingKind: $at('buildForInitializerUsingKind'),
@@ -4343,7 +4001,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		undefined: F.buildUndefined,
 		overrideModifier: F.buildOverrideModifier,
 		existentialType: F.buildExistentialType,
-		usingDeclarationArm: F.buildUsingDeclarationArm,
 		defaultCaseLabel: F.buildDefaultCaseLabel,
 		emptyMember: F.buildEmptyMember,
 		optionalChainMarker: F.buildOptionalChainMarker,

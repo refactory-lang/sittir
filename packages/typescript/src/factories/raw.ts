@@ -22,8 +22,6 @@ export const buildExpressionStatement = dispatched(() => backend().buildExpressi
 export const buildVariableDeclaration = dispatched(() => backend().buildVariableDeclaration);
 export const buildLexicalDeclaration = dispatched(() => backend().buildLexicalDeclaration);
 export const buildUsingDeclaration = dispatched(() => backend().buildUsingDeclaration);
-export const buildUsingDeclarationPlain = dispatched(() => backend().buildUsingDeclarationPlain);
-export const buildUsingDeclarationAwait = dispatched(() => backend().buildUsingDeclarationAwait);
 export const buildStatementBlock = dispatched(() => backend().buildStatementBlock);
 export const buildElseClause = dispatched(() => backend().buildElseClause);
 export const buildIfStatement = dispatched(() => backend().buildIfStatement);
@@ -192,7 +190,6 @@ export const buildTypes = dispatched(() => backend().buildTypes);
 export const buildTypeParametersElements = dispatched(() => backend().buildTypeParametersElements);
 export const buildTupleTypeMembers = dispatched(() => backend().buildTupleTypeMembers);
 export const buildImportClauseGroup = dispatched(() => backend().buildImportClauseGroup);
-export const buildUsingDeclarationArm = O.buildUsingDeclarationArm;
 export const buildCatchClauseGroup = dispatched(() => backend().buildCatchClauseGroup);
 export const buildGetAccessorSignature = dispatched(() => backend().buildGetAccessorSignature);
 export const buildAmbientDeclarationGlobal = dispatched(() => backend().buildAmbientDeclarationGlobal);
@@ -265,8 +262,6 @@ export const buildMetaPropertyImportMeta = O.buildMetaPropertyImportMeta;
 export const buildForDeclarationVarKind = dispatched(() => backend().buildForDeclarationVarKind);
 export const buildForDeclarationLetConstKind = dispatched(() => backend().buildForDeclarationLetConstKind);
 export const buildForDeclarationUsingKind = dispatched(() => backend().buildForDeclarationUsingKind);
-export const buildForDeclarationUsingKindPlain = dispatched(() => backend().buildForDeclarationUsingKindPlain);
-export const buildForDeclarationUsingKindAwait = dispatched(() => backend().buildForDeclarationUsingKindAwait);
 export const buildForInitializerLetConstKind = dispatched(() => backend().buildForInitializerLetConstKind);
 export const buildForInitializerVarKind = dispatched(() => backend().buildForInitializerVarKind);
 export const buildForInitializerUsingKind = dispatched(() => backend().buildForInitializerUsingKind);
@@ -498,7 +493,6 @@ export const _factoryMap = {
 	type_parameters_elements: buildTypeParametersElements,
 	tuple_type_members: buildTupleTypeMembers,
 	import_clause_group: buildImportClauseGroup,
-	using_declaration_arm: buildUsingDeclarationArm,
 	catch_clause_group: buildCatchClauseGroup,
 	_get_accessor_signature: buildGetAccessorSignature,
 	ambient_declaration_global: buildAmbientDeclarationGlobal,

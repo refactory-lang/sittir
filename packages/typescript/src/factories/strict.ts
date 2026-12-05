@@ -179,7 +179,6 @@ export {
 	buildTypeParametersElements,
 	buildTupleTypeMembers,
 	buildImportClauseGroup,
-	buildUsingDeclarationArm,
 	buildCatchClauseGroup,
 	buildAmbientDeclarationGlobal,
 	buildAmbientDeclarationModule,

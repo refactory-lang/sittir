@@ -120,10 +120,16 @@
 (lexical_declaration kind: "const") @declaration.variable.constant
 (lexical_declaration kind: "let") @declaration.variable.reassignable
 (variable_declaration) @declaration.variable.reassignable.function_scoped
+(using_declaration) @declaration.variable
+(using_declaration "using" @disposable)
+(using_declaration await: _ @async)
 (for_initializer_let_const_kind) @declaration.variable
 (for_initializer_let_const_kind kind: "const") @declaration.variable.constant
 (for_initializer_let_const_kind kind: "let") @declaration.variable.reassignable
 (for_initializer_var_kind) @declaration.variable.reassignable.function_scoped
+(for_initializer_using_kind) @declaration.variable
+(for_initializer_using_kind "using" @disposable)
+(for_initializer_using_kind await: _ @async)
 (variable_declarator_plain) @declaration.variable
 (variable_declarator_definite) @declaration.variable
 (variable_declarator_definite "!" @definite)
@@ -219,6 +225,8 @@
 (for_declaration_let_const_kind kind: "const") @declaration.variable.constant
 (for_declaration_let_const_kind kind: "let") @declaration.variable.reassignable
 (for_declaration_using_kind) @declaration.variable
+(for_declaration_using_kind "using" @disposable)
+(for_declaration_using_kind await: _ @async)
 (for_declaration_var_kind left: (_) @name)
 (for_declaration_let_const_kind left: (_) @name)
 (for_declaration_using_kind left: (_) @name)

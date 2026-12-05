@@ -217,6 +217,12 @@ describe('checkInput', () => {
 		expect(() => checkInput(config, [{ value: 1 }], ['value'])).not.toThrow();
 	});
 
+	it('refuses an option key the form keys leave out, though the row holds it', () => {
+		const optioned = { ...config, options: ['terminator'] } as const;
+		expect(() => checkInput(optioned, [{ value: 1, terminator: 1 }], ['value'])).toThrow("case: undeclared config key 'terminator'");
+		expect(() => checkInput(optioned, [{ value: 1, terminator: 1 }], ['value', 'terminator'])).not.toThrow();
+	});
+
 	it('admits absent items in a list that holds holes', () => {
 		expect(() => checkInput(holes, [1, undefined, null])).not.toThrow();
 	});

@@ -3039,3 +3039,15 @@ The clauses switch patterns add members to: `Clause.Case.Switch`, whose case gai
 ### `packages/types/src/vocabulary/features/java-statements/clause.ts::Clause`
 
 The clauses Java's statements add: `Clause.Case.Switch.Rule`, the arrow form `case 1 -> f();` of a switch case, a refinement of `clause.case.switch` whose expression body is its `body`.
+
+### `packages/types/src/vocabulary/features/resource-management/disposable-declarations/index.ts::DisposableDeclarations`
+
+Disposable declarations: a binding disposed of when its scope exits, JavaScript's `using` and `await using`. It adds the `disposable` and `async` flags to `declaration.variable`, as tsc's `Using` and `AwaitUsing` declaration flags hold them.
+
+### `packages/types/src/vocabulary/features/resource-management/disposable-declarations/declaration.ts::Declaration`
+
+The declarations disposable declarations add flags to: `Declaration.Variable`, which gains `disposable` and `async`.
+
+### `packages/types/src/vocabulary/features/resource-management/disposable-declarations/declaration.ts::Declaration::Variable`
+
+The variable declaration's flags under disposable declarations. `disposable` marks a `using` binding and is set on every one; `async` marks `await using`, which is disposable too (tsc's `AwaitUsing = Const | Using`). Each flag sits on the token that says it, so `using x` reads `[disposable]` and `await using x` reads `[disposable, async]`, in a statement, a `for…of` head and a counted loop's initializer alike.

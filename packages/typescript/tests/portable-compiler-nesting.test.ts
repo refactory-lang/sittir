@@ -63,6 +63,40 @@ describe.each(Object.entries(engines))('typescript reads nest as tsc nests them,
 		await buildsBack(source);
 	});
 
+	const usingDeclarationOf = (statement: Read): Read => {
+		const inner = (statement.statements as readonly Read[])[0]!;
+		if (inner.$path === 'statement.loop.for_each') return inner.target as Read;
+		if (inner.$path === 'statement.loop.counted') return inner.initializer as Read;
+		return inner;
+	};
+
+	it.each([
+		['async function g() { for (await using x of xs) {} }', ['async', 'disposable']],
+		['async function g() { await using r = f(); }', ['async', 'disposable']],
+		['async function g() { for (await using r = f(); ;) {} }', ['async', 'disposable']],
+		['async function g() { for (using x of xs) {} }', ['disposable']],
+		['async function g() { using r = f(), s = h(); }', ['disposable']],
+		['async function g() { for (using r = f(); ;) {} }', ['disposable']]
+	])('a using declaration is a disposable variable declaration, and await using an async one too: %s', async (source, flags) => {
+		const declaration = usingDeclarationOf(await statementOf(source));
+		expect(declaration).toMatchObject({ $path: 'declaration.variable' });
+		expect([...((declaration.$flags as readonly string[] | undefined) ?? [])].sort()).toEqual(flags);
+		expect(declaration).not.toHaveProperty('kind');
+		await buildsBack(source);
+	});
+
+	it.each([
+		['async function g() { for (using x of xs) {} }', 'async function g() { for (await using x of xs) {} }'],
+		['async function g() { using r = f(); }', 'async function g() { await using r = f(); }'],
+		['async function g() { for (using r = f(); ;) {} }', 'async function g() { for (await using r = f(); ;) {} }']
+	])('a using declaration built with async set renders await using: %s', async (source, rendered) => {
+		const { read, build } = await runtime;
+		const file = read(engine.parse(source) as never) as { statements: Read[] };
+		const declaration = usingDeclarationOf(file.statements[0]!) as { $flags?: readonly string[] };
+		(declaration as { $flags: readonly string[] }).$flags = [...(declaration.$flags ?? []), 'async'];
+		expect(withoutSpace(String(engine.render(build(file as never) as never)))).toBe(withoutSpace(rendered));
+	});
+
 	it('a switch case holds its labels, each the expression itself, and default is a text label', async () => {
 		const source = 'switch (x) { case 1: f(); case 2: case 3: g(); break; default: h(); }';
 		const integer = (n: number) => ({ $path: 'literal.number.integer', $value: n });

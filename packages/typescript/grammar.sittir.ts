@@ -31,8 +31,6 @@ import {
 } from '../codegen/src/dsl/dsl-authoring.ts';
 
 
-const USING_FORMS = { plain: { 'kind:': 'using' }, await: { 'kind:': 'await using' } } as const;
-
 const AUTO_ACCESSOR_RULING = 'An auto-accessor takes no declare, readonly or ?: its arm admits an accessibility modifier, static, abstract and override, then accessor.';
 
 const PUBLIC_FIELD_DEFINITION_ACCEPTED = [
@@ -467,8 +465,11 @@ export default grammar(enrich(base), wire({
 			'.': refine({ dot: { 'operator:': '.' }, optional: { 'operator:': '?.' } }, { default: 'dot' })
 		},
 
-		using_declaration: { '.': refine(USING_FORMS, { default: 'plain' }) },
-		for_declaration_using_kind: { '.': refine(USING_FORMS, { default: 'plain' }) },
+		using_declaration: {
+			0: () => seq(optional(field('await', 'await')), 'using'),
+			1: field('declarators'),
+			2: field('terminator')
+		},
 
 		property_signature: {
 			'2/0': field('override'),
@@ -710,7 +711,7 @@ export default grammar(enrich(base), wire({
 			return choice(
 				seq(field('kind', $._kind), declarators()),
 				seq('var', declarators()),
-				seq(field('kind', choice('using', $.using_declaration_arm)), declarators())
+				seq(optional(field('await', 'await')), 'using', declarators())
 			);
 		}),
 		expression: reauthored('accepts-invalid-syntax', NAMESPACE_EXPRESSION_WITNESSES, ($, original) =>
@@ -892,7 +893,7 @@ export default grammar(enrich(base), wire({
 			choice(
 				copy.base('for_header_arm1'),
 				edit(copy.base('for_header_arm2'), { 2: field('terminator') }, { '2/0/0': alias('automatic_semicolon') }),
-				edit(copy.base('for_header_arm3'), { 2: field('terminator') }, { '2/0/0': alias('automatic_semicolon') })
+				edit(copy.base('for_header_arm3'), { 0: () => seq(optional(field('await', 'await')), 'using'), 2: field('terminator') }, { '2/0/0': alias('automatic_semicolon') })
 			)
 		),
 

@@ -66,9 +66,9 @@ export const records = {
 	UsingDeclarationNode: {
 		words: 5,
 		builtWords: 5,
-		kind: { word: 2, width: 1, forms: 2, built: 2 },
-		variable_declarator: { word: 3, width: 1, run: 3, forms: 1, built: 3 },
-		automatic_semicolon: { word: 4, width: 1, forms: 2, built: 4 }
+		async_: { word: 2, bit: 0 },
+		declarators: { word: 3, width: 1, run: 3, forms: 1, built: 3 },
+		terminator: { word: 4, width: 1, forms: 2, built: 4 }
 	},
 	StatementBlockNode: {
 		words: 4,
@@ -1033,7 +1033,7 @@ export const records = {
 	ForDeclarationUsingKindNode: {
 		words: 7,
 		builtWords: 5,
-		kind: { word: 2, width: 1, forms: 2, built: 2 },
+		async_: { word: 2, bit: 0 },
 		name: { word: 3, width: 3, forms: 1, built: 3 },
 		terminator: { word: 6, width: 1, forms: 18, built: 4 }
 	},
@@ -1051,7 +1051,7 @@ export const records = {
 	ForInitializerUsingKindNode: {
 		words: 4,
 		builtWords: 4,
-		kind: { word: 2, width: 1, forms: 2, built: 2 },
+		async_: { word: 2, bit: 0 },
 		declarators: { word: 3, width: 1, run: 3, forms: 1, built: 3 }
 	},
 	FormalParametersSetAccessorSignatureNode: {

@@ -179,7 +179,6 @@ export {
 	coerceToTypeParametersElements as buildTypeParametersElements,
 	coerceToTupleTypeMembers as buildTupleTypeMembers,
 	coerceToImportClauseGroup as buildImportClauseGroup,
-	coerceToUsingDeclarationArm as buildUsingDeclarationArm,
 	coerceToCatchClauseGroup as buildCatchClauseGroup,
 	coerceToAmbientDeclarationGlobal as buildAmbientDeclarationGlobal,
 	coerceToAmbientDeclarationModule as buildAmbientDeclarationModule,

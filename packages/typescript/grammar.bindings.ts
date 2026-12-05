@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "b0c2f98152b04421355b1dffb9d5a520b02cd019b8e9e2f37686f6e52b8b8e81";
+export const hash = "5482c18eee42de47de230adca3f91103edcbe4ebc7a8fb7df463180e5a535543";
 
 export const renames = {
 	program: "file",
@@ -123,7 +123,7 @@ export default grammar(
 			_for_header: { "1/0": field("target"), "1/1": field("target"), "3": field("iterable") },
 			_for_header_arm1_for_declaration: { "1": field("name") },
 			_for_header_arm2_for_declaration: { "1": field("name") },
-			_for_header_arm3_for_declaration: { "1": field("name") },
+			_for_header_arm3_for_declaration: { "0/0/0": field("async"), "0/1": field("disposable"), "1": field("name") },
 			_jsx_element_name: { "-2": alias("qualified_identifier") },
 			_module: { "0/0/2": alias("qualified_identifier") },
 			_number: { "1": field("value") },
@@ -137,6 +137,7 @@ export default grammar(
 			export_statement_equals_export: { "2": field("value") },
 			extends_type_clause: { "1/0/0/1": alias("qualified_identifier"), "1/1/0/1/0/1": alias("qualified_identifier") },
 			for_in_statement: { "1/0": field("async") },
+			for_initializer_using_kind: { "0/0": field("async"), "1": field("disposable") },
 			generator_function: { "2": field("generator") },
 			generator_function_declaration: { "2": field("generator") },
 			generic_type: { "0/0/1": alias("qualified_identifier") },
@@ -158,6 +159,7 @@ export default grammar(
 			try_statement: { "2/0": field("handlers") },
 			tuple_type: { "1/0": field("tuple_type_members") },
 			type_parameter: { "3": field("default") },
+			using_declaration: { "0/0/0": field("async"), "0/1": field("disposable") },
 			variable_declarator_definite: { "1": field("definite") },
 			formal_parameters_elements: { ".": lead("formal_parameter", "receiver", match("required_parameter", { "pattern": [match("this")] }, "receiver_parameter_declaration")) },
 			class_body_member_method: { "(method_definition)/(method_definition_plain)": ($, member) => choice(member, prec.dynamic(1, alias(edit(copy("method_definition_plain"), { "name:": alias("constructor", $.property_identifier), "static:": blank(), "override:": blank(), "readonly:": blank(), "async:": blank(), "generator:": blank(), "optional:": blank(), "(_call_signature)": edit(copy("_call_signature"), { "type_parameters:": blank(), "return_type:": blank() }) }), $.constructor_declaration))) },

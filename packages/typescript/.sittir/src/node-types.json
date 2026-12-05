@@ -3569,17 +3569,23 @@
     "type": "for_declaration_using_kind",
     "named": true,
     "fields": {
-      "kind": {
+      "async": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "await",
+            "named": false
+          }
+        ]
+      },
+      "disposable": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "using",
             "named": false
-          },
-          {
-            "type": "using_declaration_arm",
-            "named": true
           }
         ]
       },
@@ -3763,6 +3769,16 @@
     "type": "for_initializer_using_kind",
     "named": true,
     "fields": {
+      "async": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "await",
+            "named": false
+          }
+        ]
+      },
       "declarators": {
         "multiple": true,
         "required": true,
@@ -3773,17 +3789,13 @@
           }
         ]
       },
-      "kind": {
+      "disposable": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "using",
             "named": false
-          },
-          {
-            "type": "using_declaration_arm",
-            "named": true
           }
         ]
       }
@@ -8817,21 +8829,17 @@
     "type": "using_declaration",
     "named": true,
     "fields": {
-      "kind": {
+      "async": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
-            "type": "using",
+            "type": "await",
             "named": false
-          },
-          {
-            "type": "using_declaration_arm",
-            "named": true
           }
         ]
       },
-      "variable_declarator": {
+      "declarators": {
         "multiple": true,
         "required": true,
         "types": [
@@ -8840,23 +8848,32 @@
             "named": true
           }
         ]
+      },
+      "disposable": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "using",
+            "named": false
+          }
+        ]
+      },
+      "terminator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "automatic_semicolon",
+            "named": true
+          }
+        ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "automatic_semicolon",
-          "named": true
-        }
-      ]
     }
-  },
-  {
-    "type": "using_declaration_arm",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "variable_declaration",

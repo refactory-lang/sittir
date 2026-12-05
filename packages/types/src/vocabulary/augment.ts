@@ -60,6 +60,7 @@ import type * as defaultArguments from './features/default-arguments/index.ts';
 import type * as defaultParameterForms from './features/default-arguments/default-parameter-forms/index.ts';
 import type * as deferredExecution from './features/deferred-execution/index.ts';
 import type * as destructuring from './features/destructuring/index.ts';
+import type * as disposableDeclarations from './features/resource-management/disposable-declarations/index.ts';
 import type * as docComments from './features/doc-comments/index.ts';
 import type * as dynamicScope from './features/dynamic-scope/index.ts';
 import type * as ellipsisLiteral from './features/ellipsis-literal/index.ts';
@@ -2858,6 +2859,11 @@ declare module './declaration.ts' {
 				features.RustDeclarations,
 				rustDeclarations.Declaration.Variable<G, K>['alternative']
 			>;
+			readonly async?: gate.In<
+				G,
+				features.DisposableDeclarations,
+				disposableDeclarations.Declaration.Variable<G, K>['async']
+			>;
 			readonly byReference?: gate.In<G, features.References, references.Declaration.Variable<G, K>['byReference']>;
 			readonly declarators?: gate.In<
 				G,
@@ -2873,6 +2879,11 @@ declare module './declaration.ts' {
 				G,
 				features.JavaDeclarations,
 				javaDeclarations.Declaration.Variable<G, K>['dimensions']
+			>;
+			readonly disposable?: gate.In<
+				G,
+				features.DisposableDeclarations,
+				disposableDeclarations.Declaration.Variable<G, K>['disposable']
 			>;
 			readonly mutable?: gate.In<G, features.RustDeclarations, rustDeclarations.Declaration.Variable<G, K>['mutable']>;
 			readonly names?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.Variable<G, K>['names']>;
@@ -8314,62 +8325,82 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.type_parameter': { readonly const: object };
 		readonly 'declaration.variable': {
+			readonly async: features.DisposableDeclarations;
 			readonly byReference: features.References;
 			readonly definite: features.NonNullAssertions;
+			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly static: features.StaticStorage;
 		};
 		readonly 'declaration.variable.constant': {
+			readonly async: features.DisposableDeclarations;
 			readonly byReference: features.References;
 			readonly definite: features.NonNullAssertions;
+			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly static: features.StaticStorage;
 		};
 		readonly 'declaration.variable.pattern': {
+			readonly async: features.DisposableDeclarations;
 			readonly byReference: features.References;
 			readonly definite: features.NonNullAssertions;
+			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly static: features.StaticStorage;
 		};
 		readonly 'declaration.variable.private': {
+			readonly async: features.DisposableDeclarations;
 			readonly byReference: features.References;
 			readonly definite: features.NonNullAssertions;
+			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly static: features.StaticStorage;
 		};
 		readonly 'declaration.variable.public': {
+			readonly async: features.DisposableDeclarations;
 			readonly byReference: features.References;
 			readonly definite: features.NonNullAssertions;
+			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly static: features.StaticStorage;
 		};
 		readonly 'declaration.variable.public.internal': {
+			readonly async: features.DisposableDeclarations;
 			readonly byReference: features.References;
 			readonly definite: features.NonNullAssertions;
+			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly static: features.StaticStorage;
 		};
 		readonly 'declaration.variable.public.parent': {
+			readonly async: features.DisposableDeclarations;
 			readonly byReference: features.References;
 			readonly definite: features.NonNullAssertions;
+			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly static: features.StaticStorage;
 		};
 		readonly 'declaration.variable.public.restricted': {
+			readonly async: features.DisposableDeclarations;
 			readonly byReference: features.References;
 			readonly definite: features.NonNullAssertions;
+			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly static: features.StaticStorage;
 		};
 		readonly 'declaration.variable.reassignable': {
+			readonly async: features.DisposableDeclarations;
 			readonly byReference: features.References;
 			readonly definite: features.NonNullAssertions;
+			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly static: features.StaticStorage;
 		};
 		readonly 'declaration.variable.reassignable.function_scoped': {
+			readonly async: features.DisposableDeclarations;
 			readonly byReference: features.References;
 			readonly definite: features.NonNullAssertions;
+			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly static: features.StaticStorage;
 		};

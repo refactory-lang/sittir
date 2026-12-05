@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "39768ce9cad6824db93b62d98b179da09cb9e43e81f89176ecc2659c58e57e2d",
-		"wasm": "dcf831d30f7137c300fbd6cf149d03a0695a558e7e5c3feb550dae5e1a0a9a9f"
+		"source": "f9cd3d2f57f873dc5062489cc9be5d7e4bcb757cea89c157afb7143989ab373e",
+		"wasm": "3f1ad5df5c1e979abbef8db1678e04533aee29daf22dc27810f258b47dc46477"
 	},
-	"inputs": "07b73f54893930489081160b0b9bdbc5c2e4a2892c69774f8aa0cdc46a1033b2",
+	"inputs": "d2aa7f53c320397b61ef26b1f1fc4312c066fcb0296701c96ecf8360461a78ea",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven"},
 		{"seam":"_expressions:members.1","next":"proven"},
@@ -417,9 +417,9 @@
 		"|"
 	],
 	"blocked": [
-		{"seam":"flow_maybe_type:members.1","pair":"?.","states":[2,3,202,218,222,224,227,232],"reasons":["spaced text has a parse error at the seam"]},
-		{"seam":"flow_maybe_type:members.1","pair":"??","states":[2,3,202,218,222,224,227,232],"reasons":["spaced text has a parse error at the seam"]},
-		{"seam":"regex:members.1","pair":"/=","states":[2,3,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,161,162,163,164,165,166,167,577,578,579,580],"reasons":["the tight text does not parse as built"]}
+		{"seam":"flow_maybe_type:members.1","pair":"?.","states":[2,3,201,220,225,226,231,244],"reasons":["spaced text has a parse error at the seam"]},
+		{"seam":"flow_maybe_type:members.1","pair":"??","states":[2,3,201,220,225,226,231,244],"reasons":["spaced text has a parse error at the seam"]},
+		{"seam":"regex:members.1","pair":"/=","states":[2,3,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,160,161,162,163,164,165,166,167,168,578,579,580,581],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},

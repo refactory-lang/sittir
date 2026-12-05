@@ -3132,8 +3132,34 @@
 			"field": "for_declaration_using_kind_before"
 		},
 		{
-			"kind": "slot",
-			"name": "kind"
+			"kind": "if",
+			"arms": [
+				{
+					"test": "async",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "async"
+						},
+						{
+							"kind": "seam",
+							"field": "async_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "disposable_before"
+		},
+		{
+			"kind": "text",
+			"text": "using"
+		},
+		{
+			"kind": "seam",
+			"field": "disposable_after"
 		},
 		{
 			"kind": "slot",
@@ -3348,8 +3374,34 @@
 			"field": "for_initializer_using_kind_before"
 		},
 		{
-			"kind": "slot",
-			"name": "kind"
+			"kind": "if",
+			"arms": [
+				{
+					"test": "async",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "async"
+						},
+						{
+							"kind": "seam",
+							"field": "async_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "disposable_before"
+		},
+		{
+			"kind": "text",
+			"text": "using"
+		},
+		{
+			"kind": "seam",
+			"field": "disposable_after"
 		},
 		{
 			"kind": "slot",
@@ -9823,16 +9875,42 @@
 			"field": "using_declaration_before"
 		},
 		{
-			"kind": "slot",
-			"name": "kind"
+			"kind": "if",
+			"arms": [
+				{
+					"test": "async",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "async"
+						},
+						{
+							"kind": "seam",
+							"field": "async_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "disposable_before"
+		},
+		{
+			"kind": "text",
+			"text": "using"
+		},
+		{
+			"kind": "seam",
+			"field": "disposable_after"
 		},
 		{
 			"kind": "slot",
-			"name": "variable_declarator"
+			"name": "declarators"
 		},
 		{
 			"kind": "slot",
-			"name": "automatic_semicolon"
+			"name": "terminator"
 		},
 		{
 			"kind": "seam",
