@@ -3170,10 +3170,14 @@ an id are one pair, not a failure.
 ### `packages/codegen/src/emitters/render-module.ts::renderAnyNode`
 
 `AnyNode`: one payload variant per node that is not a fixed literal, one
-unit variant per fixed-literal kind (`collectFixedLiterals`), and `Verbatim`.
-Each kind id is claimed once: node claims first, then each literal's own id
-(`FixedLiteral.ownId`), and an id that alias-collapsed kinds share goes to its
-first claimant. Each claim prints as the variant's `#[kind]` line
+unit variant per fixed-literal kind and per fixed-text alias
+(`anyNodeUnitsOf`), and `Verbatim`.
+Each kind id is claimed once: node claims first, then each unit's claims, and
+an id that alias-collapsed kinds share goes to its first claimant. A fixed-text
+alias claims its own id, which its storage's variant then leaves out: a unit
+variant stores no id and the codec writes its first claim, so one variant
+claiming both would give a node read on its own (by its index) the storage's
+kind id. Each claim prints as the variant's `#[kind]` line
 (`variantKindLines`), which is what the derive's codec decodes from.
 
 `Verbatim` carries `#[node(error)]`, not `#[node(verbatim)]`: an
@@ -14622,6 +14626,16 @@ A kind's native node slots in number order, the list `nodeSlotNumbers` numbers (
 ### `packages/codegen/src/emitters/render-module.ts::StructSlot`
 
 A slot of a kind's native node struct: the model slot, the node that owns it (the kind itself, or the hidden helper its slot comes from), and whether the struct holds it optional although its model slot may be required, as it does a helper's slot.
+
+### `packages/codegen/src/emitters/render-module.ts::anyNodeUnitsOf`
+
+`AnyNode`'s unit variants: one per fixed-literal kind, then one per fixed-text
+alias, named by the alias and claiming its kind id alone. An alias variant
+renders and prepares as its storage's literal does (`FixedAlias.storageKind`),
+and answers `kind_in` with its own id. Every other enum names a fixed-text
+alias's node through its storage's literal (`fixedLiteralOf`); a supertype's
+conversion into `AnyNode` takes the unit that claims every id its variant
+claims.
 
 ### `packages/codegen/src/emitters/shared.ts::EnumArm`
 

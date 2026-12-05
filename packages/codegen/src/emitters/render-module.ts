@@ -663,10 +663,10 @@ function renderTypedDispatch(
 			subject.type,
 			[
 				...payloadNodes.map((node) => ({ variant: rustNodeVariantName(node), payload: true })),
-				...[...fixed.values()].map((literal) => ({
-					variant: literal.variant,
+				...anyNodeUnitsOf(fixed).map(({ variant, literal, ownId }) => ({
+					variant,
 					payload: literal.edged,
-					ids: literal.ownId === undefined ? [] : [literal.ownId]
+					ids: ownId === undefined ? [] : [ownId]
 				}))
 			],
 			[]
@@ -675,7 +675,7 @@ function renderTypedDispatch(
 		`    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {`,
 		`        match self {`,
 		...payloadNodes.map((node) => `            ${subject.path}::${rustNodeVariantName(node)}(t) => t.render(w),`),
-		...[...fixed.values()].map((literal) => `            ${fixedRenderArm(`${subject.path}::${literal.variant}`, literal)}`),
+		...anyNodeUnitsOf(fixed).map(({ variant, literal }) => `            ${fixedRenderArm(`${subject.path}::${variant}`, literal)}`),
 		`            ${subject.path}::Verbatim(t) => t.render(w),`,
 		`        }`,
 		`    }`,
@@ -1740,7 +1740,7 @@ function anyNodePrepareArms(
 ): PrepareArm[] {
 	return [
 		...payloadNodes.map((node) => ({ variant: rustNodeVariantName(node), payload: true })),
-		...[...fixed.values()].map((literal) => ({ variant: literal.variant, payload: false, edged: literal.edged })),
+		...anyNodeUnitsOf(fixed).map(({ variant, literal }) => ({ variant, payload: false, edged: literal.edged })),
 		{ variant: 'Verbatim', payload: true }
 	];
 }
@@ -1901,7 +1901,9 @@ function emitSupertypeNodeEnum(
 		const boxed = isBoxed(subNode);
 		if (isFixedTextLeaf(subNode)) {
 			const unit = fixedLiteralOf(fixed, subKind);
-			lines.push(`        ${fixedPattern(`${enumName}::${variant}`, unit, 'edges')} => ${fixedPattern(`AnyNode::${variant}`, unit, 'edges')},`);
+			const claimed = claimedBy.get(variant) ?? [];
+			const target = anyNodeUnitsOf(fixed).find((any) => any.literal === unit && claimed.every((id) => any.claims.includes(id)))?.variant ?? variant;
+			lines.push(`        ${fixedPattern(`${enumName}::${variant}`, unit, 'edges')} => ${fixedPattern(`AnyNode::${target}`, unit, 'edges')},`);
 		} else if (storageNodeOf(subNode) instanceof AssembledSupertype) {
 			const subBridgeFn = `${rustSnakeIdent(subNode.typeName)}_node_to_any`;
 			if (boxed) {
@@ -2637,11 +2639,12 @@ function renderAnyNode(
 		const variant = rustNodeVariantName(node);
 		claimedBy.set(variant, [...(claimedBy.get(variant) ?? []), id]);
 	}
-	for (const literal of fixed.values()) {
-		for (const id of [...(literal.ownId === undefined ? [] : [literal.ownId]), ...literal.displayIds]) {
+	const units = anyNodeUnitsOf(fixed);
+	for (const unit of units) {
+		for (const id of unit.claims) {
 			if (emittedNodeIds.has(id)) continue;
 			emittedNodeIds.add(id);
-			claimedBy.set(literal.variant, [...(claimedBy.get(literal.variant) ?? []), id]);
+			claimedBy.set(unit.variant, [...(claimedBy.get(unit.variant) ?? []), id]);
 		}
 	}
 
@@ -2651,15 +2654,15 @@ function renderAnyNode(
 		lines.push(...variantKindLines('AnyNode', variant, node, claimedBy.get(variant) ?? [], read));
 		lines.push(`    ${variant}(${choicePayloadType(node, read)}),`);
 	}
-	for (const literal of fixed.values()) {
-		lines.push(...variantKindLines('AnyNode', literal.variant, undefined, claimedBy.get(literal.variant) ?? [], read));
-		lines.push(...fixedVariantLines(literal));
+	for (const { variant, literal } of units) {
+		lines.push(...variantKindLines('AnyNode', variant, undefined, claimedBy.get(variant) ?? [], read));
+		lines.push(...fixedVariantLines({ ...literal, variant }));
 	}
 	lines.push('    #[node(error)]');
 	lines.push('    Verbatim(VerbatimNode),');
 	lines.push('}');
 	lines.push('');
-	read.variants.set('AnyNode', [...payloadNodes.map(rustNodeVariantName), ...[...fixed.values()].map((literal) => literal.variant), 'Verbatim']);
+	read.variants.set('AnyNode', [...payloadNodes.map(rustNodeVariantName), ...units.map((unit) => unit.variant), 'Verbatim']);
 	admit(read, 'AnyNode', [...claimedBy.values()].flat());
 	lines.push(...prepareEnumImpl('AnyNode', anyNodePrepareArms(payloadNodes, fixed)));
 
@@ -3969,7 +3972,34 @@ interface FixedLiteral {
 
 type FixedLiterals = ReadonlyMap<string, FixedLiteral>;
 
-const fixedStorageKinds = new WeakMap<FixedLiterals, ReadonlyMap<string, string>>();
+interface FixedAlias {
+	readonly storageKind: string;
+	readonly variant: string;
+	readonly id: number | undefined;
+}
+
+const fixedAliases = new WeakMap<FixedLiterals, ReadonlyMap<string, FixedAlias>>();
+
+interface AnyNodeUnit {
+	readonly variant: string;
+	readonly literal: FixedLiteral;
+	readonly ownId: number | undefined;
+	readonly claims: readonly number[];
+}
+
+function anyNodeUnitsOf(fixed: FixedLiterals): readonly AnyNodeUnit[] {
+	const aliases = [...(fixedAliases.get(fixed)?.values() ?? [])].flatMap(({ storageKind, variant, id }) =>
+		id === undefined ? [] : [{ variant, literal: fixedLiteralOf(fixed, storageKind), ownId: id, claims: [id] }]
+	);
+	const aliasIds = new Set(aliases.map((alias) => alias.ownId));
+	const literals = [...fixed.values()].map((literal) => ({
+		variant: literal.variant,
+		literal,
+		ownId: literal.ownId,
+		claims: [...(literal.ownId === undefined ? [] : [literal.ownId]), ...literal.displayIds].filter((id) => !aliasIds.has(id))
+	}));
+	return [...literals, ...aliases];
+}
 
 function collectFixedLiterals(
 	projection: NodeProjection,
@@ -3979,7 +4009,16 @@ function collectFixedLiterals(
 	plan: RenderPlan
 ): FixedLiterals {
 	const fixed = new Map<string, FixedLiteral>();
-	fixedStorageKinds.set(fixed, new Map(projection.nodes.flatMap((node) => (node.modelType === 'alias' && isFixedTextLeaf(node) ? [[node.kind, storageNodeOf(node).kind] as const] : []))));
+	fixedAliases.set(
+		fixed,
+		new Map(
+			projection.nodes.flatMap((node) =>
+				node.modelType === 'alias' && isFixedTextLeaf(node)
+					? [[node.kind, { storageKind: storageNodeOf(node).kind, variant: rustNodeVariantName(node), id: node.kindId }] as const]
+					: []
+			)
+		)
+	);
 	const entryOf = (kind: string): KindEnumEntry | undefined => findKindEntry(kindEntries, kind);
 	const seated = seatedKindsOf(plan);
 	for (const node of projection.nodes) {
@@ -4050,7 +4089,7 @@ function collectFixedLiterals(
 }
 
 function fixedLiteralOf(fixed: FixedLiterals, kind: string, text?: string): FixedLiteral {
-	const literal = fixed.get(fixedStorageKinds.get(fixed)?.get(kind) ?? kind);
+	const literal = fixed.get(fixedAliases.get(fixed)?.get(kind)?.storageKind ?? kind);
 	if (literal === undefined) {
 		throw new Error(`render-module: '${kind}' is stored as a kind id, but no fixed-literal kind was collected for it`);
 	}

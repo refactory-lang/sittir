@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import typescript, { type Engine } from '../src/index.ts';
+import { nativeEngineOf } from '../../common/src/engine.ts';
+import { getActiveBackend } from '../src/backend.ts';
 
 type Build = Engine['build'];
 type Kinds = Engine['kinds'];
@@ -97,5 +99,27 @@ describe.each(['arena', 'object'] as const)('a name at a slot the word displays 
 		const [body] = [...e.query(e.parse('interface I { a: string; b: number }\n')).$descendants.ofType(e.kinds.InterfaceBody)];
 		const [type] = [...e.query(e.parse('type T = { a: string; b: number };\n')).$descendants.ofType(e.kinds.ObjectType)];
 		expect(String(e.render(body as never))).toBe(String(e.render(type as never)));
+	});
+});
+
+describe('a fixed-text alias read by its descendant index', () => {
+	it.each([
+		['this written as a type', 'class C { f(): this {} }\n', 'ThisType']
+	] as const)('reads %s as the kind its holder reads it', async (_case, source, kind) => {
+		using e = await createEngine(typescript);
+		const backend = getActiveBackend();
+		if (backend.name !== 'native') throw new Error('expected the native backend');
+		const engine = nativeEngineOf(backend.native);
+		const { treeId } = JSON.parse(engine.parse(source)) as { treeId: number };
+		const direct: unknown[] = [];
+		for (let index = 0; ; index++) {
+			try {
+				direct.push(engine.read(treeId, index));
+			} catch {
+				break;
+			}
+		}
+		expect(JSON.stringify(engine.read(treeId, 0, Infinity))).toMatch(new RegExp(`[:[,]${e.kinds[kind]}[,}\\]]`));
+		expect(direct.filter((node) => node === e.kinds[kind])).toHaveLength(1);
 	});
 });

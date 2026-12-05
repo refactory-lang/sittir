@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import rust, { type Engine } from '../src/index.ts';
+import { nativeEngineOf } from '../../common/src/engine.ts';
+import { getActiveBackend } from '../src/backend.ts';
 
 type Build = Engine['build'];
 
@@ -106,5 +108,28 @@ describe.each(['arena', 'object'] as const)('a name at a slot the word displays 
 		const [method] = [...e.query(e.parse('impl S {\n    pub fn m(a: u8) -> u8 { a }\n}\n')).$descendants.ofType(e.kinds.MethodDeclaration)];
 		const [item] = [...e.query(e.parse('pub fn m(a: u8) -> u8 { a }\n')).$descendants.ofType(e.kinds.FunctionItem)];
 		expect(String(e.render(method as never))).toBe(String(e.render(item as never)));
+	});
+});
+
+describe('a fixed-text alias read by its descendant index', () => {
+	it.each([
+		['self as a module', 'use self::a;\n', 'SelfModule'],
+		['a crate visibility modifier', 'crate fn f() {}\n', 'CrateVisibilityModifier']
+	] as const)('reads %s as the kind its holder reads it', async (_case, source, kind) => {
+		using e = await createEngine(rust);
+		const backend = getActiveBackend();
+		if (backend.name !== 'native') throw new Error('expected the native backend');
+		const engine = nativeEngineOf(backend.native);
+		const { treeId } = JSON.parse(engine.parse(source)) as { treeId: number };
+		const direct: unknown[] = [];
+		for (let index = 0; ; index++) {
+			try {
+				direct.push(engine.read(treeId, index));
+			} catch {
+				break;
+			}
+		}
+		expect(JSON.stringify(engine.read(treeId, 0, Infinity))).toMatch(new RegExp(`[:[,]${e.kinds[kind]}[,}\\]]`));
+		expect(direct.filter((node) => node === e.kinds[kind])).toHaveLength(1);
 	});
 });
