@@ -486,3 +486,11 @@ One spelling of a fact a container spells, from the read entry whose tests on th
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::literalValueRead`
 
 The value read a literal arm's declared value stands for: `true` or `false` for a boolean, `integer` for a whole number, `float` for any other number. The exact reads give a literal arm's value this read, and the map's scalar inputs type it (`scalarInputOf`).
+
+### `packages/codegen/src/emitters/overlays/portable/exact.ts::refinedBy`
+
+The kinds a read entry's refinements take at a path: the entries of the same kind, unplaced, under a path that refines the entry's (`portablePathHasFacts`), whose one test is a child test, with no pins, no absent or present slot and no predicate. The reader tries such a refinement first and it holds on every node whose slot holds what its test names, so the entry never reads those kinds there. An entry placed `within` another has none. The exact sets leave them out of a base path's slot (`exactSlotsOf`), and the typed module reads that slot `without` them (`emitPortableTyped`), so the slot's type and its typed read agree. typescript's `declaration.variable.pattern` takes `array_pattern` and `object_pattern` at a declarator's `name`; python's `expression.call.member` takes `attribute` at a call's `function`.
+
+### `packages/codegen/src/emitters/overlays/portable/exact.ts::exactSlotsOf`
+
+The exact set of each declared, non-flag slot of every vocabulary path the grammar reads or claims: the paths, texts, scalars and unmapped kinds the slot holds, and the raw arms with the reasons their kinds don't build back. A slot's kinds are those its read entries' routes reach at that path, narrowed by each entry's own tests (`guaranteedBy`). A base path's slot leaves out the kinds its entry's refinements take there (`refinedBy`), since the base never reads them. So typescript's `declaration.variable.name` holds only `identifier`, and `pattern.list` and `pattern.object` are `declaration.variable.pattern`'s. The grammar map types each slot from these sets.

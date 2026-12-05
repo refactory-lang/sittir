@@ -5264,10 +5264,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed;
-			readonly function:
-				| V.Read<JavaMap, 'expression.member'>
-				| V.Read<JavaMap, 'identifier'>
-				| T.MethodInvocationArm.Parsed;
+			readonly function: V.Read<JavaMap, 'identifier'>;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -7483,7 +7480,6 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.interface': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type_parameter': { readonly bounds: 'clause.bounds' };
-		readonly 'expression.call': { readonly function: 'expression.member' };
 		readonly 'expression.call.member': { readonly function: 'expression.member' };
 		readonly 'expression.lambda': { readonly parameters: 'declaration.parameter.receiver' };
 		readonly 'literal.string': { readonly elements: 'expression.interpolation' };
@@ -11123,7 +11119,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string.multiline': 'multiline';
 				readonly 'statement.switch': 'switch';
 			};
-			readonly function: { readonly 'expression.member': 'member' };
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';

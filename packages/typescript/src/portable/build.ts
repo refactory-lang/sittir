@@ -24110,13 +24110,7 @@ const declaration_variable$208_declarators = (value: declaration_variable$208_de
 type declaration_variable$441_name$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object'];
+	| TypeScriptMap['nodes']['identifier'];
 const declaration_variable$441_name = (value: declaration_variable$441_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -24137,12 +24131,6 @@ const declaration_variable$441_name = (value: declaration_variable$441_name$Item
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
-		case 'list':
-		case 'pattern.list':
-			return unbuilt('declaration.variable.name', value);
-		case 'object':
-		case 'pattern.object':
-			return unbuilt('declaration.variable.name', value);
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}
@@ -25072,13 +25060,7 @@ const declaration_variable$441_value = (value: declaration_variable$441_value$It
 type declaration_variable$442_name$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'pattern.list'>
-	| TailInput<TypeScriptMap, 'pattern.list', 'list'>
-	| TypeScriptMap['nodes']['pattern.list']
-	| BuildInput<TypeScriptMap, 'pattern.object'>
-	| TailInput<TypeScriptMap, 'pattern.object', 'object'>
-	| TypeScriptMap['nodes']['pattern.object'];
+	| TypeScriptMap['nodes']['identifier'];
 const declaration_variable$442_name = (value: declaration_variable$442_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -25099,12 +25081,6 @@ const declaration_variable$442_name = (value: declaration_variable$442_name$Item
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
-		case 'list':
-		case 'pattern.list':
-			return unbuilt('declaration.variable.name', value);
-		case 'object':
-		case 'pattern.object':
-			return unbuilt('declaration.variable.name', value);
 		default:
 			return unbuilt('declaration.variable.name', value);
 	}

@@ -9,7 +9,7 @@ import type { NodeMap } from '../../../compiler/types.ts';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { storageKeyOf } from '../../../compiler/model/node-map.ts';
 import { hasCatalogEntry, kindDiscriminantExpr, kindIdMemberName, type KindEnumEntry } from '../../kind-discriminant.ts';
-import { exactReadsOf, exactSlotsOf, type ExactReads, type ExactSet, type ExactSlots, type ValueRead } from './exact.ts';
+import { exactReadsOf, exactSlotsOf, refinedBy, type ExactReads, type ExactSet, type ExactSlots, type ValueRead } from './exact.ts';
 import { emitGrammarMap, grammarMapName, mapNeverOf, unmappedKindsBlock, unmappedName, type MapDecided, type MapTails, type UnformedTest } from './grammar-map.ts';
 
 export interface PortableTypedInput {
@@ -360,7 +360,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 		readonly optional: boolean;
 		readonly present: readonly PresentStep[];
 	}
-	const readOf = (kind: string, route: SlotRoute, sure: Guaranteed, closed: ReadonlySet<string>): RouteRead | { readonly reason: string } | null => {
+	const readOf = (kind: string, route: SlotRoute, sure: Guaranteed, closed: ReadonlySet<string>, refined: (path: readonly SlotStep[]) => readonly string[]): RouteRead | { readonly reason: string } | null => {
 		const spelled = spelledMemberText(model, route);
 		if (spelled !== undefined) return { body: q(spelled), list: false, optional: false, present: [] };
 		if (route.path === undefined) return { reason: route.route === 'presence' ? 'a presence route that is not a flag' : `no path for its ${route.route} route` };
@@ -378,7 +378,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 			return id === undefined ? { reason: `${selected} has no kind id` } : { body: `${reader}(of(${chain.expr}, ${id}))`, list: listsOnly({ ...chain.last, kinds: [selected] }), optional, present };
 		}
 		if (chain.last.storage === 'boolean' || chain.last.storage === 'count') return { body: chain.expr, list: false, optional: false, present };
-		const except = [...(route.route === 'slot' ? (route.except ?? []) : []), ...chain.last.kinds.filter((k) => closed.has(k))].flatMap((k) => concreteKinds(model, [k]).flatMap((c) => idOf(c) ?? []));
+		const except = [...(route.route === 'slot' ? (route.except ?? []) : []), ...chain.last.kinds.filter((k) => closed.has(k)), ...refined(route.path)].flatMap((k) => concreteKinds(model, [k]).flatMap((c) => idOf(c) ?? []));
 		const read = except.length > 0 ? `${reader}(without(${chain.expr}, ${[...new Set(except)].join(', ')}))` : `${reader}(${chain.expr})`;
 		const holdsList = chain.last.multiple || listsOnly(chain.last);
 		const body = route.list === true && !holdsList ? `listed(${read})` : read;
@@ -426,10 +426,11 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 			const readsByName = new Map<string, RouteRead[]>();
 			const sure = guaranteedBy(model, entry);
 			const closed = new Set(freeTextClosedBy.get(entry) ?? []);
+			const refined = refinedBy(model, list, entry);
 			for (const route of token(kind) ? [] : entry.slots) {
 				if (route.flag === true) continue;
 				const pin = pins.get(route.name);
-				const read = pin !== undefined ? { body: q(pin), list: false, optional: false, present: [] } : readOf(kind, route, sure, closed);
+				const read = pin !== undefined ? { body: q(pin), list: false, optional: false, present: [] } : readOf(kind, route, sure, closed, refined);
 				if (read === null) continue;
 				if ('reason' in read) {
 					unemitted.push({ kind, vocab: entry.vocab, slot: route.name, reason: read.reason });

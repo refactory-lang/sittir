@@ -20652,9 +20652,6 @@ const expression_call$192_arguments$item = (value: expression_call$192_arguments
 };
 type expression_call$192_function$Item =
 	| Text<JavaMap, 'identifier'>
-	| PathInput<JavaMap, 'expression.member'>
-	| TailInput<JavaMap, 'expression.member', 'member'>
-	| JavaMap['nodes']['expression.member']
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier'];
 const expression_call$192_function = (value: expression_call$192_function$Item) => {
@@ -20670,10 +20667,6 @@ const expression_call$192_function = (value: expression_call$192_function$Item) 
 		return unseated('expression.call.function', value);
 	}
 	switch (value.$path) {
-		case undefined:
-		case 'member':
-		case 'expression.member':
-			return unbuilt('expression.call.function', value);
 		case 'identifier':
 			return identifier$1(value);
 		default:

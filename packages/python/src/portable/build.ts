@@ -47367,7 +47367,7 @@ type expression_call$229_function$Item =
 	| TailInput<PythonMap, 'expression.call', 'call'>
 	| PythonMap['nodes']['expression.call']
 	| BuildInput<PythonMap, 'expression.call.member'>
-	| TailInput<PythonMap, 'expression.call.member', 'call.member'>
+	| TailInput<PythonMap, 'expression.call.member', 'member'>
 	| PythonMap['nodes']['expression.call.member']
 	| BuildInput<PythonMap, 'expression.collection.list'>
 	| TailInput<PythonMap, 'expression.collection.list', 'collection.list'>
@@ -47393,8 +47393,6 @@ type expression_call$229_function$Item =
 	| BuildInput<PythonMap, 'expression.comprehension.set'>
 	| TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>
 	| PythonMap['nodes']['expression.comprehension.set']
-	| BuildInput<PythonMap, 'expression.member'>
-	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
 	| TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>
 	| PythonMap['nodes']['expression.parenthesized']
@@ -47594,7 +47592,7 @@ const expression_call$229_function = (value: expression_call$229_function$Item) 
 		case 'call':
 		case 'expression.call':
 			return expression_call$229(value);
-		case 'call.member':
+		case 'member':
 		case 'expression.call.member':
 			return unbuilt('expression.call.function', value);
 		case 'collection.list':
@@ -47621,8 +47619,6 @@ const expression_call$229_function = (value: expression_call$229_function$Item) 
 		case 'comprehension.set':
 		case 'expression.comprehension.set':
 			return expression_comprehension_set$245(value);
-		case 'expression.member':
-			return unbuilt('expression.call.function', value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return expression_parenthesized$247(value);

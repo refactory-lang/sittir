@@ -2678,14 +2678,6 @@
   {
     "scope": "grammar",
     "grammar": "java",
-    "code": "portable-emit-unplaced-path",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.call.function: expression.member has no arm that fits function's seats"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,

@@ -4108,38 +4108,6 @@
   {
     "scope": "grammar",
     "grammar": "typescript",
-    "code": "portable-emit-unplaced-path",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: pattern.list has no arm that fits name's seats"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unplaced-path",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: pattern.object has no arm that fits name's seats"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unplaced-path",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: pattern.list has no arm that fits name's seats"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unplaced-path",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: pattern.object has no arm that fits name's seats"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,

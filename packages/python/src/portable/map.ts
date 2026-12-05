@@ -13558,7 +13558,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
 				| V.Read<PythonMap, 'expression.comprehension.set'>
-				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.parenthesized'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
@@ -13600,7 +13599,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
 				| T.Await.Parsed
 				| T.BinaryOperator.Parsed
 				| T.Call.Parsed
@@ -33509,7 +33507,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.call': 'call';
-				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.call.member': 'member';
 				readonly 'expression.collection.list': 'collection.list';
 				readonly 'expression.collection.map': 'collection.map';
 				readonly 'expression.collection.set': 'collection.set';

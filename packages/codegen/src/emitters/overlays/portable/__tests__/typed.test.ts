@@ -136,4 +136,9 @@ describe('emitPortableTyped, python', () => {
 		expect(type?.startsWith('VocabViews["expression.collection.tuple.bare"] | ')).toBe(true);
 		expect(type).not.toContain('readonly');
 	});
+
+	it("reads a base path's slot without what its refinement's selector on that slot takes: an attribute callee reads as expression.call.member", () => {
+		expect(python.source).toMatch(/type CallAsExpressionCallMember\d*\$Held = Present<T\.Call\.Parsed, \{ readonly function: \[TSKindId\.Attribute, \{\}\]; \}>;/);
+		expect(python.source).toMatch(/function CallAsExpressionCall\d*\$function\(this: Held<T\.Call\.Parsed>\) \{\n\treturn read\(without\(this\[low\]\.function\(\), TSKindId\.Attribute\)\);\n\}/);
+	});
 });

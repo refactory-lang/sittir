@@ -16510,10 +16510,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.variable'>
 				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
 				| T.VariableDeclaratorPlain.Parsed;
-			readonly name:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'pattern.list'>
-				| V.Read<TypeScriptMap, 'pattern.object'>;
+			readonly name: V.Read<TypeScriptMap, 'identifier'>;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
@@ -50883,7 +50880,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.variable': 'variable';
 				readonly 'declaration.variable.pattern': 'pattern';
 			};
-			readonly name: { readonly 'pattern.list': 'list'; readonly 'pattern.object': 'object' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';

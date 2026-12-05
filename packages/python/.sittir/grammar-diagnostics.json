@@ -584,14 +584,6 @@
   {
     "scope": "grammar",
     "grammar": "python",
-    "code": "portable-emit-unplaced-path",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.call.function: expression.member has no arm that fits function's seats"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
@@ -1059,7 +1051,7 @@
     "code": "portable-emit-type",
     "severity": "warning",
     "canProceed": true,
-    "message": "portable/build.ts:70741: TS2339 Property '$path' does not exist on type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)'."
+    "message": "portable/build.ts:70737: TS2339 Property '$path' does not exist on type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)'."
   },
   {
     "scope": "grammar",
@@ -1067,7 +1059,7 @@
     "code": "portable-emit-type",
     "severity": "warning",
     "canProceed": true,
-    "message": "portable/build.ts:70744: TS2345 Argument of type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)' is not assignable to parameter of type 'PathInput<PythonMap, \"statement.if\", \"if\">'."
+    "message": "portable/build.ts:70740: TS2345 Argument of type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)' is not assignable to parameter of type 'PathInput<PythonMap, \"statement.if\", \"if\">'."
   },
   {
     "scope": "grammar",
@@ -1075,7 +1067,7 @@
     "code": "portable-emit-type",
     "severity": "warning",
     "canProceed": true,
-    "message": "portable/build.ts:73189: TS2339 Property '$path' does not exist on type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)'."
+    "message": "portable/build.ts:73185: TS2339 Property '$path' does not exist on type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)'."
   },
   {
     "scope": "grammar",
@@ -1083,6 +1075,6 @@
     "code": "portable-emit-type",
     "severity": "warning",
     "canProceed": true,
-    "message": "portable/build.ts:73192: TS2345 Argument of type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)' is not assignable to parameter of type 'PathInput<PythonMap, \"statement.if\", \"if\">'."
+    "message": "portable/build.ts:73188: TS2345 Argument of type 'Inputs<Bytes<PythonMap, \"literal.string.bytes\">, PythonMap> | Inputs<Deferred<PythonMap, \"literal.string.interpolated.deferred\">, PythonMap> | ... 254 more ... | (Members<...> & ...)' is not assignable to parameter of type 'PathInput<PythonMap, \"statement.if\", \"if\">'."
   }
 ]
