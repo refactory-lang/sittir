@@ -244,7 +244,7 @@ function emitFromMapDeclaration(
 		const registered = new Set(registeredSlots(nodeStorage));
 		if (registered.size === 0) return [];
 		const valueSlots = nodeStorage.slots.filter((slot) => !registered.has(slot));
-		const takesConfig = valueSlots.length > 1 || classifyFactoryShape(nodeStorage, nodeMap) === 'config';
+		const takesConfig = valueSlots.length > 1 || classifyFactoryShape(node, nodeMap) === 'config';
 		return [[JSON.stringify(kind), `F.${factory}`, takesConfig ? ('config' as const) : valueSlots[0]?.propertyName, spellingKeysOf(nodeStorage)] as const];
 	});
 	lines.push(
@@ -294,7 +294,7 @@ function coercerOptionsForm(kind: string, nodeMap: NodeMap, kindEntries: readonl
 	const nodeStorage = storageNodeOf(node);
 	if (node === undefined || nodeStorage === undefined || !('slots' in nodeStorage)) return undefined;
 	if (leadingOptionsOf(node, nodeMap) !== undefined) return 'leading';
-	if (spellingTypeOf(nodeStorage, nodeMap, kindEntries) !== undefined || forwardedOptionsTarget(nodeStorage as never, nodeMap) !== undefined) return 'trailing';
+	if (spellingTypeOf(nodeStorage, nodeMap, kindEntries) !== undefined || forwardedOptionsTarget(node, nodeMap) !== undefined) return 'trailing';
 	if (registeredSlots(nodeStorage).length === 0) return undefined;
 	throw emitShapeFailure({
 		code: 'options-form-missing',
@@ -2128,7 +2128,7 @@ export class FromEmitter implements CodegenEmitter<string> {
 			this.emitBranch(node as Parameters<FromEmitter['emitBranch']>[0]);
 			return;
 		}
-		if (nodeStorage instanceof AssembledPattern || nodeStorage instanceof AssembledEnum || isBuilderTextLeaf(nodeStorage)) {
+		if (nodeStorage instanceof AssembledPattern || nodeStorage instanceof AssembledEnum || isBuilderTextLeaf(node)) {
 			this.emitLeaf(node as Parameters<FromEmitter['emitLeaf']>[0]);
 		}
 	}

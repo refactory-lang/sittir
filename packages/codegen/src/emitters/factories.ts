@@ -378,14 +378,13 @@ function buildLeafReConsts(
 	return leafReConsts;
 }
 
-export function textLeaves(f: AssembledNonterminal, nodeMap: NodeMap): AssembledPattern[] {
-	const leaves = new Set<AssembledPattern>();
+export function textLeaves(f: AssembledNonterminal, nodeMap: NodeMap): (AssembledPattern | AssembledAlias<AssembledPattern>)[] {
+	const leaves = new Set<AssembledPattern | AssembledAlias<AssembledPattern>>();
 	for (const value of f.values) {
 		const storage = valueStorageOf(value, nodeMap);
 		if (storage === undefined || storage.via !== 'node' || storage.missing) continue;
 		const node = nodeMap.nodes.get(storage.kind);
-		const pattern = node === undefined ? undefined : storageNodeOf(node);
-		if (pattern instanceof AssembledPattern && node?.rawFactoryName !== undefined) leaves.add(pattern);
+		if (node !== undefined && storageNodeOf(node) instanceof AssembledPattern && node.rawFactoryName !== undefined) leaves.add(node as AssembledPattern | AssembledAlias<AssembledPattern>);
 	}
 	return [...leaves];
 }
@@ -1781,7 +1780,7 @@ function forwardedChildTarget(node: FieldCarryingNode | AssembledAlias<FieldCarr
 		targetNode !== undefined &&
 		storageNodeOf(targetNode) instanceof AbstractAssembledCompound &&
 		targetNode.seated &&
-		classifyFactoryShape(storageNodeOf(targetNode), nodeMap) === 'config';
+		classifyFactoryShape(targetNode, nodeMap) === 'config';
 	return seatedGroup ? null : target;
 }
 
@@ -1994,7 +1993,7 @@ function constructorFamilySurface(
 	const plain = (params: string): readonly RefusingParams[] => [plainParams(params)];
 	switch (family) {
 		case 'list': {
-			const list = separatedListSurface(storageNodeOf(target as AssembledList | AssembledAlias<AssembledList>), nodeMap, kindEntries);
+			const list = separatedListSurface(target as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries);
 			const elements = refusingParam('elements', list.elementsType, { rest: true });
 			return list.optionsType === undefined
 				? { params: `...elements: ${list.elementsType}`, declarations: [elements], args: '...elements' }
@@ -2148,7 +2147,7 @@ export function structureRowOfKind(
 ): StructureRow | undefined {
 	const node = nodeMap.nodes.get(kind);
 	const listStorage = node === undefined ? undefined : storageNodeOf(node);
-	if (listStorage instanceof AssembledList) return listStructureRow(listStorage, nodeMap);
+	if (listStorage instanceof AssembledList) return listStructureRow(node as AssembledList | AssembledAlias<AssembledList>, nodeMap);
 	return node !== undefined && isAuthoredCompound(node) ? compoundStructureRow(node, nodeMap, kindEntries) : undefined;
 }
 
@@ -2306,7 +2305,7 @@ function fieldCarryingFactoryText(
 	} else if (singleField) {
 		const elemType = surface.directParamType!;
 		valueSourceFor = (f) =>
-			slotStorageFromValueExpr(f, holdsFixedText(f) || (isRequired(f) && forwardedChildTarget(nodeStorage, nodeMap, kindEntries) === null) ? defaultedValueExpr(f, 'value', nodeMap, kindEntries) : 'value', nodeMap, kindEntries, node.typeName);
+			slotStorageFromValueExpr(f, holdsFixedText(f) || (isRequired(f) && forwardedChildTarget(node, nodeMap, kindEntries) === null) ? defaultedValueExpr(f, 'value', nodeMap, kindEntries) : 'value', nodeMap, kindEntries, node.typeName);
 		const setterType = setterElemType(singleField, elemType, elemType, nodeMap, true);
 		const setterSig = setterValueSignature(singleField, setterType);
 		valueType = isRequired(singleField) ? admitNodes(setterType) : `${admitNodes(setterType)} | undefined`;
@@ -2505,7 +2504,7 @@ function fieldCarryingFactoryText(
 			`${exportKw}function ${fn}(...args: unknown[]) {`
 		]);
 		if (!forwardsTargetArguments(node, nodeMap)) {
-			if (optionsOnlyRoutes(nodeStorage, forwarded, nodeMap)) {
+			if (optionsOnlyRoutes(node, forwarded, nodeMap)) {
 				wrapper.push(
 					`  if (typeof args[0] === 'object' && args[0] !== null && !isNodeValue(args[0])) {`,
 					`    return _${fn}(${targetEmpty} as Parameters<typeof _${fn}>[0], args[0] as never);`,
@@ -2958,7 +2957,7 @@ export function anyShapes(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[
 	return [...nodeMap.nodes.values()].some((node) => hasShapes(node, nodeMap, kindEntries));
 }
 
-function optionsOnlyRoutes(node: FieldCarryingNode, forwarded: ForwardedConstruction, nodeMap: NodeMap): boolean {
+function optionsOnlyRoutes(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, forwarded: ForwardedConstruction, nodeMap: NodeMap): boolean {
 	if (!forwarded.optionsOnly || forwardsTargetArguments(node, nodeMap)) return false;
 	const targetNode = nodeMap.nodes.get(forwarded.target);
 	return forwarded.targetParams !== undefined && targetNode !== undefined && storageNodeOf(targetNode).argumentOptional(nodeMap);
@@ -2968,7 +2967,7 @@ function anyOptionsOnlyRoutes(nodeMap: NodeMap, kindEntries: readonly KindEnumEn
 	return [...nodeMap.nodes.values()].some((node) => {
 		if (!isAuthoredCompound(node)) return false;
 		const forwarded = forwardedConstruction(node, resolveFactorySurface(node, nodeMap, kindEntries), nodeMap, kindEntries);
-		return forwarded !== null && optionsOnlyRoutes(storageNodeOf(node), forwarded, nodeMap);
+		return forwarded !== null && optionsOnlyRoutes(node, forwarded, nodeMap);
 	});
 }
 
@@ -3138,12 +3137,12 @@ export function listViewOwners(nodeMap: NodeMap): readonly AssembledNode[] {
 export function wrappedItemLists(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
-): readonly { readonly list: AssembledList; readonly wrapper: AssembledNode }[] {
+): readonly { readonly list: AssembledList | AssembledAlias<AssembledList>; readonly wrapper: AssembledNode }[] {
 	return [...nodeMap.nodes.values()].flatMap((node) => {
-		const nodeStorage = storageNodeOf(node);
-		if (!(nodeStorage instanceof AssembledList)) return [];
-		const wrapper = separatedListSurface(nodeStorage, nodeMap, kindEntries).wrapper;
-		return wrapper === undefined ? [] : [{ list: nodeStorage, wrapper: wrapper.node }];
+		if (!(storageNodeOf(node) instanceof AssembledList)) return [];
+		const list = node as AssembledList | AssembledAlias<AssembledList>;
+		const wrapper = separatedListSurface(list, nodeMap, kindEntries).wrapper;
+		return wrapper === undefined ? [] : [{ list, wrapper: wrapper.node }];
 	});
 }
 

@@ -360,14 +360,14 @@ function patternSlotDummy(slot: AssembledNonterminal): string | undefined {
 }
 
 function childrenCallArgs(
-	node: AuthoredCompound,
+	node: AuthoredCompound | AssembledAlias<AuthoredCompound>,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
 	at: DummyAt,
 	options?: DummyOptions
 ): string {
-	const value = childrenCallValueArg(node, nodeMap, kindEntries, at, options);
-	const registeredRequired = registeredSlots(node).filter(isRequired);
+	const value = childrenCallValueArg(storageNodeOf(node), nodeMap, kindEntries, at, options);
+	const registeredRequired = registeredSlots(storageNodeOf(node)).filter(isRequired);
 	if (registeredRequired.length === 0) return value;
 	const optionsParts = registeredRequired.map((f) => `${f.propertyName}: ${strictOptionDummy(f, nodeMap, kindEntries, at)}`);
 	const registered = `{ ${optionsParts.join(', ')} }`;
@@ -641,10 +641,10 @@ function emitChildrenTest(
 ): void {
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage instanceof AssembledList) return;
-	if (!testConstructsWithChildren(nodeStorage, nodeMap)) return;
+	if (!testConstructsWithChildren(node, nodeMap)) return;
 
 	const texts: string[] = [];
-	const placeholder = childrenCallArgs(nodeStorage, nodeMap, kindEntries, TOP, { texts, populateOptional: true });
+	const placeholder = childrenCallArgs(node as AuthoredCompound | AssembledAlias<AuthoredCompound>, nodeMap, kindEntries, TOP, { texts, populateOptional: true });
 	lines.push(`describe('${kind}', () => {`);
 	lines.push(`  it('factory produces correct type', () => {`);
 	lines.push(`    const node = ir.${key}(${placeholder});`);

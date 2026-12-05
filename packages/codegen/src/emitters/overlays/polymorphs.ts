@@ -2,7 +2,7 @@ import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
 import type { PortableMountCall } from '@sittir/types';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../../compiler/types.ts';
-import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isAuthoredCompound, isKindIdStored, isNodeRef, isRequired, separatorRequired, storageKindOfRef, storageNodeOf, type AssembledNode } from '../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isAuthoredCompound, isKindIdStored, isNodeRef, isRequired, separatorRequired, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledAlias } from '../../compiler/model/node-map.ts';
 import {
 	classifyFactoryShape,
 	classifyFromEmission,
@@ -169,7 +169,7 @@ export interface PolymorphWireSet {
 }
 
 interface ForwardedSeats {
-	readonly list: AssembledList;
+	readonly list: AssembledList | AssembledAlias<AssembledList>;
 	readonly elements: readonly FlattenSeat[];
 }
 
@@ -205,13 +205,12 @@ export function collectPolymorphWires(nodeMap: NodeMap, options: { silent?: bool
 	function forwardedSeatsOf(node: AssembledNode): ForwardedSeats | undefined {
 		const nodeStorage = storageNodeOf(node);
 		if (!isAuthoredCompound(nodeStorage)) return undefined;
-		const target = listSpreadTarget(nodeStorage, nodeMap, kindEntries);
+		const target = listSpreadTarget(node as Parameters<typeof listSpreadTarget>[0], nodeMap, kindEntries);
 		if (target === null) return undefined;
 		const list = nodeMap.nodes.get(constructorTargetKind(target, nodeMap, kindEntries));
-		const listStorage = list === undefined ? undefined : storageNodeOf(list);
-		if (!(listStorage instanceof AssembledList)) return undefined;
-		const seats = emittedElementsSeats(listStorage, nodeMap, kindEntries);
-		return seats.length === 0 ? undefined : { list: listStorage, elements: seats };
+		if (list === undefined || !(storageNodeOf(list) instanceof AssembledList)) return undefined;
+		const seats = emittedElementsSeats(list, nodeMap, kindEntries);
+		return seats.length === 0 ? undefined : { list: list as ForwardedSeats['list'], elements: seats };
 	}
 
 	function visit(node: AssembledNode): void {
@@ -945,7 +944,7 @@ function seatEmission(
 	kind: 'flatten' | 'elements' | 'tuple',
 	wires: PolymorphWires,
 	nodeMap: NodeMap,
-	forwardedList?: AssembledList
+	forwardedList?: ForwardedSeats['list']
 ): SeatEmission {
 	const m = methodName(parentKey, kind === 'flatten' ? `flatten$${seat.slot.propertyName}` : seat.slot.propertyName);
 	const direct = resolveDirectFactorySlot(parent, nodeMap) !== undefined;
