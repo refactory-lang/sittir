@@ -6249,7 +6249,7 @@ The grammar's word rule, which decides which displays are aliases of it.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::wordDisplaysOf`
 
-The displays some rule aliases the word rule to (`alias($.identifier, $.property_identifier)`). A literal aliased to one of them is a relaxation site, so it gets no minted storage and link reads it as the display over the word. Link asks the same function for its word displays, so the two phases cannot disagree.
+The displays some rule aliases the word rule to (`alias($.identifier, $.property_identifier)`). Its one caller is `unaliasWordDisplays`, the first pass of enrich; link does not ask it.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::InlineTextTokens`
 
@@ -6343,6 +6343,10 @@ family's display.
 ```text
 The content under a chain of named aliases.
 ```
+
+### `packages/codegen/src/dsl/rule-transforms.ts::unaliasWordDisplays`
+
+Rewrites each alias to a word display (`wordDisplaysOf`) to the word itself, a keyword arm to `alias('<keyword>', <word>)`, so the parser issues the word at those sites. Only a choice holding a site it rewrote drops an equal arm.
 
 ### `packages/codegen/src/dsl/builders.ts::collapsedInto`
 
@@ -9244,14 +9248,6 @@ Whether every site of the named field, reached through the owner's transparent h
 ### `packages/codegen/src/dsl/rule-attrs.ts::reownRuleIds`
 
 Gives each rule id a new owner.
-
-### `packages/codegen/src/dsl/rule-metadata.ts::aliasStorageOf`
-
-The storage a rule's alias envelope holds.
-
-### `packages/codegen/src/dsl/rule-metadata.ts::RuleMetadataShape::aliasStorage`
-
-The alias storage a rule's metadata records.
 
 ### `packages/codegen/src/dsl/rule-metadata.ts::Placement`
 

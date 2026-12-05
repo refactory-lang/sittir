@@ -94,6 +94,10 @@ Stamps each external's declared structural-whitespace role (`externalRoles`) on 
  * @param ctx - The Assemble phase context; `ctx.grammar` (`Grammar<'simplify'>`
  *   = {@link SimplifiedGrammar}) is the input container — folded in per §2
  *   (formerly a separate `normalized` positional param).
+ *
+ * Each alias over a visible kind is built in the main loop; the kind-id table
+ * is filled right after the anonymous nodes are collected, and every alias's
+ * storage node is read once, so a missing storage fails here.
  */
 ```
 
@@ -7727,7 +7731,7 @@ A rule whose body becomes all text (`isAllTextShape`) once each spliceable refer
 
 Stamps each rule's `hidden` (`isSurfaceHiddenKind`) and each reference's `inline` (`dsl/rule-patterns.ts::inlinesAtReference`) from the parser catalog, asked through `catalogSymbolSource`. The word matcher is an argument: `link` pins it once, compiled from the spliced rules, before this stamp runs. A named ALIAS keeps its wrapped SYMBOL un-inlined, since the alias confers a node that must materialize.
 
-A named alias whose display is the grammar's word rule and whose content is a literal the link-pinned `wordMatcher` accepts and the catalog has a keyword row for is a relaxation site (`alias('print', $.identifier)`). The displays that count as word displays come from `dsl/rule-transforms.ts::wordDisplaysOf`, the recognizer enrich also uses. Its reference becomes the word symbol itself (or, for a word display, the word under that display), and the literal joins the grammar's `relaxedLiterals`, which link, normalize and the node map carry through unchanged. A choice that held such sites keeps one arm per distinct display (the word symbol itself counts as its own display), the one carrying the word's own variant label when several repeat, and a rule left as nothing but the word (python's `keyword_identifier`) is dissolved into it, so no slot lists a keyword kind the grammar relaxes. The enriched grammar, `grammar.json` and the parser are untouched: the aliases stay in place upstream, and only link's model drops the keyword arms.
+A named alias whose display is the grammar's word rule and whose content is a literal the link-pinned `wordMatcher` accepts and the catalog has a keyword row for is a relaxation site (`alias('print', $.identifier)`). Its reference becomes the word symbol carrying the literal in `relaxedKeywords`; a literal the grammar fixes as a name joins `fixedNameLiterals` instead. A choice that held such sites keeps one word arm, the one carrying the word's own variant label when several repeat, with the union of their relaxed keywords, and a rule left as nothing but the word (python's `keyword_identifier`) is dissolved into it, so no slot lists a keyword kind the grammar relaxes. Every reference to the word then carries the reserved wordsets in effect where it stands (`reservedWordsets`): the enclosing rule's `reserved(...)` wrapper, else `global`. The enriched grammar, `grammar.json` and the parser are untouched.
 
 ### `packages/codegen/src/compiler/collect-slots.ts::SlotDeriveCtx`
 
@@ -7817,7 +7821,7 @@ One node's canonical form at the compile boundary, applied bottom-up by `canonic
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::aliasEnvelopeStorages`
 
-The storage each alias envelope holds, keyed by the envelope.
+Maps each alias over a visible kind to its one storage. An alias over a supertype is left out and stays an `AssembledSupertypeEnvelope`; an alias with several storages is the `alias-envelope-storage-count` diagnostic.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::AliasStorage`
 
@@ -7834,14 +7838,6 @@ The literal the envelope stores, when its content is one.
 ### `packages/codegen/src/compiler/alias-envelopes.ts::AliasStorage::name`
 
 The name the envelope stores its content under.
-
-### `packages/codegen/src/compiler/alias-envelopes.ts::copyAliasEnvelopeBodies`
-
-Copies the bodies of alias envelopes into the grammar so each envelope has its own.
-
-### `packages/codegen/src/compiler/alias-envelopes.ts::linkAliasStorages`
-
-Links each alias envelope to its storage, so the envelope reads and writes through it.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::withAliasEnvelopeEntries`
 

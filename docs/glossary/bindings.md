@@ -488,7 +488,9 @@ The field a request leaves on its owner.
 
 ```text
 The grammar bindings from a grammar's facts, against its grammar evaluated
-without them. Claims: a kind is named by its first plain top-level
+without them. A placed claim on the grammar's word is refused with
+`placed-claim-on-word`, naming the claim, since a word in a role slot stays
+the word and the slot names its role. Claims: a kind is named by its first plain top-level
 claim, the first in file order as in `resolveRoutes`: that claim renames the
 kind to its path's bound name. A further kind named by the same path aliases to
 it only when nothing about its shape tells it from the path's first kind
@@ -1148,10 +1150,6 @@ The order read entries are tried in: a claim both placed (made below enclosing k
 ### `packages/codegen/src/bindings/routes.ts::testCount`
 
 The tests a read entry's claim states: its field literals, held tokens, child facts, predicates and placement steps. Among entries of one `specificity`, more tests go first, so a read classifies to the deepest kind: a claim whose tests include another's (a refinement that adds a child test, as `declaration.member.property.getter.public` adds the accessibility modifier to `declaration.member.property.getter`) has strictly more of them, and the count never puts it after the claim it refines. The count is a total order, where including is only partial: a comparator that asked "includes?" and otherwise fell back to file order would not be transitive. Inclusion never crosses classes, since an including claim keeps the other's placement and predicates. The count reads the claim's own facts, not the entry's derived pins and child tests, because a derived test the model guarantees drops out and would break the strict count. Two claims no node matches together (a single comparison against a chain, a method in a class body against one under a decorator) may swap by the count; neither order changes a read.
-
-### `packages/codegen/src/bindings/routes.ts::isLeafAlias`
-
-Whether a model node is an alias envelope over leaf text: `modelType` `alias`, with every slot holding only `pattern` kinds. Rust's `field_identifier` and typescript's `property_identifier`, for example, are sittir envelopes whose one `content` slot holds `identifier`. The parser sees them as leaves, and their text is their own value, so such a kind supplies no members (`slotsOf` gives it no slot routes) and needs no `@dropped`. A bindings query couldn't reach the slot anyway. An alias envelope over a structured kind (typescript's `interface_body` over `object_type`) keeps its slot routes.
 
 ### `packages/codegen/src/bindings/routes.ts::guaranteedBy`
 
@@ -1987,6 +1985,18 @@ The trailing delimiter of the node's list: `mandatory`, `optional`, or `none`.
 ### `packages/codegen/src/bindings/input.ts::NodeModelRecord::reservedWordsets`
 
 The serialized model's reserved wordsets (`SerializedNodeModel::reservedWordsets`); the bindings read the global one.
+
+### `packages/codegen/src/bindings/input.ts::NodeModelAlias`
+
+An alias entry of node-model.json5: its identity and the kind of its storage, with no shape of its own.
+
+### `packages/codegen/src/bindings/input.ts::NodeModelEntry`
+
+An entry of node-model.json5 as written: a node with its shape, or an alias.
+
+### `packages/codegen/src/bindings/input.ts::resolvedModelNodes`
+
+The node model's entries with each alias answered by its storage's shape under the alias's identity; builder paths, seating and provenance are the alias's own, never inherited. Throws on an alias whose storage has no entry. A reader of node-model.json5 that reads shapes asks it.
 
 ### `packages/codegen/src/bindings/routes.ts::ContainerUnwrap::slot`
 
