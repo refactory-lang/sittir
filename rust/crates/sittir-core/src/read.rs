@@ -1289,15 +1289,6 @@ impl<T: ReadNode> ReadNode for Box<T> {
     }
 }
 
-/// A node an envelope takes the layout of: the layout its content was
-/// read with, all but the coordinate, which names the content's own node and
-/// stays on it. A struct holds it in its layout field, a choice takes it from
-/// the variant it holds, and a node with no layout (a unit variant, an
-/// enum kind's member) gives the default.
-pub trait HasLayout<L> {
-    fn take_layout(&mut self) -> L;
-}
-
 /// A layout holding only where its node came from: `at` for a node read
 /// from a live tree, `span` for a snapshot node.
 #[must_use]
@@ -1309,57 +1300,19 @@ pub fn placed_at<T>(at: Origin) -> NodeLayout<T> {
     }
 }
 
-/// Where the layout's node came from, when the layout records it.
-fn origin_of<T>(layout: &NodeLayout<T>) -> Option<Origin> {
-    layout.at.clone().map(Origin::Tree).or(layout.span.map(Origin::Snapshot))
-}
-
-/// A struct's layout taken for its envelope: the whole layout, with where
-/// the struct came from left behind on it when the layout records that, and
-/// the facts of the struct's own fields its record writer reads (its unit
-/// children's rows and its captures' spans).
-pub fn take_layout_keeping_at<T>(layout: &mut Option<Box<NodeLayout<T>>>) -> Option<Box<NodeLayout<T>>> {
-    let mut taken = layout.take()?;
-    let origin = origin_of(&taken);
-    let (captures, unit_rows) = (std::mem::take(&mut taken.captures), std::mem::take(&mut taken.unit_rows));
-    if origin.is_some() || !unit_rows.is_empty() || !captures.is_empty() {
-        *layout = Some(Box::new(NodeLayout { captures, unit_rows, ..origin.map_or_else(NodeLayout::default, placed_at) }));
-    }
-    Some(taken)
-}
-
-impl<L, T: HasLayout<L>> HasLayout<L> for Box<T> {
-    fn take_layout(&mut self) -> L {
-        (**self).take_layout()
-    }
-}
-
-/// An envelope's layout: the trivia its content was read with, which is the
-/// envelope's when the content names the envelope's own node, else the sides
-/// of the envelope's own node (at `index`), naming the envelope's node either
-/// way (`at`, or `span` in a snapshot, taken where the envelope stands, since
-/// a content read through a hidden child names that child). An envelope reads
-/// its content under the context it was read under, so its content's trivia
-/// is measured from the envelope's holder. A unit content, `unit`, has no
+/// An envelope's layout: the sides of the envelope's own node (at `index`),
+/// naming that node (`at`, or `span` in a snapshot). Its content is a child
+/// of that node and keeps its own layout. A unit content, `unit`, has no
 /// layout to name its row, so the envelope's names it, as a holder names
 /// each unit child's (`NodeLayout::unit_rows`).
 #[must_use]
 pub fn envelope_layout<T: crate::trivia::FromTriviaText + 'static>(
-    taken: Option<Box<NodeLayout<T>>>,
     index: NodeIndex,
     at: Origin,
     unit: Option<crate::layout::UnitRow>,
     ctx: &mut ReadCtx<'_>,
 ) -> Box<NodeLayout<T>> {
-    let mut layout = match taken {
-        Some(mut layout) if layout.trivia.is_some() => {
-            let placed = placed_at::<T>(at);
-            layout.at = placed.at;
-            layout.span = placed.span;
-            layout
-        }
-        _ => ctx.layout(index, at, false),
-    };
+    let mut layout = ctx.layout(index, at, false);
     layout.unit_rows.extend(unit);
     layout
 }

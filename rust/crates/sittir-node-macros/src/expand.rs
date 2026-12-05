@@ -36,7 +36,6 @@ fn choice(ident: &Ident, attrs: &KindAttrs, data: &DataEnum) -> syn::Result<Toke
     let mut delimiters_table: Vec<TokenStream> = vec![quote!(__no_delimiter); data.variants.len()];
     let mut variant_fns = Vec::new();
     let mut blank = None;
-    let mut payloads: Vec<(&Ident, &Type)> = Vec::new();
     let mut wire: Vec<codec::WireVariant<'_>> = Vec::new();
     let mut builds = Vec::new();
     let mut all_units = true;
@@ -163,7 +162,6 @@ fn choice(ident: &Ident, attrs: &KindAttrs, data: &DataEnum) -> syn::Result<Toke
             }
             Fields::Unnamed(payload) if payload.unnamed.len() == 1 => {
                 let ty = &payload.unnamed[0].ty;
-                payloads.push((name, ty));
                 scalars.push(quote!(::core::option::Option::Some(#i) => <#ty as __rt::ReadNode>::scalar(grammar, display),));
                 let (read_fn, boxed_fn, box_fn) = (format_ident!("__read_{}", i), format_ident!("__read_boxed_{}", i), format_ident!("__box_{}", i));
                 variant_fns.push(quote! {
@@ -199,32 +197,6 @@ fn choice(ident: &Ident, attrs: &KindAttrs, data: &DataEnum) -> syn::Result<Toke
             _ => return Err(syn::Error::new_spanned(variant, "a choice's variant is a unit or holds one node")),
         }
     }
-    let layout_names = payloads.iter().map(|(name, _)| name);
-    let layout_bounds = payloads.iter().map(|(_, ty)| ty);
-    let has_layout = if payloads.is_empty() {
-        quote! {
-            impl<__L: ::core::default::Default> __rt::HasLayout<__L> for #ident {
-                fn take_layout(&mut self) -> __L {
-                    ::core::default::Default::default()
-                }
-            }
-        }
-    } else {
-        quote! {
-            impl<__L: ::core::default::Default> __rt::HasLayout<__L> for #ident
-            where
-                #(#layout_bounds: __rt::HasLayout<__L>,)*
-            {
-                fn take_layout(&mut self) -> __L {
-                    match self {
-                        #(Self::#layout_names(inner) => __rt::HasLayout::take_layout(inner),)*
-                        #[allow(unreachable_patterns)]
-                        _ => ::core::default::Default::default(),
-                    }
-                }
-            }
-        }
-    };
     let codec = codec::choice(ident, &wire)?;
     let writer = crate::write::choice(ident, &wire)?;
     let hydrate = crate::hydrate::choice(ident, &wire, attrs.codec_only);
@@ -383,7 +355,6 @@ fn choice(ident: &Ident, attrs: &KindAttrs, data: &DataEnum) -> syn::Result<Toke
                     __variant(at.grammar, at.display).and_then(|i| __DELIMITERS[i as usize](nodes, at))
                 }
             }
-            #has_layout
             #codec
             #writer
             #hydrate
@@ -457,11 +428,6 @@ fn members(ident: &Ident, attrs: &KindAttrs, data: &DataEnum) -> syn::Result<Tok
                 }
                 fn unit_id(nodes: &mut dyn __rt::Nodes<'_>, at: &__rt::Kid) -> ::core::option::Option<__Kind> {
                     __resolve(nodes, at).map(|member| __id(&member))
-                }
-            }
-            impl<__L: ::core::default::Default> __rt::HasLayout<__L> for #ident {
-                fn take_layout(&mut self) -> __L {
-                    ::core::default::Default::default()
                 }
             }
             #codec
@@ -656,16 +622,6 @@ fn structure(ident: &Ident, attrs: &KindAttrs, data: &DataStruct) -> syn::Result
             }
         }
     });
-    let has_layout = fields.iter().find(|f| matches!(f.role, Role::Layout)).map(|field| {
-        let (name, ty) = (field.ident, field.ty);
-        quote! {
-            impl __rt::HasLayout<#ty> for #ident {
-                fn take_layout(&mut self) -> #ty {
-                    __rt::take_layout_keeping_at(&mut self.#name)
-                }
-            }
-        }
-    });
     let wire = fields
         .iter()
         .map(|field| match &field.key {
@@ -728,7 +684,6 @@ fn structure(ident: &Ident, attrs: &KindAttrs, data: &DataStruct) -> syn::Result
                 }
                 #routes
             }
-            #has_layout
             #separator_kind_of
             #codec
             #writer
@@ -930,25 +885,10 @@ fn envelope_body(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], height:
     };
     let restore = quote!(__rt::goto(cursor, own););
     let field_ty = field.ty;
-    let (read_content, take_layout) = if attrs.content_list {
-        (
-            quote!(let content: ::core::result::Result<#field_ty, __rt::ReadError> = __rt::read_value(cursor, ctx, depth);),
-            quote! {
-                let mut content = content?;
-                let __taken = match &mut content {
-                    ::sittir_core::SlotValue::Node(node) => <#inner as __rt::HasLayout<#layout_ty>>::take_layout(node),
-                    ::sittir_core::SlotValue::Coord(_) => ::core::option::Option::None,
-                };
-            },
-        )
+    let read_content = if attrs.content_list {
+        quote!(let content: ::core::result::Result<#field_ty, __rt::ReadError> = __rt::read_value(cursor, ctx, depth);)
     } else {
-        (
-            quote!(let content = <#inner as __rt::ReadNode>::read(cursor, ctx, depth);),
-            quote! {
-                let mut content = content?;
-                let __taken = <#inner as __rt::HasLayout<#layout_ty>>::take_layout(&mut content);
-            },
-        )
+        quote!(let content = <#inner as __rt::ReadNode>::read(cursor, ctx, depth);)
     };
     Ok(Body {
         routes: quote! {
@@ -968,8 +908,8 @@ fn envelope_body(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], height:
             };
             #read_content
             #restore
-            #take_layout
-            let layout: #layout_ty = Some(__rt::envelope_layout(__taken, __index, __at, __unit, ctx));
+            let content = content?;
+            let layout: #layout_ty = Some(__rt::envelope_layout(__index, __at, __unit, ctx));
             ::core::result::Result::Ok(#built)
         },
     })
@@ -1300,8 +1240,8 @@ mod tests {
     fn an_envelope_over_a_list_reads_its_content_through_a_slot_hop() {
         let charged = expand(&envelope(true));
         assert!(has(&charged, "let content: ::core::result::Result<SlotValue<ArgumentsNode>, __rt::ReadError> = __rt::read_value(cursor, ctx, depth);"));
-        assert!(has(&charged, "::sittir_core::SlotValue::Coord(_) => ::core::option::Option::None,"));
         assert!(has(&charged, "content: content,"));
+        assert!(has(&charged, "__rt::envelope_layout(__index, __at, __unit, ctx)"));
         let plain = expand(&envelope(false));
         assert!(has(&plain, "let content = <ArgumentsNode as __rt::ReadNode>::read(cursor, ctx, depth);"));
         assert!(has(&plain, "content: ::sittir_core::SlotValue::Node(content),"));

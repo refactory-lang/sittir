@@ -15,7 +15,7 @@ mod no_trivia;
 
 use no_trivia::NoTrivia;
 
-sittir_core::grammar_nodes!(NoTrivia; NoTrivia, Ident, Params, Block, Function, FunctionWithoutBody, ParamsWithoutTokenList, OneFunction, File, Inserted, Primitive, Type, Typed, Predefined, IsOrNot, TsIdent, TsNumber, Declarator, DeclarationKind, Terminator, Declaration, BlockTerminator, StatementBlock, Decimal, ClosureParam, NamedParam, Closure, Param, List, Owner, Name, ClosureParamOfChoice, NamedParamOfChoice, ClosureOfChoice);
+sittir_core::grammar_nodes!(NoTrivia; NoTrivia, Ident, Params, Block, Function, FunctionWithoutBody, ParamsWithoutTokenList, OneFunction, File, Inserted, Primitive, Type, Typed, Predefined, IsOrNot, TsIdent, TsNumber, Declarator, DeclarationKind, Terminator, Declaration, BlockTerminator, StatementBlock, Decimal, ClosureParam, NamedParam, Closure, Param, List, Owner, Name, ClosureParamOfChoice, NamedParamOfChoice, ClosureOfChoice, TupleP, ClosureParamP, NamedParamP, ClosureP, PyIdent, PyTuple, PyTarget, PyAsPattern);
 
 type Layout = Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>;
 
@@ -904,4 +904,147 @@ fn a_coordinate_reads_one_level_into_its_generated_node() {
     let read = FunctionItemNode::read_coordinate(&mut cursor, &mut ctx).expect("a generated node reads a coordinate").unwrap();
     let direct = read_nth::<FunctionItemNode>(&tree, source, kind::FUNCTION_ITEM, 0, Depth::ONE).unwrap();
     assert_eq!(read, direct);
+}
+
+
+#[derive(Debug, Clone, PartialEq, Node)]
+#[node(kind = kind::TUPLE_PATTERN, layout = [kind::LPAREN, kind::RPAREN], words = 3, built_words = 3)]
+struct TupleP {
+    #[wire(key = "$_layout")]
+    #[layout]
+    layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
+}
+
+::sittir_core::records_codec! {
+    impl ::sittir_core::arena::RecordCells for TupleP {
+        fn shape(_: ::sittir_core::types::KindId) -> ::core::option::Option<::sittir_core::arena::RecordShape> {
+            ::core::option::Option::None
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Node)]
+#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 5, built_words = 3)]
+struct ClosureParamP {
+    #[wire(key = "$_layout")]
+    #[layout]
+    layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
+    #[height]
+    height: u16,
+    #[wire(key = "_content")]
+    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    content: SlotValue<TupleP>,
+}
+
+#[derive(Debug, Clone, PartialEq, Node)]
+#[node(choice)]
+enum NamedParamP {
+    #[kind(kind::_CLOSURE_PARAMETER, display)]
+    ClosureParameter(ClosureParamP),
+}
+
+#[derive(Debug, Clone, PartialEq, Node)]
+#[node(kind = kind::CLOSURE_PARAMETERS, layout = [kind::PIPE])]
+struct ClosureP {
+    #[wire(key = "$_layout")]
+    #[layout]
+    layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
+    #[height]
+    height: u16,
+    #[wire(key = "_parameters")]
+    #[slot(field = field::PARAMETERS, separator = kind::COMMA)]
+    parameters: Vec<SlotValue<NamedParamP>>,
+}
+
+#[test]
+fn a_child_content_envelope_leaves_its_content_the_inner_trivia_the_content_holds() {
+    let spans = |layout: &Layout| ["leading", "inner", "trailing"].map(|side| trivia_spans(layout, side));
+    let read = |source: &str| {
+        let closure: ClosureP = read_seated(source, kind::CLOSURE_PARAMETERS, 0, Depth::All).unwrap();
+        let Some(SlotValue::Node(NamedParamP::ClosureParameter(envelope))) = closure.parameters.into_iter().next() else { panic!("an envelope") };
+        let tuple = envelope.content.node().expect("a tuple pattern").clone();
+        (spans(&envelope.layout), spans(&tuple.layout))
+    };
+    assert_eq!(read("fn f() { |(/* c */)| 1; }"), ([vec![], vec![], vec![]], [vec![], vec![(11, 18)], vec![]]), "inside the parentheses, the comment is the tuple pattern's inner trivia");
+    assert_eq!(read("fn f() { |() /* c */| 1; }"), ([vec![], vec![], vec![(13, 20)]], [vec![], vec![], vec![]]), "a comment at the edge is the envelope's");
+    assert_eq!(read("fn f() { |/* c */ ()| 1; }"), ([vec![(10, 17)], vec![], vec![]], [vec![], vec![], vec![]]), "a comment at the edge is the envelope's");
+}
+
+
+use sittir_python::render::field_ids as pyf;
+
+::sittir_core::records_codec! {
+    impl ::sittir_core::arena::RecordCells for PyIdent {
+        fn shape(_: ::sittir_core::types::KindId) -> ::core::option::Option<::sittir_core::arena::RecordShape> {
+            ::core::option::Option::None
+        }
+    }
+}
+
+::sittir_core::records_codec! {
+    impl ::sittir_core::arena::RecordCells for PyTuple {
+        fn shape(_: ::sittir_core::types::KindId) -> ::core::option::Option<::sittir_core::arena::RecordShape> {
+            ::core::option::Option::None
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Node)]
+#[node(kind = py::IDENTIFIER, text, words = 2, built_words = 2)]
+struct PyIdent {
+    #[wire(key = "$_layout")]
+    #[layout]
+    layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
+    #[wire(key = "$text")]
+    #[text]
+    text: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Node)]
+#[node(kind = py::TUPLE, layout = [py::LPAREN, py::RPAREN], words = 3, built_words = 3)]
+struct PyTuple {
+    #[wire(key = "$_layout")]
+    #[layout]
+    layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Node)]
+#[node(kind = py::_AS_PATTERN_TARGET, display, content = content, words = 5, built_words = 3)]
+struct PyTarget {
+    #[wire(key = "$_layout")]
+    #[layout]
+    layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
+    #[height]
+    height: u16,
+    #[wire(key = "_content")]
+    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    content: SlotValue<PyTuple>,
+}
+
+#[derive(Debug, Clone, PartialEq, Node)]
+#[node(kind = py::AS_PATTERN, layout = [py::AS_KEYWORD])]
+struct PyAsPattern {
+    #[wire(key = "$_layout")]
+    #[layout]
+    layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
+    #[height]
+    height: u16,
+    #[wire(key = "_expression")]
+    #[slot(field = pyf::EXPRESSION)]
+    expression: SlotValue<PyIdent>,
+    #[wire(key = "_alias")]
+    #[slot(field = pyf::ALIAS)]
+    alias: SlotValue<PyTarget>,
+}
+
+#[test]
+fn a_python_child_content_envelope_leaves_its_content_the_inner_trivia_the_content_holds() {
+    let source = "with a as (  # c\n): pass\n";
+    let tree = parse(&sittir_python::language(), source);
+    let table = Table::of(&tree, source);
+    let read: PyAsPattern = PyAsPattern::read(&mut find(&tree, py::AS_PATTERN, 0), &mut ReadCtx::new(source, sittir_core::types::TreeId(7), PyAsPattern::decided_kind).with_sides(&table), Depth::All).unwrap();
+    let envelope = read.alias.node().expect("an envelope");
+    let tuple = envelope.content.node().expect("a tuple");
+    assert!(trivia_spans(&envelope.layout, "inner").is_empty(), "the envelope holds no inner trivia");
+    assert_eq!(trivia_spans(&tuple.layout, "inner").len(), 1, "the comment is the tuple's inner trivia");
 }

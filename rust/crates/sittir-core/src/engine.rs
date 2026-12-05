@@ -663,9 +663,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// its span from the node that holds it (`ReadCtx::hold`), its sides with
     /// each extra and `ERROR` as its text measured from there and the runs at
     /// the root's own outer edges dropped, its unit children's sides, and the
-    /// root's flanks. An alias envelope and its content share the envelope's
-    /// row, and a content an envelope reads through a hidden child keeps its
-    /// span alone. The root is measured from the byte `holder`, or, when
+    /// root's flanks. The root is measured from the byte `holder`, or, when
     /// absent, from where it or its leading side begins, whichever is first.
     /// When an `ERROR` holds the root, the one row is that `ERROR`'s, its span
     /// measured from `holder` or its own start. `None` past the tree's last
@@ -730,8 +728,8 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// The snapshot layout of the node `at`, read as `router` reads it,
     /// pushing those of the nodes under it onto `rows`. A routed node, a
     /// token interior and a text leaf hold the context while their children
-    /// are measured; an envelope holds nothing, and takes its content's
-    /// layout (`envelope_layout`).
+    /// are measured; an envelope holds nothing, and its content that is no
+    /// unit has a row of its own (`envelope_layout`).
     fn snapshot_layout(&self, seating: &Seating<'_, G, Self>, ctx: &mut crate::read::ReadCtx<'_>, at: Kid, router: Option<crate::read::Router>, rows: &mut crate::layout::SnapshotLayouts<G::Trivia>) -> Result<Box<crate::layout::NodeLayout<G::Trivia>>, crate::read::ReadError> {
         use crate::read::{ReadError, Route, Router};
         let origin = ctx.origin_of_kid(&at);
@@ -753,21 +751,10 @@ pub trait Backing<G: EngineGrammar>: Sized {
             }
             Some(Router::Envelope { unit, inner }) => {
                 let content = seating.navigated(|nodes| nodes.kids(at.index)).iter().find(|child| !child.entry()).copied().ok_or(ReadError::Unadmitted { kind: at.grammar, index: at.index })?;
-                let taken = if seating.navigated(|nodes| unit(nodes, &content)).is_some() {
-                    None
-                } else {
-                    let own = (content.index != at.index).then(|| {
-                        rows.push((content.index, Box::default()));
-                        rows.len() - 1
-                    });
-                    let mut layout = Some(crate::stack::grown(|| self.snapshot_layout(seating, ctx, content, inner(content.grammar, content.display), rows))?);
-                    let taken = crate::read::take_layout_keeping_at(&mut layout);
-                    if let Some(row) = own {
-                        rows[row].1 = layout.unwrap_or_default();
-                    }
-                    taken
-                };
-                Ok(crate::read::envelope_layout(taken, at.index, origin, None, ctx))
+                if seating.navigated(|nodes| unit(nodes, &content)).is_none() {
+                    crate::stack::grown(|| self.snapshot_row(seating, ctx, content, inner(content.grammar, content.display), rows))?;
+                }
+                Ok(crate::read::envelope_layout(at.index, origin, None, ctx))
             }
             Some(Router::Interior(..)) | None => {
                 ctx.hold(&at, &seating.navigated(|nodes| nodes.kids(at.index)));
