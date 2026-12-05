@@ -62,7 +62,6 @@ import {
 } from '../compiler/model/node-map.ts';
 import { matchesWordShape } from '../util/word-matcher.ts';
 import { findOwnKindEntry } from '../dsl/symbol-table.ts';
-import { GLOBAL_WORDSET } from '../dsl/rule-metadata.ts';
 import type { RenderRule } from '../types/rule.ts';
 
 export function isSlotBearingCompound(node: StorageNode): node is SlotBearingCompound;

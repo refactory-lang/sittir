@@ -338,7 +338,6 @@ function buildLeafReConsts(
 	const reserved = reservedWordset(nodeMap.reserved, 'global', kindEntries).words.filter((text) => !relaxed.has(text));
 	const leafReserved = nodeMap.wordLeafReserved ?? [];
 	if (word?.rawFactoryName) {
-		const globalConst = `_reservedWords_${word.rawFactoryName}`;
 		const typeName = `_ReservedWord_${word.rawFactoryName}`;
 		const sameAsGlobal = leafReserved.length === reserved.length && leafReserved.every((text) => reserved.includes(text));
 		const emitGuard = (listName: string, constName: string, words: readonly string[]): void => {

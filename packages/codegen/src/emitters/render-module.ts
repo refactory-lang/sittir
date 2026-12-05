@@ -7,7 +7,7 @@ import { depthMembersOf } from '../compiler/model/layout-kinds.ts';
 import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { isDepthText, INDENT_TEXT, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
 import type { SpacingAddress } from '../types/spacing.ts';
-import { aliasesByStorage,
+import {
 	displayIdsOf, isFixedTextLeaf, isLexicalToken, isTerminalNode, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import { NEWLINE_KINDS, PREFERRED_NEWLINE, breakingKindsOfText, TIGHT_KINDS, layoutKindsOfText, leafEdgesOf } from '../compiler/model/layout-kinds.ts';
 import { wordCharAsciiTable } from '../util/word-matcher.ts';
@@ -16,7 +16,6 @@ import { isAsciiIdentifier } from '../util/identifier-shape.ts';
 import type { AssembledNode, ModelType, RenderTemplateSurface, AssembledNonterminal, StorageNode } from '../compiler/model/node-map.ts';
 import {
 	AbstractAssembledCompound,
-	AssembledSupertypeEnvelope,
 	AssembledPolymorph,
 	AssembledEnum,
 	AssembledKeyword,

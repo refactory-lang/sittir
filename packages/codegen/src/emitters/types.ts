@@ -58,7 +58,6 @@ function kindDiscriminantOrLiteral(
 import type { AssembledNode, AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { triviaPositionsOf } from './node-members.ts';
 import {
-	AssembledSupertypeEnvelope,
 	AssembledList,
 	AssembledEnum,
 	fixedTextOfKind,

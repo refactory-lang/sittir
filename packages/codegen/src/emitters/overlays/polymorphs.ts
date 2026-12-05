@@ -7,7 +7,6 @@ import {
 	classifyFactoryShape,
 	classifyFromEmission,
 	compareOrdinal,
-	isSlotBearingCompound,
 	leadingOptionsOf,
 	ownTextLeaf,
 	resolveDirectFactorySlot,

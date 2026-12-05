@@ -28,7 +28,6 @@ import { listViewOwners, wrappedItemLists } from '../factories.ts';
 import { isTextLeaf, slotKindNames } from '../shared.ts';
 import {
 	AbstractAssembledCompound,
-	AssembledSupertypeEnvelope,
 	AssembledLexedPattern,
 	AssembledList,
 	AssembledPattern,

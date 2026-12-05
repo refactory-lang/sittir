@@ -589,7 +589,6 @@ describe('deriveGrammarBindings', () => {
 
 	describe("a claim on a word's text", () => {
 		const symbol = (name: string) => ({ type: 'SYMBOL', name });
-		const named = (leaf: string, content: object) => ({ type: 'FIELD', name: 'name', content: { type: 'ALIAS', named: true, value: leaf, content } });
 		const optionalField = (name: string, text: string) => ({ type: 'CHOICE', members: [{ type: 'FIELD', name, content: { type: 'STRING', value: text } }, { type: 'BLANK' }] });
 		const literalGrammar = (): RawGrammar => {
 			const rules = {

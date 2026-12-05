@@ -8,7 +8,6 @@ import {
 	AssembledSupertypeEnvelope,
 	AssembledList,
 	AssembledSupertype,
-	aliasesByStorage,
 	displayIdsOf,
 	concreteKindsOf,
 	fixedTextOfKind,
