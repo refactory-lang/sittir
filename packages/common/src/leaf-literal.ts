@@ -1,6 +1,6 @@
 import { currentHandle, renderText, type EngineHandle } from './engine-scope.ts';
 import { refuseReleasedLeaf } from './built-ref.ts';
-import { HANDLE, LEAF_TEXT, type LeafHandle } from './handle.ts';
+import { HANDLE, LEAF_TEXT, RELEASE_COUNT, type LeafHandle } from './handle.ts';
 import { Source } from './source.ts';
 import { SOURCE } from './source-stamp.ts';
 
@@ -46,7 +46,7 @@ export function leafText(this: LeafHandle): string {
 	if (literal !== undefined) return literal;
 	const arena = this.$tree.arena;
 	if (arena === undefined) throw new Error('a leaf handle names no built arena');
-	refuseReleasedLeaf(this, arena);
+	if (this[RELEASE_COUNT] !== arena.releaseCount) refuseReleasedLeaf(this, arena);
 	return arena.entryText(this.$entry);
 }
 
