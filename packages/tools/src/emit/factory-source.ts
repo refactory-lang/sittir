@@ -138,14 +138,13 @@ function leafWrites(kind: string, shape: FactoryShape, args: readonly unknown[],
 	};
 	const slots = Object.keys(ctx.slotKinds?.[kind] ?? {});
 	const only = (): string => `${ctx.slotNameOf(kind, slots[0]!)}()`;
-	const items = args.filter((arg) => !isListOptions(arg) && !(isPlainObject(arg) && !('$type' in arg)));
 	const writes =
 		shape === 'config'
 			? Object.entries(isPlainObject(args[0]) ? args[0] : {}).flatMap(([key, value]) => reach(`${key}()`, value))
 			: slots.length !== 1
 				? []
 				: shape === 'spread' || shape === 'elements'
-					? reach(only(), items)
+					? reach(only(), listArgs(shape, args).items)
 					: reach(only(), args[0]);
 	if (writes.length !== count) {
 		throw new Error(`emit-factory-source: a ${kind} holds a leaf with trivia that its factory source reaches through no accessor`);
@@ -241,6 +240,16 @@ export function printValue(value: unknown, ctx: PrintContext, depth: number): st
 
 function isListOptions(value: unknown): value is Record<string, unknown> {
 	return isPlainObject(value) && !('$type' in value) && ('delimiter' in value || 'separator' in value);
+}
+
+function listArgs(
+	shape: 'spread' | 'elements',
+	args: readonly unknown[]
+): { readonly options: Record<string, unknown> | undefined; readonly items: readonly unknown[] } {
+	const [first, ...rest] = args;
+	const options =
+		shape === 'elements' ? (isListOptions(first) ? first : undefined) : isPlainObject(first) && !('$type' in first) ? first : undefined;
+	return { options, items: options === undefined ? args : rest };
 }
 
 function printListOptions(options: Record<string, unknown>, ctx: PrintContext): string {
@@ -707,21 +716,16 @@ export function printingFactoryMap(
 					});
 				}
 				case 'spread': {
-					const [first, ...rest] = args;
-					const options = isPlainObject(first) && !('$type' in first) ? first : undefined;
-					const items = (options === undefined ? args : rest).map((a) => wrapDirectArg(kind, a, ctx));
+					const { options, items: listed } = listArgs('spread', args);
+					const items = listed.map((a) => wrapDirectArg(kind, a, ctx));
 					const head = options === undefined ? [] : [printValue(options, ctx, 0)];
 					const argSource = [...head, ...items.map((a) => printValue(a, ctx, 0))].join(', ');
 					return new Printed(id, `${spelled()}(${argSource})`, kind, argSource, { elements: { options, items } });
 				}
 				case 'elements': {
-					const [first, ...rest] = args;
-					const hasOptions = isListOptions(first);
-					const items = (hasOptions ? rest : args).map((a) =>
-						wrapSeatElement(hoistSeatElement(wrapDirectArg(kind, a, ctx), ctx), ctx)
-					);
+					const { options, items: listed } = listArgs('elements', args);
+					const items = listed.map((a) => wrapSeatElement(hoistSeatElement(wrapDirectArg(kind, a, ctx), ctx), ctx));
 					const elements = items.map((a) => printValue(looseListElement(kind, a, ctx), ctx, 0));
-					const options = hasOptions ? first : undefined;
 					const head =
 						options !== undefined && !listOptionsAreDefault(kind, options, ctx) ? [printListOptions(options, ctx)] : [];
 					const argSource = [...head, ...elements].join(', ');

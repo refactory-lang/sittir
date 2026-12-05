@@ -352,3 +352,27 @@ describe('hoisted routes, on both surfaces', () => {
 	});
 });
 
+
+describe('the trivia of the leaves a list or holder holds', () => {
+	const commented = (map: ReturnType<typeof mapFor>, text: string): Printed => {
+		const leaf = map.identifier!(text) as Printed;
+		leaf.$_layout = { trivia: { leading: [new Printed(3, 'ir.lineComment(" a")', 'line_comment')] } } as never;
+		return leaf;
+	};
+	const listed = {
+		...ctx.slotKinds,
+		elements: { items: ['identifier', 'attributed'] },
+		arguments: { items: ['identifier'] }
+	};
+
+	it("is written at the leaf's own index after a seated config element", () => {
+		const seated = mapFor({
+			...ctx,
+			surface: 'strict',
+			slotKinds: listed,
+			seats: { elements: { '*': { attributed: { kind: 'attributed', shape: 'elements' } } } }
+		});
+		const list = seated.elements!(attributed({ attrs: seated.identifier!('a'), expression: seated.identifier!('x') }), commented(seated, 'y'));
+		expect(expectPrinted(list).source).toMatch(/^\(\(node\) => \(node\.items\(\)\[1\]\.\$trivia\.leading\(/);
+	});
+});

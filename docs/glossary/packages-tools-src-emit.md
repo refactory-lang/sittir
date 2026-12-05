@@ -658,7 +658,7 @@ The kinds that are units in the model.
 
 ### `packages/tools/src/emit/factory-source.ts::leafWrites`
 
-A leaf builder's call takes no trivia, so a holder writes its leaves' trivia through its accessors: one `node.<accessor>().$trivia.<side>(…)` per leaf carrying trivia, the accessor by config key, or by the kind's one slot (with the item's index for spread and elements shapes). The slot names are looked up only when a leaf carries trivia. A leaf with trivia that no accessor reaches (one inside a seated config) is refused rather than printed as code that cannot run.
+A leaf builder's call takes no trivia, so a holder writes its leaves' trivia through its accessors: one `node.<accessor>().$trivia.<side>(…)` per leaf carrying trivia, the accessor by config key, or by the kind's one slot (with the item's index for spread and elements shapes, counted over the elements the printer prints: every argument but the options `listArgs` sets apart, a seated config element included). The slot names are looked up only when a leaf carries trivia. A leaf with trivia that no accessor reaches (one inside a seated config) is refused rather than printed as code that cannot run.
 
 ### `packages/tools/src/emit/factory-source.ts::withLeafWrites`
 
@@ -671,6 +671,10 @@ Whether a printed value is a text leaf's builder call (it carries its text in `f
 ### `packages/tools/src/emit/factory-source.ts::ownTriviaSuffix`
 
 The `$trivia` chain a printed call carries itself: none for a text leaf, whose holder writes it (`leafWrites`), and so none for a printed root that is a lone leaf, which rebuilds to its kind and text.
+
+### `packages/tools/src/emit/factory-source.ts::listArgs`
+
+A list call's arguments split into its options and its elements, the one test the printer and `leafWrites` share. For `elements` only a leading `isListOptions` object is the options; for `spread` any leading plain object without `$type` is. Every other argument is an element, a seated config element included, so a leaf's index among the elements is its index in the built list.
 
 ### `packages/tools/src/emit/output-spellings.ts::OutputSpelling`
 
