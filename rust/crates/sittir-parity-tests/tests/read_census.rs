@@ -298,7 +298,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
         *tally.row_cells.entry(format!("{}\trow-1\t{compared}", naming.name())).or_default() += 1;
         let facts = match side.node {
             None => "no facts",
-            Some(facts) => match (cell_kind == facts.kind, cell_kind == facts.display()) {
+            Some(facts) => match (cell_kind == facts.kind, cell_kind == facts.stamped_kind()) {
                 (true, true) => "kind",
                 (true, false) => "kind-only",
                 (false, true) => "display-only",
@@ -355,7 +355,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                             if held { "holds" } else { "no" }
                         }
                     };
-                    let compared = match (cell_kind == facts.kind, cell_kind == facts.display()) {
+                    let compared = match (cell_kind == facts.kind, cell_kind == facts.stamped_kind()) {
                         (true, true) => "kind",
                         (true, false) => "kind-only",
                         (false, true) => "display-only",
@@ -363,7 +363,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                     };
                     *tally.row_cells.entry(format!("{}\t{missing}\t{compared}", naming.name())).or_default() += 1;
                     if compared != "kind" {
-                        let key = format!("{}\t{compared}\t{}\t{}\t{}\t{}\t{slot}", naming.name(), kind_id(grammar, cell_kind), kind_id(grammar, facts.kind), kind_id(grammar, facts.display()), kind_id(grammar, kind));
+                        let key = format!("{}\t{compared}\t{}\t{}\t{}\t{}\t{slot}", naming.name(), kind_id(grammar, cell_kind), kind_id(grammar, facts.kind), kind_id(grammar, facts.stamped_kind()), kind_id(grammar, kind));
                         tally.row_cell_examples.entry(key.clone()).or_insert_with(|| {
                             let shown: String = text.get(span.start as usize..span.end as usize).unwrap_or("?").chars().take(60).collect();
                             format!("{label}@{}..{}: {shown:?}", span.start, span.end)

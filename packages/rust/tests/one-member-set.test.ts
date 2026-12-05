@@ -77,8 +77,8 @@ describe.each(Object.entries(engines) as [string, Engine][])('one member set per
 describe('one member set per leaf kind, object storage', () => {
 	it('a leaf read from a parsed holder and one read from a built holder name the same member functions', () => {
 		const rs = engines.object;
-		const parsed = read(read(parsedNodeOf(rs, rs.kinds.WherePredicate), 'left'), 'content');
-		const built = read(read(builtNodeOf(rs), 'left'), 'content');
+		const parsed = read(parsedNodeOf(rs, rs.kinds.WherePredicate), 'left');
+		const built = read(builtNodeOf(rs), 'left');
 		expect([parsed.$type, built.$type]).toEqual([built.$type, parsed.$type]);
 		expectSameMembers('leaf', parsed, built, LEAF_KEYS);
 		expect([(parsed as { $text(): string }).$text(), (built as { $text(): string }).$text()]).toEqual(['T', 'T']);
