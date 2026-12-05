@@ -586,7 +586,7 @@
 		{
 			"entry": "Abstract classes",
 			"line": 1,
-			"class": "whitespace",
+			"class": "text",
 			"live": "abstract class Foo {",
 			"snapshot": "abstract class Foo {}"
 		},
