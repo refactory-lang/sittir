@@ -10469,7 +10469,7 @@ Throws when one of the node's accessors or options has the name of a `ReadonlyAr
 
 ### `packages/codegen/src/emitters/factories.ts::emitTextFactory`
 
-`typeParams` is written between the builder's name and its parameter list; the word builder passes `<const W extends string>` for its reserved-word check (`buildLeafReConsts`). The builder stamps its kind's view maker (`objectLeafViewOf`) in either storage; `ownView` says whether the objects module also declares that maker here. A pattern leaf's builder does; the unreserved word builder returns its word kind's literal and stamps that kind's maker, which the kind's own builder declares.
+`typeParams` is written between the builder's name and its parameter list; the word builder passes `<const W extends string>` for its reserved-word check (`buildLeafReConsts`). The builder stamps its kind's view maker (`objectLeafViewOf`) in either storage, and the objects module declares that maker beside the kind's object builder.
 
 #### body
 
