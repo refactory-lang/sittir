@@ -74,6 +74,18 @@ describe.each(['arena', 'object'] as const)('a name at a slot the word displays 
 		expect(kindsIn(e.parse(rendered))).toEqual(kindsIn(e.parse(source)));
 	});
 
+	it('reads a shorthand field pattern\'s name as an identifier and builds it back', async () => {
+		using e = await createEngine(rust, { nodeStorage });
+		const root = e.parse('fn f() { let S { field } = s; }\n');
+		expect(root.$errors).toEqual([]);
+		const [shorthand] = [...e.query(root).$descendants.ofType(e.kinds.FieldPatternShorthand)];
+		expect(kindsIn(shorthand!)).toEqual([e.kinds.Identifier]);
+		expect(kindsIn(e.parse(String(e.render(root))))).toEqual(kindsIn(root));
+		const pattern = e.build.structPattern({ type: 'S', fields: e.build.fieldPatternShorthand({ name: 'field' } as never) } as never);
+		const built = `fn f() { ${String(e.render(e.build.letDeclaration({ name: pattern, value: 's' } as never)))} }\n`;
+		expect(kindsIn(e.parse(built))).toEqual(kindsIn(root));
+	});
+
 	it.each([
 		['self as a module', 'use self::a;\n', 'SelfModule', 'self'],
 		['a crate visibility modifier', 'crate fn f() {}\n', 'CrateVisibilityModifier', 'crate']
