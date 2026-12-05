@@ -1819,7 +1819,7 @@ What a leaf builder returns in either storage: a frozen literal of the leaf's ki
 
 ### `packages/common/src/leaf-literal.ts::leafText`
 
-The `$text` of a built leaf, a literal (`leafLiteral`) and a placed leaf's view in arena storage alike. A literal answers its own text (`LEAF_TEXT`). A view answers its interned entry's text (`Arena::entryText`). When the arena's release count (`Arena::releaseCount`) differs from the view's (`RELEASE_COUNT`), it first asks `refuseReleasedLeaf`, which finds its holder live and restamps the count. The read makes that count test itself, so a read with no release since makes no call before the entry's text. Literals and views share the one function so that a read site meeting both calls one `$text`.
+The `$text` of a built leaf, a literal (`leafLiteral`) and a placed leaf's view in arena storage alike. A literal answers its own text (`LEAF_TEXT`). A view answers its interned entry's text (`Arena::entryText`). When the arena's release count (`Arena::releaseCount`) differs from the view's (`RELEASE_COUNT`), it first asks `refuseReleasedLeaf`, which finds its holder live and restamps the count. The read makes that count test itself, so a read with no release since makes no call before the entry's text. The miss reads the entry's text on its own branch rather than rejoining the read after the call. `refuseReleasedLeaf` is an imported function, so V8 compiles the call even when no miss has run yet. A read that rejoined after it would have to check the leaf's, the arena's and the entry's shapes again on every read with no release since. Literals and views share the one function so that a read site meeting both calls one `$text`.
 
 ### `packages/common/src/leaf-literal.ts::viewOfLiteral`
 

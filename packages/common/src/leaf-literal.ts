@@ -46,7 +46,10 @@ export function leafText(this: LeafHandle): string {
 	if (literal !== undefined) return literal;
 	const arena = this.$tree.arena;
 	if (arena === undefined) throw new Error('a leaf handle names no built arena');
-	if (this[RELEASE_COUNT] !== arena.releaseCount) refuseReleasedLeaf(this, arena);
+	if (this[RELEASE_COUNT] !== arena.releaseCount) {
+		refuseReleasedLeaf(this, arena);
+		return arena.entryText(this.$entry);
+	}
 	return arena.entryText(this.$entry);
 }
 
