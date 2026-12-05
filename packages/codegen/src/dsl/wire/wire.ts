@@ -48,7 +48,7 @@ import {
 	type ExternalAliasSite,
 	type RenderAsAliasProblem
 } from './render-as-visibility.ts';
-import { relabelledArm, seedAutomaticVariants, withoutLabel, type AutomaticVariants } from '../automatic-variants.ts';
+import { relabelledArm, seedAutomaticVariants, withoutAutomaticVariants, withoutLabel, type AutomaticVariants } from '../automatic-variants.ts';
 import { polymorphVisibleName } from '../arm-names.ts';
 import { extrasClosure } from '../extras.ts';
 import { collectSymbolRefs } from '../../util/reachable-rules.ts';
@@ -718,7 +718,11 @@ function freshCopyBody(context: WireContext, request: WireCopyRequest, name: str
 		});
 		return undefined;
 	}
-	if (request.base !== true) return request.part === '.' ? source : copyPartOf(source, request, owner);
+	const copied = request.base === true ? baseCopyBody(context, request, name, owner) : request.part === '.' ? source : copyPartOf(source, request, owner);
+	return copied === undefined ? undefined : (withoutAutomaticVariants(copied, context.automaticVariants) as RuntimeRule);
+}
+
+function baseCopyBody(context: WireContext, request: WireCopyRequest, name: string, owner: string): RuntimeRule | undefined {
 	const upstream = upstreamBodyNamed(context, request.source)!;
 	const body = request.part === '.' ? upstream : copyPartOf(upstream, request, owner);
 	if (body === undefined) return undefined;

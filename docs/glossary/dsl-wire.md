@@ -1004,7 +1004,9 @@ The `edit-entry-invalid` refusal of a path that reached a copy another kind made
 
 ### `packages/codegen/src/dsl/wire/wire.ts::freshCopyBody`
 
-The body a new copy starts from (`copySourceBody`), or the refusal: a name the base, the layer's `rules:` or a deposit already has is `rule-name-taken`; a `copy.base` source with no upstream rule is `edit-entry-invalid`, and so is a `copy.base` whose copied body reaches an evicted upstream rule (`reachedUpstreamMints`, the rule in `details.name`). A base copy selects its part from the upstream body in upstream's names, walks it there (`reachedUpstreamMints`), and only then takes the names now (`underCurrentNames`). The walk reads only the upstream bodies, never the layer's rules, so judging a copy evaluates nothing: it follows the rules enrich minted upstream (`WireContext::upstreamMints`) through their upstream bodies and stops at any rule upstream declares, which the copy shares as the grammar has it. The mints a base copy reaches are recorded (`WireContext::baseCopyMints`) and judged once the layer's rules settle (`refuseChangedBaseCopyMints`). Any other source with no body is `edit-site-missing`. The one `rules:` name a copy may take is the name of the entry making it: that entry is the copy (`isOwnCopyReference`).
+The body a new copy starts from (`copySourceBody`; a base copy's through `baseCopyBody`), or the refusal: a name the base, the layer's `rules:` or a deposit already has is `rule-name-taken`; a `copy.base` source with no upstream rule is `edit-entry-invalid`. Any other source with no body is `edit-site-missing`. The one `rules:` name a copy may take is the name of the entry making it: that entry is the copy (`isOwnCopyReference`).
+
+The body leaves its source's automatic labels behind (`automatic-variants.ts::withoutAutomaticVariants`, against the context's record) and keeps the authored ones. The layer labels the copy at its own site when it completes (`layer.ts::completeLayer`), through the copy's base, so a copy of a source the grammar keeps takes the labels its source has, and a copy whose source the grammar drops is labelled as its own base.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::copyPartOf`
 
@@ -2428,4 +2430,8 @@ The named level a precedences entry stands for, read through `precedenceEntryOf`
 ### `packages/codegen/src/dsl/wire/wire.ts::precedenceNamesIn`
 
 Every named precedence a rule body carries: the string value of each `prec` wrapper (`isPrecWrapperType`) anywhere in it. `mintRankedLevels` reads it to find a level that ranks an owner by name beside a named level the owner's productions also match.
+
+### `packages/codegen/src/dsl/wire/wire.ts::baseCopyBody`
+
+A `copy.base` copy's body, or the refusal. It selects its part from the upstream body in upstream's names, walks it there (`reachedUpstreamMints`), and only then takes the names now (`underCurrentNames`). The walk reads only the upstream bodies, never the layer's rules, so judging a copy evaluates nothing: it follows the rules enrich minted upstream (`WireContext::upstreamMints`) through their upstream bodies and stops at any rule upstream declares, which the copy shares as the grammar has it. A body that reaches an evicted upstream rule is `edit-entry-invalid` (the rule in `details.name`). The mints a base copy reaches are recorded (`WireContext::baseCopyMints`) and judged once the layer's rules settle (`refuseChangedBaseCopyMints`). A part that reaches nothing returns undefined, `copyPartOf` having refused it.
 

@@ -17436,11 +17436,7 @@
       "type": "ALIAS",
       "content": {
         "type": "SYMBOL",
-        "name": "_lhs_expression",
-        "annotations": {
-          "variant": "lhs",
-          "variantOf": "pattern"
-        }
+        "name": "_lhs_expression"
       },
       "named": true,
       "value": "lhs_expression",
