@@ -511,7 +511,7 @@ impl ArenaChunks {
             *byte &= !OWNED;
         }
         if dropped {
-            walk.stack.push(held);
+            self.dies(held, walk)?;
         } else {
             self.drop_count(held, walk)?;
         }
@@ -523,8 +523,19 @@ impl ArenaChunks {
 
     fn drop_count(&mut self, held: Held, walk: &mut Releasing) -> Result<(), ArenaError> {
         if self.drop_one(held.at())? {
-            walk.stack.push(held);
+            self.dies(held, walk)?;
         }
+        Ok(())
+    }
+
+    /// Puts `held`, whose count reached zero, on the release stack. A
+    /// record's header takes the released bit first, so its views refuse it
+    /// even when releasing what it holds fails before the stack empties.
+    fn dies(&mut self, held: Held, walk: &mut Releasing) -> Result<(), ArenaError> {
+        if let Held::Record(at) = held {
+            self.words_mut(at, 1)?[0] |= RELEASED;
+        }
+        walk.stack.push(held);
         Ok(())
     }
 
@@ -642,7 +653,6 @@ impl ArenaChunks {
                     (kind, 0) => self.release_record(at, kind, walk)?,
                     (_, flags) => return Err(malformed("record flags", flags)),
                 }
-                self.words_mut(at, 1)?[0] |= RELEASED;
             }
             Held::Run(at) => self.drop_items(at, walk)?,
             Held::Side(at) => {
@@ -891,6 +901,22 @@ mod tests {
         assert_eq!(released, [true, true, false, false], "the root and the leaf only it held, not what another root holds");
         let kinds = [first, only].map(|at| kind_field(header(at), BITS));
         assert_eq!(kinds, [PAIR, LEAF]);
+    }
+
+    #[test]
+    fn a_record_whose_count_reached_zero_holds_the_released_bit_though_releasing_what_it_holds_failed() {
+        use crate::arena::cell::RELEASED;
+        let mut built = Builder::new();
+        let only = built.leaf();
+        let first = built.pair(only, Address::NONE);
+        let nothing = Address::new(built.chunk, only.word() + 1).expect("an address");
+        // SAFETY: no other slice of the chunk is live in a test.
+        let chunk = unsafe { built.mem.slice_mut() };
+        chunk[first.word() as usize + 3] = nothing.0 << 2;
+        assert!(built.release(first, true).is_err(), "the list cell names a word no entry starts at");
+        let header = |at: Address| built.arena.word(at).expect("a header in a live chunk");
+        let released = [first, only].map(|at| header(at) & RELEASED != 0);
+        assert_eq!(released, [true, true], "the root, and the leaf it dropped to zero before the walk failed");
     }
 
     #[test]
