@@ -534,12 +534,17 @@ pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_co
 /// The grammar's root kinds: a render whose root is one of them is a document.
 pub const ROOT_KINDS: &[KindId] = &[KindId(190)];
 
-/// The kind a node with this grammar id and display id stamps: the display id where the grammar claims the node by it, or where the node is a keyword token relaxed into its word rule, the grammar id everywhere else (`ReadCtx::decided_kind`).
+/// The kind a node with this grammar id and display id stamps: the display id where the grammar claims the node by it, or where the node is a token the display id folds (a keyword relaxed into its word rule among them), the grammar id everywhere else (`ReadCtx::decided_kind`).
 #[must_use]
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
         (_, 503 | 505) => display,
         (7..=10 | 12 | 14 | 16..=20 | 24..=54 | 56..=58 | 64 | 65 | 68..=78 | 136, 1) => display,
+        (103, 102) => display,
+        (106, 105) => display,
+        (177, 121) => display,
+        (168, 167) => display,
+        (170, 169) => display,
         _ => grammar,
     }
 }

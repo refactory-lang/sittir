@@ -62,13 +62,27 @@ export function relaxedWordTokenIds(nodeMap: NodeMap, entries: readonly KindEnum
 	});
 }
 
+export type TokenFolds = ReadonlyMap<number, readonly number[]>;
+
+export function shownFolds(folds: TokenFolds, nodeMap: NodeMap, entries: readonly KindEnumEntry[]): TokenFolds {
+	const relaxed = relaxedWordTokenIds(nodeMap, entries);
+	const word = nodeMap.word === null || nodeMap.word === undefined ? undefined : findEntryForKindName(entries, nodeMap.word)?.id;
+	if (relaxed.length === 0 || word === undefined) return folds;
+	return new Map(folds).set(word, [...new Set([...(folds.get(word) ?? []), ...relaxed])]);
+}
+
+export function foldedTokens(folds: TokenFolds, shown: number, entries: readonly KindEnumEntry[]): number[] {
+	return (folds.get(shown) ?? []).filter((raw) => entries.find((entry) => entry.id === raw)?.literalText !== undefined);
+}
+
 export interface DecidedKindCtx {
 	readonly entries: readonly KindEnumEntry[];
+	readonly folds: TokenFolds;
 }
 
 export interface DecidedKinds {
 	readonly claimed: readonly number[];
-	readonly relaxed: readonly { readonly display: number; readonly tokens: readonly number[] }[];
+	readonly folded: readonly { readonly display: number; readonly tokens: readonly number[] }[];
 	of(grammar: number, display: number): number;
 }
 
@@ -79,13 +93,15 @@ function ascending(ids: Iterable<number>): number[] {
 export function decidedKindOf(nodeMap: NodeMap, ctx: DecidedKindCtx): DecidedKinds {
 	const claimed = ascending(displayClaimedIds(nodeMap));
 	const claims = new Set(claimed);
-	const word = nodeMap.word === null || nodeMap.word === undefined ? undefined : findEntryForKindName(ctx.entries, nodeMap.word)?.id;
-	const tokens = ascending(relaxedWordTokenIds(nodeMap, ctx.entries));
-	const relaxed = word === undefined || claims.has(word) || tokens.length === 0 ? [] : [{ display: word, tokens }];
+	const folds = shownFolds(ctx.folds, nodeMap, ctx.entries);
+	const folded = ascending(folds.keys()).flatMap((display) => {
+		const tokens = claims.has(display) ? [] : ascending(foldedTokens(folds, display, ctx.entries));
+		return tokens.length === 0 ? [] : [{ display, tokens }];
+	});
 	return {
 		claimed,
-		relaxed,
-		of: (grammar, display) => (claims.has(display) || relaxed.some((arm) => arm.display === display && arm.tokens.includes(grammar)) ? display : grammar)
+		folded,
+		of: (grammar, display) => (claims.has(display) || folded.some((arm) => arm.display === display && arm.tokens.includes(grammar)) ? display : grammar)
 	};
 }
 
@@ -133,7 +149,7 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	const members = depthMembersOf(nodeMap);
 	const [indent, dedent] = [members.indent, members.dedent].map((kind) => (kind === undefined ? 0 : (findEntryForKindName(entries, kind)?.id ?? 0)));
 	lines.push(`    indent: KindId(${indent}),`, `    dedent: KindId(${dedent}),`);
-	const decided = decidedKindOf(nodeMap, { entries });
+	const decided = decidedKindOf(nodeMap, { entries, folds: generatedIdTables.folds });
 	const regions = innerRegions(nodeMap);
 	const shownInside = entries.flatMap(({ id, parseId }) => (parseId !== undefined && regions.has(parseId) ? [decided.of(id, parseId)] : []));
 	lines.push(`    inner: &[${kindIds(ascending([...regions.keys(), ...shownInside]))}],`);
@@ -143,18 +159,18 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	lines.push(`/// The grammar's root kinds: a render whose root is one of them is a document.`);
 	lines.push(`pub const ROOT_KINDS: &[KindId] = &[${kindIds(rootKindIds(nodeMap))}];`);
 
-	const { claimed, relaxed } = decided;
+	const { claimed, folded } = decided;
 	lines.push('');
-	lines.push(`/// The kind a node with this grammar id and display id stamps: the display id where the grammar claims the node by it, or where the node is a keyword token relaxed into its word rule, the grammar id everywhere else (\`ReadCtx::decided_kind\`).`);
+	lines.push(`/// The kind a node with this grammar id and display id stamps: the display id where the grammar claims the node by it, or where the node is a token the display id folds (a keyword relaxed into its word rule among them), the grammar id everywhere else (\`ReadCtx::decided_kind\`).`);
 	lines.push(`#[must_use]`);
-	if (claimed.length === 0 && relaxed.length === 0) {
+	if (claimed.length === 0 && folded.length === 0) {
 		lines.push(`pub fn decided_kind(grammar: KindId, _display: KindId) -> KindId {`);
 		lines.push(`    grammar`);
 	} else {
 		lines.push(`pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {`);
 		lines.push(`    match (grammar.0, display.0) {`);
 		if (claimed.length > 0) lines.push(`        (_, ${idPattern(claimed)}) => display,`);
-		for (const { display, tokens } of relaxed) lines.push(`        (${idPattern(tokens)}, ${display}) => display,`);
+		for (const { display, tokens } of folded) lines.push(`        (${idPattern(tokens)}, ${display}) => display,`);
 		lines.push(`        _ => grammar,`);
 		lines.push(`    }`);
 	}

@@ -137,7 +137,7 @@ fn the_python_fixture_tree_reads_to_the_same_words() {
 #[test]
 fn the_regex_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_regex::render::AnyNode>(sittir_regex::RegexGrammar, sittir_regex::render::options::defaults(), REGEX);
-    assert_eq!(words, ArenaWords { chunks: 1, words: 1273, hash: 8_639_909_122_774_679_234 });
+    assert_eq!(words, ArenaWords { chunks: 1, words: 1274, hash: 5_528_470_979_608_773_295 });
 }
 
 #[test]

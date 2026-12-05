@@ -19,7 +19,7 @@ import {
 } from '../compiler/model/node-map.ts';
 import { findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
 import { DEDENT_TEXT, INDENT_TEXT } from '../dsl/primitives/spacing.ts';
-import { kindConstants } from './kind-id-rust.ts';
+import { foldedTokens, kindConstants } from './kind-id-rust.ts';
 import { fieldConstName } from './field-id-rust.ts';
 import { queryRoutesOf } from './client-utils.ts';
 import { canonicalSeparatedListField, fieldTypeComponents, isTextLeaf, slotDropKindIds, slotKindNames } from './shared.ts';
@@ -218,7 +218,7 @@ function oneOrList(paths: readonly string[]): string {
 }
 
 function tokenGroup(id: number, ctx: ReadFactsCtx): string {
-	return [id, ...foldedTokens(id, ctx)].map((each) => ctx.names.kind(each)).join(' | ');
+	return [id, ...foldedTokens(ctx.folds, id, ctx.kindEntries)].map((each) => ctx.names.kind(each)).join(' | ');
 }
 
 const RENDER_MARKERS: ReadonlySet<string> = new Set([INDENT_TEXT, DEDENT_TEXT]);
@@ -314,7 +314,7 @@ export function nodeArgs(
 			message: `${node.kind} has no parser symbol, so no reader can claim it: a kind minted only after the parser was generated cannot be read`,
 			proposal: `declare ${node.kind} in the grammar so the parser issues it, or stop referring to it from a slot`
 		});
-	const folded = foldedTokens(ownId, ctx);
+	const folded = foldedTokens(ctx.folds, ownId, ctx.kindEntries);
 	const displays = displayIdsOf(node.kindId, { nodeMap: ctx.nodeMap });
 	const shown = envelopesOverList(node, ctx.nodeMap);
 	const kind = [
@@ -560,17 +560,13 @@ export function enumKindArgs(ownId: number, ctx: ReadFactsCtx): string {
 	return `kind = ${ctx.names.kind(ownId)}, spelled`;
 }
 
-function foldedTokens(id: number, ctx: ReadFactsCtx): number[] {
-	return (ctx.folds.get(id) ?? []).filter((raw) => ctx.kindEntries.find((entry) => entry.id === raw)?.literalText !== undefined);
-}
-
 export function variantKindArgs(ids: readonly number[], display: boolean, ctx: ReadFactsCtx): string {
 	const shown = display ? [] : ids.filter((id) => ctx.displayIds.has(id));
 	const plain = ids.filter((id) => !shown.includes(id));
 	return [
 		...plain.map((id) => ctx.names.kind(id)),
 		...shown.map((id) => `display(${ctx.names.kind(id)})`),
-		...plain.flatMap((id) => foldedTokens(id, ctx)).map((id) => `folded(${ctx.names.kind(id)})`),
+		...plain.flatMap((id) => foldedTokens(ctx.folds, id, ctx.kindEntries)).map((id) => `folded(${ctx.names.kind(id)})`),
 		...(display ? ['display'] : [])
 	].join(', ');
 }

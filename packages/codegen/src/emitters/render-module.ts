@@ -1,5 +1,5 @@
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
-import { relaxedWordTokenIds, decidedKindOf, type DecidedKinds } from './kind-id-rust.ts';
+import { shownFolds, decidedKindOf, type DecidedKinds } from './kind-id-rust.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 import { ERROR_KIND_ID } from '@sittir/common/error-kind';
@@ -1237,7 +1237,7 @@ function boundaryTableFor(
 		nodeMap,
 		plan,
 		read,
-		decided: decidedKindOf(nodeMap, { entries: kindEntries }),
+		decided: decidedKindOf(nodeMap, { entries: kindEntries, folds: generatedIdTables.folds }),
 		siteId: (site) => siteIds.get(site)!,
 		idByKind: buildKindIdByKind(kindEntries),
 		fieldIds: new Map(generatedFieldIds(generatedIdTables).map(({ name, id }) => [name, id])),
@@ -1434,7 +1434,7 @@ function readPrintOf(
 			listOwners: new Set(listViewOwners(nodeMap).map((node) => node.kind)),
 			wrappedLists: new Map(wrappedItemLists(nodeMap, kindEntries).map(({ list, wrapper }) => [list.kind, wrapper])),
 			displayIds: displayClaimedIds(nodeMap),
-			folds: foldsWithRelaxed(generatedIdTables.folds, nodeMap, kindEntries),
+			folds: shownFolds(generatedIdTables.folds, nodeMap, kindEntries),
 			grammar
 		},
 		admitted: new Map(),
@@ -1445,19 +1445,6 @@ function readPrintOf(
 		choicePayloads: new Set(),
 		records: new Map()
 	};
-}
-
-function foldsWithRelaxed(
-	folds: ReadonlyMap<number, readonly number[]>,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): ReadonlyMap<number, readonly number[]> {
-	const relaxed = [...new Set(relaxedWordTokenIds(nodeMap, kindEntries))];
-	const word = nodeMap.word === null || nodeMap.word === undefined ? undefined : findKindEntry(kindEntries, nodeMap.word);
-	if (relaxed.length === 0 || word === undefined) return folds;
-	const merged = new Map(folds);
-	merged.set(word.id, [...new Set([...(folds.get(word.id) ?? []), ...relaxed])]);
-	return merged;
 }
 
 const NODE_DERIVE = '#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]';
