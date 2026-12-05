@@ -1,6 +1,6 @@
 import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import type { VariantChild } from './variant-structural.ts';
-import { isHiddenPunctuationLeaf } from './model/node-map.ts';
+import { isHiddenPunctuationLeaf, ownedSlotsOf } from './model/node-map.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
 import { computeFieldStorageInfo, compareOrdinal } from '../emitters/shared.ts';
 import {
@@ -78,6 +78,7 @@ import {
 	type CompoundModelTypeCtx,
 	type KindFacts
 } from './model/node-map.ts';
+import { choicePartitionsOf, slotChoiceTextFailuresOf } from './model/choice-partition.ts';
 import { simplifyRule } from './simplify.ts';
 import { matchesWordShape } from '../util/word-matcher.ts';
 import type { ParseKindCollisionDiagnostic } from '../types/parsekind-collisions.ts';
@@ -330,7 +331,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 
 	const nodeByRuleId = new Map<RuleId, AssembledNode>();
 	const nodeByKindId = new Map<number, AssembledNode>();
-	const slotByRuleId = new Map<RuleId, AssembledNonterminal>();
+	const slotByRuleId = new Map<string, ReadonlyMap<RuleId, AssembledNonterminal>>();
 	for (const node of nodes.values()) {
 		if (node.kindId !== undefined) nodeByKindId.set(node.kindId, node);
 	}
@@ -339,10 +340,12 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		if (!node) continue;
 		if (rule.id) nodeByRuleId.set(rule.id, node);
 	}
-	for (const node of nodes.values()) {
-		for (const slot of node.slots) {
-			for (const id of slot.sourceRuleIds) slotByRuleId.set(id, slot);
-		}
+	for (const [kind, node] of nodes) {
+		slotByRuleId.set(kind, ownedSlotsOf(node.slots));
+	}
+	const choicePartitions = choicePartitionsOf({ nodes, rules: normalized.normalizedRules, slotByRuleId });
+	for (const own of choicePartitions.values()) {
+		for (const partition of own.values()) if (partition.form === 'refused') assembleDiagnostics.assembleWarnings.record(partition.failure);
 	}
 
 	linkAliasStorages(nodes, normalized.refineForms);
@@ -353,6 +356,8 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		nodeByRuleId,
 		nodeByKindId,
 		slotByRuleId,
+		choicePartitions,
+		slotChoiceTextFailures: slotChoiceTextFailuresOf({ nodes, rules: normalized.normalizedRules, slotByRuleId }),
 		displayUnions: normalized.displayUnions,
 		terminalAliasWireIds: normalized.terminalAliasWireIds,
 		signatures: computeSignatures(nodes),
@@ -437,9 +442,8 @@ function resolveSupertypeSubtypes(
 	const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: ctx.rules, kindEntries };
 	const refOf = (s: SymbolRule | SupertypeRule['subtypes'][number]): SubtypeRef => {
 		const display = aliasEnvelopeOf(s, compoundCtx);
-		return display !== undefined
-			? { name: display, storageKindId: s.aliasedToId, ...armFactsOf(s, compoundCtx) }
-			: { name: s.name, storageKindId: s.kindId, ...armFactsOf(s, compoundCtx) };
+		const armFacts = armFactsOf(s.literal === undefined ? s : { ...s, resolvedKind: s.name }, compoundCtx);
+		return display !== undefined ? { name: display, storageKindId: s.aliasedToId, ...armFacts } : { name: s.name, storageKindId: s.kindId, ...armFacts };
 	};
 	const subtypes: SubtypeRef[] =
 		rule.type === SUPERTYPE
@@ -1173,8 +1177,13 @@ function isStampedTerminal(rule: AnyRule): boolean {
 	return (rule.type === STRING || rule.type === PATTERN) && stamps.nonterminal === true && stamps.aliasedTo !== undefined;
 }
 
+function isCountedLiteral(rule: AnyRule): boolean {
+	const multiplicity = (rule as { readonly multiplicity?: string }).multiplicity;
+	return rule.type === STRING && !isLexedRule(rule) && (multiplicity === 'array' || multiplicity === 'nonEmptyArray');
+}
+
 function hasSlotBearingContent(rule: SimplifiedRule): boolean {
-	if (rule.fieldName !== undefined || isStampedTerminal(rule)) return true;
+	if (rule.fieldName !== undefined || isStampedTerminal(rule) || isCountedLiteral(rule)) return true;
 	switch (rule.type) {
 		case SYMBOL:
 		case SUPERTYPE:
@@ -1194,21 +1203,34 @@ function classifyTerminalFallback(rule: RenderRule, ctx: EnumChoiceCtx): ModelTy
 }
 
 export function isAllTextShape(rule: AnyRule): boolean {
+	return allTextShape(rule, { lexed: false });
+}
+
+interface TextShapeCtx {
+	readonly lexed: boolean;
+}
+
+const LEXED: TextShapeCtx = { lexed: true };
+
+function allTextShape(rule: AnyRule, ctx: TextShapeCtx): boolean {
+	if (!ctx.lexed && isLexedRule(rule)) return allTextShape(rule, LEXED);
 	switch (rule.type) {
 		case STRING:
 		case PATTERN:
-			return !isStampedTerminal(rule);
+			return !isStampedTerminal(rule) && (ctx.lexed || !isCountedLiteral(rule));
 		case SYMBOL:
 		case FIELD:
 			return false;
 		case SEQ:
 		case CHOICE:
-			return rule.members.length > 0 && rule.members.every(isAllTextShape);
-		case OPTIONAL:
+			return rule.members.length > 0 && rule.members.every((member) => allTextShape(member, ctx));
 		case REPEAT:
 		case REPEAT1:
+			return (ctx.lexed || rule.content.type !== STRING) && allTextShape(rule.content, ctx);
+		case OPTIONAL:
+			return allTextShape(rule.content, ctx);
 		case TOKEN:
-			return isAllTextShape(rule.content);
+			return allTextShape(rule.content, LEXED);
 		default:
 			return false;
 	}

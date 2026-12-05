@@ -1,7 +1,6 @@
 import { ALIAS, CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING } from '../types/rule-types.ts'; // @rule-type-consts
-import type { GrammarRule } from '../grammar-shapes/grammar-json.ts';
 import type { AnyRule } from '../types/rule.ts';
-import { compileAnchoredPattern, isPrecWrapperType, isTokenWrapperType } from '../types/runtime-shapes.ts';
+import { compileAnchoredPattern, isPrecWrapperType, isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
 
 export function compileWordMatcher(
 	word: string | null | undefined,
@@ -42,7 +41,7 @@ export function wordCharAsciiTable(wordMatcher: RegExp): boolean[] {
 	return Array.from({ length: 128 }, (_, i) => isWord(String.fromCharCode(i)));
 }
 
-export function ruleToRegexSource(rule: AnyRule | GrammarRule): string | null {
+export function ruleToRegexSource(rule: RuntimeRule): string | null {
 	const shaped = rule as {
 		value?: string;
 		content?: AnyRule;
@@ -67,19 +66,12 @@ export function ruleToRegexSource(rule: AnyRule | GrammarRule): string | null {
 			return parts.join('');
 		}
 		case CHOICE: {
-			const parts: string[] = [];
-			for (const m of shaped.members ?? []) {
-				const p = ruleToRegexSource(m);
-				if (p === null) return null;
-				parts.push(p);
-			}
-			return `(?:${parts.join('|')})`;
+			const members = shaped.members ?? [];
+			const present = members.filter((member) => member.type !== 'BLANK');
+			return alternationSource(present, present.length < members.length);
 		}
-		case OPTIONAL: {
-			const p = shaped.content ? ruleToRegexSource(shaped.content) : null;
-			if (p === null) return null;
-			return `(?:${p})?`;
-		}
+		case OPTIONAL:
+			return shaped.content ? alternationSource([shaped.content], true) : null;
 		case REPEAT: {
 			const p = shaped.content ? ruleToRegexSource(shaped.content) : null;
 			if (p === null) return null;
@@ -97,4 +89,14 @@ export function ruleToRegexSource(rule: AnyRule | GrammarRule): string | null {
 
 export function escapeRegexLiteral(s: string): string {
 	return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function alternationSource(members: readonly AnyRule[], optional: boolean): string | null {
+	const parts: string[] = [];
+	for (const member of members) {
+		const source = ruleToRegexSource(member);
+		if (source === null) return null;
+		parts.push(source);
+	}
+	return `(?:${parts.join('|')})${optional ? '?' : ''}`;
 }

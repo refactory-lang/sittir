@@ -403,7 +403,10 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 		};
 		for (const { slot: route, value } of held.get(node) ?? []) if (!(route.name in structure)) structure[route.name] = read(taken(route, value), carried, route.seats);
 		for (const route of readArms.flatMap(readRoutesOf)) if ((route.list ?? route.multiple) && route.emptyContainer !== true && !(route.name in structure)) structure[route.name] = [];
-		for (const test of readArms.flatMap((arm) => arm.when)) if ('empty' in test) for (const name of test.empty) if (!(name in structure)) structure[name] = [];
+		for (const test of readArms.flatMap((arm) => arm.when)) {
+			if ('empty' in test) for (const name of test.empty) if (!(name in structure)) structure[name] = [];
+			if ('spelled' in test) structure[test.spelled] = test.value;
+		}
 		closerContent(node, readArms, structure);
 		for (const flag of flags) {
 			const template = readArms.map((arm) => arm.flags[flag]?.template).find((found) => found !== undefined);

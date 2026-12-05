@@ -4,6 +4,18 @@
     "grammar": "rust",
     "code": "rule-reauthored-without-cause",
     "severity": "error",
+    "ownerKind": "_pattern",
+    "message": "rules: '_pattern' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'alias-shape'). Delete the entry so the upstream rule compiles as is",
+    "canProceed": false,
+    "details": {
+      "cause": "alias-shape"
+    }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "rule-reauthored-without-cause",
+    "severity": "error",
     "ownerKind": "_non_special_token",
     "message": "rules: '_non_special_token' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'alias-shape'). Delete the entry so the upstream rule compiles as is",
     "canProceed": false,
@@ -40,24 +52,68 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between _pattern, _primitive_type on ')' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between _attributed_parameter, _wildcard_pattern on ')' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
-          "_pattern",
-          "_primitive_type"
+          "_attributed_parameter",
+          "_wildcard_pattern"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_attributed_parameter"
+        ],
+        [
+          "_wildcard_pattern",
+          "_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'fn'",
+          "identifier",
+          "'('",
+          "identifier",
+          "'('",
+          "'_'"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "_attributed_parameter",
+          "_wildcard_pattern"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between _primitive_type, _pattern_without_range on ')' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_primitive_type",
+          "_pattern_without_range"
         ]
       },
       "step": "upstream-declared",
       "sourceChains": [
         [
-          "_pattern"
-        ],
-        [
           "_primitive_type",
           "_type"
+        ],
+        [
+          "_pattern_without_range",
+          "_pattern_no_top_alt",
+          "_pattern"
         ]
       ],
       "conflict": {
@@ -70,8 +126,8 @@
         ],
         "lookahead": "')'",
         "interpretations": [
-          "_pattern",
-          "_primitive_type"
+          "_primitive_type",
+          "_pattern_without_range"
         ]
       }
     }
@@ -119,14 +175,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between _type, _pattern on ')' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between _type, _pattern_without_range on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "_type",
-          "_pattern"
+          "_pattern_without_range"
         ]
       },
       "step": "upstream-declared",
@@ -135,6 +191,8 @@
           "_type"
         ],
         [
+          "_pattern_without_range",
+          "_pattern_no_top_alt",
           "_pattern"
         ]
       ],
@@ -149,7 +207,7 @@
         "lookahead": "')'",
         "interpretations": [
           "_type",
-          "_pattern"
+          "_pattern_without_range"
         ]
       }
     }
@@ -159,24 +217,29 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between _wildcard_pattern, _attributed_parameter on ')' resolved by AddConflict (default)",
+    "message": "conflict between _type, mut_pattern, _pattern_without_range on ')' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
-          "_wildcard_pattern",
-          "_attributed_parameter"
+          "_type",
+          "mut_pattern",
+          "_pattern_without_range"
         ]
       },
       "step": "default",
       "sourceChains": [
         [
-          "_wildcard_pattern",
-          "_pattern"
+          "_type"
         ],
         [
-          "_attributed_parameter"
+          "mut_pattern"
+        ],
+        [
+          "_pattern_without_range",
+          "_pattern_no_top_alt",
+          "_pattern"
         ]
       ],
       "conflict": {
@@ -184,14 +247,16 @@
           "'fn'",
           "identifier",
           "'('",
-          "identifier",
           "'('",
-          "'_'"
+          "'&'",
+          "mutable_specifier",
+          "identifier"
         ],
         "lookahead": "')'",
         "interpretations": [
-          "_wildcard_pattern",
-          "_attributed_parameter"
+          "_type",
+          "_pattern_without_range",
+          "mut_pattern"
         ]
       }
     }
@@ -850,6 +915,14 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
+    "message": "clause.import.wildcard: path's step at useWildcardGroup is not a plain slot"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
     "message": "comment.block.doc: arm 340's content slot places its text inside a container"
   },
   {
@@ -1178,7 +1251,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 479 builds parameters through more than one form"
+    "message": "declaration.member.method: arm 481 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1186,7 +1259,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: arm 479 builds parameters through more than one form"
+    "message": "declaration.member.method.private: arm 481 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1194,7 +1267,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: arm 479 builds parameters through more than one form"
+    "message": "declaration.member.method.public: arm 481 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1202,7 +1275,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.internal: arm 479 builds parameters through more than one form"
+    "message": "declaration.member.method.public.internal: arm 481 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1210,7 +1283,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.parent: arm 479 builds parameters through more than one form"
+    "message": "declaration.member.method.public.parent: arm 481 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1218,7 +1291,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.restricted: arm 479 builds parameters through more than one form"
+    "message": "declaration.member.method.public.restricted: arm 481 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1226,7 +1299,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1234,7 +1307,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.private: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1242,7 +1315,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1250,7 +1323,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.internal: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.internal: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1258,7 +1331,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.parent: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.parent: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1266,7 +1339,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.restricted: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.restricted: arm 484 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1698,7 +1771,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.macro.fragment: arm 11 builds through its holder"
+    "message": "element.macro.fragment: arm 12 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1754,7 +1827,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "identifier.receiver: arm 124 builds through its holder"
+    "message": "identifier.receiver: arm 128 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1778,7 +1851,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "modifier.visibility.public.internal: arm 476 builds through its holder"
+    "message": "modifier.visibility.public.internal: arm 478 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1810,7 +1883,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.wildcard: arm 425 builds through its holder"
+    "message": "pattern.wildcard: arm 435 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1930,7 +2003,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive: arm 58 builds through its holder"
+    "message": "type.primitive: arm 59 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1938,7 +2011,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.boolean: arm 72 builds through its holder"
+    "message": "type.primitive.boolean: arm 73 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1946,7 +2019,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.character: arm 74 builds through its holder"
+    "message": "type.primitive.character: arm 75 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1954,7 +2027,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.floating.float32: arm 70 builds through its holder"
+    "message": "type.primitive.floating.float32: arm 71 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1962,7 +2035,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.floating.float64: arm 71 builds through its holder"
+    "message": "type.primitive.floating.float64: arm 72 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1970,7 +2043,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.integral.int128: arm 66 builds through its holder"
+    "message": "type.primitive.integral.int128: arm 67 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1978,7 +2051,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.integral.int16: arm 60 builds through its holder"
+    "message": "type.primitive.integral.int16: arm 61 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1986,7 +2059,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.integral.int32: arm 62 builds through its holder"
+    "message": "type.primitive.integral.int32: arm 63 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1994,7 +2067,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.integral.int64: arm 64 builds through its holder"
+    "message": "type.primitive.integral.int64: arm 65 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -2002,7 +2075,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.integral.int8: arm 58 builds through its holder"
+    "message": "type.primitive.integral.int8: arm 59 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -2010,7 +2083,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.integral.size: arm 68 builds through its holder"
+    "message": "type.primitive.integral.size: arm 69 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -2026,7 +2099,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.primitive.string: arm 73 builds through its holder"
+    "message": "type.primitive.string: arm 74 builds through its holder"
   },
   {
     "scope": "grammar",

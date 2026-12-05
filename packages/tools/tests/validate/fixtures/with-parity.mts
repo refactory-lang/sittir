@@ -5,14 +5,17 @@
 // live chunk, each chunk's counts, and the chunks freed so far, in order)
 // and of the render, then one line once every handle is released. A slot
 // some occurrence of its kind leaves empty is also emptied and then filled
-// again, since a slot's presence can decide another slot's; past the first
-// occurrences of a kind, one that fills a slot none of them fills is taken
-// too. Two runs
+// again, since a slot's presence can decide another slot's. No step gives
+// an empty value to a slot the kind's arms require: its setter's type takes
+// none, so the API never makes that edit. Past the first occurrences of a
+// kind, one that fills a slot none of them fills is taken too. Two runs
 // of the same sequence print the same lines when both modes write the same
 // arena. A child process per mode, because tree ids come from one counter
 // per process, and link records name them.
 import { createHash } from 'node:crypto';
 import { createEngine } from '@sittir/common';
+import { armsRequireSlot } from '@sittir/common/engine';
+import type { StructureTable } from '@sittir/types';
 import { loadCorpusEntries } from '../../../src/validate/common.ts';
 
 const [grammar, mode, occurrences = '3'] = process.argv.slice(2);
@@ -47,6 +50,13 @@ capture('arenaWords');
 capture('arenaBytes');
 
 const lang = (await import(`../../../../${grammar}/src/index.ts`)).default;
+const { structure } = (await import(`../../../../${grammar}/src/utils.ts`)) as { structure: StructureTable };
+const armRequired = (kind: number, key: string): boolean => {
+	const arms = structure[kind]?.arms;
+	if (arms === undefined) return false;
+	const slotOf = new Map(arms.flatMap(([holds]) => holds));
+	return armsRequireSlot(arms.map(([holds, needs]) => [holds.map(([, slot]) => slot), needs.map((storage) => slotOf.get(storage)!)] as const), key);
+};
 const engine = await createEngine(lang, { nodeStorage: 'arena', ...(mode === 'runtime' ? { verifyStructure: 'runtime' } : {}) });
 
 type Node = Record<string, unknown> & { readonly $type: number; readonly $with?: Record<string, (...args: unknown[]) => unknown> };
@@ -92,6 +102,7 @@ function set(node: Node, key: string, value: unknown): unknown {
 	return Array.isArray(value) && setter.length === 0 ? setter.call(node.$with, ...value) : setter.call(node.$with, value);
 }
 
+const isEmpty = (slot: unknown): boolean => slot === undefined || (Array.isArray(slot) && slot.length === 0);
 const byKind = new Map<number, Node[]>();
 const emptied = new Map<number, Map<string, unknown>>();
 const filledBy = new Map<number, Set<string>>();
@@ -105,7 +116,6 @@ function collect(value: unknown, depth: number): void {
 	const seen = byKind.get(value.$type) ?? [];
 	const filled = filledBy.get(value.$type) ?? new Set<string>();
 	const slots = settersOf(value).map((key) => [key, read(value, key)] as const);
-	const isEmpty = (slot: unknown): boolean => slot === undefined || (Array.isArray(slot) && slot.length === 0);
 	if (seen.length < Number(occurrences) || slots.some(([key, slot]) => !isEmpty(slot) && !filled.has(key))) {
 		seen.push(value);
 		for (const [key, slot] of slots) if (!isEmpty(slot)) filled.add(key);
@@ -137,14 +147,18 @@ for (const kind of [...byKind.keys()].sort((a, b) => a - b)) {
 		for (const key of settersOf(node)) {
 			if (n === 0) setters++;
 			const at = `${kind}.${key}#${n}`;
-			const parsed = step(`${at} parsed same`, () => set(node, key, read(node, key)));
-			if (other !== node) step(`${at} parsed changed`, () => set(node, key, read(other, key)));
-			const cleared = empty.has(key) ? step(`${at} parsed emptied`, () => set(node, key, empty.get(key))) : undefined;
-			if (cleared !== undefined) step(`${at} built filled`, () => set(cleared, key, read(node, key)));
+			const takes = (value: () => unknown): boolean => !armRequired(kind, key) || !isEmpty(value());
+			const ownTaken = takes(() => read(node, key));
+			const otherTaken = other !== node && takes(() => read(other, key));
+			const emptiable = empty.has(key) && takes(() => empty.get(key));
+			const parsed = ownTaken ? step(`${at} parsed same`, () => set(node, key, read(node, key))) : undefined;
+			if (otherTaken) step(`${at} parsed changed`, () => set(node, key, read(other, key)));
+			const cleared = emptiable ? step(`${at} parsed emptied`, () => set(node, key, empty.get(key))) : undefined;
+			if (cleared !== undefined && ownTaken) step(`${at} built filled`, () => set(cleared, key, read(node, key)));
 			if (parsed === undefined) continue;
 			step(`${at} built same`, () => set(parsed, key, read(parsed, key)));
-			if (other !== node) step(`${at} built changed`, () => set(parsed, key, read(other, key)));
-			if (empty.has(key)) step(`${at} built emptied`, () => set(parsed, key, empty.get(key)));
+			if (otherTaken) step(`${at} built changed`, () => set(parsed, key, read(other, key)));
+			if (emptiable) step(`${at} built emptied`, () => set(parsed, key, empty.get(key)));
 		}
 	}
 	for (const node of held.splice(0)) engine.release(node as never);

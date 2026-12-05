@@ -54,6 +54,7 @@ export interface ReadEntry {
 	readonly separated?: true;
 	readonly spelled?: true;
 	readonly decided?: true;
+	readonly splitClone?: string;
 	readonly empty?: true;
 }
 
@@ -182,7 +183,18 @@ function capturedSlot(model: SlotModel, capture: SlotCapture, form: string): Mod
 	return token === undefined ? slotFor(model, slots, capture) : slotHoldingText(model, slots, token);
 }
 
-export const holdsCapture = (model: SlotModel, capture: SlotCapture): boolean => heldForms(model, capture.owner).some((form) => capturedSlot(model, capture, form) !== undefined);
+export function spelledFieldOf(model: SlotModel, capture: SlotCapture, form: string): string | undefined {
+	if (capture.route !== 'rename' || capture.field === null) return undefined;
+	const kind = modelNode(model, form)?.spelledFields?.[capture.field];
+	return kind !== undefined && (capture.kind === null || capture.kind === WILDCARD || capture.kind === kind) ? kind : undefined;
+}
+
+export function spelledMemberText(model: SlotModel, route: SlotRoute): string | undefined {
+	return route.route === 'kind' && route.spelled === true && route.flag !== true ? (modelNode(model, route.kind)?.text ?? undefined) : undefined;
+}
+
+export const holdsCapture = (model: SlotModel, capture: SlotCapture): boolean =>
+	heldForms(model, capture.owner).some((form) => capturedSlot(model, capture, form) !== undefined || spelledFieldOf(model, capture, form) !== undefined);
 
 function droppedForms(model: SlotModel, fact: SlotCapture, slot: ModelSlot): readonly string[] {
 	if (fact.route !== 'dropped' || fact.field === null || fact.kind === null || fact.kind === WILDCARD) return [];
@@ -1053,7 +1065,8 @@ function slotsOf(
 		const kept = keptKinds(input.model, slot, capturesOf(slot));
 		const own = slotNameOf(slotNames, slot.name, slot.propertyName);
 		const dropped = new Set(input.bindings.slots.flatMap((m) => (m.route === 'dropped' && owns(m) && slotFor(input.model, slots, m) === slot ? droppedForms(input.model, m, slot) : [])));
-		const taken = (k: string): boolean => dropped.has(k) || via.has(k) || entered.has(`${slot.name} ${k}`);
+		const whole = new Set(capturesOf(slot).flatMap((m) => (m.flag !== true && m.kind !== null ? [m.kind] : [])));
+		const taken = (k: string): boolean => dropped.has(k) || (!whole.has(k) && (via.has(k) || entered.has(`${slot.name} ${k}`)));
 		const form = (k: string): boolean => dropped.has(k) || entered.get(`${slot.name} ${k}`)?.has(own) === true;
 		const below = concreteKinds(input.model, slot.kinds).some((k) => form(k) && !slot.kinds.includes(k));
 		const keptBelow = new Set(concreteKinds(input.model, [...kept]));
@@ -1116,6 +1129,12 @@ function slotsOf(
 	}
 	for (const [fact, slot] of flagSlots) routes.push(flagRouteOf(kind, fact, slot, pathTo(slot)));
 	routes.push(...spelledFlags);
+	for (const m of captures) {
+		const spelled = m.flag === true || !declares(entry.vocab, m.name) ? undefined : spelledFieldOf(input.model, m, kind);
+		if (spelled === undefined) continue;
+		if (!isFixedText(modelNode(input.model, spelled))) throw new Error(`bindings: ${kind}'s @${m.name} captures its ${m.field} field, which its form spells as ${spelled}, a kind with no one text`);
+		routes.push({ route: 'kind', name: camel(m.name), kind: spelled, path: undefined, spelled: true });
+	}
 	const ownPaths = [...reached].flatMap(([m, held]) => (m.claims?.includes(entry.index) === true ? held.flatMap((route) => (route.path === undefined ? [] : [route.path])) : []));
 	const beneathOwn = (route: SlotRoute): boolean =>
 		route.path !== undefined && ownPaths.some((path) => path.length > route.path!.length && stepPast(route.path, path) !== undefined);
@@ -1418,6 +1437,7 @@ interface ClaimRead {
 	readonly index: number;
 	readonly spelled: boolean;
 	readonly decided: boolean;
+	readonly splitClone: string | undefined;
 }
 
 type ClaimReads = ReadonlyMap<string, readonly ClaimRead[]>;
@@ -1440,10 +1460,13 @@ export function readsByKind(model: SlotModel, claims: readonly ClaimFact[], shor
 		if (owner === null) return;
 		const forms = owner === WILDCARD ? admittedKinds(model, claim).filter((kind) => !claimsOwn.has(`${kind} ${claim.vocab}`)) : claimFormsOf(model, owner, claim);
 		const literal = owner !== WILDCARD && literalClaimOf(claim) !== undefined;
+		const cloneNamed = (kind: string): string => boundKindName(claim.vocab, isParserHiddenName(kind), shortened);
+		const clone = literal && modelNode(model, cloneNamed(owner))?.splitFrom != null ? cloneNamed(owner) : undefined;
 		for (const form of forms.filter(parsedForm(model)))
 			for (const { kind, spelled } of readKinds(model, form, claim)) {
-				const decided = literal && modelNode(model, form)?.splitFrom != null && form === boundKindName(claim.vocab, isParserHiddenName(form), shortened);
-				const read = { form, claimed: owner === WILDCARD ? form : owner, vocab: claim.vocab, claim, index, spelled, decided };
+				const decided = literal && modelNode(model, form)?.splitFrom != null && form === cloneNamed(form);
+				const splitClone = decided || form === clone ? undefined : clone;
+				const read = { form, claimed: owner === WILDCARD ? form : owner, vocab: claim.vocab, claim, index, spelled, decided, splitClone };
 				(reads.get(kind) ?? reads.set(kind, []).get(kind))?.push(read);
 			}
 	});
@@ -1648,7 +1671,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 		if (!shownNameOnly(input.model, kind))
 			readEntries.set(
 				kind,
-				at.map(({ form, claimed, vocab, claim, index, spelled, decided }) => {
+				at.map(({ form, claimed, vocab, claim, index, spelled, decided, splitClone }) => {
 					const entry: ReadEntry = {
 						kind,
 						claimed,
@@ -1663,7 +1686,8 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 						slots: [],
 						...(separatedBy(input.model, kind, claim) ? { separated: true as const } : {}),
 						...(spelled ? { spelled: true as const } : {}),
-						...(decided ? { decided: true as const } : {})
+						...(decided ? { decided: true as const } : {}),
+						...(splitClone === undefined ? {} : { splitClone })
 					};
 					if (form !== claimed) inherited.add(entry);
 					if (form !== claimed && modelNode(input.model, form)?.splitFrom != null) cloned.add(entry);

@@ -213,11 +213,6 @@ export default grammar(enrich(base), wire({
 			'_/separator/","/before': preference('tight')
 		},
 
-		// A space after the substitution's `}` changes the template text. The edge
-		// sits in every string-interior context, so no neighbour immediacy reaches it.
-		template_substitution: { after: preference('tight') },
-		template_type: { after: preference('tight') },
-
 		literal_type_negative_number: { 'operator:/after': preference('tight') },
 		unary_expression: { 'operator:/after': preference('tight') },
 		update_expression_postfix: { 'operator:/before': preference('tight') },
@@ -386,7 +381,6 @@ export default grammar(enrich(base), wire({
 		],
 
 		ambient_declaration: {
-			'1/0': variant('declaration'),
 			'1/1': variant('global'),
 			'1/2': variant('module')
 		},
@@ -598,10 +592,8 @@ export default grammar(enrich(base), wire({
 			{ '0/2': token.immediate('"'), '1/2': token.immediate("'") },
 			{ 0: variant('double'), 1: variant('single') }
 		],
-		template_string: { 2: token.immediate('`') },
-		template_literal_type: { 2: token.immediate('`') },
-		template_type: { 0: token.immediate('${'), 1: field('type') },
-		template_substitution: { 0: token.immediate('${'), 1: field('expression') },
+		template_type: { 1: field('type') },
+		template_substitution: { 1: field('expression') },
 
 		update_expression: {
 			0: variant('postfix', { default: true }),
@@ -610,7 +602,7 @@ export default grammar(enrich(base), wire({
 
 		arrow_function: { '1/0': variant('parameter') },
 
-		class_heritage: { '0': variant('extends_clause'), '1': variant('implements_clause') },
+		class_heritage: { '0': variant('extends_clause') },
 
 		extends_clause: [
 			{ '1/0': alias('extends_clause_single'), '1/1/0/1': alias('extends_clause_single') },
@@ -618,8 +610,6 @@ export default grammar(enrich(base), wire({
 		],
 
 		import_clause: {
-			'0': variant('namespace_import'),
-			'1': variant('named_imports'),
 			'2': variant('default_import')
 		},
 
@@ -773,18 +763,6 @@ export default grammar(enrich(base), wire({
 					)
 				)
 		),
-		// `template_substitution` sits only in string-interior contexts
-		// (template_string / template_literal_type elements), where any
-		// preceding characters are absorbed into a fragment token — no
-		// whitespace can ever precede its `${`, but upstream writes a
-		// plain string. Declaring `token.immediate` matters for
-		// RENDERING: `$` is word-class in typescript, so without the
-		// declared fact the seam check injects a hazard space after a
-		// word-ending fragment or escape (`mid\n ${`), which reparses
-		// as a spurious one-space string_fragment. The stamp makes the
-		// kind left-immediate (its leftmost terminal), so structural
-		// references render seam-free. Parser-neutral by the absorption
-		// argument above.
 		// The signature arm of an arrow function is upstream's hidden
 		// `_call_signature`, whose fields inline into the parent. Upstream
 		// typescript already declares that body as the visible kind

@@ -75,9 +75,9 @@ import {
 	unaffixed
 } from '@sittir/common/utils';
 
-export const _leafRe_buildIdentifier = /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u;
 export const _leafRe_buildTokenRepetitionPatternText = /^(?:(?:[^+*?]+))$/u;
 export const _leafRe_buildStringOpen = /^(?:(?:[bc]?"))$/u;
+export const _leafRe_buildIdentifier = /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u;
 export const _leafRe_buildCharLiteralEmpty = /^(?:(?:b)?'')$/u;
 export const _leafRe_buildLineCommentExtraSlashes = /^(?:(?:\/\/)(?:[^\x0A]*))$/u;
 export const _leafRe_buildLineCommentRegular = /^(?:(?:[^\x0A]*))$/u;
@@ -484,6 +484,31 @@ function buildTokenRepetitionPattern$with$separator(this: Received<Held>, ...arg
 }
 function buildTokenRepetitionPattern$with$operator(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildTokenRepetitionPattern$with(receiverOf(this, '$with.operator'), 'operator', args);
+}
+
+export function buildTokenRepetitionPatternText(text: string): T.TokenRepetitionPatternText.Bound {
+	if (typeof text !== 'string')
+		throw new Error(`token_repetition_pattern_text: text must be a string: ${describeValue(text)}`);
+	if (text.length === 0) throw new Error(`token_repetition_pattern_text: text must be non-empty`);
+	if (!_leafRe_buildTokenRepetitionPatternText.test(text))
+		throw new Error(`token_repetition_pattern_text: text does not match pattern: ${describeValue(text)}`);
+	const handle = currentHandle();
+	const node = {
+		$type: TSKindId.TokenRepetitionPatternText as const,
+		$_layout: undefined,
+		$text: () => text,
+		$render: () => renderText(handle, node),
+		toString: () => node.$render(),
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && (() => handle.current),
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.TokenRepetitionPatternText.Bound;
 }
 
 export function buildTokenRepetition<
@@ -9371,7 +9396,7 @@ export function buildMatchBlock(): T.EmptyMatchBlock;
 export function buildMatchBlock<V extends Admit<T.MatchBlockArms>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildMatchBlock>;
-export function buildMatchBlock<A extends Admit<[...T.MatchArm[], T.LastMatchArm]>>(
+export function buildMatchBlock<A extends [...Admit<T.MatchArm>[], Admit<T.LastMatchArm>]>(
 	...children: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildMatchBlock>;
 export function buildMatchBlock(...args: unknown[]) {
@@ -9965,8 +9990,8 @@ export function buildClosureParameters(
 	const _parameters = admitAliasContent<NonNullable<T.ClosureParameters['_parameters']>>(children, [
 		[
 			[
-				332, 333, 147, 148, 149, 150, 145, 146, 116, 117, 141, 142, 143, 144, 162, 330, 1, 263, 315, 316, 318, 319, 324,
-				317, 325, 326, 321, 322, 420, 421, 419, 386, 387, 300, 259, 425
+				332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 263, 315, 316, 318, 319, 324,
+				317, 325, 326, 321, 322, 300, 259, 435, 421, 422, 420, 387, 388
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -11229,9 +11254,11 @@ function buildStructPattern$with$fields(this: Received<Held>, ...args: unknown[]
 
 export const buildRemainingFieldPattern: TSKindId.RemainingFieldPattern = TSKindId.RemainingFieldPattern;
 
-export function buildMutPattern<V extends Admit<T.Pattern>>(value: V & RefuseUndeclared<V>): T.MutPattern.Bound;
-export function buildMutPattern(value: Admit<T.Pattern>): T.MutPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.MutPattern['_pattern']>>(value);
+export function buildMutPattern<V extends Admit<T.Identifier | T.CapturedPattern>>(
+	value: V & RefuseUndeclared<V>
+): T.MutPattern.Bound;
+export function buildMutPattern(value: Admit<T.Identifier | T.CapturedPattern>): T.MutPattern.Bound {
+	const _pattern = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'mut_pattern', { pattern: _pattern });
 	const node = {
@@ -11259,7 +11286,7 @@ function buildMutPattern$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.CapturedPattern>) =>
 				rebuilt(node, handle, () => buildMutPattern(value))
 			);
 	}
@@ -11269,9 +11296,11 @@ function buildMutPattern$with$pattern(this: Received<Held>, ...args: unknown[]):
 	return buildMutPattern$with(receiverOf(this, '$with.pattern'), 'pattern', args);
 }
 
-export function buildRefPattern<V extends Admit<T.Pattern>>(value: V & RefuseUndeclared<V>): T.RefPattern.Bound;
-export function buildRefPattern(value: Admit<T.Pattern>): T.RefPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.RefPattern['_pattern']>>(value);
+export function buildRefPattern<V extends Admit<T.Identifier | T.CapturedPattern | T.MutPattern>>(
+	value: V & RefuseUndeclared<V>
+): T.RefPattern.Bound;
+export function buildRefPattern(value: Admit<T.Identifier | T.CapturedPattern | T.MutPattern>): T.RefPattern.Bound {
+	const _pattern = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'ref_pattern', { pattern: _pattern });
 	const node = {
@@ -11299,7 +11328,7 @@ function buildRefPattern$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.CapturedPattern | T.MutPattern>) =>
 				rebuilt(node, handle, () => buildRefPattern(value))
 			);
 	}
@@ -11526,6 +11555,30 @@ function buildStringLiteral$with$stringOpen(this: Received<Held>, ...args: unkno
 }
 function buildStringLiteral$with$elements(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildStringLiteral$with(receiverOf(this, '$with.elements'), 'elements', args);
+}
+
+export function buildStringOpen(text: string): T.StringOpen.Bound {
+	if (typeof text !== 'string') throw new Error(`string_open: text must be a string: ${describeValue(text)}`);
+	if (text.length === 0) throw new Error(`string_open: text must be non-empty`);
+	if (!_leafRe_buildStringOpen.test(text))
+		throw new Error(`string_open: text does not match pattern: ${describeValue(text)}`);
+	const handle = currentHandle();
+	const node = {
+		$type: TSKindId.StringOpen as const,
+		$_layout: undefined,
+		$text: () => text,
+		$render: () => renderText(handle, node),
+		toString: () => node.$render(),
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && (() => handle.current),
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.StringOpen.Bound;
 }
 
 export function buildRawStringLiteral<
@@ -14241,55 +14294,6 @@ function buildUseWildcardGroup$with(node: Held, setter: string, args: readonly u
 }
 function buildUseWildcardGroup$with$path(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildUseWildcardGroup$with(receiverOf(this, '$with.path'), 'path', args);
-}
-
-export function buildTokenRepetitionPatternText(text: string): T.TokenRepetitionPatternText.Bound {
-	if (typeof text !== 'string')
-		throw new Error(`token_repetition_pattern_text: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`token_repetition_pattern_text: text must be non-empty`);
-	if (!_leafRe_buildTokenRepetitionPatternText.test(text))
-		throw new Error(`token_repetition_pattern_text: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	const node = {
-		$type: TSKindId.TokenRepetitionPatternText as const,
-		$_layout: undefined,
-		$text: () => text,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && (() => handle.current),
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.TokenRepetitionPatternText.Bound;
-}
-
-export function buildStringOpen(text: string): T.StringOpen.Bound {
-	if (typeof text !== 'string') throw new Error(`string_open: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`string_open: text must be non-empty`);
-	if (!_leafRe_buildStringOpen.test(text))
-		throw new Error(`string_open: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	const node = {
-		$type: TSKindId.StringOpen as const,
-		$_layout: undefined,
-		$text: () => text,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && (() => handle.current),
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.StringOpen.Bound;
 }
 
 export function buildAttributedElement<
@@ -20191,8 +20195,6 @@ function buildStructItemUnit$with$typeParameters(this: Received<Held>, ...args: 
 	return buildStructItemUnit$with(receiverOf(this, '$with.typeParameters'), 'typeParameters', args);
 }
 
-export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
-
 export function buildAttributedFieldDeclaration<
 	AttributeItemsSlot extends T.AttributedFieldDeclaration.Config['attributeItems'],
 	FieldDeclarationSlot extends T.AttributedFieldDeclaration.Config['fieldDeclaration']
@@ -20883,10 +20885,12 @@ function buildTypeArgument$with$traitBounds(this: Received<Held>, ...args: unkno
 	return buildTypeArgument$with(receiverOf(this, '$with.traitBounds'), 'traitBounds', args);
 }
 
-export function buildMatchBlockArms<A extends Admit<[...T.MatchArm[], T.LastMatchArm]>>(
+export function buildMatchBlockArms<A extends [...Admit<T.MatchArm>[], Admit<T.LastMatchArm>]>(
 	...children: A & RefuseUndeclared<A>
 ): T.MatchBlockArms.Bound;
-export function buildMatchBlockArms(...children: Admit<[...T.MatchArm[], T.LastMatchArm]>): T.MatchBlockArms.Bound {
+export function buildMatchBlockArms(
+	...children: [...Admit<T.MatchArm>[], Admit<T.LastMatchArm>]
+): T.MatchBlockArms.Bound {
 	currentHandle()?.admit?.(TSKindId.MatchBlockArms, children);
 	const _arms = children;
 	const handle = currentHandle();
@@ -20925,6 +20929,8 @@ function buildMatchBlockArms$with(node: Held, setter: string, args: readonly unk
 function buildMatchBlockArms$with$arms(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildMatchBlockArms$with(receiverOf(this, '$with.arms'), 'arms', args);
 }
+
+export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
 
 export function buildArrayExpressionSemi<
 	ElementSlot extends T.ArrayExpressionSemi.Config['element'],
@@ -22675,6 +22681,7 @@ export type FluentKindMap = {
 	macro_rule: T.MacroRule.Bound;
 	token_binding_pattern: T.TokenBindingPattern.Bound;
 	token_repetition_pattern: T.TokenRepetitionPattern.Bound;
+	token_repetition_pattern_text: T.TokenRepetitionPatternText;
 	token_repetition: T.TokenRepetition.Bound;
 	non_special_token: T.NonSpecialToken.Bound;
 	attribute_item: T.AttributeItem.Bound;
@@ -22795,6 +22802,7 @@ export type FluentKindMap = {
 	reference_pattern: T.ReferencePattern.Bound;
 	negative_literal: T.NegativeLiteral.Bound;
 	string_literal: T.StringLiteral.Bound;
+	string_open: T.StringOpen;
 	raw_string_literal: T.RawStringLiteral.Bound;
 	line_comment: T.LineComment.Bound;
 	inner_line_doc_comment_marker: T.InnerLineDocCommentMarker;
@@ -22824,8 +22832,6 @@ export type FluentKindMap = {
 	patterns: T.Patterns.Bound;
 	struct_pattern_elements: T.StructPatternElements.Bound;
 	use_wildcard_group: T.UseWildcardGroup.Bound;
-	token_repetition_pattern_text: T.TokenRepetitionPatternText;
-	string_open: T.StringOpen;
 	attributed_element: T.AttributedElement.Bound;
 	array_expression_list_elements: T.ArrayExpressionListElements.Bound;
 	tuple_expression_elements: T.TupleExpressionElements.Bound;
@@ -22901,7 +22907,6 @@ export type FluentKindMap = {
 	struct_item_brace: T.StructItemBrace.Bound;
 	struct_item_tuple: T.StructItemTuple.Bound;
 	struct_item_unit: T.StructItemUnit.Bound;
-	wildcard_pattern: T.WildcardPattern;
 	attributed_field_declaration: T.AttributedFieldDeclaration.Bound;
 	attributed_enum_variant: T.AttributedEnumVariant.Bound;
 	attributed_parameter: T.AttributedParameter.Bound;
@@ -22910,6 +22915,7 @@ export type FluentKindMap = {
 	attributed_ordered_field: T.AttributedOrderedField.Bound;
 	type_argument: T.TypeArgument.Bound;
 	match_block_arms: T.MatchBlockArms.Bound;
+	wildcard_pattern: T.WildcardPattern;
 	array_expression_semi: T.ArrayExpressionSemi.Bound;
 	array_expression_list: T.ArrayExpressionList.Bound;
 	float_literal: T.FloatLiteral;
@@ -22953,6 +22959,7 @@ export const _factoryMap = {
 	macro_rule: buildMacroRule,
 	token_binding_pattern: buildTokenBindingPattern,
 	token_repetition_pattern: buildTokenRepetitionPattern,
+	token_repetition_pattern_text: buildTokenRepetitionPatternText,
 	token_repetition: buildTokenRepetition,
 	non_special_token: buildNonSpecialToken,
 	attribute_item: buildAttributeItem,
@@ -23073,6 +23080,7 @@ export const _factoryMap = {
 	reference_pattern: buildReferencePattern,
 	negative_literal: buildNegativeLiteral,
 	string_literal: buildStringLiteral,
+	string_open: buildStringOpen,
 	raw_string_literal: buildRawStringLiteral,
 	line_comment: buildLineComment,
 	inner_line_doc_comment_marker: buildInnerLineDocCommentMarker,
@@ -23102,8 +23110,6 @@ export const _factoryMap = {
 	patterns: buildPatterns,
 	struct_pattern_elements: buildStructPatternElements,
 	use_wildcard_group: buildUseWildcardGroup,
-	token_repetition_pattern_text: buildTokenRepetitionPatternText,
-	string_open: buildStringOpen,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -23179,7 +23185,6 @@ export const _factoryMap = {
 	struct_item_brace: buildStructItemBrace,
 	struct_item_tuple: buildStructItemTuple,
 	struct_item_unit: buildStructItemUnit,
-	wildcard_pattern: buildWildcardPattern,
 	attributed_field_declaration: buildAttributedFieldDeclaration,
 	attributed_enum_variant: buildAttributedEnumVariant,
 	attributed_parameter: buildAttributedParameter,
@@ -23188,6 +23193,7 @@ export const _factoryMap = {
 	attributed_ordered_field: buildAttributedOrderedField,
 	type_argument: buildTypeArgument,
 	match_block_arms: buildMatchBlockArms,
+	wildcard_pattern: buildWildcardPattern,
 	array_expression_semi: buildArrayExpressionSemi,
 	array_expression_list: buildArrayExpressionList,
 	float_literal: buildFloatLiteral,

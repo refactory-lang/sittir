@@ -11,6 +11,7 @@ import {
 	SYMBOL,
 	TOKEN
 } from '../types/rule-types.ts'; // @rule-type-consts
+import type { GrammarRule } from '../grammar-shapes/grammar-json.ts';
 import { isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
 import type { AnyRule, Rule, RuleAnnotations, RuleBase, RepeatRule, Repeat1Rule, SeqRule, DelimiterMode } from '../types/rule.ts';
 import { RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
@@ -91,10 +92,21 @@ export function isLiteralOnlyRule(rule: AnyRule): boolean {
 	return false;
 }
 
-export function tokenBodyKey(rule: AnyRule): string {
+export function tokenBodyKey(rule: AnyRule | GrammarRule): string {
 	return JSON.stringify(rule, (key, value: unknown) =>
 		key === 'annotations' || key === 'metadata' || key === 'id' || key === 'hidden' ? undefined : value
 	);
+}
+
+export function tokenBodyOwners(tokens: Iterable<readonly [string, AnyRule | GrammarRule]>): Map<string, string[]> {
+	const owners = new Map<string, string[]>();
+	for (const [owner, rule] of tokens) {
+		const key = tokenBodyKey(rule);
+		const named = owners.get(key);
+		if (named === undefined) owners.set(key, [owner]);
+		else named.push(owner);
+	}
+	return owners;
 }
 
 export interface TextTokenMintCtx<R> {
@@ -153,6 +165,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 	}
 	const refuses = (key: string): boolean => selects === undefined || selected.has(key);
 	const nameOf = new Map<string, string>();
+	const namedAfter = new Map<string, string>();
 	const nameSites = (bag: Readonly<Record<string, AnyRule>>): void => {
 		for (const [owner, rule] of nonTerminal(bag)) {
 			const fresh: string[] = [];
@@ -168,6 +181,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 				const name = fresh.length === 1 ? base : `${base}${i + 1}`;
 				if (Object.hasOwn(rules, name) && refuses(key)) throw new Error(`mintInlineTextTokens: '${owner}' mints '${name}', which the grammar already names`);
 				nameOf.set(key, name);
+				namedAfter.set(name, owner);
 			});
 		}
 	};
@@ -226,8 +240,12 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 		if (holds) out[owner] = rewritten;
 	}
 	const mintedNames = [...new Set(nameOf.values())].filter((name) => bodies.has(name));
-	for (const name of mintedNames) out[name] = bodies.get(name)!;
-	return { rules: out, mintedNames, owners: ownersOf };
+	const placedAfter = Map.groupBy(mintedNames, (name) => {
+		const named = namedAfter.get(name)!;
+		return Object.hasOwn(out, named) ? named : ownersOf[name]![0]!;
+	});
+	const placed = Object.fromEntries(Object.entries(out).flatMap(([name, rule]) => [[name, rule] as const, ...(placedAfter.get(name) ?? []).map((minted) => [minted, bodies.get(minted)!] as const)]));
+	return { rules: placed, mintedNames, owners: ownersOf };
 }
 
 export interface WordDisplayCtx {

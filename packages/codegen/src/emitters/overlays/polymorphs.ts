@@ -2,6 +2,7 @@ import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
 import type { PortableMountCall } from '@sittir/types';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../../compiler/types.ts';
+import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
 import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, separatorRequired, storageKindOfRef, type AssembledNode } from '../../compiler/model/node-map.ts';
 import {
 	classifyFactoryShape,
@@ -396,7 +397,7 @@ function composeSeats(
 	seats: readonly SeatEmission[],
 	wireSet: PolymorphWireSet,
 	wires: PolymorphWires,
-	nodeMap: NodeMap,
+	ctx: InnerSideCtx,
 	out: ChunkOut
 ): SeatedParent | undefined {
 	if (seats.length === 0) return undefined;
@@ -417,7 +418,7 @@ function composeSeats(
 		});
 	}
 	const name = seatedKeyOf(wireSet.parentKey);
-	const seated = seatedDeclarationOf(wireSet.node, name, nodeMap);
+	const seated = seatedDeclarationOf(wireSet.node, name, ctx);
 	out.seated.strict.push(seated('strict', `T.${wireSet.node.typeName}.BuildArgs`, `ReturnType<${p.strict.type}>`, strictExpr));
 	out.seated.loose.push(seated('loose', `T.${wireSet.node.typeName}.LooseArgs`, `ReturnType<${p.coerce.type}>`, coerceExpr));
 	const ref = tableRef(name);
@@ -427,20 +428,25 @@ function composeSeats(
 function seatedDeclarationOf(
 	node: AssembledNode,
 	name: string,
-	nodeMap: NodeMap
+	ctx: InnerSideCtx
 ): (surface: 'strict' | 'loose', argsType: string, returnType: string, expr: string) => string {
+	const { nodeMap } = ctx;
 	const branch = coOptionalBranchOfNode(node);
 	return (surface, argsType, returnType, expr) =>
 		seatDeclaration(
-			nodeMap,
+			ctx,
 			node.kind,
 			name,
-			functionTypeOf(refusingParam('args', argsType, { rest: true, loose: looseRefusal(nodeMap), numeric: numericSeatRefusal(node, nodeMap, surface), ...(branch === undefined ? {} : { branch: branch.needed.map((name) => JSON.stringify(name)).join(' | ') }) }), returnType),
+			functionTypeOf(
+				refusingParam('args', argsType, { rest: true, loose: looseRefusal(nodeMap), numeric: numericSeatRefusal(node, nodeMap, surface) }),
+				returnType,
+				branch === undefined ? undefined : branch.needed.map((name) => JSON.stringify(name)).join(' | ')
+			),
 			expr
 		);
 }
 
-function composeBranch(wireSet: PolymorphWireSet, wires: PolymorphWires, nodeMap: NodeMap, out: ChunkOut): SeatedParent {
+function composeBranch(wireSet: PolymorphWireSet, wires: PolymorphWires, ctx: InnerSideCtx, out: ChunkOut): SeatedParent {
 	const p = seatParentRefs(wireSet.node, wires.coerceEmitted);
 	if (p.coerce === undefined) {
 		throw emitShapeFailure({
@@ -455,7 +461,7 @@ function composeBranch(wireSet: PolymorphWireSet, wires: PolymorphWires, nodeMap
 		`export const ${m} = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>`,
 		'	(...args: readonly unknown[]): R => _s<R>(parent)(...args);'
 	);
-	const branched = seatedDeclarationOf(wireSet.node, name, nodeMap);
+	const branched = seatedDeclarationOf(wireSet.node, name, ctx);
 	out.seated.strict.push(branched('strict', `T.${wireSet.node.typeName}.BuildArgs`, `ReturnType<${p.strict.type}>`, `K.${m}(${p.strict.value})`));
 	out.seated.loose.push(branched('loose', `T.${wireSet.node.typeName}.LooseArgs`, `ReturnType<${p.coerce.type}>`, `K.${m}(${p.coerce.value})`));
 	const ref = tableRef(name);
@@ -701,21 +707,22 @@ function shape(
 		};
 	}
 	if (call === 'merge' && mergeKeys !== undefined) {
+		const merged = (p: string, c: string | undefined) => `OmitEach<ArgsOf<${p}>[0], '${k}'> & ConfigObject<ArgsOf<${c}>[0]>`;
 		if (mergeKeys.length === 0) {
 			return {
 				method: [
 					`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
-					`	(config: OmitEach<ArgsOf<PF>[0], '${k}'> & ArgsOf<CF>[0], options?: OptionsArg<PF>): ReturnType<PF> =>`,
+					`	(config: ${merged('PF', 'CF')}, options?: OptionsArg<PF>): ReturnType<PF> =>`,
 					`		_s<ReturnType<PF>>(parent)(_m(config, { ${k}: ${CALL_C}({}) }) as never, options as never);`
 				],
-				paramFor: (p, c) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'> & ArgsOf<${c}>[0]`, p, loose)
+				paramFor: (p, c) => refusingConfig(merged(p, c), p, loose)
 			};
 		}
 		const keyTests = mergeKeys.map((key) => `key === ${JSON.stringify(key)}`).join(' || ');
 		return {
 			method: [
 				`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
-				`	(config: OmitEach<ArgsOf<PF>[0], '${k}'> & ArgsOf<CF>[0], options?: OptionsArg<PF>): ReturnType<PF> => {`,
+				`	(config: ${merged('PF', 'CF')}, options?: OptionsArg<PF>): ReturnType<PF> => {`,
 				`		const rest: Record<string, unknown> = {};`,
 				`		const inner: Record<string, unknown> = {};`,
 				`		for (const [key, value] of Object.entries(_o(config))) {`,
@@ -725,7 +732,7 @@ function shape(
 				`		return _s<ReturnType<PF>>(parent)({ ...rest, ${k}: ${CALL_C}(inner) } as never, options as never);`,
 				`	};`
 			],
-			paramFor: (p, c) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'> & ArgsOf<${c}>[0]`, p, loose)
+			paramFor: (p, c) => refusingConfig(merged(p, c), p, loose)
 		};
 	}
 	if (call === 'holder') {
@@ -880,7 +887,7 @@ function elementsShape(
 		};
 	}
 	const seated = (p: string, c: string): string =>
-		`${p} | (OmitEach<NonNullable<${p}>, '${k}'> & { ${k}: ReadonlyArray<${c}[0] | (NonNullable<${p}> extends { readonly ${k}?: infer E } ? (E extends readonly (infer I)[] ? I : never) : never)> })`;
+		`${p} | (OmitEach<NonNullable<${p}>, '${k}'> & { ${k}: ReadonlyArray<${c}[0] | (NonNullable<${p}> extends infer Q ? (Q extends { readonly ${k}?: infer E } ? (E extends readonly (infer I)[] ? I : never) : never) : never)> })`;
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) => {`,
@@ -943,7 +950,12 @@ function seatEmission(
 	nodeMap: NodeMap,
 	forwardedList?: AssembledList
 ): SeatEmission {
-	const m = methodName(parentKey, kind === 'flatten' ? `flatten$${seat.slot.propertyName}` : seat.slot.propertyName);
+	const sharedSlot =
+		kind === 'elements' && forwardedList === undefined && (wires.byKind.get(parent.kind)?.elements ?? []).filter((other) => other.slot === seat.slot).length > 1;
+	const m = methodName(
+		parentKey,
+		kind === 'flatten' ? `flatten$${seat.slot.propertyName}` : sharedSlot ? `${seat.slot.propertyName}$${seat.group.typeName}` : seat.slot.propertyName
+	);
 	const direct = resolveDirectFactorySlot(parent, nodeMap) !== undefined;
 	const childKey = wires.keyByKind.get(seat.group.kind);
 	const child: FlavorRefs<string> =
@@ -1075,7 +1087,7 @@ function referencedDecls(decls: readonly Decl[], roots: readonly string[]): Decl
 	return decls.filter((decl) => kept.has(decl.name));
 }
 
-const SITTIR_TYPES = ['ArgsOf', 'ArmRows', 'CoOptionalRows', 'ConfigSeat', 'ElementsOf', 'EmptyForm', 'NoneOf', 'OmitEach', 'OmitLeadingOption', 'OptionalConfigSeat', 'OptionsArg', 'RefuseUndeclared', 'RenameKeys', 'Seat', 'WithoutGroup'];
+const SITTIR_TYPES = ['ArgsOf', 'ArmRows', 'CoOptionalRows', 'ConfigObject', 'ConfigSeat', 'ElementsOf', 'EmptyForm', 'NoneOf', 'OmitEach', 'OmitLeadingOption', 'OptionalConfigSeat', 'OptionsArg', 'RefuseUndeclared', 'RenameKeys', 'Seat', 'WithoutGroup'];
 
 export function sittirTypesImport(body: readonly string[]): string[] {
 	const text = body.join('\n');
@@ -1103,11 +1115,12 @@ function entryRowsByIrPath(
 	return new Map([...out].sort(([a], [b]) => compareOrdinal(a, b)));
 }
 
-export function emitPolymorphsOverlay(config: {
-	readonly nodeMap: NodeMap;
-	readonly wires: PolymorphWires;
-	readonly refined: ReadonlyMap<string, RefinedEntry>;
-}): PolymorphsOverlay {
+export function emitPolymorphsOverlay(
+	config: InnerSideCtx & {
+		readonly wires: PolymorphWires;
+		readonly refined: ReadonlyMap<string, RefinedEntry>;
+	}
+): PolymorphsOverlay {
 	const { nodeMap, wires, refined } = config;
 	const rowKindByPath = new Map<string, string>();
 	const sharedSetByPath = new Map<string, string>();
@@ -1134,7 +1147,7 @@ export function emitPolymorphsOverlay(config: {
 		if (wireSet.branched === true && seats.length > 0) {
 			throw new Error(`[polymorphs] kind '${wireSet.node.kind}': an optional branch beside a seat is not typed`);
 		}
-		const seated = wireSet.branched === true ? composeBranch(wireSet, wires, nodeMap, out) : composeSeats(seats, wireSet, wires, nodeMap, out);
+		const seated = wireSet.branched === true ? composeBranch(wireSet, wires, config, out) : composeSeats(seats, wireSet, wires, config, out);
 		if (seated !== undefined) for (const seat of seats) if (seat.child.set !== undefined) uses.add(seat.child.set);
 		const armEntries = new Map<string, ArmEntry>();
 		const flat: { readonly name: string; readonly ref: Ref }[] = [];

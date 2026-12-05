@@ -6,6 +6,11 @@ export namespace Declaration {
 		readonly doc?: Slot<G, K, 'doc', V.Literal.String.Any<G>>;
 		// p only
 	}
+	export namespace Member {
+		export interface Constructor<G extends GrammarMap, K extends Under<'declaration.member.constructor'> = 'declaration.member.constructor'> {
+			readonly doc?: Slot<G, K, 'doc', V.Literal.String.Any<G>>;
+		}
+	}
 	export namespace Parameter {
 		export type Identifier<G extends GrammarMap> = V.Identifier.Any<G>;
 		export type Rest<G extends GrammarMap> = V.Pattern.Rest.Any<G>;

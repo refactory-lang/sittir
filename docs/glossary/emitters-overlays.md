@@ -343,6 +343,10 @@ Emits one grammar's typed portable module as source text, with the reads the emi
 
 The text of the tsconfig that type-checks the typed module together with the grammar's portable type tests. It is written beside the module in the `.sittir` directory.
 
+### `packages/codegen/src/emitters/overlays/portable/typed.ts::PortableTypedOutput::fits`
+
+The source of the map's fit assertion, written to `PORTABLE_FITS_TEST`. The map module carries no assertion of its own, so it type-checks while it still has misfits.
+
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapFlagsOf`
 
 Per path in the portable map, the sorted unique flags of its build arms, in codepoint order. Paths are listed in codepoint order, so the output is stable across runs.
@@ -365,7 +369,7 @@ Per path, the slots whose structure without `$path` is read as one decided path,
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::ScalarInput`
 
-The TypeScript type a path's bare scalar takes in the map's inputs: `number` for an integer or a float, `bigint` for a bigint, and `true` or `false` for the value a literal arm reads.
+The TypeScript type a path's bare scalar takes in the map's inputs: `number` for an integer or a float, `bigint` for a bigint, and, for the value a literal arm reads, `true` or `false` for a boolean and `number` for a number.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapDecidedOf`
 
@@ -373,7 +377,7 @@ Derives `MapDecided` once, from the exact sets: for each path and slot, the slot
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::scalarInputsOf`
 
-Per path the build table builds from a scalar, the sorted TypeScript types of those scalars (`ScalarInput`): the types of the numbers its `builds` arms take, and, for a path whose every arm is a literal arm that reads a value, `true` or `false` for each. The map's inputs admit them at the path, so a slot whose type holds a number path admits a bare number and one that holds a boolean path admits that bare boolean, and the generated slot function's parameter takes the same types.
+Per path the build table builds from a scalar, the sorted TypeScript types of those scalars (`ScalarInput`): the types of the numbers its `builds` arms take, and, for a path whose every arm is a literal arm that reads a value, the type of each arm's value (`scalarInputOf`). The map's inputs admit them at the path, so a slot whose type holds a number path admits a bare number and one that holds a boolean path admits that bare boolean, and the generated slot function's parameter takes the same types.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapFactsOf`
 
@@ -385,7 +389,7 @@ What `mapFactsOf` returns: per path, each fact the path's arms spell and the tex
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapFormsOf`
 
-Each path's forms, one `V.Form` per build arm, from the arm's pick tests: the members it requires present or absent, the members a kinds test narrows, and the list members it requires to hold at least one item, those whose every route in the arm is `nonEmpty` where the arm has no `owners`. A path with an arm that has no form is left unformed, so its read and input stay as the vocabulary declares them. It also returns the slots a kinds test names that have no exact set.
+Each path's forms, one `V.Form` per build arm, from the arm's pick tests: the members it requires present or absent, the members a kinds test narrows, a member a `spelled` test states, typed as its text, and the list members it requires to hold at least one item, those whose every route in the arm is `nonEmpty` where the arm has no `owners`. A path with an arm that has no form is left unformed, so its read and input stay as the vocabulary declares them. It also returns the slots a kinds test names that have no exact set.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::tailsOf`
 
@@ -398,6 +402,10 @@ Derives `MapTails` once, from the exact sets (`tailsOf` over each slot's paths),
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapTails`
 
 Per path and slot, each admitted path that has a tail, with its tail. The map writes them as `tails`, which the input types read as another `$path` spelling of that path in that slot, and the build module writes each as another `case` label in the slot function. Nothing maps a tail at run time.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::scalarInputOf`
+
+The `ScalarInput` a literal arm's value read (`literalValueRead`) takes: `true` or `false` as they are, and the TypeScript type `SCALAR_TYPES` gives an integer or a float.
 
 ### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableEmitCode`
 
@@ -445,7 +453,7 @@ Emits a grammar's portable build module in the current process: it loads the pin
 
 ### `packages/codegen/src/emitters/overlays/portable/emit/build.ts::emitPortableModule`
 
-Writes a grammar's portable build module through the pinned TypeScript builders: a function per path the emitter compiles whole, each slot placed through its slot function, and only the helpers and imports those functions use. It returns the program with the diagnostics of what it left out. A path it can't compile whole is left out with `portable-emit-unfit-slot`, never written with an empty body.
+Writes a grammar's portable build module through the pinned TypeScript builders: a function per path the emitter compiles whole, each slot placed through its slot function, and only the helpers and imports those functions use. It returns the program with the diagnostics of what it left out. A path it can't compile whole is left out with `portable-emit-unfit-slot`, never written with an empty body. A count seat's slot function takes a number and wraps it through the seat's containers, refusing anything else as `unbuilt`; the builder it reaches refuses a count below the slot's least.
 
 A container that holds slots of its own (python's decorated definition, typescript's labeled statement) fills them from the structure it wraps, and an arm's facts spelled there join that slot's items at the index `$at` records, in the spelling `$at` names by its stamped text (the first spelling when it names none). Where an arm fits seats that wrap it differently, the generated code takes the first seat whose containers hold every such slot the structure states or a set fact fills, as the interpreter's seat choice does; a slot no seat holds is refused with `unrouted`. Where the seats' containers set flags on the arm's kind (rust's `#![allow(x)]` sets `inner` on its attribute), it takes the seat that sets exactly the flags the structure states, as the interpreter does, and builds the element without them (`withoutFlags`), so the arm's own flag check never sees a flag its seat spells. A container's `through` keys and a seat's refined kinds belong to the read: the build wraps in each container's builder and places a node by its kind, as the interpreter does. The root does the same over two choices, the bare node and, when the arm has facts, the container that spells them, so a root path with a fact set builds that container itself. A node or a text placed by its kind skips a seat whose container holds a slot that is never empty, since nothing would fill it. A slot the vocabulary takes as one value or a list, held by a grammar slot of one value with no seat that holds many, refuses a list (`unlisted`) as the interpreter does, so the slot function only ever sees one value.
 
@@ -453,7 +461,7 @@ An arm picked by the kinds a slot builds (typescript's `(a, b)` against `(a)`) t
 
 A structure whose path builds from a scalar (`builds`) takes its arm by its `$value`, in a slot as at the root: a bigint the bigint arm or else the integer arm, a safe integer the integer arm, any other number the float arm, each among the scalar arms the slot's seats fit. A float arm refuses a bigint. A path the vocabulary declares a text kind (go's `type.primitive.boolean`, claimed through `type_identifier`) gets no structure case, since its input is only its text; the slot's item type keeps its text and its node types.
 
-A slot whose route is `nonEmpty` builds its items through `nonEmpty`, which refuses an empty list as `<path>.<slot> requires at least one element`. An arm whose builder takes options calls it with the slot values alone, so each option takes its preference default, except where the arm itself fills an option key (python's comprehension `for` sets `trailingComma` from its flag), which goes to the options argument, as the interpreter splits a frame by its builder's option keys. A flag that sets a delimiter on the arm's own list builder passes `{ delimiter }` before the elements when set (python's bare tuple `a, b,`); a flag that sets one on a list inside a slot is still refused. A list through a container that may be left out is left out when its first item is `undefined`, except on an `emptyContainer` route, where only an absent slot leaves the container out and `[]` builds it empty. A list slot that also seats a text outside its list container (python's wildcard import `*`) is left out, since its items are all built inside the container. Slots whose routes share their first step build that step's container once, holding each of them, as the interpreter's frames do: rust's `unsafe { a; b }` builds one `block` with its `statements` and `trailingExpression`. Inside it, a route with one step left is a list when its own seat holds many. An arm that fills a step directly and also builds through it fills one slot twice and is left out.
+A slot whose route is `nonEmpty` builds its items through `nonEmpty`, which refuses an empty list as `<path>.<slot> requires at least one element`. An arm whose builder takes options calls it with the slot values alone, so each option takes its preference default, except where the arm itself fills an option key (python's comprehension `for` sets `trailingComma` from its flag), which goes to the options argument, as the interpreter splits a frame by its builder's option keys. A flag that sets a delimiter on the arm's own list builder passes `{ delimiter }` before the elements when set (python's bare tuple `a, b,`); a flag that sets one on a list inside a slot is still refused. A list through a container that may be left out is left out when its first item is `undefined`, except on an `emptyContainer` route, where only an absent slot leaves the container out and `[]` builds it empty. A list slot that also seats a text outside its list container (python's wildcard import `*`) is left out, since its items are all built inside the container. Slots whose routes share their first step build that step's container once, holding each of them, as the interpreter's frames do: rust's `unsafe { a; b }` builds one `block` with its `statements` and `trailingExpression`. Inside it, a route with one step left is a list when its own seat holds many. An arm that fills a step directly and also builds through it fills one slot twice and is left out, except through a `merge` mount: where the arm's routes go on through one key by one mount's builder, one route fills that key whole and the table mounts one arm there, the arm builds both ways. A built node in the whole route goes through the holder's own builder, refusing the routes through the mount. A structure of the mounted arm's path goes through the mount's builder, with the mounted arm's slots read from that structure, its other members refused as `unrouted`, and the routes through the mount filled inside it (java's `a.<T>m()` builds `b.methodInvocation.arm({ object, property, typeArguments, arguments })`). An arm that falls short of that shape is left to the checks above. An arm with `spelled` tests owns the values they name. Where a slot's seats, or the root, don't take that arm, the arm choice first refuses a structure holding those values, with the interpreter's message naming the slots whose seats hold the arm; it never passes the structure to another arm.
 
 ### `packages/codegen/src/emitters/overlays/portable/emit/build.ts::PinnedGap`
 
@@ -474,3 +482,7 @@ Each kind whose readable entries hold a test-less one whose path builds none of 
 ### `packages/codegen/src/emitters/overlays/portable/spelled-facts.ts::portableSpellingOf`
 
 One spelling of a fact a container spells, from the read entry whose tests on the container name it: the item those tests reach (its own text, or the slots they test, each a text or a nested item), and a hole for each slot a capture fills. Every spelling also carries its text, rendered in the same codegen run from the render bodies of the item's kinds (`EmittedTemplates.bodies`): each body's text parts and placed slots in order, its seams written as nothing, and split where a hole's slot sits (`['', '.setter']` for `@x.setter`; one part for a spelling with no holes). That text is the spelling the reader records at the fact, so a build can tell `@override` from `@typing.override`, and the grammar map types `$at` from it. Word characters are checked for meeting only between parts no hole separates. A slot the item states that its kind's body never places, a body part that spells no one text (a gate, a space, a token seam), or two parts whose word characters would meet once its seams are written as nothing refuses the spelling, naming the kind.
+
+### `packages/codegen/src/emitters/overlays/portable/exact.ts::literalValueRead`
+
+The value read a literal arm's declared value stands for: `true` or `false` for a boolean, `integer` for a whole number, `float` for any other number. The exact reads give a literal arm's value this read, and the map's scalar inputs type it (`scalarInputOf`).

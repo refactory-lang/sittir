@@ -9,6 +9,7 @@
 			"@sittir/common": ["./packages/common/src/index.ts"],
 			"@sittir/common/engine": ["./packages/common/src/engine-boundary.ts"],
 			"@sittir/common/testing": ["./packages/common/src/testing.ts"],
+			"@sittir/common/arms": ["./packages/common/src/arms.ts"],
 			"@sittir/common/blank-arm": ["./packages/common/src/blank-arm.ts"],
 			"@sittir/common/delimiter": ["./packages/common/src/delimiter.ts"],
 			"@sittir/common/error-kind": ["./packages/common/src/error-kind.ts"],
@@ -20,6 +21,7 @@
 			"@sittir/codegen": ["./packages/codegen/src/index.ts"],
 			"@sittir/codegen/run-codegen": ["./packages/codegen/src/run-codegen.ts"],
 			"@sittir/codegen/grammars": ["./packages/codegen/src/grammars.ts"],
+			"@sittir/codegen/corpus": ["./packages/codegen/src/corpus.ts"],
 			"@sittir/codegen/bindings": ["./packages/codegen/src/bindings/index.ts"],
 			"@sittir/codegen/bootstrap": ["./packages/codegen/src/bootstrap/bootstrap.ts"],
 			"@sittir/codegen/envelope-claims": ["./packages/codegen/src/emitters/envelope-claims.ts"],
@@ -58,6 +60,9 @@
 		{ "path": "./packages/python/tsconfig.build.json" },
 		{ "path": "./packages/regex/tsconfig.build.json" },
 		{ "path": "./packages/scm/tsconfig.build.json" },
+		{ "path": "./packages/go/tsconfig.build.json" },
+		{ "path": "./packages/java/tsconfig.build.json" },
+		{ "path": "./packages/csharp/tsconfig.build.json" },
 		{ "path": "./packages/tools/tsconfig.build.json" },
 		{ "path": "./packages/cli/tsconfig.build.json" }
 	]

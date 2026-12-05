@@ -2,6 +2,7 @@ import type { StructureRow } from '@sittir/types';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
 import { hostTemplateFor } from '@sittir/common';
+import { armsDiffer, armsRequireSlot } from '@sittir/common/arms';
 import type { ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
 import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
 import { withHoists, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerViewParts, seatedSetters, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
@@ -13,6 +14,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, isHiddenPresenceMarker, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf } from '../compiler/model/node-map.ts';
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
+import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import {
 	interiorSlotGuards,
 	numberInputType,
@@ -125,7 +127,9 @@ import {
 	appendParam,
 	withTrailingParam,
 	type RefusingParams,
-	spelledReadImports
+	spelledReadImports,
+	countLeastOf,
+	isListStorage
 } from './shared.ts';
 import {
 	collectRefineKindInfos,
@@ -161,9 +165,8 @@ function sharedImportLine(declarations: readonly string[]): string | undefined {
 	return names.length === 0 ? undefined : `import { ${names.join(', ')} } from './objects.js';`;
 }
 
-export interface EmitFactoriesConfig {
+export interface EmitFactoriesConfig extends InnerSideCtx {
 	grammar: string;
-	nodeMap: NodeMap;
 	strict?: boolean;
 	generatedIdTables: GeneratedIdTables;
 	inlineKinds?: readonly string[];
@@ -399,7 +402,7 @@ export function textLeaves(f: AssembledNonterminal, nodeMap: NodeMap): Assembled
 
 function bareTextExpectation(f: AssembledNonterminal, nodeMap: NodeMap): string | undefined {
 	const kind = resolveFieldStorageInfo(f, nodeMap).kind;
-	if (kind === 'boolean' || kind === 'bitflag' || kind === 'kindEnum') return undefined;
+	if (kind === 'boolean' || kind === 'count' || kind === 'bitflag' || kind === 'kindEnum') return undefined;
 	return strictNodeExpectation(f, nodeMap) ?? (kind === 'mixedEnum' ? 'a kind id' : undefined);
 }
 
@@ -563,12 +566,13 @@ export namespace factory {
 		backend: Backend,
 		output: string[],
 		node: AssembledNode,
-		nodeMap: NodeMap,
+		ctx: InnerSideCtx,
 		leafReConsts: Map<string, string>,
 		kindEntries: readonly KindEnumEntry[],
 		views: BuiltViewTable | undefined
 	): void {
 		if (!node.rawFactoryName) return;
+		const { nodeMap } = ctx;
 		let result: string | undefined;
 		switch (node.modelType) {
 			case 'pattern': {
@@ -586,12 +590,12 @@ export namespace factory {
 								'text',
 								guard,
 								kindEntries,
-								nodeMap,
+								ctx,
 								'',
 								shape === undefined ? undefined : numericLiteralSignature(node.rawFactoryName, shape, 'text', `T.${node.typeName}.Bound`),
 								views
 							)
-						: emitTextFactory(backend, node, `text: W extends ${reservedType} ? never : W`, 'text', guard, kindEntries, nodeMap, '<const W extends string>', undefined, views);
+						: emitTextFactory(backend, node, `text: W extends ${reservedType} ? never : W`, 'text', guard, kindEntries, ctx, '<const W extends string>', undefined, views);
 				break;
 			}
 			case 'keyword':
@@ -607,7 +611,7 @@ export namespace factory {
 		if (result && node.kind === nodeMap.word) {
 			const placed = [...nodeMap.nodes.values()].find((candidate) => placedAlias(candidate, nodeMap));
 			const unreserved = placed === undefined ? undefined : unreservedWordFactory(placed as AssembledAlias, nodeMap);
-			if (unreserved !== undefined) output.push(emitUnreservedWordFactory(backend, unreserved, nodeMap, leafReConsts, kindEntries, views));
+			if (unreserved !== undefined) output.push(emitUnreservedWordFactory(backend, unreserved, ctx, leafReConsts, kindEntries, views));
 		}
 	}
 
@@ -615,17 +619,18 @@ export namespace factory {
 		backend: Backend,
 		output: string[],
 		node: FieldCarryingNode,
-		nodeMap: NodeMap,
+		ctx: InnerSideCtx,
 		kindEntries: readonly KindEnumEntry[],
 		leafReConsts: Map<string, string>,
 		views: BuiltViewTable | undefined
 	): void {
+		const { nodeMap } = ctx;
 		if (!(node instanceof AssembledAlias) || !placedAlias(node, nodeMap)) {
-			output.push(emitFieldCarryingFactory(backend, node, node.slots, nodeMap, kindEntries, leafReConsts, views));
+			output.push(emitFieldCarryingFactory(backend, node, node.slots, ctx, kindEntries, leafReConsts, views));
 			return;
 		}
 		const core = Object.create(node, { rawFactoryName: { value: `${node.rawFactoryName}Content` } }) as FieldCarryingNode;
-		output.push(emitFieldCarryingFactory(backend, core, node.slots, nodeMap, kindEntries, leafReConsts, views));
+		output.push(emitFieldCarryingFactory(backend, core, node.slots, ctx, kindEntries, leafReConsts, views));
 		output.push(emitPlacedAliasFactory(node, core.rawFactoryName!, nodeMap, kindEntries));
 	}
 
@@ -633,11 +638,11 @@ export namespace factory {
 		backend: Backend,
 		output: string[],
 		node: AssembledList,
-		nodeMap: NodeMap,
+		ctx: InnerSideCtx,
 		kindEntries: readonly KindEnumEntry[],
 		views: BuiltViewTable | undefined
 	): void {
-		const result = emitSeparatedListFactory(backend, node, nodeMap, kindEntries, views);
+		const result = emitSeparatedListFactory(backend, node, ctx, kindEntries, views);
 		if (result) output.push(result);
 	}
 }
@@ -693,7 +698,7 @@ function emitPlacedAliasFactory(
 function emitUnreservedWordFactory(
 	backend: Backend,
 	unreserved: UnreservedWordFactory,
-	nodeMap: NodeMap,
+	ctx: InnerSideCtx,
 	leafReConsts: Map<string, string>,
 	kindEntries: readonly KindEnumEntry[],
 	views: BuiltViewTable | undefined
@@ -708,7 +713,7 @@ function emitUnreservedWordFactory(
 		'text',
 		buildLeafGuards(leaf, consts).join(' '),
 		kindEntries,
-		nodeMap,
+		ctx,
 		'',
 		undefined,
 		views
@@ -829,7 +834,11 @@ function admittedSlotInput(
 	const holed = isMultiple(f) && hasOptionalElements(f) ? `admitHoles(${expr}, '${typeName}.${f.propertyName}')` : expr;
 	const unspliced = splicedEnvelopeAdmission(f, holed, nodeMap, kindEntries, typeName);
 	const admitted = keywordTextRejection(f, unspliced, nodeMap, kindEntries, typeName);
-	return aliasContentAdmission(f, admitted, nodeMap, kindEntries, `NonNullable<T.${typeName}[${JSON.stringify(f.storageKey)}]>`);
+	return aliasContentAdmission(f, admitted, nodeMap, kindEntries, storedSlotType(f, typeName));
+}
+
+export function storedSlotType(f: AssembledNonterminal, typeName: string): string {
+	return `NonNullable<T.${typeName}[${JSON.stringify(f.storageKey)}]>`;
 }
 
 export function splicedEnvelopeAdmission(
@@ -843,7 +852,7 @@ export function splicedEnvelopeAdmission(
 	if (envelope === undefined) return expr;
 	const entry = findKindEntry(kindEntries, envelope.kind);
 	const spec = `[${kindDiscriminantExpr(envelope.kind, nodeMap, kindEntries)}, ${JSON.stringify(envelope.slots[0]!.propertyName)}, ${JSON.stringify(entry?.parseName ?? envelope.kind)}]`;
-	return `admitSplicedEnvelope(${expr}, ${spec}, '${typeName}.${f.propertyName}')`;
+	return `admitSplicedEnvelope<${storedSlotType(f, typeName)}>(${expr}, ${spec}, '${typeName}.${f.propertyName}')`;
 }
 
 export function splicedEnvelopeKindExprs(
@@ -958,6 +967,8 @@ export function slotStorageCoercion(
 	switch (storageInfo.kind) {
 		case 'boolean':
 			return { helper: textInput ? 'coerceBooleanKeywordStorage' : 'strictBooleanStorage', args: '', typed: false };
+		case 'count':
+			return { helper: 'countStorage', args: `, ${countLeastOf(f)}, ${JSON.stringify(f.propertyName)}`, typed: false };
 		case 'bitflag':
 			return { helper: 'coerceBitflagStorage', args: `, ${bitflagTextsExpr(storageInfo.texts)}`, typed: false };
 		case 'kindEnum':
@@ -973,11 +984,6 @@ export function slotStorageCoercion(
 	}
 }
 
-function isListStorage(f: AssembledNonterminal, nodeMap: NodeMap): boolean {
-	const kind = resolveFieldStorageInfo(f, nodeMap).kind;
-	return isMultiple(f) && kind !== 'boolean' && kind !== 'bitflag';
-}
-
 function storedSlotValueExpr(
 	f: AssembledNonterminal,
 	valueExpr: string,
@@ -986,12 +992,11 @@ function storedSlotValueExpr(
 	typeName: string,
 	textInput = false
 ): string {
-	const stored = `NonNullable<T.${typeName}[${JSON.stringify(f.storageKey)}]>`;
 	return storageCallExpr(
 		valueExpr,
 		slotStorageCoercion(f, nodeMap, kindEntries, textInput),
 		isListStorage(f, nodeMap),
-		stored,
+		storedSlotType(f, typeName),
 		hasOptionalElements(f)
 	);
 }
@@ -1044,7 +1049,7 @@ function defaultedValueExpr(
 	kindEntries: readonly KindEnumEntry[]
 ): string {
 	const hoisted = hoistedValueExpr(f, valueExpr, nodeMap, kindEntries);
-	if (isMultiple(f)) return isNonEmpty(f) ? hoisted : `(${hoisted} ?? [])`;
+	if (isListStorage(f, nodeMap)) return isNonEmpty(f) ? hoisted : `(${hoisted} ?? [])`;
 	const emptyDefault = emptyDefaultOf(f, nodeMap, kindEntries);
 	return emptyDefault ? `orDefault(${hoisted}, () => ${emptyDefault})` : hoisted;
 }
@@ -1106,9 +1111,10 @@ export function restSetterType(
 	f: AssembledNonterminal,
 	configType: string,
 	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	armRequired: boolean = false
 ): string | undefined {
-	if (!isMultiple(f)) return undefined;
+	if (!isListStorage(f, nodeMap)) return undefined;
 	return slotListTypeOf(
 		f,
 		(s) =>
@@ -1118,7 +1124,8 @@ export function restSetterType(
 					? constructionFieldElementType(s, nodeMap, kindEntries)
 					: `Extract<NonNullable<NonNullable<${configType}>['${s.propertyName}']>, readonly unknown[]>[number]`
 			),
-		'mutable'
+		'mutable',
+		armRequired
 	);
 }
 
@@ -1127,12 +1134,13 @@ export function slotSetter(
 	configType: string,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
-	required: boolean = isRequired(f)
+	armRequired: boolean = false
 ): SlotSetter {
-	const restType = restSetterType(f, configType, nodeMap, kindEntries);
-	if (restType !== undefined) return { name: f.propertyName, input: restType, optional: !required, rest: true };
+	const optional = !isRequired(f) && !armRequired;
+	const restType = restSetterType(f, configType, nodeMap, kindEntries, armRequired);
+	if (restType !== undefined) return { name: f.propertyName, input: restType, optional, rest: true };
 	const elemType = setterElemType(f, constructionFieldElementType(f, nodeMap, kindEntries), configType, nodeMap);
-	return { name: f.propertyName, input: required && !isRequired(f) ? `NonNullable<${elemType}>` : elemType, optional: !required, rest: false };
+	return { name: f.propertyName, input: armRequired && !isRequired(f) ? `NonNullable<${elemType}>` : elemType, optional, rest: false };
 }
 
 interface CoOptionalBranch {
@@ -1180,14 +1188,15 @@ export function exclusiveArmsOf(node: FieldCarryingNode, slots: readonly Assembl
 	if (stamped.some((slot) => registered.has(slot))) {
 		throw new Error(`[factories] kind '${node.kind}': an option slot held by only some arms of a choice is not typed`);
 	}
-	const armIndexes = [...new Set(stamped.flatMap((slot) => slot.arms!.held.map((held) => held.arm)))].sort((a, b) => a - b);
-	const heldByAll = (slot: AssembledNonterminal): boolean => slot.arms!.held.length === armIndexes.length;
-	if (stamped.every((slot) => heldByAll(slot) || slot.storageInfo?.kind === 'boolean')) return undefined;
+	const { armCount } = stamped[0]!.arms!;
+	const armIndexes = [...Array(armCount).keys()];
 	const shape = (index: number): { keys: string[]; needed: string[] } => ({
 		keys: stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index)).map((slot) => slot.propertyName),
 		needed: stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index && held.required)).map((slot) => slot.propertyName)
 	});
 	const arms = armIndexes.map(shape).filter((arm, at, all) => all.findIndex((other) => keyUnion(other.keys) === keyUnion(arm.keys) && keyUnion(other.needed) === keyUnion(arm.needed)) === at);
+	const flags = new Set(stamped.filter((slot) => slot.storageInfo?.kind === 'boolean').map((slot) => slot.propertyName));
+	if (!armsDiffer(arms.map((arm) => [arm.keys.filter((key) => !flags.has(key)), arm.needed] as const))) return undefined;
 	return { keys: stamped.map((slot) => slot.propertyName), arms };
 }
 
@@ -1200,11 +1209,13 @@ export function armCrossingClears(node: FieldCarryingNode, slots: readonly Assem
 	return slots.filter((other) => found.keys.includes(other.propertyName) && !kept.has(other.propertyName));
 }
 
+export function clearedSlotEntries(cleared: readonly AssembledNonterminal[], surface: 'config' | 'storage'): readonly string[] {
+	return cleared.map((slot) => (surface === 'config' ? `${slot.propertyName}: undefined` : `${slot.storageKey}: ${isMultiple(slot) ? '[]' : 'undefined'}`));
+}
+
 export function armRequiredSlot(node: FieldCarryingNode, slots: readonly AssembledNonterminal[], slot: AssembledNonterminal): boolean {
 	const found = exclusiveArmsOf(node, slots);
-	if (found === undefined) return false;
-	const holding = found.arms.filter((arm) => arm.keys.includes(slot.propertyName));
-	return holding.length > 0 && holding.every((arm) => arm.needed.includes(slot.propertyName)) && found.arms.every((arm) => arm.needed.length > 0);
+	return found !== undefined && armsRequireSlot(found.arms.map((arm) => [arm.keys, arm.needed] as const), slot.propertyName);
 }
 
 function setterRequired(node: FieldCarryingNode, slots: readonly AssembledNonterminal[], slot: AssembledNonterminal): boolean {
@@ -1258,7 +1269,7 @@ function fieldCarryingBuiltTypeSurface(
 		const registeredHere = new Set(registeredSlots(node));
 		const formDefined = formDefinedProperties(nodeMap, node.kind);
 		setters = [
-			...slots.filter((f) => !registeredHere.has(f) && !formDefined.has(f.propertyName)).map((f) => slotSetter(f, configType, nodeMap, kindEntries, setterRequired(node, slots, f))),
+			...slots.filter((f) => !registeredHere.has(f) && !formDefined.has(f.propertyName)).map((f) => slotSetter(f, configType, nodeMap, kindEntries, armRequiredSlot(node, slots, f))),
 			...registeredSlots(node).map((f) => slotSetter(f, `T.${node.typeName}.Options`, nodeMap, kindEntries))
 		];
 	}
@@ -2118,7 +2129,26 @@ export function compoundStructureRow(
 		const kinds = chain === undefined ? undefined : hoistedKindIds(chain, nodeMap);
 		return kinds === undefined ? [] : [[f.propertyName, bareTextLabel(f, node.typeName), bareTextExpectation(f, nodeMap) ?? 'a built node', kinds] as const];
 	});
-	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst || isWrapperShape(shape) ? [...new Set([...configKeysOf(node), ...options])] : [], lists, options });
+	return structureRow(node.kind, {
+		required,
+		single,
+		nonEmpty,
+		final,
+		...checks,
+		hoisted,
+		config: configFirst || isWrapperShape(shape) ? [...new Set([...configKeysOf(node), ...options])] : [],
+		lists,
+		options,
+		arms: armRowsOf(node)
+	});
+}
+
+function armRowsOf(node: FieldCarryingNode): NonNullable<StructureRow['arms']> {
+	const found = exclusiveArmsOf(node, node.slots);
+	if (found === undefined) return [];
+	const storageKeyOf = new Map(node.slots.map((slot) => [slot.propertyName, slot.storageKey]));
+	const stored = (key: string): string => storageKeyOf.get(key)!;
+	return found.arms.map((arm) => [arm.keys.map((key) => [stored(key), key] as const), arm.needed.map(stored)] as const);
 }
 
 function hoistedKindIds(chain: WrapperChain, nodeMap: NodeMap): number[] | undefined {
@@ -2240,13 +2270,13 @@ function emitFieldCarryingFactory(
 	backend: Backend,
 	node: FieldCarryingNode,
 	slots: readonly AssembledNonterminal[],
-	nodeMap: NodeMap,
+	ctx: InnerSideCtx,
 	kindEntries: readonly KindEnumEntry[],
 	leafReConsts: ReadonlyMap<string, string>,
 	views: BuiltViewTable | undefined
 ): string {
 	const after: string[] = [];
-	const text = fieldCarryingFactoryText(backend, node, slots, nodeMap, kindEntries, leafReConsts, views, after);
+	const text = fieldCarryingFactoryText(backend, node, slots, ctx, kindEntries, leafReConsts, views, after);
 	return after.length === 0 ? text : [text, '', ...after].join('\n');
 }
 
@@ -2254,12 +2284,13 @@ function fieldCarryingFactoryText(
 	backend: Backend,
 	node: FieldCarryingNode,
 	slots: readonly AssembledNonterminal[],
-	nodeMap: NodeMap,
+	ctx: InnerSideCtx,
 	kindEntries: readonly KindEnumEntry[],
 	leafReConsts: ReadonlyMap<string, string>,
 	views: BuiltViewTable | undefined,
 	after: string[]
 ): string {
+	const { nodeMap } = ctx;
 	const exportName = node.rawFactoryName!;
 	const fn = exportName;
 	const exportKw = 'export ';
@@ -2378,7 +2409,7 @@ function fieldCarryingFactoryText(
 		const slotSet = (f: AssembledNonterminal, value: string): Pick<SetterEntry, 'body' | 'reads'> => {
 			const set = call(fn, `{ ...${configAccess}, ${f.propertyName}: ${value} }${optionsArg}`);
 			const crossed = armCrossingClears(node, slots, f);
-			const crossing = call(fn, `{ ...${configAccess}, ${crossed.map((other) => `${other.propertyName}: undefined`).join(', ')}, ${f.propertyName}: ${value} }${optionsArg}`);
+			const crossing = call(fn, `{ ...${configAccess}, ${clearedSlotEntries(crossed, 'config').join(', ')}, ${f.propertyName}: ${value} }${optionsArg}`);
 			const full = {
 				body: branch?.needed.includes(f.propertyName) === true ? `${value} === undefined ? ${withoutBranch()} : ${crossed.length === 0 ? set : crossing}` : crossed.length === 0 ? set : `${value} === undefined ? ${set} : ${crossing}`,
 				reads: optionsArg === '' ? [configAccess] : [configAccess, 'options']
@@ -2389,7 +2420,7 @@ function fieldCarryingFactoryText(
 		for (const f of slots) {
 			if (registeredSet.has(f) || formDefined.has(f.propertyName)) continue;
 			const method = f.propertyName;
-			const restType = restSetterType(f, configType, nodeMap, kindEntries);
+			const restType = restSetterType(f, configType, nodeMap, kindEntries, armRequiredSlot(node, slots, f));
 			if (restType !== undefined) {
 				setters.push({ name: method, params: `...values: ${admitNodes(restType)}`, ...slotSet(f, `restItems(${JSON.stringify(method)}, values)`) });
 			} else {
@@ -2459,7 +2490,7 @@ function fieldCarryingFactoryText(
 	lines.push(...(view?.prelude ?? []));
 	lines.push(...builderHandleLines(node.kind, slotsToEmit.map((f) => [f.propertyName, f.storageKey] as const)));
 	const seated = seatedSetters(withHoists(inSlotOrder(setters, node.slots), node, nodeMap, kindEntries), plan);
-	const trivia = triviaPositionsOf(typeKind, nodeMap);
+	const trivia = triviaPositionsOf(typeKind, ctx);
 	const typeExpr = factoryTypeDiscriminant(typeKind, nodeMap, kindEntries);
 	const held: FactoryHeld[] = [
 		...(spreadFacts !== null && registered.length > 0 ? [{ local: 'children', type: strictParamType(surface.param), key: 'INPUT' as const, recorded: 'inputs.elements' }] : []),
@@ -2525,7 +2556,7 @@ function fieldCarryingFactoryText(
 			.map((kind) => `(args[0] as { $type?: unknown }).$type === (${factoryTypeDiscriminant(kind, nodeMap, kindEntries)})`)
 			.join(' || ');
 		const prebuiltCheck = `(${prebuiltTest})`;
-		const wrapper = withEmptyOverload(nodeMap, node.kind, `${exportKw}function ${fn}`, [
+		const wrapper = withEmptyOverload(ctx, node.kind, `${exportKw}function ${fn}`, [
 			...forwarded.overloads.map((declared) => declaredOverload(`${exportKw}function ${fn}`, declared, `ReturnType<typeof _${fn}>`)),
 			`${exportKw}function ${fn}(...args: unknown[]) {`
 		]);
@@ -2595,7 +2626,7 @@ function fieldCarryingFactoryText(
 	const declared = declarationOf(publicParams(surface));
 	if (leadingOptions !== undefined) {
 		return renameUnusedConfigParam(
-			withEmptyOverload(nodeMap, node.kind, `${exportKw}function ${fn}`, [
+			withEmptyOverload(ctx, node.kind, `${exportKw}function ${fn}`, [
 				declaredOverload(`${exportKw}function ${fn}`, declared, builtName),
 				declaredOverload(`${exportKw}function ${fn}`, ledByOptions(leadingOptions.type, declared), builtName),
 				...lines
@@ -2604,7 +2635,7 @@ function fieldCarryingFactoryText(
 	}
 	return renameUnusedConfigParam(
 		withEmptyOverload(
-			nodeMap,
+			ctx,
 			node.kind,
 			`${exportKw}function ${fn}`,
 			surface.generic === undefined ? lines : [declaredOverload(`${exportKw}function ${fn}`, declared, builtName), ...lines],
@@ -2725,10 +2756,11 @@ function emitRefineFormFactory(
 	node: AssembledNode,
 	form: RefineFormInfo,
 	info: RefineKindInfo,
-	nodeMap: NodeMap,
+	ctx: InnerSideCtx,
 	kindEntries: readonly KindEnumEntry[],
 	views: BuiltViewTable | undefined
 ): string | undefined {
+	const { nodeMap } = ctx;
 	if (!isSlotBearingCompound(node) || node instanceof AssembledList) return undefined;
 	const baseFn = node.rawFactoryName;
 	if (!baseFn) return undefined;
@@ -2793,7 +2825,7 @@ function emitRefineFormFactory(
 	}
 	lines.push(...builderHandleLines(node.kind, allSlots.map((f) => [f.propertyName, f.storageKey] as const)));
 	const typeExpr = factoryTypeDiscriminant(node.kind, nodeMap, kindEntries);
-	const trivia = triviaPositionsOf(node.kind, nodeMap);
+	const trivia = triviaPositionsOf(node.kind, ctx);
 	const hoisted: string[] = [];
 	const hoistedFormSetters = withHoists(formSetters, node, nodeMap, kindEntries);
 	if (backend === 'records') {
@@ -3519,11 +3551,12 @@ export function leadingOptionsSplit(options: LeadingOptions, restName: string, r
 function emitSeparatedListFactory(
 	backend: Backend,
 	node: AssembledList,
-	nodeMap: NodeMap,
+	ctx: InnerSideCtx,
 	kindEntries: readonly KindEnumEntry[],
 	views: BuiltViewTable | undefined
 ): string | undefined {
 	if (!node.rawFactoryName) return undefined;
+	const { nodeMap } = ctx;
 	const fn = node.rawFactoryName;
 
 	const isMultiField = node.slots.length > 1;
@@ -3608,7 +3641,7 @@ function emitSeparatedListFactory(
 		lines.push(...builderHandleLines(node.kind, [[contentAccessorName, contentStorageKey]]));
 		const typeExpr = factoryTypeDiscriminant(node.kind, nodeMap, kindEntries);
 		const seated = seatedSetters(withHoists(setters, node, nodeMap, kindEntries), plan);
-		const trivia = triviaPositionsOf(node.kind, nodeMap);
+		const trivia = triviaPositionsOf(node.kind, ctx);
 		const after: string[] = [];
 		const held: FactoryHeld[] = [
 			...(hasSeparatorKindOption || hasDelimiterOption ? [{ local: 'elements', type: elementsType, key: 'INPUT' as const, recorded: 'inputs.elements' }] : []),
@@ -3710,23 +3743,24 @@ function emitTextFactory(
 	textExpr: string,
 	guard: string | undefined,
 	kindEntries: readonly KindEnumEntry[],
-	nodeMap: NodeMap,
+	ctx: InnerSideCtx,
 	typeParams: string,
 	publicSignature: string | undefined,
 	views: BuiltViewTable | undefined
 ): string {
+	const { nodeMap } = ctx;
 	const fn = node.rawFactoryName!;
 	const typeExpr = factoryTypeDiscriminant(node.kind, nodeMap, kindEntries);
 	const body: string[] = publicSignature === undefined ? [] : [publicSignature];
 	body.push(`export function ${fn}${typeParams}(${params}): T.${node.typeName}.Bound {`);
 	if (guard) body.push(`  ${guard}`);
 	body.push(...builderHandleLines(node.kind, []));
-	const members = nodeMemberParts({ accessors: [], text: textExpr, trivia: triviaPositionsOf(node.kind, nodeMap) });
+	const members = nodeMemberParts({ accessors: [], text: textExpr, trivia: triviaPositionsOf(node.kind, ctx) });
 	if (backend === 'objects') {
 		body.push('  const node = {', `    $type: ${typeExpr},`, ...members.members, '  };', ...members.after, `  return node as unknown as T.${node.typeName}.Bound;`, '}');
 		return body.join('\n');
 	}
-	const leaf = viewTable(views).leaf({ kind: node.kind, kindId: nodeMap.nodes.get(node.kind)?.kindId, typeName: node.typeName }, typeExpr, triviaPositionsOf(node.kind, nodeMap));
+	const leaf = viewTable(views).leaf({ kind: node.kind, kindId: nodeMap.nodes.get(node.kind)?.kindId, typeName: node.typeName }, typeExpr, triviaPositionsOf(node.kind, ctx));
 	body.push(...leafAdoptLines(leaf.name, textExpr, `T.${node.typeName}.Bound`), '}');
 	return [...body, ...(leaf.lines.length === 0 ? [] : ['', ...leaf.lines])].join('\n');
 }
@@ -3745,7 +3779,7 @@ interface MapEntry {
 }
 
 export class FactoryEmitter implements CodegenEmitter<string> {
-	readonly #nodeMap: NodeMap;
+	readonly #ctx: EmitFactoriesConfig;
 	readonly #kindEntries: readonly KindEnumEntry[];
 	readonly #inlineKinds: readonly string[] | undefined;
 	readonly #synthesizedKinds: ReadonlySet<string> | undefined;
@@ -3775,7 +3809,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		lines.push(`import type { ${SITTIR_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@sittir/types';`);
 		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@sittir/common/utils';`);
 		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@sittir/common/utils';`);
-		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(nodeMap, kindEntries), 'rebuilt', 'renderText', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', 'hydrateStoredSlot', 'hydrateStoredSlots', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(nodeMap), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
+		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(nodeMap, kindEntries), 'rebuilt', 'renderText', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', 'hydrateStoredSlot', 'hydrateStoredSlots', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
 		const utilsImportAt = lines.length;
 		lines.push(utilsImportLine(utilsImports));
 		lines.push('');
@@ -3793,7 +3827,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			refineByKind.set(info.kind, info);
 		}
 
-		this.#nodeMap = nodeMap;
+		this.#ctx = config;
 		this.#kindEntries = kindEntries;
 		this.#inlineKinds = inlineKinds;
 		this.#synthesizedKinds = synthesizedKinds;
@@ -3806,20 +3840,20 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	}
 
 	emitLeaf(node: AssembledPattern | AssembledKeyword | AssembledPunctuation | AssembledEnum): void {
-		factory.leaf('objects', this.#output, node, this.#nodeMap, this.#leafReConsts, this.#kindEntries, undefined);
-		factory.leaf('records', this.#records, node, this.#nodeMap, this.#leafReConsts, this.#kindEntries, this.#views);
+		factory.leaf('objects', this.#output, node, this.#ctx, this.#leafReConsts, this.#kindEntries, undefined);
+		factory.leaf('records', this.#records, node, this.#ctx, this.#leafReConsts, this.#kindEntries, this.#views);
 	}
 
 	emitBranch(node: FieldCarryingNode): void {
-		factory.branch('objects', this.#output, node, this.#nodeMap, this.#kindEntries, this.#leafReConsts, undefined);
-		factory.branch('records', this.#records, node, this.#nodeMap, this.#kindEntries, this.#leafReConsts, this.#views);
-		this.#recordStructure(node, compoundStructureRow(node, this.#nodeMap, this.#kindEntries));
+		factory.branch('objects', this.#output, node, this.#ctx, this.#kindEntries, this.#leafReConsts, undefined);
+		factory.branch('records', this.#records, node, this.#ctx, this.#kindEntries, this.#leafReConsts, this.#views);
+		this.#recordStructure(node, compoundStructureRow(node, this.#ctx.nodeMap, this.#kindEntries));
 	}
 
 	emitSeparatedList(node: AssembledList): void {
-		factory.separatedList('objects', this.#output, node, this.#nodeMap, this.#kindEntries, undefined);
-		factory.separatedList('records', this.#records, node, this.#nodeMap, this.#kindEntries, this.#views);
-		this.#recordStructure(node, listStructureRow(node, this.#nodeMap));
+		factory.separatedList('objects', this.#output, node, this.#ctx, this.#kindEntries, undefined);
+		factory.separatedList('records', this.#records, node, this.#ctx, this.#kindEntries, this.#views);
+		this.#recordStructure(node, listStructureRow(node, this.#ctx.nodeMap));
 	}
 
 	#recordStructure(node: AssembledNode, row: StructureRow | undefined): void {
@@ -3834,16 +3868,16 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		const refineInfo = this.#refineByKind.get(kind);
 		if (!refineInfo) return;
 		for (const form of refineInfo.forms) {
-			const formSource = emitRefineFormFactory('objects', node, form, refineInfo, this.#nodeMap, this.#kindEntries, undefined);
+			const formSource = emitRefineFormFactory('objects', node, form, refineInfo, this.#ctx, this.#kindEntries, undefined);
 			if (formSource === undefined) continue;
 			this.#output.push(formSource);
-			this.#records.push(emitRefineFormFactory('records', node, form, refineInfo, this.#nodeMap, this.#kindEntries, this.#views)!);
+			this.#records.push(emitRefineFormFactory('records', node, form, refineInfo, this.#ctx, this.#kindEntries, this.#views)!);
 		}
 	}
 
 	dispatchNode(kind: string, node: AssembledNode): void {
 		const emission = classifyFactoryEmission(kind, node, {
-			nodeMap: this.#nodeMap,
+			nodeMap: this.#ctx.nodeMap,
 			kindEntries: this.#kindEntries,
 			inlineKinds: this.#inlineKinds,
 			synthesizedKinds: this.#synthesizedKinds
@@ -3910,7 +3944,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			'',
 			...[...dispatched].map(([name, isFunction]) => (isFunction ? `export const ${name} = dispatched(() => backend().${name});` : `export const ${name} = O.${name};`)),
 			'',
-			...emitFactoryMapConst(buildFactoryMapEntries(this.#nodeMap, this.#kindEntries))
+			...emitFactoryMapConst(buildFactoryMapEntries(this.#ctx.nodeMap, this.#kindEntries))
 		];
 		return lines.join('\n');
 	}
@@ -3927,7 +3961,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			lines.push('');
 		}
 
-		const mapEntries = buildFactoryMapEntries(this.#nodeMap, this.#kindEntries);
+		const mapEntries = buildFactoryMapEntries(this.#ctx.nodeMap, this.#kindEntries);
 		lines.push(...emitFluentKindMap(mapEntries));
 		lines.push('');
 		lines.push(...emitFactoryMapConst(mapEntries));

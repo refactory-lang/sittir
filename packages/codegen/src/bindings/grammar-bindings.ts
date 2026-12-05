@@ -22,7 +22,7 @@ import type { EvaluatedGrammar, RawGrammar } from '../compiler/types.ts';
 import { isEnrichGroupLiftSymbol } from '../dsl/transform/transform-path.ts';
 import { groupLiftNames, isGroupLiftReference, isVisibleGroupAlias } from '../dsl/rule-metadata.ts';
 import { type BindingFacts, type LiteralText, type SlotFact, type ModelSlot, type RefinedClaim, type SlotModel, WILDCARD, isNamedSlot, literalClaimOf } from './facts.ts';
-import { type GrammarRoutes, type SlotRoute, formsOf, namesEvery, slotTargets, readsByKind } from './routes.ts';
+import { type GrammarRoutes, type SlotRoute, formsOf, namesEvery, slotFor, slotTargets, readsByKind } from './routes.ts';
 import { boundKindName } from './names.ts';
 import { boundNameCollisions } from './vocabulary.ts';
 import { deriveLeads } from './leads.ts';
@@ -303,8 +303,12 @@ function sameShapeAs(
 	const supplied = (kind: string): string =>
 		[
 			...new Set([
-				...(routed.get(kind) ?? []).map((m) => m.name),
-				...(model.get(kind)?.slots ?? []).flatMap((slot) => (slot.registered === true ? [slot.propertyName] : []))
+				...(routed.get(kind) ?? []).map((m) => (m.route === 'kind' && m.spelled === true && m.flag !== true ? `${m.name}=${m.kind}` : m.name)),
+				...(model.get(kind)?.slots ?? []).flatMap((slot) => (slot.registered === true ? [slot.propertyName] : [])),
+				...slots.flatMap((m) => {
+					const dropped = m.route === 'dropped' && m.owner === kind && m.token === undefined ? slotFor(model, model.get(kind)?.slots ?? [], m) : undefined;
+					return dropped === undefined ? [] : [`-${dropped.propertyName}`];
+				})
 			])
 		]
 			.sort()

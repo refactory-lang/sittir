@@ -26,9 +26,10 @@ export namespace Expression {
 			readonly operator?: never;
 		}
 		export namespace Membership {
-			export interface Instanceof<G extends GrammarMap, K extends Under<'expression.binary.membership.instanceof'> = 'expression.binary.membership.instanceof'> extends SubKindOf<V.Expression.Binary<G, K>, 'operator'> {
+			export interface Instanceof<G extends GrammarMap, K extends Under<'expression.binary.membership.instanceof'> = 'expression.binary.membership.instanceof'> extends SubKindOf<V.Expression.Binary<G, K>, 'operator' | 'right'> {
 				readonly $path: K;
 				readonly operator?: never;
+				readonly right?: Slot<G, K, 'right', V.Expression.AnyWithPattern<G>>;
 			}
 		}
 		export namespace Shift {

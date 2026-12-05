@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type GrammarInput, type ModelNode, type ModelSlot, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveFlags, resolveRoutes, unenteredForms } from '../index.ts';
+import { type GrammarInput, type ModelNode, type ModelSlot, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveFlags, resolveRoutes, unenteredForms, vocabularyDiagnostics } from '../index.ts';
 import { guaranteedBy, writesText } from '../routes.ts';
 import { isNamedSlot } from '../facts.ts';
 import { EMPTY_VOCABULARY } from '../../__tests__/helpers/vocabulary.ts';
@@ -206,6 +206,13 @@ const MODEL = [
 	node('inl_items_x', [slot('item', ['expr_x'], { multiple: true })], { modelType: 'list', elementKinds: ['expr_x'] })
 ];
 
+const vocabularySlot = (flag: boolean): VocabularySlot => ({ optional: true, flag });
+const vocabulary = (own: Readonly<Record<string, Readonly<Record<string, boolean>>>>): Vocabulary => {
+	const kinds = new Map(Object.entries(own).map(([path, slots]) => [path, { name: path, own: new Map(Object.entries(slots).map(([n, flag]) => [n, vocabularySlot(flag)])), parent: undefined, refines: undefined }]));
+	const built: Vocabulary = { kinds, namespaces: new Set(), aliases: [], shortened: new Set(), flags: new Set(Object.values(own).flatMap((m) => Object.entries(m).flatMap(([n, flag]) => (flag ? [n] : [])))), synonyms: { levels: new Map(), flags: new Map() }, slots: (path) => kinds.get(path)?.own ?? new Map(), featuresOf: () => new Set(), composedAs: () => built };
+	return built;
+};
+
 const grammar = async (bindings: string): Promise<GrammarInput> => ({
 	grammar: 'g',
 	bindings: await readBindings(bindings),
@@ -379,6 +386,8 @@ describe('resolveRoutes', () => {
 			['declaration.method', undefined]
 		]);
 		expect(routes.readEntries.get('meth')?.find((e) => e.vocab === 'declaration.constructor')?.decided).toBeUndefined();
+		expect(routes.readEntries.get('meth')?.find((e) => e.vocab === 'declaration.constructor')?.splitClone).toBe('constructor_declaration');
+		expect(routes.readEntries.get('constructor_declaration')?.map((e) => e.splitClone)).toEqual([undefined, undefined]);
 	});
 
 	it("gives a hidden copy its source's forms, and the source its hidden copy, without revisiting either", () => {
@@ -1632,12 +1641,6 @@ describe('flag captures', () => {
 		node('ref_expr_mut', [slot('value', ['identifier'])], { variantOf: 'ref_expr' }),
 		node('def', [slot('async', [], { required: false, storage: 'boolean', terminals: ['async'] }), slot('name', ['identifier'])])
 	];
-	const vocabularySlot = (flag: boolean): VocabularySlot => ({ optional: true, flag });
-	const vocabulary = (own: Readonly<Record<string, Readonly<Record<string, boolean>>>>): Vocabulary => {
-		const kinds = new Map(Object.entries(own).map(([path, slots]) => [path, { name: path, own: new Map(Object.entries(slots).map(([n, flag]) => [n, vocabularySlot(flag)])), parent: undefined, refines: undefined }]));
-		const built: Vocabulary = { kinds, namespaces: new Set(), aliases: [], shortened: new Set(), flags: new Set(Object.values(own).flatMap((m) => Object.entries(m).flatMap(([n, flag]) => (flag ? [n] : [])))), synonyms: { levels: new Map(), flags: new Map() }, slots: (path) => kinds.get(path)?.own ?? new Map(), featuresOf: () => new Set(), composedAs: () => built };
-		return built;
-	};
 	const VOCABULARY = vocabulary({
 		'declaration.method': { generator: true, privateName: true },
 		'declaration.method.getter': {},
@@ -2200,6 +2203,30 @@ describe('a selector no form of its owner holds', () => {
 		await expect(grammar('(binary missing: (_) @value) @expression.binary').then(resolveRoutes)).rejects.toThrow(/binary's @value captures the field missing, which no form of binary holds/);
 	});
 
+	describe('a field its form spells as one fixed word', () => {
+		const spelling = async (bindings: string, declared: Readonly<Record<string, Readonly<Record<string, boolean>>>> = { 'expression.member': { object: false, property: false } }): Promise<GrammarInput> => {
+			const input = await grammar(bindings);
+			const model = new Map(input.model);
+			model.set('qualified_x', node('qualified_x', [slot('object', ['identifier'])], { spelledFields: { field: 'super_x' } }));
+			model.set('super_x', node('super_x', [], { modelType: 'keyword', unit: true, text: 'super' }));
+			return { ...input, model, vocabulary: vocabulary(declared) };
+		};
+
+		it('routes a capture on it as a member of that kind, spelled by the form', async () => {
+			const routes = resolveRoutes(await spelling('(qualified_x) @expression.member\n(qualified_x field: (super_x) @property)'));
+			expect(routes.slots.get('qualified_x')?.find((r) => r.name === 'property')).toEqual({ route: 'kind', name: 'property', kind: 'super_x', path: undefined, spelled: true, list: false });
+		});
+
+		it('routes nothing for it where the path the kind reads as does not declare the member', async () => {
+			const routes = resolveRoutes(await spelling('(qualified_x) @expression.member\n(qualified_x field: (super_x) @property)', { 'expression.member': { object: false } }));
+			expect(routes.slots.get('qualified_x')?.find((r) => r.name === 'property')).toBeUndefined();
+		});
+
+		it('refuses a capture naming a kind the form does not spell there', async () => {
+			await expect(spelling('(qualified_x) @expression.member\n(qualified_x field: (identifier) @property)').then(resolveRoutes)).rejects.toThrow(/qualified_x's @property captures the field field, which no form of qualified_x holds/);
+		});
+	});
+
 	it('stops codegen at a container selector', async () => {
 		await expect(grammar('((wrapper missing: (_) @element) (#set! reason "reads as its element"))').then(resolveRoutes)).rejects.toThrow(/wrapper's container selects the field missing, which no form of wrapper holds/);
 	});
@@ -2276,6 +2303,71 @@ describe("a kind a deep slot's path enters stays in the holder's other grammar s
 			{ owner: "pair", slot: "left" },
 			{ owner: "wrap", slot: "inner" }
 		]);
+	});
+});
+
+describe('a slot keeps an arm a capture on it names whole, while a deeper route enters that arm', () => {
+	const model = new Map(
+		[node('call', [slot('callee', ['identifier', 'member'])]), node('member', [slot('object', ['identifier']), slot('arguments', ['type_arguments'])]), node('identifier'), node('type_arguments')].map((n) => [n.kind, n])
+	);
+	const routesOf = async (bindings: string) =>
+		resolveRoutes({ grammar: 'g', bindings: await readBindings(bindings), model, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY }).slots.get('call') ?? [];
+	const claims = ['(call) @expression.call', '(call (identifier) @function)', '(call (member) @function)', '(call (member arguments: (_) @typeArguments))'];
+
+	it('reads the arm in the slot it is captured from and the deeper member through it', async () => {
+		const slots = await routesOf(claims.join('\n'));
+		expect(slots.find((m) => m.name === 'function')).toEqual({ route: 'slot', name: 'function', slot: slot('callee', ['identifier', 'member']), path: [{ owner: 'call', slot: 'callee' }] });
+		expect(slots.find((m) => m.name === 'typeArguments')?.path).toEqual([
+			{ owner: 'call', slot: 'callee' },
+			{ owner: 'member', slot: 'arguments' }
+		]);
+	});
+
+	it('takes the arm out of the slot when no capture on it names the arm', async () => {
+		const slots = await routesOf(claims.filter((claim) => !claim.includes('(member) @function')).join('\n'));
+		expect(slots.find((m) => m.name === 'function')).toEqual(expect.objectContaining({ slot: slot('callee', ['identifier']), except: ['member'] }));
+	});
+});
+
+describe('vocabularyDiagnostics', () => {
+	const model = new Map([node('call', [slot('function', ['identifier'])]), node('identifier')].map((n) => [n.kind, n]));
+	const declared = (path: string, ...slots: readonly string[]) =>
+		[path, { name: path, own: new Map(slots.map((name) => [name, { optional: false, flag: false }])), parent: undefined, refines: undefined }] as const;
+	const vocabulary: Vocabulary = {
+		...EMPTY_VOCABULARY,
+		kinds: new Map([declared('expression'), declared('expression.call', 'callee')]),
+		synonyms: { levels: new Map([['expression', new Map([['call', ['invocation']]])]]), flags: new Map() },
+		slots: (path) => vocabulary.kinds.get(path)?.own ?? new Map(),
+		composedAs: () => vocabulary
+	};
+	const diagnosticsOf = async (bindings: string) =>
+		vocabularyDiagnostics({
+			grammar: 'g',
+			bindings: resolveFlags(canonicalFacts(await readBindings(bindings), vocabulary, model), vocabulary, model),
+			model,
+			textTokens: new Set(),
+			layoutSlots: [],
+			vocabulary
+		}).map(({ code, severity, canProceed, message }) => ({ code, severity, canProceed, message }));
+
+	it('refuses a claim on a path the vocabulary does not declare', async () => {
+		expect(await diagnosticsOf('(call) @expression.nowhere')).toEqual([
+			{ code: 'vocabulary-disagreement', severity: 'error', canProceed: false, message: 'expression.nowhere: claimed, but no vocabulary interface has this kind' }
+		]);
+	});
+
+	it('takes a claim spelled by a synonym as the path it resolves to', async () => {
+		expect(await diagnosticsOf('(call function: (_) @callee) @expression.invocation')).toEqual([]);
+	});
+
+	it('only warns on a routed slot the path does not declare', async () => {
+		expect(await diagnosticsOf('(call function: (_) @target) @expression.call')).toEqual([
+			{ code: 'vocabulary-disagreement', severity: 'warning', canProceed: true, message: 'expression.call.target: routed, but its interface does not declare it' }
+		]);
+	});
+
+	it('raises nothing for a declared path and slot', async () => {
+		expect(await diagnosticsOf('(call function: (_) @callee) @expression.call')).toEqual([]);
 	});
 });
 

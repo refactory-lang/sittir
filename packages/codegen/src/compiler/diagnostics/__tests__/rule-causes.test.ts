@@ -344,8 +344,21 @@ describe('a rule reauthored because upstream reads valid syntax as another rule'
 		expect(check({ form, read: 'subscript' })).toEqual([]);
 	});
 
-	it('is a mismatch when the upstream rule already derives the form', () => {
-		const ds = check({ form: ['*', { symbol: 'identifier' }], read: 'subscript' });
+	it('is silent when the upstream rule derives the form and the witness names both readings, as a misread by precedence does', () => {
+		expect(check({ form: ['*', { symbol: 'identifier' }], read: 'subscript' })).toEqual([]);
+	});
+
+	it('leaves a rejected-syntax witness a mismatch when the upstream rule derives its form', () => {
+		const ds = diagnose({
+			ruleCauses: {
+				splat_type: {
+					kind: 'reauthored',
+					causes: [{ cause: 'rejects-valid-syntax', witnesses: [{ text: 'x: *y', kind: 'splat_type', form: ['*', { symbol: 'identifier' }] } as never] }]
+				}
+			},
+			enriched: enriched({ ruleNames }),
+			upstreamRules
+		});
 		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:splat_type']);
 		expect(ds[0]!.message).toContain("upstream 'splat_type' already derives the witness form");
 	});

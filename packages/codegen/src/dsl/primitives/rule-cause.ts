@@ -51,8 +51,12 @@ export interface DeclaredCause {
 }
 
 export type RuleCauseDeclaration =
-	| { readonly kind: 'reauthored'; readonly causes: readonly DeclaredCause[] }
+	| { readonly kind: 'reauthored'; readonly causes: readonly DeclaredCause[]; readonly fields?: Readonly<Record<string, string>> }
 	| { readonly kind: 'vocabulary'; readonly serves?: string };
+
+export interface ReauthoredOptions {
+	readonly fields: Readonly<Record<string, string>>;
+}
 
 export interface VocabularyOptions {
 	readonly serves: string;
@@ -69,16 +73,24 @@ function declaredCause([cause, witnesses]: CausePair): DeclaredCause {
 	return witnesses === undefined ? { cause } : { cause, witnesses };
 }
 
-export function reauthored<F extends (...args: never[]) => unknown, C extends WitnessedCause>(cause: C, witnesses: Witnesses<CauseWitness<C>>, body: F): F;
-export function reauthored<F extends (...args: never[]) => unknown>(cause: Exclude<RuleCause, WitnessedCause>, body: F): F;
-export function reauthored<F extends (...args: never[]) => unknown>(causes: readonly [CausePair, CausePair, ...CausePair[]], body: F): F;
+export function reauthored<F extends (...args: never[]) => unknown, C extends WitnessedCause>(
+	cause: C,
+	witnesses: Witnesses<CauseWitness<C>>,
+	body: F,
+	options?: ReauthoredOptions
+): F;
+export function reauthored<F extends (...args: never[]) => unknown>(cause: Exclude<RuleCause, WitnessedCause>, body: F, options?: ReauthoredOptions): F;
+export function reauthored<F extends (...args: never[]) => unknown>(causes: readonly [CausePair, CausePair, ...CausePair[]], body: F, options?: ReauthoredOptions): F;
 export function reauthored<F extends (...args: never[]) => unknown>(
 	first: RuleCause | readonly [CausePair, ...CausePair[]],
-	...rest: [F] | [Witnesses<OtherKindWitness>, F]
+	...rest: [F, ReauthoredOptions?] | [Witnesses<OtherKindWitness>, F, ReauthoredOptions?]
 ): F {
-	const pairs = (typeof first === 'string' ? [rest.length === 1 ? [first] : [first, rest[0]]] : first) as readonly [CausePair, ...CausePair[]];
-	const body = rest[rest.length - 1] as F;
-	return tag(body, { kind: 'reauthored', causes: pairs.flatMap((pair) => [declaredCause(pair)]) });
+	const at = typeof rest[0] === 'function' ? 0 : 1;
+	const body = rest[at] as F;
+	const options = rest[at + 1] as ReauthoredOptions | undefined;
+	const pairs = (typeof first === 'string' ? [at === 0 ? [first] : [first, rest[0]]] : first) as readonly [CausePair, ...CausePair[]];
+	const causes = pairs.flatMap((pair) => [declaredCause(pair)]);
+	return tag(body, options === undefined ? { kind: 'reauthored', causes } : { kind: 'reauthored', causes, fields: options.fields });
 }
 
 export function vocabulary<F extends (...args: never[]) => unknown>(body: F): F;

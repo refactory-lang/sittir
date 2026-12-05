@@ -969,18 +969,23 @@ impl HeapBytes for Route {
 
 impl Route {
     /// Whether a child routed here is a node its holder keeps as a fixed
-    /// token or a flag, which has no cell: a token the kind's own template
-    /// writes, or the keyword of a slot `flags` marks a flag, by its number.
+    /// token or a presence slot's keyword, which has no cell: a token the
+    /// kind's own template writes, or the keyword of a slot `presences`
+    /// marks a presence slot, by its number.
     #[must_use]
-    pub fn keeps_as_fixed_token_or_flag(self, flags: &[bool]) -> bool {
-        self == Self::Layout || self.is_flag(flags)
+    pub fn keeps_as_fixed_token_or_presence(self, presences: &[bool]) -> bool {
+        self == Self::Layout || self.is_presence(presences)
     }
 
-    /// Whether a child routed here is the keyword of a slot `flags` marks a
-    /// flag, by its number: kept in a bit of its holder's record.
+    /// Whether a child routed here is the keyword of a slot `presences`
+    /// marks a presence slot, by its number: a boolean slot, which its
+    /// holder's record keeps in a bit, or a count slot, which it keeps in a
+    /// word. Either way the keyword has no cell of its own, so it has no
+    /// site, no side is kept on it, and no query yields it. A bitflag slot
+    /// is not a presence slot.
     #[must_use]
-    pub fn is_flag(self, flags: &[bool]) -> bool {
-        matches!(self, Self::Slot { slot, scalar: _ } if flags.get(slot.index()).copied().unwrap_or(false))
+    pub fn is_presence(self, presences: &[bool]) -> bool {
+        matches!(self, Self::Slot { slot, scalar: _ } if presences.get(slot.index()).copied().unwrap_or(false))
     }
 }
 
@@ -1154,37 +1159,38 @@ pub enum Router {
 /// A node's children as its read routes them: each child (`survey`), the
 /// route it takes (`Route`), and, by each slot's number, its wire key,
 /// whether it is an elided list (`ReadSlot::ELIDED`) and whether it is a
-/// flag, which its record keeps in a bit and no cell.
+/// presence slot (`Route::is_presence`), whose keyword has no cell.
 #[derive(Debug, Clone)]
 pub struct Routed {
     pub children: Vec<Kid>,
     pub routes: Vec<Route>,
     pub keys: &'static [&'static str],
     pub elided: &'static [bool],
-    pub flags: &'static [bool],
+    pub presences: &'static [bool],
 }
 
 impl HeapBytes for Routed {
     fn heap_bytes(&self) -> usize {
-        let Self { children, routes, keys, elided: _, flags: _ } = self;
+        let Self { children, routes, keys, elided: _, presences: _ } = self;
         children.heap_bytes() + routes.heap_bytes() + keys.heap_bytes()
     }
 }
 
 impl Routed {
     /// Whether the child at `child` is a node the routed node keeps as a
-    /// fixed token or a flag (`Route::keeps_as_fixed_token_or_flag`); false
-    /// for a node that is no child of it.
+    /// fixed token or a presence slot's keyword
+    /// (`Route::keeps_as_fixed_token_or_presence`); false for a node that is
+    /// no child of it.
     #[must_use]
-    pub fn keeps_as_fixed_token_or_flag(&self, child: NodeIndex) -> bool {
-        self.route(child).is_some_and(|route| route.keeps_as_fixed_token_or_flag(self.flags))
+    pub fn keeps_as_fixed_token_or_presence(&self, child: NodeIndex) -> bool {
+        self.route(child).is_some_and(|route| route.keeps_as_fixed_token_or_presence(self.presences))
     }
 
-    /// Whether the child at `child` is the keyword of a flag
-    /// (`Route::is_flag`); false for a node that is no child of it.
+    /// Whether the child at `child` is the keyword of a presence slot
+    /// (`Route::is_presence`); false for a node that is no child of it.
     #[must_use]
-    pub fn is_flag(&self, child: NodeIndex) -> bool {
-        self.route(child).is_some_and(|route| route.is_flag(self.flags))
+    pub fn is_presence(&self, child: NodeIndex) -> bool {
+        self.route(child).is_some_and(|route| route.is_presence(self.presences))
     }
 
     fn route(&self, child: NodeIndex) -> Option<Route> {
@@ -1634,6 +1640,30 @@ impl ReadSlot for bool {
         Ok(())
     }
     fn finish(acc: bool, _: SlotSite) -> Result<Self, ReadError> {
+        Ok(acc)
+    }
+}
+
+/// A count slot: how many times its keyword occurs.
+impl ReadSlot for u32 {
+    type Acc = u32;
+    fn start() -> u32 {
+        0
+    }
+    fn admits(_: KindId, _: KindId) -> bool {
+        false
+    }
+    fn takes_tagged(_: KindId, _: KindId, _: bool) -> bool {
+        false
+    }
+    fn scalar(_: KindId, _: KindId) -> bool {
+        false
+    }
+    fn take(acc: &mut u32, _: &mut TreeCursor<'_>, _: &mut ReadCtx<'_>, _: Depth, at: SlotSite) -> Result<(), ReadError> {
+        *acc = acc.checked_add(1).ok_or(ReadError::Overfull { kind: at.kind, slot: at.slot, index: at.index })?;
+        Ok(())
+    }
+    fn finish(acc: u32, _: SlotSite) -> Result<Self, ReadError> {
         Ok(acc)
     }
 }

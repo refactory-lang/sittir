@@ -26,6 +26,7 @@ import { buildFactoryMap } from './factory-map.ts';
 import { printRecordLines } from './record-lines.ts';
 import { resolveFieldStorageInfo, compareOrdinal } from './shared.ts';
 import { anchoredLeafRegexLiteral } from '../compiler/model/leaf-pattern.ts';
+import { admitsOnlyWhitespace, lineEndingsOf } from '../compiler/model/line-endings.ts';
 import { collectKindEntries } from './kind-discriminant.ts';
 import { relaxationTable, type RelaxationTable } from './kind-id-rust.ts';
 import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
@@ -103,6 +104,7 @@ interface SerializedCompoundNode extends SerializedNodeBase {
 	fullForm?: FullForm;
 	interiorPart?: string;
 	delimiterOf?: string;
+	spelledFields?: Readonly<Record<string, string>>;
 	preference?: { readonly name: string; readonly slot: string; readonly open: string; readonly default: string };
 }
 
@@ -111,6 +113,7 @@ interface SerializedLeaf extends SerializedNodeBase {
 	pattern?: string;
 	leafPattern?: string;
 	text?: string;
+	admitsOnlyWhitespace?: true;
 }
 
 interface SerializedFixedText extends SerializedNodeBase {
@@ -284,7 +287,8 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 				modelType: 'pattern',
 				pattern: node.pattern,
 				leafPattern: anchoredLeafRegexLiteral(node.kind, node.textPattern),
-				text: node.fixedLiteralText
+				text: node.fixedLiteralText,
+				...(node.pattern !== undefined && admitsOnlyWhitespace(node.pattern, lineEndingsOf(nodeMap).whitespace) ? { admitsOnlyWhitespace: true as const } : {})
 			};
 		case 'keyword':
 		case 'punctuation':
@@ -349,6 +353,7 @@ function serializeCompoundNode(
 	};
 	if (node.fullForm !== undefined) out.fullForm = node.fullForm;
 	if (node.delimiterOf !== undefined) out.delimiterOf = node.delimiterOf;
+	if (Object.keys(node.spelledFields).length > 0) out.spelledFields = node.spelledFields;
 	const preference = delimiterPreferenceOf(node);
 	if (preference !== undefined) out.preference = { name: preference.facet.propertyName, slot: preference.facet.name, open: preference.open.name, default: preference.facet.optionDefaultArm! };
 	const parts = interiorOf(node)?.slots ?? [];

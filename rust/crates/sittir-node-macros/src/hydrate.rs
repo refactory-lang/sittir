@@ -117,17 +117,21 @@ fn routed(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result
         let label = LitStr::new(&field.ident.to_string(), field.ident.span());
         let site = site(&label);
         let word = slot.cell.word.ok_or_else(|| syn::Error::new_spanned(field.ident, format!("`{}` is a record slot without its record cell (`word = …`)", field.ident)))?;
-        if let Some(bit) = slot.cell.bit {
-            starts.push(quote!(let mut #acc = false;));
+        if slot.cell.is_presence() {
+            let (held, start, finish) = match slot.cell.bit {
+                Some(bit) => (quote!(bool), quote!(false), quote!(records.flag(__draft, #word, #bit, #acc)?;)),
+                None => (quote!(u32), quote!(0), quote!(records.count(__draft, #word, #acc)?;)),
+            };
+            starts.push(quote!(let mut #acc: #held = #start;));
             takes.push(quote! {
                 __rt::Route::Slot { slot: #id, .. } => {
-                    if let ::core::result::Result::Err(refusal) = <bool as __rt::ReadSlot>::take(&mut #acc, cursor, ctx, __rt::Depth::ONE, #site) {
+                    if let ::core::result::Result::Err(refusal) = <#held as __rt::ReadSlot>::take(&mut #acc, cursor, ctx, __rt::Depth::ONE, #site) {
                         break 'walk ::core::result::Result::Err(::sittir_core::arena::HydrateError::from(refusal));
                     }
                     false
                 }
             });
-            finishes.push(quote!(records.flag(__draft, #word, #bit, #acc)?;));
+            finishes.push(finish);
             continue;
         }
         let shape = crate::views::cell_shape(field, slot)?;
@@ -198,7 +202,7 @@ fn routed(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result
                     ::core::result::Result::Err(refusal) => break 'walk ::core::result::Result::Err(::sittir_core::arena::HydrateError::from(refusal)),
                 };
                 ctx.at = ::core::option::Option::Some(__child);
-                records.role(__route, __FLAGS);
+                records.role(__route, __PRESENCES);
                 let __entered = match __route {
                     #(#takes)*
                     #(#separators)*

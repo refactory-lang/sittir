@@ -38,10 +38,12 @@ import {
 	storageKindOfRef,
 	storageKindOfValue,
 	isSurfaceHiddenIn,
-	isLeftImmediateKind,
 	isKindIdStored,
 	isDelimiterToken,
-	fixedTextOfKind
+	fixedTextOfKind,
+	tightSlotArmsOf,
+	type SlotArmsCtx,
+	type TightSlotArms
 } from '../compiler/model/node-map.ts';
 import { assertNever } from '../polymorph-variant.ts';
 import { computeBundleHash, type BundleFile } from './bundle-hash.ts';
@@ -89,7 +91,10 @@ import {
 	fieldTypeComponents,
 	kindEnumAltIdPairs,
 	compareOrdinal,
-	isTextLeaf
+	isTextLeaf,
+	listDelimitersOf,
+	countLeastOf,
+	type ListDelimiters
 } from './shared.ts';
 import type { EmittedTemplates } from './templates.ts';
 import {
@@ -110,7 +115,7 @@ import {
 	hasCatalogEntry,
 	type KindEnumEntry
 } from './kind-discriminant.ts';
-import { pascalCase } from '../compiler/model/casing.ts';
+import { distinctNamer, pascalCase } from '../compiler/model/casing.ts';
 import {
 	carriesPerNodeValue,
 	seatTableName,
@@ -142,7 +147,6 @@ import {
 	mentions,
 	printRustBody,
 	references,
-	rustStringLiteral,
 	isWhitespaceOnly,
 	joinArmConst,
 	templateOf,
@@ -155,6 +159,7 @@ import {
 	type Flanks,
 	type ViewKind
 } from './render-body.ts';
+import { rustStringLiteral } from '../util/string-literal.ts';
 import { findEntryForLiteralText, generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { joinArmOf, type JoinFacts } from '../compiler/model/join-seams/index.ts';
 import type { CodegenEmitter } from './emitter.ts';
@@ -323,9 +328,6 @@ interface EmittedField {
 	isUnnamed: boolean;
 	hasLeadingDelimiter: boolean;
 	hasTrailingDelimiter: boolean;
-	trailingDelimiter: 'mandatory' | 'optional' | 'none';
-	leadingDelimiter: 'mandatory' | 'optional' | 'none';
-	separator?: string;
 	backingNodeField?: string;
 	backingInnerRequired?: boolean;
 	backingDirectField?: string;
@@ -421,25 +423,14 @@ function renderSlotModelOf(node: AssembledNode | undefined): RenderSlotModel {
 function emitStruct(kind: string, node: AssembledNode | undefined, body: Body, nodeMap?: NodeMap): EmittedStruct {
 	const surface = mergeTemplateSurfaceFromBody(body, buildSlotModelSurface(node));
 	const slotModel = renderSlotModelOf(node);
-	const {
-		multipleByName,
-		requiredByName,
-		storageByName,
-		separatorByName,
-		trailingModeByName,
-		leadingModeByName,
-		unnamedNames
-	} = collectSlotEmissionMetadata(node, slotModel);
+	const { multipleByName, requiredByName, storageByName, unnamedNames } = collectSlotEmissionMetadata(node, slotModel);
 	const fields: EmittedField[] = surface.slots.map((slot) => ({
 		...slot,
 		multiple: multipleByName.get(slot.name) ?? false,
 		required: requiredByName.has(slot.name) ? (requiredByName.get(slot.name) as boolean) : slot.required,
-		trailingDelimiter: trailingModeByName.get(slot.name) ?? slot.trailingDelimiter,
-		leadingDelimiter: leadingModeByName.get(slot.name) ?? slot.leadingDelimiter,
 		hasNodeField: requiredByName.has(slot.name) || multipleByName.has(slot.name),
 		storageName: storageByName.get(slot.name) ?? slot.name,
-		isUnnamed: unnamedNames.has(slot.name),
-		separator: separatorByName.get(slot.name)
+		isUnnamed: unnamedNames.has(slot.name)
 	}));
 	fields.sort((a, b) => compareOrdinal(a.name, b.name));
 	if (nodeMap !== undefined) {
@@ -541,32 +532,6 @@ function buildSlotModelSurface(node: AssembledNode | undefined): RenderTemplateS
 	};
 }
 
-interface MetaData {
-	separators: Map<string, string>;
-}
-
-function collectMetaData(nodeMap: NodeMap): MetaData {
-	const separators = new Map<string, string>();
-	for (const [kind, node] of nodeMap.nodes) {
-		if (!node.userFacing) continue;
-		if (node instanceof AbstractAssembledCompound || node instanceof AssembledList) {
-			let sep: string | undefined;
-			const allSlots = node.slots;
-			outer: for (const slot of allSlots) {
-				for (const v of slot.values) {
-					if ((v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray') && v.separator) {
-						sep = v.separator;
-						break outer;
-					}
-				}
-			}
-			if (sep === undefined && node instanceof AssembledList) sep = node.separator;
-			if (sep !== undefined) separators.set(kind, sep);
-		}
-	}
-	return { separators };
-}
-
 function fixedTextSeam(text: string): string | undefined {
 	if (isDepthText(text)) return text === INDENT_TEXT ? breakingKindsOfText(DEPTH_BREAK) : NEWLINE_KINDS;
 	return isWhitespaceOnly(text) ? layoutKindsOfText(text) : undefined;
@@ -599,7 +564,6 @@ function renderTypedDispatch(
 	structs: EmittedStruct[],
 	payloadNodes: readonly AssembledNode[],
 	fixed: FixedLiterals,
-	meta: MetaData,
 	nodeMap: NodeMap,
 	usedSupertypeNames: ReadonlySet<string>,
 	kindIdByKind: ReadonlyMap<string, number>,
@@ -612,7 +576,7 @@ function renderTypedDispatch(
 	const lines: string[] = [];
 
 	for (const node of payloadNodes) {
-		if (layoutNodeOf(node) === node) lines.push(...renderTypedKindFn(node, structsByKind, meta, nodeMap, kindIdByKind, plan, armSeams, joins));
+		if (layoutNodeOf(node) === node) lines.push(...renderTypedKindFn(node, structsByKind, nodeMap, kindIdByKind, plan, armSeams, joins));
 	}
 	for (const literal of fixed.values()) lines.push(...renderFixedLiteralFn(literal));
 
@@ -692,7 +656,6 @@ function rustTypedPrepareFnName(typeName: string): string {
 function renderTypedKindFn(
 	node: AssembledNode,
 	structsByKind: Map<string, EmittedStruct>,
-	meta: MetaData,
 	nodeMap: NodeMap,
 	kindIdByKind: ReadonlyMap<string, number>,
 	plan: RenderPlan,
@@ -708,7 +671,7 @@ function renderTypedKindFn(
 			if (struct === undefined) {
 				return renderTypedBranchFallbackFn(node);
 			}
-			return renderTypedBranchFn(node, struct, meta, nodeMap, kindIdByKind, plan, armSeams, joins);
+			return renderTypedBranchFn(node, struct, nodeMap, kindIdByKind, plan, armSeams, joins);
 		}
 		case 'polymorph':
 		case 'alias': {
@@ -717,7 +680,7 @@ function renderTypedKindFn(
 			if (struct === undefined) {
 				return renderTypedBranchFallbackFn(node);
 			}
-			return renderTypedBranchFn(node, struct, meta, nodeMap, kindIdByKind, plan, armSeams, joins);
+			return renderTypedBranchFn(node, struct, nodeMap, kindIdByKind, plan, armSeams, joins);
 		}
 		case 'pattern':
 		case 'keyword':
@@ -785,7 +748,6 @@ function renderTypedLeafFn(node: AssembledNode, nodeMap: NodeMap, kindId: number
 function renderTypedBranchFn(
 	node: AssembledNode,
 	struct: EmittedStruct,
-	meta: MetaData,
 	nodeMap: NodeMap,
 	kindIdByKind: ReadonlyMap<string, number>,
 	plan: RenderPlan,
@@ -796,7 +758,6 @@ function renderTypedBranchFn(
 		`fn ${rustTypedRenderFnName(node.typeName)}<N: ${rustNodeFieldsTraitName(node)} + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {`,
 		...buildTypedTemplateBody(
 			struct,
-			meta.separators.get(node.kind) ?? '',
 			nodeMap,
 			renderSlotModelOf(node),
 			node,
@@ -819,15 +780,19 @@ function separatorTextFn(
 	for (const { name, text } of candidates) {
 		const id = kindIdByKind.get(name);
 		if (id === undefined) continue;
-		arms.push(`KindId(${id}) => ${JSON.stringify(text)}`);
+		arms.push(`KindId(${id}) => ${rustStringLiteral(text)}`);
 	}
 	if (arms.length === 0) return undefined;
 	return `|kind| match kind { ${[...arms, `_ => ${fallbackSeparator}`].join(', ')} }`;
 }
 
+function delimiterExpr(mode: ListDelimiters['leadingDelimiter'], side: 'LEADING' | 'TRAILING'): string {
+	if (mode === 'optional') return `node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::${side}))`;
+	return mode === 'mandatory' ? 'true' : 'false';
+}
+
 function buildTypedTemplateBody(
 	struct: EmittedStruct,
-	separator: string,
 	nodeMap: NodeMap,
 	slotModel: RenderSlotModel,
 	node: AssembledNode,
@@ -837,13 +802,14 @@ function buildTypedTemplateBody(
 	joins: JoinFacts
 ): string[] {
 	const lines: string[] = [];
-	const sepLiteral = JSON.stringify(separator);
 
 	const shapeByName = new Map<string, NodeSlotShape>();
 	const slotByName = new Map<string, AssembledNonterminal>();
+	const slotByStorage = new Map<string, AssembledNonterminal>();
 	for (const f of [...slotModel.named, ...slotModel.unnamed]) {
 		shapeByName.set(f.name, nodeSlotShapeOf(f, nodeMap));
 		slotByName.set(f.name, f);
+		slotByStorage.set(f.storageName, f);
 	}
 
 	const bound = new Set<string>();
@@ -860,6 +826,10 @@ function buildTypedTemplateBody(
 		const template = rustStringLiteral(templateOf(flanks));
 		const shape = shapeByName.get(f.name);
 		if (shape?.tag === 'presence') {
+			if (shape.count === true) {
+				bind(ident, `node.${rIdent}()`);
+				continue;
+			}
 			if (shape.kind !== undefined) {
 				const variant = `${rustNodeStructName(shape.kind)}::${rustNodeVariantName(shape.kind)}`;
 				const unit = seatedKindsOf(plan).has(shape.kind.display.name) ? `${variant}(::sittir_core::options::Edges::default())` : variant;
@@ -877,31 +847,22 @@ function buildTypedTemplateBody(
 		}
 		if (f.view === 'list' || f.multiple) {
 			const items = f.hasNodeField ? `node.${rIdent}()` : 'NO_ITEMS';
-			const fieldSepLiteral = f.separator !== undefined ? JSON.stringify(f.separator) : sepLiteral;
+			const delimiters = listDelimitersOf(slotByStorage.get(f.storageName), node);
+			const fieldSepLiteral = rustStringLiteral(delimiters.separator);
 			const separatedList = node instanceof AssembledList ? node : undefined;
-			const leadingExpr =
-				separatedList?.leadingDelimiter === 'optional'
-					? 'node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::LEADING))'
-					: separatedList?.leadingDelimiter === 'mandatory'
-						? 'true'
-						: 'false';
-			const trailingOption =
-				separatedList?.trailingDelimiter === 'optional'
-					? 'node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::TRAILING))'
-					: separatedList?.trailingDelimiter === 'mandatory'
-						? 'true'
-						: 'false';
+			const leadingExpr = delimiterExpr(delimiters.leadingDelimiter, 'LEADING');
+			const trailingOption = delimiterExpr(delimiters.trailingDelimiter, 'TRAILING');
 			const trailingExpr = separatedList?.singleElementNeedsTrailing
 				? `::sittir_core::view::SlotItems::count(&${f.hasNodeField ? `node.${rIdent}()` : 'NO_ITEMS'}) == 1 || ${trailingOption}`
 				: trailingOption;
 			const separatorSite = separatedList === undefined ? undefined : separatorSiteOf(plan, separatedList);
 			const fallback =
-				separatorSite?.defaultText === undefined ? fieldSepLiteral : JSON.stringify(separatorSite.defaultText);
+				separatorSite?.defaultText === undefined ? fieldSepLiteral : rustStringLiteral(separatorSite.defaultText);
 			const separatorText =
 				separatedList?.separatorRule !== undefined
 					? separatorTextFn(separatorCandidateTexts(separatedList, nodeMap), fallback, kindIdByKind)
 					: undefined;
-			const wireKey = JSON.stringify(slotWireKey(f.storageName));
+			const wireKey = rustStringLiteral(slotWireKey(f.storageName));
 			const spacing = spacingFieldExprs(plan, node, f.name);
 			const spaced = (site: string | undefined): string =>
 				site === undefined ? 'KindId::BLANK' : `${site}.unwrap_or(KindId::BLANK)`;
@@ -979,7 +940,7 @@ function buildTypedTemplateBody(
 				const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
 				return f === undefined ? undefined : holderArmSeams(armSeams, node, f.name, shapeByName.get(f.name));
 			},
-			innerGap: (name) => node instanceof AbstractAssembledCompound && node.innerSite?.key === name
+			innerGap: (name) => node instanceof AbstractAssembledCompound && node.innerSite(joins)?.key === name
 		})
 	);
 	return lines;
@@ -1102,7 +1063,8 @@ function planRenderOptionsFor(
 		whitespaceTextOf(inputs.renderAs, nodeMap),
 		declaredIndent,
 		lang,
-		seatWrappersOf(nodeMap, generatedIdTables)
+		seatWrappersOf(nodeMap, generatedIdTables),
+		inputs.renderRules.tightSides
 	);
 	const addresses = inputs.addresses ?? addressTablesFor(nodeMap, kindEntries, sites, inputs.options);
 	return { plan, addresses, kindEntries };
@@ -1126,10 +1088,9 @@ export function emitRenderModule(
 		}
 		structs.push(emitStruct(kind, node, body, nodeMap));
 	}
-	const meta = collectMetaData(nodeMap);
 	const joins = inputs.joins;
-	const unboxed = renderNodeSupport(lang, nodeMap, structs, meta, generatedIdTables, plan, [], inputs.envelopePins, joins);
-	const support = renderNodeSupport(lang, nodeMap, structs, meta, generatedIdTables, plan, boxedPayloadsOf(unboxed.text, unboxed.choicePayloads), inputs.envelopePins, joins);
+	const unboxed = renderNodeSupport(lang, nodeMap, structs, generatedIdTables, plan, [], inputs.envelopePins, joins);
+	const support = renderNodeSupport(lang, nodeMap, structs, generatedIdTables, plan, boxedPayloadsOf(unboxed.text, unboxed.choicePayloads), inputs.envelopePins, joins);
 
 	const nodeRs =
 		[
@@ -1206,7 +1167,6 @@ function boundaryTableFor(
 	structs: readonly EmittedStruct[],
 	nodeMap: NodeMap,
 	plan: RenderPlan,
-	meta: MetaData,
 	generatedIdTables: GeneratedIdTables,
 	read: ReadPrint
 ): BoundaryTable {
@@ -1225,7 +1185,7 @@ function boundaryTableFor(
 	const templates = new Map<string, BoundaryTemplate>();
 	for (const struct of structs) {
 		const node = nodeMap.nodes.get(struct.kind);
-		if (node !== undefined && readsItsSlots(node)) templates.set(struct.kind, boundaryTemplateOf(struct, node, facts, meta.separators.get(node.kind) ?? ''));
+		if (node !== undefined && readsItsSlots(node)) templates.set(struct.kind, boundaryTemplateOf(struct, node, facts));
 	}
 	const members = new Map<string, BoundaryMember[]>();
 	for (const node of nodeMap.nodes.values()) {
@@ -1260,10 +1220,11 @@ function boundaryTableFor(
 	});
 }
 
-function boundaryTemplateOf(struct: EmittedStruct, node: AssembledNode, facts: BoundaryFacts, separator: string): BoundaryTemplate {
+function boundaryTemplateOf(struct: EmittedStruct, node: AssembledNode, facts: BoundaryFacts): BoundaryTemplate {
 	const edge = kindEdgeWriterOf(facts.plan, node);
 	const slotModel = renderSlotModelOf(node);
 	const slots = new Map([...slotModel.named, ...slotModel.unnamed].map((slot) => [slot.name, slot]));
+	const slotByStorage = new Map([...slotModel.named, ...slotModel.unnamed].map((slot) => [slot.storageName, slot]));
 	return {
 		body: struct.body,
 		ownEdge: (seam) => edge(seam) !== undefined,
@@ -1272,7 +1233,7 @@ function boundaryTemplateOf(struct: EmittedStruct, node: AssembledNode, facts: B
 		slot: (name) => {
 			const field = struct.fields.find((f) => rustFieldIdent(f.name) === rustFieldIdent(name));
 			if (field === undefined) throw new Error(`render body for '${struct.kind}' names '${name}', which its node has no slot for`);
-			return boundarySlotOf(struct, field, slots.get(field.name), node, facts, separator);
+			return boundarySlotOf(struct, field, slots.get(field.name), slotByStorage.get(field.storageName), node, facts);
 		}
 	};
 }
@@ -1281,9 +1242,9 @@ function boundarySlotOf(
 	struct: EmittedStruct,
 	f: EmittedField,
 	slot: AssembledNonterminal | undefined,
+	listSlot: AssembledNonterminal | undefined,
 	node: AssembledNode,
-	facts: BoundaryFacts,
-	separator: string
+	facts: BoundaryFacts
 ): BoundarySlot {
 	const flanks = struct.flanks.get(f.name);
 	const prefix = flanks?.prefix ?? '';
@@ -1303,11 +1264,12 @@ function boundarySlotOf(
 	if (f.view === 'list' || f.multiple) {
 		if (!f.hasNodeField) return { presence: 'never', prefix, suffix, elements, fields };
 		const list = node instanceof AssembledList ? node : undefined;
+		const delimiters = listDelimitersOf(listSlot, node);
 		const sites = listSitesOf(facts.plan, node, f.name);
-		const fallback = (list === undefined ? undefined : separatorSiteOf(facts.plan, list)?.defaultText) ?? f.separator ?? separator;
+		const fallback = (list === undefined ? undefined : separatorSiteOf(facts.plan, list)?.defaultText) ?? delimiters.separator;
 		const candidates = list?.separatorRule === undefined ? [] : separatorCandidateTexts(list, facts.nodeMap);
 		const separators = [...candidates.map(({ name, text }) => ({ text, id: facts.idByKind.get(name) })), { text: fallback, id: facts.tokenIdOf(fallback) }];
-		const trailing = delimitingOf(list?.trailingDelimiter);
+		const trailing = delimitingOf(delimiters.trailingDelimiter);
 		return {
 			presence: slot !== undefined && isNodeRequired(slot) ? 'required' : 'optional',
 			prefix,
@@ -1317,7 +1279,7 @@ function boundarySlotOf(
 			list: {
 				...(sites.head === undefined ? {} : { head: facts.siteId(sites.head) }),
 				...(sites.tail === undefined ? {} : { tail: facts.siteId(sites.tail) }),
-				leading: delimitingOf(list?.leadingDelimiter),
+				leading: delimitingOf(delimiters.leadingDelimiter),
 				trailing: list?.singleElementNeedsTrailing === true && trailing === 'none' ? 'optional' : trailing,
 				separators
 			}
@@ -1357,7 +1319,9 @@ function recordsTs(lang: GrammarName, records: ReadonlyMap<string, RecordLayout>
 	const entries = [...records].map(([name, layout]) => {
 		const places = layout.places.map((place) => {
 			const at =
-				'bit' in place
+				'count' in place
+					? `word: ${place.word}, count: true`
+					: 'bit' in place
 					? `word: ${place.word}, bit: ${place.bit}`
 					: `word: ${place.word}, width: ${place.width}${place.run === undefined ? '' : `, run: ${place.run}`}, forms: ${place.forms}, built: ${place.built}`;
 			return ` ${place.field}: { ${at} },`;
@@ -1474,7 +1438,6 @@ function renderNodeSupport(
 	lang: GrammarName,
 	nodeMap: NodeMap,
 	structs: EmittedStruct[],
-	meta: MetaData,
 	generatedIdTables: GeneratedIdTables,
 	plan: RenderPlan,
 	boxedPayloads: readonly string[],
@@ -1526,7 +1489,7 @@ function renderNodeSupport(
 
 	const perSlotEnums = collectPerSlotChildEnums(owned, nodeMap);
 	const choices = shareIdenticalChoices(perSlotEnums, (entry) =>
-		emitPerSlotChildEnum(entry, kidByKind, nodeMap, fixed, kindEntries, plan, read)
+		emitPerSlotChildEnum(entry, kidByKind, nodeMap, fixed, kindEntries, plan, read, { nodes: nodeMap.nodes, rules: nodeMap.normalizedRules ?? {}, tight: joins.tight, slotByRuleId: nodeMap.slotByRuleId })
 	);
 	for (const name of choices.folded) read.nodes.delete(name);
 	const perSlotEnumLines: string[] = choices.emitted.flatMap(({ lines }) => lines);
@@ -1570,7 +1533,6 @@ function renderNodeSupport(
 				structs,
 				payloadNodes,
 				fixed,
-				meta,
 				nodeMap,
 				usedSupertypeNames,
 				kidByKind,
@@ -1588,7 +1550,7 @@ function renderNodeSupport(
 		text: [rendered, '', grammarNodesStatement(read.nodes)].join('\n'),
 		records: read.records,
 		choicePayloads: read.choicePayloads,
-		boundaries: boundaryTableFor(structs, nodeMap, plan, meta, generatedIdTables, read),
+		boundaries: boundaryTableFor(structs, nodeMap, plan, generatedIdTables, read),
 		tokenSeams: tokenSeamsOf(fixed)
 	};
 }
@@ -2075,9 +2037,6 @@ interface SlotEmissionMetadata {
 	readonly multipleByName: Map<string, boolean>;
 	readonly requiredByName: Map<string, boolean>;
 	readonly storageByName: Map<string, string>;
-	readonly separatorByName: Map<string, string>;
-	readonly trailingModeByName: Map<string, 'mandatory' | 'optional' | 'none'>;
-	readonly leadingModeByName: Map<string, 'mandatory' | 'optional' | 'none'>;
 	readonly unnamedNames: Set<string>;
 }
 
@@ -2088,9 +2047,6 @@ function collectSlotEmissionMetadata(
 	const multipleByName = new Map<string, boolean>();
 	const requiredByName = new Map<string, boolean>();
 	const storageByName = new Map<string, string>();
-	const separatorByName = new Map<string, string>();
-	const trailingModeByName = new Map<string, 'mandatory' | 'optional' | 'none'>();
-	const leadingModeByName = new Map<string, 'mandatory' | 'optional' | 'none'>();
 	const unnamedNames = new Set<string>();
 	if (node) {
 		for (const f of [...slotModel.named, ...slotModel.unnamed]) {
@@ -2099,14 +2055,6 @@ function collectSlotEmissionMetadata(
 			multipleByName.set(f.name, mul);
 			requiredByName.set(f.name, req);
 			storageByName.set(f.name, f.storageName);
-			if (f.trailingDelimiter !== 'none') trailingModeByName.set(f.name, f.trailingDelimiter);
-			if (f.leadingDelimiter !== 'none') leadingModeByName.set(f.name, f.leadingDelimiter);
-			for (const v of f.values) {
-				if (v.separator) {
-					separatorByName.set(f.name, v.separator);
-					break;
-				}
-			}
 			if (f.isUnnamed && mul) {
 				for (const k of kindsOf(f)) {
 					const alias = k.replace(/^_+/, '');
@@ -2135,9 +2083,6 @@ function collectSlotEmissionMetadata(
 		multipleByName,
 		requiredByName,
 		storageByName,
-		separatorByName,
-		trailingModeByName,
-		leadingModeByName,
 		unnamedNames
 	};
 }
@@ -2354,13 +2299,14 @@ function choiceUnitsOf(
 	validKinds: readonly { readonly node: AssembledNode }[],
 	fixed: FixedLiterals,
 	plan: RenderPlan,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	tight: TightSlotArms
 ): ReadonlyMap<string, ChoiceUnit> {
 	const units = new Map<string, ChoiceUnit>();
 	for (const { node } of validKinds) {
 		if (!isFixedTextLeaf(node)) continue;
 		const unit = fixedLiteralOf(fixed, node.kind);
-		units.set(unit.variant, { fixed: unit, siteImmediate: false, seams: undefined });
+		units.set(unit.variant, { fixed: unit, siteImmediate: !unit.immediate && tight.kind(node.kind), seams: undefined });
 	}
 	for (const literal of entry.literals) {
 		const unit = fixedLiteralOf(fixed, literal.kind, literal.text);
@@ -2381,7 +2327,7 @@ function choiceUnitsOf(
 		}
 		units.set(unit.variant, {
 			fixed: unit,
-			siteImmediate: (prior?.siteImmediate ?? false) || (literal.immediate === true && !unit.immediate),
+			siteImmediate: (prior?.siteImmediate ?? false) || (!unit.immediate && (literal.immediate === true || tight.literal(literal))),
 			seams: prior?.seams ?? seams
 		});
 	}
@@ -2458,19 +2404,23 @@ function emitPerSlotChildEnum(
 	fixed: FixedLiterals,
 	kindEntries: readonly KindEnumEntry[],
 	plan: RenderPlan,
-	read: ReadPrint
+	read: ReadPrint,
+	arms: SlotArmsCtx
 ): string[] {
 	const enumName = perSlotEnumName(entry.typeName, entry.fieldName);
 	const lines: string[] = [];
 	const ownerKind = entry.ownerKind;
 
+	const modelSlot = nodeMap.nodes.get(ownerKind)?.slots.find((candidate) => candidate.name === entry.fieldName);
+	const tight = tightSlotArmsOf({ owner: ownerKind, slot: modelSlot }, arms);
+	const startsTight = (kind: string, node: AssembledNode): boolean => !(node instanceof AssembledLeaf && node.immediate) && tight.kind(kind);
 	const validKinds = expandConcreteNodeKinds(entry.kinds, nodeMap);
 	const nodeKinds = validKinds.filter(({ node }) => !isFixedTextLeaf(node));
-	const units = choiceUnitsOf(entry, validKinds, fixed, plan, kindEntries);
+	const units = choiceUnitsOf(entry, validKinds, fixed, plan, kindEntries, tight);
 	const admitsVerbatim = validKinds.some(({ node }) => node.modelType === 'pattern');
+	const verbatimTight = admitsVerbatim && (entry.verbatimImmediate || tight.verbatim());
 
 	const isBoxed = (variantNode: AssembledNode): boolean => boxedInEnum(variantNode, read.boxedPayloads);
-	const modelSlot = nodeMap.nodes.get(ownerKind)?.slots.find((candidate) => candidate.name === entry.fieldName);
 	const blank = modelSlot !== undefined && hasBlankArm(modelSlot);
 
 	const acceptedIdsOf = (kind: string, node: AssembledNode): readonly number[] => {
@@ -2521,7 +2471,7 @@ function emitPerSlotChildEnum(
 		return [{ kinds: rustKindIds(ids), before: unit.seams?.before, immediate: unit.siteImmediate, after: unit.seams?.after }];
 	});
 	const nodeArmSeams = nodeKinds.flatMap(({ kind, node }): ArmSeams[] =>
-		node instanceof AssembledLeaf || !isLeftImmediateKind(kind, nodeMap)
+		!startsTight(kind, node)
 			? []
 			: [{ kinds: rustKindIds([...(claimedBy.get(rustTypeIdent(node.typeName)) ?? []), ...acceptedIdsOf(kind, node)]), immediate: true }]
 	);
@@ -2583,12 +2533,12 @@ function emitPerSlotChildEnum(
 			const variant = rustTypeIdent(node.typeName);
 			const call = `${payloadExpr(subject, isBoxed(node))}.render(w)`;
 			const arm =
-				!holderSeams && !(node instanceof AssembledLeaf) && isLeftImmediateKind(kind, nodeMap) ? `{ w.seam(${TIGHT_KINDS}); ${call} }` : call;
+				!holderSeams && startsTight(kind, node) ? `{ w.seam(${TIGHT_KINDS}); ${call} }` : call;
 			out.push(`            ${subject.path}::${variant}(inner) => ${arm},`);
 		}
 		for (const unit of units.values()) out.push(...choiceUnitArm(subject.path, unit, !holderSeams));
 		if (blank) out.push(`            ${subject.path}::${BLANK_VARIANT} => Ok(()),`);
-		if (admitsVerbatim) out.push(`            ${verbatimRenderArm(subject.path, entry.verbatimImmediate)}`);
+		if (admitsVerbatim) out.push(`            ${verbatimRenderArm(subject.path, verbatimTight)}`);
 		out.push(`        }`, `    }`, `}`);
 		return out;
 	};
@@ -3083,10 +3033,10 @@ function separatorSiteOf(plan: RenderPlan, node: AssembledNode): SpacingSite | u
 	return plan.spacingSites.find((site) => site.source === node.kind && site.role === 'separator');
 }
 
-function slotGapFills(node: AssembledNode): string[] {
+function slotGapFills(node: AssembledNode, fillFields: readonly string[]): string[] {
 	const slotModel = renderSlotModelOf(node);
-	return [...slotModel.named, ...slotModel.unnamed].filter(isMultiple).map((field) => {
-		const slot = `${PREPARE_MOD}::LayoutTarget::slot(&parts.layout, overlay, ${JSON.stringify(slotWireKey(field.storageName))})`;
+	return [...slotModel.named, ...slotModel.unnamed].filter((field) => isMultiple(field) && fillFields.includes(rustFieldIdent(field.storageName))).map((field) => {
+		const slot = `${PREPARE_MOD}::LayoutTarget::slot(&parts.layout, overlay, ${rustStringLiteral(slotWireKey(field.storageName))})`;
 		return `    { let slot = ${slot}; ${PREPARE_MOD}::SlotTarget::fill_gaps(&mut parts.${rustFieldIdent(field.storageName)}, overlay, slot.as_deref()); }`;
 	});
 }
@@ -3418,8 +3368,7 @@ function rootEdgeStamp(plan: RenderPlan, node: AssembledNode, fillFields: readon
 	}
 	const allowedOf = (side: 'before' | 'after'): string => {
 		const site = sites.get(side);
-		if (site === undefined) throw new Error(`render: the grammar root '${node.kind}' has no ${side} edge site`);
-		return `options::allowed(options::${site.constName})`;
+		return site === undefined ? '&[]' : `options::allowed(options::${site.constName})`;
 	};
 	const items = (end: 'first' | 'last'): string =>
 		`[${(end === 'first' ? fillFields : [...fillFields].reverse()).map((f) => `::sittir_core::prepare::EdgeItems::${end}_item(&parts.${f}, overlay)`).join(', ')}].into_iter().flatten().next()`;
@@ -3464,7 +3413,7 @@ function prepareStructImpl(
 		body.push(...rootEdgeStamp(plan, node, fillFields));
 		const delim = node instanceof AssembledList ? delimiterSiteOf(plan, node) : undefined;
 		if (kindEdgeSidesOf(plan, node).size > 0) body.push(prepareEdgesLine(plan, node, templateBody));
-		body.push(...slotGapFills(node));
+		body.push(...slotGapFills(node, fillFields));
 		for (const site of synthesizedSpacingSites(plan, node)) {
 			if (!carriesPerNodeValue(site)) continue;
 			body.push(`    ${PREPARE_MOD}::Setting::fill(&mut parts.${rustFieldIdent(site.fieldIdent)}, overlay, ctx.options.site_arm(options::${site.constName}).arm);`);
@@ -3487,7 +3436,7 @@ function prepareStructImpl(
 		}
 		const sep = node instanceof AssembledList ? separatorSiteOf(plan, node) : undefined;
 		if (sep !== undefined && node instanceof AssembledList) {
-			const key = JSON.stringify(listItemWireKey(node));
+			const key = rustStringLiteral(listItemWireKey(node));
 			body.push(
 				`    if let Some(kind) = ${PREPARE_MOD}::LayoutTarget::slot(&parts.layout, overlay, ${key}).and_then(|slot| slot.separator).and_then(${structName}::separator_kind_of) {`,
 				`        ${PREPARE_MOD}::Setting::fill(&mut parts.separator_kind, overlay, kind);`,
@@ -3728,10 +3677,12 @@ function bodyFactsArg(
 	};
 	const tokens = layoutTokens(node, ctx, printedSlots.map(({ slot }) => slot));
 	const optional = (name: string): boolean => slotOf(name)?.optional === true;
+	const kindsOf = (part: EdgePartSpec): string =>
+		'kinds' in part && part.kinds !== undefined ? `, ${rustKindIdSlice(part.kinds, ctx.nodeMap, buildKindIdByKind(ctx.kindEntries), node.kind)}` : '';
 	const printed = (part: EdgePartSpec): string => {
-		if ('cell' in part) return `slot(${fieldOf(part.cell)})`;
+		if ('cell' in part) return `slot(${fieldOf(part.cell)}${kindsOf(part)})`;
 		const token = ctx.names.kind(edgeTokenId(node, part.token, tokens));
-		return 'guarded' in part ? `guarded(${fieldOf(part.guarded)}, ${token})` : `token(${token})`;
+		return 'guarded' in part ? `guarded(${fieldOf(part.guarded)}, ${token}${kindsOf(part)})` : `token(${token})`;
 	};
 	const side = (edge: 'before' | 'after'): string => `[${bodyEdgeParts(body, edge, optional).map(printed).join(', ')}]`;
 	const written = bodySlotOrder(body).flatMap((name) => slotOf(name)?.field ?? []);
@@ -3825,10 +3776,6 @@ function renderNodeDataStruct(
 	return lines;
 }
 
-function rustStr(text: string): string {
-	return JSON.stringify(text);
-}
-
 function rustChar(text: string | undefined): string {
 	if (text === undefined) return 'None';
 	if ([...text].length !== 1) throw new Error(`render-module: '${text}' is not one character`);
@@ -3843,15 +3790,15 @@ function delimiterFill(node: AssembledNode, kindEntries: readonly KindEnumEntry[
 		if (id === undefined) throw new Error(`render-module: '${node.kind}''s ${role} '${kind}' has no kind id`);
 		return id;
 	};
-	const contentKind = (role: string) => (kind: string) => `::sittir_core::delimiters::ContentKind { kind: ::sittir_core::types::KindId(${kindId(kind, role)}), name: ${rustStr(kind)} }`;
+	const contentKind = (role: string) => (kind: string) => `::sittir_core::delimiters::ContentKind { kind: ::sittir_core::types::KindId(${kindId(kind, role)}), name: ${rustStringLiteral(kind)} }`;
 	const freeText = (node.freeText?.leaves ?? []).map(contentKind('free-text leaf'));
 	const opened = (node.freeText?.opened ?? []).map(contentKind('opened content arm'));
 	const excluded = (node.freeText?.excluded ?? []).map(([lo, hi]) => `(${lo}, ${hi})`);
-	const gate = node.freeText?.gate === undefined ? 'None' : `Some(&[${node.freeText.gate.spellings.map(rustStr).join(', ')}])`;
+	const gate = node.freeText?.gate === undefined ? 'None' : `Some(&[${node.freeText.gate.spellings.map(rustStringLiteral).join(', ')}])`;
 	const { open, close, content } = delimitedSlotsOf(node);
 	const renders = content.map((slot) => `${PREPARE_MOD}::RenderSlot::render_slot(&parts.${rustFieldIdent(slot.storageName)}, overlay, ctx, w)?;`);
-	const arms = facts.arms.map((arm) => `::sittir_core::delimiters::DelimiterArm { text: ${rustStr(arm.text)}, single_line: ${arm.singleLine} }`);
-	const spec = `::sittir_core::delimiters::DelimiterSpec { kind: ${rustStr(node.kind)}, arms: &[${arms.join(', ')}], run: ${rustChar(facts.run)}, max_run: ${facts.maxRun === undefined ? 'None' : `Some(${facts.maxRun})`}, close_lead: ${rustStr(facts.closeLead)}, escape: ${rustChar(facts.escape)}, id: ::sittir_core::types::KindId(${kindId(node.kind, 'own kind')}), free_text: &[${freeText.join(', ')}], excluded: &[${excluded.join(', ')}], opened: &[${opened.join(', ')}], gate: ${gate}, whitespace: &options::WHITESPACE }`;
+	const arms = facts.arms.map((arm) => `::sittir_core::delimiters::DelimiterArm { text: ${rustStringLiteral(arm.text)}, single_line: ${arm.singleLine} }`);
+	const spec = `::sittir_core::delimiters::DelimiterSpec { kind: ${rustStringLiteral(node.kind)}, arms: &[${arms.join(', ')}], run: ${rustChar(facts.run)}, max_run: ${facts.maxRun === undefined ? 'None' : `Some(${facts.maxRun})`}, close_lead: ${rustStringLiteral(facts.closeLead)}, escape: ${rustChar(facts.escape)}, id: ::sittir_core::types::KindId(${kindId(node.kind, 'own kind')}), free_text: &[${freeText.join(', ')}], excluded: &[${excluded.join(', ')}], opened: &[${opened.join(', ')}], gate: ${gate}, whitespace: &options::WHITESPACE }`;
 	return [
 		`    ::sittir_core::delimiters::fill(&mut parts.${rustFieldIdent(open.storageName)}, &mut parts.${rustFieldIdent(close.storageName)}, overlay, &${spec}, ctx, |overlay: &N::Overlay, w: &mut dyn ::sittir_core::render::RenderSink| { ${[...renders, 'Ok(())'].join(' ')} })?;`
 	];
@@ -4146,7 +4093,7 @@ function slotWireKey(storageName: string): string {
 }
 
 function wireKeyAttr(key: string): string {
-	return `    #[wire(key = ${JSON.stringify(key)})]`;
+	return `    #[wire(key = ${rustStringLiteral(key)})]`;
 }
 
 function spaceAttr(
@@ -4244,7 +4191,7 @@ function structSlotsOf(node: AssembledNode, slotModel: RenderSlotModel, nodeMap:
 }
 
 function preparesSlot(node: AssembledNode, place: RecordPlace | undefined): boolean {
-	return interiorOf(node) === undefined && !(place !== undefined && 'bit' in place);
+	return interiorOf(node) === undefined && !(place !== undefined && ('bit' in place || 'count' in place));
 }
 
 interface PrepareFlags {
@@ -4257,7 +4204,8 @@ interface PrepareFlags {
 function slotAttr(slot: AssembledNonterminal, owner: AssembledNode, node: AssembledNode, nodeMap: NodeMap, read: ReadPrint, place: RecordPlace | undefined, prepare: PrepareFlags): string {
 	const facts = node instanceof AssembledAlias ? '' : interiorOf(node) !== undefined ? captureArgs(slot) : slotArgs(slot, owner, nodeSlotShapeOf(slot, nodeMap), read.ctx);
 	const flags = [prepare.seated ? 'seated' : '', prepare.defaulted ? 'defaulted' : '', prepare.delimiter ? 'delimiter' : '', prepare.bounded ? 'bounded' : ''].filter((flag) => flag !== '').join(', ');
-	const args = [facts, place === undefined ? '' : recordArgs(place), flags].filter((part) => part !== '').join(', ');
+	const least = place !== undefined && 'count' in place ? countLeastOf(slot) : 0;
+	const args = [facts, place === undefined ? '' : recordArgs(place), least > 0 ? `least = ${least}` : '', flags].filter((part) => part !== '').join(', ');
 	return args === '' ? '#[slot]' : `#[slot(${args})]`;
 }
 
@@ -4349,7 +4297,7 @@ function renderNodeField(
 }
 
 export type NodeSlotShape =
-	| { readonly tag: 'presence'; readonly text: string; readonly kind?: AssembledNode }
+	| { readonly tag: 'presence'; readonly text: string; readonly kind?: AssembledNode; readonly count?: true }
 	| { readonly tag: 'text' }
 	| { readonly tag: 'kind'; readonly kind: string; readonly typeName: string; readonly node: string }
 	| { readonly tag: 'supertype'; readonly supertypeName: string }
@@ -4359,9 +4307,8 @@ export type NodeSlotShape =
 export function nodeSlotShapeOf(slot: AssembledNonterminal, nodeMap: NodeMap): NodeSlotShape {
 	const primitive = classifyPrimitiveField(slot, nodeMap);
 	if (primitive !== undefined) {
-		return primitive.kind === 'boolean'
-			? { tag: 'presence', text: primitive.text, ...presenceKindOf(slot, nodeMap) }
-			: { tag: 'text' };
+		if (primitive.kind === 'verbatim') return { tag: 'text' };
+		return { tag: 'presence', text: primitive.text, ...presenceKindOf(slot, nodeMap), ...(primitive.kind === 'count' ? { count: true } : {}) };
 	}
 	const kinds = kindsOf(slot);
 	const cls =
@@ -4408,7 +4355,7 @@ function rustNodeSlotType(
 ): string {
 	const { required, multiple, optionalElement, adjacent } = cardinality;
 	const shape = nodeSlotShapeOf(slot, nodeMap);
-	if (shape.tag === 'presence') return 'bool';
+	if (shape.tag === 'presence') return shape.count === true ? 'u32' : 'bool';
 	if (shape.tag === 'text') return required ? 'String' : 'Option<String>';
 
 	const scc = nodeMap.scc;
@@ -4728,7 +4675,9 @@ function renderEnumType(node: AssembledEnum, kindEntries: readonly KindEnumEntry
 	const values = node.values;
 	const lines: string[] = [];
 
-	const arms = values.map((v) => ({ variant: literalToVariantName(v), ids: [enumMemberId(node, v)] }));
+	const nextVariant = distinctNamer();
+	const variantOf = new Map(values.map((v) => [v, nextVariant(literalToVariantName(v))]));
+	const arms = values.map((v) => ({ variant: variantOf.get(v)!, ids: [enumMemberId(node, v)] }));
 	const ownId = findKindEntry(kindEntries, node.kind)?.id;
 	if (ownId === undefined) throw new Error(`node.rs: enum kind '${node.kind}' has no kind id`);
 	lines.push(...nodeDeclaration(read, NODE_DERIVE_ENUM_KIND, enumKindArgs(ownId, read.ctx), 'enum', enumName));
@@ -4748,17 +4697,17 @@ function renderEnumType(node: AssembledEnum, kindEntries: readonly KindEnumEntry
 	);
 	if (seamPairs.size === 0) {
 		lines.push(`        w.text(match self {`);
-		for (const v of values) lines.push(`            Self::${literalToVariantName(v)} => ${JSON.stringify(v)},`);
+		for (const v of values) lines.push(`            Self::${variantOf.get(v)!} => ${rustStringLiteral(v)},`);
 		lines.push(`        })`);
 	} else {
 		lines.push(`        match self {`);
 		for (const v of values) {
 			const pair = seamPairs.get(v);
-			const text = `w.text(${JSON.stringify(v)})`;
+			const text = `w.text(${rustStringLiteral(v)})`;
 			lines.push(
 				pair === undefined
-					? `            Self::${literalToVariantName(v)} => ${text},`
-					: `            Self::${literalToVariantName(v)} => { w.site_at(options::${pair.before.constName}); ${text}?; w.site_at(options::${pair.after.constName}); Ok(()) }`
+					? `            Self::${variantOf.get(v)!} => ${text},`
+					: `            Self::${variantOf.get(v)!} => { w.site_at(options::${pair.before.constName}); ${text}?; w.site_at(options::${pair.after.constName}); Ok(()) }`
 			);
 		}
 		lines.push(`        }`);

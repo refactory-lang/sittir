@@ -1,5 +1,5 @@
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
-import { emptyForms } from '../compiler/model/trivia.ts';
+import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { isRequired, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { chainWrapExpr, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
@@ -94,12 +94,12 @@ export function withHoists(setters: readonly SetterEntry[], node: { readonly kin
 export const ROOT_ERRORS_LINE = '    $errors: (data as { readonly $errors?: unknown }).$errors,';
 export const ROOT_SAVE_LINE = '    $save: handleSave,';
 
-export function triviaPositionsOf(kind: string, nodeMap: NodeMap): TriviaPositions | undefined {
-	return nodeMap.nodes.get(kind)?.triviaInterior ? undefined : { inner: emptyForms(nodeMap).has(kind) };
+export function triviaPositionsOf(kind: string, ctx: InnerSideCtx): TriviaPositions | undefined {
+	return ctx.nodeMap.nodes.get(kind)?.triviaInterior ? undefined : { inner: emptyForms(ctx).has(kind) };
 }
 
-export function triviaInnerImports(nodeMap: NodeMap): readonly string[] {
-	if (emptyForms(nodeMap).size === 0) return [];
+export function triviaInnerImports(ctx: InnerSideCtx): readonly string[] {
+	if (emptyForms(ctx).size === 0) return [];
 	return ['objectInner'];
 }
 
@@ -223,15 +223,18 @@ const readGroupName = (slot: string): string => `readGroup_${slot}`;
 export function seatedSetters(setters: readonly SetterEntry[], plan: SeatPlan): SetterEntry[] {
 	const seated = setters.map((entry) => {
 		const base = `(${entry.params}) => ${entry.body}`;
-		const element = plan.elements.find((candidate) => candidate.slot === entry.name);
+		const [element, ...more] = plan.elements.filter((candidate) => candidate.slot === entry.name);
+		const elementCall = (spec: string, set: string): string => `elementsWith(args, { slot: ${JSON.stringify(entry.name)}, ${spec} }, ${set})`;
+		const throughElements = (specs: readonly { readonly spec: string }[], set: string): string =>
+			specs.reduceRight((inner, { spec }) => `(...args: never[]) => ${elementCall(spec, inner)}`, set);
 		const slot = plan.slots.find((candidate) => candidate.slot === entry.name);
 		const wrapped = slot?.wrap === undefined ? base : `(list: never) => ((${entry.params}) => ${entry.body})((list === undefined ? undefined : ${slot.wrap}) as never)`;
-		const elementSet = element === undefined ? wrapped : `(...args: never[]) => elementsWith(args, { slot: ${JSON.stringify(entry.name)}, ${element.spec} }, ${wrapped})`;
+		const elementSet = throughElements(element === undefined ? [] : [element, ...more], wrapped);
 		if (slot !== undefined) {
 			return { name: entry.name, params: '...args: unknown[]', body: `listSlotWith(args, { ${slot.spec} }, ${elementSet})`, reads: entry.reads, hoist: entry.hoist === undefined || slot.wrap === undefined ? entry.hoist : { ...entry.hoist, list: slot.spec, placed: { params: entry.params, body: entry.body }, listPlaced: { params: 'list: never', body: `((${entry.params}) => ${entry.body})((list === undefined ? undefined : ${slot.wrap}) as never)` } } };
 		}
 		if (element !== undefined) {
-			return { name: entry.name, params: '...args: unknown[]', body: `elementsWith(args, { slot: ${JSON.stringify(entry.name)}, ${element.spec} }, ${base})`, reads: entry.reads, hoist: entry.hoist };
+			return { name: entry.name, params: '...args: unknown[]', body: elementCall(element.spec, throughElements(more, base)), reads: entry.reads, hoist: entry.hoist };
 		}
 		return entry;
 	});

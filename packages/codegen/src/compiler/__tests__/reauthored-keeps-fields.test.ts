@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { allGrammars, grammarPackage } from '../../grammars.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
-import { contentKeysOf, fieldContentsOf, judgeFields, type FieldContents } from '../../__tests__/helpers/reauthored-fields.ts';
+import { contentKeysOf, fieldContentsOf, judgeFields, recordedRenames, type FieldContents } from '../../__tests__/helpers/reauthored-fields.ts';
 
 const symbolsOf = (rule: unknown, out = new Set<string>()): Set<string> => {
 	if (Array.isArray(rule)) rule.forEach((r) => symbolsOf(r, out));
@@ -16,7 +16,7 @@ const symbolsOf = (rule: unknown, out = new Set<string>()): Set<string> => {
 
 describe('a reauthored rule', () => {
 	for (const grammar of allGrammars()) {
-		it(`${grammar}: keeps every field its upstream rule declares, in itself or the rules it mints`, async () => {
+		it(`${grammar}: keeps every field its upstream rule declares, in itself, the rules it mints or the upstream rules the layer reauthors`, async () => {
 			const raw = await evaluatePackage(grammarPackage(grammar));
 			const upstream = raw.stages?.raw.grammar.rules ?? {};
 			const dropped = Object.entries(raw.ruleCauses ?? {}).flatMap(([name, declaration]) => {
@@ -27,7 +27,7 @@ describe('a reauthored rule', () => {
 				for (let rule = pending.pop(); rule !== undefined; rule = pending.pop()) {
 					fieldContentsOf(raw.rules[rule], kept);
 					for (const ref of symbolsOf(raw.rules[rule])) {
-						if (seen.has(ref) || ref in upstream || !(ref in raw.rules)) continue;
+						if (seen.has(ref) || !(ref in raw.rules) || (ref in upstream && raw.ruleCauses?.[ref]?.kind !== 'reauthored')) continue;
 						seen.add(ref);
 						pending.push(ref);
 					}
@@ -37,7 +37,10 @@ describe('a reauthored rule', () => {
 				);
 				const unfielded = new Set<string>();
 				if ([...seen].some((rule) => literalPatched.has(rule))) for (const rule of seen) contentKeysOf(raw.rules[rule], unfielded);
-				return judgeFields(fieldContentsOf(upstream[name]), kept, unfielded).dropped.map((field) => `${name}.${field}`);
+				const renames = recordedRenames(upstream[name], (raw.patchSites ?? []).filter((site) => site.ownerKind === name));
+				const declared = Object.entries(declaration.fields ?? {}).map(([path, to]) => ({ path, form: 'field' as const, name: to }));
+				const moved = new Set(recordedRenames(upstream[name], declared).keys());
+				return judgeFields(fieldContentsOf(upstream[name]), kept, unfielded, renames, moved).dropped.map((field) => `${name}.${field}`);
 			});
 			expect(dropped).toEqual([]);
 		}, FULL_PIPELINE_TIMEOUT);

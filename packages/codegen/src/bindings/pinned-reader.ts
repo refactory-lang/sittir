@@ -525,6 +525,30 @@ function claimFact(
 	const kind = isGroup(v) ? (first === undefined ? null : kindOf(first)) : kindOf(v);
 	const anonymous = isGroup(v) ? first : v;
 	const token = kind === null && anonymous !== undefined ? tokenText(anonymous) : null;
+	const toplevel = atTop(v, top);
+	const within: string[] = [];
+	for (let cursor = v.parent; cursor !== null; cursor = cursor.parent) {
+		const enclosing = kindOf(cursor);
+		if (enclosing !== null) within.push(enclosing);
+	}
+	const read = isGroup(v) || v.children.length === 0 ? undefined : matchOf(v, nodes, patternPredicates);
+	const match = read !== undefined && 'match' in read && read.match.within !== undefined ? { match: read.match } : {};
+	return {
+		vocab,
+		kind,
+		field: v.field,
+		predicates,
+		toplevel,
+		within,
+		...testsOf(v, origin),
+		...match,
+		...(token === null ? {} : { token })
+	};
+}
+
+type NodeTests = Pick<ClaimFact, 'fieldLiterals' | 'absent' | 'tokens' | 'children'>;
+
+function testsOf(v: Visit, origin: PatternOrigin): NodeTests {
 	const fieldLiterals: Record<string, string> = {};
 	const tokens: string[] = [];
 	for (const child of v.children) {
@@ -534,29 +558,39 @@ function claimFact(
 			if (!isGroup(v)) fieldLiterals[child.field] = text;
 		} else if (captures(child).length === 0) tokens.push(text);
 	}
-	const toplevel = atTop(v, top);
-	const within: string[] = [];
-	for (let cursor = v.parent; cursor !== null; cursor = cursor.parent) {
-		const enclosing = kindOf(cursor);
-		if (enclosing !== null) within.push(enclosing);
-	}
-	const read = isGroup(v) || v.children.length === 0 ? undefined : matchOf(v, nodes, patternPredicates);
-	const match = read !== undefined && 'match' in read && read.match.within !== undefined ? { match: read.match } : {};
-	const absent = isGroup(v) ? [] : v.negated.map((negated) => leafText(negated.identifier()));
 	return {
-		vocab,
-		kind,
-		field: v.field,
-		predicates,
-		toplevel,
-		within,
 		fieldLiterals,
-		absent,
+		absent: isGroup(v) ? [] : v.negated.map((negated) => leafText(negated.identifier())),
 		tokens,
-		children: isGroup(v) ? [] : childFacts(v, origin),
-		...match,
-		...(token === null ? {} : { token })
+		children: isGroup(v) ? [] : childFacts(v, origin)
 	};
+}
+
+function placementTest(v: Visit, carried: ReadonlySet<Visit>, origin: PatternOrigin): string | undefined {
+	const { fieldLiterals, absent, tokens, children } = testsOf(v, origin);
+	const [field, text] = Object.entries(fieldLiterals)[0] ?? [];
+	if (field !== undefined) return `${field}: ${JSON.stringify(text)}`;
+	if (tokens[0] !== undefined) return JSON.stringify(tokens[0]);
+	if (absent[0] !== undefined) return `!${absent[0]}`;
+	const kept = new Set([...carried].flatMap((at) => {
+		const site = siteOf(v, at);
+		return site?.up === 0 ? [JSON.stringify(site)] : [];
+	}));
+	const facts = (isGroup(v) ? childFacts(v, origin) : children).filter((child) => !kept.has(JSON.stringify(child.subject)));
+	const fact = facts.find((child) => !('siblings' in child)) ?? facts[0];
+	return fact === undefined ? undefined : childTestText(fact);
+}
+
+const selectorText = ({ field, kind }: SlotSelector, of: string = `(${kind ?? '_'})`): string => `${field === null ? '' : `${field}: `}${of}`;
+
+function childTestText(fact: ChildFact): string {
+	const step = fact.subject.down.at(-1);
+	const at = (of: string): string => (step === undefined ? of : selectorText(step, of));
+	if ('kinds' in fact) return at(fact.kinds.length === 1 ? `(${fact.kinds[0]})` : `[${fact.kinds.map((kind) => `(${kind})`).join(' ')}]`);
+	if ('text' in fact) return at(JSON.stringify(fact.text));
+	if ('token' in fact) return `${JSON.stringify(fact.token)} in ${at(`(${step?.kind ?? '_'})`)}`;
+	if ('present' in fact) return at('(_)');
+	return `the order of ${fact.siblings.map((sibling) => selectorText(sibling.selector)).join(' and ')}`;
 }
 
 function slotFact(
@@ -633,10 +667,13 @@ function directivesOf(predicates: readonly Predicate.Parsed[]): ReadonlyMap<stri
 	return out;
 }
 
-function valueOf(declared: string | true | undefined, origin: PatternOrigin): boolean | undefined {
+const NUMBER_VALUE = /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/;
+
+function valueOf(declared: string | true | undefined, origin: PatternOrigin): boolean | number | undefined {
 	if (declared === undefined) return undefined;
 	if (declared === 'true' || declared === 'false') return declared === 'true';
-	return refuse(origin, `#set! value takes true or false, not ${declared === true ? 'nothing' : declared}`);
+	if (declared !== true && NUMBER_VALUE.test(declared)) return Number(declared);
+	return refuse(origin, `#set! value takes true, false or a number, not ${declared === true ? 'nothing' : declared}`);
 }
 
 function reasonOf(predicates: readonly Predicate.Parsed[]): string | null {
@@ -677,11 +714,14 @@ function patternFacts({ top, nodes, predicates }: Pattern, facts: Facts, origin:
 		return template === null ? [] : [{ vocabs, ...template }];
 	});
 	facts.templates.push(...templates);
+	const carried = new Set<Visit>();
+	for (const v of nodes)
+		if (captures(v).some((name) => tested.has(name))) for (let cursor: Visit | null = v; cursor !== null; cursor = cursor.parent) carried.add(cursor);
 	const claimed = new Map<Visit, number[]>();
 	for (const v of nodes) {
 		for (const name of captures(v)) {
 			if (!inClaimPosition(v, name, v === top) || !isClaim(v, name, v === top)) continue;
-			refuseAnchoredPlacement(v, name, origin);
+			refuseConstrainedPlacement(v, name, top, carried, origin);
 			(claimed.get(v) ?? claimed.set(v, []).get(v))?.push(facts.claims.length);
 			const claim = claimFact(v, name, top, nodes, claimPredicates, origin);
 			const value = atTop(v, top) ? valueOf(directivesOf(predicates).get('value'), origin) : undefined;
@@ -700,10 +740,21 @@ function patternFacts({ top, nodes, predicates }: Pattern, facts: Facts, origin:
 	}
 }
 
-function refuseAnchoredPlacement(claim: Visit, vocab: string, origin: PatternOrigin): void {
-	for (let cursor: Visit | null = claim; cursor !== null; cursor = cursor.parent)
+function refuseConstrainedPlacement(claim: Visit, vocab: string, top: Visit, carried: ReadonlySet<Visit>, origin: PatternOrigin): void {
+	const placed = !atTop(claim, top);
+	const chain = new Set<Visit>();
+	for (let cursor: Visit | null = claim; cursor !== null; cursor = cursor.parent) {
+		chain.add(cursor);
 		if (cursor.anchor !== null || joined(cursor))
 			refuse(origin, `an anchor at ${kindOf(cursor) ?? 'a group'} places the claim @${vocab}; an anchor constrains only a step below the claimed node`);
+		if (placed && cursor !== claim) refusePlacementTest(cursor, vocab, carried, origin);
+	}
+	if (placed) for (const site of carried) if (!chain.has(site)) refusePlacementTest(site, vocab, carried, origin);
+}
+
+function refusePlacementTest(v: Visit, vocab: string, carried: ReadonlySet<Visit>, origin: PatternOrigin): void {
+	const test = placementTest(v, carried, origin);
+	if (test !== undefined) refuse(origin, `${test} at ${kindOf(v) ?? 'a group'} constrains the placed claim @${vocab}; a placement keeps only the path to the claimed node`);
 }
 
 function kindPresence(first: SlotFact | undefined, v: Visit, name: string): SlotFact | null {

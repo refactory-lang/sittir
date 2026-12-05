@@ -503,7 +503,7 @@ export function wireCopyEdited(request: WireCopyRequest): boolean {
 	const context = currentContext;
 	const owner = context?.currentRuleKind;
 	if (!context?.entry || owner === null || owner === undefined) return false;
-	return context.entry.edited.has(request.from ?? copyNameOf(request.source, request.part, owner));
+	return context.entry.edited.has(request.from ?? requestedCopyName(request, owner));
 }
 
 export function wireCopyDeposit(copy: string): RuntimeRule | undefined {
@@ -515,7 +515,12 @@ export interface WireCopyRequest {
 	readonly part: string;
 	readonly via: 'path' | 'copy';
 	readonly from?: string;
+	readonly name?: string;
 	readonly base?: true;
+}
+
+function requestedCopyName(request: WireCopyRequest, owner: string): string {
+	return request.name ?? copyNameOf(request.source, request.part, owner);
 }
 
 export function wireCopy(request: WireCopyRequest, edit: (body: RuntimeRule) => RuntimeRule): string | undefined {
@@ -523,7 +528,7 @@ export function wireCopy(request: WireCopyRequest, edit: (body: RuntimeRule) => 
 	const owner = context?.currentRuleKind;
 	if (context?.layer === undefined || owner === null || owner === undefined)
 		throw new VerbRefusal('edit-entry-invalid', `copy('${request.source}'): a copy is made only during a layer pass: in a rule callback, a replacing function or a helper`);
-	const name = copyNameOf(request.source, request.part, owner);
+	const name = requestedCopyName(request, owner);
 	if (request.from !== undefined && request.from !== name) {
 		refuseForeignCopy(owner, request.from);
 		return undefined;
@@ -579,7 +584,7 @@ export function wireCopyBody(request: WireCopyRequest): RuntimeRule | undefined 
 	const owner = context?.currentRuleKind;
 	if (context === null || owner === null || owner === undefined) return undefined;
 	if (request.from !== undefined) return context.deposits.get(request.from);
-	const name = copyNameOf(request.source, request.part, owner);
+	const name = requestedCopyName(request, owner);
 	return context.copies.has(name) ? context.deposits.get(name) : request.part === '.' ? copySourceBody(context, request) : undefined;
 }
 
@@ -690,7 +695,7 @@ function refuseForeignCopy(owner: string, copy: string): void {
 }
 
 function freshCopyBody(context: WireContext, request: WireCopyRequest, name: string, owner: string): RuntimeRule | undefined {
-	if (Object.hasOwn(context.baseRuleBodies, name) || context.authoredRuleNames.has(name) || context.deposits.has(name)) {
+	if (Object.hasOwn(context.baseRuleBodies, name) || (context.authoredRuleNames.has(name) && name !== owner) || context.deposits.has(name)) {
 		refuseCopyName(owner, request, name);
 		return undefined;
 	}
@@ -841,6 +846,10 @@ export function wireIsExtraRule(name: string): boolean {
 
 export function wireGetLiftBody(name: string): RuntimeRule | undefined {
 	return currentContext?.liftBodies.get(name) ?? currentContext?.baseRuleBodies[name];
+}
+
+export function wireRuleBody(name: string): RuntimeRule | undefined {
+	return currentContext ? sourceBodyOf(currentContext, name) : undefined;
 }
 
 export function wireElementSlotOf(liftName: string): string | undefined {
@@ -1202,7 +1211,6 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		applyingEntries: false,
 		authoredRuleNames: new Set(Object.keys(cfg.rules ?? {})),
 		...declaredRuleCauses(cfg.rules ?? {}),
-		patchSites: new Map(),
 		bindingEffects: [],
 		extraRuleNames: new Set(),
 		flattenedParents: new Set(),
@@ -1316,15 +1324,21 @@ export function protectedWireRuleNames(context: WireContext): string[] {
 	return [...context.deposits.keys(), ...Object.keys(context.renderAs ?? {})];
 }
 
-function declaredRuleCauses(rules: Record<string, RuleFn>): Pick<WireContext, 'ruleCauses' | 'undeclaredRules'> {
+function declaredRuleCauses(rules: Record<string, RuleFn>): Pick<WireContext, 'ruleCauses' | 'undeclaredRules' | 'patchSites'> {
 	const ruleCauses = new Map<string, RuleCauseDeclaration>();
 	const undeclaredRules = new Set<string>();
+	const patchSites = new Map<string, PatchSite>();
 	for (const [name, fn] of Object.entries(rules)) {
 		const declaration = ruleCauseOf(fn);
 		if (declaration === undefined) undeclaredRules.add(name);
 		else ruleCauses.set(name, declaration);
+		const fields = declaration?.kind === 'reauthored' ? declaration.fields : undefined;
+		for (const [path, field] of Object.entries(fields ?? {})) {
+			const site: PatchSite = { ownerKind: name, path, form: 'field', name: field };
+			patchSites.set(patchSiteKey(site), site);
+		}
 	}
-	return { ruleCauses, undeclaredRules };
+	return { ruleCauses, undeclaredRules, patchSites };
 }
 
 function baseWordOf(base: BaseArg | undefined): string | undefined {
@@ -1398,13 +1412,23 @@ function evaluatingExternals(
 		const bodies = new Map<string, unknown>();
 		for (const [name, callback] of callbacks) {
 			if (context.editedMints.has(name) && context.deposits.get(name) === undefined) refuseEditSite(name, cfg, ctx);
-			else bodies.set(name, callback.call(symbols, symbols, context.baseRuleBodies[name]));
+			else {
+				const body = callback.call(symbols, symbols, context.baseRuleBodies[name]);
+				if (!isOwnCopyReference(context, name, body)) bodies.set(name, body);
+			}
 		}
 		for (const [name, body] of context.deposits) if (!bodies.has(name) && !Object.hasOwn(context.baseRuleBodies, name)) bodies.set(name, body);
 		for (const operation of operations) operation(bodies);
 		context.evaluatedBodies = bodies;
 		return value;
 	};
+}
+
+function isOwnCopyReference(context: WireContext, name: string, body: unknown): boolean {
+	if (!context.copies.has(name)) return false;
+	const reference = body as { readonly type?: string; readonly name?: string; readonly content?: { readonly type?: string; readonly name?: string } } | null;
+	const symbol = reference?.type === 'ALIAS' ? reference.content : reference;
+	return symbol?.type === 'SYMBOL' && symbol.name === name;
 }
 
 function refuseEditSite(kind: string, cfg: WireConfig<any>, ctx: WireEntryCtx): void {
@@ -1432,9 +1456,17 @@ export function wireRefuse(refusal: WireNotice): void {
 	recordRefusal(currentContext, currentContext?.layer?.name ?? '', refusal);
 }
 
-export function wireWarn({ code, ownerKind, message, details }: WireNotice): void {
+export function wireWarn(notice: WireNotice): void {
+	recordNotice('warning', notice);
+}
+
+export function wireInfo(notice: WireNotice): void {
+	recordNotice('info', notice);
+}
+
+function recordNotice(severity: 'warning' | 'info', { code, ownerKind, message, details }: WireNotice): void {
 	const layer = currentContext?.layer;
-	layer?.diagnostics.push({ scope: 'grammar', code, severity: 'warning', canProceed: true, grammar: layer.name, ownerKind, message, details });
+	layer?.diagnostics.push({ scope: 'grammar', code, severity, canProceed: true, grammar: layer.name, ownerKind, message, details });
 }
 
 function aboveFirstLayer(context: WireContext | null): context is WireContext {

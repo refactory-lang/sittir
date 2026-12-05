@@ -660,7 +660,16 @@ fn structure(ident: &Ident, attrs: &KindAttrs, data: &DataStruct) -> syn::Result
     let wire = fields
         .iter()
         .map(|field| match &field.key {
-            Some(key) => Ok(codec::WireField { ident: field.ident, ty: field.ty, key, slot: matches!(field.role, Role::Slot(_)) }),
+            Some(key) => Ok(codec::WireField {
+                ident: field.ident,
+                ty: field.ty,
+                key,
+                slot: matches!(field.role, Role::Slot(_)),
+                count: match &field.role {
+                    Role::Slot(slot) if slot.cell.count => Some(slot.cell.least),
+                    _ => None,
+                },
+            }),
             None => Err(syn::Error::new_spanned(field.ident, "a node field crosses the wire under a key: `#[wire(key = \"…\")]`")),
         })
         .collect::<syn::Result<Vec<_>>>()?;
@@ -1074,7 +1083,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
     }
 
     let accs: Vec<Ident> = slots.iter().map(|(i, ..)| format_ident!("__acc{}", i)).collect();
-    let flags: Vec<bool> = slots.iter().map(|(_, _, slot)| slot.cell.bit.is_some()).collect();
+    let presences: Vec<bool> = slots.iter().map(|(_, _, slot)| slot.cell.is_presence()).collect();
     let tys: Vec<&Type> = slots.iter().map(|(_, field, _)| field.ty).collect();
     let idxs: Vec<TokenStream> = slots.iter().map(|&(i, ..)| slot_id(i)).collect();
     let names: Vec<&Ident> = slots.iter().map(|(_, field, _)| field.ident).collect();
@@ -1111,7 +1120,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
                 }
                 let children = nodes.kids(at.index).to_vec();
                 let routes = children.iter().map(__route).collect::<::core::result::Result<::std::vec::Vec<__rt::Route>, __rt::ReadError>>().ok()?;
-                ::core::option::Option::Some(__rt::Routed { children, routes, keys: &[#(#keys),*], elided: __ELIDED, flags: __FLAGS })
+                ::core::option::Option::Some(__rt::Routed { children, routes, keys: &[#(#keys),*], elided: __ELIDED, presences: __PRESENCES })
             }
             fn router(grammar: __Kind, display: __Kind) -> ::core::option::Option<__rt::Router> {
                 <Self as __rt::ReadNode>::admits(grammar, display).then_some(__rt::Router::Children(__route, __unit, <Self as __rt::ReadNode>::routes))
@@ -1120,7 +1129,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
         },
         items: quote! {
             const __ELIDED: &[bool] = &[#(<#tys as __rt::ReadSlot>::ELIDED),*];
-            const __FLAGS: &[bool] = &[#(#flags),*];
+            const __PRESENCES: &[bool] = &[#(#presences),*];
             #[allow(unused_variables)]
             fn __unit(slot: ::sittir_core::types::SlotId, nodes: &mut dyn __rt::Nodes<'_>, at: &__rt::Kid) -> ::core::option::Option<__Kind> {
                 match slot {
@@ -1388,7 +1397,23 @@ mod tests {
                 pub mutable: bool,
             }
         });
-        assert!(has(&out, "mutable: unsafe { ::sittir_core::boundary::flag(env, obj, c\"_mutable\", \"StaticItemNode\")? },"));
+        assert!(has(&out, "mutable: unsafe { ::sittir_core::boundary::presence(env, obj, c\"_mutable\", \"StaticItemNode\")? },"));
+    }
+
+    #[test]
+    fn a_count_slot_decodes_through_the_checked_count_with_its_least() {
+        let out = expand(&parse_quote! {
+            #[node(kind = kind::IMPORT_PREFIX, words = 3, built_words = 3)]
+            pub struct ImportPrefixNode {
+                #[wire(key = "$_layout")]
+                #[layout]
+                pub layout: Option<Box<NodeLayout>>,
+                #[wire(key = "_dot")]
+                #[slot(presence = kind::DOT, word = 2, count, least = 1)]
+                pub dot: u32,
+            }
+        });
+        assert!(has(&out, "dot: unsafe { ::sittir_core::boundary::count(env, obj, c\"_dot\", \"ImportPrefixNode\", 1)? },"));
     }
 
     #[test]

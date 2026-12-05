@@ -1,5 +1,5 @@
 import type { AnyUntypedNode, EmptyForm, GrammarTypeMap } from '@sittir/types';
-import { isNode as isAnyNode, nodeText } from './utils.ts';
+import { describeValue, isNode as isAnyNode, nodeText } from './utils.ts';
 import { sidesOf } from './node-data.ts';
 import { checkedKindId } from './kind-id.ts';
 
@@ -143,6 +143,14 @@ export function coerceKindEnumStorage<T = unknown>(
 
 export function strictBooleanStorage(value: unknown): boolean | string | bigint {
 	return typeof value === 'string' || typeof value === 'bigint' ? value : coerceBooleanKeywordStorage(value);
+}
+
+export function countStorage(value: unknown, least: number, slot: string): number {
+	const count = value === undefined || value === null ? 0 : value;
+	if (typeof count !== 'number' || !Number.isInteger(count) || count < least || count > 0xffff_ffff) {
+		throw new Error(`${slot}: takes a whole number of at least ${least}, not ${describeValue(value)}`);
+	}
+	return count;
 }
 
 export function coerceBooleanKeywordStorage(value: unknown): boolean {

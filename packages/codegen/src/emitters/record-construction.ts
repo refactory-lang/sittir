@@ -12,11 +12,13 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 	'patchesByCopy',
 	'setSlot',
 	'storeCell',
+	'storeCount',
 	'storeFlag',
 	'storeList',
 	'storeListOptions',
 	'patchCell',
 	'carriedSlot',
+	'patchCount',
 	'patchFlag',
 	'patchList',
 	'patchListOptions',
@@ -81,12 +83,14 @@ interface PlacedSlot {
 }
 
 function slotStore({ place, local }: PlacedSlot): string {
+	if ('count' in place) return `  storeCount(record.data, record.base + ${place.word}, ${local});`;
 	if ('bit' in place) return `  if (${local}) storeFlag(record.data, record.base + ${place.word}, ${2 ** place.bit});`;
 	if (place.run !== undefined) return `  storeList(arena, record, ${place.built}, ${place.word}, ${local});`;
 	return `  storeCell(arena, record, ${place.built}, ${place.word}, ${local});`;
 }
 
 function slotPatch({ place, local, accessor }: PlacedSlot): string {
+	if ('count' in place) return `  patchCount(record, ${place.word}, ${local});`;
 	if ('bit' in place) return `  patchFlag(record, ${place.word}, ${2 ** place.bit}, ${local});`;
 	if (place.run !== undefined) return `  patchList(arena, record, ${place.built}, ${place.word}, ${local});`;
 	return `  patchCell(arena, record, ${place.built}, ${place.word}, carriedSlot(source, ${JSON.stringify(accessor)}, ${local}));`;
@@ -256,6 +260,7 @@ export class BuiltViewTable {
 }
 
 function placeRow(place: RecordPlace, storageKey: string): string {
+	if ('count' in place) return `[${place.word}]`;
 	return 'bit' in place ? `[${place.word}, ${place.bit}]` : `[${place.word}, ${place.built}, ${place.width}, ${place.forms}, ${place.run ?? 0}, ${JSON.stringify(storageKey)}]`;
 }
 

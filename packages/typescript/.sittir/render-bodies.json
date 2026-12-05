@@ -740,11 +740,7 @@
 					"body": [
 						{
 							"kind": "slot",
-							"name": "async",
-							"join": {
-								"previous": false,
-								"next": true
-							}
+							"name": "async"
 						},
 						{
 							"kind": "seam",
@@ -878,7 +874,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
+			"name": "left",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -916,7 +916,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
+			"name": "left",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -2645,11 +2649,7 @@
 		},
 		{
 			"kind": "text",
-			"text": "default",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"text": "default"
 		},
 		{
 			"kind": "seam",
@@ -3511,11 +3511,7 @@
 		},
 		{
 			"kind": "text",
-			"text": "for",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"text": "for"
 		},
 		{
 			"kind": "seam",
@@ -5046,7 +5042,11 @@
 	"interface_body": [
 		{
 			"kind": "slot",
-			"name": "opening"
+			"name": "opening",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -6954,7 +6954,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "opening"
+			"name": "opening",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -8180,6 +8184,9 @@
 			"text": "/"
 		},
 		{
+			"kind": "adjacent"
+		},
+		{
 			"kind": "slot",
 			"name": "pattern",
 			"join": {
@@ -8355,11 +8362,7 @@
 		},
 		{
 			"kind": "text",
-			"text": "...",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"text": "..."
 		},
 		{
 			"kind": "seam",
@@ -8696,6 +8699,9 @@
 			"text": "\""
 		},
 		{
+			"kind": "adjacent"
+		},
+		{
 			"kind": "slot",
 			"name": "elements"
 		},
@@ -8716,6 +8722,9 @@
 		{
 			"kind": "text",
 			"text": "'"
+		},
+		{
+			"kind": "adjacent"
 		},
 		{
 			"kind": "slot",
@@ -8944,6 +8953,9 @@
 			"text": "`"
 		},
 		{
+			"kind": "adjacent"
+		},
+		{
 			"kind": "slot",
 			"name": "elements"
 		},
@@ -8964,6 +8976,9 @@
 		{
 			"kind": "text",
 			"text": "`"
+		},
+		{
+			"kind": "adjacent"
 		},
 		{
 			"kind": "slot",
@@ -9002,10 +9017,6 @@
 		{
 			"kind": "text",
 			"text": "}"
-		},
-		{
-			"kind": "seam",
-			"field": "template_substitution_after"
 		}
 	],
 	"template_type": [
@@ -9032,10 +9043,6 @@
 		{
 			"kind": "text",
 			"text": "}"
-		},
-		{
-			"kind": "seam",
-			"field": "template_type_after"
 		}
 	],
 	"ternary_expression": [
@@ -9053,7 +9060,11 @@
 		},
 		{
 			"kind": "text",
-			"text": "?"
+			"text": "?",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -9345,7 +9356,11 @@
 		},
 		{
 			"kind": "text",
-			"text": "<"
+			"text": "<",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -9785,7 +9800,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "operator"
+			"name": "operator",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "if",

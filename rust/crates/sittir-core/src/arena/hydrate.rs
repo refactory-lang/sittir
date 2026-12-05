@@ -191,12 +191,12 @@ struct Beside {
     aside: bool,
     extra: Option<KindId>,
     span: Span,
-    /// Whether its holder keeps the node as a fixed token or a flag
-    /// (`Route::keeps_as_fixed_token_or_flag`), which has no cell: no side is
-    /// placed on it.
-    fixed_token_or_flag: bool,
-    /// Whether that node is a flag's keyword (`Route::is_flag`).
-    flag: bool,
+    /// Whether its holder keeps the node as a fixed token or a presence
+    /// slot's keyword (`Route::keeps_as_fixed_token_or_presence`), which has
+    /// no cell: no side is placed on it.
+    fixed_token_or_presence: bool,
+    /// Whether that node is a presence slot's keyword (`Route::is_presence`).
+    presence: bool,
     /// Whether its row is written. A record always is (`OpenRun::writes`).
     kept: bool,
 }
@@ -357,7 +357,8 @@ impl OpenRun {
         self.met.binary_search_by_key(&row, |&(index, _)| index).ok().map(|found| self.met[found].1 as usize)
     }
 
-    /// The last entry met is a fixed token or a flag: no row of it, or of
+    /// The last entry met is a fixed token or a presence slot's keyword: no
+    /// row of it, or of
     /// what lies inside it, is written.
     fn drop_last(&mut self) {
         if let Some(last) = self.beside.last_mut() {
@@ -459,7 +460,7 @@ impl OpenRun {
         match (index, self.last) {
             (Some(index), _) if self.index == Some(index) => {
                 self.entries.push(RunEntry::Record { at, shared: true });
-                self.beside.push(Beside { kind: KindId::BLANK, holder: false, aside: true, extra: None, span: Span { start: 0, end: 0 }, fixed_token_or_flag: false, flag: false, kept: true });
+                self.beside.push(Beside { kind: KindId::BLANK, holder: false, aside: true, extra: None, span: Span { start: 0, end: 0 }, fixed_token_or_presence: false, presence: false, kept: true });
                 self.numbered = false;
                 self.depth += depth - own;
             }
@@ -479,9 +480,9 @@ impl OpenRun {
     }
 
     /// Whether the node kept at `site` is a row of this record its node keeps
-    /// as a fixed token or a flag.
-    fn keeps_as_fixed_token_or_flag(&self, site: super::NodeSite) -> bool {
-        matches!(site, super::NodeSite::Row { holder, word: entry } if holder == self.at && self.beside[entry as usize].fixed_token_or_flag)
+    /// as a fixed token or a presence slot's keyword.
+    fn keeps_as_fixed_token_or_presence(&self, site: super::NodeSite) -> bool {
+        matches!(site, super::NodeSite::Row { holder, word: entry } if holder == self.at && self.beside[entry as usize].fixed_token_or_presence)
     }
 
     /// Where the entry at `entry` is kept: its record, else its row here,
@@ -593,7 +594,7 @@ impl OpenRun {
                 .iter()
                 .map(|&child| {
                     let beside = &self.beside[child];
-                    Sibling { span: beside.span, holder: self.seats(child), entry: beside.aside, flag: beside.flag, fixed: beside.fixed_token_or_flag }
+                    Sibling { span: beside.span, holder: self.seats(child), entry: beside.aside, presence: beside.presence, fixed: beside.fixed_token_or_presence }
                 })
                 .collect();
             let inner = kinds.is_none_or(|kinds| self.holder_facts(holder).is_none_or(|facts| kinds.holds_inner(facts.kind, facts.display())));
@@ -606,7 +607,7 @@ impl OpenRun {
                     Owner::Inner if kinds.is_some_and(|kinds| self.holder_facts(holder).is_some_and(|facts| !kinds.places_inner(kind, facts.kind, facts.display()))) => continue,
                     Owner::Inner => (holder.map_or(super::NodeSite::Record(self.at), |holder| self.site(holder)), TriviaSide::Inner, span.start),
                 };
-                if self.keeps_as_fixed_token_or_flag(site) {
+                if self.keeps_as_fixed_token_or_presence(site) {
                     continue;
                 }
                 if let Some(site) = self.written_site(site) {
@@ -907,7 +908,7 @@ impl<'a> Hydration<'a> {
         let stamped = |stamp: Stamp| crate::read::stamp(facts.kind, facts.display(), stamp.0, stamp.1);
         let aside = kid.entry();
         let kind = if kid.error() { KindId::ERROR } else { self.stamp.map_or(facts.kind, stamped) };
-        let beside = Beside { kind: kid.grammar, holder: kid.holder(), aside, extra: aside.then_some(kind), span: kid.span(), fixed_token_or_flag: false, flag: false, kept: true };
+        let beside = Beside { kind: kid.grammar, holder: kid.holder(), aside, extra: aside.then_some(kind), span: kid.span(), fixed_token_or_presence: false, presence: false, kept: true };
         if let Some(open) = self.open.last_mut() {
             open.meet(&kid, facts, depth, beside);
         }
@@ -923,16 +924,17 @@ impl<'a> Hydration<'a> {
     }
 
     /// Where its holder routed the node the walk met last. One it keeps as a
-    /// fixed token or a flag (`Route::keeps_as_fixed_token_or_flag`, the
-    /// holder's flag slots `flags`) has no cell, so no side is placed on it.
+    /// fixed token or a presence slot's keyword
+    /// (`Route::keeps_as_fixed_token_or_presence`, the holder's presence
+    /// slots `presences`) has no cell, so no side is placed on it.
     /// No row is written for that node or for a separator.
-    pub fn role(&mut self, route: crate::read::Route, flags: &[bool]) {
+    pub fn role(&mut self, route: crate::read::Route, presences: &[bool]) {
         let Some(open) = self.open.last_mut() else { return };
-        let fixed = route.keeps_as_fixed_token_or_flag(flags);
+        let fixed = route.keeps_as_fixed_token_or_presence(presences);
         if fixed {
             if let Some(beside) = open.beside.last_mut() {
-                beside.fixed_token_or_flag = true;
-                beside.flag = route.is_flag(flags);
+                beside.fixed_token_or_presence = true;
+                beside.presence = route.is_presence(presences);
             }
         }
         if fixed || matches!(route, crate::read::Route::Separator { .. }) {
@@ -1008,6 +1010,17 @@ impl<'a> Hydration<'a> {
         if present {
             self.tree.words_mut(draft.place(word, 1)?, 1)?[0] |= 1 << bit;
         }
+        Ok(())
+    }
+
+    /// Writes `count`, how many times a count slot's keyword occurs, to word
+    /// `word` of `draft`.
+    ///
+    /// # Errors
+    ///
+    /// A word past the record's.
+    pub fn count(&mut self, draft: Draft, word: u32, count: u32) -> Result<(), HydrateError> {
+        self.tree.words_mut(draft.place(word, 1)?, 1)?[0] = count;
         Ok(())
     }
 

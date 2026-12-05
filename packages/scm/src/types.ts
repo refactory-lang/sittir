@@ -75,19 +75,19 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[8, 'at'],
 	[9, 'dquote'],
 	[10, 'dquote2'],
-	[11, 'comment'],
-	[12, 'lbrack'],
-	[13, 'rbrack'],
-	[14, 'lparen'],
-	[15, 'rparen'],
-	[16, 'MISSING_keyword'],
-	[17, 'colon'],
-	[18, 'bang'],
-	[19, 'pound'],
-	[20, 'dot'],
-	[21, 'qmark2'],
-	[22, 'bang2'],
-	[23, 'string_content_text'],
+	[11, 'string_content_text'],
+	[12, 'comment'],
+	[13, 'lbrack'],
+	[14, 'rbrack'],
+	[15, 'lparen'],
+	[16, 'rparen'],
+	[17, 'MISSING_keyword'],
+	[18, 'colon'],
+	[19, 'bang'],
+	[20, 'pound'],
+	[21, 'dot'],
+	[22, 'qmark2'],
+	[23, 'bang2'],
 	[24, 'slash'],
 	[25, '_tight'],
 	[26, '_space'],
@@ -150,19 +150,19 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[8, '@'],
 	[9, '"'],
 	[10, '"'],
-	[11, 'comment'],
-	[12, '['],
-	[13, ']'],
-	[14, '('],
-	[15, ')'],
-	[16, 'MISSING'],
-	[17, ':'],
-	[18, '!'],
-	[19, '#'],
-	[20, '.'],
-	[21, '?'],
-	[22, '!'],
-	[23, 'string_content_text'],
+	[11, 'string_content_text'],
+	[12, 'comment'],
+	[13, '['],
+	[14, ']'],
+	[15, '('],
+	[16, ')'],
+	[17, 'MISSING'],
+	[18, ':'],
+	[19, '!'],
+	[20, '#'],
+	[21, '.'],
+	[22, '?'],
+	[23, '!'],
 	[24, '/'],
 	[25, '_tight'],
 	[26, '_space'],
@@ -238,6 +238,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Dquote;
 		case 'dquote2':
 			return TSKindId.Dquote2;
+		case 'string_content_text':
+			return TSKindId.StringContentText;
 		case 'comment':
 			return TSKindId.Comment;
 		case 'lbrack':
@@ -262,8 +264,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Qmark2;
 		case 'bang2':
 			return TSKindId.Bang2;
-		case 'string_content_text':
-			return TSKindId.StringContentText;
 		case 'slash':
 			return TSKindId.Slash;
 		case '_tight':
@@ -437,7 +437,8 @@ export enum NamedNodeExpressionKind {
 }
 
 export enum NodeIdentifierKind {
-	Identifier = 'identifier'
+	Identifier = 'identifier',
+	Underscore = 'underscore'
 }
 
 export enum NamedNodeKind {
@@ -883,8 +884,8 @@ export interface NamedNodeGroupAnchoredLast {
 export type Quantifier = TSKindId.Star | TSKindId.Plus | TSKindId.Qmark;
 export type Identifier = Terminal<TSKindId.Identifier, string>;
 export type ImmediateIdentifier = Terminal<TSKindId.ImmediateIdentifier, string>;
-export type PredicateType = TSKindId.Qmark | TSKindId.Bang;
 export type StringContentText = Terminal<TSKindId.StringContentText, string>;
+export type PredicateType = TSKindId.Qmark | TSKindId.Bang;
 export type Anchor = TSKindId.Anchor;
 export type Tight = TSKindId.Tight;
 export type Space = TSKindId.Space;
@@ -894,6 +895,7 @@ export type Blankline = TSKindId.Blankline;
 export type DoubleBlankline = TSKindId.DoubleBlankline;
 export type Indent = TSKindId.Indent;
 export type Dedent = TSKindId.Dedent;
+export type Underscore = TSKindId.Underscore;
 
 // Supertype unions
 export type Definition = NamedNode | AnonymousNode | MissingNode | Grouping | Predicate | List | FieldDefinition;
@@ -1597,6 +1599,7 @@ export interface BlanklineNs extends LayoutNs<TSKindId.Blankline, TSKindId.Blank
 export interface DoubleBlanklineNs extends LayoutNs<TSKindId.DoubleBlankline, TSKindId.DoubleBlankline> {}
 export interface IndentNs extends LayoutNs<TSKindId.Indent, TSKindId.Indent> {}
 export interface DedentNs extends LayoutNs<TSKindId.Dedent, TSKindId.Dedent> {}
+export interface UnderscoreNs extends KeywordNs<TSKindId.Underscore, '_', TSKindId.Underscore> {}
 export interface IdentifierNs extends LeafNs<Identifier, string, Identifier.Bound, TSKindId.Identifier> {}
 export interface ImmediateIdentifierNs extends LeafNs<
 	ImmediateIdentifier,
@@ -1644,6 +1647,7 @@ export interface NamespaceMap {
 	[TSKindId.DoubleBlankline]: DoubleBlanklineNs;
 	[TSKindId.Indent]: IndentNs;
 	[TSKindId.Dedent]: DedentNs;
+	[TSKindId.Underscore]: UnderscoreNs;
 	[TSKindId.Identifier]: IdentifierNs;
 	[TSKindId.ImmediateIdentifier]: ImmediateIdentifierNs;
 	[TSKindId.StringContentText]: StringContentTextNs;
@@ -1766,6 +1770,7 @@ export interface TypeKeyOf {
 	[TSKindId.DoubleBlankline]: 'doubleBlankline';
 	[TSKindId.Indent]: 'indent';
 	[TSKindId.Dedent]: 'dedent';
+	[TSKindId.Underscore]: 'underscore';
 	[TSKindId.Identifier]: 'identifier';
 	[TSKindId.ImmediateIdentifier]: 'immediateIdentifier';
 	[TSKindId.StringContentText]: 'stringContentText';
@@ -2072,9 +2077,11 @@ export namespace Grouping {
 			| (OmitEach<NonNullable<ConfigOf<T.Grouping>>, 'groupingGroups'> & {
 					groupingGroups: ReadonlyArray<
 						| T.GroupingGroup.BuildArgs[0]
-						| (NonNullable<ConfigOf<T.Grouping>> extends { readonly groupingGroups?: infer E }
-								? E extends readonly (infer I)[]
-									? I
+						| (NonNullable<ConfigOf<T.Grouping>> extends infer Q
+								? Q extends { readonly groupingGroups?: infer E }
+									? E extends readonly (infer I)[]
+										? I
+										: never
 									: never
 								: never)
 					>;
@@ -2086,9 +2093,11 @@ export namespace Grouping {
 			| (OmitEach<NonNullable<T.Grouping.Loose>, 'groupingGroups'> & {
 					groupingGroups: ReadonlyArray<
 						| T.GroupingGroup.LooseArgs[0]
-						| (NonNullable<T.Grouping.Loose> extends { readonly groupingGroups?: infer E }
-								? E extends readonly (infer I)[]
-									? I
+						| (NonNullable<T.Grouping.Loose> extends infer Q
+								? Q extends { readonly groupingGroups?: infer E }
+									? E extends readonly (infer I)[]
+										? I
+										: never
 									: never
 								: never)
 					>;
@@ -2398,9 +2407,11 @@ export namespace NamedNodeGroupChildren {
 			| (OmitEach<NonNullable<ConfigOf<T.NamedNodeGroupChildren>>, 'namedNodeExpressions'> & {
 					namedNodeExpressions: ReadonlyArray<
 						| T.NamedNodeExpressionArm.BuildArgs[0]
-						| (NonNullable<ConfigOf<T.NamedNodeGroupChildren>> extends { readonly namedNodeExpressions?: infer E }
-								? E extends readonly (infer I)[]
-									? I
+						| (NonNullable<ConfigOf<T.NamedNodeGroupChildren>> extends infer Q
+								? Q extends { readonly namedNodeExpressions?: infer E }
+									? E extends readonly (infer I)[]
+										? I
+										: never
 									: never
 								: never)
 					>;
@@ -2412,9 +2423,11 @@ export namespace NamedNodeGroupChildren {
 			| (OmitEach<NonNullable<T.NamedNodeGroupChildren.Loose>, 'namedNodeExpressions'> & {
 					namedNodeExpressions: ReadonlyArray<
 						| T.NamedNodeExpressionArm.LooseArgs[0]
-						| (NonNullable<T.NamedNodeGroupChildren.Loose> extends { readonly namedNodeExpressions?: infer E }
-								? E extends readonly (infer I)[]
-									? I
+						| (NonNullable<T.NamedNodeGroupChildren.Loose> extends infer Q
+								? Q extends { readonly namedNodeExpressions?: infer E }
+									? E extends readonly (infer I)[]
+										? I
+										: never
 									: never
 								: never)
 					>;
@@ -2456,9 +2469,11 @@ export namespace NamedNodeGroupAnchoredLast {
 			| (OmitEach<NonNullable<ConfigOf<T.NamedNodeGroupAnchoredLast>>, 'namedNodeExpressions'> & {
 					namedNodeExpressions: ReadonlyArray<
 						| T.NamedNodeExpressionArm.BuildArgs[0]
-						| (NonNullable<ConfigOf<T.NamedNodeGroupAnchoredLast>> extends { readonly namedNodeExpressions?: infer E }
-								? E extends readonly (infer I)[]
-									? I
+						| (NonNullable<ConfigOf<T.NamedNodeGroupAnchoredLast>> extends infer Q
+								? Q extends { readonly namedNodeExpressions?: infer E }
+									? E extends readonly (infer I)[]
+										? I
+										: never
 									: never
 								: never)
 					>;
@@ -2470,9 +2485,11 @@ export namespace NamedNodeGroupAnchoredLast {
 			| (OmitEach<NonNullable<T.NamedNodeGroupAnchoredLast.Loose>, 'namedNodeExpressions'> & {
 					namedNodeExpressions: ReadonlyArray<
 						| T.NamedNodeExpressionArm.LooseArgs[0]
-						| (NonNullable<T.NamedNodeGroupAnchoredLast.Loose> extends { readonly namedNodeExpressions?: infer E }
-								? E extends readonly (infer I)[]
-									? I
+						| (NonNullable<T.NamedNodeGroupAnchoredLast.Loose> extends infer Q
+								? Q extends { readonly namedNodeExpressions?: infer E }
+									? E extends readonly (infer I)[]
+										? I
+										: never
 									: never
 								: never)
 					>;
@@ -2569,6 +2586,16 @@ export namespace Dedent {
 	export type BuildArgs = DedentNs['BuildArgs'];
 	export type LooseArgs = DedentNs['LooseArgs'];
 	export type Kind = TSKindId.Dedent;
+}
+export namespace Underscore {
+	export type Config = UnderscoreNs['Config'];
+	export type Bound = UnderscoreNs['Bound'];
+	export type Parsed = UnderscoreNs['Bound'];
+	export type Loose = UnderscoreNs['Loose'];
+	export type LooseConfig = UnderscoreNs['LooseConfig'];
+	export type BuildArgs = UnderscoreNs['BuildArgs'];
+	export type LooseArgs = UnderscoreNs['LooseArgs'];
+	export type Kind = TSKindId.Underscore;
 }
 export namespace Identifier {
 	export type Config = IdentifierNs['Config'];

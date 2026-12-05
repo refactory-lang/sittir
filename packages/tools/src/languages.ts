@@ -1,4 +1,7 @@
 import type { Language, LanguageAPI } from '@sittir/types';
+import type { CsharpAPI } from '@sittir/csharp';
+import type { GoAPI } from '@sittir/go';
+import type { JavaAPI } from '@sittir/java';
 import type { PythonAPI } from '@sittir/python';
 import type { RegexAPI } from '@sittir/regex';
 import type { RustAPI } from '@sittir/rust';
@@ -6,6 +9,9 @@ import type { ScmAPI } from '@sittir/scm';
 import type { TypescriptAPI } from '@sittir/typescript';
 
 export interface LanguageApis {
+	readonly csharp: CsharpAPI;
+	readonly go: GoAPI;
+	readonly java: JavaAPI;
 	readonly python: PythonAPI;
 	readonly regex: RegexAPI;
 	readonly rust: RustAPI;

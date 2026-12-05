@@ -19,8 +19,8 @@ pub struct RecordShape {
     pub words: u32,
     pub built_words: u32,
     pub cells: &'static [CellShape],
-    /// Each cell and flag, in the order the kind's render body writes their
-    /// slots.
+    /// Each cell and presence slot, in the order the kind's render body
+    /// writes their slots.
     pub order: &'static [BodySlot],
     /// What the kind's render body writes at its `Side::Before` and
     /// `Side::After` edges, nearest the edge first.
@@ -36,13 +36,16 @@ impl RecordShape {
 }
 
 /// A slot a kind's render body writes: an index into `RecordShape::cells`,
-/// or a flag, which has no cell: the word and bit that hold it, the kind
-/// its keyword shows as, and the tokens its keyword is, the stored one
-/// first and then each raw symbol the grammar folds into it.
+/// or a presence slot, which has no cell: a flag, the word and bit that
+/// hold it, or a count, the word that holds how many times its keyword
+/// occurs; with the kind its keyword shows as, and the tokens its keyword
+/// is, the stored one first and then each raw symbol the grammar folds
+/// into it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BodySlot {
     Cell(u8),
     Flag { word: u32, bit: u8, kind: KindId, tokens: &'static [KindId], field: Option<FieldId> },
+    Count { word: u32, kind: KindId, tokens: &'static [KindId], field: Option<FieldId> },
 }
 
 /// One part of a kind's render body at an edge.
@@ -59,6 +62,12 @@ pub enum EdgePart {
     List { cell: u8, separator: KindId },
     /// A fixed token the body writes there when `slot` is present.
     Guarded { slot: BodySlot, token: KindId },
+    /// A slot under an arm the body picks by the slot's kind: its content is
+    /// the edge when it is present and its kind is one of `kinds`.
+    SlotOfKind { slot: BodySlot, kinds: &'static [KindId] },
+    /// A fixed token under an arm the body picks by `slot`'s kind: the edge
+    /// when `slot` is present and its kind is one of `kinds`.
+    GuardedByKind { slot: BodySlot, kinds: &'static [KindId], token: KindId },
 }
 
 /// One slot's cell in a record: in a parsed record, its first word and

@@ -65,6 +65,7 @@ import {
 	admitAliasContent,
 	admitSplicedEnvelope,
 	coerceKindEnumStorage,
+	countStorage,
 	kindIdStorage,
 	listStorage,
 	numberText,
@@ -112,10 +113,9 @@ export const _reservedWordList_buildIdentifier = [
 ] as const;
 export type _ReservedWord_buildIdentifier = (typeof _reservedWordList_buildIdentifier)[number];
 export const _reservedWords_buildIdentifier: ReadonlySet<string> = new Set(_reservedWordList_buildIdentifier);
-export const _leafRe_buildImportPrefix = /^(?:(?:\.)+)$/u;
+export const _leafRe_buildFormatSpecifierText = /^(?:(?:[^{}\n]+))$/u;
 export const _leafRe_buildTypeConversion = /^(?:(?:![a-z]))$/u;
 export const _leafRe_buildIdentifier = /^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u;
-export const _leafRe_buildFormatSpecifierText = /^(?:(?:[^{}\n]+))$/u;
 export const _leafRe_buildIntegerDecimalImaginary = /^(?:(?:(?:[0-9]+_?))+(?:[jJ]))$/u;
 export const _leafRe_buildIntegerDecimalPlain = /^(?:(?:(?:[0-9]+_?))+)$/u;
 export const _leafRe_buildLineContinuationNewline = /^(?:\\(?:\r)?\n)$/u;
@@ -465,16 +465,17 @@ function buildImportStatement$with$names(this: Received<Held>, ...args: unknown[
 	return buildImportStatement$with(receiverOf(this, '$with.names'), 'names', args);
 }
 
-export function buildImportPrefix(text: string): T.ImportPrefix.Bound {
-	if (typeof text !== 'string') throw new Error(`import_prefix: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`import_prefix: text must be non-empty`);
-	if (!_leafRe_buildImportPrefix.test(text))
-		throw new Error(`import_prefix: text does not match pattern: ${describeValue(text)}`);
+export function buildImportPrefix(config: T.ImportPrefix.Config): T.ImportPrefix.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportPrefix, [config]);
+	const _dot = countStorage(config.dots, 1, 'dots');
 	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'import_prefix', { dots: _dot });
 	const node = {
 		$type: TSKindId.ImportPrefix as const,
+		_dot,
 		$_layout: undefined,
-		$text: () => text,
+		$with: undefined as unknown as object,
+		dots: () => _dot,
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
 		toJSON: refuseJSON,
@@ -483,29 +484,46 @@ export function buildImportPrefix(text: string): T.ImportPrefix.Bound {
 		$engine: handle && (() => handle.current),
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
+		[INPUT]: config,
 		[Symbol.dispose]: releaseNothing
 	};
+	node.$with = { dots: buildImportPrefix$with$dots, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ImportPrefix.Bound;
 }
 
+function buildImportPrefix$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ImportPrefix.Config;
+	switch (setter) {
+		case 'dots':
+			return applySetter(args, (value: Admit<NonNullable<T.ImportPrefix.Config>['dots']>) =>
+				rebuilt(node, handle, () => buildImportPrefix({ ...config, dots: value }))
+			);
+	}
+	throw new Error(`import_prefix has no $with.${setter}`);
+}
+function buildImportPrefix$with$dots(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildImportPrefix$with(receiverOf(this, '$with.dots'), 'dots', args);
+}
+
 export function buildRelativeImport<
-	DotsSlot extends T.RelativeImport.Config['dots'],
+	LevelSlot extends T.RelativeImport.Config['level'],
 	NameSlot extends T.RelativeImport.Config['name']
->(config: RefusingConfig<T.RelativeImport.Config, { dots: DotsSlot; name: NameSlot }>): T.RelativeImport.Bound;
+>(config: RefusingConfig<T.RelativeImport.Config, { level: LevelSlot; name: NameSlot }>): T.RelativeImport.Bound;
 export function buildRelativeImport(config: T.RelativeImport.Config): T.RelativeImport.Bound {
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [config]);
-	const _dots = config.dots;
+	const _level = config.level;
 	const _name = config.name;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'relative_import', { dots: _dots, name: _name });
+	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, name: _name });
 	const node = {
 		$type: TSKindId.RelativeImport as const,
-		_dots,
+		_level,
 		_name,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		dots: () => hydrateStoredSlot(node, '_dots'),
+		level: () => hydrateStoredSlot(node, '_level'),
 		name: () => hydrateStoredSlot(node, '_name'),
 		$render: () => renderText(handle, node),
 		toString: () => node.$render(),
@@ -518,7 +536,7 @@ export function buildRelativeImport(config: T.RelativeImport.Config): T.Relative
 		[INPUT]: config,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { dots: buildRelativeImport$with$dots, name: buildRelativeImport$with$name, [RECEIVER]: node };
+	node.$with = { level: buildRelativeImport$with$level, name: buildRelativeImport$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RelativeImport.Bound;
 }
@@ -527,9 +545,9 @@ function buildRelativeImport$with(node: Held, setter: string, args: readonly unk
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.RelativeImport.Config;
 	switch (setter) {
-		case 'dots':
+		case 'level':
 			return applySetter(args, (value: Admit<T.ImportPrefix>) =>
-				rebuilt(node, handle, () => buildRelativeImport({ ...config, dots: value }))
+				rebuilt(node, handle, () => buildRelativeImport({ ...config, level: value }))
 			);
 		case 'name':
 			return applySetter(args, (value?: Admit<T.DottedName>) =>
@@ -538,8 +556,8 @@ function buildRelativeImport$with(node: Held, setter: string, args: readonly unk
 	}
 	throw new Error(`relative_import has no $with.${setter}`);
 }
-function buildRelativeImport$with$dots(this: Received<Held>, ...args: unknown[]): unknown {
-	return buildRelativeImport$with(receiverOf(this, '$with.dots'), 'dots', args);
+function buildRelativeImport$with$level(this: Received<Held>, ...args: unknown[]): unknown {
+	return buildRelativeImport$with(receiverOf(this, '$with.level'), 'level', args);
 }
 function buildRelativeImport$with$name(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildRelativeImport$with(receiverOf(this, '$with.name'), 'name', args);
@@ -4156,12 +4174,12 @@ export function buildUnionPattern(
 	config: WidenSlots<T.UnionPattern.Config, { left: Admit<T.SimplePattern>; right: Admit<T.SimplePattern> }>
 ): T.UnionPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.UnionPattern, [config]);
-	const _left = admitSplicedEnvelope(
+	const _left = admitSplicedEnvelope<NonNullable<T.UnionPattern['_left']>>(
 		kindIdStorage<NonNullable<T.UnionPattern['_left']>>(config.left),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'UnionPattern.left'
 	);
-	const _right = admitSplicedEnvelope(
+	const _right = admitSplicedEnvelope<NonNullable<T.UnionPattern['_right']>>(
 		kindIdStorage<NonNullable<T.UnionPattern['_right']>>(config.right),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'UnionPattern.right'
@@ -4363,7 +4381,7 @@ export function buildKeyValuePattern(
 	config: WidenSlots<T.KeyValuePattern.Config, { key: Admit<T.SimplePattern> }>
 ): T.KeyValuePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeyValuePattern, [config]);
-	const _key = admitSplicedEnvelope(
+	const _key = admitSplicedEnvelope<NonNullable<T.KeyValuePattern['_key']>>(
 		kindIdStorage<NonNullable<T.KeyValuePattern['_key']>>(config.key),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'KeyValuePattern.key'
@@ -4446,7 +4464,7 @@ export function buildKeywordPattern(
 ): T.KeywordPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordPattern, [config]);
 	const _name = config.name;
-	const _pattern = admitSplicedEnvelope(
+	const _pattern = admitSplicedEnvelope<NonNullable<T.KeywordPattern['_pattern']>>(
 		kindIdStorage<NonNullable<T.KeywordPattern['_pattern']>>(config.pattern),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'KeywordPattern.pattern'
@@ -5416,8 +5434,8 @@ export function buildAsPattern(config: T.AsPattern.Config): T.AsPattern.Bound {
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 		[
 			[
-				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 69, 70,
-				71, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
+				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 70, 71,
+				72, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -8734,6 +8752,30 @@ function buildFormatSpecifier$with$elements(this: Received<Held>, ...args: unkno
 	return buildFormatSpecifier$with(receiverOf(this, '$with.elements'), 'elements', args);
 }
 
+export function buildFormatSpecifierText(text: string): T.FormatSpecifierText.Bound {
+	if (typeof text !== 'string') throw new Error(`format_specifier_text: text must be a string: ${describeValue(text)}`);
+	if (text.length === 0) throw new Error(`format_specifier_text: text must be non-empty`);
+	if (!_leafRe_buildFormatSpecifierText.test(text))
+		throw new Error(`format_specifier_text: text does not match pattern: ${describeValue(text)}`);
+	const handle = currentHandle();
+	const node = {
+		$type: TSKindId.FormatSpecifierText as const,
+		$_layout: undefined,
+		$text: () => text,
+		$render: () => renderText(handle, node),
+		toString: () => node.$render(),
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && (() => handle.current),
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.FormatSpecifierText.Bound;
+}
+
 export function buildTypeConversion(text: string): T.TypeConversion.Bound {
 	if (typeof text !== 'string') throw new Error(`type_conversion: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`type_conversion: text must be non-empty`);
@@ -10005,30 +10047,6 @@ function buildSliceGroup$with(node: Held, setter: string, args: readonly unknown
 }
 function buildSliceGroup$with$expression(this: Received<Held>, ...args: unknown[]): unknown {
 	return buildSliceGroup$with(receiverOf(this, '$with.expression'), 'expression', args);
-}
-
-export function buildFormatSpecifierText(text: string): T.FormatSpecifierText.Bound {
-	if (typeof text !== 'string') throw new Error(`format_specifier_text: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`format_specifier_text: text must be non-empty`);
-	if (!_leafRe_buildFormatSpecifierText.test(text))
-		throw new Error(`format_specifier_text: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	const node = {
-		$type: TSKindId.FormatSpecifierText as const,
-		$_layout: undefined,
-		$text: () => text,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && (() => handle.current),
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FormatSpecifierText.Bound;
 }
 
 export function buildTypeParams<V extends Admit<T.TypeParamsItems>>(
@@ -14163,7 +14181,7 @@ export function buildSuiteInline(...args: unknown[]) {
 }
 function _buildSuiteInline(value: Admit<T.SimpleStatementsElements | Admit<T.SimpleStatements>>): T.SuiteInline.Bound {
 	const _statements = hydrateStored(
-		admitSplicedEnvelope(
+		admitSplicedEnvelope<NonNullable<T.SuiteInline['_statements']>>(
 			value,
 			[TSKindId.SimpleStatements, 'statements', 'simple_statements'],
 			'SuiteInline.statements'
@@ -15847,7 +15865,7 @@ export type FluentKindMap = {
 	module: T.Module.Bound;
 	_simple_statements: T.SimpleStatements.Bound;
 	import_statement: T.ImportStatement.Bound;
-	import_prefix: T.ImportPrefix;
+	import_prefix: T.ImportPrefix.Bound;
 	relative_import: T.RelativeImport.Bound;
 	future_import_statement: T.FutureImportStatement.Bound;
 	import_from_statement: T.ImportFromStatement.Bound;
@@ -15958,6 +15976,7 @@ export type FluentKindMap = {
 	interpolation: T.Interpolation.Bound;
 	not_escape_sequence: T.NotEscapeSequence;
 	format_specifier: T.FormatSpecifier.Bound;
+	format_specifier_text: T.FormatSpecifierText;
 	type_conversion: T.TypeConversion;
 	identifier: T.Identifier;
 	true: T.True;
@@ -15977,7 +15996,6 @@ export type FluentKindMap = {
 	subscripts: T.Subscripts.Bound;
 	dictionary_elements: T.DictionaryElements.Bound;
 	slice_group: T.SliceGroup.Bound;
-	format_specifier_text: T.FormatSpecifierText;
 	type_params: T.TypeParams.Bound;
 	type_params_items: T.TypeParamsItems.Bound;
 	tuple_pattern_elements: T.TuplePatternElements.Bound;
@@ -16171,6 +16189,7 @@ export const _factoryMap = {
 	interpolation: buildInterpolation,
 	not_escape_sequence: buildNotEscapeSequence,
 	format_specifier: buildFormatSpecifier,
+	format_specifier_text: buildFormatSpecifierText,
 	type_conversion: buildTypeConversion,
 	identifier: buildIdentifier,
 	true: buildTrue,
@@ -16190,7 +16209,6 @@ export const _factoryMap = {
 	subscripts: buildSubscripts,
 	dictionary_elements: buildDictionaryElements,
 	slice_group: buildSliceGroup,
-	format_specifier_text: buildFormatSpecifierText,
 	type_params: buildTypeParams,
 	type_params_items: buildTypeParamsItems,
 	tuple_pattern_elements: buildTuplePatternElements,

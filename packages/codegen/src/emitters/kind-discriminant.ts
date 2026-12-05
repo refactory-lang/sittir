@@ -40,6 +40,12 @@ export function collectKindEntries(nodeMap: NodeMap, generatedIdTables: Generate
 	return entries;
 }
 
+export function kindEnumEntryOf(entry: GeneratedKindEntry, kindEntries: readonly KindEnumEntry[]): KindEnumEntry {
+	const found = kindEntries.find((candidate) => candidate.id === entry.id && candidate.kind === entry.kind);
+	if (found === undefined) throw new Error(`TSKindId: the catalog row '${entry.kind}' (${entry.id}) has no member`);
+	return found;
+}
+
 export function findKindEntry(kindEntries: readonly KindEnumEntry[], kind: string): KindEnumEntry | undefined {
 	return findEntryForKindName(kindEntries, kind);
 }

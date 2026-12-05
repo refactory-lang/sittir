@@ -40,6 +40,7 @@ import {
 	isRequired,
 	isMultiple,
 	isNonEmpty,
+	storageCollapsesMultiplicity,
 	hasOptionalElements,
 	deriveSlotCardinality,
 	deriveChildrenCardinality,
@@ -51,24 +52,23 @@ import {
 	AssembledLeaf,
 	AssembledPattern,
 	AssembledList,
+	canonicalSeparatedListField,
 	isFixedTextLeaf,
 	slotFilledWhenOmitted,
 	isTextStorage,
 	textStoragesOf,
-	unresolvedEnumTexts,
-	valueParseKindsOf,
-	valueParseLabelsOf
+	unresolvedEnumTexts
 } from '../compiler/model/node-map.ts';
 import { matchesWordShape } from '../util/word-matcher.ts';
 import { findOwnKindEntry } from '../dsl/symbol-table.ts';
 import { GLOBAL_WORDSET } from '../dsl/rule-metadata.ts';
-import type { RenderRule } from '../types/rule.ts';
+import type { DelimiterMode, RenderRule } from '../types/rule.ts';
 
 export function isSlotBearingCompound(node: AssembledNode): node is SlotBearingCompound {
 	return node instanceof AbstractAssembledCompound;
 }
 
-export { isAuthoredCompound };
+export { isAuthoredCompound, canonicalSeparatedListField };
 
 export function isTextLeaf(
 	node: AssembledNode
@@ -76,8 +76,30 @@ export function isTextLeaf(
 	return isBuilderTextLeaf(node) || node instanceof AssembledPattern || node instanceof AssembledEnum;
 }
 
-export function canonicalSeparatedListField(node: AssembledList): AssembledNonterminal {
-	return node.slots.find((f) => f.arity === 'many') ?? node.slots[0]!;
+export interface ListDelimiters {
+	readonly separator: string;
+	readonly leadingDelimiter: DelimiterMode | 'none';
+	readonly trailingDelimiter: DelimiterMode | 'none';
+}
+
+export function listDelimitersOf(slot: AssembledNonterminal | undefined, node: AssembledNode | AbstractAssembledCompound): ListDelimiters {
+	const delimiters: ListDelimiters = {
+		separator: slot?.separator ?? '',
+		leadingDelimiter: slot?.leadingDelimiter ?? 'none',
+		trailingDelimiter: slot?.trailingDelimiter ?? 'none'
+	};
+	if (node instanceof AssembledList) return delimiters;
+	for (const [side, mode] of [['leading', delimiters.leadingDelimiter], ['trailing', delimiters.trailingDelimiter]] as const) {
+		if (mode !== 'optional') continue;
+		throw emitShapeFailure({
+			code: 'optional-delimiter-on-compound-slot',
+			ownerKind: node.kind,
+			slotName: slot?.name,
+			message: `slot '${slot?.name}' of '${node.kind}' takes an optional ${side} separator, which only a list kind records per node`,
+			details: { side, separator: delimiters.separator }
+		});
+	}
+	return delimiters;
 }
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import {
@@ -88,7 +110,7 @@ import {
 	kindDiscriminantExprForId,
 	kindDiscriminantExprForLiteral
 } from './kind-discriminant.ts';
-import { emptyForms } from '../compiler/model/trivia.ts';
+import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 
 export { isRequired, isMultiple, isNonEmpty, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
 
@@ -168,7 +190,7 @@ export function slotAliases(f: AssembledNonterminal, nodeMap: NodeMap): Assemble
 	const aliases: AssembledAlias[] = [];
 	for (const kind of expandAndDedupeContentTypes(slotKindNames(f), nodeMap)) {
 		const node = nodeMap.nodes.get(kind);
-		if (node instanceof AssembledAlias && node.rawFactoryName !== undefined) aliases.push(node);
+		if (node instanceof AssembledAlias && node.rawFactoryName !== undefined && node.aliasStorageNode === undefined) aliases.push(node);
 	}
 	return aliases;
 }
@@ -353,7 +375,7 @@ function optionalChoiceTexts(field: AssembledNonterminal, nodeMap: NodeMap): Rea
 	return texts;
 }
 
-export function keywordPresenceKind(field: AssembledNonterminal, nodeMap: NodeMap): 'boolean' | 'bitflag' | null {
+export function keywordPresenceKind(field: AssembledNonterminal, nodeMap: NodeMap): 'boolean' | 'count' | 'bitflag' | null {
 	if (field.values.length === 0 || field.registeredOption === 'choice') return null;
 
 	if (field.values.every((v) => v.multiplicity === 'optional') && optionalChoiceTexts(field, nodeMap)?.size === 1) return 'boolean';
@@ -366,13 +388,14 @@ export function keywordPresenceKind(field: AssembledNonterminal, nodeMap: NodeMa
 		literals.push(lit);
 	}
 	const distinct = new Set(literals);
-	if (distinct.size === 1) return 'boolean';
+	if (distinct.size === 1) return 'count';
 	if (distinct.size >= 2) return 'bitflag';
 	return null;
 }
 
 export function keywordPresenceStorage(field: AssembledNonterminal, nodeMap: NodeMap): TextValueStorage | undefined {
-	if (keywordPresenceKind(field, nodeMap) !== 'boolean') return undefined;
+	const kind = keywordPresenceKind(field, nodeMap);
+	if (kind !== 'boolean' && kind !== 'count') return undefined;
 	for (const v of field.values) {
 		const storage = valueStorageOf(v, nodeMap);
 		const leaf = storage === undefined ? undefined : textStoragesOf(storage)[0];
@@ -403,19 +426,23 @@ export function keywordPresenceIsNonEmptyRepeat(field: AssembledNonterminal): bo
 	return field.values.every((v) => v.multiplicity === 'nonEmptyArray');
 }
 
-export type PrimitiveFieldStorage = { kind: 'boolean'; text: string } | { kind: 'verbatim' };
+export function countLeastOf(field: AssembledNonterminal): 0 | 1 {
+	return keywordPresenceIsNonEmptyRepeat(field) ? 1 : 0;
+}
+
+export type PrimitiveFieldStorage = { kind: 'boolean' | 'count'; text: string } | { kind: 'verbatim' };
 
 export function classifyPrimitiveField(
 	field: AssembledNonterminal,
 	nodeMap: NodeMap
 ): PrimitiveFieldStorage | undefined {
-	if (isMultiple(field)) return undefined;
 	if (field.values.length === 0) return undefined;
 	const info = resolveFieldStorageInfo(field, nodeMap);
-	if (info.kind === 'boolean') {
+	if (info.kind === 'boolean' || info.kind === 'count') {
 		const text = info.texts[0];
-		return text !== undefined ? { kind: 'boolean', text } : undefined;
+		return text !== undefined ? { kind: info.kind, text } : undefined;
 	}
+	if (isMultiple(field)) return undefined;
 	if (!field.values.every((v) => isTerminalValue(v) || isPatternValue(v))) return undefined;
 	if (info.kind === 'verbatim') return { kind: 'verbatim' };
 	if (info.kind === 'kindEnum' && info.enumKinds.every((k) => nodeMap.nodes.get(k)?.hidden === false)) {
@@ -561,14 +588,14 @@ function classifyFieldStorageInfo(
 	owner?: AssembledNode
 ): FieldStorageInfo {
 	const keywordKind = keywordPresenceKind(field, nodeMap);
-	if (keywordKind === 'boolean') {
+	if (keywordKind === 'boolean' || keywordKind === 'count') {
 		const text = keywordPresenceValue(field, nodeMap);
 		return {
-			kind: 'boolean',
+			kind: keywordKind,
 			texts: text ? [text] : [],
 			enumKinds: [],
 			enumKindsById: new Map(),
-			collapsesMultiplicity: true
+			collapsesMultiplicity: storageCollapsesMultiplicity(keywordKind)
 		};
 	}
 	if (keywordKind === 'bitflag') {
@@ -577,7 +604,7 @@ function classifyFieldStorageInfo(
 			texts: keywordPresenceValues(field, nodeMap),
 			enumKinds: [],
 			enumKindsById: new Map(),
-			collapsesMultiplicity: true
+			collapsesMultiplicity: storageCollapsesMultiplicity('bitflag')
 		};
 	}
 
@@ -782,9 +809,9 @@ export function finalSeatOf(slot: AssembledNonterminal): { readonly rest: Assemb
 	return { rest: slot.with({ values: slot.values.filter((v) => v.final !== true) }), last: slot.with({ values: last }) };
 }
 
-export function slotListTypeOf(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable'): string {
+export function slotListTypeOf(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string {
 	const seat = finalSeatOf(slot);
-	if (seat === undefined) return arrayTypeOf(isNonEmpty(slot), element(slot), form);
+	if (seat === undefined) return arrayTypeOf(isNonEmpty(slot) || armRequired, element(slot), form);
 	return `${form === 'readonly' ? 'readonly ' : ''}[...${parenthesizeUnion(element(seat.rest))}[], ${element(seat.last)}]`;
 }
 
@@ -979,11 +1006,11 @@ export interface SoleSlotFacts {
 	readonly nonEmpty: boolean;
 }
 
-export function soleSlotFacts(node: AssembledNode, _nodeMap: NodeMap): SoleSlotFacts | null {
+export function soleSlotFacts(node: AssembledNode, nodeMap: NodeMap): SoleSlotFacts | null {
 	if (!isSlotBearingCompound(node)) return null;
 	const slot = node.soleSlot;
 	if (slot === undefined) return null;
-	return { slot, multiple: isMultiple(slot), required: isRequired(slot), nonEmpty: isNonEmpty(slot) };
+	return { slot, multiple: isListStorage(slot, nodeMap), required: isRequired(slot), nonEmpty: isNonEmpty(slot) };
 }
 
 export interface KindEnumTextEntry {
@@ -1165,6 +1192,10 @@ export function leadingOptionsOf(node: AssembledNode, nodeMap: NodeMap): Leading
 		: { type: `T.${node.typeName}.Options`, keys: registered.map((slot) => slot.propertyName) };
 }
 
+export function isListStorage(f: AssembledNonterminal, nodeMap: NodeMap): boolean {
+	return isMultiple(f) && !resolveFieldStorageInfo(f, nodeMap).collapsesMultiplicity;
+}
+
 export function classifyFactoryShape(
 	node: AssembledNode,
 	nodeMap: NodeMap,
@@ -1177,7 +1208,7 @@ export function classifyFactoryShape(
 	if (node instanceof AbstractAssembledCompound) {
 		const slot = node.soleSlot;
 		if (slot !== undefined) {
-			if (isMultiple(slot)) return 'spread';
+			if (isListStorage(slot, nodeMap)) return 'spread';
 			if (!resolveDirectFactorySlot(node, nodeMap)) return 'config';
 			return forwardedTargetKind(node, nodeMap) !== null ? 'forwarded' : 'direct';
 		}
@@ -1262,13 +1293,6 @@ export function expandToConcreteParseKinds(names: readonly string[], nodeMap: No
 export interface WireRoutes {
 	readonly fields: readonly string[];
 	readonly kinds: readonly string[];
-}
-
-export function wireRoutesOf(slot: AssembledNonterminal, nodeMap: NodeMap): WireRoutes {
-	if (!slot.isUnnamed) return { fields: [], kinds: [] };
-	const fields = valueParseLabelsOf(slot);
-	const kindNames = valueParseKindsOf(slot).filter((k) => !fields.includes(k));
-	return { fields, kinds: kindNames.length > 0 ? expandToConcreteParseKinds(kindNames, nodeMap) : [] };
 }
 
 export function classifyFactoryEmission(
@@ -1471,7 +1495,7 @@ export function plainParams(params: string): RefusingParams {
 export function refusingParam(
 	label: string,
 	type: string,
-	shape: { readonly optional?: boolean; readonly rest?: boolean; readonly loose?: LooseRefusal; readonly numeric?: string; readonly branch?: string } = {}
+	shape: { readonly optional?: boolean; readonly rest?: boolean; readonly loose?: LooseRefusal; readonly numeric?: string } = {}
 ): RefusingParams {
 	const typeParam = shape.rest ? 'A' : 'V';
 	const refusal = refuseUndeclared(typeParam, shape.loose === undefined ? undefined : type, shape.loose);
@@ -1483,7 +1507,7 @@ export function refusingParam(
 			: shape.optional
 				? `...${label}: [${label}?: ${typeParam}] & ${refusal}`
 				: `${label}: ${typeParam} & ${refusal}`,
-		...(shape.loose === undefined ? {} : { seat: { generic, declared: type, signed: shape.loose.signed, ...(shape.numeric === undefined ? {} : { numeric: shape.numeric }), ...(shape.branch === undefined ? {} : { branch: shape.branch }) } })
+		...(shape.loose === undefined ? {} : { seat: { generic, declared: type, signed: shape.loose.signed, ...(shape.numeric === undefined ? {} : { numeric: shape.numeric }) } })
 	};
 }
 
@@ -1522,45 +1546,63 @@ export function optionalRefusing(refusing: RefusingParams): RefusingParams {
 		: { typeParams: refusing.typeParams, params, ...carriedFlagsOf(refusing) };
 }
 
-export function declaredOverload(head: string, refusing: RefusingParams, returnType: string): string {
-	return `${head}${refusing.typeParams}(${refusing.params}): ${returnType};`;
+type ParamSeat = NonNullable<RefusingParams['seat']>;
+
+function seatRefusalArgs(seat: ParamSeat, padded: boolean): string {
+	if (seat.numeric !== undefined) return `, ${seat.signed}, ${seat.numeric}`;
+	if (padded) return `, ${seat.signed}, undefined, {}`;
+	return seat.signed ? ', true' : '';
 }
 
-export function functionTypeOf(refusing: RefusingParams, returnType: string): string {
+function seatOverloads(head: string, seat: ParamSeat, returnType: string): string[] {
+	const input = (typeParam: string): string => `RefusingInput<${typeParam}, ${seat.declared}${seatRefusalArgs(seat, false)}>`;
+	if (seat.generic === 'Seat') return [`${head}<const A extends ${seat.declared}>(...args: ${input('A')}): ${returnType};`];
+	if (seat.generic === 'ConfigSeat') return [`${head}<const I extends ${seat.declared}>(input: ${input('I')}): ${returnType};`];
+	return [`${head}<const I extends ${seat.declared} | undefined>(input: ${input('I')}): ${returnType};`, `${head}(input?: undefined): ${returnType};`];
+}
+
+export function declaredOverload(head: string, refusing: RefusingParams, returnType: string): string {
+	return refusing.seat === undefined ? `${head}${refusing.typeParams}(${refusing.params}): ${returnType};` : seatOverloads(head, refusing.seat, returnType).join('\n');
+}
+
+export function functionTypeOf(refusing: RefusingParams, returnType: string, branch?: string): string {
 	return refusing.seat === undefined
 		? `${refusing.typeParams}(${refusing.params}) => ${returnType}`
-		: `${refusing.seat.generic}<${refusing.seat.declared}, ${returnType}${
-					refusing.seat.numeric === undefined
-						? refusing.seat.branch === undefined
-							? refusing.seat.signed
-								? ', true'
-								: ''
-							: `, ${refusing.seat.signed}, undefined, {}`
-						: `, ${refusing.seat.signed}, ${refusing.seat.numeric}`
-				}${refusing.seat.branch === undefined ? '' : `, ${refusing.seat.branch}`}>`;
+		: `${refusing.seat.generic}<${refusing.seat.declared}, ${returnType}${seatRefusalArgs(refusing.seat, branch !== undefined)}${branch === undefined ? '' : `, ${branch}`}>`;
 }
 
 export function withEmptyOverload(
-	nodeMap: NodeMap,
+	ctx: InnerSideCtx,
 	kind: string,
 	head: string,
 	lines: readonly string[],
 	general?: string
 ): string[] {
-	const empty = emptyForms(nodeMap).get(kind);
+	const empty = emptyForms(ctx).get(kind);
 	if (empty === undefined) return [...lines];
 	return [`${head}(): T.${empty.typeName};`, ...(general === undefined ? [] : [general]), ...lines];
 }
 
-export interface ArrowBody {
+export interface Implementation {
 	readonly params: string;
 	readonly returnType: string;
 	readonly body: readonly string[];
 }
 
-export function seatDeclaration(nodeMap: NodeMap, kind: string, name: string, type: string, value: string | ArrowBody): string {
-	const empty = emptyForms(nodeMap).get(kind);
-	const expr = typeof value === 'string' ? value : [`(${value.params}): ${value.returnType} => {`, ...value.body, '}'].join('\n');
+export function seatFunction(ctx: InnerSideCtx, kind: string, name: string, seats: readonly RefusingParams[], implementation: Implementation): string {
+	const head = `export function ${name}`;
+	return [
+		...withEmptyOverload(ctx, kind, head, [
+			...seats.map((seat) => declaredOverload(head, seat, implementation.returnType)),
+			`${head}(${implementation.params}): ${implementation.returnType} {`
+		]),
+		...implementation.body,
+		'}'
+	].join('\n');
+}
+
+export function seatDeclaration(ctx: InnerSideCtx, kind: string, name: string, type: string, expr: string): string {
+	const empty = emptyForms(ctx).get(kind);
 	return empty === undefined
 		? `export const ${name}: ${type} = ${expr};`
 		: `export const ${name}: EmptyForm<T.${empty.typeName}, ${type}> = withEmptyForm(${expr});`;

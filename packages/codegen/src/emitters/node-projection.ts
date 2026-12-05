@@ -24,7 +24,7 @@ import { queryRoutesOf } from './client-utils.ts';
 import { canonicalSeparatedListField, fieldTypeComponents, isTextLeaf, slotDropKindIds, slotKindNames } from './shared.ts';
 import { affixedInterior, interiorOf } from './interior.ts';
 import { ruleListParts } from '../dsl/rule-patterns.ts';
-import { rustStringLiteral } from './render-body.ts';
+import { rustStringLiteral } from '../util/string-literal.ts';
 import { STRING, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
 import type { RenderRule } from '../types/rule.ts';
 import { rustFieldIdent } from './node-common.ts';
@@ -358,6 +358,7 @@ function envelopeConcreteContents(envelope: AssembledAlias, nodeMap: NodeMap): A
 }
 
 export function envelopeListOf(envelope: AssembledAlias, nodeMap: NodeMap): AssembledNode | undefined {
+	if (envelope.aliasStorageNode !== undefined) return undefined;
 	const contents = envelopeConcreteContents(envelope, nodeMap);
 	const lists = contents.filter((content) => content instanceof AssembledList);
 	if (new Set(lists.map((list) => list.kind)).size > 1) {
@@ -422,7 +423,7 @@ function refuseFlatListCycle(list: AssembledNode, ctx: ReadFactsCtx): void {
 				seen.add(kind);
 				const held = ctx.nodeMap.nodes.get(kind);
 				if (held instanceof AssembledAlias) {
-					if (envelopeContentIsList(held, ctx.nodeMap)) continue;
+					if (held.aliasStorageNode !== undefined || envelopeContentIsList(held, ctx.nodeMap)) continue;
 					for (const content of envelopeContentKinds(held)) reach(content, from, [...envelopes, kind]);
 				} else if (held !== undefined && listItemSlot(held) !== undefined) {
 					const path = [...trail, from, ...envelopes, kind];

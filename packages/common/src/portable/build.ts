@@ -19,7 +19,7 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { builtSlots, builtSteps, buildsOnlyItem, isNumberSlots, leafSeatOf, readsEmptyWhenAbsent, seatSets, spells, takesTextValue, tokenKind } from './facts.ts';
+import { builtSlots, builtSteps, buildsOnlyItem, isNumberSlots, leafSeatOf, literalValueIs, readsEmptyWhenAbsent, seatSets, spells, takesTextValue, tokenKind } from './facts.ts';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
 
 export interface PortableBuildContext {
@@ -62,6 +62,7 @@ class Frame {
 	readonly presets = new Set<string>();
 	input: unknown;
 	mount: string | undefined;
+	merged: string | undefined;
 	seated: PortableCallShape | undefined;
 	delimiter: number | undefined;
 	listed = false;
@@ -149,6 +150,7 @@ const scalarOf = (structure: PortableStructure): number | bigint | undefined =>
 
 const integral = (value: number | bigint): boolean => typeof value === 'bigint' || Number.isSafeInteger(value);
 const isNumber = (value: unknown): value is number | bigint => typeof value === 'number' || typeof value === 'bigint';
+const seatTakes = (seat: PortableSeat, item: unknown): boolean => seat.count === true && isNumber(item);
 const numberScalar = (value: number | bigint): NonNullable<PortableBuildArm['scalar']> => (typeof value === 'bigint' ? 'bigint' : integral(value) ? 'integer' : 'float');
 const taken = (value: number | bigint | boolean, slot: PortableSlotRoute): PortableStructure | undefined => {
 	const path = slot.takers?.[typeof value === 'boolean' ? (value ? 'true' : 'false') : numberScalar(value)];
@@ -338,7 +340,8 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			if ('empty' in test) return test.empty.every((name) => structure[name] === undefined || (Array.isArray(structure[name]) && structure[name].length === 0));
 			if ('flag' in test) return (structure.$flags ?? []).includes(test.flag) === test.set;
 			if ('text' in test) return structure.$value === test.text;
-			if ('boolean' in test) return structure.$value === test.boolean;
+			if ('literal' in test) return literalValueIs(structure.$value, test.literal);
+			if ('spelled' in test) return structure[test.spelled] === test.value;
 			if ('variant' in test) return spelledBy(arm, structure);
 			const value = structure[test.slot];
 			if (value === undefined) return true;
@@ -349,13 +352,23 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const owned = seat === undefined ? undefined : ownedBy(seat);
 			return owned === undefined || owned.size === 0 ? structure : (Object.fromEntries(Object.entries(structure).filter(([key]) => !owned.has(key))) as PortableStructure);
 		};
+		const spelledTests = (arm: PortableBuildArm): readonly Extract<PortablePickTest, { readonly spelled: string }>[] =>
+			arm.when.filter((test): test is Extract<PortablePickTest, { readonly spelled: string }> => 'spelled' in test);
+		const claimsOf = (structure: PortableStructure, arms: readonly PortableBuildArm[]): readonly PortableBuildArm[] =>
+			arms.filter((arm) => spelledTests(arm).length > 0 && spelledTests(arm).every((test) => passes(test, arm, structure, arms)));
+		const holderSlotsOf = (claimed: PortableBuildArm): string =>
+			[...new Set(Object.values(table.paths).flatMap((row) => row.arms.flatMap((holder) => holder.slots.filter((slot) => seatOf(claimed, slot.seats) !== undefined).map((slot) => slot.name))))]
+				.sort()
+				.join(' or ');
 		const pick = (structure: PortableStructure, seats: readonly PortableSeat[] | undefined): Picked | undefined => {
 			const memo = picks.get(structure) ?? picks.set(structure, new Map()).get(structure)!;
 			if (memo.has(seats)) return memo.get(seats);
 			memo.set(seats, undefined);
 			const path = pathOf(structure);
 			const arms = path?.arms ?? [];
+			const claimed = claimsOf(structure, arms);
 			const open = arms.flatMap((arm): Picked[] => {
+				if (claimed.length > 0 && !claimed.includes(arm)) return [];
 				const seat = seats === undefined ? undefined : seatOf(arm, seats, structure);
 				return (seats === undefined ? arm.holders !== undefined : seat === undefined) ? [] : [{ arm, seat }];
 			});
@@ -376,6 +389,11 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			if (seats === undefined && !path.root) {
 				const holders = [...new Set(path.arms.flatMap((arm) => (arm.holders ?? []).map(([holder]) => nameOf(holder))))].sort();
 				throw new Error(`portable build: ${structure.$path} has no root build in ${language}; it builds in a holder slot of ${holders.join(', ')}`);
+			}
+			const claimed = claimsOf(structure, path.arms);
+			if (claimed.length > 0 && !claimed.some((arm) => (seats === undefined ? arm.holders === undefined : seatOf(arm, seats) !== undefined))) {
+				const spelled = spelledTests(claimed[0]!).map((test) => `${test.spelled} ${JSON.stringify(test.value)}`);
+				throw new Error(`portable build: ${structure.$path}'s ${spelled.join(' and ')} builds only in its holder's ${holderSlotsOf(claimed[0]!)} slot`);
 			}
 			if (seats !== undefined && !path.arms.some((arm) => seatOf(arm, seats) !== undefined))
 				throw new Error(`portable build: no ${language} form of ${structure.$path} sits in ${slotsOf(seats)}`);
@@ -411,8 +429,11 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			if (!mountable(host, builder)) return undefined;
 			const entered = mounts(host, builder) ? 1 : 0;
 			const superseded = entered === 0 && frame.presets.has(mounted.key);
+			const merging = mounted.call === 'merge';
+			if (merging && frame.config[mounted.key] !== undefined && !frame.presets.has(mounted.key)) return undefined;
 			if (create) {
 				mountOnto(host, builder);
+				if (merging) host.merged = mounted.key;
 				if (host.mount === builder) for (const [at, outer] of formed) at.form = outer;
 				if (superseded) {
 					delete frame.config[mounted.key];
@@ -479,6 +500,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			return owner.frame;
 		};
 		const set = (frame: Frame, key: string, value: unknown, path: string): void => {
+			if (key === frame.merged) throw new Error(`portable build: ${path} sets ${key} beside the slots merged through ${frame.mount}`);
 			const held = frame.config[key];
 			if (held instanceof Frame) {
 				if (held.input !== undefined || Object.keys(held.config).length > 0) throw new Error(`portable build: ${path} sets ${key} twice`);
@@ -544,7 +566,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				return seated(textOf(value, [seat]), within(seat).slice(depth), false);
 			}
 			const kind = hasKind(value) ? value.$type : undefined;
-			const seat = seats.find((s) => kind !== undefined && s.kinds.includes(kind)) ?? seats[0]!;
+			const seat = seats.find((s) => seatTakes(s, value)) ?? seats.find((s) => kind !== undefined && s.kinds.includes(kind)) ?? seats[0]!;
 			return seated(value, within(seat).slice(depth), false);
 		};
 		const unmounted = (placed: Placed, slot: PortableSlotRoute, path: string): unknown => {
@@ -556,7 +578,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		const described = (item: unknown): string =>
 			isStructure(item) ? item.$path : typeof item === 'string' ? `"${item}"` : hasKind(item) ? nameOf(item.$type) : typeof item;
 		const coerced = (item: unknown, slot: PortableSlotRoute, path: string): unknown => {
-			if (typeof item !== 'boolean' && !isNumber(item)) return item;
+			if ((typeof item !== 'boolean' && !isNumber(item)) || slot.seats.some((seat) => seatTakes(seat, item))) return item;
 			const scalar = taken(item, slot);
 			if (scalar === undefined) throw new Error(`portable build: ${path}'s ${slot.name} builds no ${typeof item === 'boolean' ? item : `${numberScalar(item)} number`}`);
 			return scalar;
@@ -744,7 +766,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const spelledFlags = (structure.$flags ?? []).flatMap((flag) => arm.flags[flag]?.template ?? []);
 			const holes = new Set([...(arm.template?.holes ?? []), ...spelledFlags.flatMap((template) => template.holes)]);
 			const owned = seat === undefined ? new Set<string>() : ownedBy(seat);
-			const emptied = new Set(arm.when.flatMap((test) => ('empty' in test ? test.empty : [])));
+			const emptied = new Set(arm.when.flatMap((test) => ('empty' in test ? test.empty : 'spelled' in test ? [test.spelled] : [])));
 			const values = new Map<string, unknown>(
 				slotKeys(structure).flatMap((name) => (holes.has(name) || owned.has(name) || emptied.has(name) || structure[name] === undefined ? [] : [[name, structure[name]] as const]))
 			);

@@ -2387,12 +2387,11 @@
 			"text": ":"
 		},
 		{
-			"kind": "slot",
-			"name": "elements"
+			"kind": "adjacent"
 		},
 		{
-			"kind": "seam",
-			"field": "format_specifier_after"
+			"kind": "slot",
+			"name": "elements"
 		}
 	],
 	"function_definition": [
@@ -2741,6 +2740,18 @@
 			"name": "name"
 		}
 	],
+	"import_prefix": [
+		{
+			"kind": "repeat",
+			"test": "dot",
+			"body": [
+				{
+					"kind": "text",
+					"text": "."
+				}
+			]
+		}
+	],
 	"import_statement": [
 		{
 			"kind": "seam",
@@ -2910,12 +2921,12 @@
 	],
 	"interpolation": [
 		{
-			"kind": "seam",
-			"field": "interpolation_before"
-		},
-		{
 			"kind": "text",
-			"text": "{"
+			"text": "{",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -2977,19 +2988,17 @@
 						}
 					]
 				}
+			],
+			"fallback": [
+				{
+					"kind": "seam",
+					"field": "rbrace_before"
+				}
 			]
-		},
-		{
-			"kind": "seam",
-			"field": "rbrace_before"
 		},
 		{
 			"kind": "text",
 			"text": "}"
-		},
-		{
-			"kind": "seam",
-			"field": "interpolation_after"
 		}
 	],
 	"key_value_pattern": [
@@ -3319,7 +3328,11 @@
 		},
 		{
 			"kind": "text",
-			"text": "*"
+			"text": "*",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -4003,7 +4016,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "dots"
+			"name": "level"
 		},
 		{
 			"kind": "if",
@@ -4328,16 +4341,18 @@
 			"name": "string_start"
 		},
 		{
+			"kind": "adjacent"
+		},
+		{
 			"kind": "slot",
 			"name": "content"
 		},
 		{
+			"kind": "adjacent"
+		},
+		{
 			"kind": "slot",
-			"name": "string_end",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"name": "string_end"
 		},
 		{
 			"kind": "seam",

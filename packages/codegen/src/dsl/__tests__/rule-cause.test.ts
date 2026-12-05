@@ -45,6 +45,22 @@ describe('rule-cause declarations', () => {
 		});
 	});
 
+	it('reauthored records the field each upstream path moved to, after its body, in every form', () => {
+		const fields = { '3/1': 'right' };
+		const witnesses = [{ text: 'x instanceof P(int a)', form: [{ symbol: 'expression' }, 'instanceof', { symbol: 'record_pattern' }], kind: 'instanceof_expression', meaning: 'm' }] as const;
+		expect(ruleCauseOf(reauthored('ambiguity', () => 1, { fields }))).toEqual({ kind: 'reauthored', causes: [{ cause: 'ambiguity' }], fields });
+		expect(ruleCauseOf(reauthored('semantic-gap', witnesses, () => 1, { fields }))).toEqual({
+			kind: 'reauthored',
+			causes: [{ cause: 'semantic-gap', witnesses }],
+			fields
+		});
+		expect(ruleCauseOf(reauthored([['ambiguity'], ['alias-shape']], () => 1, { fields }))).toEqual({
+			kind: 'reauthored',
+			causes: [{ cause: 'ambiguity' }, { cause: 'alias-shape' }],
+			fields
+		});
+	});
+
 	it('reauthored with an empty cause list records no causes', () => {
 		expect(ruleCauseOf(reauthored([] as never, () => 1))).toEqual({ kind: 'reauthored', causes: [] });
 	});

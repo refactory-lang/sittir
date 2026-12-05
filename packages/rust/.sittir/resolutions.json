@@ -1,10 +1,11 @@
 {
-	"grammarHash": "2b79524077184f2e353b1cf1e868c66ab11c88a1d9861d9e5fd19bc2f1a13630",
+	"grammarHash": "85425d868ef73329fe855f93f2eb448a2bb62da481a61414952e5c5d63c48329",
 	"resolutions": [
-		{"resolution":{"kind":"AddConflict","symbols":["_pattern","_primitive_type"]},"step":"upstream-declared","sourceChains":[["_pattern"],["_primitive_type","_type"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'('","'u8'"],"lookahead":"')'","interpretations":["_pattern","_primitive_type"]}},
+		{"resolution":{"kind":"AddConflict","symbols":["_attributed_parameter","_wildcard_pattern"]},"step":"default","sourceChains":[["_attributed_parameter"],["_wildcard_pattern","_pattern"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","identifier","'('","'_'"],"lookahead":"')'","interpretations":["_attributed_parameter","_wildcard_pattern"]}},
+		{"resolution":{"kind":"AddConflict","symbols":["_primitive_type","_pattern_without_range"]},"step":"upstream-declared","sourceChains":[["_primitive_type","_type"],["_pattern_without_range","_pattern_no_top_alt","_pattern"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'('","'u8'"],"lookahead":"')'","interpretations":["_primitive_type","_pattern_without_range"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_type","_attributed_type_parameter"]},"step":"default","sourceChains":[["_type"],["_attributed_type_parameter"]],"conflict":{"symbolSequence":["'impl'","'<'","metavariable"],"lookahead":"'>'","interpretations":["_type","_attributed_type_parameter"]}},
-		{"resolution":{"kind":"AddConflict","symbols":["_type","_pattern"]},"step":"upstream-declared","sourceChains":[["_type"],["_pattern"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'('","identifier"],"lookahead":"')'","interpretations":["_type","_pattern"]}},
-		{"resolution":{"kind":"AddConflict","symbols":["_wildcard_pattern","_attributed_parameter"]},"step":"default","sourceChains":[["_wildcard_pattern","_pattern"],["_attributed_parameter"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","identifier","'('","'_'"],"lookahead":"')'","interpretations":["_wildcard_pattern","_attributed_parameter"]}},
+		{"resolution":{"kind":"AddConflict","symbols":["_type","_pattern_without_range"]},"step":"upstream-declared","sourceChains":[["_type"],["_pattern_without_range","_pattern_no_top_alt","_pattern"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'('","identifier"],"lookahead":"')'","interpretations":["_type","_pattern_without_range"]}},
+		{"resolution":{"kind":"AddConflict","symbols":["_type","mut_pattern","_pattern_without_range"]},"step":"default","sourceChains":[["_type"],["mut_pattern"],["_pattern_without_range","_pattern_no_top_alt","_pattern"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'('","'&'","mutable_specifier","identifier"],"lookahead":"')'","interpretations":["_type","_pattern_without_range","mut_pattern"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["function_modifiers","foreign_mod_item_semi","foreign_mod_item_body"]},"step":"upstream-declared","sourceChains":[["function_modifiers"],["foreign_mod_item_semi","foreign_mod_item"],["foreign_mod_item_body","foreign_mod_item"]],"conflict":{"symbolSequence":["'unsafe'"],"lookahead":"'extern'","interpretations":["foreign_mod_item_semi","foreign_mod_item_body","function_modifiers_repeat1"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["parameters","tuple_struct_pattern"]},"step":"upstream-declared","sourceChains":[["parameters"],["tuple_struct_pattern"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'('","identifier","'('","')'"],"lookahead":"')'","interpretations":["parameters","tuple_struct_pattern"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["scoped_identifier","scoped_type_identifier"]},"step":"upstream-declared","sourceChains":[["scoped_identifier"],["scoped_type_identifier"]],"conflict":{"symbolSequence":["'fn'","identifier","'('","'::'","identifier"],"lookahead":"'('","interpretations":["scoped_identifier","scoped_type_identifier"]}},
@@ -13,7 +14,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["visibility_modifier_pub"]},"step":"upstream-declared","sourceChains":[["visibility_modifier_pub","visibility_modifier"]],"conflict":{"symbolSequence":["'struct'","identifier","'('","'pub'"],"lookahead":"'('","interpretations":["visibility_modifier_pub","visibility_modifier_pub"]}}
 	],
 	"bound": {
-		"grammarHash": "75548a9cbccb592ccfed6d8f67db29da8bfe225969b77d6766f47b1b31261bd4",
+		"grammarHash": "cefde4edf1579c7e3961f70ffb825f34c6c1b50f1d24c43dab67182ada966882",
 		"resolutions": []
 	}
 }

@@ -204,20 +204,46 @@ pub unsafe fn optional<V: ::napi::bindgen_prelude::FromNapiValue>(
         .transpose()
 }
 
-/// A presence flag: `undefined` is `false`, and every other value goes to
-/// `bool`'s decoder.
+/// A presence slot: `undefined` is its default, `false` for a boolean slot
+/// and 0 for a count slot, and every other value goes to its type's decoder.
 ///
 /// # Safety
 /// `obj` must be a live object in `env`.
 #[cfg(feature = "napi-bindings")]
-pub unsafe fn flag(
+pub unsafe fn presence<V: ::napi::bindgen_prelude::FromNapiValue + Default>(
     env: ::napi::sys::napi_env,
     obj: ::napi::sys::napi_value,
     key: &'static ::std::ffi::CStr,
     owner: &'static str,
-) -> ::napi::Result<bool> {
+) -> ::napi::Result<V> {
     // SAFETY: this fn requires `obj` to be live in `env`.
-    Ok(unsafe { optional::<bool>(env, obj, key, owner)? }.unwrap_or(false))
+    Ok(unsafe { optional::<V>(env, obj, key, owner)? }.unwrap_or_default())
+}
+
+/// A count slot: read as a double, as `optional` reads a field, and narrowed
+/// to `u32` by `napi_engine::checked_whole`; `undefined` is 0, and a count
+/// below `least`, 1 for a keyword the grammar repeats at least once, is
+/// refused.
+///
+/// # Safety
+/// `obj` must be a live object in `env`.
+#[cfg(feature = "napi-bindings")]
+pub unsafe fn count(
+    env: ::napi::sys::napi_env,
+    obj: ::napi::sys::napi_value,
+    key: &'static ::std::ffi::CStr,
+    owner: &'static str,
+    least: u32,
+) -> ::napi::Result<u32> {
+    // SAFETY: this fn requires `obj` to be live in `env`.
+    let count = match unsafe { optional::<f64>(env, obj, key, owner)? } {
+        Some(value) => crate::napi_engine::checked_whole::<u32>(value, Field(owner, key))?,
+        None => 0,
+    };
+    if count < least {
+        return Err(::napi::Error::from_reason(format!("{} takes a whole number of at least {least}, not {count}", Field(owner, key))));
+    }
+    Ok(count)
 }
 
 /// The object a struct decodes from, taken as napi's object derive takes it.
