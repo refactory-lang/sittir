@@ -2513,7 +2513,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.private: a preset at modifiers.elements below a holder with no builder"
+    "message": "declaration.member.field.private: flag static's preset is not one keyword"
   },
   {
     "scope": "grammar",
@@ -2521,7 +2521,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.protected: a preset at modifiers.elements below a holder with no builder"
+    "message": "declaration.member.field.protected: flag static's preset is not one keyword"
   },
   {
     "scope": "grammar",
@@ -2529,7 +2529,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.public: a preset at modifiers.elements below a holder with no builder"
+    "message": "declaration.member.field.public: flag static's preset is not one keyword"
   },
   {
     "scope": "grammar",

@@ -216,7 +216,7 @@ describe('the pinned child emits a portable build module', () => {
 			holes: [],
 				decided: {}
 		});
-		expect(diagnostics).toEqual([{ code: 'portable-emit-unfit-slot', message: 'a preset at child.flat.value passes a step that is not a plain slot', path: 'element.mounted' }]);
+		expect(diagnostics).toEqual([{ code: 'portable-emit-unfit-slot', message: 'a preset at child.flat.value passes the step at child, which is mounted, not a plain slot', path: 'element.mounted' }]);
 	}, 60_000);
 
 	it('refuses a preset whose steps pass through one item of a list', async () => {

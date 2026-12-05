@@ -907,7 +907,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.import.wildcard: path's step at useWildcardGroup is not a plain slot"
+    "message": "clause.import.wildcard: path's step at useWildcardGroup is flattened, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -955,7 +955,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.constant.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -971,7 +971,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.constant.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -979,7 +979,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.constant.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -987,7 +987,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.public.restricted: scope's step at content is not a plain slot"
+    "message": "declaration.constant.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1107,7 +1107,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.member.enum_member.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1123,7 +1123,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.member.enum_member.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1131,7 +1131,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.member.enum_member.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1139,7 +1139,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.public.restricted: scope's step at content is not a plain slot"
+    "message": "declaration.member.enum_member.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1187,7 +1187,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.struct.public.restricted: scope's step at content is not a plain slot"
+    "message": "declaration.member.enum_member.struct.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1203,7 +1203,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.member.enum_member.tuple.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1219,7 +1219,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.member.enum_member.tuple.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1227,7 +1227,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.member.enum_member.tuple.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1235,7 +1235,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.public.restricted: scope's step at content is not a plain slot"
+    "message": "declaration.member.enum_member.tuple.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1339,7 +1339,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.module.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.module.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1355,7 +1355,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.module.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.module.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1363,7 +1363,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.module.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.module.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1371,7 +1371,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.module.public.restricted: scope's step at content is not a plain slot"
+    "message": "declaration.module.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1723,7 +1723,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.variable.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1739,7 +1739,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.variable.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1747,7 +1747,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.variable.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1755,7 +1755,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.public.restricted: scope's step at content is not a plain slot"
+    "message": "declaration.variable.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1811,7 +1811,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "modifier.visibility.private: a preset at visibilityModifierPubScope.content below a holder with no builder"
+    "message": "modifier.visibility.private: a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1819,7 +1819,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "modifier.visibility.public.internal: a preset at visibilityModifierPubScope.content below a holder with no builder"
+    "message": "modifier.visibility.public.internal: a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1827,7 +1827,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "modifier.visibility.public.parent: a preset at visibilityModifierPubScope.content below a holder with no builder"
+    "message": "modifier.visibility.public.parent: a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1835,7 +1835,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "modifier.visibility.public.restricted: scope's step at visibilityModifierPubScope is not a plain slot"
+    "message": "modifier.visibility.public.restricted: scope's step at visibilityModifierPubScope is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1843,7 +1843,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.package.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "statement.import.package.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1859,7 +1859,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.package.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "statement.import.package.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1867,7 +1867,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.package.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "statement.import.package.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1875,7 +1875,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.package.public.restricted: scope's step at content is not a plain slot"
+    "message": "statement.import.package.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1883,7 +1883,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "statement.import.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1899,7 +1899,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "statement.import.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1907,7 +1907,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "statement.import.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1915,7 +1915,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.public.restricted: scope's step at content is not a plain slot"
+    "message": "statement.import.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1923,7 +1923,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.match: arms's step at matchBlockArms is not a plain slot"
+    "message": "statement.match: arms's step at matchBlockArms is seated, not a plain slot"
   },
   {
     "scope": "grammar",

@@ -4103,7 +4103,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.catch: name's step at catchClauseGroup is not a plain slot"
+    "message": "clause.catch: name's step at catchClauseGroup is flattened, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -4599,7 +4599,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.type.interface: a preset at body.opening below a holder with no builder"
+    "message": "declaration.type.interface: arm 319 fills one slot twice"
   },
   {
     "scope": "grammar",
@@ -4655,7 +4655,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.yield.delegate: expression's step at expression is not a plain slot"
+    "message": "expression.yield.delegate: expression's step at expression is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -4695,7 +4695,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.export.all: source's step at content is not a plain slot"
+    "message": "statement.export.all: source's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -4703,7 +4703,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.export.default: declaration's step at content is not a plain slot"
+    "message": "statement.export.default: declaration's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -4711,7 +4711,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import: source's step at fromClause is not a plain slot"
+    "message": "statement.import: source's step at fromClause is mounted, not a plain slot"
   },
   {
     "scope": "grammar",

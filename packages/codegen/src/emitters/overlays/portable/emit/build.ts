@@ -1033,10 +1033,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		};
 	};
 
-	const plainStep = (step: PortableSlotStep): boolean => step.mounted === undefined && step.flatten !== true && step.seated === undefined;
+	const stepFactOf = (step: PortableSlotStep): 'mounted' | 'flattened' | 'seated' | undefined => (step.mounted !== undefined ? 'mounted' : step.flatten === true ? 'flattened' : step.seated !== undefined ? 'seated' : undefined);
+	const plainStep = (step: PortableSlotStep): boolean => stepFactOf(step) === undefined;
 
 	const plainRoute = (route: PortableSlotRoute): void => {
-		for (const step of route.steps) if (!plainStep(step)) fail(`${route.name}'s step at ${step.key} is not a plain slot`);
+		for (const step of route.steps) if (!plainStep(step)) fail(`${route.name}'s step at ${step.key} is ${stepFactOf(step)}, not a plain slot`);
 		const last = route.steps.at(-1)!;
 		if (last.many === true) fail(`${route.name}'s step at ${last.key} is not a plain slot`);
 	};
@@ -1332,9 +1333,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				entries.push([steps[0]!.key, value]);
 				continue;
 			}
-			if (leaf === undefined || steps.slice(0, -1).some((step) => step.builder === undefined)) return fail(`a preset at ${where} below a holder with no builder`);
+			if (steps.slice(0, -1).some((step) => step.builder === undefined)) return fail(`a preset at ${where} below a holder with no builder`);
+			if (leaf === undefined && (preset.kind === undefined || preset.presence === true)) return fail(`a preset at ${where} below a holder that is neither a keyword nor a text leaf`);
 			if (steps.some((step) => step.many === true)) return fail(`a preset at ${where} is one item of a list`);
-			if (!steps.every(plainStep)) return fail(`a preset at ${where} passes a step that is not a plain slot`);
+			const unplain = steps.find((step) => !plainStep(step));
+			if (unplain !== undefined) return fail(`a preset at ${where} passes the step at ${unplain.key}, which is ${stepFactOf(unplain)}, not a plain slot`);
 			const within = steps.slice(0, -1).map((step, i): PortableContainer => ({ builder: step.builder!, key: steps[i + 1]!.key, ...(steps[i + 1]!.optional === true ? { optional: true } : {}) }));
 			const inner = within.at(-1)!;
 			const listed = shapeOf(inner.builder!) === 'spread' || shapeOf(inner.builder!) === 'elements';

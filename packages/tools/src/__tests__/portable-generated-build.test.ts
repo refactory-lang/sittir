@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createEngine } from '@sittir/common';
 import { portableRuntime, scopeBuilders } from '@sittir/common/engine';
 import { recordOf } from '@sittir/common/utils';
@@ -495,6 +496,22 @@ describe('a fixed-text arm builds as its kind id', () => {
 		const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
 		const root = functionAt(generated, path) as (input: string) => unknown;
 		expect([engine.render(root(text) as never).toString(), ...(await bothBuilds(grammar, { $path: path }))]).toEqual([text, text, text]);
+	});
+});
+
+describe('a path the generated build leaves out names the cause it meets', () => {
+	const unfitCauseOf = (grammar: string, path: string): string | undefined =>
+		(JSON.parse(readFileSync(new URL(`../../../${grammar}/.sittir/grammar-diagnostics.json`, import.meta.url), 'utf8')) as readonly { readonly code: string; readonly message: string }[])
+			.find(({ code, message }) => code === 'portable-emit-unfit-slot' && message.startsWith(`${path}: `))
+			?.message.slice(path.length + 2);
+
+	it.each([
+		['rust', 'modifier.visibility.public.internal', 'a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot'],
+		['rust', 'modifier.visibility.public.restricted', "scope's step at visibilityModifierPubScope is mounted, not a plain slot"],
+		['java', 'declaration.member.field.private', "flag static's preset is not one keyword"],
+		['typescript', 'declaration.type.interface', 'arm 319 fills one slot twice']
+	] as const)('%s: %s', (grammar, path, cause) => {
+		expect(unfitCauseOf(grammar, path)).toBe(cause);
 	});
 });
 

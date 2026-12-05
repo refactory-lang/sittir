@@ -875,7 +875,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.yield.delegate: expression's step at content is not a plain slot"
+    "message": "expression.yield.delegate: expression's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
