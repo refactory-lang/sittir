@@ -275,7 +275,8 @@ export async function builtText(root, grammar, engine, nodeStorage) {
     const linked = steps(loops.linked, () => loops.linked.acquire(edits), true);
     release(edits.map(([edit]) => edit));
     const trees = roots.flatMap((node) => rebuilt(node, [])).map(({ built }) => built);
-    const placed = steps(loops.placed, () => loops.placed.acquire(leafPairs(trees, builtSlots)));
+    const placedPairs = leafPairs(trees, builtSlots);
+    const placed = steps(loops.placed, () => loops.placed.acquire(placedPairs));
     const sources = placed.leaves.flatMap((leaf) => {
       const builder = engine.build[builderName(kindNameFromId(leaf.$type))];
       if (typeof builder !== 'function') return [];
