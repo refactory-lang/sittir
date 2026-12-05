@@ -1443,7 +1443,7 @@ interface ClaimRead {
 type ClaimReads = ReadonlyMap<string, readonly ClaimRead[]>;
 
 function tokenKindOf(model: SlotModel, token: string): string | null {
-	const [kind, ...more] = [...model.values()].filter((node) => isFixedText(node) && node.slots.length === 0 && node.text === token);
+	const [kind, ...more] = [...model.values()].filter((node) => node.anon && isFixedText(node) && node.slots.length === 0 && node.text === token);
 	return kind === undefined || more.length > 0 ? null : kind.kind;
 }
 

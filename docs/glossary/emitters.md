@@ -9293,6 +9293,10 @@ The node's `splitFrom`, written only on a split clone. The validators place a sp
 
 The node's `variantOf`, written only on an owned variant. Route derivation reaches a supertype's forms by it (`formsOf`).
 
+### `packages/codegen/src/emitters/node-model.ts::SerializedNodeBase::anon`
+
+`true`, written only when the kind catalog's entry for the kind is anonymous (`findKindEntry`). The bindings read it to resolve a quoted token claim among anonymous kinds only.
+
 ### `packages/codegen/src/emitters/node-model.ts::serializeNode`
 
 Every node carries `seated` when it seats on its parent, and its provenance (`renamedFrom`, `splitFrom`, `variantOf`) where it has one. The tools read `seated`, never the rule's annotations, which the record does not write. A compound or list passes its factory-map slots on to `serializeSlot`.

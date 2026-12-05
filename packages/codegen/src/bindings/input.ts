@@ -48,6 +48,7 @@ export interface NodeModelNode {
 	readonly unit?: true;
 	readonly layout?: true;
 	readonly seated?: true;
+	readonly anon?: true;
 	readonly defaultSubtype?: string;
 	readonly renamedFrom?: string;
 	readonly slots?: readonly NodeModelSlot[];
@@ -152,6 +153,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			unit: n.unit === true,
 			layout: n.layout === true,
 			seated: n.seated === true,
+			anon: n.anon === true,
 			defaultSubtype: n.defaultSubtype ?? null,
 			slots: (n.slots ?? []).map((s) => ({
 				name: s.name,

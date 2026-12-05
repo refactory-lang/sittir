@@ -387,6 +387,7 @@ export interface PortableIds {
 		| TSKindId.CallExpressionMember
 		| TSKindId.CallExpressionTemplateCall
 		| TSKindId.Class
+		| TSKindId.DefaultKeyword
 		| TSKindId.EscapeSequence
 		| TSKindId.False
 		| TSKindId.FunctionExpression
@@ -526,6 +527,7 @@ export interface PortableIds {
 	'expression.conditional': TSKindId.TernaryExpression;
 	'expression.function': TSKindId.FunctionExpression | TSKindId.GeneratorFunction;
 	'expression.identifier':
+		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.NestedIdentifier
 		| TSKindId.NestedTypeIdentifier
@@ -590,6 +592,7 @@ export interface PortableIds {
 	'expression.yield.delegate': TSKindId.YieldExpression;
 	file: TSKindId.Program;
 	identifier:
+		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.NestedIdentifier
 		| TSKindId.NestedTypeIdentifier
@@ -709,6 +712,7 @@ export interface PortableIds {
 		| TSKindId.TemplateChars
 		| TSKindId.ArrayPattern
 		| TSKindId.AssignmentPattern
+		| TSKindId.DefaultKeyword
 		| TSKindId.EscapeSequence
 		| TSKindId.False
 		| TSKindId.Identifier
@@ -757,6 +761,7 @@ export interface PortableIds {
 		| TSKindId.UnescapedSingleStringFragment;
 	'pattern.assignment': TSKindId.AssignmentPattern;
 	'pattern.identifier':
+		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.NestedIdentifier
 		| TSKindId.NestedTypeIdentifier
@@ -834,6 +839,7 @@ export interface PortableIds {
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.ContinueStatement
 		| TSKindId.DebuggerStatement
+		| TSKindId.DefaultKeyword
 		| TSKindId.DoStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.EnumAssignment
@@ -1029,6 +1035,7 @@ export interface PortableIds {
 		| TSKindId.CallExpressionMember
 		| TSKindId.CallExpressionTemplateCall
 		| TSKindId.Class
+		| TSKindId.DefaultKeyword
 		| TSKindId.EscapeSequence
 		| TSKindId.False
 		| TSKindId.FunctionExpression
@@ -1114,6 +1121,7 @@ export interface PortableIds {
 		| TSKindId.BooleanKeyword
 		| TSKindId.ConditionalType
 		| TSKindId.ConstructorType
+		| TSKindId.DefaultKeyword
 		| TSKindId.ExistentialType
 		| TSKindId.FlowMaybeType
 		| TSKindId.FunctionType
@@ -1164,6 +1172,7 @@ export interface PortableIds {
 	'type.function.constructor': TSKindId.ConstructorType;
 	'type.generic': TSKindId.GenericType;
 	'type.identifier':
+		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.NestedIdentifier
 		| TSKindId.NestedTypeIdentifier
@@ -1344,7 +1353,7 @@ export interface PortableTexts {
 	'element.tuple': never;
 	'element.tuple.member': never;
 	'element.tuple.member.optional': never;
-	expression: 'import' | 'import.meta' | 'new.target' | 'super' | 'this';
+	expression: 'default' | 'import' | 'import.meta' | 'new.target' | 'super' | 'this';
 	'expression.assignment': never;
 	'expression.assignment.compound': never;
 	'expression.assignment.compound.add': never;
@@ -1412,7 +1421,7 @@ export interface PortableTexts {
 	'expression.collection.object': never;
 	'expression.conditional': never;
 	'expression.function': never;
-	'expression.identifier': 'super' | 'this';
+	'expression.identifier': 'default' | 'super' | 'this';
 	'expression.instantiation': never;
 	'expression.interpolation': never;
 	'expression.lambda': never;
@@ -1436,7 +1445,7 @@ export interface PortableTexts {
 	'expression.yield': never;
 	'expression.yield.delegate': never;
 	file: never;
-	identifier: 'super' | 'this';
+	identifier: 'default' | 'super' | 'this';
 	'identifier.label': never;
 	'identifier.qualified': never;
 	'identifier.receiver': 'this';
@@ -1472,9 +1481,9 @@ export interface PortableTexts {
 	'modifier.visibility.private': 'private';
 	'modifier.visibility.protected': 'protected';
 	'modifier.visibility.public': 'public';
-	pattern: 'super' | 'this';
+	pattern: 'default' | 'super' | 'this';
 	'pattern.assignment': never;
-	'pattern.identifier': 'super' | 'this';
+	'pattern.identifier': 'default' | 'super' | 'this';
 	'pattern.list': never;
 	'pattern.literal': never;
 	'pattern.member': never;
@@ -1484,7 +1493,7 @@ export interface PortableTexts {
 	'pattern.object.pair': never;
 	'pattern.rest': never;
 	'pattern.subscript': never;
-	statement: ';' | 'import' | 'import.meta' | 'new.target' | 'super' | 'this';
+	statement: ';' | 'default' | 'import' | 'import.meta' | 'new.target' | 'super' | 'this';
 	'statement.block': never;
 	'statement.break': never;
 	'statement.continue': never;
@@ -1494,7 +1503,7 @@ export interface PortableTexts {
 	'statement.export': never;
 	'statement.export.all': never;
 	'statement.export.default': never;
-	'statement.expression': 'import' | 'import.meta' | 'new.target' | 'super' | 'this';
+	'statement.expression': 'default' | 'import' | 'import.meta' | 'new.target' | 'super' | 'this';
 	'statement.if': never;
 	'statement.import': never;
 	'statement.import.alias': never;
@@ -1515,6 +1524,7 @@ export interface PortableTexts {
 		| '*'
 		| 'any'
 		| 'boolean'
+		| 'default'
 		| 'never'
 		| 'number'
 		| 'object'
@@ -1531,7 +1541,7 @@ export interface PortableTexts {
 	'type.function': never;
 	'type.function.constructor': never;
 	'type.generic': never;
-	'type.identifier': 'super' | 'this';
+	'type.identifier': 'default' | 'super' | 'this';
 	'type.import': never;
 	'type.index_query': never;
 	'type.infer': never;
@@ -5176,6 +5186,7 @@ const table: PortableTable = {
 				TSKindId.CallExpressionMember,
 				TSKindId.CallExpressionTemplateCall,
 				TSKindId.Class,
+				TSKindId.DefaultKeyword,
 				TSKindId.EscapeSequence,
 				TSKindId.False,
 				TSKindId.FunctionExpression,
@@ -5332,6 +5343,7 @@ const table: PortableTable = {
 		'expression.function': { ids: [TSKindId.FunctionExpression, TSKindId.GeneratorFunction], exact: true },
 		'expression.identifier': {
 			ids: [
+				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
 				TSKindId.NestedIdentifier,
 				TSKindId.NestedTypeIdentifier,
@@ -5418,6 +5430,7 @@ const table: PortableTable = {
 		file: { ids: [TSKindId.Program], exact: true },
 		identifier: {
 			ids: [
+				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
 				TSKindId.NestedIdentifier,
 				TSKindId.NestedTypeIdentifier,
@@ -5574,6 +5587,7 @@ const table: PortableTable = {
 				TSKindId.TemplateChars,
 				TSKindId.ArrayPattern,
 				TSKindId.AssignmentPattern,
+				TSKindId.DefaultKeyword,
 				TSKindId.EscapeSequence,
 				TSKindId.False,
 				TSKindId.Identifier,
@@ -5627,6 +5641,7 @@ const table: PortableTable = {
 		'pattern.assignment': { ids: [TSKindId.AssignmentPattern], exact: true },
 		'pattern.identifier': {
 			ids: [
+				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
 				TSKindId.NestedIdentifier,
 				TSKindId.NestedTypeIdentifier,
@@ -5717,6 +5732,7 @@ const table: PortableTable = {
 				TSKindId.ConstructorDeclaration,
 				TSKindId.ContinueStatement,
 				TSKindId.DebuggerStatement,
+				TSKindId.DefaultKeyword,
 				TSKindId.DoStatement,
 				TSKindId.EmptyStatement,
 				TSKindId.EnumAssignment,
@@ -5926,6 +5942,7 @@ const table: PortableTable = {
 				TSKindId.CallExpressionMember,
 				TSKindId.CallExpressionTemplateCall,
 				TSKindId.Class,
+				TSKindId.DefaultKeyword,
 				TSKindId.EscapeSequence,
 				TSKindId.False,
 				TSKindId.FunctionExpression,
@@ -6019,6 +6036,7 @@ const table: PortableTable = {
 				TSKindId.BooleanKeyword,
 				TSKindId.ConditionalType,
 				TSKindId.ConstructorType,
+				TSKindId.DefaultKeyword,
 				TSKindId.ExistentialType,
 				TSKindId.FlowMaybeType,
 				TSKindId.FunctionType,
@@ -6074,6 +6092,7 @@ const table: PortableTable = {
 		'type.generic': { ids: [TSKindId.GenericType], exact: true },
 		'type.identifier': {
 			ids: [
+				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
 				TSKindId.NestedIdentifier,
 				TSKindId.NestedTypeIdentifier,
@@ -6508,6 +6527,7 @@ const table: PortableTable = {
 		[TSKindId.DecoratorMemberExpression]: [{ path: 'attribute.member', within: [], test: [] }],
 		[TSKindId.DecoratorParenthesizedExpression]: [{ path: 'attribute.parenthesized', within: [], test: [] }],
 		[TSKindId.DefaultCaseLabel]: [{ path: 'clause.case.label.default', within: [], test: [] }],
+		[TSKindId.DefaultKeyword]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.DefaultType]: [{ path: 'clause.default', within: [], test: [] }],
 		[TSKindId.DoStatement]: [{ path: 'statement.loop.do_while', within: [], test: [] }],
 		[TSKindId.EmptyStatement]: [{ path: 'statement.empty', within: [], test: [] }],

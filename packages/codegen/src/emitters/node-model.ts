@@ -27,7 +27,7 @@ import { printRecordLines } from './record-lines.ts';
 import { resolveFieldStorageInfo, compareOrdinal } from './shared.ts';
 import { anchoredLeafRegexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from '../compiler/model/line-endings.ts';
-import { collectKindEntries } from './kind-discriminant.ts';
+import { collectKindEntries, findKindEntry } from './kind-discriminant.ts';
 import { relaxationTable, type RelaxationTable } from './kind-id-rust.ts';
 import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
 import { interiorOf } from './interior.ts';
@@ -85,6 +85,7 @@ interface SerializedNodeBase {
 	unbuildable?: true;
 	unit?: true;
 	layout?: true;
+	anon?: true;
 	renamedFrom?: string;
 	splitFrom?: string;
 	aliasStorage?: string;
@@ -208,6 +209,7 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 		if (textLeavesThrough.length > 0) serialized.textLeavesThrough = [...textLeavesThrough];
 		const shown = shownAs.get(kind);
 		if (shown !== undefined) serialized.shownAs = shown;
+		if (findKindEntry(kindEntries, kind)?.anon === true) serialized.anon = true;
 		nodes.push(serialized);
 	}
 

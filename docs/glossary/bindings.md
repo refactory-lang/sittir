@@ -2004,6 +2004,10 @@ The subtype the node defaults to, when it has one.
 
 `true` when the node is seated.
 
+### `packages/codegen/src/bindings/input.ts::NodeModelNode::anon`
+
+`true` when the kind catalog lists the kind as anonymous, the form a query's quoted token matches.
+
 ### `packages/codegen/src/bindings/input.ts::NodeModelNode::separator`
 
 The separator token of the node's list, when the list has one.
@@ -2191,6 +2195,10 @@ The list facts of a list node. Present only on a list.
 ### `packages/codegen/src/bindings/facts.ts::ModelNode::seated`
 
 Whether the node is seated.
+
+### `packages/codegen/src/bindings/facts.ts::ModelNode::anon`
+
+Whether the kind is anonymous. A quoted token claim (`"default" @identifier`) resolves only among anonymous fixed-text kinds, as a query's quoted token matches only those: a named kind with the same text takes no part.
 
 ### `packages/codegen/src/bindings/facts.ts::RefinedClaim::mountedIn`
 

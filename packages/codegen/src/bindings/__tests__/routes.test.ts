@@ -21,6 +21,7 @@ const node = (kind: string, slots: readonly ModelSlot[] = [], extra: Partial<Mod
 	unit: false,
 	layout: false,
 	seated: false,
+	anon: false,
 	slots,
 	subtypes: [],
 	defaultSubtype: null,
@@ -181,7 +182,7 @@ const MODEL = [
 	node('attr_param', [slot('element', ['recv_self', 'param_x'])]),
 	node('recv_self'),
 	node('param_x', [slot('name', ['self_kw', 'identifier'])]),
-	node('self_kw', [], { modelType: 'keyword', unit: true, text: 'self' }),
+	node('self_kw', [], { modelType: 'keyword', unit: true, anon: true, text: 'self' }),
 	node('script', [slot('line', ['interp_line'], { required: false })]),
 	node('interp_line', [slot('content', [])], { interiorPart: 'content' }),
 	node('attr_arg', [slot('attrs', ['attr'], { required: false, multiple: true }), slot('element', ['expr'])]),
@@ -2090,6 +2091,15 @@ describe('a claim on an anonymous token', () => {
 			[null, 'nothing', 'identifier'],
 			['missing_kind', undefined, 'declaration']
 		]);
+	});
+
+	it('reads a quoted token among the anonymous kinds only, as a query matches it: a named kind of the same text takes no part', async () => {
+		const input = await grammar('"self" @identifier.receiver');
+		const model = new Map([...input.model, ['self_label', node('self_label', [], { modelType: 'keyword', unit: true, text: 'self' })]]);
+		const routes = resolveRoutes({ ...input, model });
+		expect(routes.readEntries.get('self_kw')?.map((entry) => entry.vocab)).toEqual(['identifier.receiver']);
+		expect(routes.readEntries.get('self_label')).toBeUndefined();
+		expect(routes.unplaced).toEqual([]);
 	});
 });
 

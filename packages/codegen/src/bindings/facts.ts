@@ -195,6 +195,7 @@ export interface ModelNode {
 	readonly unit: boolean;
 	readonly layout: boolean;
 	readonly seated: boolean;
+	readonly anon: boolean;
 	readonly slots: readonly ModelSlot[];
 	readonly subtypes: readonly string[];
 	readonly defaultSubtype: string | null;

@@ -2868,14 +2868,6 @@
   {
     "scope": "grammar",
     "grammar": "typescript",
-    "code": "portable-claim-unplaced",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "identifier: the claim on \"default\" names no kind the grammar's model has, so nothing reads as identifier through it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,

@@ -35001,6 +35001,23 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
+					kind: 9,
+					slots: [],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							text: 'default'
+						}
+					],
+					holders: [
+						[191, 'moduleExportName'],
+						[193, 'name'],
+						[193, 'alias'],
+						[418, 'name']
+					]
+				},
+				{
 					kind: 513,
 					seated: 'direct',
 					slots: [],

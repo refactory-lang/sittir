@@ -4040,7 +4040,7 @@ const clause_export_namespace$191_moduleExportName = (value: clause_export_names
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return unbuilt('clause.export.namespace.moduleExportName', value);
 		case undefined:
 		case 'string':
 		case 'literal.string':
@@ -4083,7 +4083,7 @@ const clause_export_specifier$193_alias = (value: clause_export_specifier$193_al
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return unbuilt('clause.export.specifier.alias', value);
 		case undefined:
 		case 'string':
 		case 'literal.string':
@@ -4126,7 +4126,7 @@ const clause_export_specifier$193_name = (value: clause_export_specifier$193_nam
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return unbuilt('clause.export.specifier.name', value);
 		case undefined:
 		case 'string':
 		case 'literal.string':
@@ -4677,7 +4677,7 @@ const clause_import_specifier$418_name = (value: clause_import_specifier$418_nam
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(value);
+			return unbuilt('clause.import.specifier.name', value);
 		case undefined:
 		case 'string':
 		case 'literal.string':
