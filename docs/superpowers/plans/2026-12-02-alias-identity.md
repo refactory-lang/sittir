@@ -41,8 +41,7 @@ classDiagram
 
 **Spec:** `docs/superpowers/specs/2026-09-21-alias-identity-design.md`, the 2026-12-02 amendment and § A.6 (master `3bb701a77`). brainstorm owns the spec text. If this plan and the spec disagree, stop and ask (Stop rules).
 
-**Status:** In review (12-05): Tasks 0–8 are done and the PR is open from `fix/alias-identity`. The adversarial review ran on the PR: two findings fixed, one declined. Departures are listed in the PR body. History: Handed to sittir-implement 2026-12-02; Task 3c added the same day. Task 3b amended the same day: boundary arms keyed by the decided kind, the shown id from the parser's symbol map, `AnyNode` admitting a fixed-text alias through its storage's variant, and (12-03) the parsed-tree walk listing a unit by its holder's slot unit function. Also 12-03: Step 6's root is the entry's `parseId`, stamped through the union folds where entries are collected; regex `class_range`'s dash gate is answered by the cell's decided kind; Task 3c's rewritten choice splices into a choice it is an arm of. The branch `fix/alias-identity` is at `0e0f42e97`, with nothing committed.
-- **In the tree:** Task 0, Task 1, and part of Task 2 from the previous version of this plan. Task 2 Step 1 says which of those edits stand.
+**Status:** merged as #1350 (`87ef76c4d`), 2026-12-05: Tasks 0–8. Its departures are listed in the PR body. Nothing in this plan is open. Task 8's go, java and csharp inventory goes with engine-api's rebase of the rule library (§ History).
 - **The user's rulings this version follows:**
   - `modelType` drives dispatch, and type ids drive lookups;
   - the alias holds its storage node through a generic parameter;
@@ -1196,3 +1195,9 @@ export function resolvedModelNodes<N extends { readonly kind: string; readonly m
       - go's 11 primitive-type claims on `type_identifier`, e.g. `((type_identifier) @type.primitive.integral.int8 (#eq? … "int8"))`, need a ruling at the rebase. Without the display, `(identifier)` with the same text test also matches a value named `int`.
       - csharp: `element_binding_expression`, an envelope over the list `arguments`, also flat ← `bracketed_argument_list`; `implicit_parameter`, a flat polymorph over `identifier`.
 - [x] **Step 5: Report** to sittir-brainstorm with the PR link, the head sha and the API rows. Tick this plan's steps and update its Status line on the branch.
+
+## History
+
+- **2026-12-02:** handed to sittir-implement, with `fix/alias-identity` at `0e0f42e97` and nothing committed. The tree held Task 0, Task 1 and part of Task 2 from the previous version of this plan; Task 2 Step 1 says which of those edits stood. Task 3c was added the same day. Task 3b was amended the same day: boundary arms keyed by the decided kind, the shown id from the parser's symbol map, `AnyNode` admitting a fixed-text alias through its storage's variant, and (12-03) the parsed-tree walk listing a unit by its holder's slot unit function.
+- **2026-12-03:** Step 6's root is the entry's `parseId`, stamped through the union folds where entries are collected; regex `class_range`'s dash gate is answered by the cell's decided kind; Task 3c's rewritten choice splices into a choice it is an arm of.
+- **2026-12-05:** Tasks 0–8 done and the PR opened. The adversarial review ran on the PR: two findings fixed, one declined. Amended the same day: a resolved alias node keeps `aliasStorage` for the slot names the bindings write on its storage's kind; an alias redeclares no storage fact; a fixed-text alias keeps its own `AnyNode` unit. Merged the same day.
