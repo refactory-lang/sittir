@@ -22,7 +22,7 @@ describe.each(['arena', 'object'] as const)(
 	'a leaf renders as its sides make it, by either route, in %s storage',
 	(nodeStorage) => {
 		it.each(parsedSources)(
-			'a built leaf given a parsed leaf’s sides renders as the parsed leaf: %j',
+			'a built leaf, read from its holder and given a parsed leaf’s sides, renders as the parsed leaf: %j',
 			async (source) => {
 				using rs: any = await createEngine(rust, { nodeStorage });
 				const parsed = rs
@@ -31,7 +31,7 @@ describe.each(['arena', 'object'] as const)(
 					.$descendants.find(
 						(node: any) => typeof node === 'object' && rs.is.identifier(node) && String(node.$render()).includes('x')
 					);
-				const built = rs.build.identifier('x');
+				const built = rs.build.functionItem({ name: rs.build.identifier('x'), parameters: rs.build.parameters(), body: rs.build.block() }).name();
 				const leading = parsed.$trivia.leading() ?? [];
 				const trailing = parsed.$trivia.trailing() ?? [];
 				if (leading.length > 0) built.$trivia.leading(...leading);

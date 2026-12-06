@@ -10258,7 +10258,7 @@ Throws when one of the node's accessors or options has the name of a `ReadonlyAr
 
 ### `packages/codegen/src/emitters/factories.ts::emitTextFactory`
 
-`typeParams` is written between the builder's name and its parameter list; the word builder passes `<const W extends string>` for its reserved-word check (`buildLeafReConsts`).
+`typeParams` is written between the builder's name and its parameter list; the word builder passes `<const W extends string>` for its reserved-word check (`buildLeafReConsts`). The builder stamps its kind's view maker (`objectLeafViewOf`) in either storage, and the objects module declares that maker beside the kind's object builder.
 
 #### body
 
@@ -11108,15 +11108,7 @@ Emits a kind's record view, when it has one (`recordStorageOf`), through the sam
 
 ### `packages/codegen/src/emitters/wrap.ts::SlotAccessorConfig`
 
-What `slotAccessorBody` needs to know about a slot beyond its model: the element type its accessor returns, whether the slot is required (an optional singular slot's accessor admits `undefined`), and its storage info (`resolveFieldStorageInfo`), which says whether the stored value is a node or a scalar.
-
-
-### `packages/codegen/src/emitters/wrap.ts::slotAccessorBody`
-
-The body of one slot accessor. A scalar slot (one whose storage holds no node, `storesNodes`: a flag, a set of flags, a kind id) returns its storage as it is; a node slot hydrates through `hydrateSlots` (`many`) or `hydrateSlot`, typed by the slot's element type.
-
-A record view's accessor reads the slot's cell at its place instead (`WrapStorage`): a presence bit through `recordFlag`, another scalar slot through `recordSlot` or `recordSlots`, and a node slot through `viewSlots` or `viewSlot`.
-
+What `slotReadExpr` needs to know about a slot beyond its model: the element type its accessor returns, whether the slot is required (an optional singular slot's accessor admits `undefined`), and its storage info (`resolveFieldStorageInfo`), which says whether the stored value is a node or a scalar.
 
 
 ### `packages/codegen/src/emitters/wrap.ts::SlotModel`
@@ -13771,15 +13763,15 @@ One `$with` setter of a node literal: its name, its parameter list and the rebui
 
 ### `packages/codegen/src/emitters/node-members.ts::StoredAccessor`
 
-One slot reader of a node literal: its name, the storage key it reads, and, for a built node's slot whose storage holds nodes, whether it hydrates one value or a list (`hydrates`). The factory emitter sets `hydrates` (`storedAccessor`); the wraps never do, since their accessors are written by `slotAccessorBody`.
+One slot reader of a node literal: its name, the storage key it reads, and, for a built node's slot whose storage holds nodes, whether it hydrates one value or a list (`hydrates`). The factory emitter builds them (`storedAccessor`) for the builder that owns the kind's members, which writes them as the kind's shared accessors (`accessorMemberLines`); a wrap names those accessors and builds none.
 
 ### `packages/codegen/src/emitters/node-members.ts::accessorRead`
 
-The expression a slot reader returns: the storage key as it is, or `hydrateStoredSlot(node, key)` / `hydrateStoredSlots(node, key)` when the reader hydrates, so a coordinate a built node stores comes back as the node every route returns, written back into the slot.
+The expression a kind's shared accessor returns: the node's own field for a slot that stores no nodes, or `objectSlot(this, key)` / `objectSlots(this, key)` when the accessor hydrates, so a parsed node's coordinate or a built node's stored value comes back as the node every route returns, written back into the slot. A spelled slot reads its spelled form, and a hoisted one reads through `hoistRead` over the hops it is given.
 
 ### `packages/codegen/src/emitters/factories.ts::storedAccessor`
 
-A builder's reader for one slot: it hydrates when the slot's storage holds nodes (`storesNodes` over `resolveFieldStorageInfo`, the classification `slotAccessorBody` reads), a list when the slot is multiple; a scalar slot reads its storage as it is. Every builder literal's readers come from it: field-carrying factories, form factories and a list's content.
+A builder's reader for one slot: it hydrates when the slot's storage holds nodes (`storesNodes` over `resolveFieldStorageInfo`), a list when the slot is multiple; a scalar slot reads the node's own field. Every builder literal's readers come from it: field-carrying factories, form factories and a list's content.
 
 ### `packages/codegen/src/emitters/node-members.ts::triviaInnerImports`
 
@@ -13795,19 +13787,19 @@ The setters of a node as its literal writes them, after its seats. A list slot's
 
 ### `packages/codegen/src/emitters/node-members.ts::ownerViewParts`
 
-The lines that make a list owner read as an array: before the literal, the owner's view of its list; as members, `length`, the items under `LIST_ITEMS`, the shared array methods, the iterator, `isConcatSpreadable`, `unscopables` and the list's options (a wrapped owner's `separator` is defined after the literal by `defineListSeparator`, naming its list accessor); after the literal, the index positions. Built and wrapped owners hold no items until first use (`LIST_READ`), read them through the owner's own list accessor (so `at`, an index and iteration return what the accessors return, hydrated), and take the shared index getters; only the view before the literal differs. A wrapped owner and a record view (`view`, whose storage is its list cell's value, `recordSlot`) hand `ownerView` their own `hydrate`, so a list stored as a stub or a record is read wrapped; a raw factory has already resolved its list through `hydrateStored`, and refuses a list that is still a read stub (`refuseParsedStub`) before the literal.
+The lines that make a list owner read as an array: before the literal, the owner's view of its list; as members, `length`, the items under `LIST_ITEMS`, the shared array methods, the iterator, `isConcatSpreadable`, `unscopables` and the list's options (its `separator` names the kind's shared member, `ownerSeparatorLines`); after the literal, the index positions. Built and wrapped owners hold no items until first use (`LIST_READ`), read them through the owner's own list accessor (so `at`, an index and iteration return what the accessors return, hydrated), and take the shared index getters; only the view before the literal differs. A wrapped owner and a record view (`view`, whose storage is its list cell's value, `recordSlot`) hand `ownerView` their own `hydrate`, so a list stored as a stub or a record is read wrapped; a raw factory has already resolved its list through `hydrateStored`, and refuses a list that is still a read stub (`refuseParsedStub`) before the literal.
 
 ### `packages/codegen/src/emitters/node-members.ts::listSelfViewParts`
 
-The same lines for a separated list node that is the list itself. Its length comes from what it stores (`ListStored`): the elements under its storage key for a built or wrapped list, or the length its list cell holds for a record view. Its options come from its environment (`selfListOption`) and are hoisted before the literal in a wrap. A wrapped list's `separator` and a record view's are not members of its literal: `defineListSeparator` defines it after the literal as a shared getter, because the tree's answer measures the list on first use. A built list keeps the value its builder was given or the kind's declared default. Built lists, wrapped lists and record views all read their items the same way, on first use and through the list's own items accessor (`ownerElements(node, reader)`), so `at`, an index and iteration return what the accessor returns. A built list's accessor hydrates a stored coordinate (`hydrateStoredSlots`), a wrapped list's reads its storage (`hydrateSlots`), and a view's reads its list cell (`viewSlots`).
+The same lines for a separated list node that is the list itself. Its length comes from what it stores (`ListStored`): the elements under its storage key for a built or wrapped list, or the length its list cell holds for a record view. Its options come from its environment (`selfListOption`) and are hoisted before the literal in a wrap. Its `separator` names the kind's shared member (`selfSeparatorLines`). A built list fills its index slots as it is built, from what its items accessor returns (`holdBuiltItems` by its storage key); wrapped lists and record views fill theirs on first use, through that accessor (`ownerElements(node, reader)`). So `at`, an index and iteration return what the accessor returns. A built list's accessor hydrates a stored coordinate (`hydrateStoredSlots`), a wrapped list's reads its storage (`hydrateSlots`), and a view's reads its list cell (`viewSlots`).
 
 ### `packages/codegen/src/emitters/node-members.ts::ListStored`
 
-Where a self list's length is counted from (`listSelfViewParts`): the expression for the elements it stores, which `storedElements` counts, or, for a record view, an expression for the length its list cell holds (`recordLength`).
+Where a self list's length is counted from (`listSelfViewParts`): for a built list its storage key (`key`), the name of both the factory's local holding its elements and the node's member, which `storedElements` counts and `holdBuiltItems` hydrates; for a wrapped list the expression for the elements it stores; or, for a record view, an expression for the length its list cell holds (`recordLength`).
 
 ### `packages/codegen/src/emitters/node-members.ts::selfListOption`
 
-A self list's option `key` as its environment reads it: a factory's local `_key`, a wrap's read data under its storage key, or a record view's side record. A record holds only a list's delimiters setting (`recordDelimiter`), so a view's option other than `delimiter` is refused at codegen. Its `separator` is the tree's answer, which `defineListSeparator` defines after the literal, so no environment but the factory's reads it here.
+A self list's option `key` as its environment reads it: a factory's local `_key`, a wrap's read data under its storage key, or a record view's side record. A record holds only a list's delimiters setting (`recordDelimiter`), so a view's option other than `delimiter` is refused at codegen. Its `separator` is not read here: the literal names the kind's shared separator member.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::kindConstName`
 
@@ -14359,9 +14351,9 @@ The tail of a kind the record backend cannot build yet, because it has no record
 
 The place a verbatim record field occupies in a compound or list, or undefined when it has none.
 
-### `packages/codegen/src/emitters/record-construction.ts::leafAdoptLines`
+### `packages/codegen/src/emitters/record-construction.ts::leafLiteralLines`
 
-A text leaf's record tail: the leaf stays the object node its builder made, and the engine's arena gives it a header-only record and its interned text (`Arena::adoptLeaf`), which a parent's cell names.
+A text leaf's record tail: the builder returns the leaf's literal (`leafLiteral`), stamped with `view`, its kind's object-storage view maker as objects.ts exports it (`objectLeafViewOf`), so an object node it is placed in reads it as its kind's view. The arena interns its text when a holder's cell takes it.
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordParts`
 
@@ -15615,6 +15607,18 @@ What `leadingOptionsSplit` needs to read a spread kind's sole keyed config: the 
 
 A kind's `arms` structure entry: each arm `exclusiveArmsOf` reads from the kind's slots, as the `[storageKey, slot]` pairs it holds and the storage keys it needs. The runtime check reads the same arms the builder's `ArmRows` types do. Empty for a kind with no choice of arms, so `structureRow` drops it.
 
+### `packages/codegen/src/emitters/factories.ts::leafLiteralTypeOf`
+
+The type a text leaf's builder returns: `LeafLiteral` of the kind's id, read from its bound type, so the builder's result names the kind and holds no read members.
+
+### `packages/codegen/src/emitters/factories.ts::objectMembersOf`
+
+The name prefix of a kind's shared object member functions (`object<TypeName>`): one fact for the objects module that writes them and the wrap module that names them (under `O.`).
+
+### `packages/codegen/src/emitters/factories.ts::objectLeafViewOf`
+
+The name of a text leaf kind's object-storage view maker (`LeafView`): `object<Type>$view`, among the kind's shared members (`objectMembersOf`). objects.ts declares and exports it; the object builder names it and the records builder names it through its import of objects.ts (`O.`), so both storages stamp the one function.
+
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 
 What a hoisted slot's `$with` setter takes from the emitter: the storage key, the wrapper slot it sets through, whether the holder slot is optional, the list spec, the wrap expression, the kind the value may already be, and the placed setter bodies for a whole wrapper and for a list.
@@ -15626,6 +15630,46 @@ A hoisted read over a built holder: the hop expressions and whether the read is 
 ### `packages/codegen/src/emitters/node-members.ts::withHoists`
 
 Each setter entry of a node that reads a hoisted slot, given its hoist: `$with` on that slot sets through the existing wrapper chain instead of replacing the stored slot.
+
+### `packages/codegen/src/emitters/node-members.ts::groupSeatMembers`
+
+The literal lines of a kind's group seat keys. Each names the kind's seat reader for that key (`groupSeatMemberLines`), or is `undefined` when the seat's stored group is absent, by the environment's own absence test (`absentOf`: a builder's local, a wrap's read data).
+
+### `packages/codegen/src/emitters/node-members.ts::separatorMember`
+
+A list literal's `separator` line: the name of the kind's shared separator member (`ownerSeparatorLines`, `selfSeparatorLines`).
+
+### `packages/codegen/src/emitters/node-members.ts::ownerSeparatorLines`
+
+A list owner's `separator` member, written once per kind. A built owner answers the option its list's view holds (`listOption` over `ownerView` of its stored list) or the kind's declared default; a parsed owner answers what its list accessor's node answers.
+
+### `packages/codegen/src/emitters/node-members.ts::selfSeparatorLines`
+
+A separated list's `separator` member, written once per kind. A built list answers the separator it was given (`_separator`) or the kind's declared default; a parsed list answers what its tree spells (`listSeparatorOf`).
+
+### `packages/codegen/src/emitters/node-members.ts::accessorMemberLines`
+
+A kind's accessor functions, written once in the objects module by the builder that owns the kind's members and named by every object node of the kind, parsed or built. Each reads `this`. A slot whose storage holds nodes reads through `objectSlot` or `objectSlots`, which test the node's `[READ_TREE]` on each call: a parsed node hydrates the slot through its tree, a built node its stored value. A spelled slot reads its spelled form over that read. A hoisted slot reads through `hoistRead`, its hops held in a module constant (`<name>$hops`) so no call builds them. A slot that stores no nodes reads the node's own field.
+
+### `packages/codegen/src/emitters/node-members.ts::groupSeatMemberLines`
+
+A kind's group seat readers, one function per seat key, written by the builder that owns the kind's members: the seat's group as its stored slot reads it (`objectSlot`), then the key's field of that group (`groupField`).
+
+### `packages/codegen/src/emitters/node-members.ts::OBJECT_MEMBER_RECEIVER`
+
+The `this` type of a kind's shared member functions: a held node whose fields the function reads by key.
+
+### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::members`
+
+The name prefix of the kind's shared member functions, as the module writing the literal reaches them (`objectMembersOf`, under `O.` in a wrap).
+
+### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::memberLines`
+
+Given only by the builder that owns the kind's members: the kind's accessor, group seat and separator functions it writes, to which the kind's setter functions are added. A form, a text leaf or a wrap names the members and gives none.
+
+### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::accessors`
+
+The names of the kind's accessors; the literal writes each as the kind's shared function of that name.
 
 ### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableEmitInput::textChoices`
 

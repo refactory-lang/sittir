@@ -19,6 +19,7 @@ export interface RecordCodecConstants {
 	readonly KIND_BITS: number;
 	readonly RECORD_FLAG_LINK: number;
 	readonly RECORD_FLAG_BITS: number;
+	readonly RECORD_RELEASED: number;
 	readonly LAYOUT_CODE_BITS: number;
 	readonly LAYOUT_LEADING_CODES: number;
 	readonly LAYOUT_TRAILING_CODES: number;
@@ -138,6 +139,7 @@ export interface CellFormat {
 	readonly linkFlag: number;
 	/** The bits a record header's flags take above its kind field. */
 	readonly flagBits: number;
+	readonly released: number;
 	readonly layout: HeaderLayoutFormat;
 	readonly linkWords: number;
 	readonly headerWords: number;
@@ -218,6 +220,7 @@ const CODEC_KEYS = [
 	'KIND_BITS',
 	'RECORD_FLAG_LINK',
 	'RECORD_FLAG_BITS',
+	'RECORD_RELEASED',
 	'LAYOUT_CODE_BITS',
 	'LAYOUT_LEADING_CODES',
 	'LAYOUT_TRAILING_CODES',
@@ -292,6 +295,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		kindBits: codec.KIND_BITS,
 		linkFlag: codec.RECORD_FLAG_LINK,
 		flagBits: codec.RECORD_FLAG_BITS,
+		released: codec.RECORD_RELEASED,
 		layout: {
 			codeBits: codec.LAYOUT_CODE_BITS,
 			leadingCodes: codec.LAYOUT_LEADING_CODES,
@@ -363,9 +367,13 @@ export function chunkOf(address: number, format: CellFormat): number {
 	return address >>> format.chunkShift;
 }
 
+export function wordMaskOf(format: CellFormat): number {
+	return (1 << format.chunkShift) - 1;
+}
+
 /** The word within its chunk a packed address names. */
 export function wordOf(address: number, format: CellFormat): number {
-	return address & ((1 << format.chunkShift) - 1);
+	return address & wordMaskOf(format);
 }
 
 /** The address of `word` in `chunk`, packed as a cell holds it. */

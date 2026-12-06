@@ -66,15 +66,17 @@ export interface SharedSetters {
 }
 
 export interface NodeMemberSpec {
+	readonly members: string;
+	readonly memberLines?: readonly string[];
 	readonly setters?: SharedSetters;
-	readonly accessors: readonly StoredAccessor[];
+	readonly accessors: readonly string[];
 	readonly trivia: TriviaPositions | undefined;
 	readonly extra?: readonly string[];
 	readonly tail?: readonly string[];
 	readonly parsed?: true;
 	readonly shapes?: true;
 	readonly root?: boolean;
-	readonly text?: string;
+	readonly text?: true;
 }
 
 function hoistedArgsWrap(chain: WrapperChain, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], factoryScope: string, slot: AssembledNonterminal, from = 0): string {
@@ -104,11 +106,26 @@ export function triviaInnerImports(ctx: InnerSideCtx): readonly string[] {
 	return ['objectInner'];
 }
 
-function accessorRead(accessor: StoredAccessor): string {
+export const OBJECT_MEMBER_RECEIVER = 'Held & Readonly<Record<string, unknown>>';
+
+function accessorRead(accessor: StoredAccessor, hops: string): string {
 	if (accessor.hydrates === undefined) return accessor.read;
-	const read = `${accessor.hydrates === 'many' ? 'hydrateStoredSlots' : 'hydrateStoredSlot'}(node, ${JSON.stringify(accessor.read)})`;
+	const read = `${accessor.hydrates === 'many' ? 'objectSlots' : 'objectSlot'}(this, ${JSON.stringify(accessor.read)})`;
 	const spelled = accessor.slot === undefined ? read : spelledReadExpr(accessor.slot, read);
-	return accessor.hoist === undefined ? spelled : `hoistRead(${spelled}, [${accessor.hoist.hops.join(', ')}], ${accessor.hoist.list})`;
+	return accessor.hoist === undefined ? spelled : `hoistRead(${spelled}, ${hops}, ${accessor.hoist.list})`;
+}
+
+export function accessorMemberLines(prefix: string, accessors: readonly StoredAccessor[]): string[] {
+	return accessors.flatMap((accessor) => {
+		const name = `${prefix}$${accessor.name}`;
+		const hops = `${name}$hops`;
+		return [
+			...(accessor.hoist === undefined ? [] : [`const ${hops}: readonly HoistHop[] = [${accessor.hoist.hops.join(', ')}];`]),
+			`export function ${name}(this: ${OBJECT_MEMBER_RECEIVER}): unknown {`,
+			`  return ${accessorRead(accessor, hops)};`,
+			'}'
+		];
+	});
 }
 
 export type TriviaSide = 'leading' | 'trailing' | 'inner';
@@ -121,8 +138,8 @@ export function receivedMembers(member: '$with' | '$trivia', entries: readonly s
 	return `  node.${member} = { ${[...entries, '[RECEIVER]: node'].join(', ')} };`;
 }
 
-function sharedSetterName(prefix: string, entry: SetterEntry): string {
-	return `${prefix}$with$${entry.name}`;
+function sharedSetterName(members: string, entry: SetterEntry): string {
+	return `${members}$with$${entry.name}`;
 }
 
 function appliedSetter(entry: SetterEntry): string {
@@ -163,15 +180,15 @@ export function builtWithLines(name: string, kind: string, inputs: readonly Held
 }
 
 function sharedSetterLines(setters: SharedSetters): string[] {
-	const dispatch = `${setters.prefix}$with`;
-	return [
-		...withLines(dispatch, setters.kind, 'Held', ['  const handle = node[HANDLE];', ...setters.held.map((field) => `  const ${field.local} = node[${field.key}] as ${field.type};`), ...(setters.readers ?? [])], setters.entries),
-		...setters.entries.flatMap((entry) => [
-			`function ${sharedSetterName(setters.prefix, entry)}(this: Received<Held>, ...args: unknown[]): unknown {`,
-			`  return ${dispatch}(receiverOf(this, ${JSON.stringify(`$with.${entry.name}`)}), ${JSON.stringify(entry.name)}, args);`,
-			'}'
-		])
-	];
+	return withLines(`${setters.prefix}$with`, setters.kind, 'Held', ['  const handle = node[HANDLE];', ...setters.held.map((field) => `  const ${field.local} = node[${field.key}] as ${field.type};`), ...(setters.readers ?? [])], setters.entries);
+}
+
+function setterMemberLines(members: string, entries: readonly SetterEntry[]): string[] {
+	return entries.flatMap((entry) => [
+		`export function ${sharedSetterName(members, entry)}(this: WithMembers, ...args: unknown[]): unknown {`,
+		`  return callSetter(this, ${JSON.stringify(entry.name)}, args);`,
+		'}'
+	]);
 }
 
 const OBJECT_TRIVIA: Readonly<Record<TriviaSide, string>> = { leading: 'objectLeading', trailing: 'objectTrailing', inner: 'objectInner' };
@@ -187,36 +204,40 @@ export function nodeMemberParts(spec: NodeMemberSpec): NodeMemberParts {
 	const sets = setters !== undefined && setters.entries.length > 0;
 	const lines: string[] = spec.parsed ? [] : ['    $_layout: undefined,'];
 	if (spec.setters !== undefined) lines.push('    $with: undefined as unknown as object,');
-	for (const accessor of spec.accessors) lines.push(`    ${accessor.name}: () => ${accessorRead(accessor)},`);
-	if (spec.text !== undefined) lines.push(`    $text: () => ${spec.text},`);
+	for (const accessor of spec.accessors) lines.push(`    ${accessor}: ${spec.members}$${accessor},`);
+	if (spec.text === true) lines.push('    $text: objectText,');
 	lines.push(...(spec.extra ?? []));
 	if (spec.shapes === true) lines.push('    $has: hasSlot,');
 	lines.push(
-		'    $render: () => renderText(handle, node),',
-		'    toString: () => node.$render(),',
+		'    $render: objectRender,',
+		'    toString: handleToString,',
 		'    toJSON: refuseJSON,',
 		'    $equals: nodeEquals,',
 		...(spec.trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
 		...(spec.parsed
 			? [
-					'    $query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,',
-					'    $snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,'
+					'    $query: handle && indexOf(data) !== undefined ? objectQuery : undefined,',
+					'    $snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,'
 				]
 			: []),
-		'    $engine: handle && (() => handle.current),',
+		'    $engine: handle && objectEngine,',
 		...(spec.root === true ? [ROOT_SAVE_LINE, ...(spec.parsed ? [ROOT_ERRORS_LINE] : [])] : []),
 		...(spec.tail ?? []),
 		...(spec.parsed ? ['    [TREE]: treeTokenOf(data) ?? null,'] : []),
 		`    [SOURCE]: ${spec.parsed ? 'treeTokenOf(data) === undefined ? Source.Factory : Source.Ts' : 'Source.Factory'},`,
-		...(sets || spec.trivia !== undefined ? ['    [HANDLE]: handle,'] : []),
-		...(sets ? setters.held.map((field) => `    [${field.key}]: ${field.local},`) : []),
+		'    [HANDLE]: handle,',
+		...(spec.parsed && spec.text === true ? ['    [INPUT]: data,'] : []),
+		...(spec.parsed && spec.text !== true ? ['    [READ_TREE]: tree,'] : []),
+		...(sets ? setters.held.filter((field) => !(spec.parsed && field.key === 'READ_TREE')).map((field) => `    [${field.key}]: ${field.local},`) : []),
+		...(sets ? [`    [WITH]: ${setters.prefix}$with,`] : []),
 		'    [Symbol.dispose]: releaseNothing'
 	);
 	const after = [
-		...(setters === undefined ? [] : [receivedMembers('$with', setters.entries.map((entry) => `${entry.name}: ${sharedSetterName(setters.prefix, entry)}`))]),
+		...(setters === undefined ? [] : [receivedMembers('$with', setters.entries.map((entry) => `${entry.name}: ${sharedSetterName(spec.members, entry)}`))]),
 		...(spec.trivia === undefined ? [] : [receivedMembers('$trivia', triviaSides(spec.trivia).map((side) => `${side}: ${OBJECT_TRIVIA[side]}`))])
 	];
-	return { members: lines, after, hoisted: sets ? sharedSetterLines(setters) : [] };
+	const kindMembers = spec.memberLines === undefined ? [] : [...spec.memberLines, ...(sets ? setterMemberLines(spec.members, setters.entries) : [])];
+	return { members: lines, after, hoisted: [...(sets ? sharedSetterLines(setters) : []), ...kindMembers] };
 }
 
 const readGroupName = (slot: string): string => `readGroup_${slot}`;
@@ -260,9 +281,17 @@ export function groupSeatReaders(plan: SeatPlan, readOf: (hint: GroupSeatHint) =
 	return plan.groups.filter(({ hint }) => hint.keys.length > 0).map(({ hint }) => `  const ${readGroupName(hint.slot)} = () => ${readOf(hint)};`);
 }
 
-export function groupSeatMembers(plan: SeatPlan, readOf: (hint: GroupSeatHint) => string, absentOf: (stored: string) => string = (stored) => `${stored} === undefined`): string[] {
+export function groupSeatMembers(plan: SeatPlan, members: string, absentOf: (stored: string) => string = (stored) => `${stored} === undefined`): string[] {
+	return plan.groups.flatMap(({ hint }) => hint.keys.map((key) => `    ${key.name}: ${absentOf(hint.stored)} ? undefined : ${members}$${key.name},`));
+}
+
+export function groupSeatMemberLines(plan: SeatPlan, members: string): string[] {
 	return plan.groups.flatMap(({ hint }) =>
-		hint.keys.map((key) => `    ${key.name}: ${absentOf(hint.stored)} ? undefined : () => groupField(${readOf(hint)}, ${JSON.stringify(key.field ?? key.name)}),`)
+		hint.keys.flatMap((key) => [
+			`export function ${members}$${key.name}(this: Held): unknown {`,
+			`  return groupField(objectSlot(this, ${JSON.stringify(hint.stored)}) as object | undefined, ${JSON.stringify(key.field ?? key.name)});`,
+			'}'
+		])
 	);
 }
 
@@ -293,15 +322,38 @@ export function listReadPostlude(prefix: string): string {
 }
 
 function optionMember(key: string, value: string): string {
-	return key === 'separator' ? `    separator: () => ${value},` : `    ${key}: ${value},`;
+	return `    ${key}: ${value},`;
 }
 
-export function ownerViewParts(plan: ListViewPlan, storage: string, accessor: string, environment: 'factory' | 'wrap', prefix: string): ListViewParts {
+function separatorMember(members: string): string {
+	return `    separator: ${members}$separator,`;
+}
+
+export function ownerSeparatorLines(plan: ListViewPlan, members: string, storage: string, accessor: string): string[] {
+	const option = plan.options.find(({ key }) => key === 'separator');
+	if (option === undefined) return [];
+	return [
+		`export function ${members}$separator(this: ${OBJECT_MEMBER_RECEIVER}): unknown {`,
+		`  if (this[READ_TREE] === undefined) return listOption(ownerView(this[${JSON.stringify(storage)}], ${JSON.stringify(plan.count)}).list, 'separator', ${option.default});`,
+		`  return ((this[${JSON.stringify(accessor)}] as () => unknown).call(this) as { readonly separator?: () => unknown } | null | undefined)?.separator?.();`,
+		'}'
+	];
+}
+
+export function selfSeparatorLines(plan: ListViewPlan, members: string): string[] {
+	const option = plan.options.find(({ key }) => key === 'separator');
+	if (option === undefined) return [];
+	return [
+		`export function ${members}$separator(this: ${OBJECT_MEMBER_RECEIVER}): unknown {`,
+		`  return this[READ_TREE] === undefined ? (this._separator ?? ${option.default}) : listSeparatorOf(this);`,
+		'}'
+	];
+}
+
+export function ownerViewParts(plan: ListViewPlan, storage: string, accessor: string, environment: 'factory' | 'wrap', prefix: string, members: string): ListViewParts {
 	const wrapper = hoistedWrapper(plan, prefix, environment === 'wrap');
 	const options = plan.options.map((option) =>
-		environment !== 'factory' && option.key === 'separator'
-			? optionMember(option.key, `(node.${accessor}() as { readonly separator?: () => unknown } | null | undefined)?.separator?.()`)
-			: optionMember(option.key, `listOption(listView.list, ${JSON.stringify(option.key)}, ${option.default})`)
+		option.key === 'separator' ? separatorMember(members) : optionMember(option.key, `listOption(listView.list, ${JSON.stringify(option.key)}, ${option.default})`)
 	);
 	return {
 		hoisted: environment === 'factory' ? wrapper.hoisted : [...wrapper.hoisted, ...listReadLines(prefix, accessor, plan.elements, wrapper.ref)],
@@ -322,7 +374,7 @@ export function ownerViewParts(plan: ListViewPlan, storage: string, accessor: st
 	};
 }
 
-export type ListStored = { readonly elements: string; readonly listed?: string } | { readonly length: string };
+export type ListStored = { readonly key: string } | { readonly elements: string } | { readonly length: string };
 
 function selfListOption(key: string, environment: 'factory' | 'wrap'): string {
 	return environment === 'factory' ? `_${key}` : `(data as { readonly _${key}?: unknown })._${key}`;
@@ -333,23 +385,22 @@ export function listSelfViewParts(
 	stored: ListStored,
 	elementsReader: string,
 	environment: 'factory' | 'wrap',
-	prefix: string
+	prefix: string,
+	members: string
 ): ListViewParts {
-	const built = environment === 'factory' && 'elements' in stored;
+	const built = environment === 'factory' && 'key' in stored;
 	const wrapper = hoistedWrapper(plan, prefix, true);
 	const options = plan.options.map((option) =>
-		environment !== 'factory' && option.key === 'separator'
-			? optionMember(option.key, 'listSeparatorOf(node)')
-			: optionMember(option.key, `${selfListOption(option.key, environment)} ?? ${option.default}`)
+		option.key === 'separator' ? separatorMember(members) : optionMember(option.key, `${selfListOption(option.key, environment)} ?? ${option.default}`)
 	);
 	return {
 		hoisted: built ? wrapper.hoisted : [...wrapper.hoisted, ...listReadLines(prefix, undefined, elementsReader, wrapper.ref)],
 		prelude:
-			'elements' in stored
-				? [`  const listedItems = storedElements(${stored.elements});`, '  const listedLength = listedItems.length;']
-				: [`  const listedLength = ${stored.length};`],
+			'length' in stored
+				? [`  const listedLength = ${stored.length};`]
+				: [`  const listedLength = storedElements(${'key' in stored ? stored.key : stored.elements}).length;`],
 		members: ['    length: listedLength,', ...LIST_SURFACE_LINES, ...options],
 		tail: LIST_SYMBOL_LINES,
-		postlude: [built ? `  holdBuiltItems(node, ${stored.listed ?? 'listedItems'}${plan.wrapper === undefined ? '' : `, ${wrapper.ref}`});` : listReadPostlude(prefix)]
+		postlude: [built ? `  holdBuiltItems(node, ${JSON.stringify(stored.key)}${plan.wrapper === undefined ? '' : `, ${wrapper.ref}`});` : listReadPostlude(prefix)]
 	};
 }

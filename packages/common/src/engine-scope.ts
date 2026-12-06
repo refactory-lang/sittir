@@ -12,6 +12,7 @@ import type {
 	Rendered,
 	StructureTable
 } from '@sittir/types';
+import { isLeafLiteral } from './handle.ts';
 import { assertHoldsTree, treeOf } from './tree-token.ts';
 import { decodeTree, isCoordinate } from './read.ts';
 
@@ -85,6 +86,7 @@ function admitChild(current: EngineIdentity, own: object | undefined, kind: stri
 	if (!sameLanguage(engine, current)) {
 		throw new Error(`cannot build a ${current.language.name} ${kindLabel(current, kind)} with a ${engine.language.name} node in its ${slot}`);
 	}
+	if (isLeafLiteral(child)) return;
 	const ours = engineStorages.get(current);
 	const theirs = engineStorages.get(engine);
 	if (ours !== undefined && theirs !== undefined && theirs !== ours) {
@@ -121,6 +123,14 @@ export function inEngine<T>(handle: EngineHandle, fn: () => T): T {
 
 export function currentHandle(): EngineHandle | undefined {
 	return active;
+}
+
+export const NO_ENGINE = 'node has no engine; render it with engine.render(node)';
+
+export function renderText(handle: EngineHandle | undefined, node: object): string {
+	if (handle === undefined) throw new Error(NO_ENGINE);
+	if (!isLive(handle.current)) throw new Error('engine disposed; render it with engine.render(node)');
+	return handle.current.render(node as AnyUntypedNode).toString();
 }
 
 /** A builder that calls the builder `pick` returns on each call: what a language's `raw.ts` exports, so the engine in scope decides which backend builds. */

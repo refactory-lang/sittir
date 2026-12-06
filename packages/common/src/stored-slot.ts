@@ -1,5 +1,6 @@
 import { hydrateStored } from './engine-scope.ts';
 import { isRecordPosition } from './handle.ts';
+import { viewOfLiteral } from './leaf-literal.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import { nativeSlotReader } from './record-view.ts';
 
@@ -9,7 +10,7 @@ const hydratedLists = new WeakSet<readonly unknown[]>();
 
 export function hydrateSlotBy(node: object, key: string, hydrateOne: HydrateOne): unknown {
 	const slots = node as Record<string, unknown>;
-	const child = hydrateOne(slots[key]);
+	const child = hydrateOne(viewOfLiteral(slots[key], node));
 	if (child !== slots[key]) {
 		undoIfFillFails(slots, key, slots[key]);
 		slots[key] = child;
@@ -22,7 +23,7 @@ export function hydrateSlotsBy(node: object, key: string, hydrateOne: HydrateOne
 	const stored = slots[key];
 	if (!Array.isArray(stored)) return [hydrateSlotBy(node, key, hydrateOne)];
 	if (hydratedLists.has(stored)) return stored;
-	const children = Object.freeze(stored.map((entry) => hydrateOne(entry)));
+	const children = Object.freeze(stored.map((entry) => hydrateOne(viewOfLiteral(entry, node))));
 	hydratedLists.add(children);
 	undoIfFillFails(slots, key, stored);
 	slots[key] = children;

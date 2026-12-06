@@ -21,8 +21,9 @@ describe('every leaf renders itself (C1.1–C1.3)', () => {
 		expect(`${leaf as unknown as object}`).toBe('f');
 	});
 
-	it('C1.2: a built leaf renders its text, toString returns the same, and a template string interpolates it', () => {
-		const leaf = rs.build.identifier('x') as unknown as { $render(): string; toString(): string };
+	it('C1.2: a built leaf renders its text, and read from its holder, toString returns the same and a template string interpolates it', () => {
+		expect(rs.build.identifier('x').$render()).toBe('x');
+		const leaf = rs.build.awaitExpression(rs.build.identifier('x')).expression() as unknown as { $render(): string; toString(): string };
 		expect(leaf.$render()).toBe('x');
 		expect(leaf.toString()).toBe('x');
 		expect(`${leaf as unknown as object}`).toBe('x');

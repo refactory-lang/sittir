@@ -18,7 +18,7 @@ How a slot's values are stored on the built node: `verbatim` (values as given), 
 
 ### `packages/codegen/src/compiler/model/node-map.ts::storesNodes`
 
-Whether a slot's storage can hold a node: every storage kind but `kindEnum` and those that collapse a repeat into one value (`collapsesMultiplicity`: `boolean`, `count`, `bitflag`), which hold a kind id, a flag, a number or a set of flags. A slot that stores nodes can store a coordinate past a read's depth, so its readers hydrate (the wraps' `slotAccessorBody`, the builders' `storedAccessor`).
+Whether a slot's storage can hold a node: every storage kind but `kindEnum` and those that collapse a repeat into one value (`collapsesMultiplicity`: `boolean`, `count`, `bitflag`), which hold a kind id, a flag, a number or a set of flags. A slot that stores nodes can store a coordinate past a read's depth, so its readers hydrate (a kind's shared accessors, `storedAccessor`; a wrap's native readers, `slotReadExpr`).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::concreteKindsOf`
 

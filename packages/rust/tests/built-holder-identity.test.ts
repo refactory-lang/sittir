@@ -1,5 +1,6 @@
-// A built node read through its holder is the node its builder was given,
-// and a built node a side holds by address reads back as its builder's node.
+// A built node read through its holder is the node its builder was given, a
+// leaf a view of the given kind and text, and a built node a side holds by
+// address reads back as its builder's node.
 import { describe, expect, it } from 'vitest';
 import { asNode, constructions, expectGiven, heldCoordinate } from './constructions.mts';
 

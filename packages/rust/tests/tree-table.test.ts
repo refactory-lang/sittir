@@ -8,6 +8,8 @@ import { Worker } from 'node:worker_threads';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { nativeEngineOf } from '@sittir/common/engine';
+import { HANDLE_FIELDS } from '../../common/src/handle.ts';
+import { leafReadData } from '../../common/tests/fixtures/leaf-read-data.ts';
 import { getActiveBackend } from '../src/backend.js';
 import rust from '../src/index.ts';
 
@@ -206,10 +208,10 @@ describe('the tree table across threads and processes', () => {
 	});
 
 	it('refuses read data cloned in from another thread as no node, never rendering from a tree it names', async () => {
-		const engine = await createEngine(rust);
+		using engine = await createEngine(rust);
 		const leaf = (engine.parse('fn f() {}\n').statements()[0] as unknown as { name(): object }).name();
 		const worker = new Worker(fixture('tree-clone-worker.mts'), {
-			workerData: { leaf: { ...Object.fromEntries(Object.entries(leaf).filter(([key, member]) => typeof member !== 'function' && key !== '$trivia')), $text: (leaf as { $text(): string }).$text() } },
+			workerData: { leaf: leafReadData(leaf) },
 			execArgv: ['--import', 'tsx']
 		});
 		const message = await reply<{ rendered?: string; error?: string }>(worker);
@@ -230,6 +232,7 @@ describe('the tree table across threads and processes', () => {
 				.split('\n')
 				.at(-1) ?? '';
 		const leaf = run('tree-leaf-process.mts');
+		expect(Object.keys(JSON.parse(leaf) as object).filter((key) => HANDLE_FIELDS.has(key))).toEqual([]);
 		const message = JSON.parse(run('tree-leaf-receiver.mts', leaf)) as { rendered?: string; error?: string };
 		expect(message.rendered).toBeUndefined();
 		expect(message.error).toContain('the identifier tag takes its text');

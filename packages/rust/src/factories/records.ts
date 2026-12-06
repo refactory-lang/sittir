@@ -5,6 +5,7 @@ import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
 import type {
 	Admit,
+	LeafLiteral,
 	ListOptions,
 	NonEmptyArray,
 	NumericConfig,
@@ -31,6 +32,8 @@ import {
 	nodeEquals,
 	RECEIVER,
 	applySetter,
+	handleToString,
+	leafLiteral,
 	describeValue,
 	restItems,
 	blankArmStored,
@@ -60,15 +63,15 @@ import {
 	patchListOptions,
 	handleOf,
 	leafText,
+	RELEASE_COUNT,
 	leafLeading,
 	leafTrailing,
-	LEAF_SITES,
 	handleRender,
-	handleToString,
 	handleEngine,
 	handleDispose
 } from '@sittir/common/utils';
-import type { BuiltText, BuiltViews, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
+import type { BuiltText, BuiltViews, ChunkWords, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
+import * as O from './objects.js';
 
 import {
 	_leafRe_buildTokenRepetitionPatternText,
@@ -125,8 +128,8 @@ export function buildSourceFile(config: Partial<T.SourceFile.Config> = {}): T.So
 	handle?.verifyStored?.(TSKindId.SourceFile as const, { _shebang, _statements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SourceFile as const);
-		storeCell(arena, record, 2, 2, _shebang);
-		storeList(arena, record, 3, 5, _statements);
+		storeCell(arena, record, 2, _shebang);
+		storeList(arena, record, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.SourceFile.Bound;
 	});
@@ -251,7 +254,7 @@ export function buildExpressionStatement(
 	handle?.verifyStored?.(TSKindId.ExpressionStatement as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExpressionStatement as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.ExpressionStatement.Bound;
 	});
@@ -327,8 +330,8 @@ export function buildMacroRule(config: T.MacroRule.Config): T.MacroRule.Bound {
 	handle?.verifyStored?.(TSKindId.MacroRule as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroRule as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 5, _right);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _right);
 		const node = arena.view(record);
 		return node as unknown as T.MacroRule.Bound;
 	});
@@ -417,8 +420,8 @@ export function buildTokenBindingPattern(config: T.TokenBindingPattern.Config): 
 	handle?.verifyStored?.(TSKindId.TokenBindingPattern as const, { _name, _fragment });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenBindingPattern as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _fragment);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _fragment);
 		const node = arena.view(record);
 		return node as unknown as T.TokenBindingPattern.Bound;
 	});
@@ -526,9 +529,9 @@ export function buildTokenRepetitionPattern(config: T.TokenRepetitionPattern.Con
 	handle?.verifyStored?.(TSKindId.TokenRepetitionPattern as const, { _token_patterns, _separator, _operator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenRepetitionPattern as const);
-		storeList(arena, record, 2, 2, _token_patterns);
-		storeCell(arena, record, 3, 3, _separator);
-		storeCell(arena, record, 4, 6, _operator);
+		storeList(arena, record, 2, _token_patterns);
+		storeCell(arena, record, 3, _separator);
+		storeCell(arena, record, 4, _operator);
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetitionPattern.Bound;
 	});
@@ -657,25 +660,35 @@ function withTokenRepetitionPattern(node: object, setter: string, args: readonly
 	throw new Error(`token_repetition_pattern has no $with.${setter}`);
 }
 
-export function buildTokenRepetitionPatternText(text: string): T.TokenRepetitionPatternText.Bound {
+export function buildTokenRepetitionPatternText(
+	text: string
+): LeafLiteral<T.TokenRepetitionPatternText.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`token_repetition_pattern_text: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`token_repetition_pattern_text: text must be non-empty`);
 	if (!_leafRe_buildTokenRepetitionPatternText.test(text))
 		throw new Error(`token_repetition_pattern_text: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(
-		leafTokenRepetitionPatternText,
-		text
-	) as unknown as T.TokenRepetitionPatternText.Bound;
+	return leafLiteral(
+		TSKindId.TokenRepetitionPatternText as const,
+		text,
+		O.objectTokenRepetitionPatternText$view
+	) as unknown as LeafLiteral<T.TokenRepetitionPatternText.Bound['$type']>;
 }
 
-function leafTokenRepetitionPatternText(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafTokenRepetitionPatternText(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.TokenRepetitionPatternText as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -684,7 +697,6 @@ function leafTokenRepetitionPatternText(tree: TreeHandle, entry: BuiltText, site
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -709,9 +721,9 @@ export function buildTokenRepetition(config: T.TokenRepetition.Config): T.TokenR
 	handle?.verifyStored?.(TSKindId.TokenRepetition as const, { _tokens, _separator, _operator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenRepetition as const);
-		storeList(arena, record, 2, 2, _tokens);
-		storeCell(arena, record, 3, 3, _separator);
-		storeCell(arena, record, 4, 6, _operator);
+		storeList(arena, record, 2, _tokens);
+		storeCell(arena, record, 3, _separator);
+		storeCell(arena, record, 4, _operator);
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetition.Bound;
 	});
@@ -1075,7 +1087,7 @@ export function buildNonSpecialToken(
 	handle?.verifyStored?.(TSKindId.NonSpecialToken as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NonSpecialToken as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.NonSpecialToken.Bound;
 	});
@@ -1406,7 +1418,7 @@ function _buildAttributeItem(value: Admit<T.Attribute>): T.AttributeItem.Bound {
 	handle?.verifyStored?.(TSKindId.AttributeItem as const, { _attribute });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributeItem as const);
-		storeCell(arena, record, 2, 2, _attribute);
+		storeCell(arena, record, 2, _attribute);
 		const node = arena.view(record);
 		return node as unknown as T.AttributeItem.Bound;
 	});
@@ -1479,7 +1491,7 @@ function _buildInnerAttributeItem(value: Admit<T.Attribute>): T.InnerAttributeIt
 	handle?.verifyStored?.(TSKindId.InnerAttributeItem as const, { _attribute });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InnerAttributeItem as const);
-		storeCell(arena, record, 2, 2, _attribute);
+		storeCell(arena, record, 2, _attribute);
 		const node = arena.view(record);
 		return node as unknown as T.InnerAttributeItem.Bound;
 	});
@@ -1528,8 +1540,8 @@ export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 	handle?.verifyStored?.(TSKindId.Attribute as const, { _path, _input });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Attribute as const);
-		storeCell(arena, record, 2, 2, _path);
-		storeCell(arena, record, 3, 6, _input);
+		storeCell(arena, record, 2, _path);
+		storeCell(arena, record, 3, _input);
 		const node = arena.view(record);
 		return node as unknown as T.Attribute.Bound;
 	});
@@ -1628,7 +1640,7 @@ export function buildDeclarationList(...children: Admit<T.DeclarationStatement[]
 	handle?.verifyStored?.(TSKindId.DeclarationList as const, { _declarations });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DeclarationList as const);
-		storeList(arena, record, 2, 2, _declarations);
+		storeList(arena, record, 2, _declarations);
 		const node = arena.view(record);
 		return node as unknown as T.DeclarationList.Bound;
 	});
@@ -1731,11 +1743,11 @@ export function buildUnionItem(config: T.UnionItem.Config): T.UnionItem.Bound {
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnionItem as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type_parameters);
-		storeCell(arena, record, 5, 11, _where_clause);
-		storeCell(arena, record, 6, 14, _body);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type_parameters);
+		storeCell(arena, record, 5, _where_clause);
+		storeCell(arena, record, 6, _body);
 		const node = arena.view(record);
 		return node as unknown as T.UnionItem.Bound;
 	});
@@ -2100,11 +2112,11 @@ export function buildEnumItem(config: T.EnumItem.Config): T.EnumItem.Bound {
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumItem as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type_parameters);
-		storeCell(arena, record, 5, 11, _where_clause);
-		storeCell(arena, record, 6, 14, _body);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type_parameters);
+		storeCell(arena, record, 5, _where_clause);
+		storeCell(arena, record, 6, _body);
 		const node = arena.view(record);
 		return node as unknown as T.EnumItem.Bound;
 	});
@@ -2435,7 +2447,7 @@ function _buildEnumVariantList(value?: Admit<T.EnumVariantListElements>): T.Enum
 	handle?.verifyStored?.(TSKindId.EnumVariantList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumVariantList as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.EnumVariantList.Bound;
 	});
@@ -2537,10 +2549,10 @@ export function buildEnumVariant(config: T.EnumVariant.Config): T.EnumVariant.Bo
 	handle?.verifyStored?.(TSKindId.EnumVariant as const, { _visibility_modifier, _name, _body, _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumVariant as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _body);
-		storeCell(arena, record, 5, 11, _value);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _body);
+		storeCell(arena, record, 5, _value);
 		const node = arena.view(record);
 		return node as unknown as T.EnumVariant.Bound;
 	});
@@ -2738,7 +2750,7 @@ function _buildFieldDeclarationList(value?: Admit<T.FieldDeclarationListElements
 	handle?.verifyStored?.(TSKindId.FieldDeclarationList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldDeclarationList as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.FieldDeclarationList.Bound;
 	});
@@ -2834,9 +2846,9 @@ export function buildFieldDeclaration(config: T.FieldDeclaration.Config): T.Fiel
 	handle?.verifyStored?.(TSKindId.FieldDeclaration as const, { _visibility_modifier, _name, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldDeclaration as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type);
 		const node = arena.view(record);
 		return node as unknown as T.FieldDeclaration.Bound;
 	});
@@ -3013,7 +3025,7 @@ function _buildOrderedFieldDeclarationList(
 	handle?.verifyStored?.(TSKindId.OrderedFieldDeclarationList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OrderedFieldDeclarationList as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.OrderedFieldDeclarationList.Bound;
 	});
@@ -3115,9 +3127,9 @@ export function buildExternCrateDeclaration(config: T.ExternCrateDeclaration.Con
 	handle?.verifyStored?.(TSKindId.ExternCrateDeclaration as const, { _visibility_modifier, _name, _alias });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExternCrateDeclaration as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _alias);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _alias);
 		const node = arena.view(record);
 		return node as unknown as T.ExternCrateDeclaration.Bound;
 	});
@@ -3284,10 +3296,10 @@ export function buildConstItem(config: T.ConstItem.Config): T.ConstItem.Bound {
 	handle?.verifyStored?.(TSKindId.ConstItem as const, { _visibility_modifier, _name, _type, _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ConstItem as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type);
-		storeCell(arena, record, 5, 12, _value);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type);
+		storeCell(arena, record, 5, _value);
 		const node = arena.view(record);
 		return node as unknown as T.ConstItem.Bound;
 	});
@@ -3478,12 +3490,12 @@ export function buildStaticItem(config: T.StaticItem.Config): T.StaticItem.Bound
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StaticItem as const);
-		storeCell(arena, record, 3, 3, _visibility_modifier);
+		storeCell(arena, record, 3, _visibility_modifier);
 		if (_by_reference) storeFlag(record.data, record.base + 2, 1);
 		if (_mutable) storeFlag(record.data, record.base + 2, 2);
-		storeCell(arena, record, 4, 6, _name);
-		storeCell(arena, record, 5, 9, _type);
-		storeCell(arena, record, 6, 13, _value);
+		storeCell(arena, record, 4, _name);
+		storeCell(arena, record, 5, _type);
+		storeCell(arena, record, 6, _value);
 		const node = arena.view(record);
 		return node as unknown as T.StaticItem.Bound;
 	});
@@ -3741,12 +3753,12 @@ export function buildTypeItem(config: T.TypeItem.Config): T.TypeItem.Bound {
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeItem as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type_parameters);
-		storeCell(arena, record, 5, 11, _where_clause);
-		storeCell(arena, record, 6, 14, _value);
-		storeCell(arena, record, 7, 18, _trailing_where_clause);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type_parameters);
+		storeCell(arena, record, 5, _where_clause);
+		storeCell(arena, record, 6, _value);
+		storeCell(arena, record, 7, _trailing_where_clause);
 		const node = arena.view(record);
 		return node as unknown as T.TypeItem.Bound;
 	});
@@ -4078,14 +4090,14 @@ export function buildFunctionItem(config: T.FunctionItem.Config): T.FunctionItem
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionItem as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _function_modifiers);
-		storeCell(arena, record, 4, 8, _name);
-		storeCell(arena, record, 5, 11, _type_parameters);
-		storeCell(arena, record, 6, 14, _parameters);
-		storeCell(arena, record, 7, 17, _return_type);
-		storeCell(arena, record, 8, 21, _where_clause);
-		storeCell(arena, record, 9, 24, _body);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _function_modifiers);
+		storeCell(arena, record, 4, _name);
+		storeCell(arena, record, 5, _type_parameters);
+		storeCell(arena, record, 6, _parameters);
+		storeCell(arena, record, 7, _return_type);
+		storeCell(arena, record, 8, _where_clause);
+		storeCell(arena, record, 9, _body);
 		const node = arena.view(record);
 		return node as unknown as T.FunctionItem.Bound;
 	});
@@ -4500,13 +4512,13 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionSignatureItem as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _function_modifiers);
-		storeCell(arena, record, 4, 8, _name);
-		storeCell(arena, record, 5, 11, _type_parameters);
-		storeCell(arena, record, 6, 14, _parameters);
-		storeCell(arena, record, 7, 17, _return_type);
-		storeCell(arena, record, 8, 21, _where_clause);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _function_modifiers);
+		storeCell(arena, record, 4, _name);
+		storeCell(arena, record, 5, _type_parameters);
+		storeCell(arena, record, 6, _parameters);
+		storeCell(arena, record, 7, _return_type);
+		storeCell(arena, record, 8, _where_clause);
 		const node = arena.view(record);
 		return node as unknown as T.FunctionSignatureItem.Bound;
 	});
@@ -4868,7 +4880,7 @@ export function buildFunctionModifiers(
 	handle?.verifyStored?.(TSKindId.FunctionModifiers as const, { _modifier });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionModifiers as const);
-		storeList(arena, record, 2, 2, _modifier);
+		storeList(arena, record, 2, _modifier);
 		const node = arena.view(record);
 		return node as unknown as T.FunctionModifiers.Bound;
 	});
@@ -4967,7 +4979,7 @@ function _buildWhereClause(value?: Admit<T.WherePredicates>): T.WhereClause.Boun
 	handle?.verifyStored?.(TSKindId.WhereClause as const, { _where_predicates });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.WhereClause as const);
-		storeCell(arena, record, 2, 2, _where_predicates);
+		storeCell(arena, record, 2, _where_predicates);
 		const node = arena.view(record);
 		return node as unknown as T.WhereClause.Bound;
 	});
@@ -5065,8 +5077,8 @@ export function buildWherePredicate(config: T.WherePredicate.Config): T.WherePre
 	handle?.verifyStored?.(TSKindId.WherePredicate as const, { _left, _bounds });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.WherePredicate as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 6, _bounds);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _bounds);
 		const node = arena.view(record);
 		return node as unknown as T.WherePredicate.Bound;
 	});
@@ -5294,13 +5306,13 @@ export function buildTraitItem(config: T.TraitItem.Config): T.TraitItem.Bound {
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TraitItem as const);
-		storeCell(arena, record, 3, 3, _visibility_modifier);
+		storeCell(arena, record, 3, _visibility_modifier);
 		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 4, 6, _name);
-		storeCell(arena, record, 5, 9, _type_parameters);
-		storeCell(arena, record, 6, 12, _bounds);
-		storeCell(arena, record, 7, 15, _where_clause);
-		storeCell(arena, record, 8, 18, _body);
+		storeCell(arena, record, 4, _name);
+		storeCell(arena, record, 5, _type_parameters);
+		storeCell(arena, record, 6, _bounds);
+		storeCell(arena, record, 7, _where_clause);
+		storeCell(arena, record, 8, _body);
 		const node = arena.view(record);
 		return node as unknown as T.TraitItem.Bound;
 	});
@@ -5692,10 +5704,10 @@ export function buildAssociatedType(config: T.AssociatedType.Config): T.Associat
 	handle?.verifyStored?.(TSKindId.AssociatedType as const, { _name, _type_parameters, _bounds, _where_clause });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AssociatedType as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _type_parameters);
-		storeCell(arena, record, 4, 8, _bounds);
-		storeCell(arena, record, 5, 11, _where_clause);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _type_parameters);
+		storeCell(arena, record, 4, _bounds);
+		storeCell(arena, record, 5, _where_clause);
 		const node = arena.view(record);
 		return node as unknown as T.AssociatedType.Bound;
 	});
@@ -5923,7 +5935,7 @@ export function buildTraitBounds(
 	handle?.verifyStored?.(TSKindId.TraitBounds as const, { _bounds });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TraitBounds as const);
-		storeList(arena, record, 2, 2, _bounds);
+		storeList(arena, record, 2, _bounds);
 		const node = arena.view(record);
 		return node as unknown as T.TraitBounds.Bound;
 	});
@@ -5979,8 +5991,8 @@ export function buildHigherRankedTraitBound(config: T.HigherRankedTraitBound.Con
 	handle?.verifyStored?.(TSKindId.HigherRankedTraitBound as const, { _type_parameters, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.HigherRankedTraitBound as const);
-		storeCell(arena, record, 2, 2, _type_parameters);
-		storeCell(arena, record, 3, 5, _type);
+		storeCell(arena, record, 2, _type_parameters);
+		storeCell(arena, record, 3, _type);
 		const node = arena.view(record);
 		return node as unknown as T.HigherRankedTraitBound.Bound;
 	});
@@ -6123,7 +6135,7 @@ export function buildRemovedTraitBound(value: Admit<T.Type>): T.RemovedTraitBoun
 	handle?.verifyStored?.(TSKindId.RemovedTraitBound as const, { _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RemovedTraitBound as const);
-		storeCell(arena, record, 2, 2, _type);
+		storeCell(arena, record, 2, _type);
 		const node = arena.view(record);
 		return node as unknown as T.RemovedTraitBound.Bound;
 	});
@@ -6207,7 +6219,7 @@ function _buildTypeParameters(value: Admit<T.TypeParametersElements>): T.TypePar
 	handle?.verifyStored?.(TSKindId.TypeParameters as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParameters as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.TypeParameters.Bound;
 	});
@@ -6289,9 +6301,9 @@ export function buildConstParameter(config: T.ConstParameter.Config): T.ConstPar
 	handle?.verifyStored?.(TSKindId.ConstParameter as const, { _name, _type, _default });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ConstParameter as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _type);
-		storeCell(arena, record, 4, 9, _default);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _type);
+		storeCell(arena, record, 4, _default);
 		const node = arena.view(record);
 		return node as unknown as T.ConstParameter.Bound;
 	});
@@ -6413,9 +6425,9 @@ export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParame
 	handle?.verifyStored?.(TSKindId.TypeParameter as const, { _name, _bounds, _default });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParameter as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _bounds);
-		storeCell(arena, record, 4, 8, _default);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _bounds);
+		storeCell(arena, record, 4, _default);
 		const node = arena.view(record);
 		return node as unknown as T.TypeParameter.Bound;
 	});
@@ -6564,8 +6576,8 @@ export function buildLifetimeParameter(config: T.LifetimeParameter.Config): T.Li
 	handle?.verifyStored?.(TSKindId.LifetimeParameter as const, { _name, _bounds });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LifetimeParameter as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _bounds);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _bounds);
 		const node = arena.view(record);
 		return node as unknown as T.LifetimeParameter.Bound;
 	});
@@ -6702,10 +6714,10 @@ export function buildLetDeclaration(config: T.LetDeclaration.Config): T.LetDecla
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LetDeclaration as const);
 		if (_mutable) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _name);
-		storeCell(arena, record, 4, 7, _type);
-		storeCell(arena, record, 5, 11, _value);
-		storeCell(arena, record, 6, 15, _alternative);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type);
+		storeCell(arena, record, 5, _value);
+		storeCell(arena, record, 6, _alternative);
 		const node = arena.view(record);
 		return node as unknown as T.LetDeclaration.Bound;
 	});
@@ -6879,8 +6891,8 @@ export function buildUseDeclaration(config: T.UseDeclaration.Config): T.UseDecla
 	handle?.verifyStored?.(TSKindId.UseDeclaration as const, { _visibility_modifier, _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseDeclaration as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _argument);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.UseDeclaration.Bound;
 	});
@@ -7023,8 +7035,8 @@ export function buildScopedUseList(config: Partial<T.ScopedUseList.Config> = {})
 	handle?.verifyStored?.(TSKindId.ScopedUseList as const, { _path, _list });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ScopedUseList as const);
-		storeCell(arena, record, 2, 2, _path);
-		storeCell(arena, record, 3, 6, _list);
+		storeCell(arena, record, 2, _path);
+		storeCell(arena, record, 3, _list);
 		const node = arena.view(record);
 		return node as unknown as T.ScopedUseList.Bound;
 	});
@@ -7229,7 +7241,7 @@ function _buildUseList(value?: Admit<T.UseClauses>): T.UseList.Bound {
 	handle?.verifyStored?.(TSKindId.UseList as const, { _use_clauses });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseList as const);
-		storeCell(arena, record, 2, 2, _use_clauses);
+		storeCell(arena, record, 2, _use_clauses);
 		const node = arena.view(record);
 		return node as unknown as T.UseList.Bound;
 	});
@@ -7305,8 +7317,8 @@ export function buildUseAsClause(config: T.UseAsClause.Config): T.UseAsClause.Bo
 	handle?.verifyStored?.(TSKindId.UseAsClause as const, { _name, _rename });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseAsClause as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 6, _rename);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _rename);
 		const node = arena.view(record);
 		return node as unknown as T.UseAsClause.Bound;
 	});
@@ -7434,7 +7446,7 @@ function _buildUseWildcard(value?: Admit<T.UseWildcardGroup>): T.UseWildcard.Bou
 	handle?.verifyStored?.(TSKindId.UseWildcard as const, { _use_wildcard_group });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseWildcard as const);
-		storeCell(arena, record, 2, 2, _use_wildcard_group);
+		storeCell(arena, record, 2, _use_wildcard_group);
 		const node = arena.view(record);
 		return node as unknown as T.UseWildcard.Bound;
 	});
@@ -7496,7 +7508,7 @@ export function buildParameters(
 	handle?.verifyStored?.(TSKindId.Parameters as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Parameters as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.Parameters.Bound;
 	});
@@ -7545,7 +7557,7 @@ export function buildSelfParameter(config: Partial<T.SelfParameter.Config> = {})
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SelfParameter as const);
 		if (_reference) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _lifetime);
+		storeCell(arena, record, 3, _lifetime);
 		if (_mutable) storeFlag(record.data, record.base + 2, 2);
 		const node = arena.view(record);
 		return node as unknown as T.SelfParameter.Bound;
@@ -7659,7 +7671,7 @@ export function buildVariadicParameter(config: Partial<T.VariadicParameter.Confi
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VariadicParameter as const);
 		if (_mutable) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _pattern);
+		storeCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.VariadicParameter.Bound;
 	});
@@ -7754,8 +7766,8 @@ export function buildParameter(config: T.Parameter.Config): T.Parameter.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Parameter as const);
 		if (_mutable) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _name);
-		storeCell(arena, record, 4, 7, _type);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type);
 		const node = arena.view(record);
 		return node as unknown as T.Parameter.Bound;
 	});
@@ -7896,7 +7908,7 @@ function _buildExternModifier(value?: Admit<T.StringLiteral>): T.ExternModifier.
 	handle?.verifyStored?.(TSKindId.ExternModifier as const, { _abi });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExternModifier as const);
-		storeCell(arena, record, 2, 2, _abi);
+		storeCell(arena, record, 2, _abi);
 		const node = arena.view(record);
 		return node as unknown as T.ExternModifier.Bound;
 	});
@@ -7939,7 +7951,7 @@ export function buildVisibilityModifier(
 	handle?.verifyStored?.(TSKindId.VisibilityModifier as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VisibilityModifier as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.VisibilityModifier.Bound;
 	});
@@ -7985,7 +7997,7 @@ export function buildBracketedType(value: Admit<T.Type | T.QualifiedType>): T.Br
 	handle?.verifyStored?.(TSKindId.BracketedType as const, { _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BracketedType as const);
-		storeCell(arena, record, 2, 2, _type);
+		storeCell(arena, record, 2, _type);
 		const node = arena.view(record);
 		return node as unknown as T.BracketedType.Bound;
 	});
@@ -8029,8 +8041,8 @@ export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedT
 	handle?.verifyStored?.(TSKindId.QualifiedType as const, { _type, _alias });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.QualifiedType as const);
-		storeCell(arena, record, 2, 2, _type);
-		storeCell(arena, record, 3, 6, _alias);
+		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 3, _alias);
 		const node = arena.view(record);
 		return node as unknown as T.QualifiedType.Bound;
 	});
@@ -8115,7 +8127,7 @@ export function buildLifetime(value: Admit<T.Identifier>): T.Lifetime.Bound {
 	handle?.verifyStored?.(TSKindId.Lifetime as const, { _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Lifetime as const);
-		storeCell(arena, record, 2, 2, _name);
+		storeCell(arena, record, 2, _name);
 		const node = arena.view(record);
 		return node as unknown as T.Lifetime.Bound;
 	});
@@ -8159,8 +8171,8 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 	handle?.verifyStored?.(TSKindId.ArrayType as const, { _element, _length });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrayType as const);
-		storeCell(arena, record, 2, 2, _element);
-		storeCell(arena, record, 3, 6, _length);
+		storeCell(arena, record, 2, _element);
+		storeCell(arena, record, 3, _length);
 		const node = arena.view(record);
 		return node as unknown as T.ArrayType.Bound;
 	});
@@ -8282,7 +8294,7 @@ function _buildForLifetimes(value: Admit<T.Lifetimes>): T.ForLifetimes.Bound {
 	handle?.verifyStored?.(TSKindId.ForLifetimes as const, { _lifetimes });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ForLifetimes as const);
-		storeCell(arena, record, 2, 2, _lifetimes);
+		storeCell(arena, record, 2, _lifetimes);
 		const node = arena.view(record);
 		return node as unknown as T.ForLifetimes.Bound;
 	});
@@ -8382,7 +8394,7 @@ function _buildTupleType(value: Admit<T.Types>): T.TupleType.Bound {
 	handle?.verifyStored?.(TSKindId.TupleType as const, { _types });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleType as const);
-		storeCell(arena, record, 2, 2, _types);
+		storeCell(arena, record, 2, _types);
 		const node = arena.view(record);
 		return node as unknown as T.TupleType.Bound;
 	});
@@ -8460,8 +8472,8 @@ export function buildGenericFunction(config: T.GenericFunction.Config): T.Generi
 	handle?.verifyStored?.(TSKindId.GenericFunction as const, { _function, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericFunction as const);
-		storeCell(arena, record, 2, 2, _function);
-		storeCell(arena, record, 3, 5, _type_arguments);
+		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.GenericFunction.Bound;
 	});
@@ -8608,8 +8620,8 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 	handle?.verifyStored?.(TSKindId.GenericType as const, { _type, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericType as const);
-		storeCell(arena, record, 2, 2, _type);
-		storeCell(arena, record, 3, 5, _type_arguments);
+		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.GenericType.Bound;
 	});
@@ -8756,8 +8768,8 @@ export function buildGenericTypeWithTurbofish(
 	handle?.verifyStored?.(TSKindId.GenericTypeWithTurbofish as const, { _type, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericTypeWithTurbofish as const);
-		storeCell(arena, record, 2, 2, _type);
-		storeCell(arena, record, 3, 5, _type_arguments);
+		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.GenericTypeWithTurbofish.Bound;
 	});
@@ -8903,8 +8915,8 @@ export function buildBoundedType(config: T.BoundedType.Config): T.BoundedType.Bo
 	handle?.verifyStored?.(TSKindId.BoundedType as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BoundedType as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 6, _right);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _right);
 		const node = arena.view(record);
 		return node as unknown as T.BoundedType.Bound;
 	});
@@ -9027,7 +9039,7 @@ function _buildUseBounds(value?: Admit<T.UseBoundsElements>): T.UseBounds.Bound 
 	handle?.verifyStored?.(TSKindId.UseBounds as const, { _bounds });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseBounds as const);
-		storeCell(arena, record, 2, 2, _bounds);
+		storeCell(arena, record, 2, _bounds);
 		const node = arena.view(record);
 		return node as unknown as T.UseBounds.Bound;
 	});
@@ -9134,7 +9146,7 @@ function _buildTypeArguments(value: Admit<T.TypeArgumentsElements>): T.TypeArgum
 	handle?.verifyStored?.(TSKindId.TypeArguments as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeArguments as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.TypeArguments.Bound;
 	});
@@ -9226,9 +9238,9 @@ export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bo
 	handle?.verifyStored?.(TSKindId.TypeBinding as const, { _name, _type_arguments, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeBinding as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _type_arguments);
-		storeCell(arena, record, 4, 8, _type);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _type_arguments);
+		storeCell(arena, record, 4, _type);
 		const node = arena.view(record);
 		return node as unknown as T.TypeBinding.Bound;
 	});
@@ -9398,9 +9410,9 @@ export function buildReferenceType(config: T.ReferenceType.Config): T.ReferenceT
 	handle?.verifyStored?.(TSKindId.ReferenceType as const, { _lifetime, _exclusive, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReferenceType as const);
-		storeCell(arena, record, 3, 3, _lifetime);
+		storeCell(arena, record, 3, _lifetime);
 		if (_exclusive) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 4, 6, _type);
+		storeCell(arena, record, 4, _type);
 		const node = arena.view(record);
 		return node as unknown as T.ReferenceType.Bound;
 	});
@@ -9526,8 +9538,8 @@ export function buildAbstractType(config: T.AbstractType.Config): T.AbstractType
 	handle?.verifyStored?.(TSKindId.AbstractType as const, { _type_parameters, _trait });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AbstractType as const);
-		storeCell(arena, record, 2, 2, _type_parameters);
-		storeCell(arena, record, 3, 5, _trait);
+		storeCell(arena, record, 2, _type_parameters);
+		storeCell(arena, record, 3, _trait);
 		const node = arena.view(record);
 		return node as unknown as T.AbstractType.Bound;
 	});
@@ -9686,7 +9698,7 @@ export function buildDynamicType(
 	handle?.verifyStored?.(TSKindId.DynamicType as const, { _trait });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DynamicType as const);
-		storeCell(arena, record, 2, 2, _trait);
+		storeCell(arena, record, 2, _trait);
 		const node = arena.view(record);
 		return node as unknown as T.DynamicType.Bound;
 	});
@@ -9749,8 +9761,8 @@ export function buildMacroInvocation(config: T.MacroInvocation.Config): T.MacroI
 	handle?.verifyStored?.(TSKindId.MacroInvocation as const, { _function, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroInvocation as const);
-		storeCell(arena, record, 2, 2, _function);
-		storeCell(arena, record, 3, 5, _arguments);
+		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.MacroInvocation.Bound;
 	});
@@ -9852,8 +9864,8 @@ export function buildScopedIdentifier(config: T.ScopedIdentifier.Config): T.Scop
 	handle?.verifyStored?.(TSKindId.ScopedIdentifier as const, { _qualifier, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ScopedIdentifier as const);
-		storeCell(arena, record, 2, 2, _qualifier);
-		storeCell(arena, record, 3, 6, _name);
+		storeCell(arena, record, 2, _qualifier);
+		storeCell(arena, record, 3, _name);
 		const node = arena.view(record);
 		return node as unknown as T.ScopedIdentifier.Bound;
 	});
@@ -9976,8 +9988,8 @@ export function buildScopedTypeIdentifierInExpressionPosition(
 	handle?.verifyStored?.(TSKindId.ScopedTypeIdentifierInExpressionPosition as const, { _qualifier, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ScopedTypeIdentifierInExpressionPosition as const);
-		storeCell(arena, record, 2, 2, _qualifier);
-		storeCell(arena, record, 3, 6, _name);
+		storeCell(arena, record, 2, _qualifier);
+		storeCell(arena, record, 3, _name);
 		const node = arena.view(record);
 		return node as unknown as T.ScopedTypeIdentifierInExpressionPosition.Bound;
 	});
@@ -10097,8 +10109,8 @@ export function buildScopedTypeIdentifier(config: T.ScopedTypeIdentifier.Config)
 	handle?.verifyStored?.(TSKindId.ScopedTypeIdentifier as const, { _qualifier, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ScopedTypeIdentifier as const);
-		storeCell(arena, record, 2, 2, _qualifier);
-		storeCell(arena, record, 3, 6, _name);
+		storeCell(arena, record, 2, _qualifier);
+		storeCell(arena, record, 3, _name);
 		const node = arena.view(record);
 		return node as unknown as T.ScopedTypeIdentifier.Bound;
 	});
@@ -10205,8 +10217,8 @@ export function buildUnaryExpression(config: T.UnaryExpression.Config): T.UnaryE
 	handle?.verifyStored?.(TSKindId.UnaryExpression as const, { _operator, _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnaryExpression as const);
-		storeCell(arena, record, 2, 2, _operator);
-		storeCell(arena, record, 3, 3, _argument);
+		storeCell(arena, record, 2, _operator);
+		storeCell(arena, record, 3, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.UnaryExpression.Bound;
 	});
@@ -10293,7 +10305,7 @@ export function buildTryExpression(value: Admit<T.Expression>): T.TryExpression.
 	handle?.verifyStored?.(TSKindId.TryExpression as const, { _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TryExpression as const);
-		storeCell(arena, record, 2, 2, _argument);
+		storeCell(arena, record, 2, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.TryExpression.Bound;
 	});
@@ -10339,9 +10351,9 @@ export function buildBinaryExpression(config: T.BinaryExpression.Config): T.Bina
 	handle?.verifyStored?.(TSKindId.BinaryExpression as const, { _left, _operator, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BinaryExpression as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 6, _operator);
-		storeCell(arena, record, 4, 7, _right);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _operator);
+		storeCell(arena, record, 4, _right);
 		const node = arena.view(record);
 		return node as unknown as T.BinaryExpression.Bound;
 	});
@@ -10456,8 +10468,8 @@ export function buildAssignmentExpression(config: T.AssignmentExpression.Config)
 	handle?.verifyStored?.(TSKindId.AssignmentExpression as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AssignmentExpression as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 6, _right);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _right);
 		const node = arena.view(record);
 		return node as unknown as T.AssignmentExpression.Bound;
 	});
@@ -10557,9 +10569,9 @@ export function buildCompoundAssignmentExpr(config: T.CompoundAssignmentExpr.Con
 	handle?.verifyStored?.(TSKindId.CompoundAssignmentExpr as const, { _left, _operator, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CompoundAssignmentExpr as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 6, _operator);
-		storeCell(arena, record, 4, 7, _right);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _operator);
+		storeCell(arena, record, 4, _right);
 		const node = arena.view(record);
 		return node as unknown as T.CompoundAssignmentExpr.Bound;
 	});
@@ -10680,8 +10692,8 @@ export function buildTypeCastExpression(config: T.TypeCastExpression.Config): T.
 	handle?.verifyStored?.(TSKindId.TypeCastExpression as const, { _expression, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeCastExpression as const);
-		storeCell(arena, record, 2, 2, _expression);
-		storeCell(arena, record, 3, 6, _type);
+		storeCell(arena, record, 2, _expression);
+		storeCell(arena, record, 3, _type);
 		const node = arena.view(record);
 		return node as unknown as T.TypeCastExpression.Bound;
 	});
@@ -10773,7 +10785,7 @@ export function buildReturnExpression(value?: Admit<T.Expression>): T.ReturnExpr
 	handle?.verifyStored?.(TSKindId.ReturnExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReturnExpression as const);
-		storeCell(arena, record, 2, 2, _expression);
+		storeCell(arena, record, 2, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.ReturnExpression.Bound;
 	});
@@ -10814,7 +10826,7 @@ export function buildYieldExpression(value?: Admit<T.Expression>): T.YieldExpres
 	handle?.verifyStored?.(TSKindId.YieldExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.YieldExpression as const);
-		storeCell(arena, record, 2, 2, _expression);
+		storeCell(arena, record, 2, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.YieldExpression.Bound;
 	});
@@ -10875,8 +10887,8 @@ export function buildCallExpression(config: T.CallExpression.Config): T.CallExpr
 	handle?.verifyStored?.(TSKindId.CallExpression as const, { _function, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CallExpression as const);
-		storeCell(arena, record, 2, 2, _function);
-		storeCell(arena, record, 3, 6, _arguments);
+		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.CallExpression.Bound;
 	});
@@ -11066,7 +11078,7 @@ function _buildArguments(value?: Admit<T.ArgumentsElements>): T.Arguments.Bound 
 	handle?.verifyStored?.(TSKindId.Arguments as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Arguments as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.Arguments.Bound;
 	});
@@ -11143,7 +11155,7 @@ export function buildParenthesizedExpression(value: Admit<T.Expression>): T.Pare
 	handle?.verifyStored?.(TSKindId.ParenthesizedExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParenthesizedExpression as const);
-		storeCell(arena, record, 2, 2, _expression);
+		storeCell(arena, record, 2, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.ParenthesizedExpression.Bound;
 	});
@@ -11224,7 +11236,7 @@ function _buildTupleExpression(value: Admit<T.TupleExpressionElements>): T.Tuple
 	handle?.verifyStored?.(TSKindId.TupleExpression as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleExpression as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.TupleExpression.Bound;
 	});
@@ -11311,8 +11323,8 @@ export function buildStructExpression(config: T.StructExpression.Config): T.Stru
 	handle?.verifyStored?.(TSKindId.StructExpression as const, { _name, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructExpression as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _body);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _body);
 		const node = arena.view(record);
 		return node as unknown as T.StructExpression.Bound;
 	});
@@ -11493,7 +11505,7 @@ function _buildFieldInitializerList(value?: Admit<T.FieldInitializerListElements
 	handle?.verifyStored?.(TSKindId.FieldInitializerList as const, { _initializers });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldInitializerList as const);
-		storeCell(arena, record, 2, 2, _initializers);
+		storeCell(arena, record, 2, _initializers);
 		const node = arena.view(record);
 		return node as unknown as T.FieldInitializerList.Bound;
 	});
@@ -11579,8 +11591,8 @@ export function buildShorthandFieldInitializer(
 	handle?.verifyStored?.(TSKindId.ShorthandFieldInitializer as const, { _attributes, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ShorthandFieldInitializer as const);
-		storeList(arena, record, 2, 2, _attributes);
-		storeCell(arena, record, 3, 3, _name);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _name);
 		const node = arena.view(record);
 		return node as unknown as T.ShorthandFieldInitializer.Bound;
 	});
@@ -11716,9 +11728,9 @@ export function buildFieldInitializer(config: T.FieldInitializer.Config): T.Fiel
 	handle?.verifyStored?.(TSKindId.FieldInitializer as const, { _attributes, _name, _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldInitializer as const);
-		storeList(arena, record, 2, 2, _attributes);
-		storeCell(arena, record, 3, 3, _name);
-		storeCell(arena, record, 4, 6, _value);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _value);
 		const node = arena.view(record);
 		return node as unknown as T.FieldInitializer.Bound;
 	});
@@ -11855,7 +11867,7 @@ export function buildBaseFieldInitializer(value: Admit<T.Expression>): T.BaseFie
 	handle?.verifyStored?.(TSKindId.BaseFieldInitializer as const, { _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BaseFieldInitializer as const);
-		storeCell(arena, record, 2, 2, _value);
+		storeCell(arena, record, 2, _value);
 		const node = arena.view(record);
 		return node as unknown as T.BaseFieldInitializer.Bound;
 	});
@@ -11911,9 +11923,9 @@ export function buildIfExpression(config: T.IfExpression.Config): T.IfExpression
 	handle?.verifyStored?.(TSKindId.IfExpression as const, { _condition, _consequence, _alternative });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IfExpression as const);
-		storeCell(arena, record, 2, 2, _condition);
-		storeCell(arena, record, 3, 6, _consequence);
-		storeCell(arena, record, 4, 9, _alternative);
+		storeCell(arena, record, 2, _condition);
+		storeCell(arena, record, 3, _consequence);
+		storeCell(arena, record, 4, _alternative);
 		const node = arena.view(record);
 		return node as unknown as T.IfExpression.Bound;
 	});
@@ -12045,8 +12057,8 @@ export function buildLetCondition(config: T.LetCondition.Config): T.LetCondition
 	handle?.verifyStored?.(TSKindId.LetCondition as const, { _pattern, _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LetCondition as const);
-		storeCell(arena, record, 2, 2, _pattern);
-		storeCell(arena, record, 3, 6, _value);
+		storeCell(arena, record, 2, _pattern);
+		storeCell(arena, record, 3, _value);
 		const node = arena.view(record);
 		return node as unknown as T.LetCondition.Bound;
 	});
@@ -12136,8 +12148,8 @@ export function buildLetChain(config: T.LetChain.Config): T.LetChain.Bound {
 	handle?.verifyStored?.(TSKindId.LetChain as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LetChain as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeList(arena, record, 3, 6, _right);
+		storeCell(arena, record, 2, _left);
+		storeList(arena, record, 3, _right);
 		const node = arena.view(record);
 		return node as unknown as T.LetChain.Bound;
 	});
@@ -12220,7 +12232,7 @@ export function buildElseClause(value: Admit<T.Block | T.IfExpression>): T.ElseC
 	handle?.verifyStored?.(TSKindId.ElseClause as const, { _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ElseClause as const);
-		storeCell(arena, record, 2, 2, _body);
+		storeCell(arena, record, 2, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ElseClause.Bound;
 	});
@@ -12274,8 +12286,8 @@ export function buildMatchExpression(config: T.MatchExpression.Config): T.MatchE
 	handle?.verifyStored?.(TSKindId.MatchExpression as const, { _subject, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MatchExpression as const);
-		storeCell(arena, record, 2, 2, _subject);
-		storeCell(arena, record, 3, 6, _body);
+		storeCell(arena, record, 2, _subject);
+		storeCell(arena, record, 3, _body);
 		const node = arena.view(record);
 		return node as unknown as T.MatchExpression.Bound;
 	});
@@ -12437,7 +12449,7 @@ function _buildMatchBlock(value?: Admit<T.MatchBlockArms>): T.MatchBlock.Bound {
 	handle?.verifyStored?.(TSKindId.MatchBlock as const, { _match_block_arms });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MatchBlock as const);
-		storeCell(arena, record, 2, 2, _match_block_arms);
+		storeCell(arena, record, 2, _match_block_arms);
 		const node = arena.view(record);
 		return node as unknown as T.MatchBlock.Bound;
 	});
@@ -12499,10 +12511,10 @@ export function buildLastMatchArm(
 	handle?.verifyStored?.(TSKindId.LastMatchArm as const, { _attributes, _match, _body, _trailing_comma });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LastMatchArm as const);
-		storeList(arena, record, 2, 2, _attributes);
-		storeCell(arena, record, 3, 3, _match);
-		storeCell(arena, record, 4, 6, _body);
-		storeCell(arena, record, 5, 10, _trailing_comma);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _match);
+		storeCell(arena, record, 4, _body);
+		storeCell(arena, record, 5, _trailing_comma);
 		const node = arena.view(record);
 		return node as unknown as T.LastMatchArm.Bound;
 	});
@@ -12703,8 +12715,8 @@ export function buildMatchPattern(config: T.MatchPattern.Config): T.MatchPattern
 	handle?.verifyStored?.(TSKindId.MatchPattern as const, { _pattern, _condition });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MatchPattern as const);
-		storeCell(arena, record, 2, 2, _pattern);
-		storeCell(arena, record, 3, 6, _condition);
+		storeCell(arena, record, 2, _pattern);
+		storeCell(arena, record, 3, _condition);
 		const node = arena.view(record);
 		return node as unknown as T.MatchPattern.Bound;
 	});
@@ -12799,9 +12811,9 @@ export function buildWhileExpression(config: T.WhileExpression.Config): T.WhileE
 	handle?.verifyStored?.(TSKindId.WhileExpression as const, { _label, _condition, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.WhileExpression as const);
-		storeCell(arena, record, 2, 2, _label);
-		storeCell(arena, record, 3, 5, _condition);
-		storeCell(arena, record, 4, 9, _body);
+		storeCell(arena, record, 2, _label);
+		storeCell(arena, record, 3, _condition);
+		storeCell(arena, record, 4, _body);
 		const node = arena.view(record);
 		return node as unknown as T.WhileExpression.Bound;
 	});
@@ -12916,8 +12928,8 @@ export function buildLoopExpression(config: Partial<T.LoopExpression.Config> = {
 	handle?.verifyStored?.(TSKindId.LoopExpression as const, { _label, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LoopExpression as const);
-		storeCell(arena, record, 2, 2, _label);
-		storeCell(arena, record, 3, 5, _body);
+		storeCell(arena, record, 2, _label);
+		storeCell(arena, record, 3, _body);
 		const node = arena.view(record);
 		return node as unknown as T.LoopExpression.Bound;
 	});
@@ -13020,10 +13032,10 @@ export function buildForExpression(config: T.ForExpression.Config): T.ForExpress
 	handle?.verifyStored?.(TSKindId.ForExpression as const, { _label, _target, _iterable, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ForExpression as const);
-		storeCell(arena, record, 2, 2, _label);
-		storeCell(arena, record, 3, 5, _target);
-		storeCell(arena, record, 4, 9, _iterable);
-		storeCell(arena, record, 5, 13, _body);
+		storeCell(arena, record, 2, _label);
+		storeCell(arena, record, 3, _target);
+		storeCell(arena, record, 4, _iterable);
+		storeCell(arena, record, 5, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ForExpression.Bound;
 	});
@@ -13192,7 +13204,7 @@ function _buildConstBlock(value?: Admit<T.Block>): T.ConstBlock.Bound {
 	handle?.verifyStored?.(TSKindId.ConstBlock as const, { _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ConstBlock as const);
-		storeCell(arena, record, 2, 2, _body);
+		storeCell(arena, record, 2, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ConstBlock.Bound;
 	});
@@ -13245,7 +13257,7 @@ export function buildClosureParameters(
 	handle?.verifyStored?.(TSKindId.ClosureParameters as const, { _parameters });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ClosureParameters as const);
-		storeList(arena, record, 2, 2, _parameters);
+		storeList(arena, record, 2, _parameters);
 		const node = arena.view(record);
 		return node as unknown as T.ClosureParameters.Bound;
 	});
@@ -13296,7 +13308,7 @@ export function buildLabel(value: Admit<T.Identifier>): T.Label.Bound {
 	handle?.verifyStored?.(TSKindId.Label as const, { _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Label as const);
-		storeCell(arena, record, 2, 2, _name);
+		storeCell(arena, record, 2, _name);
 		const node = arena.view(record);
 		return node as unknown as T.Label.Bound;
 	});
@@ -13342,8 +13354,8 @@ export function buildBreakExpression(config: Partial<T.BreakExpression.Config> =
 	handle?.verifyStored?.(TSKindId.BreakExpression as const, { _label, _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BreakExpression as const);
-		storeCell(arena, record, 2, 2, _label);
-		storeCell(arena, record, 3, 5, _expression);
+		storeCell(arena, record, 2, _label);
+		storeCell(arena, record, 3, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.BreakExpression.Bound;
 	});
@@ -13433,7 +13445,7 @@ export function buildContinueExpression(value?: Admit<T.Label>): T.ContinueExpre
 	handle?.verifyStored?.(TSKindId.ContinueExpression as const, { _label });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ContinueExpression as const);
-		storeCell(arena, record, 2, 2, _label);
+		storeCell(arena, record, 2, _label);
 		const node = arena.view(record);
 		return node as unknown as T.ContinueExpression.Bound;
 	});
@@ -13477,8 +13489,8 @@ export function buildIndexExpression(config: T.IndexExpression.Config): T.IndexE
 	handle?.verifyStored?.(TSKindId.IndexExpression as const, { _object, _index });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IndexExpression as const);
-		storeCell(arena, record, 2, 2, _object);
-		storeCell(arena, record, 3, 6, _index);
+		storeCell(arena, record, 2, _object);
+		storeCell(arena, record, 3, _index);
 		const node = arena.view(record);
 		return node as unknown as T.IndexExpression.Bound;
 	});
@@ -13565,7 +13577,7 @@ export function buildAwaitExpression(value: Admit<T.Expression>): T.AwaitExpress
 	handle?.verifyStored?.(TSKindId.AwaitExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AwaitExpression as const);
-		storeCell(arena, record, 2, 2, _expression);
+		storeCell(arena, record, 2, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.AwaitExpression.Bound;
 	});
@@ -13611,8 +13623,8 @@ export function buildFieldExpression(config: T.FieldExpression.Config): T.FieldE
 	handle?.verifyStored?.(TSKindId.FieldExpression as const, { _object, _property });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldExpression as const);
-		storeCell(arena, record, 2, 2, _object);
-		storeCell(arena, record, 3, 6, _property);
+		storeCell(arena, record, 2, _object);
+		storeCell(arena, record, 3, _property);
 		const node = arena.view(record);
 		return node as unknown as T.FieldExpression.Bound;
 	});
@@ -13740,7 +13752,7 @@ function _buildUnsafeBlock(value?: Admit<T.Block>): T.UnsafeBlock.Bound {
 	handle?.verifyStored?.(TSKindId.UnsafeBlock as const, { _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnsafeBlock as const);
-		storeCell(arena, record, 2, 2, _body);
+		storeCell(arena, record, 2, _body);
 		const node = arena.view(record);
 		return node as unknown as T.UnsafeBlock.Bound;
 	});
@@ -13784,7 +13796,7 @@ export function buildAsyncBlock(config: Partial<T.AsyncBlock.Config> = {}): T.As
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AsyncBlock as const);
 		if (_move) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _body);
+		storeCell(arena, record, 3, _body);
 		const node = arena.view(record);
 		return node as unknown as T.AsyncBlock.Bound;
 	});
@@ -13874,7 +13886,7 @@ export function buildGenBlock(config: Partial<T.GenBlock.Config> = {}): T.GenBlo
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenBlock as const);
 		if (_move) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _body);
+		storeCell(arena, record, 3, _body);
 		const node = arena.view(record);
 		return node as unknown as T.GenBlock.Bound;
 	});
@@ -13986,7 +13998,7 @@ function _buildTryBlock(value?: Admit<T.Block>): T.TryBlock.Bound {
 	handle?.verifyStored?.(TSKindId.TryBlock as const, { _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TryBlock as const);
-		storeCell(arena, record, 2, 2, _body);
+		storeCell(arena, record, 2, _body);
 		const node = arena.view(record);
 		return node as unknown as T.TryBlock.Bound;
 	});
@@ -14043,9 +14055,9 @@ export function buildBlock(config: Partial<T.Block.Config> = {}): T.Block.Bound 
 	handle?.verifyStored?.(TSKindId.Block as const, { _label, _statements, _trailing_expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Block as const);
-		storeCell(arena, record, 2, 2, _label);
-		storeList(arena, record, 3, 5, _statements);
-		storeCell(arena, record, 4, 6, _trailing_expression);
+		storeCell(arena, record, 2, _label);
+		storeList(arena, record, 3, _statements);
+		storeCell(arena, record, 4, _trailing_expression);
 		const node = arena.view(record);
 		return node as unknown as T.Block.Bound;
 	});
@@ -14172,8 +14184,8 @@ export function buildGenericPattern(config: T.GenericPattern.Config): T.GenericP
 	handle?.verifyStored?.(TSKindId.GenericPattern as const, { _name, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericPattern as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _type_arguments);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.GenericPattern.Bound;
 	});
@@ -14343,7 +14355,7 @@ function _buildTuplePattern(value?: Admit<T.TuplePatternElements>): T.TuplePatte
 	handle?.verifyStored?.(TSKindId.TuplePattern as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TuplePattern as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.TuplePattern.Bound;
 	});
@@ -14447,7 +14459,7 @@ function _buildSlicePattern(value?: Admit<T.Patterns>): T.SlicePattern.Bound {
 	handle?.verifyStored?.(TSKindId.SlicePattern as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SlicePattern as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.SlicePattern.Bound;
 	});
@@ -14525,8 +14537,8 @@ export function buildTupleStructPattern(config: T.TupleStructPattern.Config): T.
 	handle?.verifyStored?.(TSKindId.TupleStructPattern as const, { _type, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleStructPattern as const);
-		storeCell(arena, record, 2, 2, _type);
-		storeCell(arena, record, 3, 5, _arguments);
+		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.TupleStructPattern.Bound;
 	});
@@ -14662,8 +14674,8 @@ export function buildStructPattern(config: T.StructPattern.Config): T.StructPatt
 	handle?.verifyStored?.(TSKindId.StructPattern as const, { _type, _fields });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructPattern as const);
-		storeCell(arena, record, 2, 2, _type);
-		storeCell(arena, record, 3, 5, _fields);
+		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 3, _fields);
 		const node = arena.view(record);
 		return node as unknown as T.StructPattern.Bound;
 	});
@@ -14792,7 +14804,7 @@ export function buildMutPattern(value: Admit<T.Identifier | T.CapturedPattern>):
 	handle?.verifyStored?.(TSKindId.MutPattern as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MutPattern as const);
-		storeCell(arena, record, 2, 2, _pattern);
+		storeCell(arena, record, 2, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.MutPattern.Bound;
 	});
@@ -14833,7 +14845,7 @@ export function buildRefPattern(value: Admit<T.Identifier | T.CapturedPattern | 
 	handle?.verifyStored?.(TSKindId.RefPattern as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RefPattern as const);
-		storeCell(arena, record, 2, 2, _pattern);
+		storeCell(arena, record, 2, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.RefPattern.Bound;
 	});
@@ -14880,8 +14892,8 @@ export function buildCapturedPattern(config: T.CapturedPattern.Config): T.Captur
 	handle?.verifyStored?.(TSKindId.CapturedPattern as const, { _name, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CapturedPattern as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _pattern);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.CapturedPattern.Bound;
 	});
@@ -14971,7 +14983,7 @@ export function buildReferencePattern(config: T.ReferencePattern.Config): T.Refe
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReferencePattern as const);
 		if (_exclusive) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _pattern);
+		storeCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.ReferencePattern.Bound;
 	});
@@ -15058,7 +15070,7 @@ export function buildNegativeLiteral(value: Admit<T.IntegerLiteral | T.FloatLite
 	handle?.verifyStored?.(TSKindId.NegativeLiteral as const, { _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NegativeLiteral as const);
-		storeCell(arena, record, 2, 2, _value);
+		storeCell(arena, record, 2, _value);
 		const node = arena.view(record);
 		return node as unknown as T.NegativeLiteral.Bound;
 	});
@@ -15107,8 +15119,8 @@ export function buildStringLiteral(config: T.StringLiteral.Config): T.StringLite
 	handle?.verifyStored?.(TSKindId.StringLiteral as const, { _string_open, _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StringLiteral as const);
-		storeCell(arena, record, 2, 2, _string_open);
-		storeList(arena, record, 3, 5, _elements);
+		storeCell(arena, record, 2, _string_open);
+		storeList(arena, record, 3, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.StringLiteral.Bound;
 	});
@@ -15186,21 +15198,30 @@ function withStringLiteral(node: object, setter: string, args: readonly unknown[
 	throw new Error(`string_literal has no $with.${setter}`);
 }
 
-export function buildStringOpen(text: string): T.StringOpen.Bound {
+export function buildStringOpen(text: string): LeafLiteral<T.StringOpen.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`string_open: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`string_open: text must be non-empty`);
 	if (!_leafRe_buildStringOpen.test(text))
 		throw new Error(`string_open: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafStringOpen, text) as unknown as T.StringOpen.Bound;
+	return leafLiteral(TSKindId.StringOpen as const, text, O.objectStringOpen$view) as unknown as LeafLiteral<
+		T.StringOpen.Bound['$type']
+	>;
 }
 
-function leafStringOpen(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafStringOpen(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.StringOpen as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -15209,7 +15230,6 @@ function leafStringOpen(tree: TreeHandle, entry: BuiltText, site: LeafSite | und
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -15250,9 +15270,9 @@ export function buildRawStringLiteral(config: T.RawStringLiteral.Config): T.RawS
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RawStringLiteral as const);
-		storeCell(arena, record, 2, 2, _raw_string_literal_start);
-		storeCell(arena, record, 3, 5, _string_content);
-		storeCell(arena, record, 4, 8, _raw_string_literal_end);
+		storeCell(arena, record, 2, _raw_string_literal_start);
+		storeCell(arena, record, 3, _string_content);
+		storeCell(arena, record, 4, _raw_string_literal_end);
 		const node = arena.view(record);
 		return node as unknown as T.RawStringLiteral.Bound;
 	});
@@ -15395,7 +15415,7 @@ export function buildLineComment(
 	handle?.verifyStored?.(TSKindId.LineComment as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LineComment as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.LineComment.Bound;
 	});
@@ -15448,7 +15468,7 @@ export function buildBlockComment(
 	handle?.verifyStored?.(TSKindId.BlockComment as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BlockComment as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		checkDelimited(handle, node, _delimited_buildBlockComment, [_content]);
 		return node as unknown as T.BlockComment.Bound;
@@ -15485,21 +15505,30 @@ function withBlockComment(node: object, setter: string, args: readonly unknown[]
 	throw new Error(`block_comment has no $with.${setter}`);
 }
 
-export function buildIdentifier(text: string): T.Identifier.Bound {
+export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafIdentifier, text) as unknown as T.Identifier.Bound;
+	return leafLiteral(TSKindId.Identifier as const, text, O.objectIdentifier$view) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
 }
 
-function leafIdentifier(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafIdentifier(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.Identifier as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -15508,7 +15537,6 @@ function leafIdentifier(tree: TreeHandle, entry: BuiltText, site: LeafSite | und
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -15534,7 +15562,7 @@ export function buildShebang(input: string, affix: boolean = true): T.Shebang.Bo
 	handle?.verifyStored?.(TSKindId.Shebang as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Shebang as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.Shebang.Bound;
 	});
@@ -15595,7 +15623,7 @@ export function buildMetavariable(input: string, affix: boolean = true): T.Metav
 	handle?.verifyStored?.(TSKindId.Metavariable as const, { _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Metavariable as const);
-		storeCell(arena, record, 2, 2, _name);
+		storeCell(arena, record, 2, _name);
 		const node = arena.view(record);
 		return node as unknown as T.Metavariable.Bound;
 	});
@@ -15664,7 +15692,7 @@ function _buildMacroRules(
 	handle?.verifyStored?.(TSKindId.MacroRules as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroRules as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.MacroRules.Bound;
@@ -15798,7 +15826,7 @@ function _buildEnumVariantListElements(
 	handle?.verifyStored?.(TSKindId.EnumVariantListElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumVariantListElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.EnumVariantListElements.Bound;
@@ -15964,7 +15992,7 @@ function _buildFieldDeclarationListElements(
 	handle?.verifyStored?.(TSKindId.FieldDeclarationListElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldDeclarationListElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.FieldDeclarationListElements.Bound;
@@ -16127,7 +16155,7 @@ function _buildOrderedFieldDeclarationListElements(
 	handle?.verifyStored?.(TSKindId.OrderedFieldDeclarationListElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OrderedFieldDeclarationListElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.OrderedFieldDeclarationListElements.Bound;
@@ -16279,7 +16307,7 @@ function _buildWherePredicates(
 	handle?.verifyStored?.(TSKindId.WherePredicates as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.WherePredicates as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.WherePredicates.Bound;
@@ -16424,7 +16452,7 @@ function _buildTypeParametersElements(
 	handle?.verifyStored?.(TSKindId.TypeParametersElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParametersElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.TypeParametersElements.Bound;
@@ -16658,7 +16686,7 @@ function _buildUseClauses(
 	handle?.verifyStored?.(TSKindId.UseClauses as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseClauses as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.UseClauses.Bound;
@@ -16862,7 +16890,7 @@ function _buildParametersElements(
 	handle?.verifyStored?.(TSKindId.ParametersElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParametersElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.ParametersElements.Bound;
@@ -17022,7 +17050,7 @@ function _buildLifetimes(
 	handle?.verifyStored?.(TSKindId.Lifetimes as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Lifetimes as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.Lifetimes.Bound;
@@ -17145,7 +17173,7 @@ function _buildTypes(
 	handle?.verifyStored?.(TSKindId.Types as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Types as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.Types.Bound;
@@ -17259,7 +17287,7 @@ function _buildUseBoundsElements(
 	handle?.verifyStored?.(TSKindId.UseBoundsElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseBoundsElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.UseBoundsElements.Bound;
@@ -17399,7 +17427,7 @@ function _buildTypeArgumentsElements(
 	handle?.verifyStored?.(TSKindId.TypeArgumentsElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeArgumentsElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.TypeArgumentsElements.Bound;
@@ -17557,7 +17585,7 @@ function _buildArgumentsElements(
 	handle?.verifyStored?.(TSKindId.ArgumentsElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArgumentsElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.ArgumentsElements.Bound;
@@ -17712,7 +17740,7 @@ function _buildFieldInitializerListElements(
 	handle?.verifyStored?.(TSKindId.FieldInitializerListElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldInitializerListElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.FieldInitializerListElements.Bound;
@@ -17844,7 +17872,7 @@ function _buildTuplePatternElements(
 	handle?.verifyStored?.(TSKindId.TuplePatternElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TuplePatternElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.TuplePatternElements.Bound;
@@ -17968,7 +17996,7 @@ function _buildPatterns(
 	handle?.verifyStored?.(TSKindId.Patterns as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Patterns as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.Patterns.Bound;
@@ -18093,7 +18121,7 @@ function _buildStructPatternElements(
 	handle?.verifyStored?.(TSKindId.StructPatternElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructPatternElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.StructPatternElements.Bound;
@@ -18208,7 +18236,7 @@ export function buildUseWildcardGroup(
 	handle?.verifyStored?.(TSKindId.UseWildcardGroup as const, { _path });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseWildcardGroup as const);
-		storeCell(arena, record, 2, 2, _path);
+		storeCell(arena, record, 2, _path);
 		const node = arena.view(record);
 		return node as unknown as T.UseWildcardGroup.Bound;
 	});
@@ -18274,8 +18302,8 @@ export function buildAttributedElement(config: T.AttributedElement.Config): T.At
 	handle?.verifyStored?.(TSKindId.AttributedElement as const, { _attributes, _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedElement as const);
-		storeList(arena, record, 2, 2, _attributes);
-		storeCell(arena, record, 3, 3, _expression);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedElement.Bound;
 	});
@@ -18421,7 +18449,7 @@ function _buildArrayExpressionListElements(
 	handle?.verifyStored?.(TSKindId.ArrayExpressionListElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrayExpressionListElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.ArrayExpressionListElements.Bound;
@@ -18553,7 +18581,7 @@ function _buildTupleExpressionElements(
 	handle?.verifyStored?.(TSKindId.TupleExpressionElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleExpressionElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.TupleExpressionElements.Bound;
@@ -18645,8 +18673,8 @@ export function buildIntegerLiteralDecimal(
 	handle?.verifyStored?.(TSKindId.IntegerLiteralDecimal as const, { _content, _suffix });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IntegerLiteralDecimal as const);
-		storeCell(arena, record, 2, 2, _content);
-		storeCell(arena, record, 3, 4, _suffix);
+		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 3, _suffix);
 		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralDecimal.Bound;
 	});
@@ -18797,8 +18825,8 @@ export function buildIntegerLiteralHex(
 	handle?.verifyStored?.(TSKindId.IntegerLiteralHex as const, { _content, _suffix });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IntegerLiteralHex as const);
-		storeCell(arena, record, 2, 2, _content);
-		storeCell(arena, record, 3, 4, _suffix);
+		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 3, _suffix);
 		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralHex.Bound;
 	});
@@ -18944,8 +18972,8 @@ export function buildIntegerLiteralBinary(
 	handle?.verifyStored?.(TSKindId.IntegerLiteralBinary as const, { _content, _suffix });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IntegerLiteralBinary as const);
-		storeCell(arena, record, 2, 2, _content);
-		storeCell(arena, record, 3, 4, _suffix);
+		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 3, _suffix);
 		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralBinary.Bound;
 	});
@@ -19096,8 +19124,8 @@ export function buildIntegerLiteralOctal(
 	handle?.verifyStored?.(TSKindId.IntegerLiteralOctal as const, { _content, _suffix });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IntegerLiteralOctal as const);
-		storeCell(arena, record, 2, 2, _content);
-		storeCell(arena, record, 3, 4, _suffix);
+		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 3, _suffix);
 		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralOctal.Bound;
 	});
@@ -19230,7 +19258,7 @@ export function buildCharLiteralPlain(config: T.CharLiteralPlain.Config): T.Char
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharLiteralPlain as const);
 		if (_byte) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _content);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.CharLiteralPlain.Bound;
 	});
@@ -19314,21 +19342,30 @@ function withCharLiteralPlain(node: object, setter: string, args: readonly unkno
 	throw new Error(`char_literal_plain has no $with.${setter}`);
 }
 
-export function buildCharLiteralEmpty(text: string): T.CharLiteralEmpty.Bound {
+export function buildCharLiteralEmpty(text: string): LeafLiteral<T.CharLiteralEmpty.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`char_literal_empty: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`char_literal_empty: text must be non-empty`);
 	if (!_leafRe_buildCharLiteralEmpty.test(text))
 		throw new Error(`char_literal_empty: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafCharLiteralEmpty, text) as unknown as T.CharLiteralEmpty.Bound;
+	return leafLiteral(TSKindId.CharLiteralEmpty as const, text, O.objectCharLiteralEmpty$view) as unknown as LeafLiteral<
+		T.CharLiteralEmpty.Bound['$type']
+	>;
 }
 
-function leafCharLiteralEmpty(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafCharLiteralEmpty(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.CharLiteralEmpty as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -19337,7 +19374,6 @@ function leafCharLiteralEmpty(tree: TreeHandle, entry: BuiltText, site: LeafSite
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -19364,7 +19400,7 @@ export function buildCharLiteralEscapedSimple(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharLiteralEscapedSimple as const);
 		if (_byte) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _content);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.CharLiteralEscapedSimple.Bound;
 	});
@@ -19481,7 +19517,7 @@ export function buildCharLiteralEscapedUnicodeFixed(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharLiteralEscapedUnicodeFixed as const);
 		if (_byte) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _content);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.CharLiteralEscapedUnicodeFixed.Bound;
 	});
@@ -19605,7 +19641,7 @@ export function buildCharLiteralEscapedUnicodeBraced(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharLiteralEscapedUnicodeBraced as const);
 		if (_byte) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _content);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.CharLiteralEscapedUnicodeBraced.Bound;
 	});
@@ -19722,7 +19758,7 @@ export function buildCharLiteralEscapedHex(config: T.CharLiteralEscapedHex.Confi
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharLiteralEscapedHex as const);
 		if (_byte) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _content);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.CharLiteralEscapedHex.Bound;
 	});
@@ -19834,7 +19870,7 @@ export function buildEscapeSequenceSimple(input: string, affix: boolean = true):
 	handle?.verifyStored?.(TSKindId.EscapeSequenceSimple as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EscapeSequenceSimple as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.EscapeSequenceSimple.Bound;
 	});
@@ -19901,7 +19937,7 @@ export function buildEscapeSequenceUnicodeFixed(
 	handle?.verifyStored?.(TSKindId.EscapeSequenceUnicodeFixed as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EscapeSequenceUnicodeFixed as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.EscapeSequenceUnicodeFixed.Bound;
 	});
@@ -19971,7 +20007,7 @@ export function buildEscapeSequenceUnicodeBraced(
 	handle?.verifyStored?.(TSKindId.EscapeSequenceUnicodeBraced as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EscapeSequenceUnicodeBraced as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.EscapeSequenceUnicodeBraced.Bound;
 	});
@@ -20035,7 +20071,7 @@ export function buildEscapeSequenceHex(input: string, affix: boolean = true): T.
 	handle?.verifyStored?.(TSKindId.EscapeSequenceHex as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EscapeSequenceHex as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.EscapeSequenceHex.Bound;
 	});
@@ -20091,8 +20127,8 @@ export function buildAttributeInput(config: Partial<T.AttributeInput.Config> = {
 	handle?.verifyStored?.(TSKindId.AttributeInput as const, { _value, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributeInput as const);
-		storeCell(arena, record, 2, 2, _value);
-		storeCell(arena, record, 3, 6, _arguments);
+		storeCell(arena, record, 2, _value);
+		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.AttributeInput.Bound;
 	});
@@ -20200,9 +20236,9 @@ export function buildClosureExpressionBlock(
 		if (_static) storeFlag(record.data, record.base + 2, 1);
 		if (_async) storeFlag(record.data, record.base + 2, 2);
 		if (_move) storeFlag(record.data, record.base + 2, 4);
-		storeCell(arena, record, 3, 3, _parameters);
-		storeCell(arena, record, 4, 6, _return_type);
-		storeCell(arena, record, 5, 10, _body);
+		storeCell(arena, record, 3, _parameters);
+		storeCell(arena, record, 4, _return_type);
+		storeCell(arena, record, 5, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ClosureExpressionBlock.Bound;
 	});
@@ -20459,8 +20495,8 @@ export function buildClosureExpressionExpr(config: T.ClosureExpressionExpr.Confi
 		if (_static) storeFlag(record.data, record.base + 2, 1);
 		if (_async) storeFlag(record.data, record.base + 2, 2);
 		if (_move) storeFlag(record.data, record.base + 2, 4);
-		storeCell(arena, record, 3, 3, _parameters);
-		storeCell(arena, record, 4, 6, _body);
+		storeCell(arena, record, 3, _parameters);
+		storeCell(arena, record, 4, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ClosureExpressionExpr.Bound;
 	});
@@ -20661,7 +20697,7 @@ export function buildReferenceExpressionRawConst(value: Admit<T.Expression>): T.
 	handle?.verifyStored?.(TSKindId.ReferenceExpressionRawConst as const, { _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReferenceExpressionRawConst as const);
-		storeCell(arena, record, 2, 2, _argument);
+		storeCell(arena, record, 2, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.ReferenceExpressionRawConst.Bound;
 	});
@@ -20705,7 +20741,7 @@ export function buildReferenceExpressionRawMut(value: Admit<T.Expression>): T.Re
 	handle?.verifyStored?.(TSKindId.ReferenceExpressionRawMut as const, { _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReferenceExpressionRawMut as const);
-		storeCell(arena, record, 2, 2, _argument);
+		storeCell(arena, record, 2, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.ReferenceExpressionRawMut.Bound;
 	});
@@ -20749,7 +20785,7 @@ export function buildReferenceExpressionMut(value: Admit<T.Expression>): T.Refer
 	handle?.verifyStored?.(TSKindId.ReferenceExpressionMut as const, { _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReferenceExpressionMut as const);
-		storeCell(arena, record, 2, 2, _argument);
+		storeCell(arena, record, 2, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.ReferenceExpressionMut.Bound;
 	});
@@ -20790,7 +20826,7 @@ export function buildReferenceExpressionBare(value: Admit<T.Expression>): T.Refe
 	handle?.verifyStored?.(TSKindId.ReferenceExpressionBare as const, { _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReferenceExpressionBare as const);
-		storeCell(arena, record, 2, 2, _argument);
+		storeCell(arena, record, 2, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.ReferenceExpressionBare.Bound;
 	});
@@ -20836,7 +20872,7 @@ export function buildImplItemPositiveClause(
 	handle?.verifyStored?.(TSKindId.ImplItemPositiveClause as const, { _trait });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImplItemPositiveClause as const);
-		storeCell(arena, record, 2, 2, _trait);
+		storeCell(arena, record, 2, _trait);
 		const node = arena.view(record);
 		return node as unknown as T.ImplItemPositiveClause.Bound;
 	});
@@ -20882,7 +20918,7 @@ export function buildImplItemNegativeClause(
 	handle?.verifyStored?.(TSKindId.ImplItemNegativeClause as const, { _trait });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImplItemNegativeClause as const);
-		storeCell(arena, record, 2, 2, _trait);
+		storeCell(arena, record, 2, _trait);
 		const node = arena.view(record);
 		return node as unknown as T.ImplItemNegativeClause.Bound;
 	});
@@ -20982,11 +21018,11 @@ export function buildImplItemBody(config: T.ImplItemBody.Config): T.ImplItemBody
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImplItemBody as const);
 		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _type_parameters);
-		storeCell(arena, record, 4, 6, _trait_clause);
-		storeCell(arena, record, 5, 9, _type);
-		storeCell(arena, record, 6, 13, _where_clause);
-		storeCell(arena, record, 7, 16, _body);
+		storeCell(arena, record, 3, _type_parameters);
+		storeCell(arena, record, 4, _trait_clause);
+		storeCell(arena, record, 5, _type);
+		storeCell(arena, record, 6, _where_clause);
+		storeCell(arena, record, 7, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ImplItemBody.Bound;
 	});
@@ -21306,10 +21342,10 @@ export function buildImplItemSemi(config: T.ImplItemSemi.Config): T.ImplItemSemi
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImplItemSemi as const);
 		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _type_parameters);
-		storeCell(arena, record, 4, 6, _trait_clause);
-		storeCell(arena, record, 5, 9, _type);
-		storeCell(arena, record, 6, 13, _where_clause);
+		storeCell(arena, record, 3, _type_parameters);
+		storeCell(arena, record, 4, _trait_clause);
+		storeCell(arena, record, 5, _type);
+		storeCell(arena, record, 6, _where_clause);
 		const node = arena.view(record);
 		return node as unknown as T.ImplItemSemi.Bound;
 	});
@@ -21543,7 +21579,7 @@ export function buildVisibilityModifierPubScopeInPath(
 	handle?.verifyStored?.(TSKindId.VisibilityModifierPubScopeInPath as const, { _path });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VisibilityModifierPubScopeInPath as const);
-		storeCell(arena, record, 2, 2, _path);
+		storeCell(arena, record, 2, _path);
 		const node = arena.view(record);
 		return node as unknown as T.VisibilityModifierPubScopeInPath.Bound;
 	});
@@ -21603,7 +21639,7 @@ export function buildVisibilityModifierPubScope(
 	handle?.verifyStored?.(TSKindId.VisibilityModifierPubScope as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VisibilityModifierPubScope as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.VisibilityModifierPubScope.Bound;
 	});
@@ -21686,7 +21722,7 @@ function _buildVisibilityModifierPub(value?: Admit<T.VisibilityModifierPubScope>
 	handle?.verifyStored?.(TSKindId.VisibilityModifierPub as const, { _visibility_modifier_pub_scope });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VisibilityModifierPub as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier_pub_scope);
+		storeCell(arena, record, 2, _visibility_modifier_pub_scope);
 		const node = arena.view(record);
 		return node as unknown as T.VisibilityModifierPub.Bound;
 	});
@@ -21781,10 +21817,10 @@ export function buildFunctionTypeTraitForm(config: T.FunctionTypeTraitForm.Confi
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionTypeTraitForm as const);
-		storeCell(arena, record, 2, 2, _for_lifetimes);
-		storeCell(arena, record, 3, 5, _trait);
-		storeCell(arena, record, 4, 8, _parameters);
-		storeCell(arena, record, 5, 11, _return_type);
+		storeCell(arena, record, 2, _for_lifetimes);
+		storeCell(arena, record, 3, _trait);
+		storeCell(arena, record, 4, _parameters);
+		storeCell(arena, record, 5, _return_type);
 		const node = arena.view(record);
 		return node as unknown as T.FunctionTypeTraitForm.Bound;
 	});
@@ -22050,10 +22086,10 @@ export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Con
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionTypeFnForm as const);
-		storeCell(arena, record, 2, 2, _for_lifetimes);
-		storeCell(arena, record, 3, 5, _function_modifiers);
-		storeCell(arena, record, 4, 8, _parameters);
-		storeCell(arena, record, 5, 11, _return_type);
+		storeCell(arena, record, 2, _for_lifetimes);
+		storeCell(arena, record, 3, _function_modifiers);
+		storeCell(arena, record, 4, _parameters);
+		storeCell(arena, record, 5, _return_type);
 		const node = arena.view(record);
 		return node as unknown as T.FunctionTypeFnForm.Bound;
 	});
@@ -22290,8 +22326,8 @@ export function buildModItemExternal(config: T.ModItemExternal.Config): T.ModIte
 	handle?.verifyStored?.(TSKindId.ModItemExternal as const, { _visibility_modifier, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ModItemExternal as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
 		const node = arena.view(record);
 		return node as unknown as T.ModItemExternal.Bound;
 	});
@@ -22431,9 +22467,9 @@ export function buildModItemInline(config: T.ModItemInline.Config): T.ModItemInl
 	handle?.verifyStored?.(TSKindId.ModItemInline as const, { _visibility_modifier, _name, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ModItemInline as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _body);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ModItemInline.Bound;
 	});
@@ -22610,8 +22646,8 @@ export function buildOrPatternBinary(config: T.OrPatternBinary.Config): T.OrPatt
 	handle?.verifyStored?.(TSKindId.OrPatternBinary as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OrPatternBinary as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 6, _right);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _right);
 		const node = arena.view(record);
 		return node as unknown as T.OrPatternBinary.Bound;
 	});
@@ -22698,7 +22734,7 @@ export function buildOrPatternPrefix(value: Admit<T.Pattern>): T.OrPatternPrefix
 	handle?.verifyStored?.(TSKindId.OrPatternPrefix as const, { _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OrPatternPrefix as const);
-		storeCell(arena, record, 2, 2, _right);
+		storeCell(arena, record, 2, _right);
 		const node = arena.view(record);
 		return node as unknown as T.OrPatternPrefix.Bound;
 	});
@@ -22739,7 +22775,7 @@ export function buildPointerTypeConst(value: Admit<T.Type>): T.PointerTypeConst.
 	handle?.verifyStored?.(TSKindId.PointerTypeConst as const, { _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PointerTypeConst as const);
-		storeCell(arena, record, 2, 2, _type);
+		storeCell(arena, record, 2, _type);
 		const node = arena.view(record);
 		return node as unknown as T.PointerTypeConst.Bound;
 	});
@@ -22778,7 +22814,7 @@ export function buildPointerTypeMut(value: Admit<T.Type>): T.PointerTypeMut.Boun
 	handle?.verifyStored?.(TSKindId.PointerTypeMut as const, { _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PointerTypeMut as const);
-		storeCell(arena, record, 2, 2, _type);
+		storeCell(arena, record, 2, _type);
 		const node = arena.view(record);
 		return node as unknown as T.PointerTypeMut.Bound;
 	});
@@ -22826,9 +22862,9 @@ export function buildRangeExpressionBounded(config: T.RangeExpressionBounded.Con
 	handle?.verifyStored?.(TSKindId.RangeExpressionBounded as const, { _start, _operator, _end });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RangeExpressionBounded as const);
-		storeCell(arena, record, 2, 2, _start);
-		storeCell(arena, record, 3, 6, _operator);
-		storeCell(arena, record, 4, 7, _end);
+		storeCell(arena, record, 2, _start);
+		storeCell(arena, record, 3, _operator);
+		storeCell(arena, record, 4, _end);
 		const node = arena.view(record);
 		return node as unknown as T.RangeExpressionBounded.Bound;
 	});
@@ -22944,7 +22980,7 @@ export function buildRangeExpressionLowerBounded(value: Admit<T.Expression>): T.
 	handle?.verifyStored?.(TSKindId.RangeExpressionLowerBounded as const, { _start });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RangeExpressionLowerBounded as const);
-		storeCell(arena, record, 2, 2, _start);
+		storeCell(arena, record, 2, _start);
 		const node = arena.view(record);
 		return node as unknown as T.RangeExpressionLowerBounded.Bound;
 	});
@@ -22988,7 +23024,7 @@ export function buildRangeExpressionUpperBounded(value: Admit<T.Expression>): T.
 	handle?.verifyStored?.(TSKindId.RangeExpressionUpperBounded as const, { _end });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RangeExpressionUpperBounded as const);
-		storeCell(arena, record, 2, 2, _end);
+		storeCell(arena, record, 2, _end);
 		const node = arena.view(record);
 		return node as unknown as T.RangeExpressionUpperBounded.Bound;
 	});
@@ -23047,7 +23083,7 @@ export function buildExpressionStatementWithSemi(value: Admit<T.Expression>): T.
 	handle?.verifyStored?.(TSKindId.ExpressionStatementWithSemi as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExpressionStatementWithSemi as const);
-		storeCell(arena, record, 2, 2, _expression);
+		storeCell(arena, record, 2, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.ExpressionStatementWithSemi.Bound;
 	});
@@ -23098,7 +23134,7 @@ export function buildForeignModItemSemi(config: Partial<T.ForeignModItemSemi.Con
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ForeignModItemSemi as const);
 		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _extern_modifier);
+		storeCell(arena, record, 3, _extern_modifier);
 		const node = arena.view(record);
 		return node as unknown as T.ForeignModItemSemi.Bound;
 	});
@@ -23233,8 +23269,8 @@ export function buildForeignModItemBody(config: Partial<T.ForeignModItemBody.Con
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ForeignModItemBody as const);
 		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _extern_modifier);
-		storeCell(arena, record, 4, 6, _body);
+		storeCell(arena, record, 3, _extern_modifier);
+		storeCell(arena, record, 4, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ForeignModItemBody.Bound;
 	});
@@ -23415,9 +23451,9 @@ export function buildMatchArmWithComma(config: T.MatchArmWithComma.Config): T.Ma
 	handle?.verifyStored?.(TSKindId.MatchArmWithComma as const, { _attributes, _match, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MatchArmWithComma as const);
-		storeList(arena, record, 2, 2, _attributes);
-		storeCell(arena, record, 3, 3, _match);
-		storeCell(arena, record, 4, 6, _body);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _match);
+		storeCell(arena, record, 4, _body);
 		const node = arena.view(record);
 		return node as unknown as T.MatchArmWithComma.Bound;
 	});
@@ -23578,9 +23614,9 @@ export function buildMatchArmBlockEnding(config: T.MatchArmBlockEnding.Config): 
 	handle?.verifyStored?.(TSKindId.MatchArmBlockEnding as const, { _attributes, _match, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MatchArmBlockEnding as const);
-		storeList(arena, record, 2, 2, _attributes);
-		storeCell(arena, record, 3, 3, _match);
-		storeCell(arena, record, 4, 6, _body);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _match);
+		storeCell(arena, record, 4, _body);
 		const node = arena.view(record);
 		return node as unknown as T.MatchArmBlockEnding.Bound;
 	});
@@ -23740,22 +23776,33 @@ function withMatchArmBlockEnding(node: object, setter: string, args: readonly un
 	throw new Error(`match_arm_block_ending has no $with.${setter}`);
 }
 
-export function buildLineCommentExtraSlashes(text: string): T.LineCommentExtraSlashes.Bound {
+export function buildLineCommentExtraSlashes(text: string): LeafLiteral<T.LineCommentExtraSlashes.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`line_comment_extra_slashes: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`line_comment_extra_slashes: text must be non-empty`);
 	if (!_leafRe_buildLineCommentExtraSlashes.test(text))
 		throw new Error(`line_comment_extra_slashes: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafLineCommentExtraSlashes, text) as unknown as T.LineCommentExtraSlashes.Bound;
+	return leafLiteral(
+		TSKindId.LineCommentExtraSlashes as const,
+		text,
+		O.objectLineCommentExtraSlashes$view
+	) as unknown as LeafLiteral<T.LineCommentExtraSlashes.Bound['$type']>;
 }
 
-function leafLineCommentExtraSlashes(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafLineCommentExtraSlashes(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.LineCommentExtraSlashes as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -23763,7 +23810,6 @@ function leafLineCommentExtraSlashes(tree: TreeHandle, entry: BuiltText, site: L
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	return node;
@@ -23780,7 +23826,7 @@ export function buildLineCommentDocOuter(value: Admit<T.DocComment>): T.LineComm
 	handle?.verifyStored?.(TSKindId.LineCommentDocOuter as const, { _doc });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LineCommentDocOuter as const);
-		storeCell(arena, record, 2, 2, _doc);
+		storeCell(arena, record, 2, _doc);
 		const node = arena.view(record);
 		return node as unknown as T.LineCommentDocOuter.Bound;
 	});
@@ -23821,7 +23867,7 @@ export function buildLineCommentDocInner(value: Admit<T.DocComment>): T.LineComm
 	handle?.verifyStored?.(TSKindId.LineCommentDocInner as const, { _doc });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LineCommentDocInner as const);
-		storeCell(arena, record, 2, 2, _doc);
+		storeCell(arena, record, 2, _doc);
 		const node = arena.view(record);
 		return node as unknown as T.LineCommentDocInner.Bound;
 	});
@@ -23851,20 +23897,31 @@ function withLineCommentDocInner(node: object, setter: string, args: readonly un
 	throw new Error(`line_comment_doc_inner has no $with.${setter}`);
 }
 
-export function buildLineCommentRegular(text: string): T.LineCommentRegular.Bound {
+export function buildLineCommentRegular(text: string): LeafLiteral<T.LineCommentRegular.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`line_comment_regular: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildLineCommentRegular.test(text))
 		throw new Error(`line_comment_regular: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafLineCommentRegular, text) as unknown as T.LineCommentRegular.Bound;
+	return leafLiteral(
+		TSKindId.LineCommentRegular as const,
+		text,
+		O.objectLineCommentRegular$view
+	) as unknown as LeafLiteral<T.LineCommentRegular.Bound['$type']>;
 }
 
-function leafLineCommentRegular(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafLineCommentRegular(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.LineCommentRegular as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -23872,7 +23929,6 @@ function leafLineCommentRegular(tree: TreeHandle, entry: BuiltText, site: LeafSi
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	return node;
@@ -23889,7 +23945,7 @@ export function buildBlockCommentDocOuter(value?: Admit<T.BlockCommentContent>):
 	handle?.verifyStored?.(TSKindId.BlockCommentDocOuter as const, { _doc });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BlockCommentDocOuter as const);
-		storeCell(arena, record, 2, 2, _doc);
+		storeCell(arena, record, 2, _doc);
 		const node = arena.view(record);
 		return node as unknown as T.BlockCommentDocOuter.Bound;
 	});
@@ -23933,7 +23989,7 @@ export function buildBlockCommentDocInner(value?: Admit<T.BlockCommentContent>):
 	handle?.verifyStored?.(TSKindId.BlockCommentDocInner as const, { _doc });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BlockCommentDocInner as const);
-		storeCell(arena, record, 2, 2, _doc);
+		storeCell(arena, record, 2, _doc);
 		const node = arena.view(record);
 		return node as unknown as T.BlockCommentDocInner.Bound;
 	});
@@ -23966,20 +24022,31 @@ function withBlockCommentDocInner(node: object, setter: string, args: readonly u
 	throw new Error(`block_comment_doc_inner has no $with.${setter}`);
 }
 
-export function buildBlockCommentRegular(text: string): T.BlockCommentRegular.Bound {
+export function buildBlockCommentRegular(text: string): LeafLiteral<T.BlockCommentRegular.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`block_comment_regular: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildBlockCommentRegular.test(text))
 		throw new Error(`block_comment_regular: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafBlockCommentRegular, text) as unknown as T.BlockCommentRegular.Bound;
+	return leafLiteral(
+		TSKindId.BlockCommentRegular as const,
+		text,
+		O.objectBlockCommentRegular$view
+	) as unknown as LeafLiteral<T.BlockCommentRegular.Bound['$type']>;
 }
 
-function leafBlockCommentRegular(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafBlockCommentRegular(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.BlockCommentRegular as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -23987,7 +24054,6 @@ function leafBlockCommentRegular(tree: TreeHandle, entry: BuiltText, site: LeafS
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	return node;
@@ -24012,7 +24078,7 @@ export function buildTokenTreePatternParen(
 	handle?.verifyStored?.(TSKindId.TokenTreePatternParen as const, { _token_patterns });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenTreePatternParen as const);
-		storeList(arena, record, 2, 2, _token_patterns);
+		storeList(arena, record, 2, _token_patterns);
 		const node = arena.view(record);
 		return node as unknown as T.TokenTreePatternParen.Bound;
 	});
@@ -24072,7 +24138,7 @@ export function buildTokenTreePatternBracket(
 	handle?.verifyStored?.(TSKindId.TokenTreePatternBracket as const, { _token_patterns });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenTreePatternBracket as const);
-		storeList(arena, record, 2, 2, _token_patterns);
+		storeList(arena, record, 2, _token_patterns);
 		const node = arena.view(record);
 		return node as unknown as T.TokenTreePatternBracket.Bound;
 	});
@@ -24132,7 +24198,7 @@ export function buildTokenTreePatternBrace(
 	handle?.verifyStored?.(TSKindId.TokenTreePatternBrace as const, { _token_patterns });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenTreePatternBrace as const);
-		storeList(arena, record, 2, 2, _token_patterns);
+		storeList(arena, record, 2, _token_patterns);
 		const node = arena.view(record);
 		return node as unknown as T.TokenTreePatternBrace.Bound;
 	});
@@ -24188,7 +24254,7 @@ export function buildTokenTreeParen(
 	handle?.verifyStored?.(TSKindId.TokenTreeParen as const, { _tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenTreeParen as const);
-		storeList(arena, record, 2, 2, _tokens);
+		storeList(arena, record, 2, _tokens);
 		const node = arena.view(record);
 		return node as unknown as T.TokenTreeParen.Bound;
 	});
@@ -24237,7 +24303,7 @@ export function buildTokenTreeBracket(
 	handle?.verifyStored?.(TSKindId.TokenTreeBracket as const, { _tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenTreeBracket as const);
-		storeList(arena, record, 2, 2, _tokens);
+		storeList(arena, record, 2, _tokens);
 		const node = arena.view(record);
 		return node as unknown as T.TokenTreeBracket.Bound;
 	});
@@ -24286,7 +24352,7 @@ export function buildTokenTreeBrace(
 	handle?.verifyStored?.(TSKindId.TokenTreeBrace as const, { _tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenTreeBrace as const);
-		storeList(arena, record, 2, 2, _tokens);
+		storeList(arena, record, 2, _tokens);
 		const node = arena.view(record);
 		return node as unknown as T.TokenTreeBrace.Bound;
 	});
@@ -24335,7 +24401,7 @@ export function buildDelimTokenTreeParen(
 	handle?.verifyStored?.(TSKindId.DelimTokenTreeParen as const, { _delim_tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DelimTokenTreeParen as const);
-		storeList(arena, record, 2, 2, _delim_tokens);
+		storeList(arena, record, 2, _delim_tokens);
 		const node = arena.view(record);
 		return node as unknown as T.DelimTokenTreeParen.Bound;
 	});
@@ -24384,7 +24450,7 @@ export function buildDelimTokenTreeBracket(
 	handle?.verifyStored?.(TSKindId.DelimTokenTreeBracket as const, { _delim_tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DelimTokenTreeBracket as const);
-		storeList(arena, record, 2, 2, _delim_tokens);
+		storeList(arena, record, 2, _delim_tokens);
 		const node = arena.view(record);
 		return node as unknown as T.DelimTokenTreeBracket.Bound;
 	});
@@ -24433,7 +24499,7 @@ export function buildDelimTokenTreeBrace(
 	handle?.verifyStored?.(TSKindId.DelimTokenTreeBrace as const, { _delim_tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DelimTokenTreeBrace as const);
-		storeList(arena, record, 2, 2, _delim_tokens);
+		storeList(arena, record, 2, _delim_tokens);
 		const node = arena.view(record);
 		return node as unknown as T.DelimTokenTreeBrace.Bound;
 	});
@@ -24484,7 +24550,7 @@ export function buildFieldPatternShorthand(config: T.FieldPatternShorthand.Confi
 		const record = arena.record(TSKindId.FieldPatternShorthand as const);
 		if (_by_reference) storeFlag(record.data, record.base + 2, 1);
 		if (_mutable) storeFlag(record.data, record.base + 2, 2);
-		storeCell(arena, record, 3, 3, _name);
+		storeCell(arena, record, 3, _name);
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternShorthand.Bound;
 	});
@@ -24615,8 +24681,8 @@ export function buildFieldPatternNamed(config: T.FieldPatternNamed.Config): T.Fi
 		const record = arena.record(TSKindId.FieldPatternNamed as const);
 		if (_by_reference) storeFlag(record.data, record.base + 2, 1);
 		if (_mutable) storeFlag(record.data, record.base + 2, 2);
-		storeCell(arena, record, 3, 3, _name);
-		storeCell(arena, record, 4, 6, _pattern);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternNamed.Bound;
 	});
@@ -24761,8 +24827,8 @@ export function buildMacroDefinitionParen(config: T.MacroDefinitionParen.Config)
 	handle?.verifyStored?.(TSKindId.MacroDefinitionParen as const, { _name, _macro_rules });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroDefinitionParen as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _macro_rules);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _macro_rules);
 		const node = arena.view(record);
 		return node as unknown as T.MacroDefinitionParen.Bound;
 	});
@@ -24904,8 +24970,8 @@ export function buildMacroDefinitionBracket(config: T.MacroDefinitionBracket.Con
 	handle?.verifyStored?.(TSKindId.MacroDefinitionBracket as const, { _name, _macro_rules });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroDefinitionBracket as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _macro_rules);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _macro_rules);
 		const node = arena.view(record);
 		return node as unknown as T.MacroDefinitionBracket.Bound;
 	});
@@ -25047,8 +25113,8 @@ export function buildMacroDefinitionBrace(config: T.MacroDefinitionBrace.Config)
 	handle?.verifyStored?.(TSKindId.MacroDefinitionBrace as const, { _name, _macro_rules });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroDefinitionBrace as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _macro_rules);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _macro_rules);
 		const node = arena.view(record);
 		return node as unknown as T.MacroDefinitionBrace.Bound;
 	});
@@ -25188,8 +25254,8 @@ export function buildRangePatternUpperBounded(
 	handle?.verifyStored?.(TSKindId.RangePatternUpperBounded as const, { _operator, _end });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RangePatternUpperBounded as const);
-		storeCell(arena, record, 2, 2, _operator);
-		storeCell(arena, record, 3, 3, _end);
+		storeCell(arena, record, 2, _operator);
+		storeCell(arena, record, 3, _end);
 		const node = arena.view(record);
 		return node as unknown as T.RangePatternUpperBounded.Bound;
 	});
@@ -25311,9 +25377,9 @@ export function buildRangePatternBounded(config: T.RangePatternBounded.Config): 
 	handle?.verifyStored?.(TSKindId.RangePatternBounded as const, { _start, _operator, _end });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RangePatternBounded as const);
-		storeCell(arena, record, 2, 2, _start);
-		storeCell(arena, record, 3, 6, _operator);
-		storeCell(arena, record, 4, 7, _end);
+		storeCell(arena, record, 2, _start);
+		storeCell(arena, record, 3, _operator);
+		storeCell(arena, record, 4, _end);
 		const node = arena.view(record);
 		return node as unknown as T.RangePatternBounded.Bound;
 	});
@@ -25469,7 +25535,7 @@ export function buildRangePatternLowerBounded(
 	handle?.verifyStored?.(TSKindId.RangePatternLowerBounded as const, { _start });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RangePatternLowerBounded as const);
-		storeCell(arena, record, 2, 2, _start);
+		storeCell(arena, record, 2, _start);
 		const node = arena.view(record);
 		return node as unknown as T.RangePatternLowerBounded.Bound;
 	});
@@ -25597,11 +25663,11 @@ export function buildStructItemBrace(config: T.StructItemBrace.Config): T.Struct
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructItemBrace as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type_parameters);
-		storeCell(arena, record, 5, 11, _where_clause);
-		storeCell(arena, record, 6, 14, _body);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type_parameters);
+		storeCell(arena, record, 5, _where_clause);
+		storeCell(arena, record, 6, _body);
 		const node = arena.view(record);
 		return node as unknown as T.StructItemBrace.Bound;
 	});
@@ -25968,11 +26034,11 @@ export function buildStructItemTuple(config: T.StructItemTuple.Config): T.Struct
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructItemTuple as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type_parameters);
-		storeCell(arena, record, 5, 11, _body);
-		storeCell(arena, record, 6, 14, _where_clause);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type_parameters);
+		storeCell(arena, record, 5, _body);
+		storeCell(arena, record, 6, _where_clause);
 		const node = arena.view(record);
 		return node as unknown as T.StructItemTuple.Bound;
 	});
@@ -26313,9 +26379,9 @@ export function buildStructItemUnit(config: T.StructItemUnit.Config): T.StructIt
 	handle?.verifyStored?.(TSKindId.StructItemUnit as const, { _visibility_modifier, _name, _type_parameters });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructItemUnit as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type_parameters);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type_parameters);
 		const node = arena.view(record);
 		return node as unknown as T.StructItemUnit.Bound;
 	});
@@ -26525,8 +26591,8 @@ export function buildAttributedFieldDeclaration(
 	handle?.verifyStored?.(TSKindId.AttributedFieldDeclaration as const, { _attribute_item, _field_declaration });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedFieldDeclaration as const);
-		storeList(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 3, _field_declaration);
+		storeList(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _field_declaration);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedFieldDeclaration.Bound;
 	});
@@ -26670,8 +26736,8 @@ export function buildAttributedEnumVariant(config: T.AttributedEnumVariant.Confi
 	handle?.verifyStored?.(TSKindId.AttributedEnumVariant as const, { _attribute_item, _enum_variant });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedEnumVariant as const);
-		storeList(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 3, _enum_variant);
+		storeList(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _enum_variant);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedEnumVariant.Bound;
 	});
@@ -26809,8 +26875,8 @@ export function buildAttributedParameter(config: T.AttributedParameter.Config): 
 	handle?.verifyStored?.(TSKindId.AttributedParameter as const, { _attribute_item, _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedParameter as const);
-		storeCell(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 5, _content);
+		storeCell(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedParameter.Bound;
 	});
@@ -26936,8 +27002,8 @@ export function buildAttributedTypeParameter(
 	handle?.verifyStored?.(TSKindId.AttributedTypeParameter as const, { _attribute_item, _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedTypeParameter as const);
-		storeList(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 3, _content);
+		storeList(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedTypeParameter.Bound;
 	});
@@ -27075,8 +27141,8 @@ export function buildArgument(config: T.Argument.Config): T.Argument.Bound {
 	handle?.verifyStored?.(TSKindId.Argument as const, { _attribute_item, _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Argument as const);
-		storeList(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 3, _expression);
+		storeList(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.Argument.Bound;
 	});
@@ -27212,9 +27278,9 @@ export function buildAttributedOrderedField(config: T.AttributedOrderedField.Con
 	handle?.verifyStored?.(TSKindId.AttributedOrderedField as const, { _attribute_item, _visibility_modifier, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedOrderedField as const);
-		storeList(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 3, _visibility_modifier);
-		storeCell(arena, record, 4, 6, _type);
+		storeList(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _visibility_modifier);
+		storeCell(arena, record, 4, _type);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedOrderedField.Bound;
 	});
@@ -27401,8 +27467,8 @@ export function buildTypeArgument(config: T.TypeArgument.Config): T.TypeArgument
 	handle?.verifyStored?.(TSKindId.TypeArgument as const, { _content, _trait_bounds });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeArgument as const);
-		storeCell(arena, record, 2, 2, _content);
-		storeCell(arena, record, 3, 6, _trait_bounds);
+		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 3, _trait_bounds);
 		const node = arena.view(record);
 		return node as unknown as T.TypeArgument.Bound;
 	});
@@ -27521,7 +27587,7 @@ export function buildMatchBlockArms(
 	handle?.verifyStored?.(TSKindId.MatchBlockArms as const, { _arms });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MatchBlockArms as const);
-		storeList(arena, record, 2, 2, _arms);
+		storeList(arena, record, 2, _arms);
 		const node = arena.view(record);
 		return node as unknown as T.MatchBlockArms.Bound;
 	});
@@ -27573,8 +27639,8 @@ export function buildArrayExpressionSemi(config: T.ArrayExpressionSemi.Config): 
 	handle?.verifyStored?.(TSKindId.ArrayExpressionSemi as const, { _element, _length });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrayExpressionSemi as const);
-		storeCell(arena, record, 2, 2, _element);
-		storeCell(arena, record, 3, 6, _length);
+		storeCell(arena, record, 2, _element);
+		storeCell(arena, record, 3, _length);
 		const node = arena.view(record);
 		return node as unknown as T.ArrayExpressionSemi.Bound;
 	});
@@ -27704,7 +27770,7 @@ function _buildArrayExpressionList(value?: Admit<T.ArrayExpressionListElements>)
 	handle?.verifyStored?.(TSKindId.ArrayExpressionList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrayExpressionList as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.ArrayExpressionList.Bound;
 	});
@@ -27771,23 +27837,32 @@ function withArrayExpressionList(node: object, setter: string, args: readonly un
 
 export function buildFloatLiteral<const N extends string | number>(
 	text: N & NumericLiteral<N, false>
-): T.FloatLiteral.Bound;
-export function buildFloatLiteral(text: string | number): T.FloatLiteral.Bound {
+): LeafLiteral<T.FloatLiteral.Bound['$type']>;
+export function buildFloatLiteral(text: string | number): LeafLiteral<T.FloatLiteral.Bound['$type']> {
 	text = numberText('float', '.0', text);
 	if (typeof text !== 'string') throw new Error(`float_literal: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`float_literal: text must be non-empty`);
 	if (!_leafRe_buildFloatLiteral.test(text))
 		throw new Error(`float_literal: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafFloatLiteral, text) as unknown as T.FloatLiteral.Bound;
+	return leafLiteral(TSKindId.FloatLiteral as const, text, O.objectFloatLiteral$view) as unknown as LeafLiteral<
+		T.FloatLiteral.Bound['$type']
+	>;
 }
 
-function leafFloatLiteral(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafFloatLiteral(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.FloatLiteral as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -27796,28 +27871,36 @@ function leafFloatLiteral(tree: TreeHandle, entry: BuiltText, site: LeafSite | u
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
 
-export function buildStringContent(text: string): T.StringContent.Bound {
+export function buildStringContent(text: string): LeafLiteral<T.StringContent.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`string_content: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`string_content: text must be non-empty`);
 	if (!_leafRe_buildStringContent.test(text))
 		throw new Error(`string_content: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafStringContent, text) as unknown as T.StringContent.Bound;
+	return leafLiteral(TSKindId.StringContent as const, text, O.objectStringContent$view) as unknown as LeafLiteral<
+		T.StringContent.Bound['$type']
+	>;
 }
 
-function leafStringContent(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafStringContent(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.StringContent as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -27826,28 +27909,38 @@ function leafStringContent(tree: TreeHandle, entry: BuiltText, site: LeafSite | 
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
 
-export function buildRawStringLiteralContent(text: string): T.RawStringLiteralContent.Bound {
+export function buildRawStringLiteralContent(text: string): LeafLiteral<T.RawStringLiteralContent.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`raw_string_literal_content: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildRawStringLiteralContent.test(text))
 		throw new Error(`raw_string_literal_content: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafRawStringLiteralContent, text) as unknown as T.RawStringLiteralContent.Bound;
+	return leafLiteral(
+		TSKindId.RawStringLiteralContent as const,
+		text,
+		O.objectRawStringLiteralContent$view
+	) as unknown as LeafLiteral<T.RawStringLiteralContent.Bound['$type']>;
 }
 
-function leafRawStringLiteralContent(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafRawStringLiteralContent(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.RawStringLiteralContent as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -27856,7 +27949,6 @@ function leafRawStringLiteralContent(tree: TreeHandle, entry: BuiltText, site: L
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -27891,8 +27983,8 @@ export function buildRawStringLiteralStart(
 	handle?.verifyStored?.(TSKindId.RawStringLiteralStart as const, { _prefix, _hashes });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RawStringLiteralStart as const);
-		storeCell(arena, record, 2, 2, _prefix);
-		storeCell(arena, record, 3, 4, _hashes);
+		storeCell(arena, record, 2, _prefix);
+		storeCell(arena, record, 3, _hashes);
 		const node = arena.view(record);
 		return node as unknown as T.RawStringLiteralStart.Bound;
 	});
@@ -28007,7 +28099,7 @@ export function buildRawStringLiteralEnd(
 	handle?.verifyStored?.(TSKindId.RawStringLiteralEnd as const, { _hashes });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RawStringLiteralEnd as const);
-		storeCell(arena, record, 2, 2, _hashes);
+		storeCell(arena, record, 2, _hashes);
 		const node = arena.view(record);
 		return node as unknown as T.RawStringLiteralEnd.Bound;
 	});
@@ -28079,20 +28171,29 @@ function withRawStringLiteralEnd(node: object, setter: string, args: readonly un
 	throw new Error(`raw_string_literal_end has no $with.${setter}`);
 }
 
-export function buildDocComment(text: string): T.DocComment.Bound {
+export function buildDocComment(text: string): LeafLiteral<T.DocComment.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`doc_comment: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildDocComment.test(text))
 		throw new Error(`doc_comment: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafDocComment, text) as unknown as T.DocComment.Bound;
+	return leafLiteral(TSKindId.DocComment as const, text, O.objectDocComment$view) as unknown as LeafLiteral<
+		T.DocComment.Bound['$type']
+	>;
 }
 
-function leafDocComment(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafDocComment(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.DocComment as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -28100,27 +28201,37 @@ function leafDocComment(tree: TreeHandle, entry: BuiltText, site: LeafSite | und
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	return node;
 }
 
-export function buildBlockCommentContent(text: string): T.BlockCommentContent.Bound {
+export function buildBlockCommentContent(text: string): LeafLiteral<T.BlockCommentContent.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`_block_comment_content: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildBlockCommentContent.test(text))
 		throw new Error(`_block_comment_content: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafBlockCommentContent, text) as unknown as T.BlockCommentContent.Bound;
+	return leafLiteral(
+		TSKindId.BlockCommentContent as const,
+		text,
+		O.objectBlockCommentContent$view
+	) as unknown as LeafLiteral<T.BlockCommentContent.Bound['$type']>;
 }
 
-function leafBlockCommentContent(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafBlockCommentContent(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.BlockCommentContent as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -28128,7 +28239,6 @@ function leafBlockCommentContent(tree: TreeHandle, entry: BuiltText, site: LeafS
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	return node;
@@ -28165,7 +28275,7 @@ export function buildTraitInterfaceDeclarationBody(
 	handle?.verifyStored?.(TSKindId.TraitInterfaceDeclarationBody as const, { _declarations });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TraitInterfaceDeclarationBody as const);
-		storeList(arena, record, 2, 2, _declarations);
+		storeList(arena, record, 2, _declarations);
 		const node = arena.view(record);
 		return node as unknown as T.TraitInterfaceDeclarationBody.Bound;
 	});
@@ -28214,7 +28324,7 @@ export function buildExtensionDeclarationBody(
 	handle?.verifyStored?.(TSKindId.ExtensionDeclarationBody as const, { _declarations });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExtensionDeclarationBody as const);
-		storeList(arena, record, 2, 2, _declarations);
+		storeList(arena, record, 2, _declarations);
 		const node = arena.view(record);
 		return node as unknown as T.ExtensionDeclarationBody.Bound;
 	});
@@ -28264,7 +28374,7 @@ export function buildReceiverParameterDeclaration(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReceiverParameterDeclaration as const);
 		if (_mutable) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _type);
+		storeCell(arena, record, 3, _type);
 		const node = arena.view(record);
 		return node as unknown as T.ReceiverParameterDeclaration.Bound;
 	});
@@ -28374,8 +28484,8 @@ export function buildAttributedParameterReceiver(
 	handle?.verifyStored?.(TSKindId.AttributedParameterReceiver as const, { _attribute_item, _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedParameterReceiver as const);
-		storeCell(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 5, _content);
+		storeCell(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedParameterReceiver.Bound;
 	});
@@ -28513,8 +28623,8 @@ export function buildParametersElementsReceiver(
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParametersElementsReceiver as const);
-		storeCell(arena, record, 2, 2, _receiver);
-		storeCell(arena, record, 3, 5, _parameters_elements_receiver_group);
+		storeCell(arena, record, 2, _receiver);
+		storeCell(arena, record, 3, _parameters_elements_receiver_group);
 		const node = arena.view(record);
 		return node as unknown as T.ParametersElementsReceiver.Bound;
 	});
@@ -28732,7 +28842,7 @@ function _buildParametersElementsReceiverGroup(
 	handle?.verifyStored?.(TSKindId.ParametersElementsReceiverGroup as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParametersElementsReceiverGroup as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.ParametersElementsReceiverGroup.Bound;
 	});
@@ -28802,19 +28912,28 @@ function withParametersElementsReceiverGroup(node: object, setter: string, args:
 	throw new Error(`parameters_elements_receiver_group has no $with.${setter}`);
 }
 
-export function buildErrorSentinel(text: string): T.ErrorSentinel.Bound {
+export function buildErrorSentinel(text: string): LeafLiteral<T.ErrorSentinel.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`_error_sentinel: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`_error_sentinel: text must be non-empty`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafErrorSentinel, text) as unknown as T.ErrorSentinel.Bound;
+	return leafLiteral(TSKindId.ErrorSentinel as const, text, O.objectErrorSentinel$view) as unknown as LeafLiteral<
+		T.ErrorSentinel.Bound['$type']
+	>;
 }
 
-function leafErrorSentinel(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafErrorSentinel(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.ErrorSentinel as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
@@ -28823,7 +28942,6 @@ function leafErrorSentinel(tree: TreeHandle, entry: BuiltText, site: LeafSite | 
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -28845,7 +28963,7 @@ export function buildClosureParameter(value: Admit<T.Pattern>): T.ClosureParamet
 	handle?.verifyStored?.(TSKindId.ClosureParameter as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ClosureParameter as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.ClosureParameter.Bound;
 	});
@@ -28950,14 +29068,14 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MethodDeclaration as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _function_modifiers);
-		storeCell(arena, record, 4, 8, _name);
-		storeCell(arena, record, 5, 11, _type_parameters);
-		storeCell(arena, record, 6, 14, _parameters);
-		storeCell(arena, record, 7, 17, _return_type);
-		storeCell(arena, record, 8, 21, _where_clause);
-		storeCell(arena, record, 9, 24, _body);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _function_modifiers);
+		storeCell(arena, record, 4, _name);
+		storeCell(arena, record, 5, _type_parameters);
+		storeCell(arena, record, 6, _parameters);
+		storeCell(arena, record, 7, _return_type);
+		storeCell(arena, record, 8, _where_clause);
+		storeCell(arena, record, 9, _body);
 		const node = arena.view(record);
 		return node as unknown as T.MethodDeclaration.Bound;
 	});
@@ -29374,13 +29492,13 @@ export function buildSignatureMethodDeclaration(
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SignatureMethodDeclaration as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _function_modifiers);
-		storeCell(arena, record, 4, 8, _name);
-		storeCell(arena, record, 5, 11, _type_parameters);
-		storeCell(arena, record, 6, 14, _parameters);
-		storeCell(arena, record, 7, 17, _return_type);
-		storeCell(arena, record, 8, 21, _where_clause);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _function_modifiers);
+		storeCell(arena, record, 4, _name);
+		storeCell(arena, record, 5, _type_parameters);
+		storeCell(arena, record, 6, _parameters);
+		storeCell(arena, record, 7, _return_type);
+		storeCell(arena, record, 8, _where_clause);
 		const node = arena.view(record);
 		return node as unknown as T.SignatureMethodDeclaration.Bound;
 	});

@@ -1834,6 +1834,14 @@ The kinds whose pattern leaf the node model stamps `admitsOnlyWhitespace` (`comp
 
 Disposes a node the validator built, or does nothing for `null`, `undefined` or a value with no dispose. Disposing a child its built parent already holds does nothing more: the parent's own dispose released it. `buildWithFactory` disposes what it built for a refused call with it, and `validateFactoryStorage` disposes each case's roots and, when a case's build refuses, the children it built for that case.
 
+### `packages/tools/src/validate/common.ts::writePlacedLeafSides`
+
+A leaf builder's result holds no trivia, so the rebuild writes a leaf's sides once its holder is built: slot by slot and item by item, each item of the reference beside the one the built holder holds, the sides of the reference's leaf (`groupSides`) are written through the built holder's read of that leaf (`storedSlotRead`). It descends into the children the holder's factory built from a config, by the decision `nodeToConfig` made (`seatProjects`), and stops at a child built by a call of its own, which wrote its own leaves. A reference item that is itself a literal (data whose leaves were rebuilt first, as `rebuildChildren` passes it) reads its sides from the reference the literal was built from (`leafSources`, which the text branch of `buildWithFactory` fills).
+
+### `packages/tools/src/validate/common.ts::isTextKind`
+
+Whether a value's kind builds through a text factory (`factoryShapes`), so its holder places it as a leaf: as a literal, an arena site view or an object-storage view alike.
+
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripStage`
 
 The stage a round-trip failure reached: read, build, render, reparse or ast.

@@ -23,6 +23,11 @@ pub mod flag {
     pub const BITS: u32 = 1;
 }
 
+/// The bit a record's header holds once the record's count reached zero:
+/// the word's top bit, above its kind, its flags and its layout codes. A
+/// view that reads the record refuses on it.
+pub const RELEASED: u32 = 1 << 31;
+
 /// The layout a record's header word holds above its flags, each value a
 /// `LayoutKinds::code`: up to three for its leading side, then one for its
 /// trailing side. A built record's are the gap members at the head of each
@@ -66,19 +71,19 @@ impl HeaderLayout {
     /// # Errors
     ///
     /// `ArenaError::Unwritable` for a value that is not one layout kind, or
-    /// codes past the header's 32 bits.
+    /// codes that would reach the header's released bit (`RELEASED`).
     pub fn onto(self, word: u32, bits: u32) -> Result<u32, ArenaError> {
         let shift = bits + flag::BITS;
         let values = [self.leading[0], self.leading[1], self.leading[2], self.trailing];
         let width = LayoutKinds::CODE_BITS * u32::try_from(values.len()).unwrap_or(u32::MAX);
-        if shift + width > u32::BITS {
-            return Err(ArenaError::Unwritable("a header whose kind field leaves no room for its layout codes"));
+        if shift + width > RELEASED.trailing_zeros() {
+            return Err(ArenaError::Unwritable("a header whose kind field leaves no room for its layout codes below its released bit"));
         }
         let codes = values.iter().enumerate().try_fold(0u32, |codes, (n, value)| {
             let code = value.code().ok_or(ArenaError::Unwritable("a header layout value of more than one kind"))?;
             Ok::<_, ArenaError>(codes | code << (u32::try_from(n).unwrap_or(u32::MAX) * LayoutKinds::CODE_BITS))
         })?;
-        Ok((word & ((1 << shift) - 1)) | codes << shift)
+        Ok((word & (((1 << shift) - 1) | RELEASED)) | codes << shift)
     }
 
     /// Whether this layout keeps no value on any side.
@@ -702,6 +707,17 @@ mod tests {
     use crate::arena::Arena;
 
     const BITS: u32 = 9;
+
+    #[test]
+    fn a_layout_written_onto_a_released_header_keeps_the_released_bit_below_which_its_codes_stop() {
+        let layout = HeaderLayout { leading: [LayoutKinds::NEWLINE; LEADING_CODES], trailing: LayoutKinds::NEWLINE };
+        let header = with_kind(KindId(7), BITS).expect("a kind") | RELEASED;
+        let written = layout.onto(header, BITS).expect("a layout");
+        assert_eq!((written & RELEASED, kind_field(written, BITS), HeaderLayout::of(written, BITS).expect("a layout")), (RELEASED, KindId(7), layout));
+        let widest = u32::BITS - 1 - flag::BITS - LayoutKinds::CODE_BITS * u32::try_from(LEADING_CODES + TRAILING_CODES).expect("a count");
+        assert!(layout.onto(0, widest).is_ok(), "codes reaching just below the released bit");
+        assert!(layout.onto(0, widest + 1).is_err(), "codes that would reach the released bit");
+    }
 
     #[test]
     fn a_cell_words_address_and_edges_read_back_as_it_was_made() {

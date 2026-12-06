@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { isErrorNode } from '@sittir/common/utils';
-import { arenaRefOf, leafSitesOf } from '../../common/src/built-ref.ts';
+import { arenaRefOf, siteOf } from '../../common/src/built-ref.ts';
 import { unitSidesOf } from '../../common/src/node-data.ts';
 import { writeUnitSides } from '../../common/src/utils.ts';
 import rust from '../src/index.ts';
@@ -77,9 +77,9 @@ describe("a built record's sides are written into its record in the arena, with 
 	it("writes a record's own side, a leaf's site and a copy's sites", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const comment = rs.build.lineComment(' c');
-		const leaf = rs.build.identifier('a');
-		const assignment = rs.build.assignmentExpression({ left: leaf, right: rs.build.identifier('b') });
+		const assignment = rs.build.assignmentExpression({ left: rs.build.identifier('a'), right: rs.build.identifier('b') });
 		const statement = rs.build.expressionStatement(assignment);
+		const leaf = assignment.left();
 		const before = calls;
 		statement.$trivia.leading(rs.build.layout.newline, comment);
 		leaf.$trivia.leading('/* l */');
@@ -91,18 +91,18 @@ describe("a built record's sides are written into its record in the arena, with 
 
 	it("copies its source's leaf sites but not one at the word it replaces, holds each copied row once more, and writes a row the two share anew for the one written", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
-		const [left, right] = [rs.build.identifier('a'), rs.build.identifier('b')];
-		const assignment = rs.build.assignmentExpression({ left, right });
+		const assignment = rs.build.assignmentExpression({ left: rs.build.identifier('a'), right: rs.build.identifier('b') });
+		const [left, right] = [assignment.left(), assignment.right()];
 		left.$trivia.leading('/* l */');
 		right.$trivia.leading('/* r */');
 		const copy = assignment.$with.right(rs.build.identifier('c'));
 		const { arena } = arenaRefOf(copy)!;
-		const [, word, item] = leafSitesOf(left)!;
-		const [, rightWord] = leafSitesOf(right)!;
+		const [, word, item] = siteOf(left.$site);
+		const [, rightWord] = siteOf(right.$site);
 		const [from, to] = [arenaRefOf(assignment)!.at!, arenaRefOf(copy)!.at!];
 		expect(shape(arena.leafSide(to, word!, item!, 'leading')!)).toEqual(['/* l */']);
 		expect(arena.leafSide(to, rightWord!, 0, 'leading')).toBeUndefined();
-		arena.writeLeafSide([to, word!, item!], 'leading', [{ $type: rs.kinds.BlockComment, $record: arenaRefOf(rs.build.blockComment(rs.build.blockCommentRegular(' n ')))!.at! }]);
+		arena.writeLeafSide(to, word!, item!, 'leading', [{ $type: rs.kinds.BlockComment, $record: arenaRefOf(rs.build.blockComment(rs.build.blockCommentRegular(' n ')))!.at! }]);
 		expect(shape(arena.leafSide(from, word!, item!, 'leading')!)).toEqual(['/* l */']);
 		expect(shape(arena.leafSide(to, word!, item!, 'leading')!)).toEqual(['/* n */']);
 		assignment[Symbol.dispose]();
@@ -138,11 +138,11 @@ describe("a built record's unit and leaf sites are read from its record in the a
 
 	it("reads a built leaf's written side from the site its holder keeps", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
-		const leaf = rs.build.identifier('a');
-		rs.build.expressionStatement(leaf);
-		const [holder, word, item] = leafSitesOf(leaf)!;
+		const assignment = rs.build.assignmentExpression({ left: rs.build.identifier('a'), right: rs.build.identifier('b') });
+		const leaf = assignment.left();
+		const [holder, word, item] = siteOf(leaf.$site);
 		leaf.$trivia.leading('/* c */');
-		const arena = arenaRefOf(leaf)!.arena;
+		const arena = arenaRefOf(assignment)!.arena;
 		const read = crossings(() => [arena.leafSide(holder!, word!, item!, 'leading'), arena.leafSide(holder!, word!, item!, 'trailing')]);
 		expect([shape(read.value[0]!), read.value[1]]).toEqual([['/* c */'], undefined]);
 		expect(read.calls).toBe(0);
@@ -158,9 +158,9 @@ describe("a built record's unit and leaf sites are read from its record in the a
 
 	it("reads a copy's leaf site at a word the copy left alone", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
-		const leaf = rs.build.identifier('a');
-		const assignment = rs.build.assignmentExpression({ left: leaf, right: rs.build.identifier('b') });
-		const [, word, item] = leafSitesOf(leaf)!;
+		const assignment = rs.build.assignmentExpression({ left: rs.build.identifier('a'), right: rs.build.identifier('b') });
+		const leaf = assignment.left();
+		const [, word, item] = siteOf(leaf.$site);
 		leaf.$trivia.leading('/* c */');
 		const copy = assignment.$with.right(rs.build.identifier('c'));
 		const { arena, at } = arenaRefOf(copy)!;

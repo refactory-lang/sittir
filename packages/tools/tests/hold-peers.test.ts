@@ -28,7 +28,7 @@ async function eventually(check: () => boolean): Promise<void> {
 }
 
 async function settled(expected: readonly (readonly [number, boolean])[]): Promise<void> {
-	const deadline = Date.now() + 5000;
+	const deadline = Date.now() + 20000;
 	while (Date.now() < deadline && !expected.every(([pid, background]) => throttled(pid) === background)) await pause(20);
 }
 

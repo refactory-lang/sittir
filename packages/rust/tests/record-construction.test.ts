@@ -111,8 +111,8 @@ describe('record construction', () => {
 		const before = engine.diagnostics.arenaMemory!()!.live;
 		const chunkOf = (leaf: object): Uint8Array => (leaf as unknown as { readonly $entry: { readonly data: Uint8Array } }).$entry.data;
 		const statement = (name: string) => {
-			const leaf = b.identifier(name);
-			return { root: b.expressionStatement(leaf), chunk: chunkOf(leaf) };
+			const root = b.functionItem({ name: b.identifier(name), parameters: b.parameters(), body: b.block() });
+			return { root, chunk: chunkOf(root.name()) };
 		};
 		const first = statement('only');
 		const sealed = [first];
@@ -120,7 +120,7 @@ describe('record construction', () => {
 		const open = sealed.pop()!;
 		for (const { root } of sealed) engine.release(root);
 		const again = statement('only');
-		expect(String(again.root)).toBe('only;');
+		expect(String(again.root)).toBe('fn only() {}');
 		expect(again.chunk === first.chunk).toBe(false);
 		engine.release(again.root);
 		engine.release(open.root);
@@ -361,16 +361,19 @@ describe('record construction', () => {
 		});
 	});
 
-	it('refuses a child of an engine that stores its nodes differently', () => {
-		expect(() => records.build.expressionStatement(objects.build.identifier('x') as never)).toThrow(/storing nodes as object .* stores them as arena/);
-		expect(() => objects.build.expressionStatement(records.build.identifier('x') as never)).toThrow(/storing nodes as arena .* stores them as object/);
+	it('refuses a child of an engine that stores its nodes differently, and takes its leaf literal as it takes the text', () => {
+		expect(() => records.build.awaitExpression(objects.build.awaitExpression(objects.build.identifier('x')) as never)).toThrow(/storing nodes as object .* stores them as arena/);
+		expect(() => objects.build.awaitExpression(records.build.awaitExpression(records.build.identifier('x')) as never)).toThrow(/storing nodes as arena .* stores them as object/);
+		expect(String(records.build.expressionStatement(objects.build.identifier('x') as never))).toBe('x;');
+		expect(String(objects.build.expressionStatement(records.build.identifier('x') as never))).toBe('x;');
 	});
 
-	it('refuses a child another engine built', async () => {
+	it('refuses a child another engine built, and takes a leaf literal another engine built as it takes its text', async () => {
 		const other = await rust.createEngine({ nodeStorage: 'arena' });
 		try {
-			const foreign = other.build.identifier('x');
-			expect(() => records.build.expressionStatement(foreign as never)).toThrow(/its own engine built/);
+			const foreign = other.build.expressionStatement(other.build.identifier('x'));
+			expect(() => records.build.block({ statements: [foreign] } as never)).toThrow(/its own engine built/);
+			expect(String(records.build.expressionStatement(other.build.identifier('x') as never))).toBe('x;');
 		} finally {
 			other.dispose();
 		}

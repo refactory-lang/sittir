@@ -14,8 +14,10 @@ import {
 import {
 	coordinateOf,
 	hydrateTriviaEntry,
+	isLeafLiteral,
 	listSeparatorOf,
 	readStored,
+	storedSlotRead,
 	slotValuesOf as readSlotValues,
 	storedSlotValues as readStoredSlotValues,
 	spelledMember,
@@ -1602,12 +1604,16 @@ function buildWithFactory(
 	const tracked = { ...opts, _built: children };
 	let built: unknown;
 	try {
-		if (shape === 'text') built = (irStrictFor(kind, undefined, opts) ?? factory)(readNodeText(referenceData, opts));
-		else {
+		if (shape === 'text') {
+			built = (irStrictFor(kind, undefined, opts) ?? factory)(readNodeText(referenceData, opts));
+			if (isLeafLiteral(built)) leafSources.set(built, referenceData);
+			else writeSides(referenceData, built, tracked);
+		} else {
 			const config = nodeToConfig(referenceData, tracked);
 			built = (irStrictFor(kind, config, opts) ?? factory)(...factoryArgs(kind, shape, config, referenceData, opts));
+			writePlacedLeafSides(referenceData, built, tracked);
+			writeSides(referenceData, built, tracked);
 		}
-		writeSides(referenceData, built, tracked);
 	} catch (error) {
 		for (const node of [built, ...children]) disposeBuilt(node);
 		throw error;
@@ -1619,6 +1625,41 @@ function buildWithFactory(
 
 export function disposeBuilt(node: unknown): void {
 	(node as Partial<Disposable> | null | undefined)?.[Symbol.dispose]?.();
+}
+
+function isTextKind(value: unknown, opts: NodeToConfigOpts): boolean {
+	const type = typeof value === 'object' && value !== null ? (value as { readonly $type?: unknown }).$type : undefined;
+	const name = typeof type === 'number' ? opts.kindNameFromId?.(type) : undefined;
+	return name !== undefined && opts.factoryShapes?.[name] === 'text';
+}
+
+const leafSources = new WeakMap<object, ReadNodeLike>();
+
+function writePlacedLeafSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts): void {
+	if (built === null || typeof built !== 'object') return;
+	const kind = (built as { readonly $type?: unknown }).$type;
+	if (typeof kind !== 'number' || kind !== source.$type) return;
+	const parentKind = opts.kindNameFromId?.(kind);
+	const reads = new Map(storedSlotValues(source as object, opts.accessorOf));
+	for (const [storage, held] of storedSlotValues(built, opts.accessorOf)) {
+		const value = reads.get(storage);
+		const sources = [value].flat();
+		const items = Array.isArray(held) ? held : [held];
+		let placed: readonly unknown[] | undefined;
+		for (let index = 0; index < items.length && index < sources.length; index++) {
+			const read = hydrateForConfig(sources[index] as ReadNodeLike, opts);
+			if (typeof read !== 'object' || read === null) continue;
+			if (!isTextKind(items[index], opts)) {
+				if (parentKind !== undefined && seatProjects(parentKind, storage.slice(1), value, read, opts)) writePlacedLeafSides(read, items[index], opts);
+				continue;
+			}
+			const from = isLeafLiteral(read) ? leafSources.get(read) : read;
+			const trivia = from === undefined ? undefined : groupSides(from, opts);
+			if (trivia === undefined) continue;
+			placed ??= [storedSlotRead(built, opts.accessorOf(kind).accessors[storage] ?? storage.slice(1), storage, Array.isArray(held))].flat();
+			writeTrivia(placed[index] as object, trivia);
+		}
+	}
 }
 
 export function tableSides(source: ReadNodeLike, accessorOf: SlotAccessorOf, build: (read: unknown) => unknown): NodeTrivia | undefined {

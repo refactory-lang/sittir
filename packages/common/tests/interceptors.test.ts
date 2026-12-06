@@ -203,7 +203,7 @@ describe('engine middleware', () => {
 		};
 		const engine = await createEngine(language, { nodeStorage: 'object', intercept: [{ render: (_call, next) => next() }] });
 		try {
-			const node = engine.build.identifier('before');
+			const node = engine.build.functionItem({ name: engine.build.identifier('before'), parameters: engine.build.parameters(), body: engine.build.block() }).name();
 			const rendered = engine.render(node);
 			expect(Reflect.set(node, '$text', 'after')).toBe(true);
 			expect(rendered.toString()).toBe('before');
