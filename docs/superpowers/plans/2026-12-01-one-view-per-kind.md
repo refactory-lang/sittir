@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-01-one-view-per-kind-design.md` (approved by the maintainer 2026-12-01). Task 5's spec is `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-design.md` § The one-word parsed cell. Task 6 amends `docs/superpowers/specs/2026-11-06-arena-trees-from-records-design.md`, whose "The link record stays 8 words" the maintainer reopened on 2026-12-01.
 
-**Status:** Task 1 merged as #1342 (`512541614`), 2026-12-02. Tasks 2–4 merged as #1349 (`6712bf652`), 2026-12-06. Tasks 5 and 6 land together as #1351 on `perf/one-word-cell`: Task 5 is built and gated; Task 6 is built as the five-word link that keeps its span, which the user ruled 2026-12-06, and waits on its paired run and Codex review. Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), on one branch cut from master. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. Task 5 is the record dedup's first piece (the maintainer, 2026-12-01: fewer words per node first, then one source per fact). The rest of the dedup follows this plan, under its own spec written from what Task 5 measures.
+**Status:** Task 1 merged as #1342 (`512541614`), 2026-12-02. Tasks 2–4 merged as #1349 (`6712bf652`), 2026-12-06. Tasks 5 and 6 land together as #1351 on `perf/one-word-cell`: Task 5 is built and gated. Task 6 is built as the five-word link that keeps its span, which the user ruled 2026-12-06, and is gated, measured and reviewed. Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), on one branch cut from master. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. Task 5 is the record dedup's first piece (the maintainer, 2026-12-01: fewer words per node first, then one source per fact). The rest of the dedup follows this plan, under its own spec written from what Task 5 measures.
 
 ## Global Constraints
 
@@ -334,7 +334,7 @@ A slot that can hold captured text is two words. Every other slot, and every lis
 
 ### Task 6: A link record holds only what its node can't give back
 
-**Status:** built in #1351 (`85e47d629`) as the five-word link the maintainer ruled, 2026-12-06, its gates passing there with every validation row unchanged. Step 6's paired run and Step 7's Codex review remain.
+**Status:** built in #1351 (`85e47d629`) as the five-word link the maintainer ruled, 2026-12-06. Codex's findings are fixed there (`85ae7259a`), with the site split by shift and mask, which brings linked acquire to master's or under. Its gates pass with every validation row unchanged, and paired runs 47653166604 and 47674655844 measured it. The user ruled, 2026-12-06, that the Rust long-list render (about +1%, the same reads per item as master, cause not found) and Rust parsed query (above master in two of four runs) are part of the one-word-cell trade, and continue as work from master.
 
 The maintainer, 2026-12-01, on a brief from Codex, reopens the arena spec's "The link record stays 8 words". The ownership and identity rulings around the link stay. The maintainer placed the task here, made sittir-prototype its executor, and named the `$set` spec (`docs/superpowers/specs/2026-11-26-set-in-place-design.md`, Proposed) as the text-reference work to reconcile with.
 
@@ -416,7 +416,7 @@ Step 6's theory is then five words: 20 bytes, not 32, or 24, not 36, with its ce
 - [x] **Step 3: Run them.** Run `cargo test -p sittir-core --no-default-features --features arena arena::`, then `cargo test -p sittir-parity-tests --no-default-features --features arena --test arena_tree_lifetime`, then `pnpm vitest run packages/rust/tests/record-cell.test.ts`. Expected: FAIL on the width and the decoders.
 - [x] **Step 4: Implement** the ruled link in the writers, both decoders and release.
 - [x] **Step 5: Run and commit.** Run Step 3's commands and the storage-parity and render-validation suites. Expected: PASS. Commit: `feat(core): a link record holds only what its node can't give back`.
-- [ ] **Step 6: Gates and measurements.** Run the Global Constraints' gates, then measure against master, each as numbers, keeping theoretical savings apart from measured ones. The theory: a three-word link takes 12 bytes, not 32, or 16, not 36, with its cell, before allocation overhead.
+- [x] **Step 6: Gates and measurements.** Run the Global Constraints' gates, then measure against master, each as numbers, keeping theoretical savings apart from measured ones. The theory: a three-word link takes 12 bytes, not 32, or 16, not 36, with its cell, before allocation overhead.
   - link words, and allocation overhead per link;
   - total arena memory on the paired run's edit workloads;
   - construction, render and release time;
@@ -424,4 +424,4 @@ Step 6's theory is then five words: 20 bytes, not 32, or 24, not 36, with its ce
   - wide rebuilt lists.
 
   An arena row slower than master's on any CI CPU stops for brainstorm.
-- [ ] **Step 7: Commit, Codex, PR.** The PR body lists the limitations that remain.
+- [x] **Step 7: Commit, Codex, PR.** The PR body lists the limitations that remain.
