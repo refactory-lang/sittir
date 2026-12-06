@@ -217,6 +217,38 @@ Merging master brings alias identity, which drops the word displays: rust's, typ
   - typescript and python at +0 −0.
 - [ ] **Step 5: Commit** by pathspec, as its own commit.
 
+#### Part B: go's and java's claims name `identifier` where they named a display
+
+The user ruled the three rows on 2026-12-05. engine-api read the merge's `node-types.json` against 7023fd1a8:
+- every site these lines name still holds the word, in the same field, now as `identifier`;
+- no `field_identifier`, `type_identifier`, `package_identifier` or `label_name` exists on the merge, so as written these lines name a missing kind (`label_name` is fatal).
+
+Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
+
+| row | lines | today | after |
+|---|---|---|---|
+| 1. the kind becomes `identifier` | go 19–20 (`method_declaration name:`), 37–38 (`type_spec name:`), 44–45 (`type_alias name:`), 48–49 (`field_declaration name:`) | `((method_declaration name: (field_identifier) @_n) @declaration.member.method.public (#match? @_n "^[A-Z]"))` | `… name: (identifier) @_n …`, and likewise for the others |
+| | go 53 | `(import_spec name: (package_identifier)) @clause.import.alias` | `(import_spec name: (identifier)) @clause.import.alias` |
+| | go 72, 74 | `(break_statement (label_name) @label)` | `(break_statement (identifier) @label)`, and `continue_statement` likewise |
+| | go 100 | `(composite_literal type: (type_identifier)) @expression.collection.struct` | `(composite_literal type: (identifier)) @expression.collection.struct` |
+| 2. deleted | go 176–178, java 210 | `(field_identifier) @identifier`, `(type_identifier) @identifier`, `(package_identifier) @identifier` | gone: `(identifier) @identifier` (go 175, java 209) reads them. Java's `portable-claim-unplaced` row goes with 210 |
+| 3. deleted, with no replacement | go 180 | `(label_name) @identifier.label` | gone |
+
+- **Row 1.** Each line claims the holder, or names a member of it, and names the word only as a condition in its pattern. So the derive mints no split and the parser doesn't change. Go's lines 15 and 30–34 already have this shape.
+- **Row 3: go's portable surface no longer reads `identifier.label`.**
+  - A go label is an `identifier` in its holder's `label` member: `labeled_statement`, `break_statement` and `continue_statement`. go/ast agrees: `LabeledStmt.Label` and `BranchStmt.Label` are `*ast.Ident`. Typescript's label claim went the same way under alias identity.
+  - A claim placed on the word at those holders, `(labeled_statement label: (identifier) @identifier.label)`, is refused (`placed-claim-on-word`), because it would split the word there and mint a display again. A bare `(identifier) @identifier.label` would claim every identifier.
+  - `identifier.label` stays a path: rust's `(label) @identifier.label` claims a kind of its own (`'a`).
+  - Not checked: whether go composes a feature for `identifier.label` alone. If it does, the feature guard reports it, and the feature leaves go's list in this commit.
+- **Go's 11 predeclared type names are not among these.** 114d0e569 dropped their claims on this branch (the user, 2026-12-03: go/ast reads them as identifiers, since they can be shadowed).
+
+- [ ] **Step 1:** Edit go's and java's `bindings.scm` as the table says.
+- [ ] **Step 2:** Run the inventory, `gen` for go and java, then the inventory again, then `regen:all`. Expected:
+  - go and java generate, and neither's parser changes;
+  - java's `portable-claim-unplaced` row for line 210 goes, and go's reads lose `identifier.label`;
+  - typescript, rust and python are byte-identical, and every generated change in go and java is one these rows explain. Any other change is a stop for design.
+- [ ] **Step 3:** Three-way verification (Global Constraints), with `pnpm exec vitest run packages/go/tests packages/java/tests` green. Commit by pathspec, as its own commit.
+
 ### Task 2: Kind renames reach the parser
 
 **Files:**
