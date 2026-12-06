@@ -6,10 +6,6 @@ export const STORED = { record: 1, leaf: 2, unit: 4, text: 8, blank: 16 } as con
 
 export const FORM = { node: 1, unit: 2, text: 4, blank: 16 } as const;
 
-const NAMED_FORMS = FORM.node | FORM.unit | FORM.text;
-
-const FORM_WORDS = { node: 3, unit: 1, text: 2 } as const;
-
 export function formsOf(stored: number): number {
 	let forms = 0;
 	if ((stored & (STORED.record | STORED.leaf)) !== 0) forms |= FORM.node;
@@ -19,18 +15,8 @@ export function formsOf(stored: number): number {
 	return forms;
 }
 
-export function isTagged(forms: number): boolean {
-	const named = forms & NAMED_FORMS;
-	return (named & (named - 1)) !== 0;
-}
-
 export function parsedWidth(forms: number): number {
-	const widest = Math.max(
-		(forms & FORM.node) !== 0 ? FORM_WORDS.node : 0,
-		(forms & FORM.unit) !== 0 ? FORM_WORDS.unit : 0,
-		(forms & FORM.text) !== 0 ? FORM_WORDS.text : 0
-	);
-	return isTagged(forms) ? widest + 1 : widest;
+	return (forms & FORM.text) !== 0 ? 2 : 1;
 }
 
 export type RecordForm =

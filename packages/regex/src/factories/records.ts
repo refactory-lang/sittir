@@ -794,7 +794,7 @@ function buildClassRange$patch(source: object, config: T.ClassRange.Config): T.C
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassRange as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'start', _start));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'end', _end));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'end', _end));
 		const node = arena.view(record);
 		return node as unknown as T.ClassRange.Bound;
 	});
@@ -1020,7 +1020,7 @@ function buildNamedCapturingGroup$patch(
 		const record = arena.copy(source, TSKindId.NamedCapturingGroup as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'operator', _operator));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'groupName', _group_name));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.NamedCapturingGroup.Bound;
 	});
@@ -1790,7 +1790,7 @@ function buildUnicodePropertyValueExpression$patch(
 			2,
 			carriedSlot(source, 'unicodePropertyValueExpressionGroup', _unicode_property_value_expression_group)
 		);
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'unicodePropertyValue', _unicode_property_value));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'unicodePropertyValue', _unicode_property_value));
 		const node = arena.view(record);
 		return node as unknown as T.UnicodePropertyValueExpression.Bound;
 	});
@@ -2153,7 +2153,7 @@ function buildTermGroup$patch(source: object, config: T.TermGroup.Config): T.Ter
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TermGroup as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'quantifier', _quantifier));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'quantifier', _quantifier));
 		const node = arena.view(record);
 		return node as unknown as T.TermGroup.Bound;
 	});
@@ -2301,7 +2301,7 @@ function buildCountQuantifierArm$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CountQuantifierArm as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'decimalDigits', _decimal_digits));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'countQuantifierGroup', _count_quantifier_group));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'countQuantifierGroup', _count_quantifier_group));
 		const node = arena.view(record);
 		return node as unknown as T.CountQuantifierArm.Bound;
 	});
@@ -2427,7 +2427,7 @@ function buildCharacterClassEscapeArm$patch(
 			arena,
 			record,
 			3,
-			5,
+			3,
 			carriedSlot(source, 'unicodePropertyValueExpression', _unicode_property_value_expression)
 		);
 		const node = arena.view(record);
@@ -2670,7 +2670,7 @@ function buildInlineFlagsGroupEnable$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InlineFlagsGroupEnable as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'enabled', _enabled));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.InlineFlagsGroupEnable.Bound;
 	});
@@ -2794,8 +2794,8 @@ function buildInlineFlagsGroupToggle$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InlineFlagsGroupToggle as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'enabled', _enabled));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'disabled', _disabled));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'disabled', _disabled));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.InlineFlagsGroupToggle.Bound;
 	});
@@ -2932,7 +2932,7 @@ function buildInlineFlagsGroupDisable$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InlineFlagsGroupDisable as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'disabled', _disabled));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.InlineFlagsGroupDisable.Bound;
 	});
@@ -3269,76 +3269,76 @@ export const builtViews: BuiltViews = Object.freeze({
 	}),
 	places: Object.freeze({
 		37: [[2, 2, 2, 4, 0, '_content']],
-		51: [[2, 2, 3, 1, 0, '_content']],
-		52: [[2, 2, 1, 1, 3, '_terms']],
-		53: [[2, 2, 1, 1, 3, '_term_group']],
-		55: [[2, 2, 3, 1, 0, '_content']],
+		51: [[2, 2, 1, 1, 0, '_content']],
+		52: [[2, 2, 1, 1, 1, '_terms']],
+		53: [[2, 2, 1, 1, 1, '_term_group']],
+		55: [[2, 2, 1, 1, 0, '_content']],
 		56: [
 			[2, 2, 1, 2, 0, '_operator'],
-			[3, 3, 3, 1, 0, '_pattern']
+			[3, 3, 1, 1, 0, '_pattern']
 		],
 		57: [
 			[2, 2, 1, 2, 0, '_operator'],
-			[3, 3, 3, 1, 0, '_pattern']
+			[3, 3, 1, 1, 0, '_pattern']
 		],
 		58: [
 			[2, 0],
 			[2, 1],
-			[3, 3, 1, 1, 3, '_class_atoms'],
+			[3, 3, 1, 1, 1, '_class_atoms'],
 			[2, 2]
 		],
-		59: [[2, 2, 3, 1, 0, '_posix_class_name']],
+		59: [[2, 2, 1, 1, 0, '_posix_class_name']],
 		61: [
-			[2, 2, 4, 3, 0, '_start'],
-			[6, 3, 4, 3, 0, '_end']
+			[2, 2, 1, 3, 0, '_start'],
+			[3, 3, 1, 3, 0, '_end']
 		],
-		62: [[2, 2, 3, 1, 0, '_pattern']],
+		62: [[2, 2, 1, 1, 0, '_pattern']],
 		63: [
 			[2, 2, 1, 2, 0, '_operator'],
-			[3, 3, 3, 1, 0, '_group_name'],
-			[6, 4, 3, 1, 0, '_pattern']
+			[3, 3, 1, 1, 0, '_group_name'],
+			[4, 4, 1, 1, 0, '_pattern']
 		],
-		64: [[2, 2, 3, 1, 0, '_pattern']],
+		64: [[2, 2, 1, 1, 0, '_pattern']],
 		67: [[2, 0]],
 		68: [[2, 0]],
 		69: [[2, 0]],
 		70: [
-			[3, 3, 3, 1, 0, '_content'],
+			[3, 3, 1, 1, 0, '_content'],
 			[2, 0]
 		],
-		71: [[2, 2, 3, 1, 0, '_group_name']],
-		72: [[2, 2, 3, 1, 0, '_group_name']],
-		73: [[2, 2, 3, 1, 0, '_content']],
+		71: [[2, 2, 1, 1, 0, '_group_name']],
+		72: [[2, 2, 1, 1, 0, '_group_name']],
+		73: [[2, 2, 1, 1, 0, '_content']],
 		75: [
-			[2, 2, 3, 1, 0, '_unicode_property_value_expression_group'],
-			[5, 3, 3, 1, 0, '_unicode_property_value']
+			[2, 2, 1, 1, 0, '_unicode_property_value_expression_group'],
+			[3, 3, 1, 1, 0, '_unicode_property_value']
 		],
 		78: [
-			[2, 2, 4, 3, 0, '_content'],
-			[6, 3, 3, 1, 0, '_quantifier']
+			[2, 2, 1, 3, 0, '_content'],
+			[3, 3, 1, 1, 0, '_quantifier']
 		],
-		79: [[2, 2, 3, 1, 0, '_decimal_digits']],
+		79: [[2, 2, 1, 1, 0, '_decimal_digits']],
 		80: [
-			[2, 2, 3, 1, 0, '_decimal_digits'],
-			[5, 3, 3, 1, 0, '_count_quantifier_group']
+			[2, 2, 1, 1, 0, '_decimal_digits'],
+			[3, 3, 1, 1, 0, '_count_quantifier_group']
 		],
 		81: [
-			[2, 2, 3, 1, 0, '_character_class_escape_text2'],
-			[5, 3, 3, 1, 0, '_unicode_property_value_expression']
+			[2, 2, 1, 1, 0, '_character_class_escape_text2'],
+			[3, 3, 1, 1, 0, '_unicode_property_value_expression']
 		],
-		82: [[2, 2, 3, 1, 0, '_unicode_property_name']],
+		82: [[2, 2, 1, 1, 0, '_unicode_property_name']],
 		84: [
-			[2, 2, 3, 1, 0, '_enabled'],
-			[5, 3, 3, 1, 0, '_pattern']
+			[2, 2, 1, 1, 0, '_enabled'],
+			[3, 3, 1, 1, 0, '_pattern']
 		],
 		85: [
-			[2, 2, 3, 1, 0, '_enabled'],
-			[5, 3, 3, 1, 0, '_disabled'],
-			[8, 4, 3, 1, 0, '_pattern']
+			[2, 2, 1, 1, 0, '_enabled'],
+			[3, 3, 1, 1, 0, '_disabled'],
+			[4, 4, 1, 1, 0, '_pattern']
 		],
 		86: [
-			[2, 2, 3, 1, 0, '_disabled'],
-			[5, 3, 3, 1, 0, '_pattern']
+			[2, 2, 1, 1, 0, '_disabled'],
+			[3, 3, 1, 1, 0, '_pattern']
 		]
 	} as const),
 	leaves: Object.freeze({
