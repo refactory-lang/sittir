@@ -177,6 +177,46 @@ The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design
   - Three-way verification (Global Constraints). No pass count falls, and a moved rust row is named with its cause. Rust's `portable-emit-unfit-slot` count doesn't change, since its function and method paths stop first at "builds parameters through more than one form". A message that changes on one of those rows is recorded, not a stop.
 - [ ] **Step 5: Commit** the change with its witnesses, bindings and generated outputs, by pathspec, as its own commit, and send brainstorm the API row.
 
+### Task 1d: What the word displays carried, after the merge with alias identity
+
+Merging master brings alias identity, which drops the word displays: rust's, typescript's, go's and java's aliases of the word (`type_identifier`, `field_identifier`, go's `package_identifier` and `label_name`, and the like) read as `identifier` (the alias-identity spec, "The word displays are dropped"). Three things on this branch leaned on a display. The user ruled each on 2026-12-05 from design's proposal. engine-api commits the merge with its transients named, rust's ungenerated corpus structures 599 → 629 among them, and Part A's commit lowers them. Each part is its own commit after the merge, in the order A, B, C.
+
+#### Part A: rust's `S {}` and `S()` are told apart by the list given
+
+- **Why the pick fails.** Under H17 both forms read `pattern.expression.call.construct{type?, arguments?, fields?}` (row H17 of the vocabulary-names plan, `docs/superpowers/plans/2026-12-03-vocabulary-compiler-names.md`).
+  - `fields` and `arguments` are both optional, so the build's slot-set split (`overlays/portable/build.ts`) puts the two arms in one component.
+  - On the merge, `type` admits `identifier` in both arms, so `type`'s kind can't separate them either. At 7023fd1a8, `type_identifier` against `identifier` was the only thing that did.
+  - So `decide` raises `portable-pick-undecided`, and the path is left to the interpreter.
+- **The ruling** (the user, 2026-12-05: "(A)", over a default form with a named variant and over splitting the path along syn's two shapes) is the generated-builders spec's "A struct pattern's two forms are one path, and the list given picks the form".
+  - It is the presence pick, with `[]` counting as given. It needs no name and no parser change.
+  - syn agrees: `PatStruct.fields` and `PatTupleStruct.elems` are always present and may be empty.
+- **Tooling, a narrow exception**, like the go/java plan's Q6 and C10's judge fix: one red-first commit after the merge. It replaces H17's build fix for this pair, and the H17 row says so.
+- **Success-path cost:** one `!== undefined` test per build of the path, among the tests the pick already runs. A path the split doesn't reach is unchanged.
+
+- [ ] **Step 1: Probes and census, before any code.** Record in the ledger:
+  - Rust's reads of `S {}`, `S()`, `S { a }` and `S(a)`, in object and arena storage. Expected, from the spec and not probed: `fields: []`, `arguments: []`, `fields: [a]` and `arguments: [a]`, each with `type: S`. If an empty form reads its list absent, stop for design.
+  - What the generated build and the interpreter make today of `{type: S, fields: []}`, `{type: S, arguments: []}`, `{type: S}` and `{type: S, fields: [], arguments: []}`. Design didn't probe the interpreter.
+  - Census: every pick in the nine grammars the new split would decide. Expected: rust's construct pattern pair only (not checked). Each other pick it decides is listed with its generated diff, and one in a stable grammar goes to design before the commit.
+- [ ] **Step 2: Red cases.**
+  - A unit test on a synthetic grammar: one path over two kinds, `seq($.name, '{', optional(<list a>), '}')` and `seq($.name, '(', optional(<list b>), ')')`, where `name` is the same kind in both and each list is non-empty, separated and fielded `a` or `b`. The generated build makes the first kind from `{name, a: []}` and `{name, a: [x]}`, and the second from `{name, b: []}`. It refuses `{name}` and `{name, a: [], b: []}`, naming `a` and `b`. Today `decide` raises `portable-pick-undecided` on it.
+  - Rust, through the generated build and the interpreter, in object and arena storage, each rendered and parsed back with the same kinds:
+    - `{type: S, fields: []}` builds `S {}` (`struct_pattern`), and `{type: S, arguments: []}` builds `S()` (`tuple_struct_pattern`);
+    - `{type: S, fields: [a]}` builds `S { a }`, and `{type: S, arguments: [a]}` builds `S(a)`;
+    - `{type: S}` is refused, naming `fields` and `arguments`;
+    - each of Step 1's four reads builds back to its own source.
+  - **Expected:** red. A case Step 1 found green stays as a case.
+- [ ] **Step 3: The split.**
+  - It applies to a pick whose arms no other test tells apart, each holding a list slot none of the others holds. It tests whether each arm's list is given (`!== undefined`), whatever the list reads when absent.
+  - It decides only picks no existing split decides (Step 1's census), so no other generated build changes.
+  - Where Step 1 found the interpreter building `{type: S}` or a structure with both lists, its pick refuses them too, in the same commit.
+  - Any new export gets its glossary entry.
+- [ ] **Step 4: Regen and gates.** Three-way verification (Global Constraints). Expected:
+  - rust's `portable-pick-undecided` on `pattern.expression.call.construct` is gone;
+  - the transients the merge commit names are lowered, rust's ungenerated corpus structures 629 → 599 among them;
+  - no other generated change but those Step 1's census lists;
+  - typescript and python at +0 −0.
+- [ ] **Step 5: Commit** by pathspec, as its own commit.
+
 ### Task 2: Kind renames reach the parser
 
 **Files:**
