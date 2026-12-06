@@ -702,7 +702,7 @@ struct Decimal {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 5, built_words = 3)]
+#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 3, built_words = 3)]
 struct ClosureParam {
     #[wire(key = "$_layout")]
     #[layout]
@@ -710,7 +710,7 @@ struct ClosureParam {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     content: SlotValue<Ident>,
 }
 
@@ -850,7 +850,7 @@ enum Name {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 5, built_words = 3)]
+#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 3, built_words = 3)]
 struct ClosureParamOfChoice {
     #[wire(key = "$_layout")]
     #[layout]
@@ -858,7 +858,7 @@ struct ClosureParamOfChoice {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     content: SlotValue<Name>,
 }
 
@@ -924,7 +924,7 @@ struct TupleP {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 5, built_words = 3)]
+#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 3, built_words = 3)]
 struct ClosureParamP {
     #[wire(key = "$_layout")]
     #[layout]
@@ -932,7 +932,7 @@ struct ClosureParamP {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     content: SlotValue<TupleP>,
 }
 
@@ -1009,7 +1009,7 @@ struct PyTuple {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = py::_AS_PATTERN_TARGET, display, content = content, words = 5, built_words = 3)]
+#[node(kind = py::_AS_PATTERN_TARGET, display, content = content, words = 3, built_words = 3)]
 struct PyTarget {
     #[wire(key = "$_layout")]
     #[layout]
@@ -1017,7 +1017,7 @@ struct PyTarget {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     content: SlotValue<PyTuple>,
 }
 

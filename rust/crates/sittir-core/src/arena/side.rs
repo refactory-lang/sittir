@@ -46,6 +46,20 @@ pub mod field {
     pub const NEXT: u32 = super::mask::NEXT;
     pub const REPLACED: u32 = super::mask::REPLACED;
     pub const REPLACED_WORDS: u32 = 4;
+    /// The fields after a list's settings, up to a parsed node's run, each
+    /// one's mask bit, the words a slot entry takes, and the bits a node's
+    /// packed word gives its grammar kind, its alias and a record entry
+    /// (`RunEntry`): JavaScript reads a parsed cell's row through them.
+    pub const FLANKS: u32 = super::mask::FLANKS;
+    pub const SLOTS: u32 = super::mask::SLOTS;
+    pub const SLOT_ENTRY_WORDS: u32 = super::SLOT_WORDS;
+    pub const PARENT: u32 = super::mask::PARENT;
+    pub const NODE: u32 = super::mask::NODE;
+    pub const DEPTH: u32 = super::mask::DEPTH;
+    pub const RUN: u32 = super::mask::RUN;
+    pub const NODE_KIND_MASK: u32 = super::packed::KIND_MASK;
+    pub const NODE_ALIASED: u32 = super::packed::ALIASED;
+    pub const NODE_RECORD: u32 = super::packed::RECORD;
 }
 
 pub(crate) mod mask {
@@ -1166,6 +1180,28 @@ impl SideFacts {
         Self::fixed_field(arena, at, mask::AT)?.map(read_row).transpose()
     }
 
+    /// The kind and byte span of the row `row` of this side record's
+    /// record names, as a parsed cell names it: row 1 is the record's own
+    /// node, its row (`at`); any other row the row entry starting two words
+    /// before it in its run, its stamped kind.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::Malformed` for a row its record's run does not start,
+    /// and what reading the run refuses.
+    pub(super) fn cell_row(&self, arena: &dyn ArenaRead, row: NodeIndex) -> Result<(KindId, Span), ArenaError> {
+        let outside = || malformed("a cell row its holder's run does not start", row.0);
+        match row.0 {
+            0 => Err(outside()),
+            1 => self.at.map(|at| (at.kind, at.span)).ok_or_else(outside),
+            word => match self.run.ok_or_else(outside)?.in_place(arena)?.at_word(word - 2).ok_or_else(outside)?.next() {
+                Some(Ok(RunEntry::Row { facts, span, .. })) => Ok((facts.stamped_kind(), span)),
+                Some(Err(refused)) => Err(refused),
+                _ => Err(outside()),
+            },
+        }
+    }
+
     /// The words of the field `bit`, one of the fields before a side
     /// record's slots, of the side record at `at`: none when its mask does
     /// not hold it.
@@ -1216,6 +1252,43 @@ impl SideFacts {
             Ok(())
         })?;
         Ok(facts)
+    }
+}
+
+/// The rows the cells of the parsed record at `holder` name
+/// (`SideFacts::cell_row`), its side record's facts read on the first.
+pub(super) struct HolderRows<'a> {
+    arena: &'a dyn ArenaRead,
+    holder: Address,
+    facts: Option<SideFacts>,
+}
+
+impl<'a> HolderRows<'a> {
+    pub(super) fn new(arena: &'a dyn ArenaRead, holder: Address) -> Self {
+        Self { arena, holder, facts: None }
+    }
+
+    /// The rows of a record whose side record's facts are `facts`.
+    pub(super) fn of_facts(arena: &'a dyn ArenaRead, holder: Address, facts: SideFacts) -> Self {
+        Self { arena, holder, facts: Some(facts) }
+    }
+
+    pub(super) fn arena(&self) -> &'a dyn ArenaRead {
+        self.arena
+    }
+
+    /// The kind and byte span of the row `row` names.
+    ///
+    /// # Errors
+    ///
+    /// What reading the holder's side record and `SideFacts::cell_row`
+    /// refuse.
+    pub(super) fn row(&mut self, row: NodeIndex) -> Result<(KindId, Span), ArenaError> {
+        let facts = match self.facts {
+            Some(facts) => facts,
+            None => *self.facts.insert(SideFacts::read(self.arena, super::side_of(self.arena, self.holder)?)?),
+        };
+        facts.cell_row(self.arena, row)
     }
 }
 

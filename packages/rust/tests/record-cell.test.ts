@@ -23,7 +23,11 @@ type Entry = Record<string, unknown> & {
 const fixture = JSON.parse(
 	readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/cell-forms.json', import.meta.url), 'utf8')
 ) as {
-	readonly parsed: { readonly cells: readonly Entry[] };
+	readonly parsed: {
+		readonly holder: number;
+		readonly chunks: readonly { readonly chunk: number; readonly words: readonly number[] }[];
+		readonly cells: readonly Entry[];
+	};
 	readonly built: {
 		readonly chunks: readonly { readonly chunk: number; readonly words?: readonly number[] }[];
 		readonly lists: readonly { readonly word: number; readonly run: number; readonly len: number }[];
@@ -72,21 +76,26 @@ describe('the record cell decoder reads what the native codec writes', () => {
 		expect(format).toBeDefined();
 	});
 
+	const recordsOf = (chunked: readonly { readonly chunk: number; readonly words?: readonly number[] }[]) => {
+		const chunks = new Map(chunked.flatMap(({ chunk, words }) => (words === undefined ? [] : [[chunk, Uint32Array.from(words)] as const])));
+		return { format: format!, words: (address: number) => chunks.get(chunkOf(address, format!))! };
+	};
+	const { holder } = fixture.parsed;
+
 	it.each(fixture.parsed.cells.map((entry) => [JSON.stringify(entry.words), entry.forms, entry] as const))(
 		'decodes %s in a slot of forms %i as the codec wrote it',
 		(_, forms, entry) => {
-			expect(decodeParsedCell(entry.words, 0, forms, format!)).toEqual(expected(entry));
+			expect(decodeParsedCell(recordsOf(fixture.parsed.chunks), holder, entry.words, 0, forms)).toEqual(expected(entry));
 		}
 	);
 
 	it('decodes a cell at its offset in a record', () => {
-		const entry = fixture.parsed.cells.find((cell) => cell.form === 'parsedLeaf')!;
-		expect(decodeParsedCell([7, 7, ...entry.words], 2, entry.forms, format!)).toEqual(expected(entry));
+		const entry = fixture.parsed.cells.find((cell) => cell.form === 'parsedLeaf' && cell.row !== 1)!;
+		expect(decodeParsedCell(recordsOf(fixture.parsed.chunks), holder, [7, 7, ...entry.words], 2, entry.forms)).toEqual(expected(entry));
 	});
 
 	it('decodes every list cell, and packs and splits every address', () => {
-		const chunks = new Map(fixture.built.chunks.flatMap(({ chunk, words }) => (words === undefined ? [] : [[chunk, Uint32Array.from(words)] as const])));
-		const records = { format: format!, words: (address: number) => chunks.get(chunkOf(address, format!))! };
+		const records = recordsOf(fixture.built.chunks);
 		for (const list of fixture.built.lists) expect(decodeListCell(records, list.word)).toEqual({ run: list.run, len: list.len });
 		for (const { chunk, word, address } of fixture.addresses) {
 			expect(addressOf(chunk, word, format!)).toBe(address);
@@ -103,11 +112,20 @@ describe('the record cell decoder reads what the native codec writes', () => {
 		}
 	});
 
-	it('refuses a tag no writer writes, and a cell cut short', () => {
-		const tagged = format!.forms.node | format!.forms.text;
-		expect(() => decodeParsedCell([0xffffffff, 0, 0, 0], 0, tagged, format!)).toThrow(/cell tag 4294967295, which no record writer writes/);
-		expect(() => decodeParsedCell([format!.tag.unit, 0, 0, 0], 0, tagged, format!)).toThrow(/which its slot of forms 5 does not hold/);
-		const leaf = fixture.parsed.cells.find((cell) => cell.form === 'parsedLeaf' && cell.forms === tagged)!;
-		expect(() => decodeParsedCell(leaf.words.slice(0, -1), 0, tagged, format!)).toThrow(/ends at word 3/);
+	it('refuses a form its slot does not hold, a row its holder has not, and a cell cut short', () => {
+		const records = recordsOf(fixture.parsed.chunks);
+		const { node, unit, text } = format!.forms;
+		const decode = (words: readonly number[], forms: number) => () => decodeParsedCell(records, holder, words, 0, forms);
+		expect(decode([(9 << 2) | 2], node)).toThrow(/which its slot of forms 1 does not hold/);
+		expect(decode([(4 << 2) | 1, 0], text)).toThrow(/which its slot of forms 4 does not hold/);
+		expect(decode([(4 << 2) | 1], unit)).toThrow(/which its slot of forms 2 does not hold/);
+		expect(decode([(99 << 2) | 1], node)).toThrow(/row 99, which no row of its holder's run starts/);
+		expect(decode([(2 << 2) | 1], node)).toThrow(/row 2, which no row of its holder's run starts/);
+		expect(decode([1], node)).toThrow(/row 0/);
+		expect(decode([0, 5], text)).toThrow(/word 1 holds 5 after a one-word cell/);
+		expect(decode([(4 << 2) | 1, 9], node | text)).toThrow(/word 1 holds 9 after a one-word cell/);
+		expect(decode([(3 << 2) | 3, 0xfffffffe], text)).toThrow(/a captured string past the end of a source/);
+		expect(decode([(4 << 2) | 1], node | text)).toThrow(/ends at word 1/);
+		expect(decode([0], node | unit | format!.forms.blank)).toThrow(/absent in a slot that admits a blank arm/);
 	});
 });

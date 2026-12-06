@@ -333,7 +333,8 @@ fn rebuilt_record(chunks: &mut ArenaChunks, store: &RustStore, at: Address, list
             }
             continue;
         }
-        let parsed = Cell::decode_parsed(&chunks.words(at, shape.words).expect("a record")[cell.word as usize..(cell.word + cell.width) as usize], cell, sittir_rust::RustGrammar::KIND_BITS).expect("a cell");
+        let arena: &ArenaChunks = chunks;
+        let parsed = Cell::decode_parsed(&arena.words(at, shape.words).expect("a record")[cell.word as usize..(cell.word + cell.width) as usize], cell, at, arena, sittir_rust::RustGrammar::KIND_BITS).expect("a cell");
         if !matches!(parsed, Cell::Absent) {
             let linked_at = held(chunks, at, cell.word, 0, parsed);
             words[cell.built as usize] = linked(chunks, store, &linked_at);
@@ -363,7 +364,7 @@ fn lists_of(built: &ArenaChunks, root: Address, items: usize) -> Vec<(Address, V
             }
             let list = ListCell::of_word(sittir_core::arena::CellWord(word), built).expect("a list");
             if list.len as usize == items {
-                let held = list.items(built, width).expect("items").map(|item| Cell::decode_parsed(item, cell, sittir_rust::RustGrammar::KIND_BITS).expect("an item")).collect();
+                let held = list.items(built, width).expect("items").map(|item| Cell::decode_parsed(item, cell, at, built, sittir_rust::RustGrammar::KIND_BITS).expect("an item")).collect();
                 lists.push((at, held));
             }
         }

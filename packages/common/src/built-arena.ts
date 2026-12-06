@@ -7,7 +7,7 @@ import type { ChunkWords, TreeHandle, TriviaSideName } from './read.ts';
 import type { TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, chunkOf, decodeListCell, decodeParsedCell, decodeSideRows, decodeSideSource, headerGapKinds, headerKind, headerOf, kindField, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { addressOf, builtUnitCell, chunkOf, decodeListCell, decodeParsedCell, decodeSideRows, decodeSideSource, headerGapKinds, headerKind, headerOf, kindField, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, type ArenaRecordRef } from './built-ref.ts';
@@ -1470,10 +1470,10 @@ export class Arena {
 	#parsedCellAt(at: number, place: Extract<BuiltPlaceRow, { readonly length: 6 }>, item: number): ReturnType<typeof decodeParsedCell> | undefined {
 		const [word, , width, forms, run] = place;
 		const start = wordOf(at, this.format);
-		if (run === 0) return item === 0 ? decodeParsedCell(this.words(at, word + width), start + word, forms, this.format) : undefined;
+		if (run === 0) return item === 0 ? decodeParsedCell(this, at, this.words(at, word + width), start + word, forms) : undefined;
 		const list = decodeListCell(this, this.words(at, word + 1)[start + word]!);
 		if (item >= list.len) return undefined;
-		return decodeParsedCell(this.words(list.run, list.len * run), wordOf(list.run, this.format) + item * run, forms, this.format);
+		return decodeParsedCell(this, at, this.words(list.run, list.len * run), wordOf(list.run, this.format) + item * run, forms);
 	}
 
 	/** Whether a read wrote the record at `at`, as against a builder. */
@@ -2055,8 +2055,7 @@ export function decodeBuiltCell(arena: Arena, word: number): RecordCell {
 	const chunk = chunkOf(at, arena.format);
 	if (chunk === 0) {
 		if (edges !== 0) throw new Error(`a unit cell ${word} marks changed edges`);
-		const kind = wordOf(at, arena.format);
-		return { form: 'unit', kind: kind === arena.format.blankUnit ? BLANK_KIND_ID : kind, row: undefined };
+		return builtUnitCell(at, arena.format);
 	}
 	const { linkFlag, linkWords } = arena.format;
 	if (arena.holdsRecords(chunk)) {

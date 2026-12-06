@@ -267,7 +267,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             let words = &record[cell.word as usize..(cell.word + cell.width) as usize];
             match cell.run {
                 None => {
-                    count_cell(words, cell, bits, grammar, tally, pending, "", &mut named, &mut own);
+                    count_cell(words, cell, at, arena, bits, grammar, tally, pending, "", &mut named, &mut own);
                 }
                 Some(item_width) => {
                     tally.list_cells.add(1);
@@ -277,7 +277,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                     }
                     let mut items = Vec::new();
                     for item in list.items(arena, item_width).expect("list items") {
-                        match count_cell(item, cell, bits, grammar, tally, pending, "item ", &mut named, &mut own) {
+                        match count_cell(item, cell, at, arena, bits, grammar, tally, pending, "item ", &mut named, &mut own) {
                             Some(Item::Row(word)) => items.extend(entry_at_word.get(&word).copied()),
                             Some(Item::Record(child)) => items.extend(record_entry.get(&child).copied()),
                             None => {}
@@ -433,9 +433,9 @@ enum Item {
 }
 
 #[allow(clippy::too_many_arguments, reason = "a cell fills the tally, the pending records and the named rows of its record")]
-fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellShape, bits: u32, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, place: &str, named: &mut HashMap<usize, (KindId, Naming, &'static str)>, own: &mut Vec<(KindId, Naming)>) -> Option<Item> {
+fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellShape, holder: Address, arena: &dyn ArenaRead, bits: u32, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, place: &str, named: &mut HashMap<usize, (KindId, Naming, &'static str)>, own: &mut Vec<(KindId, Naming)>) -> Option<Item> {
     let width = words.len() as u64;
-    let cell = Cell::decode_parsed(words, shape, bits).expect("a parsed cell");
+    let cell = Cell::decode_parsed(words, shape, holder, arena, bits).expect("a parsed cell");
     let item = match cell {
         Cell::ParsedLeaf { row, .. } | Cell::Unit { row: Some(row), .. } if row.0 >= 2 => Some(Item::Row(row.0 as usize - 2)),
         Cell::Child { at, .. } => Some(Item::Record(at)),

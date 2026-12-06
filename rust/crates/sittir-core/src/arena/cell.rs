@@ -1,15 +1,16 @@
-//! One slot's cell in a record. A parsed record's cell holds what its
-//! slot's stamped forms leave open (`record::form`): a tag word only when the
-//! slot holds more than one form, a kind only when it admits more than one.
-//! A built record's cell is one word, an address
-//! and the edges its site marks changed, whose form is the kind of chunk the
-//! address lies in (`Cell::decode_built`). A decode bounds-checks every word
+//! One slot's cell in a record. A built record's cell is one word, an
+//! address and the edges its site marks changed, whose form is the kind of
+//! chunk the address lies in (`Cell::decode_built`). A parsed record's cell
+//! is one word too, its low two bits its form (`parsed_tag`): a child or a
+//! unit is the built cell's word, a leaf names its row, and only captured
+//! text keeps a second word (`Cell::decode_parsed`). A decode bounds-checks every word
 //! and refuses any word no writer writes, so a malformed cell is an error,
 //! never a read outside its record.
 
+use super::side::HolderRows;
 use super::{Address, ArenaError, ArenaRead, CellShape, RecordShape, StringRef};
 use crate::layout_kinds::LayoutKinds;
-use crate::record::{form, tagged};
+use crate::record::form;
 use crate::record::HEADER_WORDS;
 use crate::slot::ChangedEdges;
 use crate::types::{KindId, NodeIndex, Span};
@@ -350,181 +351,201 @@ impl Cell {
     }
 }
 
-/// The tag word a parsed cell of more than one form opens with
-/// (`record::tagged`).
+/// The low two bits of a parsed cell, which name its form where a built
+/// cell marks changed edges, which a parsed cell never has: the built
+/// cell's word, for absent, a child with a record or a unit; a leaf's row;
+/// the row of a unit that is or holds `MISSING`; captured text's length,
+/// whose start is the cell's second word.
 pub mod parsed_tag {
-    pub const ABSENT: u32 = 0;
-    pub const NODE: u32 = 1;
-    pub const UNIT: u32 = 2;
+    pub const BUILT: u32 = 0;
+    pub const LEAF: u32 = 1;
+    pub const MISSING: u32 = 2;
     pub const TEXT: u32 = 3;
 }
 
-const PARSED_FORMS: [(u32, u8); 3] = [(parsed_tag::NODE, form::NODE), (parsed_tag::UNIT, form::UNIT), (parsed_tag::TEXT, form::TEXT)];
+/// The bits a parsed cell gives a row or a captured string's length above
+/// its tag, as a built cell gives its address.
+const PARSED_VALUE_BITS: u32 = 30;
 
-impl CellShape {
-    /// `kind` with `x` above it in one word, the kind in the low `bits`
-    /// bits. `x` is a child's row, never 0: the root has no holder.
-    fn pack(kind: KindId, x: u32, bits: u32) -> Result<u32, ArenaError> {
-        if x == 0 {
-            return Err(malformed("a child's row", 0));
-        }
-        if kind == KindId::ERROR || kind == KindId::BLANK {
-            return Err(malformed("cell kind", u32::from(kind.0)));
-        }
-        if x >> (32 - bits) != 0 {
-            return Err(ArenaError::Unwritable("a row past what a parsed cell packs beside its kind"));
-        }
-        Ok(with_kind(kind, bits)? | x << bits)
+/// The cell of a leaf or a `MISSING` unit of `kind`: its row above `tag`.
+fn row_cell(kind: KindId, row: NodeIndex, tag: u32) -> Result<u32, ArenaError> {
+    if row.0 == 0 {
+        return Err(malformed("a child's row", 0));
     }
-
-    /// The kind and the value above it a word packed by `pack` holds.
-    fn unpack(word: u32, bits: u32) -> Result<(KindId, u32), ArenaError> {
-        let (kind, x) = (kind_field(word, bits), word >> bits);
-        if kind == KindId::ERROR || kind == KindId::BLANK {
-            return Err(malformed("cell kind", word));
-        }
-        if x == 0 {
-            return Err(malformed("a child's row", word));
-        }
-        Ok((kind, x))
+    if kind == KindId::ERROR || kind == KindId::BLANK {
+        return Err(malformed("cell kind", u32::from(kind.0)));
     }
-
-    /// The words of a parsed cell of this slot that its form's payload starts
-    /// at: past the tag word when the slot holds more than one form.
-    #[must_use]
-    pub fn payload_start(self) -> usize {
-        usize::from(tagged(self.forms))
+    if row.0 >> PARSED_VALUE_BITS != 0 {
+        return Err(ArenaError::Unwritable("a row past what a parsed cell holds"));
     }
+    Ok(row.0 << 2 | tag)
 }
 
-fn end_word(span: Span) -> Result<u32, ArenaError> {
-    if span.start > span.end {
-        return Err(ArenaError::Unwritable("a span that ends before it starts"));
+/// The cell of captured text: its length above its tag, then its start.
+fn text_cell(span: Span) -> Result<[u32; 2], ArenaError> {
+    let len = span.end.checked_sub(span.start).ok_or(ArenaError::Unwritable("a span that ends before it starts"))?;
+    if len >> PARSED_VALUE_BITS != 0 {
+        return Err(ArenaError::Unwritable("a captured string past what a parsed cell holds"));
     }
-    Ok(span.end)
+    Ok([len << 2 | parsed_tag::TEXT, span.start])
 }
 
 impl Cell {
     /// Writes the cell into `out`, the words of a parsed record's slot of
     /// shape `shape` (its stamped width, or for a list item its run's),
-    /// kinds packed in `bits` bits, zeroing the words its form leaves unused.
+    /// zeroing the word its form leaves unused: a child or a unit as the
+    /// built cell naming it, a leaf or a `MISSING` unit as its row, captured
+    /// text as its length and its start (`parsed_tag`). A child's or a
+    /// unit's kind must fit a kind field of `bits` bits.
     ///
     /// # Errors
     ///
     /// `ArenaError::Unwritable` for a form the slot does not hold, a value no
-    /// parsed record holds, or a kind other than the slot's stamped one;
-    /// `ArenaError::Malformed` for a row of 0 or a kind no field holds.
+    /// parsed record holds, or a row, an address or a captured string past
+    /// what a cell holds; `ArenaError::Malformed` for a row of 0, a kind no
+    /// cell holds, or a cell narrower than its form.
     pub fn encode_parsed(self, out: &mut [u32], shape: CellShape, bits: u32) -> Result<(), ArenaError> {
-        let (form, payload): (u8, &[u32]) = match self {
+        let (form, cell) = match self {
             Cell::Absent if shape.forms & form::BLANK != 0 => return Err(ArenaError::Unwritable("an absent value in a slot that admits a blank arm")),
             Cell::Absent => {
                 out.fill(0);
                 return Ok(());
             }
-            Cell::ParsedLeaf { kind, span, row } => (form::NODE, &[CellShape::pack(kind, row.0, bits)?, span.start, end_word(span)?]),
-            Cell::Child { kind, at, changed } if changed == ChangedEdges::default() => (form::NODE, &[record_kind(kind, bits)?, record(at.0)?.0, 0]),
-            Cell::Unit { kind: KindId::BLANK, row: None } if shape.forms & form::BLANK != 0 => (form::UNIT, &[0]),
-            Cell::Unit { kind, row: Some(row) } => (form::UNIT, &[CellShape::pack(kind, row.0, bits)?]),
-            Cell::Unit { kind, row: None } => (form::UNIT, &[record_kind(kind, bits)?]),
-            Cell::ParsedText { span } => (form::TEXT, &[span.start.checked_add(1).ok_or(ArenaError::Unwritable("a span past what a parsed cell holds"))?, end_word(span)?]),
+            Cell::ParsedLeaf { kind, row, .. } => (form::NODE, [row_cell(kind, row, parsed_tag::LEAF)?, 0]),
+            Cell::Child { kind, at, changed } if changed == ChangedEdges::default() => {
+                record_kind(kind, bits)?;
+                (form::NODE, [CellWord::of(at, changed)?.0, 0])
+            }
+            Cell::Unit { kind: KindId::BLANK, row: None } if shape.forms & form::BLANK != 0 => (form::UNIT, [CellWord::unit(KindId::BLANK)?.0, 0]),
+            Cell::Unit { kind, row: Some(row) } => (form::UNIT, [row_cell(kind, row, parsed_tag::MISSING)?, 0]),
+            Cell::Unit { kind, row: None } => {
+                record_kind(kind, bits)?;
+                (form::UNIT, [CellWord::unit(kind)?.0, 0])
+            }
+            Cell::ParsedText { span } => (form::TEXT, text_cell(span)?),
             _ => return Err(ArenaError::Unwritable("a value no parsed record holds")),
         };
         if shape.forms & form == 0 {
             return Err(ArenaError::Unwritable("a form its slot does not hold"));
         }
-        let start = shape.payload_start();
-        let used = out.get_mut(start..start + payload.len()).ok_or(malformed("cell width", u32::try_from(payload.len()).unwrap_or(u32::MAX)))?;
-        used.copy_from_slice(payload);
-        out[..start].fill(0);
-        out[start + payload.len()..].fill(0);
-        if start == 1 {
-            out[0] = parsed_tag_of(form);
-        }
+        let words = if form == form::TEXT { 2 } else { 1 };
+        let width = u32::try_from(out.len()).unwrap_or(u32::MAX);
+        out.get_mut(..words).ok_or(malformed("cell width", width))?.copy_from_slice(&cell[..words]);
+        out[words..].fill(0);
         Ok(())
     }
 
-    /// The cell in `words`, the words of a parsed record's slot of shape
-    /// `shape` (its stamped width, or for a list item its run's), kinds
-    /// packed in `bits` bits.
+    /// The cell in `words`, the words of a slot of shape `shape` (its
+    /// stamped width, or for a list item its run's) of the parsed record at
+    /// `holder` in `arena`, kinds packed in `bits` bits: a child's kind read
+    /// from its record's header, a leaf's kind and span and a `MISSING`
+    /// unit's kind from the row it names (`SideFacts::cell_row`).
     ///
     /// # Errors
     ///
-    /// `ArenaError::Malformed` for words no parsed writer writes, or a cell
-    /// narrower than its form.
-    pub fn decode_parsed(words: &[u32], shape: CellShape, bits: u32) -> Result<Cell, ArenaError> {
-        let start = shape.payload_start();
+    /// `ArenaError::Malformed` for words no parsed writer writes, a cell
+    /// narrower than its form, or a row its holder's run does not start; and
+    /// what reading a child's header or the holder's side record refuses.
+    pub fn decode_parsed(words: &[u32], shape: CellShape, holder: Address, arena: &dyn ArenaRead, bits: u32) -> Result<Cell, ArenaError> {
+        Self::decode_parsed_in(words, shape, &mut HolderRows::new(arena, holder), bits)
+    }
+
+    /// `decode_parsed`, the row a cell names read through `rows`, which
+    /// reads its holder's side record once for all its cells.
+    ///
+    /// # Errors
+    ///
+    /// As `decode_parsed`.
+    pub(super) fn decode_parsed_in(words: &[u32], shape: CellShape, rows: &mut HolderRows<'_>, bits: u32) -> Result<Cell, ArenaError> {
+        Ok(match Self::parsed_form(words, shape, rows.arena(), bits)? {
+            ParsedForm::Held(cell) => cell,
+            ParsedForm::Leaf(row) => {
+                let (kind, span) = rows.row(row)?;
+                Cell::ParsedLeaf { kind, span, row }
+            }
+            ParsedForm::Missing(row) => Cell::Unit { kind: rows.row(row)?.0, row: Some(row) },
+        })
+    }
+
+    /// The form of the cell in `words`, as `decode_parsed` reads it before
+    /// it reads the row a leaf or a `MISSING` unit names: for a caller that
+    /// needs only the form, or the row's number.
+    ///
+    /// # Errors
+    ///
+    /// As `decode_parsed`, but for what reading the row refuses.
+    pub(super) fn parsed_form(words: &[u32], shape: CellShape, arena: &dyn ArenaRead, bits: u32) -> Result<ParsedForm, ArenaError> {
         let &first = words.first().ok_or(malformed("cell width", 0))?;
-        let form = if start == 1 {
-            if first == parsed_tag::ABSENT {
-                return absent(words);
-            }
-            let form = PARSED_FORMS.iter().find(|(tag, _)| *tag == first).map(|(_, form)| *form).ok_or(malformed("cell tag", first))?;
-            if shape.forms & form == 0 {
-                return Err(malformed("cell form", first));
-            }
-            form
-        } else {
-            shape.forms & form::ALL
+        let second = if shape.forms & form::TEXT == 0 { None } else { Some(*words.get(1).ok_or(malformed("cell width", 1))?) };
+        let held = |form: u8| if shape.forms & form == 0 { Err(malformed("cell form", first)) } else { Ok(()) };
+        let one_word = || match second {
+            None | Some(0) => Ok(()),
+            Some(word) => Err(malformed("a word after a one-word cell", word)),
         };
-        let payload = &words[start..];
-        let field = |n: usize| payload.get(n).copied().ok_or(malformed("cell width", u32::try_from(words.len()).unwrap_or(u32::MAX)));
-        match form {
-            form::UNIT if field(0)? == 0 && shape.forms & form::BLANK != 0 => Ok(Cell::Unit { kind: KindId::BLANK, row: None }),
-            _ if start == 0 && first == 0 => absent(words),
-            form::NODE if field(0)? >> bits == 0 => parsed_record(field(0)?, field(1)?, field(2)?, bits),
-            form::NODE => {
-                let (kind, row) = CellShape::unpack(field(0)?, bits)?;
-                Ok(Cell::ParsedLeaf { kind, span: span(field(1)?, field(2)?)?, row: NodeIndex(row) })
+        let row = || if first >> 2 == 0 { Err(malformed("a child's row", first)) } else { Ok(NodeIndex(first >> 2)) };
+        match first & 3 {
+            parsed_tag::LEAF => {
+                held(form::NODE)?;
+                one_word()?;
+                Ok(ParsedForm::Leaf(row()?))
             }
-            form::UNIT if field(0)? >> bits == 0 => {
-                let kind = kind_field(field(0)?, bits);
-                if kind == KindId::BLANK || kind == KindId::ERROR {
-                    return Err(malformed("cell kind", field(0)?));
+            parsed_tag::MISSING => {
+                held(form::UNIT)?;
+                one_word()?;
+                Ok(ParsedForm::Missing(row()?))
+            }
+            parsed_tag::TEXT => {
+                held(form::TEXT)?;
+                let start = second.ok_or(malformed("cell width", 1))?;
+                let end = start.checked_add(first >> 2).ok_or(malformed("text cell length", first))?;
+                Ok(ParsedForm::Held(Cell::ParsedText { span: Span { start, end } }))
+            }
+            _ => {
+                one_word()?;
+                if first == 0 {
+                    return if shape.forms & form::BLANK == 0 { Ok(ParsedForm::Held(Cell::Absent)) } else { Err(malformed("absent cell in a slot that admits a blank arm", 0)) };
                 }
-                Ok(Cell::Unit { kind, row: None })
+                let cell = match Cell::decode_built(CellWord(first), arena, bits)? {
+                    cell @ Cell::Child { kind, .. } if kind != KindId::ERROR => held(form::NODE).map(|()| cell),
+                    cell @ Cell::Unit { kind: KindId::BLANK, .. } => held(form::BLANK).map(|()| cell),
+                    cell @ Cell::Unit { .. } => held(form::UNIT).map(|()| cell),
+                    _ => Err(malformed("parsed cell", first)),
+                };
+                cell.map(ParsedForm::Held)
             }
-            form::UNIT => {
-                let (kind, row) = CellShape::unpack(field(0)?, bits)?;
-                Ok(Cell::Unit { kind, row: Some(NodeIndex(row)) })
-            }
-            form::TEXT => {
-                let start = field(0)?.checked_sub(1).ok_or(malformed("text cell start", 0))?;
-                Ok(Cell::ParsedText { span: span(start, field(1)?)? })
-            }
-            _ => Err(malformed("cell forms", u32::from(shape.forms))),
         }
     }
 }
 
-/// A node cell that names its record: `[kind, address, 0]`. Its row field is
-/// 0, which no child's row is, and its address is never 0, which no record
-/// is at, so it is apart from a coordinate, a leaf and an absent cell.
-fn parsed_record(first: u32, at: u32, end: u32, bits: u32) -> Result<Cell, ArenaError> {
-    let kind = kind_field(first, bits);
-    if kind == KindId::BLANK || kind == KindId::ERROR || end != 0 {
-        return Err(malformed("parsed record cell", first));
-    }
-    Ok(Cell::Child { kind, at: record(at)?, changed: ChangedEdges::default() })
+/// A parsed cell as its words name it, before the row a leaf or a `MISSING`
+/// unit names is read (`Cell::parsed_form`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum ParsedForm {
+    /// Absent, a child with a record, a unit with no row, or captured text.
+    Held(Cell),
+    /// A leaf, by the row it names.
+    Leaf(NodeIndex),
+    /// A unit that is or holds `MISSING`, by the row it names.
+    Missing(NodeIndex),
 }
 
-/// The first word of a node cell naming a record of `kind`.
+impl ParsedForm {
+    /// The row a leaf or a `MISSING` unit names.
+    pub(super) const fn row(self) -> Option<NodeIndex> {
+        match self {
+            ParsedForm::Leaf(row) | ParsedForm::Missing(row) => Some(row),
+            ParsedForm::Held(_) => None,
+        }
+    }
+}
+
+/// The kind of a child with a record or of a unit, which its cell names:
+/// never blank or `ERROR`, and within a kind field of `bits` bits.
 fn record_kind(kind: KindId, bits: u32) -> Result<u32, ArenaError> {
     if kind == KindId::BLANK || kind == KindId::ERROR {
         return Err(malformed("cell kind", u32::from(kind.0)));
     }
     with_kind(kind, bits)
-}
-
-fn parsed_tag_of(form: u8) -> u32 {
-    PARSED_FORMS.iter().find(|(_, of)| *of == form).map_or(parsed_tag::ABSENT, |(tag, _)| *tag)
-}
-
-/// An absent parsed cell: every word of it zero.
-fn absent(words: &[u32]) -> Result<Cell, ArenaError> {
-    match words.iter().find(|word| **word != 0) {
-        None => Ok(Cell::Absent),
-        Some(&word) => Err(malformed("absent cell", word)),
-    }
 }
 
 /// The cell the link record at `at` of `kind` names, with the edges its
@@ -675,6 +696,7 @@ pub(super) enum ParsedCell {
 /// `visit` refuses.
 pub(super) fn parsed_cell_walk(arena: &dyn ArenaRead, at: Address, record: RecordShape, bits: u32, mut visit: impl FnMut(ParsedCell) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
     let words = arena.words(at, record.words.max(HEADER_WORDS))?;
+    let mut rows = HolderRows::new(arena, at);
     for &shape in record.cells {
         if let Some(width) = shape.run {
             let word = CellWord(*words.get(shape.word as usize).ok_or(malformed("cell word", shape.word))?);
@@ -682,11 +704,11 @@ pub(super) fn parsed_cell_walk(arena: &dyn ArenaRead, at: Address, record: Recor
                 visit(ParsedCell::Run(run))?;
             }
             for (item, n) in ListCell::of_word(word, arena)?.items(arena, width)?.zip(0..) {
-                visit(ParsedCell::Cell(shape, n, Cell::decode_parsed(item, shape, bits)?))?;
+                visit(ParsedCell::Cell(shape, n, Cell::decode_parsed_in(item, shape, &mut rows, bits)?))?;
             }
         } else {
             let cell = words.get(shape.word as usize..(shape.word + shape.width) as usize).ok_or(malformed("cell word", shape.word))?;
-            visit(ParsedCell::Cell(shape, 0, Cell::decode_parsed(cell, shape, bits)?))?;
+            visit(ParsedCell::Cell(shape, 0, Cell::decode_parsed_in(cell, shape, &mut rows, bits)?))?;
         }
     }
     Ok(())
@@ -704,7 +726,9 @@ fn run_words(len: u32, item_width: u32) -> Result<u32, ArenaError> {
 mod tests {
     use super::*;
     use crate::arena::built_image::{built_cell, BuiltImage};
+    use crate::arena::side::{NodeFacts, Row, RunEntry, SideRecord};
     use crate::arena::Arena;
+    use crate::types::FieldId;
 
     const BITS: u32 = 9;
 
@@ -841,21 +865,127 @@ mod tests {
         fixture_numbers(entry, "words")
     }
 
+    fn facts(kind: u16, alias: Option<u16>, named: bool, missing: bool, field: Option<u16>) -> NodeFacts {
+        NodeFacts { kind: KindId(kind), field: field.map(FieldId), alias: alias.map(KindId), named, extra: false, missing, holds_error: false, abuts_next: false }
+    }
+
+    /// The arena the fixture's parsed cells name, as a read writes it: a
+    /// parent and a child record, then the holder's side record, whose run
+    /// holds the child, a leaf shown as an alias, a `MISSING` unit and a
+    /// leaf in a field, then the holder. Its words are the fixture's.
+    fn parsed_fixture() -> (serde_json::Value, BuiltImage, Address) {
+        let fixture: serde_json::Value = serde_json::from_str(include_str!("cell-forms.json")).expect("the fixture parses");
+        let parsed = fixture["parsed"].clone();
+        let mut image = BuiltImage::new(fixture_number(&parsed, "kindBits"));
+        let parent = image.record(KindId(21), HEADER_WORDS, &[]);
+        let child = image.record(KindId(14), HEADER_WORDS, &[]);
+        let side = SideRecord {
+            at: Some(Row { kind: KindId(20), span: Span { start: 0, end: 30 } }),
+            parent: Some(parent),
+            node: Some(facts(19, Some(20), true, false, None)),
+            depth: 1,
+            run: vec![
+                RunEntry::Record { at: child },
+                RunEntry::Row { facts: facts(13, Some(12), true, false, None), span: Span { start: 3, end: 7 }, inner: 0 },
+                RunEntry::Row { facts: facts(15, None, false, true, None), span: Span { start: 8, end: 8 }, inner: 0 },
+                RunEntry::Row { facts: facts(16, None, true, false, Some(3)), span: Span { start: 9, end: 12 }, inner: 0 },
+            ],
+            ..SideRecord::default()
+        }
+        .write(&mut |words| Ok(BuiltImage::words(&mut image, words)))
+        .expect("a side record");
+        let holder = image.record(KindId(20), HEADER_WORDS, &[(1, side.0)]);
+        for chunk in parsed["chunks"].as_array().expect("chunks") {
+            assert_eq!(image.chunk(fixture_number(chunk, "chunk")).map(<[u32]>::to_vec), Some(fixture_numbers(chunk, "words")), "{chunk}");
+        }
+        assert_eq!(holder.0, fixture_number(&parsed, "holder"), "the fixture's holder");
+        (parsed, image, holder)
+    }
+
     #[test]
     fn every_parsed_form_is_written_and_read_as_the_shared_fixture_holds_it() {
-        let fixture: serde_json::Value = serde_json::from_str(include_str!("cell-forms.json")).expect("the fixture parses");
-        let parsed = &fixture["parsed"];
-        let bits = fixture_number(parsed, "kindBits");
+        let (parsed, image, holder) = parsed_fixture();
+        let bits = fixture_number(&parsed, "kindBits");
         let cells = parsed["cells"].as_array().expect("cells");
         for entry in cells {
             let (shape, words, cell) = (parsed_shape(entry), fixture_words(entry), fixture_cell(entry));
-            assert_eq!(Cell::decode_parsed(&words, shape, bits), Ok(cell), "{entry}");
+            assert_eq!(Cell::decode_parsed(&words, shape, holder, &image, bits), Ok(cell), "{entry}");
             let mut written = vec![9; words.len()];
             cell.encode_parsed(&mut written, shape, bits).expect("it fits");
             assert_eq!(written, words, "{entry}");
         }
         let forms: std::collections::BTreeSet<&str> = cells.iter().map(|entry| entry["form"].as_str().expect("a form")).collect();
         assert_eq!(forms, ["absent", "child", "parsedLeaf", "parsedText", "unit"].into(), "the fixture holds every parsed form");
+        let rows: std::collections::BTreeSet<u64> = cells.iter().filter_map(|entry| entry["row"].as_u64()).collect();
+        assert_eq!(rows, [1, 4, 9, 13].into(), "a leaf at its holder's own row, a leaf shown as an alias, a MISSING unit and a leaf in a field");
+    }
+
+    #[test]
+    fn a_parsed_child_or_unit_cell_is_the_built_cell() {
+        let (parsed, image, holder) = parsed_fixture();
+        let bits = fixture_number(&parsed, "kindBits");
+        let mut met = 0;
+        for entry in parsed["cells"].as_array().expect("cells") {
+            let built = match fixture_cell(entry) {
+                Cell::Child { at, changed, .. } => CellWord::of(at, changed),
+                Cell::Unit { kind, row: None } => CellWord::unit(kind),
+                _ => continue,
+            };
+            let words = fixture_words(entry);
+            assert_eq!(built.map(|word| word.0), Ok(words[0]), "{entry}");
+            assert_eq!(Cell::decode_built(CellWord(words[0]), &image, bits), Cell::decode_parsed(&words, parsed_shape(entry), holder, &image, bits), "{entry}");
+            met += 1;
+        }
+        assert!(met >= 3, "the fixture holds a child, a unit and a blank arm");
+    }
+
+    #[test]
+    fn a_parsed_child_naming_an_error_record_is_refused() {
+        let (parsed, mut image, holder) = parsed_fixture();
+        let bits = fixture_number(&parsed, "kindBits");
+        let node = shape(form::NODE, 1);
+        for kind in [KindId::ERROR, KindId::BLANK] {
+            let at = BuiltImage::words(&mut image, &[with_kind(kind, bits).expect("a kind field"), 0]);
+            let word = CellWord::of(at, ChangedEdges::default()).expect("a cell").0;
+            assert!(Cell::decode_parsed(&[word], node, holder, &image, bits).is_err(), "a child of kind {kind:?}");
+        }
+    }
+
+    #[test]
+    fn a_row_or_address_past_thirty_bits_is_refused() {
+        let node = shape(form::NODE | form::UNIT, 1);
+        let span = Span { start: 0, end: 1 };
+        let mut words = [7];
+        let leaf = |row| Cell::ParsedLeaf { kind: KindId(3), span, row: NodeIndex(row) };
+        let missing = |row| Cell::Unit { kind: KindId(3), row: Some(NodeIndex(row)) };
+        for cell in [leaf(1 << 30), missing(1 << 30)] {
+            assert_eq!(cell.encode_parsed(&mut words, node, BITS), Err(ArenaError::Unwritable("a row past what a parsed cell holds")), "{cell:?}");
+        }
+        leaf((1 << 30) - 1).encode_parsed(&mut words, node, BITS).expect("the last row fits");
+        assert_eq!(words, [((1 << 30) - 1) << 2 | 1]);
+        missing((1 << 30) - 1).encode_parsed(&mut words, node, BITS).expect("the last row fits");
+        assert_eq!(words, [((1 << 30) - 1) << 2 | 2]);
+        for cell in [leaf(0), missing(0)] {
+            assert_eq!(cell.encode_parsed(&mut words, node, BITS), Err(ArenaError::Malformed { what: "a child's row", word: 0 }), "{cell:?}");
+        }
+        let child = Cell::Child { kind: KindId(3), at: Address(1 << 30), changed: ChangedEdges::default() };
+        assert_eq!(child.encode_parsed(&mut words, node, BITS), Err(ArenaError::Unwritable("an address past what a built cell holds")));
+        let (parsed, image, holder) = parsed_fixture();
+        let bits = fixture_number(&parsed, "kindBits");
+        assert!(Cell::decode_parsed(&[u32::MAX - 2], node, holder, &image, bits).is_err(), "a row past its holder's run");
+    }
+
+    #[test]
+    fn captured_text_keeps_its_start_whole() {
+        let text = shape(form::TEXT, 2);
+        let arena = Arena::new();
+        let cell = Cell::ParsedText { span: Span { start: u32::MAX - 4, end: u32::MAX - 1 } };
+        let mut words = [7, 7];
+        cell.encode_parsed(&mut words, text, BITS).expect("it fits");
+        assert_eq!(words, [3 << 2 | 3, u32::MAX - 4]);
+        assert_eq!(Cell::decode_parsed(&words, text, Address::NONE, &arena, BITS), Ok(cell));
+        let long = Cell::ParsedText { span: Span { start: 0, end: 1 << 30 } };
+        assert_eq!(long.encode_parsed(&mut words, text, BITS), Err(ArenaError::Unwritable("a captured string past what a parsed cell holds")));
     }
 
     #[test]
@@ -904,97 +1034,105 @@ mod tests {
     }
 
     #[test]
-    fn a_blank_arm_is_a_unit_of_zero_and_its_slot_never_holds_absent() {
+    fn a_blank_arm_is_the_built_blank_unit_and_its_slot_never_holds_absent() {
         let blank = shape(form::UNIT | form::BLANK, 1);
+        let arena = Arena::new();
         let mut words = [7];
         Cell::Unit { kind: KindId::BLANK, row: None }.encode_parsed(&mut words, blank, BITS).expect("it fits");
-        assert_eq!(words, [0]);
-        assert_eq!(Cell::decode_parsed(&words, blank, BITS), Ok(Cell::Unit { kind: KindId::BLANK, row: None }));
+        assert_eq!(words, [BLANK_UNIT << 2]);
+        assert_eq!(Cell::decode_parsed(&words, blank, Address::NONE, &arena, BITS), Ok(Cell::Unit { kind: KindId::BLANK, row: None }));
         assert_eq!(Cell::Absent.encode_parsed(&mut words, blank, BITS), Err(ArenaError::Unwritable("an absent value in a slot that admits a blank arm")));
-        assert_eq!(Cell::decode_parsed(&[0], shape(form::UNIT, 1), BITS), Ok(Cell::Absent), "without a blank arm, zero is absent");
-    }
-
-    #[test]
-    fn a_parsed_cell_packs_its_kind_beside_a_row_and_refuses_one_past_the_bits_left() {
-        let unit = shape(form::UNIT, 1);
-        let mut words = [0];
-        let at_row = |row| Cell::Unit { kind: KindId(3), row: Some(NodeIndex(row)) };
-        assert_eq!(at_row(0).encode_parsed(&mut words, unit, BITS), Err(ArenaError::Malformed { what: "a child's row", word: 0 }));
-        assert_eq!(at_row(1 << (32 - BITS)).encode_parsed(&mut words, unit, BITS), Err(ArenaError::Unwritable("a row past what a parsed cell packs beside its kind")));
-        at_row((1 << (32 - BITS)) - 1).encode_parsed(&mut words, unit, BITS).expect("the last row fits");
-        assert_eq!(Cell::decode_parsed(&words, unit, BITS), Ok(at_row((1 << (32 - BITS)) - 1)));
-        assert!(Cell::Unit { kind: KindId::ERROR, row: Some(NodeIndex(1)) }.encode_parsed(&mut words, unit, BITS).is_err());
+        assert!(Cell::decode_parsed(&[0], blank, Address::NONE, &arena, BITS).is_err(), "no read writes absent where a blank arm is admitted");
+        assert!(Cell::decode_parsed(&[BLANK_UNIT << 2], shape(form::UNIT, 1), Address::NONE, &arena, BITS).is_err(), "nor a blank arm where it is not");
     }
 
     #[test]
     fn a_parsed_unit_may_hold_its_kind_alone() {
         let unit = shape(form::UNIT, 1);
+        let arena = Arena::new();
         let mut words = [0];
         Cell::Unit { kind: KindId(3), row: None }.encode_parsed(&mut words, unit, BITS).expect("it fits");
-        assert_eq!(words, [3]);
-        assert_eq!(Cell::decode_parsed(&words, unit, BITS), Ok(Cell::Unit { kind: KindId(3), row: None }));
+        assert_eq!(words, [3 << 2]);
+        assert_eq!(Cell::decode_parsed(&words, unit, Address::NONE, &arena, BITS), Ok(Cell::Unit { kind: KindId(3), row: None }));
         assert!(Cell::Unit { kind: KindId::ERROR, row: None }.encode_parsed(&mut words, unit, BITS).is_err());
-        assert!(Cell::decode_parsed(&[u32::from(KindId::ERROR.0)], unit, BITS).is_err());
+        assert!(Cell::Unit { kind: KindId::ERROR, row: Some(NodeIndex(2)) }.encode_parsed(&mut words, unit, BITS).is_err());
     }
 
     #[test]
     fn a_value_its_slot_does_not_hold_is_refused() {
-        let node = shape(form::NODE, 3);
-        let mut words = [0; 3];
+        let node = shape(form::NODE, 1);
+        let mut words = [0];
         let span = Span { start: 0, end: 1 };
         assert_eq!(Cell::ParsedText { span }.encode_parsed(&mut words, node, BITS), Err(ArenaError::Unwritable("a form its slot does not hold")));
+        assert_eq!(Cell::Unit { kind: KindId(3), row: None }.encode_parsed(&mut words, node, BITS), Err(ArenaError::Unwritable("a form its slot does not hold")));
         let text = StringRef { chunk: 1, byte: 4, len: 1 };
         assert_eq!(Cell::BuiltText { text }.encode_parsed(&mut words, node, BITS), Err(ArenaError::Unwritable("a value no parsed record holds")));
         for cell in [
-            Cell::ParsedLeaf { kind: KindId::BLANK, span, row: NodeIndex(1) },
-            Cell::ParsedLeaf { kind: KindId(3), span: Span { start: 2, end: 1 }, row: NodeIndex(1) },
-            Cell::Child { kind: KindId::BLANK, at: Address(4), changed: ChangedEdges::default() },
+            Cell::ParsedLeaf { kind: KindId::BLANK, span, row: NodeIndex(2) },
+            Cell::ParsedLeaf { kind: KindId::ERROR, span, row: NodeIndex(2) },
+            Cell::Child { kind: KindId::BLANK, at: Address(1 << 14), changed: ChangedEdges::default() },
             Cell::Child { kind: KindId(2), at: Address::NONE, changed: ChangedEdges::default() },
-                Cell::Child { kind: KindId(2), at: Address(4), changed: ChangedEdges { leading: true, trailing: false } },
+            Cell::Child { kind: KindId(2), at: Address(1 << 14), changed: ChangedEdges { leading: true, trailing: false } },
         ] {
             assert!(cell.encode_parsed(&mut words, node, BITS).is_err(), "{cell:?}");
         }
-        assert!(Cell::ParsedLeaf { kind: KindId(3), span, row: NodeIndex(1) }.encode_parsed(&mut [0; 2], node, BITS).is_err(), "a node takes three words");
+        assert!(Cell::ParsedLeaf { kind: KindId(3), span, row: NodeIndex(2) }.encode_parsed(&mut [], node, BITS).is_err(), "a cell takes a word");
+        assert!(Cell::ParsedText { span }.encode_parsed(&mut [0], shape(form::TEXT, 1), BITS).is_err(), "captured text takes two words");
     }
 
     #[test]
     fn a_cell_no_writer_writes_is_refused() {
-        let node = shape(form::NODE, 3);
-        let tagged = shape(form::NODE | form::TEXT, 4);
+        let (parsed, mut image, holder) = parsed_fixture();
+        let bits = fixture_number(&parsed, "kindBits");
+        let link = image.link(KindId(14), crate::types::NodeId::record(holder.0), Span { start: 0, end: 1 });
+        let entry = image.entry(KindId(16), "ab");
+        let named = |at: Address| CellWord::of(at, ChangedEdges::default()).expect("a cell").0;
+        let node = shape(form::NODE, 1);
+        let unit = shape(form::UNIT, 1);
+        let text = shape(form::TEXT, 2);
+        let node_or_text = shape(form::NODE | form::TEXT, 2);
         for (words, shape) in [
             (vec![], node),
-            (vec![0, 5, 0], node),
-            (vec![3 | 1 << BITS, 0], node),
-            (vec![u32::MAX, 0, 0], node),
-            (vec![3, 0, 0], node),
-            (vec![3 | 1 << BITS, 2, 1], node),
-            (vec![7, 0, 0, 0], tagged),
-            (vec![parsed_tag::UNIT, 0, 0, 0], tagged),
-            (vec![parsed_tag::TEXT, 0, 1, 0], tagged),
-            (vec![parsed_tag::ABSENT, 0, 1, 0], tagged),
+            (vec![3 << 2 | 3], node),
+            (vec![9 << 2 | 2], node),
+            (vec![15 << 2], node),
+            (vec![1], node),
+            (vec![2 << 2 | 1], node),
+            (vec![99 << 2 | 1], node),
+            (vec![named(link)], node),
+            (vec![named(entry)], node),
+            (vec![4 << 2 | 1], unit),
+            (vec![2], unit),
+            (vec![named(holder)], unit),
+            (vec![0, 5], text),
+            (vec![3 << 2 | 3, u32::MAX - 1], text),
+            (vec![4 << 2 | 1, 0], text),
+            (vec![4 << 2 | 1, 9], node_or_text),
+            (vec![named(holder), 9], node_or_text),
+            (vec![4 << 2 | 1], node_or_text),
         ] {
-            assert!(Cell::decode_parsed(&words, shape, BITS).is_err(), "{words:?}");
+            assert!(Cell::decode_parsed(&words, shape, holder, &image, bits).is_err(), "{words:?} in {shape:?}");
         }
     }
 
     #[test]
     fn a_list_reads_its_run_of_item_cells_back() {
-        let node = shape(form::NODE, 3);
+        let (parsed, mut image, holder) = parsed_fixture();
+        let bits = fixture_number(&parsed, "kindBits");
+        let node = shape(form::NODE, 1);
         let items = [
-            Cell::ParsedLeaf { kind: KindId(12), span: Span { start: 3, end: 7 }, row: NodeIndex(40) },
-            Cell::ParsedLeaf { kind: KindId(13), span: Span { start: 8, end: 9 }, row: NodeIndex(41) },
+            Cell::ParsedLeaf { kind: KindId(12), span: Span { start: 3, end: 7 }, row: NodeIndex(4) },
+            Cell::ParsedLeaf { kind: KindId(16), span: Span { start: 9, end: 12 }, row: NodeIndex(13) },
         ];
-        let mut run = vec![2];
+        let mut run = Vec::new();
         for item in items {
-            let mut cell = [0; 3];
-            item.encode_parsed(&mut cell, node, BITS).expect("it fits");
+            let mut cell = [0];
+            item.encode_parsed(&mut cell, node, bits).expect("it fits");
             run.extend(cell);
         }
-        let mut arena = Arena::new();
-        let at = arena.push(&run).expect("room");
-        let list = ListCell::of_word(ListCell::word(at).expect("a list cell"), &arena).expect("a list");
-        assert_eq!(list, ListCell { run: at.offset(1).expect("its first item"), len: 2 });
-        let read: Vec<Cell> = list.items(&arena, 3).expect("its run").map(|item| Cell::decode_parsed(item, node, BITS).expect("an item")).collect();
+        let list = ListCell::of_word(CellWord(image.run(&run)), &image).expect("a list");
+        assert_eq!(list.len, 2);
+        let read: Vec<Cell> = list.items(&image, 1).expect("its run").map(|item| Cell::decode_parsed(item, node, holder, &image, bits).expect("an item")).collect();
         assert_eq!(read, items);
     }
 

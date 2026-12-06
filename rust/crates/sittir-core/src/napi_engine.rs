@@ -756,14 +756,14 @@ macro_rules! napi_engine {
         }
 
         $crate::records_codec! {
-            /// The tag words of a parsed cell whose slot holds more than one
-            /// form (`arena::cell::parsed_tag`).
+            /// The low two bits of a parsed cell, which name its form
+            /// (`arena::cell::parsed_tag`).
             #[::napi_derive::napi]
-            pub const CELL_TAG_ABSENT: u32 = $crate::arena::cell::parsed_tag::ABSENT;
+            pub const CELL_TAG_BUILT: u32 = $crate::arena::cell::parsed_tag::BUILT;
             #[::napi_derive::napi]
-            pub const CELL_TAG_NODE: u32 = $crate::arena::cell::parsed_tag::NODE;
+            pub const CELL_TAG_LEAF: u32 = $crate::arena::cell::parsed_tag::LEAF;
             #[::napi_derive::napi]
-            pub const CELL_TAG_UNIT: u32 = $crate::arena::cell::parsed_tag::UNIT;
+            pub const CELL_TAG_MISSING: u32 = $crate::arena::cell::parsed_tag::MISSING;
             #[::napi_derive::napi]
             pub const CELL_TAG_TEXT: u32 = $crate::arena::cell::parsed_tag::TEXT;
             /// The forms a slot's `forms` stamp names (`record::form`).
@@ -933,6 +933,33 @@ macro_rules! napi_engine {
             pub const SIDE_REPLACED_SLOT: u32 = $crate::arena::side::Replaced::SLOT;
             #[::napi_derive::napi]
             pub const SIDE_REPLACED_SITE_SHIFT: u32 = $crate::arena::side::Replaced::SITE_SHIFT;
+            /// A side record's fields after a list's settings, up to a parsed
+            /// node's run, the words a slot entry takes, a node's packed
+            /// word's kind mask and its alias and record bits, and the words
+            /// a run's row entry takes before its alias
+            /// (`arena::side::field`, `arena::side::RUN_ROW_WORDS`).
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_FLANKS: u32 = $crate::arena::side::field::FLANKS;
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_SLOTS: u32 = $crate::arena::side::field::SLOTS;
+            #[::napi_derive::napi]
+            pub const SIDE_WORDS_SLOT_ENTRY: u32 = $crate::arena::side::field::SLOT_ENTRY_WORDS;
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_PARENT: u32 = $crate::arena::side::field::PARENT;
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_NODE: u32 = $crate::arena::side::field::NODE;
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_DEPTH: u32 = $crate::arena::side::field::DEPTH;
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_RUN: u32 = $crate::arena::side::field::RUN;
+            #[::napi_derive::napi]
+            pub const NODE_KIND_MASK: u32 = $crate::arena::side::field::NODE_KIND_MASK;
+            #[::napi_derive::napi]
+            pub const NODE_ALIASED: u32 = $crate::arena::side::field::NODE_ALIASED;
+            #[::napi_derive::napi]
+            pub const NODE_RECORD: u32 = $crate::arena::side::field::NODE_RECORD;
+            #[::napi_derive::napi]
+            pub const RUN_ROW_WORDS: u32 = $crate::arena::side::RUN_ROW_WORDS;
             /// A source entry's head bytes, and where in it the address of
             /// the read's own side record starts (`arena::source`).
             #[::napi_derive::napi]
