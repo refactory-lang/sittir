@@ -16,8 +16,8 @@
 (method_declaration) @declaration.member.method
 (method_declaration receiver: (_) @receiver)
 (method_declaration result: (_) @returnType)
-((method_declaration name: (field_identifier) @_n) @declaration.member.method.public (#match? @_n "^[A-Z]"))
-((method_declaration name: (field_identifier) @_n) @declaration.member.method.private (#match? @_n "^[a-z_]"))
+((method_declaration name: (identifier) @_n) @declaration.member.method.public (#match? @_n "^[A-Z]"))
+((method_declaration name: (identifier) @_n) @declaration.member.method.private (#match? @_n "^[a-z_]"))
 (method_elem) @declaration.member.method.signature
 (method_elem result: (_) @returnType)
 (parameter_declaration) @declaration.parameter
@@ -34,23 +34,23 @@
 ((const_spec name: (identifier) @_n) @declaration.constant.private (#match? @_n "^[a-z_]"))
 (type_spec) @declaration
 (type_spec type: (struct_type)) @declaration.type.struct
-((type_spec name: (type_identifier) @_n type: (struct_type)) @declaration.type.struct.public (#match? @_n "^[A-Z]"))
-((type_spec name: (type_identifier) @_n type: (struct_type)) @declaration.type.struct.private (#match? @_n "^[a-z_]"))
+((type_spec name: (identifier) @_n type: (struct_type)) @declaration.type.struct.public (#match? @_n "^[A-Z]"))
+((type_spec name: (identifier) @_n type: (struct_type)) @declaration.type.struct.private (#match? @_n "^[a-z_]"))
 (type_spec type_parameters: (_) @typeParameters type: (struct_type))
 (type_spec type: (interface_type)) @declaration.type.interface
 (type_spec type_parameters: (_) @typeParameters type: (interface_type))
 (type_alias) @declaration.type.type_alias
 (type_alias type_parameters: (_) @typeParameters)
-((type_alias name: (type_identifier) @_n) @declaration.type.type_alias.public (#match? @_n "^[A-Z]"))
-((type_alias name: (type_identifier) @_n) @declaration.type.type_alias.private (#match? @_n "^[a-z_]"))
+((type_alias name: (identifier) @_n) @declaration.type.type_alias.public (#match? @_n "^[A-Z]"))
+((type_alias name: (identifier) @_n) @declaration.type.type_alias.private (#match? @_n "^[a-z_]"))
 (field_declaration) @declaration.member.field
 (field_declaration type: (_) @type)
-((field_declaration name: (field_identifier) @_n) @declaration.member.field.public (#match? @_n "^[A-Z]"))
-((field_declaration name: (field_identifier) @_n) @declaration.member.field.private (#match? @_n "^[a-z_]"))
+((field_declaration name: (identifier) @_n) @declaration.member.field.public (#match? @_n "^[A-Z]"))
+((field_declaration name: (identifier) @_n) @declaration.member.field.private (#match? @_n "^[a-z_]"))
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
 (import_spec) @clause.import
-(import_spec name: (package_identifier)) @clause.import.alias
+(import_spec name: (identifier)) @clause.import.alias
 (import_spec name: (dot)) @clause.import.wildcard
 (expression_case) @clause.case.switch
 (type_case) @clause.case.switch
@@ -69,9 +69,9 @@
 (type_switch_statement) @statement.switch
 (return_statement) @statement.return
 (break_statement) @statement.break
-(break_statement (label_name) @label)
+(break_statement (identifier) @label)
 (continue_statement) @statement.continue
-(continue_statement (label_name) @label)
+(continue_statement (identifier) @label)
 (labeled_statement) @statement.labeled
 (expression_statement (_) @element)
 (empty_statement) @statement.empty
@@ -97,7 +97,7 @@
 (composite_literal type: (slice_type)) @expression.collection.list
 (composite_literal type: (array_type)) @expression.collection.list
 (composite_literal type: (implicit_length_array_type)) @expression.collection.list
-(composite_literal type: (type_identifier)) @expression.collection.struct
+(composite_literal type: (identifier)) @expression.collection.struct
 (composite_literal type: (qualified_type)) @expression.collection.struct
 (composite_literal type: (generic_type)) @expression.collection.struct
 (composite_literal type: (struct_type)) @expression.collection.struct
@@ -173,11 +173,7 @@
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
 (identifier) @identifier
-(field_identifier) @identifier
-(type_identifier) @identifier
-(package_identifier) @identifier
 (qualified_type) @identifier.qualified
-(label_name) @identifier.label
 
 ; ── comment ────────────────────────────────────────────────────────────────────
 (comment_arm1) @comment.line

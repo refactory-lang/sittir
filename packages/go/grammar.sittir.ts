@@ -41,7 +41,7 @@ export default grammar(enrich(base), wire({
 			}
 		},
 		source_file: { '0/0/0/0/1': field('terminator'), '0/0/0/1/1': field('terminator') },
-		special_argument_list_group: { '2/0': field('trailing_comma') },
+		special_argument_list_group: { 0: field('type'), '1/0/1': field('expression'), '2/0': field('trailing_comma') },
 		type_conversion_expression: { '3/0': field('trailing_comma') },
 		// The extras' `\s` also matches `\n`, so the lexer reads a whole run of
 		// line breaks as this terminator; the rule says what the lexer reads.

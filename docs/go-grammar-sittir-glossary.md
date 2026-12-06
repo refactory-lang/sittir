@@ -20,8 +20,18 @@ its `elements`, the arm told apart by its keys (`elementsSeatOf`):
 ```ts
 go.build.sourceFile({
 	elements: [
-		{ topLevelDeclaration: go.build.packageClause({ packageIdentifier: 'main' }), terminator: go.build.sourceFileText('\n') },
+		{ topLevelDeclaration: go.build.packageClause({ identifier: 'main' }), terminator: go.build.sourceFileText('\n') },
 		{ statement: go.build.breakStatement(), terminator: go.build.sourceFileText('\n') }
 	]
 });
 ```
+
+### `special_argument_list_group` — the type and the expressions (`packages/go/grammar.sittir.ts`, `edits:`)
+
+Upstream's `special_argument_list`, the arguments of `make` and `new`, holds a
+type, then comma-separated expressions, then an optional trailing comma. Enrich
+lifts that sequence into the visible `special_argument_list_group`. A type and
+an expression can both be the word `identifier` (`make(T, n)`), so the two
+positional slots would hold the same kind and nothing would tell them apart
+(`untagged-slot-ambiguous`). The edits name the type at `0` `type` and each
+expression at `1/0/1` `expression`; the edit at `2/0` names the trailing comma.

@@ -180,11 +180,7 @@ export {
 	coerceToDoubleBlankline as buildDoubleBlankline,
 	coerceToIndent as buildIndent,
 	coerceToDedent as buildDedent,
-	coerceToPackageIdentifier as buildPackageIdentifier,
-	coerceToFieldIdentifier as buildFieldIdentifier,
-	coerceToTypeConstraint as buildTypeConstraint,
-	coerceToTypeIdentifier as buildTypeIdentifier,
-	coerceToLabelName as buildLabelName
+	coerceToTypeConstraint as buildTypeConstraint
 } from './coerce.js';
 
 export const importSpecList$seated: EmptyForm<

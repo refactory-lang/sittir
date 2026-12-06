@@ -347,7 +347,7 @@ const declaration_parameter$149_type = (value: declaration_parameter$149_type$It
 		return unnumbered('declaration.parameter.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 298])) return value;
+		if (seated(value, [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225])) return value;
 		if (seated(value, [260])) return b.interfaceType(value);
 		if (seated(value, [265])) return b.channelTypeBidirectional(value);
 		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
@@ -358,7 +358,7 @@ const declaration_parameter$149_type = (value: declaration_parameter$149_type$It
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.parameter.type', value);
@@ -619,7 +619,7 @@ const declaration_parameter_variadic$150_type = (value: declaration_parameter_va
 		return unnumbered('declaration.parameter.variadic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 298])) return value;
+		if (seated(value, [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225])) return value;
 		if (seated(value, [260])) return b.interfaceType(value);
 		if (seated(value, [265])) return b.channelTypeBidirectional(value);
 		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
@@ -630,7 +630,7 @@ const declaration_parameter_variadic$150_type = (value: declaration_parameter_va
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.variadic.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.parameter.variadic.type', value);
@@ -666,7 +666,7 @@ const declaration_type_parameter$147_bounds = (value: declaration_type_parameter
 		return unnumbered('declaration.type_parameter.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [297])) return value;
+		if (seated(value, [293])) return value;
 		return unseated('declaration.type_parameter.bounds', value);
 	}
 	return unbuilt('declaration.type_parameter.bounds', value);
@@ -843,9 +843,9 @@ const literal_string$227_elements = (value: literal_string$227_elements$Item) =>
 	}
 };
 type statement_break$188_label$Item =
-	| string
-	| PathInput<GoMap, 'identifier.label'>
-	| GoMap['nodes']['identifier.label'];
+	| Text<GoMap, 'identifier'>
+	| BuildInput<GoMap, 'identifier'>
+	| GoMap['nodes']['identifier'];
 const statement_break$188_label = (value: statement_break$188_label$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -855,15 +855,20 @@ const statement_break$188_label = (value: statement_break$188_label$Item) => {
 		return unnumbered('statement.break.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [295])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.break.label', value);
 	}
-	return unbuilt('statement.break.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.break.label', value);
+	}
 };
 type statement_continue$189_label$Item =
-	| string
-	| PathInput<GoMap, 'identifier.label'>
-	| GoMap['nodes']['identifier.label'];
+	| Text<GoMap, 'identifier'>
+	| BuildInput<GoMap, 'identifier'>
+	| GoMap['nodes']['identifier'];
 const statement_continue$189_label = (value: statement_continue$189_label$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -873,10 +878,15 @@ const statement_continue$189_label = (value: statement_continue$189_label$Item) 
 		return unnumbered('statement.continue.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [295])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.continue.label', value);
 	}
-	return unbuilt('statement.continue.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.continue.label', value);
+	}
 };
 type type_array$162_element$Item =
 	| Text<GoMap, 'identifier'>
@@ -1089,7 +1099,7 @@ const type_array$162_element = (value: type_array$162_element$Item) => {
 		return unnumbered('type.array.element', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 298])) return value;
+		if (seated(value, [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225])) return value;
 		if (seated(value, [260])) return b.interfaceType(value);
 		if (seated(value, [265])) return b.channelTypeBidirectional(value);
 		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
@@ -1100,7 +1110,7 @@ const type_array$162_element = (value: type_array$162_element$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.array.element', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('type.array.element', value);
@@ -1143,12 +1153,12 @@ const type_generic$157_type = (value: type_generic$157_type$Item) => {
 		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [225, 298])) return value;
+		if (seated(value, [1, 225])) return value;
 		return unseated('type.generic.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.generic.type', value);
+			return identifier$1(value);
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -1381,7 +1391,7 @@ const type_generic$157_typeArguments$item = (value: type_generic$157_typeArgumen
 		return unnumbered('type.generic.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 298])) return b.typeElem(value);
+		if (seated(value, [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225])) return b.typeElem(value);
 		if (seated(value, [260])) return b.typeElem(b.interfaceType(value));
 		if (seated(value, [265])) return b.typeElem(b.channelTypeBidirectional(value));
 		if (seated(value, [266])) return b.typeElem(b.channelTypeBidirectional(b.channelTypeSendOnly(value)));
@@ -1395,7 +1405,7 @@ const type_generic$157_typeArguments$item = (value: type_generic$157_typeArgumen
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.generic.typeArguments', value);
+			return b.typeElem(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('type.generic.typeArguments', value);
@@ -1633,7 +1643,7 @@ const type_parenthesized$155_type = (value: type_parenthesized$155_type$Item) =>
 		return unnumbered('type.parenthesized.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 298])) return value;
+		if (seated(value, [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225])) return value;
 		if (seated(value, [260])) return b.interfaceType(value);
 		if (seated(value, [265])) return b.channelTypeBidirectional(value);
 		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
@@ -1644,7 +1654,7 @@ const type_parenthesized$155_type = (value: type_parenthesized$155_type$Item) =>
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.parenthesized.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('type.parenthesized.type', value);
@@ -1882,7 +1892,7 @@ const type_pointer$159_type = (value: type_pointer$159_type$Item) => {
 		return unnumbered('type.pointer.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 298])) return value;
+		if (seated(value, [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225])) return value;
 		if (seated(value, [260])) return b.interfaceType(value);
 		if (seated(value, [265])) return b.channelTypeBidirectional(value);
 		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
@@ -1893,7 +1903,7 @@ const type_pointer$159_type = (value: type_pointer$159_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.pointer.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('type.pointer.type', value);

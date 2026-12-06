@@ -11,7 +11,7 @@ import type { NarrowTo } from '@sittir/types';
 // KindMembers — each supertype and enum kind, mapped to the kind ids it holds for.
 export interface KindMembers {
 	[TSKindId.SimpleType]:
-		| TSKindId.TypeIdentifier
+		| TSKindId.Identifier
 		| TSKindId.GenericType
 		| TSKindId.QualifiedType
 		| TSKindId.PointerType
@@ -674,25 +674,16 @@ export interface IsGuards {
 	pointerTypeFieldDeclarationArm<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.PointerTypeFieldDeclarationArm };
-	packageIdentifier<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.PackageIdentifier };
-	fieldIdentifier<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.FieldIdentifier };
 	typeConstraint<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TypeConstraint };
-	labelName<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.LabelName };
 	kind<K extends keyof NamespaceMap>(v: { readonly $type: number }, kind: K): v is { readonly $type: number };
 	readonly type: {
 		<T extends { readonly $type: number } | number>(
 			v: T
 		): v is NarrowTo<
 			T,
-			| TSKindId.TypeIdentifier
+			| TSKindId.Identifier
 			| TSKindId.GenericType
 			| TSKindId.QualifiedType
 			| TSKindId.PointerType
@@ -717,7 +708,7 @@ export interface IsGuards {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.SimpleType]>;
 		identifier<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TypeIdentifier };
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.Identifier };
 		generic<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.GenericType };
@@ -960,12 +951,8 @@ export interface IsGuards {
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ImportSpecListArm };
 }
 
-const _supertype_type_ids = new Set<number>([
-	298, 157, 225, 159, 163, 167, 160, 162, 170, 265, 266, 267, 172, 164, 155
-]);
-const _supertype_simpleType_ids = new Set<number>([
-	298, 157, 225, 159, 163, 167, 160, 162, 170, 265, 266, 267, 172, 164
-]);
+const _supertype_type_ids = new Set<number>([1, 157, 225, 159, 163, 167, 160, 162, 170, 265, 266, 267, 172, 164, 155]);
+const _supertype_simpleType_ids = new Set<number>([1, 157, 225, 159, 163, 167, 160, 162, 170, 265, 266, 267, 172, 164]);
 const _supertype_channelType_ids = new Set<number>([265, 266, 267]);
 const _supertype_statement_ids = new Set<number>([
 	139, 152, 141, 178, 179, 181, 182, 183, 184, 191, 192, 193, 194, 195, 198, 201, 204, 185, 187, 188, 189, 190, 173, 176
@@ -1056,7 +1043,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		(v: unknown): boolean =>
 			test(v, kinds);
 	const _kind_ParenthesizedType_guard = _g(TSKindId.ParenthesizedType);
-	const _kind_TypeIdentifier_guard = _g(TSKindId.TypeIdentifier);
+	const _kind_Identifier_guard = _g(TSKindId.Identifier);
 	const _kind_GenericType_guard = _g(TSKindId.GenericType);
 	const _kind_QualifiedType_guard = _g(TSKindId.QualifiedType);
 	const _kind_PointerType_guard = _g(TSKindId.PointerType);
@@ -1209,16 +1196,12 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_InterfaceTypeGroup_guard = _g(TSKindId.InterfaceTypeGroup);
 	const _kind_SpecialArgumentListGroup_guard = _g(TSKindId.SpecialArgumentListGroup);
 	const _kind_PointerTypeFieldDeclarationArm_guard = _g(TSKindId.PointerTypeFieldDeclarationArm);
-	const _kind_PackageIdentifier_guard = _g(TSKindId.PackageIdentifier);
-	const _kind_FieldIdentifier_guard = _g(TSKindId.FieldIdentifier);
 	const _kind_TypeConstraint_guard = _g(TSKindId.TypeConstraint);
-	const _kind_LabelName_guard = _g(TSKindId.LabelName);
 	const _kind_SourceFileText_guard = _g(TSKindId.SourceFileText);
 	const _kind_Dot_guard = _mg(TSKindId.Dot);
 	const _kind_BlankIdentifier_guard = _mg(TSKindId.BlankIdentifier);
 	const _kind_EmptyStatement_guard = _mg(TSKindId.EmptyStatement);
 	const _kind_FallthroughStatement_guard = _mg(TSKindId.FallthroughStatement);
-	const _kind_Identifier_guard = _g(TSKindId.Identifier);
 	const _kind_Nil_guard = _mg(TSKindId.Nil);
 	const _kind_True_guard = _mg(TSKindId.True);
 	const _kind_False_guard = _mg(TSKindId.False);
@@ -1343,7 +1326,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm5: _kind_RuneLiteralArm2Arm5_guard
 	});
 	const _supertype_simpleType_guard = _vg(_mg(156), {
-		identifier: _kind_TypeIdentifier_guard,
+		identifier: _kind_Identifier_guard,
 		generic: _kind_GenericType_guard,
 		qualified: _kind_QualifiedType_guard,
 		pointer: _kind_PointerType_guard,
@@ -1529,10 +1512,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		channelTypeSendOnly: _kind_ChannelTypeSendOnly_guard,
 		channelTypeReceiveOnly: _kind_ChannelTypeReceiveOnly_guard,
 		pointerTypeFieldDeclarationArm: _kind_PointerTypeFieldDeclarationArm_guard,
-		packageIdentifier: _kind_PackageIdentifier_guard,
-		fieldIdentifier: _kind_FieldIdentifier_guard,
 		typeConstraint: _kind_TypeConstraint_guard,
-		labelName: _kind_LabelName_guard,
 		kind: (v: { readonly $type: number }, k: number): boolean => typeof v !== 'number' && test(v, _kinds(k)),
 		type: _supertype_type_guard,
 		simpleType: _supertype_simpleType_guard,

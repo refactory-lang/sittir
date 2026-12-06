@@ -83,7 +83,6 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceArm4
 		| TSKindId.EscapeSequenceArm5
 		| TSKindId.False
-		| TSKindId.FieldIdentifier
 		| TSKindId.FloatLiteralArm1
 		| TSKindId.FloatLiteralArm2
 		| TSKindId.FloatLiteralArm3
@@ -112,9 +111,7 @@ export interface PortableIds {
 		| TSKindId.IntLiteralArm5
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.InterpretedStringLiteralContent
-		| TSKindId.LabelName
 		| TSKindId.Nil
-		| TSKindId.PackageIdentifier
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.QualifiedType
 		| TSKindId.RawStringLiteral
@@ -130,7 +127,6 @@ export interface PortableIds {
 		| TSKindId.True
 		| TSKindId.TypeAssertionExpression
 		| TSKindId.TypeConversionExpression
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeInstantiationExpression
 		| TSKindId.UnaryExpression;
 	'expression.assignment': TSKindId.AssignmentStatement;
@@ -178,13 +174,7 @@ export interface PortableIds {
 	'expression.collection.map': TSKindId.CompositeLiteral;
 	'expression.collection.struct': TSKindId.CompositeLiteral;
 	'expression.function': TSKindId.FuncLiteral;
-	'expression.identifier':
-		| TSKindId.FieldIdentifier
-		| TSKindId.Identifier
-		| TSKindId.LabelName
-		| TSKindId.PackageIdentifier
-		| TSKindId.QualifiedType
-		| TSKindId.TypeIdentifier;
+	'expression.identifier': TSKindId.Identifier | TSKindId.QualifiedType;
 	'expression.instantiation': TSKindId.TypeInstantiationExpression;
 	'expression.literal':
 		| TSKindId.EscapeSequenceArm1
@@ -242,14 +232,7 @@ export interface PortableIds {
 	'expression.update.decrement': TSKindId.DecStatement;
 	'expression.update.increment': TSKindId.IncStatement;
 	file: TSKindId.SourceFile;
-	identifier:
-		| TSKindId.FieldIdentifier
-		| TSKindId.Identifier
-		| TSKindId.LabelName
-		| TSKindId.PackageIdentifier
-		| TSKindId.QualifiedType
-		| TSKindId.TypeIdentifier;
-	'identifier.label': TSKindId.LabelName;
+	identifier: TSKindId.Identifier | TSKindId.QualifiedType;
 	'identifier.qualified': TSKindId.QualifiedType;
 	literal:
 		| TSKindId.EscapeSequenceArm1
@@ -392,7 +375,6 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceArm4
 		| TSKindId.EscapeSequenceArm5
 		| TSKindId.False
-		| TSKindId.FieldIdentifier
 		| TSKindId.FloatLiteralArm1
 		| TSKindId.FloatLiteralArm2
 		| TSKindId.FloatLiteralArm3
@@ -419,9 +401,7 @@ export interface PortableIds {
 		| TSKindId.IntLiteralArm5
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.InterpretedStringLiteralContent
-		| TSKindId.LabelName
 		| TSKindId.Nil
-		| TSKindId.PackageIdentifier
 		| TSKindId.QualifiedType
 		| TSKindId.RawStringLiteral
 		| TSKindId.RawStringLiteralContent
@@ -432,15 +412,8 @@ export interface PortableIds {
 		| TSKindId.RuneLiteralArm2Arm4
 		| TSKindId.RuneLiteralArm2Arm5
 		| TSKindId.SelectorExpression
-		| TSKindId.True
-		| TSKindId.TypeIdentifier;
-	'pattern.identifier':
-		| TSKindId.FieldIdentifier
-		| TSKindId.Identifier
-		| TSKindId.LabelName
-		| TSKindId.PackageIdentifier
-		| TSKindId.QualifiedType
-		| TSKindId.TypeIdentifier;
+		| TSKindId.True;
+	'pattern.identifier': TSKindId.Identifier | TSKindId.QualifiedType;
 	'pattern.literal':
 		| TSKindId.EscapeSequenceArm1
 		| TSKindId.EscapeSequenceArm2
@@ -504,7 +477,6 @@ export interface PortableIds {
 		| TSKindId.ExpressionSwitchStatement
 		| TSKindId.False
 		| TSKindId.FieldDeclaration
-		| TSKindId.FieldIdentifier
 		| TSKindId.FloatLiteralArm1
 		| TSKindId.FloatLiteralArm2
 		| TSKindId.FloatLiteralArm3
@@ -537,12 +509,10 @@ export interface PortableIds {
 		| TSKindId.IntLiteralArm5
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.InterpretedStringLiteralContent
-		| TSKindId.LabelName
 		| TSKindId.LabeledStatement
 		| TSKindId.MethodDeclaration
 		| TSKindId.MethodElem
 		| TSKindId.Nil
-		| TSKindId.PackageIdentifier
 		| TSKindId.ParameterDeclaration
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.QualifiedType
@@ -562,7 +532,6 @@ export interface PortableIds {
 		| TSKindId.TypeAlias
 		| TSKindId.TypeAssertionExpression
 		| TSKindId.TypeConversionExpression
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeInstantiationExpression
 		| TSKindId.TypeParameterDeclaration
 		| TSKindId.TypeSpec
@@ -599,7 +568,6 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceArm4
 		| TSKindId.EscapeSequenceArm5
 		| TSKindId.False
-		| TSKindId.FieldIdentifier
 		| TSKindId.FloatLiteralArm1
 		| TSKindId.FloatLiteralArm2
 		| TSKindId.FloatLiteralArm3
@@ -628,9 +596,7 @@ export interface PortableIds {
 		| TSKindId.IntLiteralArm5
 		| TSKindId.InterpretedStringLiteral
 		| TSKindId.InterpretedStringLiteralContent
-		| TSKindId.LabelName
 		| TSKindId.Nil
-		| TSKindId.PackageIdentifier
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.QualifiedType
 		| TSKindId.RawStringLiteral
@@ -646,7 +612,6 @@ export interface PortableIds {
 		| TSKindId.True
 		| TSKindId.TypeAssertionExpression
 		| TSKindId.TypeConversionExpression
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeInstantiationExpression
 		| TSKindId.UnaryExpression;
 	'statement.if': TSKindId.IfStatement;
@@ -660,29 +625,19 @@ export interface PortableIds {
 	type:
 		| TSKindId.PointerTypeFieldDeclarationArm
 		| TSKindId.ArrayType
-		| TSKindId.FieldIdentifier
 		| TSKindId.FunctionType
 		| TSKindId.GenericType
 		| TSKindId.Identifier
 		| TSKindId.ImplicitLengthArrayType
-		| TSKindId.LabelName
-		| TSKindId.PackageIdentifier
 		| TSKindId.ParenthesizedType
 		| TSKindId.PointerType
 		| TSKindId.QualifiedType
 		| TSKindId.SliceType
-		| TSKindId.StructType
-		| TSKindId.TypeIdentifier;
+		| TSKindId.StructType;
 	'type.array': TSKindId.ArrayType | TSKindId.ImplicitLengthArrayType | TSKindId.SliceType;
 	'type.function': TSKindId.FunctionType;
 	'type.generic': TSKindId.GenericType;
-	'type.identifier':
-		| TSKindId.FieldIdentifier
-		| TSKindId.Identifier
-		| TSKindId.LabelName
-		| TSKindId.PackageIdentifier
-		| TSKindId.QualifiedType
-		| TSKindId.TypeIdentifier;
+	'type.identifier': TSKindId.Identifier | TSKindId.QualifiedType;
 	'type.object': TSKindId.StructType;
 	'type.parenthesized': TSKindId.ParenthesizedType;
 	'type.pointer': TSKindId.PointerTypeFieldDeclarationArm | TSKindId.PointerType;
@@ -798,7 +753,6 @@ export interface PortableTexts {
 	'expression.update.increment': never;
 	file: never;
 	identifier: never;
-	'identifier.label': never;
 	'identifier.qualified': never;
 	literal: never;
 	'literal.boolean': never;
@@ -1114,12 +1068,7 @@ export interface PortableKindsAt {
 	'expression.update.decrement': { readonly $path: 'expression.update.decrement' };
 	'expression.update.increment': { readonly $path: 'expression.update.increment' };
 	file: { readonly $path: 'file' };
-	identifier: {
-		readonly $path: 'identifier';
-		readonly label: PortableKindsAt['identifier.label'];
-		readonly qualified: PortableKindsAt['identifier.qualified'];
-	};
-	'identifier.label': { readonly $path: 'identifier.label' };
+	identifier: { readonly $path: 'identifier'; readonly qualified: PortableKindsAt['identifier.qualified'] };
 	'identifier.qualified': { readonly $path: 'identifier.qualified' };
 	literal: {
 		readonly $path: 'literal';
@@ -1945,15 +1894,8 @@ export interface PortableIsAt {
 	> & {};
 	file: PortableGuard<PortableIds['file'], GoNode, TSKindId, PortableTexts['file']> & {};
 	identifier: PortableGuard<PortableIds['identifier'], GoNode, TSKindId, PortableTexts['identifier']> & {
-		readonly label: PortableIsAt['identifier.label'];
 		readonly qualified: PortableIsAt['identifier.qualified'];
 	};
-	'identifier.label': PortableGuard<
-		PortableIds['identifier.label'],
-		GoNode,
-		TSKindId,
-		PortableTexts['identifier.label']
-	> & {};
 	'identifier.qualified': PortableGuard<
 		PortableIds['identifier.qualified'],
 		GoNode,
@@ -2343,7 +2285,6 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceArm4,
 				TSKindId.EscapeSequenceArm5,
 				TSKindId.False,
-				TSKindId.FieldIdentifier,
 				TSKindId.FloatLiteralArm1,
 				TSKindId.FloatLiteralArm2,
 				TSKindId.FloatLiteralArm3,
@@ -2372,9 +2313,7 @@ const table: PortableTable = {
 				TSKindId.IntLiteralArm5,
 				TSKindId.InterpretedStringLiteral,
 				TSKindId.InterpretedStringLiteralContent,
-				TSKindId.LabelName,
 				TSKindId.Nil,
-				TSKindId.PackageIdentifier,
 				TSKindId.ParenthesizedExpression,
 				TSKindId.QualifiedType,
 				TSKindId.RawStringLiteral,
@@ -2390,7 +2329,6 @@ const table: PortableTable = {
 				TSKindId.True,
 				TSKindId.TypeAssertionExpression,
 				TSKindId.TypeConversionExpression,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeInstantiationExpression,
 				TSKindId.UnaryExpression
 			],
@@ -2443,14 +2381,7 @@ const table: PortableTable = {
 		'expression.collection.struct': { ids: [TSKindId.CompositeLiteral], exact: false },
 		'expression.function': { ids: [TSKindId.FuncLiteral], exact: true },
 		'expression.identifier': {
-			ids: [
-				TSKindId.FieldIdentifier,
-				TSKindId.Identifier,
-				TSKindId.LabelName,
-				TSKindId.PackageIdentifier,
-				TSKindId.QualifiedType,
-				TSKindId.TypeIdentifier
-			],
+			ids: [TSKindId.Identifier, TSKindId.QualifiedType],
 			exact: true,
 			targets: ['identifier']
 		},
@@ -2516,18 +2447,7 @@ const table: PortableTable = {
 		'expression.update.decrement': { ids: [TSKindId.DecStatement], exact: true },
 		'expression.update.increment': { ids: [TSKindId.IncStatement], exact: true },
 		file: { ids: [TSKindId.SourceFile], exact: true },
-		identifier: {
-			ids: [
-				TSKindId.FieldIdentifier,
-				TSKindId.Identifier,
-				TSKindId.LabelName,
-				TSKindId.PackageIdentifier,
-				TSKindId.QualifiedType,
-				TSKindId.TypeIdentifier
-			],
-			exact: true
-		},
-		'identifier.label': { ids: [TSKindId.LabelName], exact: true },
+		identifier: { ids: [TSKindId.Identifier, TSKindId.QualifiedType], exact: true },
 		'identifier.qualified': { ids: [TSKindId.QualifiedType], exact: true },
 		literal: {
 			ids: [
@@ -2706,7 +2626,6 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceArm4,
 				TSKindId.EscapeSequenceArm5,
 				TSKindId.False,
-				TSKindId.FieldIdentifier,
 				TSKindId.FloatLiteralArm1,
 				TSKindId.FloatLiteralArm2,
 				TSKindId.FloatLiteralArm3,
@@ -2733,9 +2652,7 @@ const table: PortableTable = {
 				TSKindId.IntLiteralArm5,
 				TSKindId.InterpretedStringLiteral,
 				TSKindId.InterpretedStringLiteralContent,
-				TSKindId.LabelName,
 				TSKindId.Nil,
-				TSKindId.PackageIdentifier,
 				TSKindId.QualifiedType,
 				TSKindId.RawStringLiteral,
 				TSKindId.RawStringLiteralContent,
@@ -2746,24 +2663,12 @@ const table: PortableTable = {
 				TSKindId.RuneLiteralArm2Arm4,
 				TSKindId.RuneLiteralArm2Arm5,
 				TSKindId.SelectorExpression,
-				TSKindId.True,
-				TSKindId.TypeIdentifier
+				TSKindId.True
 			],
 			exact: true,
 			targets: ['expression.member', 'expression.subscript', 'identifier', 'literal']
 		},
-		'pattern.identifier': {
-			ids: [
-				TSKindId.FieldIdentifier,
-				TSKindId.Identifier,
-				TSKindId.LabelName,
-				TSKindId.PackageIdentifier,
-				TSKindId.QualifiedType,
-				TSKindId.TypeIdentifier
-			],
-			exact: true,
-			targets: ['identifier']
-		},
+		'pattern.identifier': { ids: [TSKindId.Identifier, TSKindId.QualifiedType], exact: true, targets: ['identifier'] },
 		'pattern.literal': {
 			ids: [
 				TSKindId.EscapeSequenceArm1,
@@ -2833,7 +2738,6 @@ const table: PortableTable = {
 				TSKindId.ExpressionSwitchStatement,
 				TSKindId.False,
 				TSKindId.FieldDeclaration,
-				TSKindId.FieldIdentifier,
 				TSKindId.FloatLiteralArm1,
 				TSKindId.FloatLiteralArm2,
 				TSKindId.FloatLiteralArm3,
@@ -2866,12 +2770,10 @@ const table: PortableTable = {
 				TSKindId.IntLiteralArm5,
 				TSKindId.InterpretedStringLiteral,
 				TSKindId.InterpretedStringLiteralContent,
-				TSKindId.LabelName,
 				TSKindId.LabeledStatement,
 				TSKindId.MethodDeclaration,
 				TSKindId.MethodElem,
 				TSKindId.Nil,
-				TSKindId.PackageIdentifier,
 				TSKindId.ParameterDeclaration,
 				TSKindId.ParenthesizedExpression,
 				TSKindId.QualifiedType,
@@ -2891,7 +2793,6 @@ const table: PortableTable = {
 				TSKindId.TypeAlias,
 				TSKindId.TypeAssertionExpression,
 				TSKindId.TypeConversionExpression,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeInstantiationExpression,
 				TSKindId.TypeParameterDeclaration,
 				TSKindId.TypeSpec,
@@ -2938,7 +2839,6 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceArm4,
 				TSKindId.EscapeSequenceArm5,
 				TSKindId.False,
-				TSKindId.FieldIdentifier,
 				TSKindId.FloatLiteralArm1,
 				TSKindId.FloatLiteralArm2,
 				TSKindId.FloatLiteralArm3,
@@ -2967,9 +2867,7 @@ const table: PortableTable = {
 				TSKindId.IntLiteralArm5,
 				TSKindId.InterpretedStringLiteral,
 				TSKindId.InterpretedStringLiteralContent,
-				TSKindId.LabelName,
 				TSKindId.Nil,
-				TSKindId.PackageIdentifier,
 				TSKindId.ParenthesizedExpression,
 				TSKindId.QualifiedType,
 				TSKindId.RawStringLiteral,
@@ -2985,7 +2883,6 @@ const table: PortableTable = {
 				TSKindId.True,
 				TSKindId.TypeAssertionExpression,
 				TSKindId.TypeConversionExpression,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeInstantiationExpression,
 				TSKindId.UnaryExpression
 			],
@@ -3004,19 +2901,15 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.PointerTypeFieldDeclarationArm,
 				TSKindId.ArrayType,
-				TSKindId.FieldIdentifier,
 				TSKindId.FunctionType,
 				TSKindId.GenericType,
 				TSKindId.Identifier,
 				TSKindId.ImplicitLengthArrayType,
-				TSKindId.LabelName,
-				TSKindId.PackageIdentifier,
 				TSKindId.ParenthesizedType,
 				TSKindId.PointerType,
 				TSKindId.QualifiedType,
 				TSKindId.SliceType,
-				TSKindId.StructType,
-				TSKindId.TypeIdentifier
+				TSKindId.StructType
 			],
 			exact: true,
 			targets: ['identifier']
@@ -3024,18 +2917,7 @@ const table: PortableTable = {
 		'type.array': { ids: [TSKindId.ArrayType, TSKindId.ImplicitLengthArrayType, TSKindId.SliceType], exact: true },
 		'type.function': { ids: [TSKindId.FunctionType], exact: true },
 		'type.generic': { ids: [TSKindId.GenericType], exact: true },
-		'type.identifier': {
-			ids: [
-				TSKindId.FieldIdentifier,
-				TSKindId.Identifier,
-				TSKindId.LabelName,
-				TSKindId.PackageIdentifier,
-				TSKindId.QualifiedType,
-				TSKindId.TypeIdentifier
-			],
-			exact: true,
-			targets: ['identifier']
-		},
+		'type.identifier': { ids: [TSKindId.Identifier, TSKindId.QualifiedType], exact: true, targets: ['identifier'] },
 		'type.object': { ids: [TSKindId.StructType], exact: true },
 		'type.parenthesized': { ids: [TSKindId.ParenthesizedType], exact: true },
 		'type.pointer': { ids: [TSKindId.PointerTypeFieldDeclarationArm, TSKindId.PointerType], exact: true }
@@ -3229,7 +3111,7 @@ const table: PortableTable = {
 			{
 				path: 'expression.collection.struct',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [298], slots: { '218': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '218': 0 } } }]
 			},
 			{
 				path: 'expression.collection.struct',
@@ -3277,29 +3159,20 @@ const table: PortableTable = {
 				path: 'declaration.member.field.public',
 				within: [],
 				test: [
-					{
-						up: 0,
-						via: [{ slots: { '166': 0 } }, { slots: { '294': 0 } }],
-						plan: { op: 'match', pattern: '^[A-Z]', self: true }
-					},
-					{ up: 0, via: [], plan: { op: 'is', types: [294], slots: { '166': 0 } } }
+					{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z]', slots: { '166': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '166': 0 } } }
 				]
 			},
 			{
 				path: 'declaration.member.field.private',
 				within: [],
 				test: [
-					{
-						up: 0,
-						via: [{ slots: { '166': 0 } }, { slots: { '294': 0 } }],
-						plan: { op: 'match', pattern: '^[a-z_]', self: true }
-					},
-					{ up: 0, via: [], plan: { op: 'is', types: [294], slots: { '166': 0 } } }
+					{ up: 0, via: [], plan: { op: 'match', pattern: '^[a-z_]', slots: { '166': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '166': 0 } } }
 				]
 			},
 			{ path: 'declaration.member.field', within: [], test: [] }
 		],
-		[TSKindId.FieldIdentifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.FloatLiteralArm1]: [{ path: 'literal.number.float', within: [], test: [] }],
 		[TSKindId.FloatLiteralArm2]: [{ path: 'literal.number.float', within: [], test: [] }],
 		[TSKindId.FloatLiteralArm3]: [{ path: 'literal.number.float', within: [], test: [] }],
@@ -3359,7 +3232,7 @@ const table: PortableTable = {
 			{
 				path: 'clause.import.alias',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [296], slots: { '135': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '135': 0 } } }]
 			},
 			{
 				path: 'clause.import.wildcard',
@@ -3387,36 +3260,22 @@ const table: PortableTable = {
 		[TSKindId.InterpretedStringLiteral]: [{ path: 'literal.string', within: [], test: [] }],
 		[TSKindId.InterpretedStringLiteralContent]: [{ path: 'literal.string.text', within: [], test: [] }],
 		[TSKindId.KeyedElement]: [{ path: 'element.pair', within: [], test: [] }],
-		[TSKindId.LabelName]: [{ path: 'identifier.label', within: [], test: [] }],
 		[TSKindId.LabeledStatement]: [{ path: 'statement.labeled', within: [], test: [] }],
 		[TSKindId.MethodDeclaration]: [
 			{
 				path: 'declaration.member.method.public',
 				within: [],
-				test: [
-					{
-						up: 0,
-						via: [{ slots: { '145': 1 } }, { slots: { '294': 0 } }],
-						plan: { op: 'match', pattern: '^[A-Z]', self: true }
-					}
-				]
+				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z]', slots: { '145': 1 } } }]
 			},
 			{
 				path: 'declaration.member.method.private',
 				within: [],
-				test: [
-					{
-						up: 0,
-						via: [{ slots: { '145': 1 } }, { slots: { '294': 0 } }],
-						plan: { op: 'match', pattern: '^[a-z_]', self: true }
-					}
-				]
+				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^[a-z_]', slots: { '145': 1 } } }]
 			},
 			{ path: 'declaration.member.method', within: [], test: [] }
 		],
 		[TSKindId.MethodElem]: [{ path: 'declaration.member.method.signature', within: [], test: [] }],
 		[TSKindId.Nil]: [{ path: 'literal.null', within: [], test: [] }],
-		[TSKindId.PackageIdentifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.ParameterDeclaration]: [{ path: 'declaration.parameter', within: [], test: [] }],
 		[TSKindId.ParenthesizedExpression]: [{ path: 'expression.parenthesized', within: [], test: [] }],
 		[TSKindId.ParenthesizedType]: [{ path: 'type.parenthesized', within: [], test: [] }],
@@ -3445,24 +3304,12 @@ const table: PortableTable = {
 			{
 				path: 'declaration.type.type_alias.public',
 				within: [],
-				test: [
-					{
-						up: 0,
-						via: [{ slots: { '151': 0 } }, { slots: { '298': 0 } }],
-						plan: { op: 'match', pattern: '^[A-Z]', self: true }
-					}
-				]
+				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z]', slots: { '151': 0 } } }]
 			},
 			{
 				path: 'declaration.type.type_alias.private',
 				within: [],
-				test: [
-					{
-						up: 0,
-						via: [{ slots: { '151': 0 } }, { slots: { '298': 0 } }],
-						plan: { op: 'match', pattern: '^[a-z_]', self: true }
-					}
-				]
+				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^[a-z_]', slots: { '151': 0 } } }]
 			},
 			{ path: 'declaration.type.type_alias', within: [], test: [] }
 		],
@@ -3470,7 +3317,6 @@ const table: PortableTable = {
 		[TSKindId.TypeCase]: [{ path: 'clause.case.switch', within: [], test: [] }],
 		[TSKindId.TypeConstraint]: [{ path: 'clause.bounds', within: [], test: [] }],
 		[TSKindId.TypeConversionExpression]: [{ path: 'expression.cast.conversion', within: [], test: [] }],
-		[TSKindId.TypeIdentifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.TypeInstantiationExpression]: [{ path: 'expression.instantiation', within: [], test: [] }],
 		[TSKindId.TypeParameterDeclaration]: [{ path: 'declaration.type_parameter', within: [], test: [] }],
 		[TSKindId.TypeSpec]: [
@@ -3478,11 +3324,7 @@ const table: PortableTable = {
 				path: 'declaration.type.struct.public',
 				within: [],
 				test: [
-					{
-						up: 0,
-						via: [{ slots: { '153': 0 } }, { slots: { '298': 0 } }],
-						plan: { op: 'match', pattern: '^[A-Z]', self: true }
-					},
+					{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z]', slots: { '153': 0 } } },
 					{ up: 0, via: [], plan: { op: 'is', types: [163], slots: { '153': 2 } } }
 				]
 			},
@@ -3490,11 +3332,7 @@ const table: PortableTable = {
 				path: 'declaration.type.struct.private',
 				within: [],
 				test: [
-					{
-						up: 0,
-						via: [{ slots: { '153': 0 } }, { slots: { '298': 0 } }],
-						plan: { op: 'match', pattern: '^[a-z_]', self: true }
-					},
+					{ up: 0, via: [], plan: { op: 'match', pattern: '^[a-z_]', slots: { '153': 0 } } },
 					{ up: 0, via: [], plan: { op: 'is', types: [163], slots: { '153': 2 } } }
 				]
 			},

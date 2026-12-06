@@ -295,12 +295,7 @@ export enum TSKindId {
 	TypesRepeat1 = 290,
 	LiteralValueElementsRepeat1 = 291,
 	ConstDeclarationArmRepeat1 = 292,
-	SpecialArgumentListGroupRepeat1 = 293,
-	FieldIdentifier = 294,
-	LabelName = 295,
-	PackageIdentifier = 296,
-	TypeConstraint = 297,
-	TypeIdentifier = 298,
+	TypeConstraint = 293,
 	Error = 65535
 }
 Object.freeze(TSKindId);

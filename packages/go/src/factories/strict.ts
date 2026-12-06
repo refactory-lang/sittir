@@ -180,11 +180,7 @@ export {
 	buildDoubleBlankline,
 	buildIndent,
 	buildDedent,
-	buildPackageIdentifier,
-	buildFieldIdentifier,
-	buildTypeConstraint,
-	buildTypeIdentifier,
-	buildLabelName
+	buildTypeConstraint
 } from './raw.js';
 
 export const importSpecList$seated: EmptyForm<

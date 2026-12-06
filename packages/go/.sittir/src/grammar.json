@@ -2189,13 +2189,8 @@
           "type": "FIELD",
           "name": "label",
           "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "identifier"
-            },
-            "named": true,
-            "value": "label_name"
+            "type": "SYMBOL",
+            "name": "identifier"
           }
         },
         {
@@ -2222,13 +2217,8 @@
           "type": "FIELD",
           "name": "label",
           "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "identifier"
-            },
-            "named": true,
-            "value": "label_name"
+            "type": "SYMBOL",
+            "name": "identifier"
           }
         },
         {
@@ -2259,13 +2249,8 @@
               "type": "FIELD",
               "name": "label",
               "content": {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "identifier"
-                },
-                "named": true,
-                "value": "label_name"
+                "type": "SYMBOL",
+                "name": "identifier"
               },
               "metadata": {
                 "fieldSource": "override"
@@ -2292,13 +2277,8 @@
               "type": "FIELD",
               "name": "label",
               "content": {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "identifier"
-                },
-                "named": true,
-                "value": "label_name"
+                "type": "SYMBOL",
+                "name": "identifier"
               },
               "metadata": {
                 "fieldSource": "override"
@@ -2319,13 +2299,15 @@
           "value": "goto"
         },
         {
-          "type": "ALIAS",
+          "type": "FIELD",
+          "name": "identifier",
           "content": {
             "type": "SYMBOL",
             "name": "identifier"
           },
-          "named": true,
-          "value": "label_name"
+          "metadata": {
+            "fieldSource": "enriched"
+          }
         }
       ]
     },
@@ -4194,31 +4176,16 @@
       "value": "[_\\p{XID_Start}][_\\p{XID_Continue}]*"
     },
     "_type_identifier": {
-      "type": "ALIAS",
-      "content": {
-        "type": "SYMBOL",
-        "name": "identifier"
-      },
-      "named": true,
-      "value": "type_identifier"
+      "type": "SYMBOL",
+      "name": "identifier"
     },
     "_field_identifier": {
-      "type": "ALIAS",
-      "content": {
-        "type": "SYMBOL",
-        "name": "identifier"
-      },
-      "named": true,
-      "value": "field_identifier"
+      "type": "SYMBOL",
+      "name": "identifier"
     },
     "_package_identifier": {
-      "type": "ALIAS",
-      "content": {
-        "type": "SYMBOL",
-        "name": "identifier"
-      },
-      "named": true,
-      "value": "package_identifier"
+      "type": "SYMBOL",
+      "name": "identifier"
     },
     "_string_literal": {
       "type": "CHOICE",
@@ -9378,8 +9345,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "_type"
+          "type": "FIELD",
+          "name": "type",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_type"
+          },
+          "metadata": {
+            "fieldSource": "override"
+          }
         },
         {
           "type": "REPEAT",
@@ -9391,8 +9365,15 @@
                 "value": ","
               },
               {
-                "type": "SYMBOL",
-                "name": "_expression"
+                "type": "FIELD",
+                "name": "expression",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_expression"
+                },
+                "metadata": {
+                  "fieldSource": "override"
+                }
               }
             ]
           }

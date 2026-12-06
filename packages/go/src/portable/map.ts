@@ -5128,10 +5128,10 @@ export interface GoMap extends V.GrammarMap {
 			readonly $text: PortableTexts['pattern.wildcard'];
 		};
 		readonly 'statement.break': {
-			readonly label: V.Read<GoMap, 'identifier.label'>;
+			readonly label: V.Read<GoMap, 'identifier'>;
 		};
 		readonly 'statement.continue': {
-			readonly label: V.Read<GoMap, 'identifier.label'>;
+			readonly label: V.Read<GoMap, 'identifier'>;
 		};
 		readonly 'statement.empty': {
 			readonly $text: PortableTexts['statement.empty'];
@@ -5303,7 +5303,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'content'>;
 		};
 		readonly 'statement.labeled': {
-			readonly label: V.Read<GoMap, 'identifier.label'>;
+			readonly label: V.Read<GoMap, 'identifier'>;
 			readonly $forms: V.Form<'label' | 'statement'>;
 		};
 		readonly 'statement.loop': {
@@ -5747,12 +5747,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly 'expression.update.decrement': TSKindId.DecStatement;
 			readonly 'expression.update.increment': TSKindId.IncStatement;
 			readonly file: TSKindId.SourceFile;
-			readonly identifier:
-				| TSKindId.FieldIdentifier
-				| TSKindId.Identifier
-				| TSKindId.PackageIdentifier
-				| TSKindId.TypeIdentifier;
-			readonly 'identifier.label': TSKindId.LabelName;
+			readonly identifier: TSKindId.Identifier;
 			readonly 'identifier.qualified': TSKindId.QualifiedType;
 			readonly 'literal.boolean.false': TSKindId.False;
 			readonly 'literal.boolean.true': TSKindId.True;
@@ -5911,7 +5906,6 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'expression.update.increment': never;
 		readonly file: never;
 		readonly identifier: never;
-		readonly 'identifier.label': never;
 		readonly 'identifier.qualified': never;
 		readonly 'literal.boolean.false': never;
 		readonly 'literal.boolean.true': never;
@@ -5967,9 +5961,6 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.type_alias.public': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type_parameter': { readonly bounds: 'clause.bounds' };
 		readonly 'expression.collection.list': { readonly type: 'type.array' };
-		readonly 'statement.break': { readonly label: 'identifier.label' };
-		readonly 'statement.continue': { readonly label: 'identifier.label' };
-		readonly 'statement.labeled': { readonly label: 'identifier.label' };
 		readonly 'type.generic': { readonly type: 'identifier.qualified' };
 	};
 	readonly tails: {

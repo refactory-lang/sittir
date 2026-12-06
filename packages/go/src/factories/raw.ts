@@ -181,11 +181,7 @@ export const buildBlankline = O.buildBlankline;
 export const buildDoubleBlankline = O.buildDoubleBlankline;
 export const buildIndent = O.buildIndent;
 export const buildDedent = O.buildDedent;
-export const buildPackageIdentifier = dispatched(() => backend().buildPackageIdentifier);
-export const buildFieldIdentifier = dispatched(() => backend().buildFieldIdentifier);
 export const buildTypeConstraint = dispatched(() => backend().buildTypeConstraint);
-export const buildTypeIdentifier = dispatched(() => backend().buildTypeIdentifier);
-export const buildLabelName = dispatched(() => backend().buildLabelName);
 
 export const _factoryMap = {
 	source_file: buildSourceFile,
@@ -362,10 +358,6 @@ export const _factoryMap = {
 	_double_blankline: buildDoubleBlankline,
 	_indent: buildIndent,
 	_dedent: buildDedent,
-	package_identifier: buildPackageIdentifier,
-	field_identifier: buildFieldIdentifier,
-	type_constraint: buildTypeConstraint,
-	type_identifier: buildTypeIdentifier,
-	label_name: buildLabelName
+	type_constraint: buildTypeConstraint
 } as const;
 export type _FactoryMap = typeof _factoryMap;

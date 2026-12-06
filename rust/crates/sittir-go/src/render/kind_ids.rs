@@ -300,19 +300,14 @@ pub const ARGUMENT_LIST_ELEMENTS_REPEAT1: KindId = KindId(289);
 pub const TYPES_REPEAT1: KindId = KindId(290);
 pub const LITERAL_VALUE_ELEMENTS_REPEAT1: KindId = KindId(291);
 pub const CONST_DECLARATION_ARM_REPEAT1: KindId = KindId(292);
-pub const SPECIAL_ARGUMENT_LIST_GROUP_REPEAT1: KindId = KindId(293);
-pub const _FIELD_IDENTIFIER: KindId = KindId(294);
-pub const _LABEL_NAME: KindId = KindId(295);
-pub const _PACKAGE_IDENTIFIER: KindId = KindId(296);
-pub const _TYPE_CONSTRAINT: KindId = KindId(297);
-pub const _TYPE_IDENTIFIER: KindId = KindId(298);
+pub const _TYPE_CONSTRAINT: KindId = KindId(293);
 pub const ERROR: KindId = KindId(65535);
 
 /// The bits a packed kind field takes: the least that holds every kind id below all-ones, which is `ERROR`.
 pub const KIND_BITS: u32 = 9;
 const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 
-/// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds whose template renders an inner side, and whether the grammar has trivia that isn't whitespace.
+/// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.
 pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {
     lists: &[KindId(143), KindId(238), KindId(239), KindId(240), KindId(241), KindId(242), KindId(243), KindId(244), KindId(245), KindId(248), KindId(249), KindId(250), KindId(253)],
     wrappers: &[],
@@ -327,16 +322,15 @@ pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_co
 /// The grammar's root kinds: a render whose root is one of them is a document.
 pub const ROOT_KINDS: &[KindId] = &[KindId(132)];
 
-/// The keyword tokens the grammar aliases to its word rule: a node of one of them, displayed as the word rule, reads as the word rule.
-pub const RELAXED_KEYWORDS: &[KindId] = &[KindId(47), KindId(48)];
-
-/// The display ids that stand for the word rule (an alias of it) and the keyword tokens aliased to each.
-pub const RELAXED_DISPLAYS: &[(KindId, &[KindId])] = &[];
-
-/// Whether a node with this grammar id and display id is a relaxed keyword (`ReadCtx::relaxes`).
+/// The kind a node with this grammar id and display id stamps: the display id where the grammar claims the node by it, or where the node is a token the display id folds (a keyword relaxed into its word rule among them), the grammar id everywhere else (`ReadCtx::decided_kind`).
 #[must_use]
-pub fn relaxes(grammar: KindId, display: KindId) -> bool {
-    display == KindId(1) && RELAXED_KEYWORDS.contains(&grammar)
+pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
+    match (grammar.0, display.0) {
+        (_, 293) => display,
+        (47 | 48, 1) => display,
+        (69, 68) => display,
+        _ => grammar,
+    }
 }
 
 /// Map a `KindId` back to its grammar kind string for diagnostics.
@@ -636,12 +630,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         290 => "types_repeat1", // "types_repeat1"
         291 => "literal_value_elements_repeat1", // "literal_value_elements_repeat1"
         292 => "const_declaration_arm_repeat1", // "const_declaration_arm_repeat1"
-        293 => "special_argument_list_group_repeat1", // "special_argument_list_group_repeat1"
-        294 => "field_identifier", // "_field_identifier"
-        295 => "label_name", // "_label_name"
-        296 => "package_identifier", // "_package_identifier"
-        297 => "type_constraint", // "_type_constraint"
-        298 => "type_identifier", // "_type_identifier"
+        293 => "type_constraint", // "_type_constraint"
         65535 => "ERROR", // "ERROR"
         _ => "<unknown>",
     }

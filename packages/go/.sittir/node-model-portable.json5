@@ -972,7 +972,7 @@
       "container": {
         "slot": "label",
         "kinds": [
-          "label_name"
+          "identifier"
         ],
         "terminals": [],
         "list": false
@@ -1235,7 +1235,7 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  298
+                  1
                 ],
                 "slots": {
                   "218": 0
@@ -1466,7 +1466,7 @@
       "container": {
         "slot": "label",
         "kinds": [
-          "label_name"
+          "identifier"
         ],
         "terminals": [],
         "list": false
@@ -1552,7 +1552,7 @@
       "container": {
         "slot": "label",
         "kinds": [
-          "label_name"
+          "identifier"
         ],
         "terminals": [],
         "list": false
@@ -1763,22 +1763,13 @@
           "test": [
             {
               "up": 0,
-              "via": [
-                {
-                  "slots": {
-                    "166": 0
-                  }
-                },
-                {
-                  "slots": {
-                    "294": 0
-                  }
-                }
-              ],
+              "via": [],
               "plan": {
                 "op": "match",
                 "pattern": "^[A-Z]",
-                "self": true
+                "slots": {
+                  "166": 0
+                }
               }
             },
             {
@@ -1787,7 +1778,7 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  294
+                  1
                 ],
                 "slots": {
                   "166": 0
@@ -1804,22 +1795,13 @@
           "test": [
             {
               "up": 0,
-              "via": [
-                {
-                  "slots": {
-                    "166": 0
-                  }
-                },
-                {
-                  "slots": {
-                    "294": 0
-                  }
-                }
-              ],
+              "via": [],
               "plan": {
                 "op": "match",
                 "pattern": "^[a-z_]",
-                "self": true
+                "slots": {
+                  "166": 0
+                }
               }
             },
             {
@@ -1828,7 +1810,7 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  294
+                  1
                 ],
                 "slots": {
                   "166": 0
@@ -1910,27 +1892,6 @@
         ],
         "terminals": [],
         "list": true
-      }
-    },
-    "field_identifier": {
-      "vocab": "identifier",
-      "read": [
-        {
-          "vocab": "identifier",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [],
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "identifier"
-        ],
-        "terminals": [],
-        "list": false
       }
     },
     "float_literal_arm1": {
@@ -2359,9 +2320,9 @@
     },
     "goto_statement": {
       "container": {
-        "slot": "label_name",
+        "slot": "identifier",
         "kinds": [
-          "label_name"
+          "identifier"
         ],
         "terminals": [],
         "list": false
@@ -2663,7 +2624,7 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  296
+                  1
                 ],
                 "slots": {
                   "135": 0
@@ -3034,27 +2995,6 @@
         }
       ]
     },
-    "label_name": {
-      "vocab": "identifier.label",
-      "read": [
-        {
-          "vocab": "identifier.label",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [],
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "identifier"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
     "labeled_statement": {
       "vocab": "statement.labeled",
       "read": [
@@ -3134,22 +3074,13 @@
           "test": [
             {
               "up": 0,
-              "via": [
-                {
-                  "slots": {
-                    "145": 1
-                  }
-                },
-                {
-                  "slots": {
-                    "294": 0
-                  }
-                }
-              ],
+              "via": [],
               "plan": {
                 "op": "match",
                 "pattern": "^[A-Z]",
-                "self": true
+                "slots": {
+                  "145": 1
+                }
               }
             }
           ]
@@ -3162,22 +3093,13 @@
           "test": [
             {
               "up": 0,
-              "via": [
-                {
-                  "slots": {
-                    "145": 1
-                  }
-                },
-                {
-                  "slots": {
-                    "294": 0
-                  }
-                }
-              ],
+              "via": [],
               "plan": {
                 "op": "match",
                 "pattern": "^[a-z_]",
-                "self": true
+                "slots": {
+                  "145": 1
+                }
               }
             }
           ]
@@ -3320,28 +3242,7 @@
     },
     "package_clause": {
       "container": {
-        "slot": "package_identifier",
-        "kinds": [
-          "package_identifier"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
-    "package_identifier": {
-      "vocab": "identifier",
-      "read": [
-        {
-          "vocab": "identifier",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [],
-      "container": {
-        "slot": "content",
+        "slot": "identifier",
         "kinds": [
           "identifier"
         ],
@@ -4075,22 +3976,13 @@
           "test": [
             {
               "up": 0,
-              "via": [
-                {
-                  "slots": {
-                    "151": 0
-                  }
-                },
-                {
-                  "slots": {
-                    "298": 0
-                  }
-                }
-              ],
+              "via": [],
               "plan": {
                 "op": "match",
                 "pattern": "^[A-Z]",
-                "self": true
+                "slots": {
+                  "151": 0
+                }
               }
             }
           ]
@@ -4103,22 +3995,13 @@
           "test": [
             {
               "up": 0,
-              "via": [
-                {
-                  "slots": {
-                    "151": 0
-                  }
-                },
-                {
-                  "slots": {
-                    "298": 0
-                  }
-                }
-              ],
+              "via": [],
               "plan": {
                 "op": "match",
                 "pattern": "^[a-z_]",
-                "self": true
+                "slots": {
+                  "151": 0
+                }
               }
             }
           ]
@@ -4382,27 +4265,6 @@
         "list": true
       }
     },
-    "type_identifier": {
-      "vocab": "identifier",
-      "read": [
-        {
-          "vocab": "identifier",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [],
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "identifier"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
     "type_instantiation_expression": {
       "vocab": "expression.instantiation",
       "read": [
@@ -4506,22 +4368,13 @@
           "test": [
             {
               "up": 0,
-              "via": [
-                {
-                  "slots": {
-                    "153": 0
-                  }
-                },
-                {
-                  "slots": {
-                    "298": 0
-                  }
-                }
-              ],
+              "via": [],
               "plan": {
                 "op": "match",
                 "pattern": "^[A-Z]",
-                "self": true
+                "slots": {
+                  "153": 0
+                }
               }
             },
             {
@@ -4547,22 +4400,13 @@
           "test": [
             {
               "up": 0,
-              "via": [
-                {
-                  "slots": {
-                    "153": 0
-                  }
-                },
-                {
-                  "slots": {
-                    "298": 0
-                  }
-                }
-              ],
+              "via": [],
               "plan": {
                 "op": "match",
                 "pattern": "^[a-z_]",
-                "self": true
+                "slots": {
+                  "153": 0
+                }
               }
             },
             {
@@ -5112,14 +4956,14 @@
       {
         "depth": 1,
         "paths": 11,
-        "kinds": 6,
+        "kinds": 3,
         "refinements": 0
       },
       {
         "depth": 2,
-        "paths": 52,
-        "kinds": 54,
-        "refinements": 9
+        "paths": 51,
+        "kinds": 53,
+        "refinements": 8
       },
       {
         "depth": 3,

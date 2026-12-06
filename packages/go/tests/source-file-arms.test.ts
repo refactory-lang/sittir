@@ -9,7 +9,7 @@ const engines = {
 };
 
 describe.each(Object.entries(engines))('%s source file', (_, { build }) => {
-	const declaration = () => ({ topLevelDeclaration: build.packageClause({ packageIdentifier: 'main' }), terminator: build.sourceFileText('\n') });
+	const declaration = () => ({ topLevelDeclaration: build.packageClause({ identifier: 'main' }), terminator: build.sourceFileText('\n') });
 	const statement = () => ({ statement: build.breakStatement(), terminator: build.sourceFileText('\n') });
 
 	it('builds each element from its arm config, the arm told apart by its keys', () => {

@@ -34,12 +34,12 @@ import {
 	restItems,
 	blankArmStored,
 	toElement,
-	admitAliasContent,
 	coerceKindEnumStorage,
 	kindIdStorage,
 	listStorage,
 	numberText,
 	orDefault,
+	rejectKeywordText,
 	unaffixed,
 	engineArenaOf,
 	builtInputs,
@@ -258,68 +258,32 @@ function leafSourceFileText(tree: TreeHandle, entry: BuiltText, site: LeafSite |
 	return node;
 }
 
-export function buildPackageClause<V extends Admit<T.PackageIdentifier | T.PackageIdentifier.Types>>(
-	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildPackageClause>;
 export function buildPackageClause<V extends Admit<T.Identifier>>(
 	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildPackageClause>;
-export function buildPackageClause(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildPackageClause(args[0] as Parameters<typeof _buildPackageClause>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.PackageIdentifier as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.PackageClause as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('PackageClause: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildPackageClause(args[0] as Parameters<typeof _buildPackageClause>[0])
-		: _buildPackageClause(
-				(buildPackageIdentifier as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildPackageClause>[0]
-			);
-}
-function _buildPackageClause(value: Admit<T.PackageIdentifier | T.PackageIdentifier.Types>): T.PackageClause.Bound {
-	const _package_identifier = admitAliasContent<NonNullable<T.PackageClause['_package_identifier']>>(value, [
-		[[1], (v: unknown) => buildPackageIdentifier(v as never)]
-	]);
+): T.PackageClause.Bound;
+export function buildPackageClause(value: Admit<T.Identifier>): T.PackageClause.Bound {
+	const _identifier = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'package_clause', { packageIdentifier: _package_identifier });
+	if (handle !== undefined) admitChildren(handle, 'package_clause', { identifier: _identifier });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.PackageClause as const, { _package_identifier });
+	handle?.verifyStored?.(TSKindId.PackageClause as const, { _identifier });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PackageClause as const);
-		storeCell(arena, record, 2, 2, _package_identifier);
+		storeCell(arena, record, 2, 2, _identifier);
 		const node = arena.view(record);
 		return node as unknown as T.PackageClause.Bound;
 	});
 }
 
-function _buildPackageClause$patch(
-	source: object,
-	value: Admit<T.PackageIdentifier | T.PackageIdentifier.Types>
-): T.PackageClause.Bound {
-	const _package_identifier = admitAliasContent<NonNullable<T.PackageClause['_package_identifier']>>(value, [
-		[[1], (v: unknown) => buildPackageIdentifier(v as never)]
-	]);
+function buildPackageClause$patch(source: object, value: Admit<T.Identifier>): T.PackageClause.Bound {
+	const _identifier = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'package_clause', { packageIdentifier: _package_identifier });
+	if (handle !== undefined) admitChildren(handle, 'package_clause', { identifier: _identifier });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.PackageClause as const, { _package_identifier });
+	handle?.verifyStored?.(TSKindId.PackageClause as const, { _identifier });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PackageClause as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'packageIdentifier', _package_identifier));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'identifier', _identifier));
 		const node = arena.view(record);
 		return node as unknown as T.PackageClause.Bound;
 	});
@@ -327,9 +291,9 @@ function _buildPackageClause$patch(
 function withPackageClause(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'packageIdentifier':
-			return applySetter(args, (value: Admit<T.PackageIdentifier | T.PackageIdentifier.Types>) =>
-				rebuilt(node, handle, () => _buildPackageClause$patch(node, value))
+		case 'identifier':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildPackageClause$patch(node, value))
 			);
 	}
 	throw new Error(`package_clause has no $with.${setter}`);
@@ -385,9 +349,11 @@ export function buildImportSpec<
 >(config: RefusingConfig<T.ImportSpec.Config, { name: NameSlot; path: PathSlot }>): T.ImportSpec.Bound;
 export function buildImportSpec(config: T.ImportSpec.Config): T.ImportSpec.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpec, [config]);
-	const _name = admitAliasContent<NonNullable<T.ImportSpec['_name']>>(
+	const _name = rejectKeywordText(
 		kindIdStorage<NonNullable<T.ImportSpec['_name']>>(config.name),
-		[[[1], (v: unknown) => buildPackageIdentifier(v as never)]]
+		'ImportSpec.name',
+		TSKindId.Identifier,
+		['_']
 	);
 	const _path = config.path;
 	const handle = currentHandle();
@@ -405,9 +371,11 @@ export function buildImportSpec(config: T.ImportSpec.Config): T.ImportSpec.Bound
 
 function buildImportSpec$patch(source: object, config: T.ImportSpec.Config): T.ImportSpec.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpec, [config]);
-	const _name = admitAliasContent<NonNullable<T.ImportSpec['_name']>>(
+	const _name = rejectKeywordText(
 		kindIdStorage<NonNullable<T.ImportSpec['_name']>>(config.name),
-		[[[1], (v: unknown) => buildPackageIdentifier(v as never)]]
+		'ImportSpec.name',
+		TSKindId.Identifier,
+		['_']
 	);
 	const _path = config.path;
 	const handle = currentHandle();
@@ -437,9 +405,11 @@ function buildImportSpec$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.ImportSpec['_name']>>(
+			const _name = rejectKeywordText(
 				kindIdStorage<NonNullable<T.ImportSpec['_name']>>(config.name),
-				[[[1], (v: unknown) => buildPackageIdentifier(v as never)]]
+				'ImportSpec.name',
+				TSKindId.Identifier,
+				['_']
 			);
 			return setSlot(
 				source,
@@ -1043,9 +1013,7 @@ export function buildFunctionDeclaration(config: T.FunctionDeclaration.Config): 
 		),
 		() => buildParameterList()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.FunctionDeclaration['_return_type']>>(config.returnType, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _return_type = config.returnType;
 	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -1105,9 +1073,7 @@ function buildFunctionDeclaration$patch(
 		),
 		() => buildParameterList()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.FunctionDeclaration['_return_type']>>(config.returnType, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _return_type = config.returnType;
 	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -1217,9 +1183,7 @@ function buildFunctionDeclaration$set(
 		}
 		case 'returnType': {
 			const config = input;
-			const _return_type = admitAliasContent<NonNullable<T.FunctionDeclaration['_return_type']>>(config.returnType, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _return_type = config.returnType;
 			return setSlot(
 				source,
 				TSKindId.FunctionDeclaration as const,
@@ -1315,7 +1279,7 @@ function withFunctionDeclaration(node: object, setter: string, args: readonly un
 				TSKindId.ParameterList
 			);
 		case 'returnType':
-			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType>) =>
 				rebuilt(node, handle, () => buildFunctionDeclaration$set(node, 'returnType', { returnType: value }))
 			);
 		case 'body':
@@ -1353,9 +1317,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		),
 		() => buildParameterList()
 	);
-	const _name = admitAliasContent<NonNullable<T.MethodDeclaration['_name']>>(config.name, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _parameters = orDefault(
 		wrapHoisted(
 			config.parameters,
@@ -1369,9 +1331,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		),
 		() => buildParameterList()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.MethodDeclaration['_return_type']>>(config.returnType, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _return_type = config.returnType;
 	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -1411,9 +1371,7 @@ function buildMethodDeclaration$patch(source: object, config: T.MethodDeclaratio
 		),
 		() => buildParameterList()
 	);
-	const _name = admitAliasContent<NonNullable<T.MethodDeclaration['_name']>>(config.name, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _parameters = orDefault(
 		wrapHoisted(
 			config.parameters,
@@ -1427,9 +1385,7 @@ function buildMethodDeclaration$patch(source: object, config: T.MethodDeclaratio
 		),
 		() => buildParameterList()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.MethodDeclaration['_return_type']>>(config.returnType, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _return_type = config.returnType;
 	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -1500,9 +1456,7 @@ function buildMethodDeclaration$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.MethodDeclaration['_name']>>(config.name, [
-				[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.MethodDeclaration as const,
@@ -1538,9 +1492,7 @@ function buildMethodDeclaration$set(
 		}
 		case 'returnType': {
 			const config = input;
-			const _return_type = admitAliasContent<NonNullable<T.MethodDeclaration['_return_type']>>(config.returnType, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _return_type = config.returnType;
 			return setSlot(
 				source,
 				TSKindId.MethodDeclaration as const,
@@ -1600,7 +1552,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				TSKindId.ParameterList
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.FieldIdentifier | T.FieldIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'name', { name: value }))
 			);
 		case 'parameters':
@@ -1636,7 +1588,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				TSKindId.ParameterList
 			);
 		case 'returnType':
-			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType>) =>
 				rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'returnType', { returnType: value }))
 			);
 		case 'body':
@@ -1770,7 +1722,11 @@ export function buildTypeParameterDeclaration(
 ): T.TypeParameterDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameterDeclaration, [config]);
 	const _name = listStorage<NonNullable<T.TypeParameterDeclaration['_name']>>(config.names);
-	const _bounds = config.bounds;
+	const _bounds = wrapHoisted(
+		config.bounds,
+		(v: readonly never[]) => (buildTypeConstraint as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.TypeConstraint
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameter_declaration', { names: _name, bounds: _bounds });
 	const arena = engineArenaOf(handle);
@@ -1790,7 +1746,11 @@ function buildTypeParameterDeclaration$patch(
 ): T.TypeParameterDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameterDeclaration, [config]);
 	const _name = listStorage<NonNullable<T.TypeParameterDeclaration['_name']>>(config.names);
-	const _bounds = config.bounds;
+	const _bounds = wrapHoisted(
+		config.bounds,
+		(v: readonly never[]) => (buildTypeConstraint as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.TypeConstraint
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameter_declaration', { names: _name, bounds: _bounds });
 	const arena = engineArenaOf(handle);
@@ -1835,7 +1795,11 @@ function buildTypeParameterDeclaration$set(
 		}
 		case 'bounds': {
 			const config = input;
-			const _bounds = config.bounds;
+			const _bounds = wrapHoisted(
+				config.bounds,
+				(v: readonly never[]) => (buildTypeConstraint as unknown as (...items: never[]) => never)(...(v as never[])),
+				TSKindId.TypeConstraint
+			);
 			return setSlot(
 				source,
 				TSKindId.TypeParameterDeclaration as const,
@@ -1857,8 +1821,25 @@ function withTypeParameterDeclaration(node: object, setter: string, args: readon
 				)
 			);
 		case 'bounds':
-			return applySetter(args, (value: Admit<T.TypeConstraint>) =>
-				rebuilt(node, handle, () => buildTypeParameterDeclaration$set(node, 'bounds', { bounds: value }))
+			return hoistedWith(
+				node,
+				'bounds',
+				'_bounds',
+				'types',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.TypeParameterDeclaration.Config>['bounds']>) =>
+						rebuilt(node, handle, () => buildTypeParameterDeclaration$set(node, 'bounds', { bounds: value }))
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						(buildTypeConstraint as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.TypeConstraint
 			);
 	}
 	throw new Error(`type_parameter_declaration has no $with.${setter}`);
@@ -1981,9 +1962,7 @@ export function buildParameterDeclaration<
 export function buildParameterDeclaration(config: T.ParameterDeclaration.Config): T.ParameterDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ParameterDeclaration, [config]);
 	const _name = listStorage<NonNullable<T.ParameterDeclaration['_name']>>(config.names ?? []);
-	const _type = admitAliasContent<NonNullable<T.ParameterDeclaration['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameter_declaration', { names: _name, type: _type });
 	const arena = engineArenaOf(handle);
@@ -2003,9 +1982,7 @@ function buildParameterDeclaration$patch(
 ): T.ParameterDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ParameterDeclaration, [config]);
 	const _name = listStorage<NonNullable<T.ParameterDeclaration['_name']>>(config.names ?? []);
-	const _type = admitAliasContent<NonNullable<T.ParameterDeclaration['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameter_declaration', { names: _name, type: _type });
 	const arena = engineArenaOf(handle);
@@ -2048,9 +2025,7 @@ function buildParameterDeclaration$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.ParameterDeclaration['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.ParameterDeclaration as const,
@@ -2070,7 +2045,7 @@ function withParameterDeclaration(node: object, setter: string, args: readonly u
 				rebuilt(node, handle, () => buildParameterDeclaration$set(node, 'names', { names: restItems('names', values) }))
 			);
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildParameterDeclaration$set(node, 'type', { type: value }))
 			);
 	}
@@ -2088,9 +2063,7 @@ export function buildVariadicParameterDeclaration(
 ): T.VariadicParameterDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.VariadicParameterDeclaration, [config]);
 	const _name = config.name;
-	const _type = admitAliasContent<NonNullable<T.VariadicParameterDeclaration['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'variadic_parameter_declaration', { name: _name, type: _type });
 	const arena = engineArenaOf(handle);
@@ -2110,9 +2083,7 @@ function buildVariadicParameterDeclaration$patch(
 ): T.VariadicParameterDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.VariadicParameterDeclaration, [config]);
 	const _name = config.name;
-	const _type = admitAliasContent<NonNullable<T.VariadicParameterDeclaration['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'variadic_parameter_declaration', { name: _name, type: _type });
 	const arena = engineArenaOf(handle);
@@ -2157,9 +2128,7 @@ function buildVariadicParameterDeclaration$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.VariadicParameterDeclaration['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.VariadicParameterDeclaration as const,
@@ -2179,7 +2148,7 @@ function withVariadicParameterDeclaration(node: object, setter: string, args: re
 				rebuilt(node, handle, () => buildVariadicParameterDeclaration$set(node, 'name', { name: value }))
 			);
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildVariadicParameterDeclaration$set(node, 'type', { type: value }))
 			);
 	}
@@ -2195,9 +2164,7 @@ export function buildTypeAlias<
 ): T.TypeAlias.Bound;
 export function buildTypeAlias(config: T.TypeAlias.Config): T.TypeAlias.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeAlias, [config]);
-	const _name = admitAliasContent<NonNullable<T.TypeAlias['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -2208,9 +2175,7 @@ export function buildTypeAlias(config: T.TypeAlias.Config): T.TypeAlias.Bound {
 					),
 		TSKindId.TypeParameterList
 	);
-	const _type = admitAliasContent<NonNullable<T.TypeAlias['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'type_alias', { name: _name, typeParameters: _type_parameters, type: _type });
@@ -2228,9 +2193,7 @@ export function buildTypeAlias(config: T.TypeAlias.Config): T.TypeAlias.Bound {
 
 function buildTypeAlias$patch(source: object, config: T.TypeAlias.Config): T.TypeAlias.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeAlias, [config]);
-	const _name = admitAliasContent<NonNullable<T.TypeAlias['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -2241,9 +2204,7 @@ function buildTypeAlias$patch(source: object, config: T.TypeAlias.Config): T.Typ
 					),
 		TSKindId.TypeParameterList
 	);
-	const _type = admitAliasContent<NonNullable<T.TypeAlias['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'type_alias', { name: _name, typeParameters: _type_parameters, type: _type });
@@ -2277,9 +2238,7 @@ function buildTypeAlias$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.TypeAlias['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.TypeAlias as const,
@@ -2312,9 +2271,7 @@ function buildTypeAlias$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.TypeAlias['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.TypeAlias as const,
@@ -2330,7 +2287,7 @@ function withTypeAlias(node: object, setter: string, args: readonly unknown[]): 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildTypeAlias$set(node, 'name', { name: value }))
 			);
 		case 'typeParameters':
@@ -2366,7 +2323,7 @@ function withTypeAlias(node: object, setter: string, args: readonly unknown[]): 
 				TSKindId.TypeParameterList
 			);
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildTypeAlias$set(node, 'type', { type: value }))
 			);
 	}
@@ -2428,9 +2385,7 @@ export function buildTypeSpec<
 ): T.TypeSpec.Bound;
 export function buildTypeSpec(config: T.TypeSpec.Config): T.TypeSpec.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeSpec, [config]);
-	const _name = admitAliasContent<NonNullable<T.TypeSpec['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -2441,9 +2396,7 @@ export function buildTypeSpec(config: T.TypeSpec.Config): T.TypeSpec.Bound {
 					),
 		TSKindId.TypeParameterList
 	);
-	const _type = admitAliasContent<NonNullable<T.TypeSpec['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'type_spec', { name: _name, typeParameters: _type_parameters, type: _type });
@@ -2461,9 +2414,7 @@ export function buildTypeSpec(config: T.TypeSpec.Config): T.TypeSpec.Bound {
 
 function buildTypeSpec$patch(source: object, config: T.TypeSpec.Config): T.TypeSpec.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeSpec, [config]);
-	const _name = admitAliasContent<NonNullable<T.TypeSpec['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -2474,9 +2425,7 @@ function buildTypeSpec$patch(source: object, config: T.TypeSpec.Config): T.TypeS
 					),
 		TSKindId.TypeParameterList
 	);
-	const _type = admitAliasContent<NonNullable<T.TypeSpec['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'type_spec', { name: _name, typeParameters: _type_parameters, type: _type });
@@ -2510,9 +2459,7 @@ function buildTypeSpec$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.TypeSpec['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(source, TSKindId.TypeSpec as const, 'type_spec', 0, 'name', _name) as unknown as T.TypeSpec.Bound;
 		}
 		case 'typeParameters': {
@@ -2538,9 +2485,7 @@ function buildTypeSpec$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.TypeSpec['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(source, TSKindId.TypeSpec as const, 'type_spec', 2, 'type', _type) as unknown as T.TypeSpec.Bound;
 		}
 	}
@@ -2549,7 +2494,7 @@ function withTypeSpec(node: object, setter: string, args: readonly unknown[]): u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildTypeSpec$set(node, 'name', { name: value }))
 			);
 		case 'typeParameters':
@@ -2585,7 +2530,7 @@ function withTypeSpec(node: object, setter: string, args: readonly unknown[]): u
 				TSKindId.TypeParameterList
 			);
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildTypeSpec$set(node, 'type', { type: value }))
 			);
 	}
@@ -2638,13 +2583,11 @@ function withExpressionList(node: object, setter: string, args: readonly unknown
 	throw new Error(`expression_list has no $with.${setter}`);
 }
 
-export function buildParenthesizedType<V extends Admit<T.Type | T.TypeIdentifier.Types>>(
+export function buildParenthesizedType<V extends Admit<T.Type>>(
 	value: V & RefuseUndeclared<V>
 ): T.ParenthesizedType.Bound;
-export function buildParenthesizedType(value: Admit<T.Type | T.TypeIdentifier.Types>): T.ParenthesizedType.Bound {
-	const _type = admitAliasContent<NonNullable<T.ParenthesizedType['_type']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+export function buildParenthesizedType(value: Admit<T.Type>): T.ParenthesizedType.Bound {
+	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parenthesized_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -2657,13 +2600,8 @@ export function buildParenthesizedType(value: Admit<T.Type | T.TypeIdentifier.Ty
 	});
 }
 
-function buildParenthesizedType$patch(
-	source: object,
-	value: Admit<T.Type | T.TypeIdentifier.Types>
-): T.ParenthesizedType.Bound {
-	const _type = admitAliasContent<NonNullable<T.ParenthesizedType['_type']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+function buildParenthesizedType$patch(source: object, value: Admit<T.Type>): T.ParenthesizedType.Bound {
+	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parenthesized_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -2679,7 +2617,7 @@ function withParenthesizedType(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildParenthesizedType$patch(node, value))
 			);
 	}
@@ -2694,9 +2632,7 @@ export function buildGenericType<
 ): T.GenericType.Bound;
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _type = admitAliasContent<NonNullable<T.GenericType['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -2718,9 +2654,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 
 function buildGenericType$patch(source: object, config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _type = admitAliasContent<NonNullable<T.GenericType['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -2754,9 +2688,7 @@ function buildGenericType$set(
 	switch (slot) {
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.GenericType['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.GenericType as const,
@@ -2789,7 +2721,7 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.QualifiedType | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedType>) =>
 				rebuilt(node, handle, () => buildGenericType$set(node, 'type', { type: value }))
 			);
 		case 'typeArguments':
@@ -2926,13 +2858,9 @@ function withTypeArguments(node: object, setter: string, args: readonly unknown[
 	throw new Error(`type_arguments has no $with.${setter}`);
 }
 
-export function buildPointerType<V extends Admit<T.Type | T.TypeIdentifier.Types>>(
-	value: V & RefuseUndeclared<V>
-): T.PointerType.Bound;
-export function buildPointerType(value: Admit<T.Type | T.TypeIdentifier.Types>): T.PointerType.Bound {
-	const _type = admitAliasContent<NonNullable<T.PointerType['_type']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+export function buildPointerType<V extends Admit<T.Type>>(value: V & RefuseUndeclared<V>): T.PointerType.Bound;
+export function buildPointerType(value: Admit<T.Type>): T.PointerType.Bound {
+	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pointer_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -2945,10 +2873,8 @@ export function buildPointerType(value: Admit<T.Type | T.TypeIdentifier.Types>):
 	});
 }
 
-function buildPointerType$patch(source: object, value: Admit<T.Type | T.TypeIdentifier.Types>): T.PointerType.Bound {
-	const _type = admitAliasContent<NonNullable<T.PointerType['_type']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+function buildPointerType$patch(source: object, value: Admit<T.Type>): T.PointerType.Bound {
+	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pointer_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -2964,7 +2890,7 @@ function withPointerType(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildPointerType$patch(node, value))
 			);
 	}
@@ -2978,9 +2904,7 @@ export function buildArrayType<
 export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayType, [config]);
 	const _length = kindIdStorage<NonNullable<T.ArrayType['_length']>>(config.length);
-	const _element = admitAliasContent<NonNullable<T.ArrayType['_element']>>(config.element, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _element = config.element;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_type', { length: _length, element: _element });
 	const arena = engineArenaOf(handle);
@@ -2997,9 +2921,7 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 function buildArrayType$patch(source: object, config: T.ArrayType.Config): T.ArrayType.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayType, [config]);
 	const _length = kindIdStorage<NonNullable<T.ArrayType['_length']>>(config.length);
-	const _element = admitAliasContent<NonNullable<T.ArrayType['_element']>>(config.element, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _element = config.element;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_type', { length: _length, element: _element });
 	const arena = engineArenaOf(handle);
@@ -3039,9 +2961,7 @@ function buildArrayType$set(
 		}
 		case 'element': {
 			const config = input;
-			const _element = admitAliasContent<NonNullable<T.ArrayType['_element']>>(config.element, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _element = config.element;
 			return setSlot(
 				source,
 				TSKindId.ArrayType as const,
@@ -3061,22 +2981,18 @@ function withArrayType(node: object, setter: string, args: readonly unknown[]): 
 				rebuilt(node, handle, () => buildArrayType$set(node, 'length', { length: value }))
 			);
 		case 'element':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildArrayType$set(node, 'element', { element: value }))
 			);
 	}
 	throw new Error(`array_type has no $with.${setter}`);
 }
 
-export function buildImplicitLengthArrayType<V extends Admit<T.Type | T.TypeIdentifier.Types>>(
+export function buildImplicitLengthArrayType<V extends Admit<T.Type>>(
 	value: V & RefuseUndeclared<V>
 ): T.ImplicitLengthArrayType.Bound;
-export function buildImplicitLengthArrayType(
-	value: Admit<T.Type | T.TypeIdentifier.Types>
-): T.ImplicitLengthArrayType.Bound {
-	const _element = admitAliasContent<NonNullable<T.ImplicitLengthArrayType['_element']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+export function buildImplicitLengthArrayType(value: Admit<T.Type>): T.ImplicitLengthArrayType.Bound {
+	const _element = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'implicit_length_array_type', { element: _element });
 	const arena = engineArenaOf(handle);
@@ -3089,13 +3005,8 @@ export function buildImplicitLengthArrayType(
 	});
 }
 
-function buildImplicitLengthArrayType$patch(
-	source: object,
-	value: Admit<T.Type | T.TypeIdentifier.Types>
-): T.ImplicitLengthArrayType.Bound {
-	const _element = admitAliasContent<NonNullable<T.ImplicitLengthArrayType['_element']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+function buildImplicitLengthArrayType$patch(source: object, value: Admit<T.Type>): T.ImplicitLengthArrayType.Bound {
+	const _element = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'implicit_length_array_type', { element: _element });
 	const arena = engineArenaOf(handle);
@@ -3111,20 +3022,16 @@ function withImplicitLengthArrayType(node: object, setter: string, args: readonl
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'element':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildImplicitLengthArrayType$patch(node, value))
 			);
 	}
 	throw new Error(`implicit_length_array_type has no $with.${setter}`);
 }
 
-export function buildSliceType<V extends Admit<T.Type | T.TypeIdentifier.Types>>(
-	value: V & RefuseUndeclared<V>
-): T.SliceType.Bound;
-export function buildSliceType(value: Admit<T.Type | T.TypeIdentifier.Types>): T.SliceType.Bound {
-	const _element = admitAliasContent<NonNullable<T.SliceType['_element']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+export function buildSliceType<V extends Admit<T.Type>>(value: V & RefuseUndeclared<V>): T.SliceType.Bound;
+export function buildSliceType(value: Admit<T.Type>): T.SliceType.Bound {
+	const _element = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'slice_type', { element: _element });
 	const arena = engineArenaOf(handle);
@@ -3137,10 +3044,8 @@ export function buildSliceType(value: Admit<T.Type | T.TypeIdentifier.Types>): T
 	});
 }
 
-function buildSliceType$patch(source: object, value: Admit<T.Type | T.TypeIdentifier.Types>): T.SliceType.Bound {
-	const _element = admitAliasContent<NonNullable<T.SliceType['_element']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+function buildSliceType$patch(source: object, value: Admit<T.Type>): T.SliceType.Bound {
+	const _element = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'slice_type', { element: _element });
 	const arena = engineArenaOf(handle);
@@ -3156,7 +3061,7 @@ function withSliceType(node: object, setter: string, args: readonly unknown[]): 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'element':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildSliceType$patch(node, value))
 			);
 	}
@@ -3262,13 +3167,9 @@ function withStructType(node: object, setter: string, args: readonly unknown[]):
 	throw new Error(`struct_type has no $with.${setter}`);
 }
 
-export function buildNegatedType<V extends Admit<T.Type | T.TypeIdentifier.Types>>(
-	value: V & RefuseUndeclared<V>
-): T.NegatedType.Bound;
-export function buildNegatedType(value: Admit<T.Type | T.TypeIdentifier.Types>): T.NegatedType.Bound {
-	const _type = admitAliasContent<NonNullable<T.NegatedType['_type']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+export function buildNegatedType<V extends Admit<T.Type>>(value: V & RefuseUndeclared<V>): T.NegatedType.Bound;
+export function buildNegatedType(value: Admit<T.Type>): T.NegatedType.Bound {
+	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'negated_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -3281,10 +3182,8 @@ export function buildNegatedType(value: Admit<T.Type | T.TypeIdentifier.Types>):
 	});
 }
 
-function buildNegatedType$patch(source: object, value: Admit<T.Type | T.TypeIdentifier.Types>): T.NegatedType.Bound {
-	const _type = admitAliasContent<NonNullable<T.NegatedType['_type']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+function buildNegatedType$patch(source: object, value: Admit<T.Type>): T.NegatedType.Bound {
+	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'negated_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -3300,7 +3199,7 @@ function withNegatedType(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildNegatedType$patch(node, value))
 			);
 	}
@@ -3409,13 +3308,8 @@ export function buildFieldDeclaration<
 ): T.FieldDeclaration.Bound;
 export function buildFieldDeclaration(config: Partial<T.FieldDeclaration.Config> = {}): T.FieldDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldDeclaration, [config]);
-	const _name = admitAliasContent<NonNullable<T.FieldDeclaration['_name']>>(
-		listStorage<NonNullable<T.FieldDeclaration['_name']>>(config.names ?? []),
-		[[[1], (v: unknown) => buildFieldIdentifier(v as never)]]
-	);
-	const _type = admitAliasContent<NonNullable<T.FieldDeclaration['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = listStorage<NonNullable<T.FieldDeclaration['_name']>>(config.names ?? []);
+	const _type = config.type;
 	const _field_declaration_arm = wrapHoisted(
 		config.fieldDeclarationArm,
 		(v: never) => buildFieldDeclarationArm(v),
@@ -3448,13 +3342,8 @@ function buildFieldDeclaration$patch(
 	config: Partial<T.FieldDeclaration.Config> = {}
 ): T.FieldDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldDeclaration, [config]);
-	const _name = admitAliasContent<NonNullable<T.FieldDeclaration['_name']>>(
-		listStorage<NonNullable<T.FieldDeclaration['_name']>>(config.names ?? []),
-		[[[1], (v: unknown) => buildFieldIdentifier(v as never)]]
-	);
-	const _type = admitAliasContent<NonNullable<T.FieldDeclaration['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = listStorage<NonNullable<T.FieldDeclaration['_name']>>(config.names ?? []);
+	const _type = config.type;
 	const _field_declaration_arm = wrapHoisted(
 		config.fieldDeclarationArm,
 		(v: never) => buildFieldDeclarationArm(v),
@@ -3513,7 +3402,7 @@ function withFieldDeclaration(node: object, setter: string, args: readonly unkno
 		case 'names': {
 			const inputs = builtInputs(node);
 			const config = inputs.config as T.FieldDeclaration.Config;
-			return applySetter(args, (...values: Admit<NonEmptyArray<T.FieldIdentifier | T.FieldIdentifier.Types>>) =>
+			return applySetter(args, (...values: Admit<NonEmptyArray<T.Identifier>>) =>
 				rebuilt(node, handle, () =>
 					restItems('names', values) === undefined
 						? buildFieldDeclaration$patch(node, { ...config, names: restItems('names', values) })
@@ -3528,7 +3417,7 @@ function withFieldDeclaration(node: object, setter: string, args: readonly unkno
 		case 'type': {
 			const inputs = builtInputs(node);
 			const config = inputs.config as T.FieldDeclaration.Config;
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () =>
 					value === undefined
 						? buildFieldDeclaration$patch(node, { ...config, type: value })
@@ -3670,9 +3559,7 @@ export function buildMethodElem<
 ): T.MethodElem.Bound;
 export function buildMethodElem(config: T.MethodElem.Config): T.MethodElem.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodElem, [config]);
-	const _name = admitAliasContent<NonNullable<T.MethodElem['_name']>>(config.name, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _parameters = orDefault(
 		wrapHoisted(
 			config.parameters,
@@ -3686,9 +3573,7 @@ export function buildMethodElem(config: T.MethodElem.Config): T.MethodElem.Bound
 		),
 		() => buildParameterList()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.MethodElem['_return_type']>>(config.returnType, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _return_type = config.returnType;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'method_elem', { name: _name, parameters: _parameters, returnType: _return_type });
@@ -3706,9 +3591,7 @@ export function buildMethodElem(config: T.MethodElem.Config): T.MethodElem.Bound
 
 function buildMethodElem$patch(source: object, config: T.MethodElem.Config): T.MethodElem.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodElem, [config]);
-	const _name = admitAliasContent<NonNullable<T.MethodElem['_name']>>(config.name, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _parameters = orDefault(
 		wrapHoisted(
 			config.parameters,
@@ -3722,9 +3605,7 @@ function buildMethodElem$patch(source: object, config: T.MethodElem.Config): T.M
 		),
 		() => buildParameterList()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.MethodElem['_return_type']>>(config.returnType, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _return_type = config.returnType;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'method_elem', { name: _name, parameters: _parameters, returnType: _return_type });
@@ -3758,9 +3639,7 @@ function buildMethodElem$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.MethodElem['_name']>>(config.name, [
-				[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.MethodElem as const,
@@ -3796,9 +3675,7 @@ function buildMethodElem$set(
 		}
 		case 'returnType': {
 			const config = input;
-			const _return_type = admitAliasContent<NonNullable<T.MethodElem['_return_type']>>(config.returnType, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _return_type = config.returnType;
 			return setSlot(
 				source,
 				TSKindId.MethodElem as const,
@@ -3814,7 +3691,7 @@ function withMethodElem(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.FieldIdentifier | T.FieldIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildMethodElem$set(node, 'name', { name: value }))
 			);
 		case 'parameters':
@@ -3850,21 +3727,19 @@ function withMethodElem(node: object, setter: string, args: readonly unknown[]):
 				TSKindId.ParameterList
 			);
 		case 'returnType':
-			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType>) =>
 				rebuilt(node, handle, () => buildMethodElem$set(node, 'returnType', { returnType: value }))
 			);
 	}
 	throw new Error(`method_elem has no $with.${setter}`);
 }
 
-export function buildTypeElem<A extends NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>>(
+export function buildTypeElem<A extends NonEmptyArray<Admit<T.Type>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.TypeElem.Bound;
-export function buildTypeElem(...children: NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>): T.TypeElem.Bound {
+export function buildTypeElem(...children: NonEmptyArray<Admit<T.Type>>): T.TypeElem.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeElem, children);
-	const _type = admitAliasContent<NonNullable<T.TypeElem['_type']>>(children, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = children;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_elem', { types: _type });
 	const arena = engineArenaOf(handle);
@@ -3877,14 +3752,9 @@ export function buildTypeElem(...children: NonEmptyArray<Admit<T.Type | T.TypeId
 	});
 }
 
-function buildTypeElem$patch(
-	source: object,
-	...children: NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>
-): T.TypeElem.Bound {
+function buildTypeElem$patch(source: object, ...children: NonEmptyArray<Admit<T.Type>>): T.TypeElem.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeElem, children);
-	const _type = admitAliasContent<NonNullable<T.TypeElem['_type']>>(children, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = children;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_elem', { types: _type });
 	const arena = engineArenaOf(handle);
@@ -3900,7 +3770,7 @@ function withTypeElem(node: object, setter: string, args: readonly unknown[]): u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
 				rebuilt(node, handle, () => buildTypeElem$patch(node, ...restItems('types', vs)))
 			);
 	}
@@ -3912,12 +3782,8 @@ export function buildMapType<KeySlot extends T.MapType.Config['key'], ValueSlot 
 ): T.MapType.Bound;
 export function buildMapType(config: T.MapType.Config): T.MapType.Bound {
 	currentHandle()?.admit?.(TSKindId.MapType, [config]);
-	const _key = admitAliasContent<NonNullable<T.MapType['_key']>>(config.key, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
-	const _value = admitAliasContent<NonNullable<T.MapType['_value']>>(config.value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _key = config.key;
+	const _value = config.value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'map_type', { key: _key, value: _value });
 	const arena = engineArenaOf(handle);
@@ -3933,12 +3799,8 @@ export function buildMapType(config: T.MapType.Config): T.MapType.Bound {
 
 function buildMapType$patch(source: object, config: T.MapType.Config): T.MapType.Bound {
 	currentHandle()?.admit?.(TSKindId.MapType, [config]);
-	const _key = admitAliasContent<NonNullable<T.MapType['_key']>>(config.key, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
-	const _value = admitAliasContent<NonNullable<T.MapType['_value']>>(config.value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _key = config.key;
+	const _value = config.value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'map_type', { key: _key, value: _value });
 	const arena = engineArenaOf(handle);
@@ -3966,16 +3828,12 @@ function buildMapType$set(
 	switch (slot) {
 		case 'key': {
 			const config = input;
-			const _key = admitAliasContent<NonNullable<T.MapType['_key']>>(config.key, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _key = config.key;
 			return setSlot(source, TSKindId.MapType as const, 'map_type', 0, 'key', _key) as unknown as T.MapType.Bound;
 		}
 		case 'value': {
 			const config = input;
-			const _value = admitAliasContent<NonNullable<T.MapType['_value']>>(config.value, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _value = config.value;
 			return setSlot(source, TSKindId.MapType as const, 'map_type', 1, 'value', _value) as unknown as T.MapType.Bound;
 		}
 	}
@@ -3984,11 +3842,11 @@ function withMapType(node: object, setter: string, args: readonly unknown[]): un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'key':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildMapType$set(node, 'key', { key: value }))
 			);
 		case 'value':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildMapType$set(node, 'value', { value: value }))
 			);
 	}
@@ -4016,9 +3874,7 @@ export function buildFunctionType(config: Partial<T.FunctionType.Config> = {}): 
 		),
 		() => buildParameterList()
 	);
-	const _result = admitAliasContent<NonNullable<T.FunctionType['_result']>>(config.result, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _result = config.result;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'function_type', { parameters: _parameters, result: _result });
 	const arena = engineArenaOf(handle);
@@ -4047,9 +3903,7 @@ function buildFunctionType$patch(source: object, config: Partial<T.FunctionType.
 		),
 		() => buildParameterList()
 	);
-	const _result = admitAliasContent<NonNullable<T.FunctionType['_result']>>(config.result, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _result = config.result;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'function_type', { parameters: _parameters, result: _result });
 	const arena = engineArenaOf(handle);
@@ -4101,9 +3955,7 @@ function buildFunctionType$set(
 		}
 		case 'result': {
 			const config = input;
-			const _result = admitAliasContent<NonNullable<T.FunctionType['_result']>>(config.result, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _result = config.result;
 			return setSlot(
 				source,
 				TSKindId.FunctionType as const,
@@ -4151,7 +4003,7 @@ function withFunctionType(node: object, setter: string, args: readonly unknown[]
 				TSKindId.ParameterList
 			);
 		case 'result':
-			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType>) =>
 				rebuilt(node, handle, () => buildFunctionType$set(node, 'result', { result: value }))
 			);
 	}
@@ -4942,9 +4794,7 @@ export function buildLabeledStatement<
 ): T.LabeledStatement.Bound;
 export function buildLabeledStatement(config: T.LabeledStatement.Config): T.LabeledStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.LabeledStatement, [config]);
-	const _label = admitAliasContent<NonNullable<T.LabeledStatement['_label']>>(config.label, [
-		[[1], (v: unknown) => buildLabelName(v as never)]
-	]);
+	const _label = config.label;
 	const _statement = kindIdStorage<NonNullable<T.LabeledStatement['_statement']>>(config.statement);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'labeled_statement', { label: _label, statement: _statement });
@@ -4961,9 +4811,7 @@ export function buildLabeledStatement(config: T.LabeledStatement.Config): T.Labe
 
 function buildLabeledStatement$patch(source: object, config: T.LabeledStatement.Config): T.LabeledStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.LabeledStatement, [config]);
-	const _label = admitAliasContent<NonNullable<T.LabeledStatement['_label']>>(config.label, [
-		[[1], (v: unknown) => buildLabelName(v as never)]
-	]);
+	const _label = config.label;
 	const _statement = kindIdStorage<NonNullable<T.LabeledStatement['_statement']>>(config.statement);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'labeled_statement', { label: _label, statement: _statement });
@@ -4992,9 +4840,7 @@ function buildLabeledStatement$set(
 	switch (slot) {
 		case 'label': {
 			const config = input;
-			const _label = admitAliasContent<NonNullable<T.LabeledStatement['_label']>>(config.label, [
-				[[1], (v: unknown) => buildLabelName(v as never)]
-			]);
+			const _label = config.label;
 			return setSlot(
 				source,
 				TSKindId.LabeledStatement as const,
@@ -5022,7 +4868,7 @@ function withLabeledStatement(node: object, setter: string, args: readonly unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'label':
-			return applySetter(args, (value: Admit<T.LabelName | T.LabelName.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildLabeledStatement$set(node, 'label', { label: value }))
 			);
 		case 'statement':
@@ -5033,44 +4879,11 @@ function withLabeledStatement(node: object, setter: string, args: readonly unkno
 	throw new Error(`labeled_statement has no $with.${setter}`);
 }
 
-export function buildEmptyLabeledStatement<V extends Admit<T.LabelName | T.LabelName.Types>>(
-	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildEmptyLabeledStatement>;
 export function buildEmptyLabeledStatement<V extends Admit<T.Identifier>>(
 	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildEmptyLabeledStatement>;
-export function buildEmptyLabeledStatement(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildEmptyLabeledStatement(args[0] as Parameters<typeof _buildEmptyLabeledStatement>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.LabelName as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.EmptyLabeledStatement as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'EmptyLabeledStatement: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildEmptyLabeledStatement(args[0] as Parameters<typeof _buildEmptyLabeledStatement>[0])
-		: _buildEmptyLabeledStatement(
-				(buildLabelName as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildEmptyLabeledStatement>[0]
-			);
-}
-function _buildEmptyLabeledStatement(value: Admit<T.LabelName | T.LabelName.Types>): T.EmptyLabeledStatement.Bound {
-	const _label = admitAliasContent<NonNullable<T.EmptyLabeledStatement['_label']>>(value, [
-		[[1], (v: unknown) => buildLabelName(v as never)]
-	]);
+): T.EmptyLabeledStatement.Bound;
+export function buildEmptyLabeledStatement(value: Admit<T.Identifier>): T.EmptyLabeledStatement.Bound {
+	const _label = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'empty_labeled_statement', { label: _label });
 	const arena = engineArenaOf(handle);
@@ -5083,13 +4896,8 @@ function _buildEmptyLabeledStatement(value: Admit<T.LabelName | T.LabelName.Type
 	});
 }
 
-function _buildEmptyLabeledStatement$patch(
-	source: object,
-	value: Admit<T.LabelName | T.LabelName.Types>
-): T.EmptyLabeledStatement.Bound {
-	const _label = admitAliasContent<NonNullable<T.EmptyLabeledStatement['_label']>>(value, [
-		[[1], (v: unknown) => buildLabelName(v as never)]
-	]);
+function buildEmptyLabeledStatement$patch(source: object, value: Admit<T.Identifier>): T.EmptyLabeledStatement.Bound {
+	const _label = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'empty_labeled_statement', { label: _label });
 	const arena = engineArenaOf(handle);
@@ -5105,8 +4913,8 @@ function withEmptyLabeledStatement(node: object, setter: string, args: readonly 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'label':
-			return applySetter(args, (value: Admit<T.LabelName | T.LabelName.Types>) =>
-				rebuilt(node, handle, () => _buildEmptyLabeledStatement$patch(node, value))
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildEmptyLabeledStatement$patch(node, value))
 			);
 	}
 	throw new Error(`empty_labeled_statement has no $with.${setter}`);
@@ -5114,42 +4922,11 @@ function withEmptyLabeledStatement(node: object, setter: string, args: readonly 
 
 export const buildFallthroughStatement: TSKindId.FallthroughStatement = TSKindId.FallthroughStatement;
 
-export function buildBreakStatement<V extends Admit<T.LabelName | T.LabelName.Types>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildBreakStatement>;
 export function buildBreakStatement<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildBreakStatement>;
-export function buildBreakStatement(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildBreakStatement(args[0] as Parameters<typeof _buildBreakStatement>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.LabelName as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.BreakStatement as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('BreakStatement: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildBreakStatement(args[0] as Parameters<typeof _buildBreakStatement>[0])
-		: _buildBreakStatement(
-				(buildLabelName as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildBreakStatement>[0]
-			);
-}
-function _buildBreakStatement(value?: Admit<T.LabelName | T.LabelName.Types>): T.BreakStatement.Bound {
-	const _label = admitAliasContent<NonNullable<T.BreakStatement['_label']>>(value, [
-		[[1], (v: unknown) => buildLabelName(v as never)]
-	]);
+	...value: [value?: V] & RefuseUndeclared<V>
+): T.BreakStatement.Bound;
+export function buildBreakStatement(value?: Admit<T.Identifier>): T.BreakStatement.Bound {
+	const _label = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'break_statement', { label: _label });
 	const arena = engineArenaOf(handle);
@@ -5162,13 +4939,8 @@ function _buildBreakStatement(value?: Admit<T.LabelName | T.LabelName.Types>): T
 	});
 }
 
-function _buildBreakStatement$patch(
-	source: object,
-	value?: Admit<T.LabelName | T.LabelName.Types>
-): T.BreakStatement.Bound {
-	const _label = admitAliasContent<NonNullable<T.BreakStatement['_label']>>(value, [
-		[[1], (v: unknown) => buildLabelName(v as never)]
-	]);
+function buildBreakStatement$patch(source: object, value?: Admit<T.Identifier>): T.BreakStatement.Bound {
+	const _label = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'break_statement', { label: _label });
 	const arena = engineArenaOf(handle);
@@ -5184,49 +4956,18 @@ function withBreakStatement(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'label':
-			return applySetter(args, (value?: Admit<T.LabelName | T.LabelName.Types>) =>
-				rebuilt(node, handle, () => _buildBreakStatement$patch(node, value))
+			return applySetter(args, (value?: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildBreakStatement$patch(node, value))
 			);
 	}
 	throw new Error(`break_statement has no $with.${setter}`);
 }
 
-export function buildContinueStatement<V extends Admit<T.LabelName | T.LabelName.Types>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildContinueStatement>;
 export function buildContinueStatement<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildContinueStatement>;
-export function buildContinueStatement(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildContinueStatement(args[0] as Parameters<typeof _buildContinueStatement>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.LabelName as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.ContinueStatement as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('ContinueStatement: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildContinueStatement(args[0] as Parameters<typeof _buildContinueStatement>[0])
-		: _buildContinueStatement(
-				(buildLabelName as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildContinueStatement>[0]
-			);
-}
-function _buildContinueStatement(value?: Admit<T.LabelName | T.LabelName.Types>): T.ContinueStatement.Bound {
-	const _label = admitAliasContent<NonNullable<T.ContinueStatement['_label']>>(value, [
-		[[1], (v: unknown) => buildLabelName(v as never)]
-	]);
+	...value: [value?: V] & RefuseUndeclared<V>
+): T.ContinueStatement.Bound;
+export function buildContinueStatement(value?: Admit<T.Identifier>): T.ContinueStatement.Bound {
+	const _label = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'continue_statement', { label: _label });
 	const arena = engineArenaOf(handle);
@@ -5239,13 +4980,8 @@ function _buildContinueStatement(value?: Admit<T.LabelName | T.LabelName.Types>)
 	});
 }
 
-function _buildContinueStatement$patch(
-	source: object,
-	value?: Admit<T.LabelName | T.LabelName.Types>
-): T.ContinueStatement.Bound {
-	const _label = admitAliasContent<NonNullable<T.ContinueStatement['_label']>>(value, [
-		[[1], (v: unknown) => buildLabelName(v as never)]
-	]);
+function buildContinueStatement$patch(source: object, value?: Admit<T.Identifier>): T.ContinueStatement.Bound {
+	const _label = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'continue_statement', { label: _label });
 	const arena = engineArenaOf(handle);
@@ -5261,75 +4997,39 @@ function withContinueStatement(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'label':
-			return applySetter(args, (value?: Admit<T.LabelName | T.LabelName.Types>) =>
-				rebuilt(node, handle, () => _buildContinueStatement$patch(node, value))
+			return applySetter(args, (value?: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildContinueStatement$patch(node, value))
 			);
 	}
 	throw new Error(`continue_statement has no $with.${setter}`);
 }
 
-export function buildGotoStatement<V extends Admit<T.LabelName | T.LabelName.Types>>(
-	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildGotoStatement>;
 export function buildGotoStatement<V extends Admit<T.Identifier>>(
 	value: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildGotoStatement>;
-export function buildGotoStatement(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildGotoStatement(args[0] as Parameters<typeof _buildGotoStatement>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.LabelName as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.GotoStatement as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('GotoStatement: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildGotoStatement(args[0] as Parameters<typeof _buildGotoStatement>[0])
-		: _buildGotoStatement(
-				(buildLabelName as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildGotoStatement>[0]
-			);
-}
-function _buildGotoStatement(value: Admit<T.LabelName | T.LabelName.Types>): T.GotoStatement.Bound {
-	const _label_name = admitAliasContent<NonNullable<T.GotoStatement['_label_name']>>(value, [
-		[[1], (v: unknown) => buildLabelName(v as never)]
-	]);
+): T.GotoStatement.Bound;
+export function buildGotoStatement(value: Admit<T.Identifier>): T.GotoStatement.Bound {
+	const _identifier = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'goto_statement', { labelName: _label_name });
+	if (handle !== undefined) admitChildren(handle, 'goto_statement', { identifier: _identifier });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GotoStatement as const, { _label_name });
+	handle?.verifyStored?.(TSKindId.GotoStatement as const, { _identifier });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GotoStatement as const);
-		storeCell(arena, record, 2, 2, _label_name);
+		storeCell(arena, record, 2, 2, _identifier);
 		const node = arena.view(record);
 		return node as unknown as T.GotoStatement.Bound;
 	});
 }
 
-function _buildGotoStatement$patch(
-	source: object,
-	value: Admit<T.LabelName | T.LabelName.Types>
-): T.GotoStatement.Bound {
-	const _label_name = admitAliasContent<NonNullable<T.GotoStatement['_label_name']>>(value, [
-		[[1], (v: unknown) => buildLabelName(v as never)]
-	]);
+function buildGotoStatement$patch(source: object, value: Admit<T.Identifier>): T.GotoStatement.Bound {
+	const _identifier = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'goto_statement', { labelName: _label_name });
+	if (handle !== undefined) admitChildren(handle, 'goto_statement', { identifier: _identifier });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GotoStatement as const, { _label_name });
+	handle?.verifyStored?.(TSKindId.GotoStatement as const, { _identifier });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GotoStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'labelName', _label_name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'identifier', _identifier));
 		const node = arena.view(record);
 		return node as unknown as T.GotoStatement.Bound;
 	});
@@ -5337,9 +5037,9 @@ function _buildGotoStatement$patch(
 function withGotoStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'labelName':
-			return applySetter(args, (value: Admit<T.LabelName | T.LabelName.Types>) =>
-				rebuilt(node, handle, () => _buildGotoStatement$patch(node, value))
+		case 'identifier':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildGotoStatement$patch(node, value))
 			);
 	}
 	throw new Error(`goto_statement has no $with.${setter}`);
@@ -6616,10 +6316,7 @@ export function buildTypeCase<
 >(config: RefusingConfig<T.TypeCase.Config, { types: TypesSlot; statementList: StatementListSlot }>): T.TypeCase.Bound;
 export function buildTypeCase(config: T.TypeCase.Config): T.TypeCase.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeCase, [config]);
-	const _type = admitAliasContent<NonNullable<T.TypeCase['_type']>>(
-		listStorage<NonNullable<T.TypeCase['_type']>>(config.types),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = listStorage<NonNullable<T.TypeCase['_type']>>(config.types);
 	const _statement_list = wrapHoisted(
 		config.statementList,
 		(v: never) => buildStatementList(v),
@@ -6640,10 +6337,7 @@ export function buildTypeCase(config: T.TypeCase.Config): T.TypeCase.Bound {
 
 function buildTypeCase$patch(source: object, config: T.TypeCase.Config): T.TypeCase.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeCase, [config]);
-	const _type = admitAliasContent<NonNullable<T.TypeCase['_type']>>(
-		listStorage<NonNullable<T.TypeCase['_type']>>(config.types),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = listStorage<NonNullable<T.TypeCase['_type']>>(config.types);
 	const _statement_list = wrapHoisted(
 		config.statementList,
 		(v: never) => buildStatementList(v),
@@ -6676,10 +6370,7 @@ function buildTypeCase$set(
 	switch (slot) {
 		case 'types': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.TypeCase['_type']>>(
-				listStorage<NonNullable<T.TypeCase['_type']>>(config.types),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = listStorage<NonNullable<T.TypeCase['_type']>>(config.types);
 			return setSlot(source, TSKindId.TypeCase as const, 'type_case', 0, 'types', _type) as unknown as T.TypeCase.Bound;
 		}
 		case 'statementList': {
@@ -6704,7 +6395,7 @@ function withTypeCase(node: object, setter: string, args: readonly unknown[]): u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...values: Admit<NonEmptyArray<T.Type | T.TypeIdentifier.Types>>) =>
+			return applySetter(args, (...values: Admit<NonEmptyArray<T.Type>>) =>
 				rebuilt(node, handle, () => buildTypeCase$set(node, 'types', { types: restItems('types', values) }))
 			);
 		case 'statementList':
@@ -7260,9 +6951,7 @@ export function buildSelectorExpression<
 export function buildSelectorExpression(config: T.SelectorExpression.Config): T.SelectorExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.SelectorExpression, [config]);
 	const _operand = kindIdStorage<NonNullable<T.SelectorExpression['_operand']>>(config.operand);
-	const _field = admitAliasContent<NonNullable<T.SelectorExpression['_field']>>(config.field, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
+	const _field = config.field;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'selector_expression', { operand: _operand, field: _field });
 	const arena = engineArenaOf(handle);
@@ -7282,9 +6971,7 @@ function buildSelectorExpression$patch(
 ): T.SelectorExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.SelectorExpression, [config]);
 	const _operand = kindIdStorage<NonNullable<T.SelectorExpression['_operand']>>(config.operand);
-	const _field = admitAliasContent<NonNullable<T.SelectorExpression['_field']>>(config.field, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
+	const _field = config.field;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'selector_expression', { operand: _operand, field: _field });
 	const arena = engineArenaOf(handle);
@@ -7324,9 +7011,7 @@ function buildSelectorExpression$set(
 		}
 		case 'field': {
 			const config = input;
-			const _field = admitAliasContent<NonNullable<T.SelectorExpression['_field']>>(config.field, [
-				[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-			]);
+			const _field = config.field;
 			return setSlot(
 				source,
 				TSKindId.SelectorExpression as const,
@@ -7346,7 +7031,7 @@ function withSelectorExpression(node: object, setter: string, args: readonly unk
 				rebuilt(node, handle, () => buildSelectorExpression$set(node, 'operand', { operand: value }))
 			);
 		case 'field':
-			return applySetter(args, (value: Admit<T.FieldIdentifier | T.FieldIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildSelectorExpression$set(node, 'field', { field: value }))
 			);
 	}
@@ -7603,9 +7288,7 @@ export function buildTypeAssertionExpression(
 ): T.TypeAssertionExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeAssertionExpression, [config]);
 	const _operand = kindIdStorage<NonNullable<T.TypeAssertionExpression['_operand']>>(config.operand);
-	const _type = admitAliasContent<NonNullable<T.TypeAssertionExpression['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_assertion_expression', { operand: _operand, type: _type });
 	const arena = engineArenaOf(handle);
@@ -7625,9 +7308,7 @@ function buildTypeAssertionExpression$patch(
 ): T.TypeAssertionExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeAssertionExpression, [config]);
 	const _operand = kindIdStorage<NonNullable<T.TypeAssertionExpression['_operand']>>(config.operand);
-	const _type = admitAliasContent<NonNullable<T.TypeAssertionExpression['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_assertion_expression', { operand: _operand, type: _type });
 	const arena = engineArenaOf(handle);
@@ -7672,9 +7353,7 @@ function buildTypeAssertionExpression$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.TypeAssertionExpression['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.TypeAssertionExpression as const,
@@ -7694,7 +7373,7 @@ function withTypeAssertionExpression(node: object, setter: string, args: readonl
 				rebuilt(node, handle, () => buildTypeAssertionExpression$set(node, 'operand', { operand: value }))
 			);
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildTypeAssertionExpression$set(node, 'type', { type: value }))
 			);
 	}
@@ -7713,9 +7392,7 @@ export function buildTypeConversionExpression(
 	options?: T.TypeConversionExpression.Options
 ): T.TypeConversionExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeConversionExpression, [config]);
-	const _type = admitAliasContent<NonNullable<T.TypeConversionExpression['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _operand = kindIdStorage<NonNullable<T.TypeConversionExpression['_operand']>>(config.operand);
 	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.TypeConversionExpression['_trailing_comma']>>(
 		blankArmStored(options?.trailingComma),
@@ -7746,9 +7423,7 @@ function buildTypeConversionExpression$patch(
 	options?: T.TypeConversionExpression.Options
 ): T.TypeConversionExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeConversionExpression, [config]);
-	const _type = admitAliasContent<NonNullable<T.TypeConversionExpression['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _operand = kindIdStorage<NonNullable<T.TypeConversionExpression['_operand']>>(config.operand);
 	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.TypeConversionExpression['_trailing_comma']>>(
 		blankArmStored(options?.trailingComma),
@@ -7799,9 +7474,7 @@ function buildTypeConversionExpression$set(
 	switch (slot) {
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.TypeConversionExpression['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.TypeConversionExpression as const,
@@ -7844,7 +7517,7 @@ function withTypeConversionExpression(node: object, setter: string, args: readon
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildTypeConversionExpression$set(node, 'type', { type: value }))
 			);
 		case 'operand':
@@ -7871,9 +7544,7 @@ export function buildTypeInstantiationExpression(
 	config: T.TypeInstantiationExpression.Config
 ): T.TypeInstantiationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeInstantiationExpression, [config]);
-	const _type = admitAliasContent<NonNullable<T.TypeInstantiationExpression['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _types = wrapHoisted(
 		config.types,
 		(v: readonly never[]) => (buildTypes as unknown as (...items: never[]) => never)(...(v as never[])),
@@ -7897,9 +7568,7 @@ function buildTypeInstantiationExpression$patch(
 	config: T.TypeInstantiationExpression.Config
 ): T.TypeInstantiationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeInstantiationExpression, [config]);
-	const _type = admitAliasContent<NonNullable<T.TypeInstantiationExpression['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _types = wrapHoisted(
 		config.types,
 		(v: readonly never[]) => (buildTypes as unknown as (...items: never[]) => never)(...(v as never[])),
@@ -7937,9 +7606,7 @@ function buildTypeInstantiationExpression$set(
 	switch (slot) {
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.TypeInstantiationExpression['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.TypeInstantiationExpression as const,
@@ -7971,7 +7638,7 @@ function withTypeInstantiationExpression(node: object, setter: string, args: rea
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildTypeInstantiationExpression$set(node, 'type', { type: value }))
 			);
 		case 'types':
@@ -8011,9 +7678,7 @@ export function buildCompositeLiteral<
 >(config: RefusingConfig<T.CompositeLiteral.Config, { type: TypeSlot; body: BodySlot }>): T.CompositeLiteral.Bound;
 export function buildCompositeLiteral(config: T.CompositeLiteral.Config): T.CompositeLiteral.Bound {
 	currentHandle()?.admit?.(TSKindId.CompositeLiteral, [config]);
-	const _type = admitAliasContent<NonNullable<T.CompositeLiteral['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -8042,9 +7707,7 @@ export function buildCompositeLiteral(config: T.CompositeLiteral.Config): T.Comp
 
 function buildCompositeLiteral$patch(source: object, config: T.CompositeLiteral.Config): T.CompositeLiteral.Bound {
 	currentHandle()?.admit?.(TSKindId.CompositeLiteral, [config]);
-	const _type = admitAliasContent<NonNullable<T.CompositeLiteral['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -8085,9 +7748,7 @@ function buildCompositeLiteral$set(
 	switch (slot) {
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.CompositeLiteral['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.CompositeLiteral as const,
@@ -8136,10 +7797,9 @@ function withCompositeLiteral(node: object, setter: string, args: readonly unkno
 						| T.ArrayType
 						| T.ImplicitLengthArrayType
 						| T.StructType
-						| T.TypeIdentifier
+						| T.Identifier
 						| T.GenericType
 						| T.QualifiedType
-						| T.TypeIdentifier.Types
 					>
 				) => rebuilt(node, handle, () => buildCompositeLiteral$set(node, 'type', { type: value }))
 			);
@@ -8505,9 +8165,7 @@ export function buildFuncLiteral(config: Partial<T.FuncLiteral.Config> = {}): T.
 		),
 		() => buildParameterList()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.FuncLiteral['_return_type']>>(config.returnType, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _return_type = config.returnType;
 	const _body = orDefault(
 		wrapHoisted(config.body, (v: never) => buildBlock(buildStatementList(v)), TSKindId.Block),
 		() => buildBlock()
@@ -8542,9 +8200,7 @@ function buildFuncLiteral$patch(source: object, config: Partial<T.FuncLiteral.Co
 		),
 		() => buildParameterList()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.FuncLiteral['_return_type']>>(config.returnType, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _return_type = config.returnType;
 	const _body = orDefault(
 		wrapHoisted(config.body, (v: never) => buildBlock(buildStatementList(v)), TSKindId.Block),
 		() => buildBlock()
@@ -8606,9 +8262,7 @@ function buildFuncLiteral$set(
 		}
 		case 'returnType': {
 			const config = input;
-			const _return_type = admitAliasContent<NonNullable<T.FuncLiteral['_return_type']>>(config.returnType, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _return_type = config.returnType;
 			return setSlot(
 				source,
 				TSKindId.FuncLiteral as const,
@@ -8671,7 +8325,7 @@ function withFuncLiteral(node: object, setter: string, args: readonly unknown[])
 				TSKindId.ParameterList
 			);
 		case 'returnType':
-			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value?: Admit<T.ParameterList | T.SimpleType>) =>
 				rebuilt(node, handle, () => buildFuncLiteral$set(node, 'returnType', { returnType: value }))
 			);
 		case 'body':
@@ -8910,12 +8564,8 @@ export function buildQualifiedType<
 >(config: RefusingConfig<T.QualifiedType.Config, { package: PackageSlot; name: NameSlot }>): T.QualifiedType.Bound;
 export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedType.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedType, [config]);
-	const _package = admitAliasContent<NonNullable<T.QualifiedType['_package']>>(config.package, [
-		[[1], (v: unknown) => buildPackageIdentifier(v as never)]
-	]);
-	const _name = admitAliasContent<NonNullable<T.QualifiedType['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _package = config.package;
+	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'qualified_type', { package: _package, name: _name });
 	const arena = engineArenaOf(handle);
@@ -8931,12 +8581,8 @@ export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedT
 
 function buildQualifiedType$patch(source: object, config: T.QualifiedType.Config): T.QualifiedType.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedType, [config]);
-	const _package = admitAliasContent<NonNullable<T.QualifiedType['_package']>>(config.package, [
-		[[1], (v: unknown) => buildPackageIdentifier(v as never)]
-	]);
-	const _name = admitAliasContent<NonNullable<T.QualifiedType['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _package = config.package;
+	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'qualified_type', { package: _package, name: _name });
 	const arena = engineArenaOf(handle);
@@ -8964,9 +8610,7 @@ function buildQualifiedType$set(
 	switch (slot) {
 		case 'package': {
 			const config = input;
-			const _package = admitAliasContent<NonNullable<T.QualifiedType['_package']>>(config.package, [
-				[[1], (v: unknown) => buildPackageIdentifier(v as never)]
-			]);
+			const _package = config.package;
 			return setSlot(
 				source,
 				TSKindId.QualifiedType as const,
@@ -8978,9 +8622,7 @@ function buildQualifiedType$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.QualifiedType['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.QualifiedType as const,
@@ -8996,11 +8638,11 @@ function withQualifiedType(node: object, setter: string, args: readonly unknown[
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'package':
-			return applySetter(args, (value: Admit<T.PackageIdentifier | T.PackageIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildQualifiedType$set(node, 'package', { package: value }))
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildQualifiedType$set(node, 'name', { name: value }))
 			);
 	}
@@ -13277,16 +12919,14 @@ function withArgumentListElements(node: object, setter: string, args: readonly u
 	throw new Error(`argument_list_elements has no $with.${setter}`);
 }
 
-export function buildTypes<A extends NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>>(
+export function buildTypes<A extends NonEmptyArray<Admit<T.Type>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypes>;
-export function buildTypes<A extends NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>>(
+export function buildTypes<A extends NonEmptyArray<Admit<T.Type>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypes>;
-export function buildTypes(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Type | T.TypeIdentifier.Types>)[]
-) {
+export function buildTypes(...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Type>)[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -13294,19 +12934,15 @@ export function buildTypes(
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
-		Admit<T.Type | T.TypeIdentifier.Types>
-	>;
+	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Type>>;
 	return _buildTypes(elements, options);
 }
 function _buildTypes(
-	elements: NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>,
+	elements: NonEmptyArray<Admit<T.Type>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = admitAliasContent<NonEmptyArray<T.Type>>(elements, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _item = elements;
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
@@ -13323,13 +12959,11 @@ function _buildTypes(
 
 function _buildTypes$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>,
+	elements: NonEmptyArray<Admit<T.Type>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = admitAliasContent<NonEmptyArray<T.Type>>(elements, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _item = elements;
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
@@ -13346,7 +12980,7 @@ function _buildTypes$patch(
 function _buildTypes$set(
 	source: object,
 	...[slot, input]:
-		| ['items', NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>]
+		| ['items', NonEmptyArray<Admit<T.Type>>]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
 ): T.Types.Bound {
 	if (!patchesByCopy(source)) {
@@ -13355,7 +12989,7 @@ function _buildTypes$set(
 			case 'items':
 				return _buildTypes$patch(source, input, inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing });
 			case 'delimiter':
-				return _buildTypes$patch(source, inputs.elements as NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>, {
+				return _buildTypes$patch(source, inputs.elements as NonEmptyArray<Admit<T.Type>>, {
 					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }),
 					...input
 				});
@@ -13364,9 +12998,7 @@ function _buildTypes$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = admitAliasContent<NonEmptyArray<T.Type>>(elements, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _item = elements;
 			return setSlot(source, TSKindId.Types as const, 'types', 0, 'items', _item) as unknown as T.Types.Bound;
 		}
 		case 'delimiter': {
@@ -13388,7 +13020,7 @@ function withTypes(node: object, setter: string, args: readonly unknown[]): unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
 				rebuilt(node, handle, () => _buildTypes$set(node, 'items', vs))
 			);
 		case 'delimiter':
@@ -13846,9 +13478,7 @@ export function buildConstSpecGroup<
 >(config: RefusingConfig<T.ConstSpecGroup.Config, { type: TypeSlot; value: ValueSlot }>): T.ConstSpecGroup.Bound;
 export function buildConstSpecGroup(config: T.ConstSpecGroup.Config): T.ConstSpecGroup.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstSpecGroup, [config]);
-	const _type = admitAliasContent<NonNullable<T.ConstSpecGroup['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _value = wrapHoisted(
 		config.value,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
@@ -13869,9 +13499,7 @@ export function buildConstSpecGroup(config: T.ConstSpecGroup.Config): T.ConstSpe
 
 function buildConstSpecGroup$patch(source: object, config: T.ConstSpecGroup.Config): T.ConstSpecGroup.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstSpecGroup, [config]);
-	const _type = admitAliasContent<NonNullable<T.ConstSpecGroup['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _value = wrapHoisted(
 		config.value,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
@@ -13904,9 +13532,7 @@ function buildConstSpecGroup$set(
 	switch (slot) {
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.ConstSpecGroup['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.ConstSpecGroup as const,
@@ -13938,7 +13564,7 @@ function withConstSpecGroup(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value?: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value?: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildConstSpecGroup$set(node, 'type', { type: value }))
 			);
 		case 'value':
@@ -13972,9 +13598,7 @@ export function buildVarSpecArm<
 >(config: RefusingConfig<T.VarSpecArm.Config, { type: TypeSlot; value: ValueSlot }>): T.VarSpecArm.Bound;
 export function buildVarSpecArm(config: T.VarSpecArm.Config): T.VarSpecArm.Bound {
 	currentHandle()?.admit?.(TSKindId.VarSpecArm, [config]);
-	const _type = admitAliasContent<NonNullable<T.VarSpecArm['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _value = wrapHoisted(
 		config.value,
 		(v: readonly never[]) =>
@@ -13996,9 +13620,7 @@ export function buildVarSpecArm(config: T.VarSpecArm.Config): T.VarSpecArm.Bound
 
 function buildVarSpecArm$patch(source: object, config: T.VarSpecArm.Config): T.VarSpecArm.Bound {
 	currentHandle()?.admit?.(TSKindId.VarSpecArm, [config]);
-	const _type = admitAliasContent<NonNullable<T.VarSpecArm['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _value = wrapHoisted(
 		config.value,
 		(v: readonly never[]) =>
@@ -14032,9 +13654,7 @@ function buildVarSpecArm$set(
 	switch (slot) {
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.VarSpecArm['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.VarSpecArm as const,
@@ -14069,7 +13689,7 @@ function withVarSpecArm(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildVarSpecArm$set(node, 'type', { type: value }))
 			);
 		case 'value':
@@ -14491,18 +14111,12 @@ function withFieldDeclarationListGroup(node: object, setter: string, args: reado
 }
 
 export function buildFieldDeclarationArm<
-	V extends Admit<
-		(T.PointerTypeFieldDeclarationArm | T.TypeIdentifier | T.QualifiedType | T.GenericType) | T.TypeIdentifier.Types
-	>
+	V extends Admit<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>
 >(value: V & RefuseUndeclared<V>): T.FieldDeclarationArm.Bound;
 export function buildFieldDeclarationArm(
-	value: Admit<
-		(T.PointerTypeFieldDeclarationArm | T.TypeIdentifier | T.QualifiedType | T.GenericType) | T.TypeIdentifier.Types
-	>
+	value: Admit<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>
 ): T.FieldDeclarationArm.Bound {
-	const _type = admitAliasContent<NonNullable<T.FieldDeclarationArm['_type']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declaration_arm', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -14517,13 +14131,9 @@ export function buildFieldDeclarationArm(
 
 function buildFieldDeclarationArm$patch(
 	source: object,
-	value: Admit<
-		(T.PointerTypeFieldDeclarationArm | T.TypeIdentifier | T.QualifiedType | T.GenericType) | T.TypeIdentifier.Types
-	>
+	value: Admit<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>
 ): T.FieldDeclarationArm.Bound {
-	const _type = admitAliasContent<NonNullable<T.FieldDeclarationArm['_type']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declaration_arm', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -14541,12 +14151,8 @@ function withFieldDeclarationArm(node: object, setter: string, args: readonly un
 		case 'type':
 			return applySetter(
 				args,
-				(
-					value: Admit<
-						| (T.PointerTypeFieldDeclarationArm | T.TypeIdentifier | T.QualifiedType | T.GenericType)
-						| T.TypeIdentifier.Types
-					>
-				) => rebuilt(node, handle, () => buildFieldDeclarationArm$patch(node, value))
+				(value: Admit<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>) =>
+					rebuilt(node, handle, () => buildFieldDeclarationArm$patch(node, value))
 			);
 	}
 	throw new Error(`field_declaration_arm has no $with.${setter}`);
@@ -14713,11 +14319,7 @@ export function buildStatementListGroup(config: T.StatementListGroup.Config): T.
 	const _source_file_text = kindIdStorage<NonNullable<T.StatementListGroup['_source_file_text']>>(
 		config.sourceFileText
 	);
-	const _empty_labeled_statement = wrapHoisted(
-		config.emptyLabeledStatement,
-		(v: never) => buildEmptyLabeledStatement(v),
-		TSKindId.EmptyLabeledStatement
-	);
+	const _empty_labeled_statement = config.emptyLabeledStatement;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'statement_list_group', {
@@ -14743,11 +14345,7 @@ function buildStatementListGroup$patch(
 	const _source_file_text = kindIdStorage<NonNullable<T.StatementListGroup['_source_file_text']>>(
 		config.sourceFileText
 	);
-	const _empty_labeled_statement = wrapHoisted(
-		config.emptyLabeledStatement,
-		(v: never) => buildEmptyLabeledStatement(v),
-		TSKindId.EmptyLabeledStatement
-	);
+	const _empty_labeled_statement = config.emptyLabeledStatement;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'statement_list_group', {
@@ -14795,11 +14393,7 @@ function buildStatementListGroup$set(
 		}
 		case 'emptyLabeledStatement': {
 			const config = input;
-			const _empty_labeled_statement = wrapHoisted(
-				config.emptyLabeledStatement,
-				(v: never) => buildEmptyLabeledStatement(v),
-				TSKindId.EmptyLabeledStatement
-			);
+			const _empty_labeled_statement = config.emptyLabeledStatement;
 			return setSlot(
 				source,
 				TSKindId.StatementListGroup as const,
@@ -14819,25 +14413,10 @@ function withStatementListGroup(node: object, setter: string, args: readonly unk
 				rebuilt(node, handle, () => buildStatementListGroup$set(node, 'sourceFileText', { sourceFileText: value }))
 			);
 		case 'emptyLabeledStatement':
-			return hoistedWith(
-				node,
-				'emptyLabeledStatement',
-				'_empty_labeled_statement',
-				'label',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.StatementListGroup.Config>['emptyLabeledStatement']>) =>
-						rebuilt(node, handle, () =>
-							buildStatementListGroup$set(node, 'emptyLabeledStatement', { emptyLabeledStatement: value })
-						)
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildEmptyLabeledStatement(v), TSKindId.EmptyLabeledStatement)),
-				TSKindId.EmptyLabeledStatement
+			return applySetter(args, (value?: Admit<T.EmptyLabeledStatement>) =>
+				rebuilt(node, handle, () =>
+					buildStatementListGroup$set(node, 'emptyLabeledStatement', { emptyLabeledStatement: value })
+				)
 			);
 	}
 	throw new Error(`statement_list_group has no $with.${setter}`);
@@ -15121,9 +14700,7 @@ export function buildSpecialArgumentListGroup(
 	options?: T.SpecialArgumentListGroup.Options
 ): T.SpecialArgumentListGroup.Bound {
 	currentHandle()?.admit?.(TSKindId.SpecialArgumentListGroup, [config]);
-	const _type = admitAliasContent<NonNullable<T.SpecialArgumentListGroup['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _expression = listStorage<NonNullable<T.SpecialArgumentListGroup['_expression']>>(
 		config.expressions ?? [],
 		kindIdStorage
@@ -15157,9 +14734,7 @@ function buildSpecialArgumentListGroup$patch(
 	options?: T.SpecialArgumentListGroup.Options
 ): T.SpecialArgumentListGroup.Bound {
 	currentHandle()?.admit?.(TSKindId.SpecialArgumentListGroup, [config]);
-	const _type = admitAliasContent<NonNullable<T.SpecialArgumentListGroup['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _expression = listStorage<NonNullable<T.SpecialArgumentListGroup['_expression']>>(
 		config.expressions ?? [],
 		kindIdStorage
@@ -15213,9 +14788,7 @@ function buildSpecialArgumentListGroup$set(
 	switch (slot) {
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.SpecialArgumentListGroup['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.SpecialArgumentListGroup as const,
@@ -15261,7 +14834,7 @@ function withSpecialArgumentListGroup(node: object, setter: string, args: readon
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildSpecialArgumentListGroup$set(node, 'type', { type: value }))
 			);
 		case 'expressions':
@@ -15289,15 +14862,11 @@ function withSpecialArgumentListGroup(node: object, setter: string, args: readon
 	throw new Error(`special_argument_list_group has no $with.${setter}`);
 }
 
-export function buildChannelTypeBidirectional<V extends Admit<T.Type | T.TypeIdentifier.Types>>(
+export function buildChannelTypeBidirectional<V extends Admit<T.Type>>(
 	value: V & RefuseUndeclared<V>
 ): T.ChannelTypeBidirectional.Bound;
-export function buildChannelTypeBidirectional(
-	value: Admit<T.Type | T.TypeIdentifier.Types>
-): T.ChannelTypeBidirectional.Bound {
-	const _value = admitAliasContent<NonNullable<T.ChannelTypeBidirectional['_value']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+export function buildChannelTypeBidirectional(value: Admit<T.Type>): T.ChannelTypeBidirectional.Bound {
+	const _value = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'channel_type_bidirectional', { value: _value });
 	const arena = engineArenaOf(handle);
@@ -15310,13 +14879,8 @@ export function buildChannelTypeBidirectional(
 	});
 }
 
-function buildChannelTypeBidirectional$patch(
-	source: object,
-	value: Admit<T.Type | T.TypeIdentifier.Types>
-): T.ChannelTypeBidirectional.Bound {
-	const _value = admitAliasContent<NonNullable<T.ChannelTypeBidirectional['_value']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+function buildChannelTypeBidirectional$patch(source: object, value: Admit<T.Type>): T.ChannelTypeBidirectional.Bound {
+	const _value = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'channel_type_bidirectional', { value: _value });
 	const arena = engineArenaOf(handle);
@@ -15332,20 +14896,18 @@ function withChannelTypeBidirectional(node: object, setter: string, args: readon
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildChannelTypeBidirectional$patch(node, value))
 			);
 	}
 	throw new Error(`channel_type_bidirectional has no $with.${setter}`);
 }
 
-export function buildChannelTypeSendOnly<V extends Admit<T.Type | T.TypeIdentifier.Types>>(
+export function buildChannelTypeSendOnly<V extends Admit<T.Type>>(
 	value: V & RefuseUndeclared<V>
 ): T.ChannelTypeSendOnly.Bound;
-export function buildChannelTypeSendOnly(value: Admit<T.Type | T.TypeIdentifier.Types>): T.ChannelTypeSendOnly.Bound {
-	const _value = admitAliasContent<NonNullable<T.ChannelTypeSendOnly['_value']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+export function buildChannelTypeSendOnly(value: Admit<T.Type>): T.ChannelTypeSendOnly.Bound {
+	const _value = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'channel_type_send_only', { value: _value });
 	const arena = engineArenaOf(handle);
@@ -15358,13 +14920,8 @@ export function buildChannelTypeSendOnly(value: Admit<T.Type | T.TypeIdentifier.
 	});
 }
 
-function buildChannelTypeSendOnly$patch(
-	source: object,
-	value: Admit<T.Type | T.TypeIdentifier.Types>
-): T.ChannelTypeSendOnly.Bound {
-	const _value = admitAliasContent<NonNullable<T.ChannelTypeSendOnly['_value']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+function buildChannelTypeSendOnly$patch(source: object, value: Admit<T.Type>): T.ChannelTypeSendOnly.Bound {
+	const _value = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'channel_type_send_only', { value: _value });
 	const arena = engineArenaOf(handle);
@@ -15380,22 +14937,18 @@ function withChannelTypeSendOnly(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildChannelTypeSendOnly$patch(node, value))
 			);
 	}
 	throw new Error(`channel_type_send_only has no $with.${setter}`);
 }
 
-export function buildChannelTypeReceiveOnly<V extends Admit<T.Type | T.TypeIdentifier.Types>>(
+export function buildChannelTypeReceiveOnly<V extends Admit<T.Type>>(
 	value: V & RefuseUndeclared<V>
 ): T.ChannelTypeReceiveOnly.Bound;
-export function buildChannelTypeReceiveOnly(
-	value: Admit<T.Type | T.TypeIdentifier.Types>
-): T.ChannelTypeReceiveOnly.Bound {
-	const _value = admitAliasContent<NonNullable<T.ChannelTypeReceiveOnly['_value']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+export function buildChannelTypeReceiveOnly(value: Admit<T.Type>): T.ChannelTypeReceiveOnly.Bound {
+	const _value = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'channel_type_receive_only', { value: _value });
 	const arena = engineArenaOf(handle);
@@ -15408,13 +14961,8 @@ export function buildChannelTypeReceiveOnly(
 	});
 }
 
-function buildChannelTypeReceiveOnly$patch(
-	source: object,
-	value: Admit<T.Type | T.TypeIdentifier.Types>
-): T.ChannelTypeReceiveOnly.Bound {
-	const _value = admitAliasContent<NonNullable<T.ChannelTypeReceiveOnly['_value']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+function buildChannelTypeReceiveOnly$patch(source: object, value: Admit<T.Type>): T.ChannelTypeReceiveOnly.Bound {
+	const _value = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'channel_type_receive_only', { value: _value });
 	const arena = engineArenaOf(handle);
@@ -15430,22 +14978,20 @@ function withChannelTypeReceiveOnly(node: object, setter: string, args: readonly
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (value: Admit<T.Type | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () => buildChannelTypeReceiveOnly$patch(node, value))
 			);
 	}
 	throw new Error(`channel_type_receive_only has no $with.${setter}`);
 }
 
-export function buildPointerTypeFieldDeclarationArm<
-	V extends Admit<(T.TypeIdentifier | T.QualifiedType | T.GenericType) | T.TypeIdentifier.Types>
->(value: V & RefuseUndeclared<V>): T.PointerTypeFieldDeclarationArm.Bound;
+export function buildPointerTypeFieldDeclarationArm<V extends Admit<T.Identifier | T.QualifiedType | T.GenericType>>(
+	value: V & RefuseUndeclared<V>
+): T.PointerTypeFieldDeclarationArm.Bound;
 export function buildPointerTypeFieldDeclarationArm(
-	value: Admit<(T.TypeIdentifier | T.QualifiedType | T.GenericType) | T.TypeIdentifier.Types>
+	value: Admit<T.Identifier | T.QualifiedType | T.GenericType>
 ): T.PointerTypeFieldDeclarationArm.Bound {
-	const _type = admitAliasContent<NonNullable<T.PointerTypeFieldDeclarationArm['_type']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, '_pointer_type_field_declaration_arm', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -15460,11 +15006,9 @@ export function buildPointerTypeFieldDeclarationArm(
 
 function buildPointerTypeFieldDeclarationArm$patch(
 	source: object,
-	value: Admit<(T.TypeIdentifier | T.QualifiedType | T.GenericType) | T.TypeIdentifier.Types>
+	value: Admit<T.Identifier | T.QualifiedType | T.GenericType>
 ): T.PointerTypeFieldDeclarationArm.Bound {
-	const _type = admitAliasContent<NonNullable<T.PointerTypeFieldDeclarationArm['_type']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, '_pointer_type_field_declaration_arm', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -15480,10 +15024,8 @@ function withPointerTypeFieldDeclarationArm(node: object, setter: string, args: 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(
-				args,
-				(value: Admit<(T.TypeIdentifier | T.QualifiedType | T.GenericType) | T.TypeIdentifier.Types>) =>
-					rebuilt(node, handle, () => buildPointerTypeFieldDeclarationArm$patch(node, value))
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedType | T.GenericType>) =>
+				rebuilt(node, handle, () => buildPointerTypeFieldDeclarationArm$patch(node, value))
 			);
 	}
 	throw new Error(`_pointer_type_field_declaration_arm has no $with.${setter}`);
@@ -15505,98 +15047,12 @@ export const buildIndent: TSKindId.Indent = TSKindId.Indent;
 
 export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
-export function buildPackageIdentifier<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V>
-): T.PackageIdentifier.Bound;
-export function buildPackageIdentifier(value: Admit<T.Identifier>): T.PackageIdentifier.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'package_identifier', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.PackageIdentifier as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.PackageIdentifier as const);
-		storeCell(arena, record, 2, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.PackageIdentifier.Bound;
-	});
-}
-
-function buildPackageIdentifier$patch(source: object, value: Admit<T.Identifier>): T.PackageIdentifier.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'package_identifier', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.PackageIdentifier as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.PackageIdentifier as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.PackageIdentifier.Bound;
-	});
-}
-function withPackageIdentifier(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildPackageIdentifier$patch(node, value))
-			);
-	}
-	throw new Error(`package_identifier has no $with.${setter}`);
-}
-
-export function buildFieldIdentifier<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V>
-): T.FieldIdentifier.Bound;
-export function buildFieldIdentifier(value: Admit<T.Identifier>): T.FieldIdentifier.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'field_identifier', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldIdentifier as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.FieldIdentifier as const);
-		storeCell(arena, record, 2, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.FieldIdentifier.Bound;
-	});
-}
-
-function buildFieldIdentifier$patch(source: object, value: Admit<T.Identifier>): T.FieldIdentifier.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'field_identifier', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldIdentifier as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.FieldIdentifier as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.FieldIdentifier.Bound;
-	});
-}
-function withFieldIdentifier(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildFieldIdentifier$patch(node, value))
-			);
-	}
-	throw new Error(`field_identifier has no $with.${setter}`);
-}
-
-export function buildTypeConstraint<A extends NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>>(
+export function buildTypeConstraint<A extends NonEmptyArray<Admit<T.Type>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.TypeConstraint.Bound;
-export function buildTypeConstraint(
-	...children: NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>
-): T.TypeConstraint.Bound {
+export function buildTypeConstraint(...children: NonEmptyArray<Admit<T.Type>>): T.TypeConstraint.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeConstraint, children);
-	const _type = admitAliasContent<NonNullable<T.TypeConstraint['_type']>>(children, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = children;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_constraint', { types: _type });
 	const arena = engineArenaOf(handle);
@@ -15609,14 +15065,9 @@ export function buildTypeConstraint(
 	});
 }
 
-function buildTypeConstraint$patch(
-	source: object,
-	...children: NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>
-): T.TypeConstraint.Bound {
+function buildTypeConstraint$patch(source: object, ...children: NonEmptyArray<Admit<T.Type>>): T.TypeConstraint.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeConstraint, children);
-	const _type = admitAliasContent<NonNullable<T.TypeConstraint['_type']>>(children, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = children;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_constraint', { types: _type });
 	const arena = engineArenaOf(handle);
@@ -15632,91 +15083,11 @@ function withTypeConstraint(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
 				rebuilt(node, handle, () => buildTypeConstraint$patch(node, ...restItems('types', vs)))
 			);
 	}
 	throw new Error(`type_constraint has no $with.${setter}`);
-}
-
-export function buildTypeIdentifier<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V>
-): T.TypeIdentifier.Bound;
-export function buildTypeIdentifier(value: Admit<T.Identifier>): T.TypeIdentifier.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_identifier', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeIdentifier as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.TypeIdentifier as const);
-		storeCell(arena, record, 2, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.TypeIdentifier.Bound;
-	});
-}
-
-function buildTypeIdentifier$patch(source: object, value: Admit<T.Identifier>): T.TypeIdentifier.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_identifier', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeIdentifier as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.TypeIdentifier as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.TypeIdentifier.Bound;
-	});
-}
-function withTypeIdentifier(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildTypeIdentifier$patch(node, value))
-			);
-	}
-	throw new Error(`type_identifier has no $with.${setter}`);
-}
-
-export function buildLabelName<V extends Admit<T.Identifier>>(value: V & RefuseUndeclared<V>): T.LabelName.Bound;
-export function buildLabelName(value: Admit<T.Identifier>): T.LabelName.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'label_name', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.LabelName as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.LabelName as const);
-		storeCell(arena, record, 2, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.LabelName.Bound;
-	});
-}
-
-function buildLabelName$patch(source: object, value: Admit<T.Identifier>): T.LabelName.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'label_name', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.LabelName as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.LabelName as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.LabelName.Bound;
-	});
-}
-function withLabelName(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildLabelName$patch(node, value))
-			);
-	}
-	throw new Error(`label_name has no $with.${setter}`);
 }
 
 export type FluentKindMap = {
@@ -15894,11 +15265,7 @@ export type FluentKindMap = {
 	_double_blankline: T.DoubleBlankline;
 	_indent: T.Indent;
 	_dedent: T.Dedent;
-	package_identifier: T.PackageIdentifier.Bound;
-	field_identifier: T.FieldIdentifier.Bound;
 	type_constraint: T.TypeConstraint.Bound;
-	type_identifier: T.TypeIdentifier.Bound;
-	label_name: T.LabelName.Bound;
 };
 
 export const _factoryMap = {
@@ -16076,11 +15443,7 @@ export const _factoryMap = {
 	_double_blankline: buildDoubleBlankline,
 	_indent: buildIndent,
 	_dedent: buildDedent,
-	package_identifier: buildPackageIdentifier,
-	field_identifier: buildFieldIdentifier,
-	type_constraint: buildTypeConstraint,
-	type_identifier: buildTypeIdentifier,
-	label_name: buildLabelName
+	type_constraint: buildTypeConstraint
 } as const;
 export type _FactoryMap = typeof _factoryMap;
 
@@ -16233,11 +15596,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		266: withChannelTypeSendOnly,
 		267: withChannelTypeReceiveOnly,
 		268: withPointerTypeFieldDeclarationArm,
-		294: withFieldIdentifier,
-		295: withLabelName,
-		296: withPackageIdentifier,
-		297: withTypeConstraint,
-		298: withTypeIdentifier
+		293: withTypeConstraint
 	}),
 	words: Object.freeze({
 		76: 4,
@@ -16387,11 +15746,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		266: 3,
 		267: 3,
 		268: 3,
-		294: 3,
-		295: 3,
-		296: 3,
-		297: 3,
-		298: 3
+		293: 3
 	}),
 	cells: Object.freeze({
 		76: 2,
@@ -16541,11 +15896,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		266: 2,
 		267: 2,
 		268: 2,
-		294: 2,
-		295: 2,
-		296: 2,
-		297: 2,
-		298: 2
+		293: 2
 	}),
 	places: Object.freeze({
 		76: [[2, 2, 2, 4, 0, '_content']],
@@ -16593,7 +15944,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 2, 1, 1, 3, '_elements'],
 			[3, 3, 3, 1, 0, '_top_level_declaration']
 		],
-		133: [[2, 2, 3, 1, 0, '_package_identifier']],
+		133: [[2, 2, 3, 1, 0, '_identifier']],
 		134: [[2, 2, 3, 1, 0, '_content']],
 		135: [
 			[2, 2, 4, 3, 0, '_name'],
@@ -16720,7 +16071,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		186: [[2, 2, 3, 1, 0, '_label']],
 		188: [[2, 2, 3, 1, 0, '_label']],
 		189: [[2, 2, 3, 1, 0, '_label']],
-		190: [[2, 2, 3, 1, 0, '_label_name']],
+		190: [[2, 2, 3, 1, 0, '_identifier']],
 		191: [[2, 2, 3, 1, 0, '_expression_list']],
 		192: [[2, 2, 4, 3, 0, '_expression']],
 		193: [[2, 2, 4, 3, 0, '_expression']],
@@ -16942,11 +16293,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		266: [[2, 2, 3, 1, 0, '_value']],
 		267: [[2, 2, 3, 1, 0, '_value']],
 		268: [[2, 2, 3, 1, 0, '_type']],
-		294: [[2, 2, 3, 1, 0, '_content']],
-		295: [[2, 2, 3, 1, 0, '_content']],
-		296: [[2, 2, 3, 1, 0, '_content']],
-		297: [[2, 2, 1, 1, 3, '_type']],
-		298: [[2, 2, 3, 1, 0, '_content']]
+		293: [[2, 2, 1, 1, 3, '_type']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,

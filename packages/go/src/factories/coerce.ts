@@ -107,23 +107,7 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 	},
 	comment_arm1: { factory: (content: string) => _resolveByKind('comment_arm1', content) },
 	comment_arm2: { factory: (content: string) => _resolveByKind('comment_arm2', content) },
-	import_spec_list_arm: { pattern: F._leafRe_buildImportSpecListArm, factory: F.buildImportSpecListArm },
-	package_identifier: {
-		pattern: F._leafRe_buildIdentifier,
-		factory: (text: string) => F.buildPackageIdentifier(F.buildIdentifier(text) as never)
-	},
-	field_identifier: {
-		pattern: F._leafRe_buildIdentifier,
-		factory: (text: string) => F.buildFieldIdentifier(F.buildIdentifier(text) as never)
-	},
-	type_identifier: {
-		pattern: F._leafRe_buildIdentifier,
-		factory: (text: string) => F.buildTypeIdentifier(F.buildIdentifier(text) as never)
-	},
-	label_name: {
-		pattern: F._leafRe_buildIdentifier,
-		factory: (text: string) => F.buildLabelName(F.buildIdentifier(text) as never)
-	}
+	import_spec_list_arm: { pattern: F._leafRe_buildImportSpecListArm, factory: F.buildImportSpecListArm }
 };
 const _AFFIXED_KINDS: ReadonlySet<string> = new Set([
 	'escape_sequence_arm1',
@@ -198,11 +182,7 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'source_file_text',
 	'import_spec_list_arm',
 	'fallthrough_statement',
-	'field_identifier',
 	'identifier',
-	'label_name',
-	'package_identifier',
-	'type_identifier',
 	'int_literal_arm1',
 	'int_literal_arm3',
 	'int_literal_arm4',
@@ -212,12 +192,7 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'rune_literal_arm2_arm5'
 ];
 
-const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
-	package_identifier: ['identifier'],
-	field_identifier: ['identifier'],
-	type_identifier: ['identifier'],
-	label_name: ['identifier']
-};
+const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {};
 
 function _resolveBareText(v: string, kinds: readonly string[]): AnyUntypedNode | number | undefined {
 	for (const kind of _TEXT_KINDS_BY_RANK) {
@@ -383,11 +358,7 @@ const _STRING_CAPABLE_BRANCHES: ReadonlySet<string> = new Set([
 	'break_statement',
 	'continue_statement',
 	'goto_statement',
-	'raw_string_literal',
-	'package_identifier',
-	'field_identifier',
-	'type_identifier',
-	'label_name'
+	'raw_string_literal'
 ]);
 const _KIND_ID_STORED: ReadonlySet<number> = new Set([
 	3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
@@ -396,7 +367,7 @@ const _KIND_ID_STORED: ReadonlySet<number> = new Set([
 	127, 128, 129, 130, 131, 136, 176, 187
 ]);
 const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
-	package_clause: new Set([1, 296]),
+	package_clause: new Set([1]),
 	import_declaration: new Set([135, 137, 252]),
 	import_spec_list: new Set([252]),
 	const_declaration: new Set([140, 253]),
@@ -405,21 +376,19 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	type_parameter_list: new Set([147, 239]),
 	parameter_list: new Set([149, 150, 240]),
 	type_declaration: new Set([151, 153, 256, 257]),
-	parenthesized_type: new Set([
-		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267, 298
-	]),
+	parenthesized_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267]),
 	type_arguments: new Set([169, 242]),
-	pointer_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267, 298]),
+	pointer_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267]),
 	implicit_length_array_type: new Set([
-		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267, 298
+		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267
 	]),
-	slice_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267, 298]),
+	slice_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267]),
 	struct_type: new Set([165, 258]),
-	negated_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267, 298]),
+	negated_type: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267]),
 	field_declaration_list: new Set([258]),
 	interface_type: new Set([260]),
-	block: new Set([1, 174, 186, 262, 295]),
-	statement_list: new Set([1, 186, 262, 295]),
+	block: new Set([1, 174, 186, 262]),
+	statement_list: new Set([1, 186, 262]),
 	expression_statement: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
 		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247
@@ -432,10 +401,10 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
 		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247
 	]),
-	empty_labeled_statement: new Set([1, 295]),
-	break_statement: new Set([1, 295]),
-	continue_statement: new Set([1, 295]),
-	goto_statement: new Set([1, 295]),
+	empty_labeled_statement: new Set([1]),
+	break_statement: new Set([1]),
+	continue_statement: new Set([1]),
+	goto_statement: new Set([1]),
 	return_statement: new Set([154]),
 	go_statement: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
@@ -445,7 +414,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
 		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247
 	]),
-	default_case: new Set([1, 174, 186, 262, 295]),
+	default_case: new Set([1, 174, 186, 262]),
 	parenthesized_expression: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
 		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247
@@ -483,13 +452,13 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
 		103, 104, 105, 106, 107, 108, 139, 140, 141, 142, 143, 151, 152, 153, 154, 173, 174, 176, 178, 179, 181, 182, 183,
 		184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 198, 201, 204, 207, 208, 212, 213, 214, 215, 216, 217,
-		218, 222, 223, 224, 226, 227, 246, 247, 253, 256, 257, 262, 295
+		218, 222, 223, 224, 226, 227, 246, 247, 253, 256, 257, 262
 	]),
 	argument_list_elements: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
 		103, 104, 105, 106, 107, 108, 207, 208, 209, 212, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226, 227, 246, 247
 	]),
-	types: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267, 298]),
+	types: new Set([1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267]),
 	literal_value_elements: new Set([
 		1, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
 		103, 104, 105, 106, 107, 108, 207, 208, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 226, 227,
@@ -497,21 +466,17 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	]),
 	const_declaration_arm: new Set([140]),
 	type_declaration_arm: new Set([256]),
-	field_declaration_arm: new Set([1, 157, 225, 268, 298]),
+	field_declaration_arm: new Set([1, 157, 225, 268]),
 	channel_type_bidirectional: new Set([
-		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267, 298
+		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267
 	]),
 	channel_type_send_only: new Set([
-		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267, 298
+		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267
 	]),
 	channel_type_receive_only: new Set([
-		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267, 298
+		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267
 	]),
-	_pointer_type_field_declaration_arm: new Set([1, 157, 225, 298]),
-	package_identifier: new Set([1]),
-	field_identifier: new Set([1]),
-	type_identifier: new Set([1]),
-	label_name: new Set([1])
+	_pointer_type_field_declaration_arm: new Set([1, 157, 225])
 };
 const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {};
 
@@ -728,15 +693,11 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	channel_type_send_only: TSKindId.ChannelTypeSendOnly,
 	channel_type_receive_only: TSKindId.ChannelTypeReceiveOnly,
 	_pointer_type_field_declaration_arm: TSKindId.PointerTypeFieldDeclarationArm,
-	package_identifier: TSKindId.PackageIdentifier,
-	field_identifier: TSKindId.FieldIdentifier,
-	type_constraint: TSKindId.TypeConstraint,
-	type_identifier: TSKindId.TypeIdentifier,
-	label_name: TSKindId.LabelName
+	type_constraint: TSKindId.TypeConstraint
 };
 
 const _wrapElementKinds: { readonly [kind: string]: string } = {
-	package_clause: 'package_identifier',
+	package_clause: 'identifier',
 	import_spec_list: 'import_spec_list_group',
 	var_spec_list: 'var_spec',
 	type_parameter_list: 'type_parameter_declarations',
@@ -756,10 +717,10 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	expression_statement: '_expression',
 	inc_statement: '_expression',
 	dec_statement: '_expression',
-	empty_labeled_statement: 'label_name',
-	break_statement: 'label_name',
-	continue_statement: 'label_name',
-	goto_statement: 'label_name',
+	empty_labeled_statement: 'identifier',
+	break_statement: 'identifier',
+	continue_statement: 'identifier',
+	goto_statement: 'identifier',
 	return_statement: 'expression_list',
 	go_statement: '_expression',
 	defer_statement: '_expression',
@@ -781,11 +742,7 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	channel_type_bidirectional: '_type',
 	channel_type_send_only: '_type',
 	channel_type_receive_only: '_type',
-	package_identifier: 'identifier',
-	field_identifier: 'identifier',
-	type_constraint: '_type',
-	type_identifier: 'identifier',
-	label_name: 'identifier'
+	type_constraint: '_type'
 };
 
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
@@ -832,11 +789,7 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'channel_type_bidirectional',
 	'channel_type_send_only',
 	'channel_type_receive_only',
-	'_pointer_type_field_declaration_arm',
-	'package_identifier',
-	'field_identifier',
-	'type_identifier',
-	'label_name'
+	'_pointer_type_field_declaration_arm'
 ]);
 
 const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
@@ -981,16 +934,8 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return F.buildPointerTypeFieldDeclarationArm(
 				children[0] as Parameters<typeof F.buildPointerTypeFieldDeclarationArm>[0]
 			);
-		case 'package_identifier':
-			return F.buildPackageIdentifier(children[0] as Parameters<typeof F.buildPackageIdentifier>[0]);
-		case 'field_identifier':
-			return F.buildFieldIdentifier(children[0] as Parameters<typeof F.buildFieldIdentifier>[0]);
 		case 'type_constraint':
 			return (coerceToTypeConstraint as (...args: unknown[]) => unknown)(...children);
-		case 'type_identifier':
-			return F.buildTypeIdentifier(children[0] as Parameters<typeof F.buildTypeIdentifier>[0]);
-		case 'label_name':
-			return F.buildLabelName(children[0] as Parameters<typeof F.buildLabelName>[0]);
 		default:
 			return undefined;
 	}
@@ -1108,15 +1053,14 @@ const _K0: readonly string[] = [];
 const _K1: readonly string[] = ['source_file_arm1', 'source_file_arm2'];
 const _K2: readonly string[] = ['package_clause', 'function_declaration', 'method_declaration', 'import_declaration'];
 const _K3: readonly string[] = ['import_spec', 'import_spec_list'];
-const _K4: readonly string[] = ['dot', 'blank_identifier'];
-const _K5: readonly string[] = ['package_identifier'];
-const _K6: readonly string[] = ['raw_string_literal', 'interpreted_string_literal'];
-const _K7: readonly string[] = ['const_spec', 'const_declaration_arm'];
-const _K8: readonly string[] = ['var_spec', 'var_spec_list'];
-const _K9: readonly string[] = ['var_spec_arm', 'expression_list'];
+const _K4: readonly string[] = ['dot', 'blank_identifier', 'identifier'];
+const _K5: readonly string[] = ['raw_string_literal', 'interpreted_string_literal'];
+const _K6: readonly string[] = ['const_spec', 'const_declaration_arm'];
+const _K7: readonly string[] = ['var_spec', 'var_spec_list'];
+const _K8: readonly string[] = ['var_spec_arm', 'expression_list'];
+const _K9: readonly string[] = ['identifier'];
 const _K10: readonly string[] = [
 	'parameter_list',
-	'type_identifier',
 	'generic_type',
 	'qualified_type',
 	'pointer_type',
@@ -1132,7 +1076,6 @@ const _K10: readonly string[] = [
 	'negated_type'
 ];
 const _K11: readonly string[] = [
-	'type_identifier',
 	'generic_type',
 	'qualified_type',
 	'pointer_type',
@@ -1200,7 +1143,7 @@ const _K14: readonly string[] = [
 	'rune_literal_arm2_arm5',
 	'parenthesized_expression'
 ];
-const _K15: readonly string[] = ['type_identifier', 'qualified_type'];
+const _K15: readonly string[] = ['qualified_type'];
 const _K16: readonly string[] = ['statement_list_arm', 'empty_labeled_statement'];
 const _K17: readonly string[] = ['fallthrough_statement', 'empty_statement'];
 const _K18: readonly string[] = [
@@ -1280,7 +1223,6 @@ const _K27: readonly string[] = [
 	'array_type',
 	'implicit_length_array_type',
 	'struct_type',
-	'type_identifier',
 	'generic_type',
 	'qualified_type'
 ];
@@ -1367,13 +1309,8 @@ const _K33: readonly string[] = [
 	'variadic_argument'
 ];
 const _K34: readonly string[] = ['literal_element', 'keyed_element'];
-const _K35: readonly string[] = [
-	'_pointer_type_field_declaration_arm',
-	'type_identifier',
-	'qualified_type',
-	'generic_type'
-];
-const _K36: readonly string[] = ['type_identifier', 'qualified_type', 'generic_type'];
+const _K35: readonly string[] = ['_pointer_type_field_declaration_arm', 'qualified_type', 'generic_type'];
+const _K36: readonly string[] = ['qualified_type', 'generic_type'];
 
 export function resolveSourceFile_elements(
 	value: T.SourceFile.LooseConfig['elements']
@@ -1414,10 +1351,10 @@ export function coerceToSourceFileText(input: T.SourceFileText.Loose): ReturnTyp
 	return F.buildSourceFileText(input as Parameters<typeof F.buildSourceFileText>[0]);
 }
 
-export function resolvePackageClause_packageIdentifier(
-	value: T.PackageClause.LooseConfig['packageIdentifier']
-): Admit<T.PackageClause['_package_identifier']> {
-	return _resolveOneBranch<T.PackageIdentifier>(value, 'package_identifier');
+export function resolvePackageClause_identifier(
+	value: T.PackageClause.LooseConfig['identifier']
+): Admit<T.PackageClause['_identifier']> {
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function coerceToPackageClause<const I extends T.PackageClause.Loose>(
@@ -1425,12 +1362,12 @@ export function coerceToPackageClause<const I extends T.PackageClause.Loose>(
 ): ReturnType<typeof F.buildPackageClause>;
 export function coerceToPackageClause(input: T.PackageClause.Loose): ReturnType<typeof F.buildPackageClause> {
 	if (isNodeOfKind(input, TSKindId.PackageClause)) return input as unknown as ReturnType<typeof F.buildPackageClause>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'packageIdentifier', TSKindId.PackageClause))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'identifier', TSKindId.PackageClause))
 		currentHandle()?.admit?.(TSKindId.PackageClause, [input], undefined, true);
 	return F.buildPackageClause(
-		_resolveOneBranch<T.PackageIdentifier>(
-			configFieldOr(input, 'packageIdentifier', () => input, TSKindId.PackageClause),
-			'package_identifier'
+		_resolveOneLeaf<T.Identifier>(
+			configFieldOr(input, 'identifier', () => input, TSKindId.PackageClause),
+			'identifier'
 		)
 	);
 }
@@ -1464,7 +1401,7 @@ export function resolveImportSpec_name(value: T.ImportSpec.LooseConfig['name']):
 	return _keywordOr(value, [['_', TSKindId.BlankIdentifier] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Dot, TSKindId.BlankIdentifier], () =>
-				_resolveOne<TSKindId.Dot | TSKindId.BlankIdentifier | T.PackageIdentifier>(value, _K4, _K5)
+				_resolveOne<TSKindId.Dot | TSKindId.BlankIdentifier | T.Identifier>(value, _K4, _K0)
 			),
 			[['.', TSKindId.Dot] as const, ['_', TSKindId.BlankIdentifier] as const]
 		)
@@ -1472,7 +1409,7 @@ export function resolveImportSpec_name(value: T.ImportSpec.LooseConfig['name']):
 }
 
 export function resolveImportSpec_path(value: T.ImportSpec.LooseConfig['path']): Admit<T.ImportSpec['_path']> {
-	return _resolveOne<T.RawStringLiteral | T.InterpretedStringLiteral>(value, _K0, _K6);
+	return _resolveOne<T.RawStringLiteral | T.InterpretedStringLiteral>(value, _K0, _K5);
 }
 
 export function coerceToImportSpec<const I extends T.ImportSpec.Loose>(
@@ -1524,7 +1461,7 @@ export function coerceToImportSpecList(input?: T.ImportSpecList.Loose): ReturnTy
 export function resolveConstDeclaration_content(
 	value: T.ConstDeclaration.LooseConfig['content']
 ): Admit<T.ConstDeclaration['_content']> {
-	return _resolveOne<T.ConstSpec | T.ConstDeclarationArm>(value, _K0, _K7);
+	return _resolveOne<T.ConstSpec | T.ConstDeclarationArm>(value, _K0, _K6);
 }
 
 export function coerceToConstDeclaration<const I extends T.ConstDeclaration.Loose>(
@@ -1539,7 +1476,7 @@ export function coerceToConstDeclaration(input: T.ConstDeclaration.Loose): Retur
 		_resolveOne<T.ConstSpec | T.ConstDeclarationArm>(
 			configFieldOr(input, 'content', () => input, TSKindId.ConstDeclaration),
 			_K0,
-			_K7
+			_K6
 		)
 	);
 }
@@ -1569,7 +1506,7 @@ export function coerceToConstSpec(input: T.ConstSpec.Loose): ReturnType<typeof F
 export function resolveVarDeclaration_content(
 	value: T.VarDeclaration.LooseConfig['content']
 ): Admit<T.VarDeclaration['_content']> {
-	return _resolveOne<T.VarSpec | T.VarSpecList>(value, _K0, _K8);
+	return _resolveOne<T.VarSpec | T.VarSpecList>(value, _K0, _K7);
 }
 
 export function coerceToVarDeclaration<const I extends T.VarDeclaration.Loose>(
@@ -1583,7 +1520,7 @@ export function coerceToVarDeclaration(input: T.VarDeclaration.Loose): ReturnTyp
 		_resolveOne<T.VarSpec | T.VarSpecList>(
 			configFieldOr(input, 'content', () => input, TSKindId.VarDeclaration),
 			_K0,
-			_K8
+			_K7
 		)
 	);
 }
@@ -1593,7 +1530,7 @@ export function resolveVarSpec_names(value: T.VarSpec.LooseConfig['names']): Adm
 }
 
 export function resolveVarSpec_content(value: T.VarSpec.LooseConfig['content']): Admit<T.VarSpec['_content']> {
-	return _resolveOne<T.VarSpecArm | T.ExpressionList>(value, _K0, _K9);
+	return _resolveOne<T.VarSpecArm | T.ExpressionList>(value, _K0, _K8);
 }
 
 export function coerceToVarSpec<const I extends T.VarSpec.Loose>(
@@ -1671,7 +1608,7 @@ export function resolveFunctionDeclaration_parameters(
 export function resolveFunctionDeclaration_returnType(
 	value: T.FunctionDeclaration.LooseConfig['returnType']
 ): Admit<T.FunctionDeclaration['_return_type']> {
-	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K0, _K10);
+	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K9, _K10);
 }
 
 export function resolveFunctionDeclaration_body(
@@ -1711,7 +1648,7 @@ export function resolveMethodDeclaration_receiver(
 export function resolveMethodDeclaration_name(
 	value: T.MethodDeclaration.LooseConfig['name']
 ): Admit<T.MethodDeclaration['_name']> {
-	return _resolveOneBranch<T.FieldIdentifier>(value, 'field_identifier');
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function resolveMethodDeclaration_parameters(
@@ -1730,7 +1667,7 @@ export function resolveMethodDeclaration_parameters(
 export function resolveMethodDeclaration_returnType(
 	value: T.MethodDeclaration.LooseConfig['returnType']
 ): Admit<T.MethodDeclaration['_return_type']> {
-	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K0, _K10);
+	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K9, _K10);
 }
 
 export function resolveMethodDeclaration_body(
@@ -1803,8 +1740,11 @@ export function resolveTypeParameterDeclaration_names(
 
 export function resolveTypeParameterDeclaration_bounds(
 	value: T.TypeParameterDeclaration.LooseConfig['bounds']
-): Admit<T.TypeParameterDeclaration['_bounds']> {
-	return _resolveOneBranch<T.TypeConstraint>(value, 'type_constraint');
+): T.TypeParameterDeclaration.Config['bounds'] {
+	return _resolveOneBranch<T.TypeConstraint>(
+		value,
+		'type_constraint'
+	) as unknown as T.TypeParameterDeclaration.Config['bounds'];
 }
 
 export function coerceToTypeParameterDeclaration<const I extends T.TypeParameterDeclaration.Loose>(
@@ -1872,7 +1812,7 @@ export function resolveParameterDeclaration_names(
 export function resolveParameterDeclaration_type(
 	value: T.ParameterDeclaration.LooseConfig['type']
 ): Admit<T.ParameterDeclaration['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToParameterDeclaration<const I extends T.ParameterDeclaration.Loose>(
@@ -1899,7 +1839,7 @@ export function resolveVariadicParameterDeclaration_name(
 export function resolveVariadicParameterDeclaration_type(
 	value: T.VariadicParameterDeclaration.LooseConfig['type']
 ): Admit<T.VariadicParameterDeclaration['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToVariadicParameterDeclaration<const I extends T.VariadicParameterDeclaration.Loose>(
@@ -1918,7 +1858,7 @@ export function coerceToVariadicParameterDeclaration(
 }
 
 export function resolveTypeAlias_name(value: T.TypeAlias.LooseConfig['name']): Admit<T.TypeAlias['_name']> {
-	return _resolveOneBranch<T.TypeIdentifier>(value, 'type_identifier');
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function resolveTypeAlias_typeParameters(
@@ -1937,7 +1877,7 @@ export function resolveTypeAlias_typeParameters(
 }
 
 export function resolveTypeAlias_type(value: T.TypeAlias.LooseConfig['type']): Admit<T.TypeAlias['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToTypeAlias<const I extends T.TypeAlias.Loose>(
@@ -1977,7 +1917,7 @@ export function coerceToTypeDeclaration(input: T.TypeDeclaration.Loose): ReturnT
 }
 
 export function resolveTypeSpec_name(value: T.TypeSpec.LooseConfig['name']): Admit<T.TypeSpec['_name']> {
-	return _resolveOneBranch<T.TypeIdentifier>(value, 'type_identifier');
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function resolveTypeSpec_typeParameters(
@@ -1996,7 +1936,7 @@ export function resolveTypeSpec_typeParameters(
 }
 
 export function resolveTypeSpec_type(value: T.TypeSpec.LooseConfig['type']): Admit<T.TypeSpec['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToTypeSpec<const I extends T.TypeSpec.Loose>(
@@ -2038,7 +1978,7 @@ export function coerceToExpressionList(...input: T.ExpressionList.LooseArgs): Re
 export function resolveParenthesizedType_type(
 	value: T.ParenthesizedType.LooseConfig['type']
 ): Admit<T.ParenthesizedType['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToParenthesizedType<const I extends T.ParenthesizedType.Loose>(
@@ -2052,14 +1992,14 @@ export function coerceToParenthesizedType(
 	return F.buildParenthesizedType(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'type', () => input, TSKindId.ParenthesizedType),
-			_K0,
+			_K9,
 			_K11
 		)
 	);
 }
 
 export function resolveGenericType_type(value: T.GenericType.LooseConfig['type']): Admit<T.GenericType['_type']> {
-	return _resolveOne<T.TypeIdentifier | T.QualifiedType>(value, _K0, _K15);
+	return _resolveOne<T.Identifier | T.QualifiedType>(value, _K9, _K15);
 }
 
 export function resolveGenericType_typeArguments(
@@ -2113,7 +2053,7 @@ export function coerceToTypeArguments(...args: unknown[]): ReturnType<typeof F.b
 }
 
 export function resolvePointerType_type(value: T.PointerType.LooseConfig['type']): Admit<T.PointerType['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToPointerType<const I extends T.PointerType.Loose>(
@@ -2125,7 +2065,7 @@ export function coerceToPointerType(input: T.PointerType.Loose): ReturnType<type
 	return F.buildPointerType(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'type', () => input, TSKindId.PointerType),
-			_K0,
+			_K9,
 			_K11
 		)
 	);
@@ -2139,7 +2079,7 @@ export function resolveArrayType_length(value: T.ArrayType.LooseConfig['length']
 }
 
 export function resolveArrayType_element(value: T.ArrayType.LooseConfig['element']): Admit<T.ArrayType['_element']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToArrayType<const I extends T.ArrayType.Loose>(
@@ -2157,7 +2097,7 @@ export function coerceToArrayType(input: T.ArrayType.Loose): ReturnType<typeof F
 export function resolveImplicitLengthArrayType_element(
 	value: T.ImplicitLengthArrayType.LooseConfig['element']
 ): Admit<T.ImplicitLengthArrayType['_element']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToImplicitLengthArrayType<const I extends T.ImplicitLengthArrayType.Loose>(
@@ -2173,14 +2113,14 @@ export function coerceToImplicitLengthArrayType(
 	return F.buildImplicitLengthArrayType(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'element', () => input, TSKindId.ImplicitLengthArrayType),
-			_K0,
+			_K9,
 			_K11
 		)
 	);
 }
 
 export function resolveSliceType_element(value: T.SliceType.LooseConfig['element']): Admit<T.SliceType['_element']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToSliceType<const I extends T.SliceType.Loose>(
@@ -2192,7 +2132,7 @@ export function coerceToSliceType(input: T.SliceType.Loose): ReturnType<typeof F
 	return F.buildSliceType(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'element', () => input, TSKindId.SliceType),
-			_K0,
+			_K9,
 			_K11
 		)
 	);
@@ -2225,7 +2165,7 @@ export function coerceToStructType(input?: T.StructType.Loose): ReturnType<typeo
 }
 
 export function resolveNegatedType_type(value: T.NegatedType.LooseConfig['type']): Admit<T.NegatedType['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToNegatedType<const I extends T.NegatedType.Loose>(
@@ -2237,7 +2177,7 @@ export function coerceToNegatedType(input: T.NegatedType.Loose): ReturnType<type
 	return F.buildNegatedType(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'type', () => input, TSKindId.NegatedType),
-			_K0,
+			_K9,
 			_K11
 		)
 	);
@@ -2277,13 +2217,13 @@ export function coerceToFieldDeclarationList(
 export function resolveFieldDeclaration_names(
 	value: T.FieldDeclaration.LooseConfig['names']
 ): Admit<T.FieldDeclaration['_name']> {
-	return _resolveManyBranch<T.FieldIdentifier>(value, 'field_identifier');
+	return _resolveManyLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function resolveFieldDeclaration_type(
 	value: T.FieldDeclaration.LooseConfig['type']
 ): Admit<T.FieldDeclaration['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function resolveFieldDeclaration_fieldDeclarationArm(
@@ -2300,7 +2240,7 @@ export function resolveFieldDeclaration_fieldDeclarationArm(
 export function resolveFieldDeclaration_tag(
 	value: T.FieldDeclaration.LooseConfig['tag']
 ): Admit<T.FieldDeclaration['_tag']> {
-	return _resolveOne<T.RawStringLiteral | T.InterpretedStringLiteral>(value, _K0, _K6);
+	return _resolveOne<T.RawStringLiteral | T.InterpretedStringLiteral>(value, _K0, _K5);
 }
 
 export function coerceToFieldDeclaration<const I extends T.FieldDeclaration.Loose | undefined>(
@@ -2346,7 +2286,7 @@ export function coerceToInterfaceType(input?: T.InterfaceType.Loose): ReturnType
 }
 
 export function resolveMethodElem_name(value: T.MethodElem.LooseConfig['name']): Admit<T.MethodElem['_name']> {
-	return _resolveOneBranch<T.FieldIdentifier>(value, 'field_identifier');
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function resolveMethodElem_parameters(
@@ -2362,7 +2302,7 @@ export function resolveMethodElem_parameters(
 export function resolveMethodElem_returnType(
 	value: T.MethodElem.LooseConfig['returnType']
 ): Admit<T.MethodElem['_return_type']> {
-	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K0, _K10);
+	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K9, _K10);
 }
 
 export function coerceToMethodElem<const I extends T.MethodElem.Loose>(
@@ -2393,15 +2333,15 @@ export function coerceToTypeElem(...input: T.TypeElem.LooseArgs): ReturnType<typ
 		const v = (head as Record<string, unknown>)['types'];
 		return Array.isArray(v) ? v : [v];
 	})();
-	return F.buildTypeElem(...(_resolveMany<T.Type>(_elems, _K0, _K11) as unknown as Parameters<typeof F.buildTypeElem>));
+	return F.buildTypeElem(...(_resolveMany<T.Type>(_elems, _K9, _K11) as unknown as Parameters<typeof F.buildTypeElem>));
 }
 
 export function resolveMapType_key(value: T.MapType.LooseConfig['key']): Admit<T.MapType['_key']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function resolveMapType_value(value: T.MapType.LooseConfig['value']): Admit<T.MapType['_value']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToMapType<const I extends T.MapType.Loose>(
@@ -2429,7 +2369,7 @@ export function resolveFunctionType_parameters(
 export function resolveFunctionType_result(
 	value: T.FunctionType.LooseConfig['result']
 ): Admit<T.FunctionType['_result']> {
-	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K0, _K10);
+	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K9, _K10);
 }
 
 export function coerceToFunctionType<const I extends T.FunctionType.Loose | undefined>(
@@ -2771,7 +2711,7 @@ export function coerceToShortVarDeclaration(
 export function resolveLabeledStatement_label(
 	value: T.LabeledStatement.LooseConfig['label']
 ): Admit<T.LabeledStatement['_label']> {
-	return _resolveOneBranch<T.LabelName>(value, 'label_name');
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function resolveLabeledStatement_statement(
@@ -2799,7 +2739,7 @@ export function coerceToLabeledStatement(input: T.LabeledStatement.Loose): Retur
 export function resolveEmptyLabeledStatement_label(
 	value: T.EmptyLabeledStatement.LooseConfig['label']
 ): Admit<T.EmptyLabeledStatement['_label']> {
-	return _resolveOneBranch<T.LabelName>(value, 'label_name');
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function coerceToEmptyLabeledStatement<const I extends T.EmptyLabeledStatement.Loose>(
@@ -2813,14 +2753,14 @@ export function coerceToEmptyLabeledStatement(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'label', TSKindId.EmptyLabeledStatement))
 		currentHandle()?.admit?.(TSKindId.EmptyLabeledStatement, [input], undefined, true);
 	return F.buildEmptyLabeledStatement(
-		_resolveOneBranch<T.LabelName>(
+		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(
 				input,
 				'label',
 				() => (typeof input === 'string' ? spelledInterior(input, '', ':') : input),
 				TSKindId.EmptyLabeledStatement
 			),
-			'label_name'
+			'identifier'
 		)
 	);
 }
@@ -2834,7 +2774,7 @@ export function coerceToFallthroughStatement(
 export function resolveBreakStatement_label(
 	value: T.BreakStatement.LooseConfig['label']
 ): Admit<T.BreakStatement['_label']> {
-	return _resolveOneBranch<T.LabelName>(value, 'label_name', undefined, true);
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function coerceToBreakStatement<const I extends T.BreakStatement.Loose | undefined>(
@@ -2847,11 +2787,9 @@ export function coerceToBreakStatement(input?: T.BreakStatement.Loose): ReturnTy
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'label', TSKindId.BreakStatement))
 		currentHandle()?.admit?.(TSKindId.BreakStatement, [input], undefined, true);
 	return F.buildBreakStatement(
-		_resolveOneBranch<T.LabelName>(
+		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'label', () => input, TSKindId.BreakStatement),
-			'label_name',
-			undefined,
-			true
+			'identifier'
 		)
 	);
 }
@@ -2859,7 +2797,7 @@ export function coerceToBreakStatement(input?: T.BreakStatement.Loose): ReturnTy
 export function resolveContinueStatement_label(
 	value: T.ContinueStatement.LooseConfig['label']
 ): Admit<T.ContinueStatement['_label']> {
-	return _resolveOneBranch<T.LabelName>(value, 'label_name', undefined, true);
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function coerceToContinueStatement<const I extends T.ContinueStatement.Loose | undefined>(
@@ -2874,19 +2812,17 @@ export function coerceToContinueStatement(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'label', TSKindId.ContinueStatement))
 		currentHandle()?.admit?.(TSKindId.ContinueStatement, [input], undefined, true);
 	return F.buildContinueStatement(
-		_resolveOneBranch<T.LabelName>(
+		_resolveOneLeaf<T.Identifier>(
 			configFieldOr(input, 'label', () => input, TSKindId.ContinueStatement),
-			'label_name',
-			undefined,
-			true
+			'identifier'
 		)
 	);
 }
 
-export function resolveGotoStatement_labelName(
-	value: T.GotoStatement.LooseConfig['labelName']
-): Admit<T.GotoStatement['_label_name']> {
-	return _resolveOneBranch<T.LabelName>(value, 'label_name');
+export function resolveGotoStatement_identifier(
+	value: T.GotoStatement.LooseConfig['identifier']
+): Admit<T.GotoStatement['_identifier']> {
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function coerceToGotoStatement<const I extends T.GotoStatement.Loose>(
@@ -2894,12 +2830,12 @@ export function coerceToGotoStatement<const I extends T.GotoStatement.Loose>(
 ): ReturnType<typeof F.buildGotoStatement>;
 export function coerceToGotoStatement(input: T.GotoStatement.Loose): ReturnType<typeof F.buildGotoStatement> {
 	if (isNodeOfKind(input, TSKindId.GotoStatement)) return input as unknown as ReturnType<typeof F.buildGotoStatement>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'labelName', TSKindId.GotoStatement))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'identifier', TSKindId.GotoStatement))
 		currentHandle()?.admit?.(TSKindId.GotoStatement, [input], undefined, true);
 	return F.buildGotoStatement(
-		_resolveOneBranch<T.LabelName>(
-			configFieldOr(input, 'labelName', () => input, TSKindId.GotoStatement),
-			'label_name'
+		_resolveOneLeaf<T.Identifier>(
+			configFieldOr(input, 'identifier', () => input, TSKindId.GotoStatement),
+			'identifier'
 		)
 	);
 }
@@ -3289,7 +3225,7 @@ export function coerceToTypeSwitchStatement(
 }
 
 export function resolveTypeCase_types(value: T.TypeCase.LooseConfig['types']): Admit<T.TypeCase['_type']> {
-	return _resolveMany<T.Type>(value, _K0, _K11) as Admit<T.TypeCase['_type']>;
+	return _resolveMany<T.Type>(value, _K9, _K11) as Admit<T.TypeCase['_type']>;
 }
 
 export function resolveTypeCase_statementList(
@@ -3554,7 +3490,7 @@ export function resolveSelectorExpression_operand(
 export function resolveSelectorExpression_field(
 	value: T.SelectorExpression.LooseConfig['field']
 ): Admit<T.SelectorExpression['_field']> {
-	return _resolveOneBranch<T.FieldIdentifier>(value, 'field_identifier');
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function coerceToSelectorExpression<const I extends T.SelectorExpression.Loose>(
@@ -3666,7 +3602,7 @@ export function resolveTypeAssertionExpression_operand(
 export function resolveTypeAssertionExpression_type(
 	value: T.TypeAssertionExpression.LooseConfig['type']
 ): Admit<T.TypeAssertionExpression['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToTypeAssertionExpression<const I extends T.TypeAssertionExpression.Loose>(
@@ -3687,7 +3623,7 @@ export function coerceToTypeAssertionExpression(
 export function resolveTypeConversionExpression_type(
 	value: T.TypeConversionExpression.LooseConfig['type']
 ): Admit<T.TypeConversionExpression['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function resolveTypeConversionExpression_operand(
@@ -3733,7 +3669,7 @@ export function coerceToTypeConversionExpression(
 export function resolveTypeInstantiationExpression_type(
 	value: T.TypeInstantiationExpression.LooseConfig['type']
 ): Admit<T.TypeInstantiationExpression['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function resolveTypeInstantiationExpression_types(
@@ -3768,10 +3704,10 @@ export function resolveCompositeLiteral_type(
 		| T.ArrayType
 		| T.ImplicitLengthArrayType
 		| T.StructType
-		| T.TypeIdentifier
+		| T.Identifier
 		| T.GenericType
 		| T.QualifiedType
-	>(value, _K0, _K27);
+	>(value, _K9, _K27);
 }
 
 export function resolveCompositeLiteral_body(
@@ -3910,7 +3846,7 @@ export function resolveFuncLiteral_parameters(
 export function resolveFuncLiteral_returnType(
 	value: T.FuncLiteral.LooseConfig['returnType']
 ): Admit<T.FuncLiteral['_return_type']> {
-	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K0, _K10);
+	return _resolveOne<T.ParameterList | T.SimpleType>(value, _K9, _K10);
 }
 
 export function resolveFuncLiteral_body(
@@ -4081,11 +4017,11 @@ export function coerceToBinaryExpression(input: T.BinaryExpression.Loose): Retur
 export function resolveQualifiedType_package(
 	value: T.QualifiedType.LooseConfig['package']
 ): Admit<T.QualifiedType['_package']> {
-	return _resolveOneBranch<T.PackageIdentifier>(value, 'package_identifier');
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function resolveQualifiedType_name(value: T.QualifiedType.LooseConfig['name']): Admit<T.QualifiedType['_name']> {
-	return _resolveOneBranch<T.TypeIdentifier>(value, 'type_identifier');
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function coerceToQualifiedType<const I extends T.QualifiedType.Loose>(
@@ -5199,7 +5135,7 @@ export function coerceToImportSpecs(...input: T.ImportSpecs.LooseArgs): ReturnTy
 		...(_listElements(
 			_rest,
 			'import_spec',
-			(els) => _resolveMany<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>(els, _K0, _K6),
+			(els) => _resolveMany<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>(els, _K0, _K5),
 			['import_spec', 'raw_string_literal', 'interpreted_string_literal'],
 			['import_spec', 'raw_string_literal', 'interpreted_string_literal']
 		) as unknown as NonEmptyArray<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>)
@@ -5601,8 +5537,8 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypes>;
 	return (F.buildTypes as (...args: unknown[]) => ReturnType<typeof F.buildTypes>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Type | T.TypeIdentifier.Types>(els, _K0, _K11), [
-			'type_identifier',
+		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Type>(els, _K9, _K11), [
+			'identifier',
 			'generic_type',
 			'qualified_type',
 			'pointer_type',
@@ -5617,7 +5553,7 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 			'function_type',
 			'negated_type',
 			'parenthesized_type'
-		]) as unknown as NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>)
+		]) as unknown as NonEmptyArray<Admit<T.Type>>)
 	);
 }
 
@@ -5720,7 +5656,7 @@ export function coerceToConstDeclarationArm(
 export function resolveConstSpecGroup_type(
 	value: T.ConstSpecGroup.LooseConfig['type']
 ): Admit<T.ConstSpecGroup['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function resolveConstSpecGroup_value(
@@ -5743,7 +5679,7 @@ export function coerceToConstSpecGroup(input: T.ConstSpecGroup.Loose): ReturnTyp
 }
 
 export function resolveVarSpecArm_type(value: T.VarSpecArm.LooseConfig['type']): Admit<T.VarSpecArm['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function resolveVarSpecArm_value(value: T.VarSpecArm.LooseConfig['value']): T.VarSpecArm.Config['value'] {
@@ -5865,9 +5801,9 @@ export function coerceToFieldDeclarationListGroup(
 export function resolveFieldDeclarationArm_type(
 	value: T.FieldDeclarationArm.LooseConfig['type']
 ): Admit<T.FieldDeclarationArm['_type']> {
-	return _resolveOne<T.PointerTypeFieldDeclarationArm | T.TypeIdentifier | T.QualifiedType | T.GenericType>(
+	return _resolveOne<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>(
 		value,
-		_K0,
+		_K9,
 		_K35
 	);
 }
@@ -5883,9 +5819,9 @@ export function coerceToFieldDeclarationArm(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.FieldDeclarationArm))
 		currentHandle()?.admit?.(TSKindId.FieldDeclarationArm, [input], undefined, true);
 	return F.buildFieldDeclarationArm(
-		_resolveOne<T.PointerTypeFieldDeclarationArm | T.TypeIdentifier | T.QualifiedType | T.GenericType>(
+		_resolveOne<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>(
 			configFieldOr(input, 'type', () => input, TSKindId.FieldDeclarationArm),
-			_K0,
+			_K9,
 			_K35
 		)
 	);
@@ -5936,13 +5872,8 @@ export function resolveStatementListGroup_sourceFileText(
 
 export function resolveStatementListGroup_emptyLabeledStatement(
 	value: T.StatementListGroup.LooseConfig['emptyLabeledStatement']
-): T.StatementListGroup.Config['emptyLabeledStatement'] {
-	return _resolveOneBranch<T.EmptyLabeledStatement>(
-		value,
-		'empty_labeled_statement',
-		undefined,
-		true
-	) as unknown as T.StatementListGroup.Config['emptyLabeledStatement'];
+): Admit<T.StatementListGroup['_empty_labeled_statement']> {
+	return _resolveOneBranch<T.EmptyLabeledStatement>(value, 'empty_labeled_statement', undefined, true);
 }
 
 export function coerceToStatementListGroup<const I extends T.StatementListGroup.Loose>(
@@ -6023,7 +5954,7 @@ export function coerceToReceiveStatementGroup(
 export function resolveSpecialArgumentListGroup_type(
 	value: T.SpecialArgumentListGroup.LooseConfig['type']
 ): Admit<T.SpecialArgumentListGroup['_type']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function resolveSpecialArgumentListGroup_expressions(
@@ -6069,7 +6000,7 @@ export function coerceToSpecialArgumentListGroup(
 export function resolveChannelTypeBidirectional_value(
 	value: T.ChannelTypeBidirectional.LooseConfig['value']
 ): Admit<T.ChannelTypeBidirectional['_value']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToChannelTypeBidirectional<const I extends T.ChannelTypeBidirectional.Loose>(
@@ -6083,7 +6014,7 @@ export function coerceToChannelTypeBidirectional(
 	return F.buildChannelTypeBidirectional(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'value', () => input, TSKindId.ChannelTypeBidirectional),
-			_K0,
+			_K9,
 			_K11
 		)
 	);
@@ -6092,7 +6023,7 @@ export function coerceToChannelTypeBidirectional(
 export function resolveChannelTypeSendOnly_value(
 	value: T.ChannelTypeSendOnly.LooseConfig['value']
 ): Admit<T.ChannelTypeSendOnly['_value']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToChannelTypeSendOnly<const I extends T.ChannelTypeSendOnly.Loose>(
@@ -6106,7 +6037,7 @@ export function coerceToChannelTypeSendOnly(
 	return F.buildChannelTypeSendOnly(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'value', () => input, TSKindId.ChannelTypeSendOnly),
-			_K0,
+			_K9,
 			_K11
 		)
 	);
@@ -6115,7 +6046,7 @@ export function coerceToChannelTypeSendOnly(
 export function resolveChannelTypeReceiveOnly_value(
 	value: T.ChannelTypeReceiveOnly.LooseConfig['value']
 ): Admit<T.ChannelTypeReceiveOnly['_value']> {
-	return _resolveOne<T.Type>(value, _K0, _K11);
+	return _resolveOne<T.Type>(value, _K9, _K11);
 }
 
 export function coerceToChannelTypeReceiveOnly<const I extends T.ChannelTypeReceiveOnly.Loose>(
@@ -6129,7 +6060,7 @@ export function coerceToChannelTypeReceiveOnly(
 	return F.buildChannelTypeReceiveOnly(
 		_resolveOne<T.Type>(
 			configFieldOr(input, 'value', () => input, TSKindId.ChannelTypeReceiveOnly),
-			_K0,
+			_K9,
 			_K11
 		)
 	);
@@ -6138,7 +6069,7 @@ export function coerceToChannelTypeReceiveOnly(
 export function resolvePointerTypeFieldDeclarationArm_type(
 	value: T.PointerTypeFieldDeclarationArm.LooseConfig['type']
 ): Admit<T.PointerTypeFieldDeclarationArm['_type']> {
-	return _resolveOne<T.TypeIdentifier | T.QualifiedType | T.GenericType>(value, _K0, _K36);
+	return _resolveOne<T.Identifier | T.QualifiedType | T.GenericType>(value, _K9, _K36);
 }
 
 export function coerceToPointerTypeFieldDeclarationArm<const I extends T.PointerTypeFieldDeclarationArm.Loose>(
@@ -6152,9 +6083,9 @@ export function coerceToPointerTypeFieldDeclarationArm(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerTypeFieldDeclarationArm))
 		currentHandle()?.admit?.(TSKindId.PointerTypeFieldDeclarationArm, [input], undefined, true);
 	return F.buildPointerTypeFieldDeclarationArm(
-		_resolveOne<T.TypeIdentifier | T.QualifiedType | T.GenericType>(
+		_resolveOne<T.Identifier | T.QualifiedType | T.GenericType>(
 			configFieldOr(input, 'type', () => input, TSKindId.PointerTypeFieldDeclarationArm),
-			_K0,
+			_K9,
 			_K36
 		)
 	);
@@ -6192,52 +6123,6 @@ export function coerceToDedent(_input?: T.Dedent.Loose): typeof F.buildDedent {
 	return F.buildDedent;
 }
 
-export function resolvePackageIdentifier_content(
-	value: T.PackageIdentifier.LooseConfig['content']
-): Admit<T.PackageIdentifier['_content']> {
-	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
-}
-
-export function coerceToPackageIdentifier<const I extends T.PackageIdentifier.Loose>(
-	input: RefusingInput<I, T.PackageIdentifier.Loose>
-): ReturnType<typeof F.buildPackageIdentifier>;
-export function coerceToPackageIdentifier(
-	input: T.PackageIdentifier.Loose
-): ReturnType<typeof F.buildPackageIdentifier> {
-	if (isNodeOfKind(input, TSKindId.PackageIdentifier))
-		return input as unknown as ReturnType<typeof F.buildPackageIdentifier>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.PackageIdentifier))
-		currentHandle()?.admit?.(TSKindId.PackageIdentifier, [input], undefined, true);
-	return F.buildPackageIdentifier(
-		_resolveOneLeaf<T.Identifier>(
-			configFieldOr(input, 'content', () => input, TSKindId.PackageIdentifier),
-			'identifier'
-		)
-	);
-}
-
-export function resolveFieldIdentifier_content(
-	value: T.FieldIdentifier.LooseConfig['content']
-): Admit<T.FieldIdentifier['_content']> {
-	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
-}
-
-export function coerceToFieldIdentifier<const I extends T.FieldIdentifier.Loose>(
-	input: RefusingInput<I, T.FieldIdentifier.Loose>
-): ReturnType<typeof F.buildFieldIdentifier>;
-export function coerceToFieldIdentifier(input: T.FieldIdentifier.Loose): ReturnType<typeof F.buildFieldIdentifier> {
-	if (isNodeOfKind(input, TSKindId.FieldIdentifier))
-		return input as unknown as ReturnType<typeof F.buildFieldIdentifier>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.FieldIdentifier))
-		currentHandle()?.admit?.(TSKindId.FieldIdentifier, [input], undefined, true);
-	return F.buildFieldIdentifier(
-		_resolveOneLeaf<T.Identifier>(
-			configFieldOr(input, 'content', () => input, TSKindId.FieldIdentifier),
-			'identifier'
-		)
-	);
-}
-
 export function coerceToTypeConstraint<const A extends T.TypeConstraint.LooseArgs>(
 	...args: RefusingInput<A, T.TypeConstraint.LooseArgs>
 ): ReturnType<typeof F.buildTypeConstraint>;
@@ -6254,47 +6139,7 @@ export function coerceToTypeConstraint(...input: T.TypeConstraint.LooseArgs): Re
 		return Array.isArray(v) ? v : [v];
 	})();
 	return F.buildTypeConstraint(
-		...(_resolveMany<T.Type>(_elems, _K0, _K11) as unknown as Parameters<typeof F.buildTypeConstraint>)
-	);
-}
-
-export function resolveTypeIdentifier_content(
-	value: T.TypeIdentifier.LooseConfig['content']
-): Admit<T.TypeIdentifier['_content']> {
-	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
-}
-
-export function coerceToTypeIdentifier<const I extends T.TypeIdentifier.Loose>(
-	input: RefusingInput<I, T.TypeIdentifier.Loose>
-): ReturnType<typeof F.buildTypeIdentifier>;
-export function coerceToTypeIdentifier(input: T.TypeIdentifier.Loose): ReturnType<typeof F.buildTypeIdentifier> {
-	if (isNodeOfKind(input, TSKindId.TypeIdentifier)) return input as unknown as ReturnType<typeof F.buildTypeIdentifier>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.TypeIdentifier))
-		currentHandle()?.admit?.(TSKindId.TypeIdentifier, [input], undefined, true);
-	return F.buildTypeIdentifier(
-		_resolveOneLeaf<T.Identifier>(
-			configFieldOr(input, 'content', () => input, TSKindId.TypeIdentifier),
-			'identifier'
-		)
-	);
-}
-
-export function resolveLabelName_content(value: T.LabelName.LooseConfig['content']): Admit<T.LabelName['_content']> {
-	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
-}
-
-export function coerceToLabelName<const I extends T.LabelName.Loose>(
-	input: RefusingInput<I, T.LabelName.Loose>
-): ReturnType<typeof F.buildLabelName>;
-export function coerceToLabelName(input: T.LabelName.Loose): ReturnType<typeof F.buildLabelName> {
-	if (isNodeOfKind(input, TSKindId.LabelName)) return input as unknown as ReturnType<typeof F.buildLabelName>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.LabelName))
-		currentHandle()?.admit?.(TSKindId.LabelName, [input], undefined, true);
-	return F.buildLabelName(
-		_resolveOneLeaf<T.Identifier>(
-			configFieldOr(input, 'content', () => input, TSKindId.LabelName),
-			'identifier'
-		)
+		...(_resolveMany<T.Type>(_elems, _K9, _K11) as unknown as Parameters<typeof F.buildTypeConstraint>)
 	);
 }
 
@@ -6473,11 +6318,7 @@ export interface _FromMap {
 	readonly _double_blankline: typeof coerceToDoubleBlankline;
 	readonly _indent: typeof coerceToIndent;
 	readonly _dedent: typeof coerceToDedent;
-	readonly package_identifier: typeof coerceToPackageIdentifier;
-	readonly field_identifier: typeof coerceToFieldIdentifier;
 	readonly type_constraint: typeof coerceToTypeConstraint;
-	readonly type_identifier: typeof coerceToTypeIdentifier;
-	readonly label_name: typeof coerceToLabelName;
 }
 export const _fromMap: _FromMap = {
 	source_file: coerceToSourceFile,
@@ -6654,11 +6495,7 @@ export const _fromMap: _FromMap = {
 	_double_blankline: coerceToDoubleBlankline,
 	_indent: coerceToIndent,
 	_dedent: coerceToDedent,
-	package_identifier: coerceToPackageIdentifier,
-	field_identifier: coerceToFieldIdentifier,
-	type_constraint: coerceToTypeConstraint,
-	type_identifier: coerceToTypeIdentifier,
-	label_name: coerceToLabelName
+	type_constraint: coerceToTypeConstraint
 };
 
 const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {
@@ -6672,7 +6509,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 	Object.create(null),
 	{
 		source_file: ['elements', 'topLevelDeclaration'],
-		package_clause: ['packageIdentifier'],
+		package_clause: ['identifier'],
 		import_declaration: ['content'],
 		import_spec: ['name', 'path'],
 		import_spec_list: ['importSpecListGroup'],
@@ -6721,7 +6558,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		empty_labeled_statement: ['label'],
 		break_statement: ['label'],
 		continue_statement: ['label'],
-		goto_statement: ['labelName'],
+		goto_statement: ['identifier'],
 		return_statement: ['expressionList'],
 		go_statement: ['expression'],
 		defer_statement: ['expression'],
@@ -6818,10 +6655,6 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		channel_type_send_only: ['value'],
 		channel_type_receive_only: ['value'],
 		_pointer_type_field_declaration_arm: ['type'],
-		package_identifier: ['content'],
-		field_identifier: ['content'],
-		type_constraint: ['types'],
-		type_identifier: ['content'],
-		label_name: ['content']
+		type_constraint: ['types']
 	}
 );

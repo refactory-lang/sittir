@@ -20,12 +20,8 @@ use super::options;
 use super::{field_ids as field, kind_ids as kind};
 use ::sittir_core::VerbatimNode;
 
-pub fn stamp(grammar: KindId, display: KindId) -> KindId {
-    ::sittir_core::read::stamp(grammar, display, <AnyNode as ::sittir_core::read::ReadNode>::shows, kind::relaxes)
-}
-
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = AnyNodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = AnyNodeRecord)]
 pub enum AnyNode {
     #[kind(kind::SOURCE_FILE)]
     SourceFile(SourceFileNode),
@@ -46,7 +42,7 @@ pub enum AnyNode {
     #[kind(kind::VAR_DECLARATION)]
     VarDeclaration(VarDeclarationNode),
     #[kind(kind::VAR_SPEC)]
-    VarSpec(VarSpecNode),
+    VarSpec(Box<VarSpecNode>),
     #[kind(kind::VAR_SPEC_LIST)]
     VarSpecList(VarSpecListNode),
     #[kind(kind::FUNCTION_DECLARATION)]
@@ -62,7 +58,7 @@ pub enum AnyNode {
     #[kind(kind::PARAMETER_DECLARATION)]
     ParameterDeclaration(ParameterDeclarationNode),
     #[kind(kind::VARIADIC_PARAMETER_DECLARATION)]
-    VariadicParameterDeclaration(Box<VariadicParameterDeclarationNode>),
+    VariadicParameterDeclaration(VariadicParameterDeclarationNode),
     #[kind(kind::TYPE_ALIAS)]
     TypeAlias(Box<TypeAliasNode>),
     #[kind(kind::TYPE_DECLARATION)]
@@ -154,11 +150,11 @@ pub enum AnyNode {
     #[kind(kind::TYPE_SWITCH_STATEMENT)]
     TypeSwitchStatement(Box<TypeSwitchStatementNode>),
     #[kind(kind::TYPE_CASE)]
-    TypeCase(Box<TypeCaseNode>),
+    TypeCase(TypeCaseNode),
     #[kind(kind::SELECT_STATEMENT)]
     SelectStatement(SelectStatementNode),
     #[kind(kind::COMMUNICATION_CASE)]
-    CommunicationCase(Box<CommunicationCaseNode>),
+    CommunicationCase(CommunicationCaseNode),
     #[kind(kind::PARENTHESIZED_EXPRESSION)]
     ParenthesizedExpression(ParenthesizedExpressionNode),
     #[kind(kind::CALL_EXPRESSION)]
@@ -312,9 +308,9 @@ pub enum AnyNode {
     #[kind(kind::CONST_DECLARATION_ARM)]
     ConstDeclarationArm(ConstDeclarationArmNode),
     #[kind(kind::CONST_SPEC_GROUP)]
-    ConstSpecGroup(Box<ConstSpecGroupNode>),
+    ConstSpecGroup(ConstSpecGroupNode),
     #[kind(kind::VAR_SPEC_ARM)]
-    VarSpecArm(Box<VarSpecArmNode>),
+    VarSpecArm(VarSpecArmNode),
     #[kind(kind::TYPE_DECLARATION_GROUP)]
     TypeDeclarationGroup(TypeDeclarationGroupNode),
     #[kind(kind::TYPE_DECLARATION_ARM)]
@@ -341,16 +337,8 @@ pub enum AnyNode {
     ChannelTypeReceiveOnly(ChannelTypeReceiveOnlyNode),
     #[kind(kind::_POINTER_TYPE_FIELD_DECLARATION_ARM)]
     PointerTypeFieldDeclarationArm(PointerTypeFieldDeclarationArmNode),
-    #[kind(kind::_PACKAGE_IDENTIFIER, display)]
-    PackageIdentifier(PackageIdentifierNode),
-    #[kind(kind::_FIELD_IDENTIFIER, display)]
-    FieldIdentifier(FieldIdentifierNode),
-    #[kind(kind::_TYPE_CONSTRAINT, display)]
+    #[kind(display(kind::_TYPE_CONSTRAINT))]
     TypeConstraint(TypeElemNode),
-    #[kind(kind::_TYPE_IDENTIFIER, display)]
-    TypeIdentifier(TypeIdentifierNode),
-    #[kind(kind::_LABEL_NAME, display)]
-    LabelName(LabelNameNode),
     #[kind(kind::DOT)]
     Dot,
     #[kind(kind::BLANK_IDENTIFIER)]
@@ -708,11 +696,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ChannelTypeSendOnly(t) => t.prepare(ctx),
             AnyNode::ChannelTypeReceiveOnly(t) => t.prepare(ctx),
             AnyNode::PointerTypeFieldDeclarationArm(t) => t.prepare(ctx),
-            AnyNode::PackageIdentifier(t) => t.prepare(ctx),
-            AnyNode::FieldIdentifier(t) => t.prepare(ctx),
             AnyNode::TypeConstraint(t) => t.prepare(ctx),
-            AnyNode::TypeIdentifier(t) => t.prepare(ctx),
-            AnyNode::LabelName(t) => t.prepare(ctx),
             AnyNode::Dot => Ok(()),
             AnyNode::BlankIdentifier => Ok(()),
             AnyNode::EmptyStatement(_) => Ok(()),
@@ -968,11 +952,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ChannelTypeSendOnly(t) => t.gap_edges(),
             AnyNode::ChannelTypeReceiveOnly(t) => t.gap_edges(),
             AnyNode::PointerTypeFieldDeclarationArm(t) => t.gap_edges(),
-            AnyNode::PackageIdentifier(t) => t.gap_edges(),
-            AnyNode::FieldIdentifier(t) => t.gap_edges(),
             AnyNode::TypeConstraint(t) => t.gap_edges(),
-            AnyNode::TypeIdentifier(t) => t.gap_edges(),
-            AnyNode::LabelName(t) => t.gap_edges(),
             AnyNode::Dot => None,
             AnyNode::BlankIdentifier => None,
             AnyNode::EmptyStatement(edges) => Some(edges),
@@ -1228,11 +1208,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ChannelTypeSendOnly(t) => t.snapshot_edge(),
             AnyNode::ChannelTypeReceiveOnly(t) => t.snapshot_edge(),
             AnyNode::PointerTypeFieldDeclarationArm(t) => t.snapshot_edge(),
-            AnyNode::PackageIdentifier(t) => t.snapshot_edge(),
-            AnyNode::FieldIdentifier(t) => t.snapshot_edge(),
             AnyNode::TypeConstraint(t) => t.snapshot_edge(),
-            AnyNode::TypeIdentifier(t) => t.snapshot_edge(),
-            AnyNode::LabelName(t) => t.snapshot_edge(),
             AnyNode::Dot => None,
             AnyNode::BlankIdentifier => None,
             AnyNode::EmptyStatement(_) => None,
@@ -1488,11 +1464,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ChannelTypeSendOnly(t) => t.source_coordinate(),
             AnyNode::ChannelTypeReceiveOnly(t) => t.source_coordinate(),
             AnyNode::PointerTypeFieldDeclarationArm(t) => t.source_coordinate(),
-            AnyNode::PackageIdentifier(t) => t.source_coordinate(),
-            AnyNode::FieldIdentifier(t) => t.source_coordinate(),
             AnyNode::TypeConstraint(t) => t.source_coordinate(),
-            AnyNode::TypeIdentifier(t) => t.source_coordinate(),
-            AnyNode::LabelName(t) => t.source_coordinate(),
             AnyNode::Dot => None,
             AnyNode::BlankIdentifier => None,
             AnyNode::EmptyStatement(_) => None,
@@ -1599,7 +1571,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
 
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, codec_only)]
+#[node(choice, stamp = kind::decided_kind, codec_only)]
 pub enum TriviaNode {
     #[kind(kind::COMMENT_ARM1)]
     CommentArm1(CommentArm1Node),
@@ -1766,12 +1738,14 @@ pub type NodeLayout = ::sittir_core::layout::NodeLayout<TriviaNode>;
 
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = TypeNodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = TypeNodeRecord)]
 pub enum TypeNode {
-    #[kind(kind::GENERIC_TYPE, kind::QUALIFIED_TYPE, kind::POINTER_TYPE, kind::STRUCT_TYPE, kind::INTERFACE_TYPE, kind::ARRAY_TYPE, kind::SLICE_TYPE, kind::MAP_TYPE, kind::CHANNEL_TYPE_BIDIRECTIONAL, kind::CHANNEL_TYPE_SEND_ONLY, kind::CHANNEL_TYPE_RECEIVE_ONLY, kind::FUNCTION_TYPE, kind::NEGATED_TYPE, kind::_SIMPLE_TYPE, kind::CHANNEL_TYPE, display(kind::_TYPE_IDENTIFIER))]
+    #[kind(kind::IDENTIFIER, kind::GENERIC_TYPE, kind::QUALIFIED_TYPE, kind::POINTER_TYPE, kind::STRUCT_TYPE, kind::INTERFACE_TYPE, kind::ARRAY_TYPE, kind::SLICE_TYPE, kind::MAP_TYPE, kind::CHANNEL_TYPE_BIDIRECTIONAL, kind::CHANNEL_TYPE_SEND_ONLY, kind::CHANNEL_TYPE_RECEIVE_ONLY, kind::FUNCTION_TYPE, kind::NEGATED_TYPE, kind::_SIMPLE_TYPE, kind::CHANNEL_TYPE, folded(kind::NEW_KEYWORD), folded(kind::MAKE_KEYWORD))]
     SimpleType(SimpleTypeNode),
     #[kind(kind::PARENTHESIZED_TYPE)]
     ParenthesizedType(ParenthesizedTypeNode),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
 }
 
 impl ::sittir_core::prepare::Prepare for TypeNode {
@@ -1779,24 +1753,28 @@ impl ::sittir_core::prepare::Prepare for TypeNode {
         match self {
             TypeNode::SimpleType(t) => t.prepare(ctx),
             TypeNode::ParenthesizedType(t) => t.prepare(ctx),
+            TypeNode::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             TypeNode::SimpleType(t) => t.gap_edges(),
             TypeNode::ParenthesizedType(t) => t.gap_edges(),
+            TypeNode::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
             TypeNode::SimpleType(t) => t.snapshot_edge(),
             TypeNode::ParenthesizedType(t) => t.snapshot_edge(),
+            TypeNode::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             TypeNode::SimpleType(t) => t.source_coordinate(),
             TypeNode::ParenthesizedType(t) => t.source_coordinate(),
+            TypeNode::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -1812,6 +1790,7 @@ impl ::sittir_core::view::KindOf for TypeNode {
         match self {
             Self::SimpleType(inner) => inner.kind_in(kinds),
             Self::ParenthesizedType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => false,
         }
     }
 }
@@ -1828,6 +1807,7 @@ impl ::sittir_core::view::KindOf for TypeNodeRecord<'_> {
         match self {
             Self::SimpleType(inner) => inner.kind_in(kinds),
             Self::ParenthesizedType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => false,
         }
     }
 }
@@ -1841,10 +1821,10 @@ impl ::sittir_core::render::Render for TypeNodeRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = SimpleTypeNodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = SimpleTypeNodeRecord)]
 pub enum SimpleTypeNode {
-    #[kind(kind::_TYPE_IDENTIFIER, display)]
-    TypeIdentifier(TypeIdentifierNode),
+    #[kind(kind::IDENTIFIER, folded(kind::NEW_KEYWORD), folded(kind::MAKE_KEYWORD))]
+    Identifier(IdentifierNode),
     #[kind(kind::GENERIC_TYPE)]
     GenericType(GenericTypeNode),
     #[kind(kind::QUALIFIED_TYPE)]
@@ -1867,12 +1847,14 @@ pub enum SimpleTypeNode {
     FunctionType(FunctionTypeNode),
     #[kind(kind::NEGATED_TYPE)]
     NegatedType(NegatedTypeNode),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
 }
 
 impl ::sittir_core::prepare::Prepare for SimpleTypeNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            SimpleTypeNode::TypeIdentifier(t) => t.prepare(ctx),
+            SimpleTypeNode::Identifier(t) => t.prepare(ctx),
             SimpleTypeNode::GenericType(t) => t.prepare(ctx),
             SimpleTypeNode::QualifiedType(t) => t.prepare(ctx),
             SimpleTypeNode::PointerType(t) => t.prepare(ctx),
@@ -1884,11 +1866,12 @@ impl ::sittir_core::prepare::Prepare for SimpleTypeNode {
             SimpleTypeNode::ChannelType(t) => t.prepare(ctx),
             SimpleTypeNode::FunctionType(t) => t.prepare(ctx),
             SimpleTypeNode::NegatedType(t) => t.prepare(ctx),
+            SimpleTypeNode::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            SimpleTypeNode::TypeIdentifier(t) => t.gap_edges(),
+            SimpleTypeNode::Identifier(t) => t.gap_edges(),
             SimpleTypeNode::GenericType(t) => t.gap_edges(),
             SimpleTypeNode::QualifiedType(t) => t.gap_edges(),
             SimpleTypeNode::PointerType(t) => t.gap_edges(),
@@ -1900,11 +1883,12 @@ impl ::sittir_core::prepare::Prepare for SimpleTypeNode {
             SimpleTypeNode::ChannelType(t) => t.gap_edges(),
             SimpleTypeNode::FunctionType(t) => t.gap_edges(),
             SimpleTypeNode::NegatedType(t) => t.gap_edges(),
+            SimpleTypeNode::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            SimpleTypeNode::TypeIdentifier(t) => t.snapshot_edge(),
+            SimpleTypeNode::Identifier(t) => t.snapshot_edge(),
             SimpleTypeNode::GenericType(t) => t.snapshot_edge(),
             SimpleTypeNode::QualifiedType(t) => t.snapshot_edge(),
             SimpleTypeNode::PointerType(t) => t.snapshot_edge(),
@@ -1916,11 +1900,12 @@ impl ::sittir_core::prepare::Prepare for SimpleTypeNode {
             SimpleTypeNode::ChannelType(t) => t.snapshot_edge(),
             SimpleTypeNode::FunctionType(t) => t.snapshot_edge(),
             SimpleTypeNode::NegatedType(t) => t.snapshot_edge(),
+            SimpleTypeNode::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            SimpleTypeNode::TypeIdentifier(t) => t.source_coordinate(),
+            SimpleTypeNode::Identifier(t) => t.source_coordinate(),
             SimpleTypeNode::GenericType(t) => t.source_coordinate(),
             SimpleTypeNode::QualifiedType(t) => t.source_coordinate(),
             SimpleTypeNode::PointerType(t) => t.source_coordinate(),
@@ -1932,6 +1917,7 @@ impl ::sittir_core::prepare::Prepare for SimpleTypeNode {
             SimpleTypeNode::ChannelType(t) => t.source_coordinate(),
             SimpleTypeNode::FunctionType(t) => t.source_coordinate(),
             SimpleTypeNode::NegatedType(t) => t.source_coordinate(),
+            SimpleTypeNode::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -1945,7 +1931,7 @@ impl ::sittir_core::prepare::Prepare for SimpleTypeNode {
 impl ::sittir_core::view::KindOf for SimpleTypeNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
             Self::PointerType(inner) => inner.kind_in(kinds),
@@ -1957,13 +1943,14 @@ impl ::sittir_core::view::KindOf for SimpleTypeNode {
             Self::ChannelType(inner) => inner.kind_in(kinds),
             Self::FunctionType(inner) => inner.kind_in(kinds),
             Self::NegatedType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
 
 fn simple_type_node_to_any(t: SimpleTypeNode) -> AnyNode {
     match t {
-        SimpleTypeNode::TypeIdentifier(inner) => AnyNode::TypeIdentifier(inner),
+        SimpleTypeNode::Identifier(inner) => AnyNode::Identifier(inner),
         SimpleTypeNode::GenericType(inner) => AnyNode::GenericType(inner),
         SimpleTypeNode::QualifiedType(inner) => AnyNode::QualifiedType(inner),
         SimpleTypeNode::PointerType(inner) => AnyNode::PointerType(inner),
@@ -1975,6 +1962,7 @@ fn simple_type_node_to_any(t: SimpleTypeNode) -> AnyNode {
         SimpleTypeNode::ChannelType(inner) => channel_type_node_to_any(inner),
         SimpleTypeNode::FunctionType(inner) => AnyNode::FunctionType(inner),
         SimpleTypeNode::NegatedType(inner) => AnyNode::NegatedType(inner),
+        SimpleTypeNode::Verbatim(inner) => AnyNode::Verbatim(inner),
     }
 }
 
@@ -1988,7 +1976,7 @@ impl ::sittir_core::render::Render for SimpleTypeNode {
 impl ::sittir_core::view::KindOf for SimpleTypeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
             Self::PointerType(inner) => inner.kind_in(kinds),
@@ -2000,6 +1988,7 @@ impl ::sittir_core::view::KindOf for SimpleTypeNodeRecord<'_> {
             Self::ChannelType(inner) => inner.kind_in(kinds),
             Self::FunctionType(inner) => inner.kind_in(kinds),
             Self::NegatedType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -2013,7 +2002,7 @@ impl ::sittir_core::render::Render for SimpleTypeNodeRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = ChannelTypeNodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = ChannelTypeNodeRecord)]
 pub enum ChannelTypeNode {
     #[kind(kind::CHANNEL_TYPE_BIDIRECTIONAL)]
     ChannelTypeBidirectional(ChannelTypeBidirectionalNode),
@@ -2104,7 +2093,7 @@ impl ::sittir_core::render::Render for ChannelTypeNodeRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = StatementNodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = StatementNodeRecord)]
 pub enum StatementNode {
     #[kind(kind::CONST_DECLARATION)]
     ConstDeclaration(ConstDeclarationNode),
@@ -2317,7 +2306,7 @@ impl ::sittir_core::render::Render for StatementNodeRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = SimpleStatementNodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = SimpleStatementNodeRecord)]
 pub enum SimpleStatementNode {
     #[kind(kind::EXPRESSION_STATEMENT)]
     ExpressionStatement(ExpressionStatementNode),
@@ -2435,7 +2424,7 @@ impl ::sittir_core::render::Render for SimpleStatementNodeRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = ExpressionNodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = ExpressionNodeRecord)]
 pub enum ExpressionNode {
     #[kind(kind::UNARY_EXPRESSION)]
     UnaryExpression(UnaryExpressionNode),
@@ -2690,7 +2679,7 @@ impl ::sittir_core::render::Render for ExpressionNodeRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = IntLiteralNodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = IntLiteralNodeRecord)]
 pub enum IntLiteralNode {
     #[kind(kind::INT_LITERAL_ARM1)]
     IntLiteralArm1(IntLiteralArm1Node),
@@ -2809,7 +2798,7 @@ impl ::sittir_core::render::Render for IntLiteralNodeRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = FloatLiteralNodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = FloatLiteralNodeRecord)]
 pub enum FloatLiteralNode {
     #[kind(kind::FLOAT_LITERAL_ARM1)]
     FloatLiteralArm1(FloatLiteralArm1Node),
@@ -2918,7 +2907,7 @@ impl ::sittir_core::render::Render for FloatLiteralNodeRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = ImaginaryLiteralNodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = ImaginaryLiteralNodeRecord)]
 pub enum ImaginaryLiteralNode {
     #[kind(kind::IMAGINARY_LITERAL_ARM1)]
     ImaginaryLiteralArm1(ImaginaryLiteralArm1Node),
@@ -3063,7 +3052,7 @@ impl ::sittir_core::render::Render for ImaginaryLiteralNodeRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = RuneLiteralNodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = RuneLiteralNodeRecord)]
 pub enum RuneLiteralNode {
     #[kind(kind::RUNE_LITERAL_ARM1)]
     RuneLiteralArm1(RuneLiteralArm1Node),
@@ -3145,7 +3134,7 @@ impl ::sittir_core::render::Render for RuneLiteralNodeRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = FloatLiteralArm4NodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = FloatLiteralArm4NodeRecord)]
 pub enum FloatLiteralArm4Node {
     #[kind(kind::FLOAT_LITERAL_ARM4_ARM1)]
     FloatLiteralArm4Arm1(FloatLiteralArm4Arm1Node),
@@ -3236,7 +3225,7 @@ impl ::sittir_core::render::Render for FloatLiteralArm4NodeRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = ImaginaryLiteralArm9NodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = ImaginaryLiteralArm9NodeRecord)]
 pub enum ImaginaryLiteralArm9Node {
     #[kind(kind::IMAGINARY_LITERAL_ARM9_ARM1)]
     ImaginaryLiteralArm9Arm1(ImaginaryLiteralArm9Arm1Node),
@@ -3327,7 +3316,7 @@ impl ::sittir_core::render::Render for ImaginaryLiteralArm9NodeRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = RuneLiteralArm2NodeRecord)]
+#[node(choice, stamp = kind::decided_kind, view = RuneLiteralArm2NodeRecord)]
 pub enum RuneLiteralArm2Node {
     #[kind(kind::RUNE_LITERAL_ARM2_ARM1)]
     RuneLiteralArm2Arm1(RuneLiteralArm2Arm1Node),
@@ -3437,7 +3426,7 @@ impl ::sittir_core::render::Render for RuneLiteralArm2NodeRecord<'_> {
 
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = SourceFileElementsNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = SourceFileElementsNodeSlotRecord)]
 pub enum SourceFileElementsNodeSlot {
     #[kind(kind::SOURCE_FILE_ARM1)]
     SourceFileArm1(Box<SourceFileArm1Node>),
@@ -3517,7 +3506,7 @@ impl ::sittir_core::render::Render for SourceFileElementsNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = SourceFileTopLevelDeclarationNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = SourceFileTopLevelDeclarationNodeSlotRecord)]
 pub enum SourceFileTopLevelDeclarationNodeSlot {
     #[kind(kind::PACKAGE_CLAUSE)]
     PackageClause(PackageClauseNode),
@@ -3617,7 +3606,7 @@ impl ::sittir_core::render::Render for SourceFileTopLevelDeclarationNodeSlotReco
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = ImportDeclarationContentNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = ImportDeclarationContentNodeSlotRecord)]
 pub enum ImportDeclarationContentNodeSlot {
     #[kind(kind::IMPORT_SPEC)]
     ImportSpec(ImportSpecNode),
@@ -3697,43 +3686,49 @@ impl ::sittir_core::render::Render for ImportDeclarationContentNodeSlotRecord<'_
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = ImportSpecNameNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = ImportSpecNameNodeSlotRecord)]
 pub enum ImportSpecNameNodeSlot {
-    #[kind(kind::_PACKAGE_IDENTIFIER, display)]
-    PackageIdentifier(PackageIdentifierNode),
+    #[kind(kind::IDENTIFIER, folded(kind::NEW_KEYWORD), folded(kind::MAKE_KEYWORD))]
+    Identifier(IdentifierNode),
     #[kind(kind::DOT, kind::DOT_PUNCTUATION)]
     Dot,
     #[kind(kind::BLANK_IDENTIFIER)]
     BlankIdentifier,
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
 }
 
 impl ::sittir_core::prepare::Prepare for ImportSpecNameNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            ImportSpecNameNodeSlot::PackageIdentifier(t) => t.prepare(ctx),
+            ImportSpecNameNodeSlot::Identifier(t) => t.prepare(ctx),
             ImportSpecNameNodeSlot::Dot => Ok(()),
             ImportSpecNameNodeSlot::BlankIdentifier => Ok(()),
+            ImportSpecNameNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            ImportSpecNameNodeSlot::PackageIdentifier(t) => t.gap_edges(),
+            ImportSpecNameNodeSlot::Identifier(t) => t.gap_edges(),
             ImportSpecNameNodeSlot::Dot => None,
             ImportSpecNameNodeSlot::BlankIdentifier => None,
+            ImportSpecNameNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            ImportSpecNameNodeSlot::PackageIdentifier(t) => t.snapshot_edge(),
+            ImportSpecNameNodeSlot::Identifier(t) => t.snapshot_edge(),
             ImportSpecNameNodeSlot::Dot => None,
             ImportSpecNameNodeSlot::BlankIdentifier => None,
+            ImportSpecNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            ImportSpecNameNodeSlot::PackageIdentifier(t) => t.source_coordinate(),
+            ImportSpecNameNodeSlot::Identifier(t) => t.source_coordinate(),
             ImportSpecNameNodeSlot::Dot => None,
             ImportSpecNameNodeSlot::BlankIdentifier => None,
+            ImportSpecNameNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -3747,9 +3742,10 @@ impl ::sittir_core::prepare::Prepare for ImportSpecNameNodeSlot {
 impl ::sittir_core::view::KindOf for ImportSpecNameNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::PackageIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::Dot => [::sittir_core::types::KindId(136)].iter().any(|k| kinds.contains(k)),
             Self::BlankIdentifier => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -3757,9 +3753,10 @@ impl ::sittir_core::view::KindOf for ImportSpecNameNodeSlot {
 impl ::sittir_core::render::Render for ImportSpecNameNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ImportSpecNameNodeSlot::PackageIdentifier(inner) => inner.render(w),
+            ImportSpecNameNodeSlot::Identifier(inner) => inner.render(w),
             ImportSpecNameNodeSlot::Dot => render_dot(w),
             ImportSpecNameNodeSlot::BlankIdentifier => render_blank_identifier(w),
+            ImportSpecNameNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -3768,9 +3765,10 @@ impl ::sittir_core::render::Render for ImportSpecNameNodeSlot {
 impl ::sittir_core::view::KindOf for ImportSpecNameNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::PackageIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::Dot => [::sittir_core::types::KindId(136)].iter().any(|k| kinds.contains(k)),
             Self::BlankIdentifier => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -3778,16 +3776,17 @@ impl ::sittir_core::view::KindOf for ImportSpecNameNodeSlotRecord<'_> {
 impl ::sittir_core::render::Render for ImportSpecNameNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ImportSpecNameNodeSlotRecord::PackageIdentifier(inner) => inner.render(w),
+            ImportSpecNameNodeSlotRecord::Identifier(inner) => inner.render(w),
             ImportSpecNameNodeSlotRecord::Dot => render_dot(w),
             ImportSpecNameNodeSlotRecord::BlankIdentifier => render_blank_identifier(w),
+            ImportSpecNameNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = ImportSpecPathNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = ImportSpecPathNodeSlotRecord)]
 pub enum ImportSpecPathNodeSlot {
     #[kind(kind::RAW_STRING_LITERAL)]
     RawStringLiteral(RawStringLiteralNode),
@@ -3867,7 +3866,7 @@ impl ::sittir_core::render::Render for ImportSpecPathNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = ConstDeclarationContentNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = ConstDeclarationContentNodeSlotRecord)]
 pub enum ConstDeclarationContentNodeSlot {
     #[kind(kind::CONST_SPEC)]
     ConstSpec(Box<ConstSpecNode>),
@@ -3947,10 +3946,10 @@ impl ::sittir_core::render::Render for ConstDeclarationContentNodeSlotRecord<'_>
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = VarDeclarationContentNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = VarDeclarationContentNodeSlotRecord)]
 pub enum VarDeclarationContentNodeSlot {
     #[kind(kind::VAR_SPEC)]
-    VarSpec(VarSpecNode),
+    VarSpec(Box<VarSpecNode>),
     #[kind(kind::VAR_SPEC_LIST)]
     VarSpecList(VarSpecListNode),
 }
@@ -4000,7 +3999,7 @@ impl ::sittir_core::view::KindOf for VarDeclarationContentNodeSlot {
 impl ::sittir_core::render::Render for VarDeclarationContentNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            VarDeclarationContentNodeSlot::VarSpec(inner) => inner.render(w),
+            VarDeclarationContentNodeSlot::VarSpec(inner) => inner.as_ref().render(w),
             VarDeclarationContentNodeSlot::VarSpecList(inner) => inner.render(w),
         }
     }
@@ -4027,10 +4026,10 @@ impl ::sittir_core::render::Render for VarDeclarationContentNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = VarSpecContentNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = VarSpecContentNodeSlotRecord)]
 pub enum VarSpecContentNodeSlot {
     #[kind(kind::VAR_SPEC_ARM)]
-    VarSpecArm(Box<VarSpecArmNode>),
+    VarSpecArm(VarSpecArmNode),
     #[kind(kind::EXPRESSION_LIST)]
     ExpressionList(ExpressionListNode),
 }
@@ -4080,7 +4079,7 @@ impl ::sittir_core::view::KindOf for VarSpecContentNodeSlot {
 impl ::sittir_core::render::Render for VarSpecContentNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            VarSpecContentNodeSlot::VarSpecArm(inner) => inner.as_ref().render(w),
+            VarSpecContentNodeSlot::VarSpecArm(inner) => inner.render(w),
             VarSpecContentNodeSlot::ExpressionList(inner) => inner.render(w),
         }
     }
@@ -4107,12 +4106,12 @@ impl ::sittir_core::render::Render for VarSpecContentNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = FunctionDeclarationReturnTypeNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = FunctionDeclarationReturnTypeNodeSlotRecord)]
 pub enum FunctionDeclarationReturnTypeNodeSlot {
     #[kind(kind::PARAMETER_LIST)]
     ParameterList(ParameterListNode),
-    #[kind(kind::_TYPE_IDENTIFIER, display)]
-    TypeIdentifier(TypeIdentifierNode),
+    #[kind(kind::IDENTIFIER, folded(kind::NEW_KEYWORD), folded(kind::MAKE_KEYWORD))]
+    Identifier(IdentifierNode),
     #[kind(kind::GENERIC_TYPE)]
     GenericType(GenericTypeNode),
     #[kind(kind::QUALIFIED_TYPE)]
@@ -4139,13 +4138,15 @@ pub enum FunctionDeclarationReturnTypeNodeSlot {
     FunctionType(FunctionTypeNode),
     #[kind(kind::NEGATED_TYPE)]
     NegatedType(NegatedTypeNode),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
 }
 
 impl ::sittir_core::prepare::Prepare for FunctionDeclarationReturnTypeNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
             FunctionDeclarationReturnTypeNodeSlot::ParameterList(t) => t.prepare(ctx),
-            FunctionDeclarationReturnTypeNodeSlot::TypeIdentifier(t) => t.prepare(ctx),
+            FunctionDeclarationReturnTypeNodeSlot::Identifier(t) => t.prepare(ctx),
             FunctionDeclarationReturnTypeNodeSlot::GenericType(t) => t.prepare(ctx),
             FunctionDeclarationReturnTypeNodeSlot::QualifiedType(t) => t.prepare(ctx),
             FunctionDeclarationReturnTypeNodeSlot::PointerType(t) => t.prepare(ctx),
@@ -4159,12 +4160,13 @@ impl ::sittir_core::prepare::Prepare for FunctionDeclarationReturnTypeNodeSlot {
             FunctionDeclarationReturnTypeNodeSlot::ChannelTypeReceiveOnly(t) => t.prepare(ctx),
             FunctionDeclarationReturnTypeNodeSlot::FunctionType(t) => t.prepare(ctx),
             FunctionDeclarationReturnTypeNodeSlot::NegatedType(t) => t.prepare(ctx),
+            FunctionDeclarationReturnTypeNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             FunctionDeclarationReturnTypeNodeSlot::ParameterList(t) => t.gap_edges(),
-            FunctionDeclarationReturnTypeNodeSlot::TypeIdentifier(t) => t.gap_edges(),
+            FunctionDeclarationReturnTypeNodeSlot::Identifier(t) => t.gap_edges(),
             FunctionDeclarationReturnTypeNodeSlot::GenericType(t) => t.gap_edges(),
             FunctionDeclarationReturnTypeNodeSlot::QualifiedType(t) => t.gap_edges(),
             FunctionDeclarationReturnTypeNodeSlot::PointerType(t) => t.gap_edges(),
@@ -4178,12 +4180,13 @@ impl ::sittir_core::prepare::Prepare for FunctionDeclarationReturnTypeNodeSlot {
             FunctionDeclarationReturnTypeNodeSlot::ChannelTypeReceiveOnly(t) => t.gap_edges(),
             FunctionDeclarationReturnTypeNodeSlot::FunctionType(t) => t.gap_edges(),
             FunctionDeclarationReturnTypeNodeSlot::NegatedType(t) => t.gap_edges(),
+            FunctionDeclarationReturnTypeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
             FunctionDeclarationReturnTypeNodeSlot::ParameterList(t) => t.snapshot_edge(),
-            FunctionDeclarationReturnTypeNodeSlot::TypeIdentifier(t) => t.snapshot_edge(),
+            FunctionDeclarationReturnTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
             FunctionDeclarationReturnTypeNodeSlot::GenericType(t) => t.snapshot_edge(),
             FunctionDeclarationReturnTypeNodeSlot::QualifiedType(t) => t.snapshot_edge(),
             FunctionDeclarationReturnTypeNodeSlot::PointerType(t) => t.snapshot_edge(),
@@ -4197,12 +4200,13 @@ impl ::sittir_core::prepare::Prepare for FunctionDeclarationReturnTypeNodeSlot {
             FunctionDeclarationReturnTypeNodeSlot::ChannelTypeReceiveOnly(t) => t.snapshot_edge(),
             FunctionDeclarationReturnTypeNodeSlot::FunctionType(t) => t.snapshot_edge(),
             FunctionDeclarationReturnTypeNodeSlot::NegatedType(t) => t.snapshot_edge(),
+            FunctionDeclarationReturnTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             FunctionDeclarationReturnTypeNodeSlot::ParameterList(t) => t.source_coordinate(),
-            FunctionDeclarationReturnTypeNodeSlot::TypeIdentifier(t) => t.source_coordinate(),
+            FunctionDeclarationReturnTypeNodeSlot::Identifier(t) => t.source_coordinate(),
             FunctionDeclarationReturnTypeNodeSlot::GenericType(t) => t.source_coordinate(),
             FunctionDeclarationReturnTypeNodeSlot::QualifiedType(t) => t.source_coordinate(),
             FunctionDeclarationReturnTypeNodeSlot::PointerType(t) => t.source_coordinate(),
@@ -4216,6 +4220,7 @@ impl ::sittir_core::prepare::Prepare for FunctionDeclarationReturnTypeNodeSlot {
             FunctionDeclarationReturnTypeNodeSlot::ChannelTypeReceiveOnly(t) => t.source_coordinate(),
             FunctionDeclarationReturnTypeNodeSlot::FunctionType(t) => t.source_coordinate(),
             FunctionDeclarationReturnTypeNodeSlot::NegatedType(t) => t.source_coordinate(),
+            FunctionDeclarationReturnTypeNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -4230,7 +4235,7 @@ impl ::sittir_core::view::KindOf for FunctionDeclarationReturnTypeNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::ParameterList(inner) => inner.kind_in(kinds),
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
             Self::PointerType(inner) => inner.kind_in(kinds),
@@ -4244,6 +4249,7 @@ impl ::sittir_core::view::KindOf for FunctionDeclarationReturnTypeNodeSlot {
             Self::ChannelTypeReceiveOnly(inner) => inner.kind_in(kinds),
             Self::FunctionType(inner) => inner.kind_in(kinds),
             Self::NegatedType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -4252,7 +4258,7 @@ impl ::sittir_core::render::Render for FunctionDeclarationReturnTypeNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
             FunctionDeclarationReturnTypeNodeSlot::ParameterList(inner) => inner.render(w),
-            FunctionDeclarationReturnTypeNodeSlot::TypeIdentifier(inner) => inner.render(w),
+            FunctionDeclarationReturnTypeNodeSlot::Identifier(inner) => inner.render(w),
             FunctionDeclarationReturnTypeNodeSlot::GenericType(inner) => inner.render(w),
             FunctionDeclarationReturnTypeNodeSlot::QualifiedType(inner) => inner.render(w),
             FunctionDeclarationReturnTypeNodeSlot::PointerType(inner) => inner.render(w),
@@ -4266,6 +4272,7 @@ impl ::sittir_core::render::Render for FunctionDeclarationReturnTypeNodeSlot {
             FunctionDeclarationReturnTypeNodeSlot::ChannelTypeReceiveOnly(inner) => inner.render(w),
             FunctionDeclarationReturnTypeNodeSlot::FunctionType(inner) => inner.render(w),
             FunctionDeclarationReturnTypeNodeSlot::NegatedType(inner) => inner.render(w),
+            FunctionDeclarationReturnTypeNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -4275,7 +4282,7 @@ impl ::sittir_core::view::KindOf for FunctionDeclarationReturnTypeNodeSlotRecord
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::ParameterList(inner) => inner.kind_in(kinds),
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
             Self::PointerType(inner) => inner.kind_in(kinds),
@@ -4289,6 +4296,7 @@ impl ::sittir_core::view::KindOf for FunctionDeclarationReturnTypeNodeSlotRecord
             Self::ChannelTypeReceiveOnly(inner) => inner.kind_in(kinds),
             Self::FunctionType(inner) => inner.kind_in(kinds),
             Self::NegatedType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -4297,7 +4305,7 @@ impl ::sittir_core::render::Render for FunctionDeclarationReturnTypeNodeSlotReco
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
             FunctionDeclarationReturnTypeNodeSlotRecord::ParameterList(inner) => inner.render(w),
-            FunctionDeclarationReturnTypeNodeSlotRecord::TypeIdentifier(inner) => inner.render(w),
+            FunctionDeclarationReturnTypeNodeSlotRecord::Identifier(inner) => inner.render(w),
             FunctionDeclarationReturnTypeNodeSlotRecord::GenericType(inner) => inner.render(w),
             FunctionDeclarationReturnTypeNodeSlotRecord::QualifiedType(inner) => inner.render(w),
             FunctionDeclarationReturnTypeNodeSlotRecord::PointerType(inner) => inner.render(w),
@@ -4311,13 +4319,14 @@ impl ::sittir_core::render::Render for FunctionDeclarationReturnTypeNodeSlotReco
             FunctionDeclarationReturnTypeNodeSlotRecord::ChannelTypeReceiveOnly(inner) => inner.render(w),
             FunctionDeclarationReturnTypeNodeSlotRecord::FunctionType(inner) => inner.render(w),
             FunctionDeclarationReturnTypeNodeSlotRecord::NegatedType(inner) => inner.render(w),
+            FunctionDeclarationReturnTypeNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = TypeDeclarationContentNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = TypeDeclarationContentNodeSlotRecord)]
 pub enum TypeDeclarationContentNodeSlot {
     #[kind(kind::TYPE_SPEC)]
     TypeSpec(Box<TypeSpecNode>),
@@ -4407,37 +4416,43 @@ impl ::sittir_core::render::Render for TypeDeclarationContentNodeSlotRecord<'_> 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = GenericTypeTypeNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = GenericTypeTypeNodeSlotRecord)]
 pub enum GenericTypeTypeNodeSlot {
-    #[kind(kind::_TYPE_IDENTIFIER, display)]
-    TypeIdentifier(TypeIdentifierNode),
+    #[kind(kind::IDENTIFIER, folded(kind::NEW_KEYWORD), folded(kind::MAKE_KEYWORD))]
+    Identifier(IdentifierNode),
     #[kind(kind::QUALIFIED_TYPE)]
     QualifiedType(QualifiedTypeNode),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
 }
 
 impl ::sittir_core::prepare::Prepare for GenericTypeTypeNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            GenericTypeTypeNodeSlot::TypeIdentifier(t) => t.prepare(ctx),
+            GenericTypeTypeNodeSlot::Identifier(t) => t.prepare(ctx),
             GenericTypeTypeNodeSlot::QualifiedType(t) => t.prepare(ctx),
+            GenericTypeTypeNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            GenericTypeTypeNodeSlot::TypeIdentifier(t) => t.gap_edges(),
+            GenericTypeTypeNodeSlot::Identifier(t) => t.gap_edges(),
             GenericTypeTypeNodeSlot::QualifiedType(t) => t.gap_edges(),
+            GenericTypeTypeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            GenericTypeTypeNodeSlot::TypeIdentifier(t) => t.snapshot_edge(),
+            GenericTypeTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
             GenericTypeTypeNodeSlot::QualifiedType(t) => t.snapshot_edge(),
+            GenericTypeTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            GenericTypeTypeNodeSlot::TypeIdentifier(t) => t.source_coordinate(),
+            GenericTypeTypeNodeSlot::Identifier(t) => t.source_coordinate(),
             GenericTypeTypeNodeSlot::QualifiedType(t) => t.source_coordinate(),
+            GenericTypeTypeNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -4451,8 +4466,9 @@ impl ::sittir_core::prepare::Prepare for GenericTypeTypeNodeSlot {
 impl ::sittir_core::view::KindOf for GenericTypeTypeNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -4460,8 +4476,9 @@ impl ::sittir_core::view::KindOf for GenericTypeTypeNodeSlot {
 impl ::sittir_core::render::Render for GenericTypeTypeNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            GenericTypeTypeNodeSlot::TypeIdentifier(inner) => inner.render(w),
+            GenericTypeTypeNodeSlot::Identifier(inner) => inner.render(w),
             GenericTypeTypeNodeSlot::QualifiedType(inner) => inner.render(w),
+            GenericTypeTypeNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -4470,8 +4487,9 @@ impl ::sittir_core::render::Render for GenericTypeTypeNodeSlot {
 impl ::sittir_core::view::KindOf for GenericTypeTypeNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -4479,15 +4497,16 @@ impl ::sittir_core::view::KindOf for GenericTypeTypeNodeSlotRecord<'_> {
 impl ::sittir_core::render::Render for GenericTypeTypeNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            GenericTypeTypeNodeSlotRecord::TypeIdentifier(inner) => inner.render(w),
+            GenericTypeTypeNodeSlotRecord::Identifier(inner) => inner.render(w),
             GenericTypeTypeNodeSlotRecord::QualifiedType(inner) => inner.render(w),
+            GenericTypeTypeNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = StatementListContentNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = StatementListContentNodeSlotRecord)]
 pub enum StatementListContentNodeSlot {
     #[kind(kind::STATEMENT_LIST_ARM)]
     StatementListArm(StatementListArmNode),
@@ -4567,7 +4586,7 @@ impl ::sittir_core::render::Render for StatementListContentNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum AssignmentStatementOperatorNodeSlot {
     #[kind(kind::STAR_EQ)]
     StarEq,
@@ -4659,7 +4678,7 @@ impl ::sittir_core::render::Render for AssignmentStatementOperatorNodeSlot {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = IfStatementAlternativeNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = IfStatementAlternativeNodeSlotRecord)]
 pub enum IfStatementAlternativeNodeSlot {
     #[kind(kind::BLOCK)]
     Block(BlockNode),
@@ -4739,7 +4758,7 @@ impl ::sittir_core::render::Render for IfStatementAlternativeNodeSlotRecord<'_> 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = ForStatementContentNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = ForStatementContentNodeSlotRecord)]
 pub enum ForStatementContentNodeSlot {
     #[kind(kind::UNARY_EXPRESSION)]
     UnaryExpression(UnaryExpressionNode),
@@ -5304,7 +5323,7 @@ impl ::sittir_core::render::Render for ForStatementContentNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = ExpressionSwitchStatementElementsNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = ExpressionSwitchStatementElementsNodeSlotRecord)]
 pub enum ExpressionSwitchStatementElementsNodeSlot {
     #[kind(kind::EXPRESSION_CASE)]
     ExpressionCase(Box<ExpressionCaseNode>),
@@ -5384,10 +5403,10 @@ impl ::sittir_core::render::Render for ExpressionSwitchStatementElementsNodeSlot
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = TypeSwitchStatementElementsNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = TypeSwitchStatementElementsNodeSlotRecord)]
 pub enum TypeSwitchStatementElementsNodeSlot {
     #[kind(kind::TYPE_CASE)]
-    TypeCase(Box<TypeCaseNode>),
+    TypeCase(TypeCaseNode),
     #[kind(kind::DEFAULT_CASE)]
     DefaultCase(DefaultCaseNode),
 }
@@ -5437,7 +5456,7 @@ impl ::sittir_core::view::KindOf for TypeSwitchStatementElementsNodeSlot {
 impl ::sittir_core::render::Render for TypeSwitchStatementElementsNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            TypeSwitchStatementElementsNodeSlot::TypeCase(inner) => inner.as_ref().render(w),
+            TypeSwitchStatementElementsNodeSlot::TypeCase(inner) => inner.render(w),
             TypeSwitchStatementElementsNodeSlot::DefaultCase(inner) => inner.render(w),
         }
     }
@@ -5464,10 +5483,10 @@ impl ::sittir_core::render::Render for TypeSwitchStatementElementsNodeSlotRecord
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = SelectStatementElementsNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = SelectStatementElementsNodeSlotRecord)]
 pub enum SelectStatementElementsNodeSlot {
     #[kind(kind::COMMUNICATION_CASE)]
-    CommunicationCase(Box<CommunicationCaseNode>),
+    CommunicationCase(CommunicationCaseNode),
     #[kind(kind::DEFAULT_CASE)]
     DefaultCase(DefaultCaseNode),
 }
@@ -5517,7 +5536,7 @@ impl ::sittir_core::view::KindOf for SelectStatementElementsNodeSlot {
 impl ::sittir_core::render::Render for SelectStatementElementsNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            SelectStatementElementsNodeSlot::CommunicationCase(inner) => inner.as_ref().render(w),
+            SelectStatementElementsNodeSlot::CommunicationCase(inner) => inner.render(w),
             SelectStatementElementsNodeSlot::DefaultCase(inner) => inner.render(w),
         }
     }
@@ -5544,7 +5563,7 @@ impl ::sittir_core::render::Render for SelectStatementElementsNodeSlotRecord<'_>
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = CommunicationCaseCommunicationNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = CommunicationCaseCommunicationNodeSlotRecord)]
 pub enum CommunicationCaseCommunicationNodeSlot {
     #[kind(kind::SEND_STATEMENT)]
     SendStatement(Box<SendStatementNode>),
@@ -5624,7 +5643,7 @@ impl ::sittir_core::render::Render for CommunicationCaseCommunicationNodeSlotRec
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = CallExpressionContentNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = CallExpressionContentNodeSlotRecord)]
 pub enum CallExpressionContentNodeSlot {
     #[kind(kind::CALL_EXPRESSION_ARM1)]
     CallExpressionArm1(CallExpressionArm1Node),
@@ -5704,7 +5723,7 @@ impl ::sittir_core::render::Render for CallExpressionContentNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum TypeConversionExpressionTrailingCommaNodeSlot {
     #[kind(kind::COMMA)]
     Comma,
@@ -5746,7 +5765,7 @@ impl ::sittir_core::render::Render for TypeConversionExpressionTrailingCommaNode
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = CompositeLiteralTypeNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = CompositeLiteralTypeNodeSlotRecord)]
 pub enum CompositeLiteralTypeNodeSlot {
     #[kind(kind::MAP_TYPE)]
     MapType(MapTypeNode),
@@ -5758,12 +5777,14 @@ pub enum CompositeLiteralTypeNodeSlot {
     ImplicitLengthArrayType(ImplicitLengthArrayTypeNode),
     #[kind(kind::STRUCT_TYPE)]
     StructType(StructTypeNode),
-    #[kind(kind::_TYPE_IDENTIFIER, display)]
-    TypeIdentifier(TypeIdentifierNode),
+    #[kind(kind::IDENTIFIER, folded(kind::NEW_KEYWORD), folded(kind::MAKE_KEYWORD))]
+    Identifier(IdentifierNode),
     #[kind(kind::GENERIC_TYPE)]
     GenericType(GenericTypeNode),
     #[kind(kind::QUALIFIED_TYPE)]
     QualifiedType(QualifiedTypeNode),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
 }
 
 impl ::sittir_core::prepare::Prepare for CompositeLiteralTypeNodeSlot {
@@ -5774,9 +5795,10 @@ impl ::sittir_core::prepare::Prepare for CompositeLiteralTypeNodeSlot {
             CompositeLiteralTypeNodeSlot::ArrayType(t) => t.prepare(ctx),
             CompositeLiteralTypeNodeSlot::ImplicitLengthArrayType(t) => t.prepare(ctx),
             CompositeLiteralTypeNodeSlot::StructType(t) => t.prepare(ctx),
-            CompositeLiteralTypeNodeSlot::TypeIdentifier(t) => t.prepare(ctx),
+            CompositeLiteralTypeNodeSlot::Identifier(t) => t.prepare(ctx),
             CompositeLiteralTypeNodeSlot::GenericType(t) => t.prepare(ctx),
             CompositeLiteralTypeNodeSlot::QualifiedType(t) => t.prepare(ctx),
+            CompositeLiteralTypeNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
@@ -5786,9 +5808,10 @@ impl ::sittir_core::prepare::Prepare for CompositeLiteralTypeNodeSlot {
             CompositeLiteralTypeNodeSlot::ArrayType(t) => t.gap_edges(),
             CompositeLiteralTypeNodeSlot::ImplicitLengthArrayType(t) => t.gap_edges(),
             CompositeLiteralTypeNodeSlot::StructType(t) => t.gap_edges(),
-            CompositeLiteralTypeNodeSlot::TypeIdentifier(t) => t.gap_edges(),
+            CompositeLiteralTypeNodeSlot::Identifier(t) => t.gap_edges(),
             CompositeLiteralTypeNodeSlot::GenericType(t) => t.gap_edges(),
             CompositeLiteralTypeNodeSlot::QualifiedType(t) => t.gap_edges(),
+            CompositeLiteralTypeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
@@ -5798,9 +5821,10 @@ impl ::sittir_core::prepare::Prepare for CompositeLiteralTypeNodeSlot {
             CompositeLiteralTypeNodeSlot::ArrayType(t) => t.snapshot_edge(),
             CompositeLiteralTypeNodeSlot::ImplicitLengthArrayType(t) => t.snapshot_edge(),
             CompositeLiteralTypeNodeSlot::StructType(t) => t.snapshot_edge(),
-            CompositeLiteralTypeNodeSlot::TypeIdentifier(t) => t.snapshot_edge(),
+            CompositeLiteralTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
             CompositeLiteralTypeNodeSlot::GenericType(t) => t.snapshot_edge(),
             CompositeLiteralTypeNodeSlot::QualifiedType(t) => t.snapshot_edge(),
+            CompositeLiteralTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -5810,9 +5834,10 @@ impl ::sittir_core::prepare::Prepare for CompositeLiteralTypeNodeSlot {
             CompositeLiteralTypeNodeSlot::ArrayType(t) => t.source_coordinate(),
             CompositeLiteralTypeNodeSlot::ImplicitLengthArrayType(t) => t.source_coordinate(),
             CompositeLiteralTypeNodeSlot::StructType(t) => t.source_coordinate(),
-            CompositeLiteralTypeNodeSlot::TypeIdentifier(t) => t.source_coordinate(),
+            CompositeLiteralTypeNodeSlot::Identifier(t) => t.source_coordinate(),
             CompositeLiteralTypeNodeSlot::GenericType(t) => t.source_coordinate(),
             CompositeLiteralTypeNodeSlot::QualifiedType(t) => t.source_coordinate(),
+            CompositeLiteralTypeNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -5831,9 +5856,10 @@ impl ::sittir_core::view::KindOf for CompositeLiteralTypeNodeSlot {
             Self::ArrayType(inner) => inner.kind_in(kinds),
             Self::ImplicitLengthArrayType(inner) => inner.kind_in(kinds),
             Self::StructType(inner) => inner.kind_in(kinds),
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -5846,9 +5872,10 @@ impl ::sittir_core::render::Render for CompositeLiteralTypeNodeSlot {
             CompositeLiteralTypeNodeSlot::ArrayType(inner) => inner.render(w),
             CompositeLiteralTypeNodeSlot::ImplicitLengthArrayType(inner) => inner.render(w),
             CompositeLiteralTypeNodeSlot::StructType(inner) => inner.render(w),
-            CompositeLiteralTypeNodeSlot::TypeIdentifier(inner) => inner.render(w),
+            CompositeLiteralTypeNodeSlot::Identifier(inner) => inner.render(w),
             CompositeLiteralTypeNodeSlot::GenericType(inner) => inner.render(w),
             CompositeLiteralTypeNodeSlot::QualifiedType(inner) => inner.render(w),
+            CompositeLiteralTypeNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -5862,9 +5889,10 @@ impl ::sittir_core::view::KindOf for CompositeLiteralTypeNodeSlotRecord<'_> {
             Self::ArrayType(inner) => inner.kind_in(kinds),
             Self::ImplicitLengthArrayType(inner) => inner.kind_in(kinds),
             Self::StructType(inner) => inner.kind_in(kinds),
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -5877,16 +5905,17 @@ impl ::sittir_core::render::Render for CompositeLiteralTypeNodeSlotRecord<'_> {
             CompositeLiteralTypeNodeSlotRecord::ArrayType(inner) => inner.render(w),
             CompositeLiteralTypeNodeSlotRecord::ImplicitLengthArrayType(inner) => inner.render(w),
             CompositeLiteralTypeNodeSlotRecord::StructType(inner) => inner.render(w),
-            CompositeLiteralTypeNodeSlotRecord::TypeIdentifier(inner) => inner.render(w),
+            CompositeLiteralTypeNodeSlotRecord::Identifier(inner) => inner.render(w),
             CompositeLiteralTypeNodeSlotRecord::GenericType(inner) => inner.render(w),
             CompositeLiteralTypeNodeSlotRecord::QualifiedType(inner) => inner.render(w),
+            CompositeLiteralTypeNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = LiteralElementContentNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = LiteralElementContentNodeSlotRecord)]
 pub enum LiteralElementContentNodeSlot {
     #[kind(kind::UNARY_EXPRESSION)]
     UnaryExpression(UnaryExpressionNode),
@@ -6441,7 +6470,7 @@ impl ::sittir_core::render::Render for LiteralElementContentNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum UnaryExpressionOperatorNodeSlot {
     #[kind(kind::PLUS)]
     Plus,
@@ -6508,7 +6537,7 @@ impl ::sittir_core::render::Render for UnaryExpressionOperatorNodeSlot {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum BinaryExpressionOperatorNodeSlot {
     #[kind(kind::STAR)]
     Star,
@@ -6635,7 +6664,7 @@ impl ::sittir_core::render::Render for BinaryExpressionOperatorNodeSlot {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = InterpretedStringLiteralElementsNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = InterpretedStringLiteralElementsNodeSlotRecord)]
 pub enum InterpretedStringLiteralElementsNodeSlot {
     #[kind(kind::_INTERPRETED_STRING_LITERAL_CONTENT)]
     InterpretedStringLiteralContent(InterpretedStringLiteralContentNode),
@@ -6765,7 +6794,7 @@ impl ::sittir_core::render::Render for InterpretedStringLiteralElementsNodeSlotR
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = SourceFileArm1TerminatorNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = SourceFileArm1TerminatorNodeSlotRecord)]
 pub enum SourceFileArm1TerminatorNodeSlot {
     #[kind(kind::SOURCE_FILE_TEXT)]
     SourceFileText(SourceFileTextNode),
@@ -6865,12 +6894,12 @@ impl ::sittir_core::render::Render for SourceFileArm1TerminatorNodeSlotRecord<'_
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = ParameterListElementsItemNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = ParameterListElementsItemNodeSlotRecord)]
 pub enum ParameterListElementsItemNodeSlot {
     #[kind(kind::PARAMETER_DECLARATION)]
     ParameterDeclaration(ParameterDeclarationNode),
     #[kind(kind::VARIADIC_PARAMETER_DECLARATION)]
-    VariadicParameterDeclaration(Box<VariadicParameterDeclarationNode>),
+    VariadicParameterDeclaration(VariadicParameterDeclarationNode),
 }
 
 impl ::sittir_core::prepare::Prepare for ParameterListElementsItemNodeSlot {
@@ -6919,7 +6948,7 @@ impl ::sittir_core::render::Render for ParameterListElementsItemNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
             ParameterListElementsItemNodeSlot::ParameterDeclaration(inner) => inner.render(w),
-            ParameterListElementsItemNodeSlot::VariadicParameterDeclaration(inner) => inner.as_ref().render(w),
+            ParameterListElementsItemNodeSlot::VariadicParameterDeclaration(inner) => inner.render(w),
         }
     }
 }
@@ -6945,7 +6974,7 @@ impl ::sittir_core::render::Render for ParameterListElementsItemNodeSlotRecord<'
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = TypeDeclarationElementsItemNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = TypeDeclarationElementsItemNodeSlotRecord)]
 pub enum TypeDeclarationElementsItemNodeSlot {
     #[kind(kind::TYPE_SPEC)]
     TypeSpec(Box<TypeSpecNode>),
@@ -7025,7 +7054,7 @@ impl ::sittir_core::render::Render for TypeDeclarationElementsItemNodeSlotRecord
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = InterfaceElemsItemNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = InterfaceElemsItemNodeSlotRecord)]
 pub enum InterfaceElemsItemNodeSlot {
     #[kind(kind::METHOD_ELEM)]
     MethodElem(Box<MethodElemNode>),
@@ -7105,7 +7134,7 @@ impl ::sittir_core::render::Render for InterfaceElemsItemNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = ArgumentListElementsItemNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = ArgumentListElementsItemNodeSlotRecord)]
 pub enum ArgumentListElementsItemNodeSlot {
     #[kind(kind::UNARY_EXPRESSION)]
     UnaryExpression(UnaryExpressionNode),
@@ -7660,7 +7689,7 @@ impl ::sittir_core::render::Render for ArgumentListElementsItemNodeSlotRecord<'_
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = LiteralValueElementsItemNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = LiteralValueElementsItemNodeSlotRecord)]
 pub enum LiteralValueElementsItemNodeSlot {
     #[kind(kind::LITERAL_ELEMENT)]
     LiteralElement(LiteralElementNode),
@@ -7740,49 +7769,55 @@ impl ::sittir_core::render::Render for LiteralValueElementsItemNodeSlotRecord<'_
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = FieldDeclarationArmTypeNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = FieldDeclarationArmTypeNodeSlotRecord)]
 pub enum FieldDeclarationArmTypeNodeSlot {
     #[kind(kind::_POINTER_TYPE_FIELD_DECLARATION_ARM, kind::POINTER_TYPE)]
     PointerTypeFieldDeclarationArm(PointerTypeFieldDeclarationArmNode),
-    #[kind(kind::_TYPE_IDENTIFIER, display)]
-    TypeIdentifier(TypeIdentifierNode),
+    #[kind(kind::IDENTIFIER, folded(kind::NEW_KEYWORD), folded(kind::MAKE_KEYWORD))]
+    Identifier(IdentifierNode),
     #[kind(kind::QUALIFIED_TYPE)]
     QualifiedType(QualifiedTypeNode),
     #[kind(kind::GENERIC_TYPE)]
     GenericType(GenericTypeNode),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
 }
 
 impl ::sittir_core::prepare::Prepare for FieldDeclarationArmTypeNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
             FieldDeclarationArmTypeNodeSlot::PointerTypeFieldDeclarationArm(t) => t.prepare(ctx),
-            FieldDeclarationArmTypeNodeSlot::TypeIdentifier(t) => t.prepare(ctx),
+            FieldDeclarationArmTypeNodeSlot::Identifier(t) => t.prepare(ctx),
             FieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.prepare(ctx),
             FieldDeclarationArmTypeNodeSlot::GenericType(t) => t.prepare(ctx),
+            FieldDeclarationArmTypeNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             FieldDeclarationArmTypeNodeSlot::PointerTypeFieldDeclarationArm(t) => t.gap_edges(),
-            FieldDeclarationArmTypeNodeSlot::TypeIdentifier(t) => t.gap_edges(),
+            FieldDeclarationArmTypeNodeSlot::Identifier(t) => t.gap_edges(),
             FieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.gap_edges(),
             FieldDeclarationArmTypeNodeSlot::GenericType(t) => t.gap_edges(),
+            FieldDeclarationArmTypeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
             FieldDeclarationArmTypeNodeSlot::PointerTypeFieldDeclarationArm(t) => t.snapshot_edge(),
-            FieldDeclarationArmTypeNodeSlot::TypeIdentifier(t) => t.snapshot_edge(),
+            FieldDeclarationArmTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
             FieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.snapshot_edge(),
             FieldDeclarationArmTypeNodeSlot::GenericType(t) => t.snapshot_edge(),
+            FieldDeclarationArmTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             FieldDeclarationArmTypeNodeSlot::PointerTypeFieldDeclarationArm(t) => t.source_coordinate(),
-            FieldDeclarationArmTypeNodeSlot::TypeIdentifier(t) => t.source_coordinate(),
+            FieldDeclarationArmTypeNodeSlot::Identifier(t) => t.source_coordinate(),
             FieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.source_coordinate(),
             FieldDeclarationArmTypeNodeSlot::GenericType(t) => t.source_coordinate(),
+            FieldDeclarationArmTypeNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -7797,9 +7832,10 @@ impl ::sittir_core::view::KindOf for FieldDeclarationArmTypeNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::PointerTypeFieldDeclarationArm(inner) => inner.kind_in(kinds),
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -7808,9 +7844,10 @@ impl ::sittir_core::render::Render for FieldDeclarationArmTypeNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
             FieldDeclarationArmTypeNodeSlot::PointerTypeFieldDeclarationArm(inner) => inner.render(w),
-            FieldDeclarationArmTypeNodeSlot::TypeIdentifier(inner) => inner.render(w),
+            FieldDeclarationArmTypeNodeSlot::Identifier(inner) => inner.render(w),
             FieldDeclarationArmTypeNodeSlot::QualifiedType(inner) => inner.render(w),
             FieldDeclarationArmTypeNodeSlot::GenericType(inner) => inner.render(w),
+            FieldDeclarationArmTypeNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -7820,9 +7857,10 @@ impl ::sittir_core::view::KindOf for FieldDeclarationArmTypeNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::PointerTypeFieldDeclarationArm(inner) => inner.kind_in(kinds),
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -7831,16 +7869,17 @@ impl ::sittir_core::render::Render for FieldDeclarationArmTypeNodeSlotRecord<'_>
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
             FieldDeclarationArmTypeNodeSlotRecord::PointerTypeFieldDeclarationArm(inner) => inner.render(w),
-            FieldDeclarationArmTypeNodeSlotRecord::TypeIdentifier(inner) => inner.render(w),
+            FieldDeclarationArmTypeNodeSlotRecord::Identifier(inner) => inner.render(w),
             FieldDeclarationArmTypeNodeSlotRecord::QualifiedType(inner) => inner.render(w),
             FieldDeclarationArmTypeNodeSlotRecord::GenericType(inner) => inner.render(w),
+            FieldDeclarationArmTypeNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum ReceiveStatementGroupOperatorNodeSlot {
     #[kind(kind::EQ)]
     Eq,
@@ -7882,43 +7921,49 @@ impl ::sittir_core::render::Render for ReceiveStatementGroupOperatorNodeSlot {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp, view = PointerTypeFieldDeclarationArmTypeNodeSlotRecord)]
+#[node(choice, stamp = kind::decided_kind, view = PointerTypeFieldDeclarationArmTypeNodeSlotRecord)]
 pub enum PointerTypeFieldDeclarationArmTypeNodeSlot {
-    #[kind(kind::_TYPE_IDENTIFIER, display)]
-    TypeIdentifier(TypeIdentifierNode),
+    #[kind(kind::IDENTIFIER, folded(kind::NEW_KEYWORD), folded(kind::MAKE_KEYWORD))]
+    Identifier(IdentifierNode),
     #[kind(kind::QUALIFIED_TYPE)]
     QualifiedType(QualifiedTypeNode),
     #[kind(kind::GENERIC_TYPE)]
     GenericType(GenericTypeNode),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
 }
 
 impl ::sittir_core::prepare::Prepare for PointerTypeFieldDeclarationArmTypeNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            PointerTypeFieldDeclarationArmTypeNodeSlot::TypeIdentifier(t) => t.prepare(ctx),
+            PointerTypeFieldDeclarationArmTypeNodeSlot::Identifier(t) => t.prepare(ctx),
             PointerTypeFieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.prepare(ctx),
             PointerTypeFieldDeclarationArmTypeNodeSlot::GenericType(t) => t.prepare(ctx),
+            PointerTypeFieldDeclarationArmTypeNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            PointerTypeFieldDeclarationArmTypeNodeSlot::TypeIdentifier(t) => t.gap_edges(),
+            PointerTypeFieldDeclarationArmTypeNodeSlot::Identifier(t) => t.gap_edges(),
             PointerTypeFieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.gap_edges(),
             PointerTypeFieldDeclarationArmTypeNodeSlot::GenericType(t) => t.gap_edges(),
+            PointerTypeFieldDeclarationArmTypeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            PointerTypeFieldDeclarationArmTypeNodeSlot::TypeIdentifier(t) => t.snapshot_edge(),
+            PointerTypeFieldDeclarationArmTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
             PointerTypeFieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.snapshot_edge(),
             PointerTypeFieldDeclarationArmTypeNodeSlot::GenericType(t) => t.snapshot_edge(),
+            PointerTypeFieldDeclarationArmTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            PointerTypeFieldDeclarationArmTypeNodeSlot::TypeIdentifier(t) => t.source_coordinate(),
+            PointerTypeFieldDeclarationArmTypeNodeSlot::Identifier(t) => t.source_coordinate(),
             PointerTypeFieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.source_coordinate(),
             PointerTypeFieldDeclarationArmTypeNodeSlot::GenericType(t) => t.source_coordinate(),
+            PointerTypeFieldDeclarationArmTypeNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -7932,9 +7977,10 @@ impl ::sittir_core::prepare::Prepare for PointerTypeFieldDeclarationArmTypeNodeS
 impl ::sittir_core::view::KindOf for PointerTypeFieldDeclarationArmTypeNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -7942,9 +7988,10 @@ impl ::sittir_core::view::KindOf for PointerTypeFieldDeclarationArmTypeNodeSlot 
 impl ::sittir_core::render::Render for PointerTypeFieldDeclarationArmTypeNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            PointerTypeFieldDeclarationArmTypeNodeSlot::TypeIdentifier(inner) => inner.render(w),
+            PointerTypeFieldDeclarationArmTypeNodeSlot::Identifier(inner) => inner.render(w),
             PointerTypeFieldDeclarationArmTypeNodeSlot::QualifiedType(inner) => inner.render(w),
             PointerTypeFieldDeclarationArmTypeNodeSlot::GenericType(inner) => inner.render(w),
+            PointerTypeFieldDeclarationArmTypeNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -7953,9 +8000,10 @@ impl ::sittir_core::render::Render for PointerTypeFieldDeclarationArmTypeNodeSlo
 impl ::sittir_core::view::KindOf for PointerTypeFieldDeclarationArmTypeNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -7963,9 +8011,10 @@ impl ::sittir_core::view::KindOf for PointerTypeFieldDeclarationArmTypeNodeSlotR
 impl ::sittir_core::render::Render for PointerTypeFieldDeclarationArmTypeNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            PointerTypeFieldDeclarationArmTypeNodeSlotRecord::TypeIdentifier(inner) => inner.render(w),
+            PointerTypeFieldDeclarationArmTypeNodeSlotRecord::Identifier(inner) => inner.render(w),
             PointerTypeFieldDeclarationArmTypeNodeSlotRecord::QualifiedType(inner) => inner.render(w),
             PointerTypeFieldDeclarationArmTypeNodeSlotRecord::GenericType(inner) => inner.render(w),
+            PointerTypeFieldDeclarationArmTypeNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -8135,16 +8184,16 @@ fn prepare_source_file_text<N: SourceFileTextPrepare + ?Sized>(node: &mut N, ove
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PACKAGE_CLAUSE, layout = [kind::PACKAGE_KEYWORD], words = 5, built_words = 3, order = [package_identifier], edges = ([token(kind::PACKAGE_KEYWORD)], [slot(package_identifier)]), fields = PackageClauseFields, prepare = PackageClausePrepare, view = PackageClauseNodeRecord, prepare_fn = prepare_package_clause)]
+#[node(kind = kind::PACKAGE_CLAUSE, layout = [kind::PACKAGE_KEYWORD], words = 5, built_words = 3, order = [identifier], edges = ([token(kind::PACKAGE_KEYWORD)], [slot(identifier)]), fields = PackageClauseFields, prepare = PackageClausePrepare, view = PackageClauseNodeRecord, prepare_fn = prepare_package_clause)]
 pub struct PackageClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_package_identifier")]
+    #[wire(key = "_identifier")]
     #[slot(word = 2, width = 3, forms = 1, built = 2)]
-    pub package_identifier: ::sittir_core::SlotValue<PackageIdentifierNode>,
+    pub identifier: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
 impl ::sittir_core::view::KindOf for PackageClauseNode {
@@ -8205,7 +8254,7 @@ fn prepare_package_clause<N: PackageClausePrepare + ?Sized>(node: &mut N, overla
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(133), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.package_identifier, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.identifier, overlay, ctx)?;
     Ok(())
 }
 
@@ -8364,7 +8413,7 @@ fn prepare_import_spec<N: ImportSpecPrepare + ?Sized>(node: &mut N, overlay: &mu
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum DotNode {
     #[kind(kind::DOT)]
     Dot,
@@ -8395,7 +8444,7 @@ impl ::sittir_core::render::Render for DotNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum BlankIdentifierNode {
     #[kind(kind::BLANK_IDENTIFIER)]
     BlankIdentifier,
@@ -9022,7 +9071,7 @@ pub struct MethodDeclarationNode {
     pub receiver: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 5, width = 3, forms = 1, built = 3)]
-    pub name: ::sittir_core::SlotValue<FieldIdentifierNode>,
+    pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_parameters")]
     #[slot(field = field::PARAMETERS, word = 8, width = 3, forms = 1, built = 4)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
@@ -9515,7 +9564,7 @@ pub struct TypeAliasNode {
     height: u16,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 2, width = 3, forms = 1, built = 2)]
-    pub name: ::sittir_core::SlotValue<TypeIdentifierNode>,
+    pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameters")]
     #[slot(field = field::TYPE_PARAMETERS, word = 5, width = 3, forms = 1, built = 3)]
     pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
@@ -9673,7 +9722,7 @@ pub struct TypeSpecNode {
     height: u16,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 2, width = 3, forms = 1, built = 2)]
-    pub name: ::sittir_core::SlotValue<TypeIdentifierNode>,
+    pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameters")]
     #[slot(field = field::TYPE_PARAMETERS, word = 5, width = 3, forms = 1, built = 3)]
     pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
@@ -10599,7 +10648,7 @@ pub struct FieldDeclarationNode {
     height: u16,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, separator = kind::COMMA, word = 2, width = 1, run = 3, forms = 1, built = 2)]
-    pub name: Vec<::sittir_core::SlotValue<FieldIdentifierNode>>,
+    pub name: Vec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_type")]
     #[slot(field = field::TYPE, word = 3, width = 3, forms = 1, built = 3)]
     pub type_: Option<::sittir_core::SlotValue<TypeNode>>,
@@ -10770,7 +10819,7 @@ pub struct MethodElemNode {
     height: u16,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 2, width = 3, forms = 1, built = 2)]
-    pub name: ::sittir_core::SlotValue<FieldIdentifierNode>,
+    pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_parameters")]
     #[slot(field = field::PARAMETERS, word = 5, width = 3, forms = 1, built = 3)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
@@ -11238,7 +11287,7 @@ fn prepare_statement_list<N: StatementListPrepare + ?Sized>(node: &mut N, overla
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum EmptyStatementNode {
     #[kind(kind::EMPTY_STATEMENT)]
     #[node(edged)]
@@ -11842,7 +11891,7 @@ pub struct LabeledStatementNode {
     height: u16,
     #[wire(key = "_label")]
     #[slot(field = field::LABEL, word = 2, width = 3, forms = 1, built = 2)]
-    pub label: ::sittir_core::SlotValue<LabelNameNode>,
+    pub label: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_statement")]
     #[slot(field = field::STATEMENT, word = 5, width = 4, forms = 3, built = 3)]
     pub statement: ::sittir_core::SlotValue<Box<StatementNode>>,
@@ -11921,7 +11970,7 @@ pub struct EmptyLabeledStatementNode {
     height: u16,
     #[wire(key = "_label")]
     #[slot(field = field::LABEL, word = 2, width = 3, forms = 1, built = 2)]
-    pub label: ::sittir_core::SlotValue<LabelNameNode>,
+    pub label: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
 impl ::sittir_core::view::KindOf for EmptyLabeledStatementNode {
@@ -11987,7 +12036,7 @@ fn prepare_empty_labeled_statement<N: EmptyLabeledStatementPrepare + ?Sized>(nod
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum FallthroughStatementNode {
     #[kind(kind::FALLTHROUGH_STATEMENT)]
     #[node(edged)]
@@ -12047,7 +12096,7 @@ pub struct BreakStatementNode {
     height: u16,
     #[wire(key = "_label")]
     #[slot(field = field::LABEL, word = 2, width = 3, forms = 1, built = 2)]
-    pub label: Option<::sittir_core::SlotValue<LabelNameNode>>,
+    pub label: Option<::sittir_core::SlotValue<IdentifierNode>>,
 }
 
 impl ::sittir_core::view::KindOf for BreakStatementNode {
@@ -12122,7 +12171,7 @@ pub struct ContinueStatementNode {
     height: u16,
     #[wire(key = "_label")]
     #[slot(field = field::LABEL, word = 2, width = 3, forms = 1, built = 2)]
-    pub label: Option<::sittir_core::SlotValue<LabelNameNode>>,
+    pub label: Option<::sittir_core::SlotValue<IdentifierNode>>,
 }
 
 impl ::sittir_core::view::KindOf for ContinueStatementNode {
@@ -12188,16 +12237,16 @@ fn prepare_continue_statement<N: ContinueStatementPrepare + ?Sized>(node: &mut N
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::GOTO_STATEMENT, layout = [kind::GOTO_KEYWORD], words = 5, built_words = 3, order = [label_name], edges = ([token(kind::GOTO_KEYWORD)], [slot(label_name)]), fields = GotoStatementFields, prepare = GotoStatementPrepare, view = GotoStatementNodeRecord, prepare_fn = prepare_goto_statement)]
+#[node(kind = kind::GOTO_STATEMENT, layout = [kind::GOTO_KEYWORD], words = 5, built_words = 3, order = [identifier], edges = ([token(kind::GOTO_KEYWORD)], [slot(identifier)]), fields = GotoStatementFields, prepare = GotoStatementPrepare, view = GotoStatementNodeRecord, prepare_fn = prepare_goto_statement)]
 pub struct GotoStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_label_name")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
-    pub label_name: ::sittir_core::SlotValue<LabelNameNode>,
+    #[wire(key = "_identifier")]
+    #[slot(field = field::IDENTIFIER, word = 2, width = 3, forms = 1, built = 2)]
+    pub identifier: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
 impl ::sittir_core::view::KindOf for GotoStatementNode {
@@ -12258,7 +12307,7 @@ fn prepare_goto_statement<N: GotoStatementPrepare + ?Sized>(node: &mut N, overla
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(190), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.label_name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.identifier, overlay, ctx)?;
     Ok(())
 }
 
@@ -13787,7 +13836,7 @@ pub struct SelectorExpressionNode {
     pub operand: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_field")]
     #[slot(field = field::FIELD, word = 6, width = 3, forms = 1, built = 3)]
-    pub field: ::sittir_core::SlotValue<FieldIdentifierNode>,
+    pub field: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
 impl ::sittir_core::view::KindOf for SelectorExpressionNode {
@@ -14823,10 +14872,10 @@ pub struct QualifiedTypeNode {
     height: u16,
     #[wire(key = "_package")]
     #[slot(field = field::PACKAGE, word = 2, width = 3, forms = 1, built = 2)]
-    pub package: ::sittir_core::SlotValue<PackageIdentifierNode>,
+    pub package: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 5, width = 3, forms = 1, built = 3)]
-    pub name: ::sittir_core::SlotValue<TypeIdentifierNode>,
+    pub name: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
 impl ::sittir_core::view::KindOf for QualifiedTypeNode {
@@ -15115,7 +15164,7 @@ fn prepare_interpreted_string_literal<N: InterpretedStringLiteralPrepare + ?Size
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum NilNode {
     #[kind(kind::NIL)]
     #[node(edged)]
@@ -15166,7 +15215,7 @@ impl ::sittir_core::render::Render for NilNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum TrueNode {
     #[kind(kind::TRUE)]
     #[node(edged)]
@@ -15217,7 +15266,7 @@ impl ::sittir_core::render::Render for TrueNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum FalseNode {
     #[kind(kind::FALSE)]
     #[node(edged)]
@@ -15268,7 +15317,7 @@ impl ::sittir_core::render::Render for FalseNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum IotaNode {
     #[kind(kind::IOTA)]
     #[node(edged)]
@@ -15902,7 +15951,7 @@ fn prepare_int_literal_arm1<N: IntLiteralArm1Prepare + ?Sized>(node: &mut N, ove
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum IntLiteralArm2Node {
     #[kind(kind::INT_LITERAL_ARM2)]
     #[node(edged)]
@@ -20376,10 +20425,10 @@ pub struct SpecialArgumentListGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
     #[wire(key = "_expression")]
-    #[slot(separator = kind::COMMA, word = 5, width = 1, run = 4, forms = 3, built = 3, seated)]
+    #[slot(field = field::EXPRESSION, separator = kind::COMMA, word = 5, width = 1, run = 4, forms = 3, built = 3, seated)]
     pub expression: Vec<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_trailing_comma")]
     #[slot(field = field::TRAILING_COMMA, word = 6, width = 1, forms = 18, built = 4, defaulted)]
@@ -20761,7 +20810,7 @@ fn prepare_pointer_type_field_declaration_arm<N: PointerTypeFieldDeclarationArmP
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum TightNode {
     #[kind(kind::_TIGHT)]
     Tight,
@@ -20792,7 +20841,7 @@ impl ::sittir_core::render::Render for TightNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum SpaceNode {
     #[kind(kind::_SPACE)]
     Space,
@@ -20823,7 +20872,7 @@ impl ::sittir_core::render::Render for SpaceNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum TabNode {
     #[kind(kind::_TAB)]
     Tab,
@@ -20854,7 +20903,7 @@ impl ::sittir_core::render::Render for TabNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum NewlineNode {
     #[kind(kind::_NEWLINE)]
     Newline,
@@ -20885,7 +20934,7 @@ impl ::sittir_core::render::Render for NewlineNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum BlanklineNode {
     #[kind(kind::_BLANKLINE)]
     Blankline,
@@ -20916,7 +20965,7 @@ impl ::sittir_core::render::Render for BlanklineNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum DoubleBlanklineNode {
     #[kind(kind::_DOUBLE_BLANKLINE)]
     DoubleBlankline,
@@ -20947,7 +20996,7 @@ impl ::sittir_core::render::Render for DoubleBlanklineNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum IndentNode {
     #[kind(kind::_INDENT)]
     Indent,
@@ -20978,7 +21027,7 @@ impl ::sittir_core::render::Render for IndentNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum DedentNode {
     #[kind(kind::_DEDENT)]
     Dedent,
@@ -21008,304 +21057,8 @@ impl ::sittir_core::render::Render for DedentNode {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_PACKAGE_IDENTIFIER, display, content = content, words = 5, built_words = 3, fields = PackageIdentifierFields, prepare = PackageIdentifierPrepare, view = PackageIdentifierNodeRecord, prepare_fn = prepare_package_identifier)]
-pub struct PackageIdentifierNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
-    pub content: ::sittir_core::SlotValue<IdentifierNode>,
-}
-
-impl ::sittir_core::view::KindOf for PackageIdentifierNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(296)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for PackageIdentifierNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(296) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for PackageIdentifierNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(296)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_package_identifier(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for PackageIdentifierNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(296)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for PackageIdentifierNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(PackageIdentifierFields::layout(self), Some(::sittir_core::types::KindId(296)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_package_identifier(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for PackageIdentifierNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_package_identifier(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_package_identifier<N: PackageIdentifierPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_FIELD_IDENTIFIER, display, content = content, words = 5, built_words = 3, fields = FieldIdentifierFields, prepare = FieldIdentifierPrepare, view = FieldIdentifierNodeRecord, prepare_fn = prepare_field_identifier)]
-pub struct FieldIdentifierNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
-    pub content: ::sittir_core::SlotValue<IdentifierNode>,
-}
-
-impl ::sittir_core::view::KindOf for FieldIdentifierNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(294)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for FieldIdentifierNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(294) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for FieldIdentifierNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(294)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_field_identifier(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for FieldIdentifierNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(294)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for FieldIdentifierNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(FieldIdentifierFields::layout(self), Some(::sittir_core::types::KindId(294)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_field_identifier(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for FieldIdentifierNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_field_identifier(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_field_identifier<N: FieldIdentifierPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_TYPE_IDENTIFIER, display, content = content, words = 5, built_words = 3, fields = TypeIdentifierFields, prepare = TypeIdentifierPrepare, view = TypeIdentifierNodeRecord, prepare_fn = prepare_type_identifier)]
-pub struct TypeIdentifierNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
-    pub content: ::sittir_core::SlotValue<IdentifierNode>,
-}
-
-impl ::sittir_core::view::KindOf for TypeIdentifierNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(298)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for TypeIdentifierNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(298) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for TypeIdentifierNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(298)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_type_identifier(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for TypeIdentifierNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(298)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for TypeIdentifierNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(TypeIdentifierFields::layout(self), Some(::sittir_core::types::KindId(298)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_type_identifier(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for TypeIdentifierNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_type_identifier(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_type_identifier<N: TypeIdentifierPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_LABEL_NAME, display, content = content, words = 5, built_words = 3, fields = LabelNameFields, prepare = LabelNamePrepare, view = LabelNameNodeRecord, prepare_fn = prepare_label_name)]
-pub struct LabelNameNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
-    pub content: ::sittir_core::SlotValue<IdentifierNode>,
-}
-
-impl ::sittir_core::view::KindOf for LabelNameNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(295)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for LabelNameNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(295) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for LabelNameNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(295)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_label_name(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for LabelNameNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(295)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for LabelNameNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(LabelNameFields::layout(self), Some(::sittir_core::types::KindId(295)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_label_name(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for LabelNameNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_label_name(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_label_name<N: LabelNamePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
-    Ok(())
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum PackageKeywordNode {
     #[kind(kind::PACKAGE_KEYWORD)]
     PackageKeyword,
@@ -21336,7 +21089,7 @@ impl ::sittir_core::render::Render for PackageKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum ImportKeywordNode {
     #[kind(kind::IMPORT_KEYWORD)]
     ImportKeyword,
@@ -21367,7 +21120,7 @@ impl ::sittir_core::render::Render for ImportKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum DotPunctuationNode {
     #[kind(kind::DOT_PUNCTUATION)]
     DotPunctuation,
@@ -21398,7 +21151,7 @@ impl ::sittir_core::render::Render for DotPunctuationNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum LparenNode {
     #[kind(kind::LPAREN)]
     Lparen,
@@ -21429,7 +21182,7 @@ impl ::sittir_core::render::Render for LparenNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum RparenNode {
     #[kind(kind::RPAREN)]
     Rparen,
@@ -21460,7 +21213,7 @@ impl ::sittir_core::render::Render for RparenNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum ConstKeywordNode {
     #[kind(kind::CONST_KEYWORD)]
     ConstKeyword,
@@ -21491,7 +21244,7 @@ impl ::sittir_core::render::Render for ConstKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum VarKeywordNode {
     #[kind(kind::VAR_KEYWORD)]
     VarKeyword,
@@ -21522,7 +21275,7 @@ impl ::sittir_core::render::Render for VarKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum EqNode {
     #[kind(kind::EQ)]
     Eq,
@@ -21553,7 +21306,7 @@ impl ::sittir_core::render::Render for EqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum FuncKeywordNode {
     #[kind(kind::FUNC_KEYWORD)]
     FuncKeyword,
@@ -21584,7 +21337,7 @@ impl ::sittir_core::render::Render for FuncKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum LbrackNode {
     #[kind(kind::LBRACK)]
     Lbrack,
@@ -21615,7 +21368,7 @@ impl ::sittir_core::render::Render for LbrackNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum RbrackNode {
     #[kind(kind::RBRACK)]
     Rbrack,
@@ -21646,7 +21399,7 @@ impl ::sittir_core::render::Render for RbrackNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum DotDotDotNode {
     #[kind(kind::DOT_DOT_DOT)]
     DotDotDot,
@@ -21677,7 +21430,7 @@ impl ::sittir_core::render::Render for DotDotDotNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum TypeKeywordNode {
     #[kind(kind::TYPE_KEYWORD)]
     TypeKeyword,
@@ -21708,7 +21461,7 @@ impl ::sittir_core::render::Render for TypeKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum StarNode {
     #[kind(kind::STAR)]
     Star,
@@ -21739,7 +21492,7 @@ impl ::sittir_core::render::Render for StarNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum StructKeywordNode {
     #[kind(kind::STRUCT_KEYWORD)]
     StructKeyword,
@@ -21770,7 +21523,7 @@ impl ::sittir_core::render::Render for StructKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum TildeNode {
     #[kind(kind::TILDE)]
     Tilde,
@@ -21801,7 +21554,7 @@ impl ::sittir_core::render::Render for TildeNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum LbraceNode {
     #[kind(kind::LBRACE)]
     Lbrace,
@@ -21832,7 +21585,7 @@ impl ::sittir_core::render::Render for LbraceNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum RbraceNode {
     #[kind(kind::RBRACE)]
     Rbrace,
@@ -21863,7 +21616,7 @@ impl ::sittir_core::render::Render for RbraceNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum InterfaceKeywordNode {
     #[kind(kind::INTERFACE_KEYWORD)]
     InterfaceKeyword,
@@ -21894,7 +21647,7 @@ impl ::sittir_core::render::Render for InterfaceKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum MapKeywordNode {
     #[kind(kind::MAP_KEYWORD)]
     MapKeyword,
@@ -21925,7 +21678,7 @@ impl ::sittir_core::render::Render for MapKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum SemiNode {
     #[kind(kind::SEMI)]
     Semi,
@@ -21956,7 +21709,7 @@ impl ::sittir_core::render::Render for SemiNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum LtDashNode {
     #[kind(kind::LT_DASH)]
     LtDash,
@@ -21987,7 +21740,7 @@ impl ::sittir_core::render::Render for LtDashNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum PlusPlusNode {
     #[kind(kind::PLUS_PLUS)]
     PlusPlus,
@@ -22018,7 +21771,7 @@ impl ::sittir_core::render::Render for PlusPlusNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum DashDashNode {
     #[kind(kind::DASH_DASH)]
     DashDash,
@@ -22049,7 +21802,7 @@ impl ::sittir_core::render::Render for DashDashNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum StarEqNode {
     #[kind(kind::STAR_EQ)]
     StarEq,
@@ -22080,7 +21833,7 @@ impl ::sittir_core::render::Render for StarEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum SlashEqNode {
     #[kind(kind::SLASH_EQ)]
     SlashEq,
@@ -22111,7 +21864,7 @@ impl ::sittir_core::render::Render for SlashEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum PercentEqNode {
     #[kind(kind::PERCENT_EQ)]
     PercentEq,
@@ -22142,7 +21895,7 @@ impl ::sittir_core::render::Render for PercentEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum LtLtEqNode {
     #[kind(kind::LT_LT_EQ)]
     LtLtEq,
@@ -22173,7 +21926,7 @@ impl ::sittir_core::render::Render for LtLtEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum GtGtEqNode {
     #[kind(kind::GT_GT_EQ)]
     GtGtEq,
@@ -22204,7 +21957,7 @@ impl ::sittir_core::render::Render for GtGtEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum AmpEqNode {
     #[kind(kind::AMP_EQ)]
     AmpEq,
@@ -22235,7 +21988,7 @@ impl ::sittir_core::render::Render for AmpEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum AmpCaretEqNode {
     #[kind(kind::AMP_CARET_EQ)]
     AmpCaretEq,
@@ -22266,7 +22019,7 @@ impl ::sittir_core::render::Render for AmpCaretEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum PlusEqNode {
     #[kind(kind::PLUS_EQ)]
     PlusEq,
@@ -22297,7 +22050,7 @@ impl ::sittir_core::render::Render for PlusEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum DashEqNode {
     #[kind(kind::DASH_EQ)]
     DashEq,
@@ -22328,7 +22081,7 @@ impl ::sittir_core::render::Render for DashEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum PipeEqNode {
     #[kind(kind::PIPE_EQ)]
     PipeEq,
@@ -22359,7 +22112,7 @@ impl ::sittir_core::render::Render for PipeEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum CaretEqNode {
     #[kind(kind::CARET_EQ)]
     CaretEq,
@@ -22390,7 +22143,7 @@ impl ::sittir_core::render::Render for CaretEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum ColonEqNode {
     #[kind(kind::COLON_EQ)]
     ColonEq,
@@ -22421,7 +22174,7 @@ impl ::sittir_core::render::Render for ColonEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum ColonNode {
     #[kind(kind::COLON)]
     Colon,
@@ -22452,7 +22205,7 @@ impl ::sittir_core::render::Render for ColonNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum FallthroughKeywordNode {
     #[kind(kind::FALLTHROUGH_KEYWORD)]
     FallthroughKeyword,
@@ -22483,7 +22236,7 @@ impl ::sittir_core::render::Render for FallthroughKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum BreakKeywordNode {
     #[kind(kind::BREAK_KEYWORD)]
     BreakKeyword,
@@ -22514,7 +22267,7 @@ impl ::sittir_core::render::Render for BreakKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum ContinueKeywordNode {
     #[kind(kind::CONTINUE_KEYWORD)]
     ContinueKeyword,
@@ -22545,7 +22298,7 @@ impl ::sittir_core::render::Render for ContinueKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum GotoKeywordNode {
     #[kind(kind::GOTO_KEYWORD)]
     GotoKeyword,
@@ -22576,7 +22329,7 @@ impl ::sittir_core::render::Render for GotoKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum ReturnKeywordNode {
     #[kind(kind::RETURN_KEYWORD)]
     ReturnKeyword,
@@ -22607,7 +22360,7 @@ impl ::sittir_core::render::Render for ReturnKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum GoKeywordNode {
     #[kind(kind::GO_KEYWORD)]
     GoKeyword,
@@ -22638,7 +22391,7 @@ impl ::sittir_core::render::Render for GoKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum DeferKeywordNode {
     #[kind(kind::DEFER_KEYWORD)]
     DeferKeyword,
@@ -22669,7 +22422,7 @@ impl ::sittir_core::render::Render for DeferKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum IfKeywordNode {
     #[kind(kind::IF_KEYWORD)]
     IfKeyword,
@@ -22700,7 +22453,7 @@ impl ::sittir_core::render::Render for IfKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum ElseKeywordNode {
     #[kind(kind::ELSE_KEYWORD)]
     ElseKeyword,
@@ -22731,7 +22484,7 @@ impl ::sittir_core::render::Render for ElseKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum ForKeywordNode {
     #[kind(kind::FOR_KEYWORD)]
     ForKeyword,
@@ -22762,7 +22515,7 @@ impl ::sittir_core::render::Render for ForKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum RangeKeywordNode {
     #[kind(kind::RANGE_KEYWORD)]
     RangeKeyword,
@@ -22793,7 +22546,7 @@ impl ::sittir_core::render::Render for RangeKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum SwitchKeywordNode {
     #[kind(kind::SWITCH_KEYWORD)]
     SwitchKeyword,
@@ -22824,7 +22577,7 @@ impl ::sittir_core::render::Render for SwitchKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum CaseKeywordNode {
     #[kind(kind::CASE_KEYWORD)]
     CaseKeyword,
@@ -22855,7 +22608,7 @@ impl ::sittir_core::render::Render for CaseKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum DefaultKeywordNode {
     #[kind(kind::DEFAULT_KEYWORD)]
     DefaultKeyword,
@@ -22886,7 +22639,7 @@ impl ::sittir_core::render::Render for DefaultKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum SelectKeywordNode {
     #[kind(kind::SELECT_KEYWORD)]
     SelectKeyword,
@@ -22917,7 +22670,7 @@ impl ::sittir_core::render::Render for SelectKeywordNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum CommaNode {
     #[kind(kind::COMMA)]
     Comma,
@@ -22948,7 +22701,7 @@ impl ::sittir_core::render::Render for CommaNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum PlusNode {
     #[kind(kind::PLUS)]
     Plus,
@@ -22979,7 +22732,7 @@ impl ::sittir_core::render::Render for PlusNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum DashNode {
     #[kind(kind::DASH)]
     Dash,
@@ -23010,7 +22763,7 @@ impl ::sittir_core::render::Render for DashNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum BangNode {
     #[kind(kind::BANG)]
     Bang,
@@ -23041,7 +22794,7 @@ impl ::sittir_core::render::Render for BangNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum CaretNode {
     #[kind(kind::CARET)]
     Caret,
@@ -23072,7 +22825,7 @@ impl ::sittir_core::render::Render for CaretNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum AmpNode {
     #[kind(kind::AMP)]
     Amp,
@@ -23103,7 +22856,7 @@ impl ::sittir_core::render::Render for AmpNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum SlashNode {
     #[kind(kind::SLASH)]
     Slash,
@@ -23134,7 +22887,7 @@ impl ::sittir_core::render::Render for SlashNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum PercentNode {
     #[kind(kind::PERCENT)]
     Percent,
@@ -23165,7 +22918,7 @@ impl ::sittir_core::render::Render for PercentNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum LtLtNode {
     #[kind(kind::LT_LT)]
     LtLt,
@@ -23196,7 +22949,7 @@ impl ::sittir_core::render::Render for LtLtNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum GtGtNode {
     #[kind(kind::GT_GT)]
     GtGt,
@@ -23227,7 +22980,7 @@ impl ::sittir_core::render::Render for GtGtNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum AmpCaretNode {
     #[kind(kind::AMP_CARET)]
     AmpCaret,
@@ -23258,7 +23011,7 @@ impl ::sittir_core::render::Render for AmpCaretNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum PipeNode {
     #[kind(kind::PIPE)]
     Pipe,
@@ -23289,7 +23042,7 @@ impl ::sittir_core::render::Render for PipeNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum EqEqNode {
     #[kind(kind::EQ_EQ)]
     EqEq,
@@ -23320,7 +23073,7 @@ impl ::sittir_core::render::Render for EqEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum BangEqNode {
     #[kind(kind::BANG_EQ)]
     BangEq,
@@ -23351,7 +23104,7 @@ impl ::sittir_core::render::Render for BangEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum LtNode {
     #[kind(kind::LT)]
     Lt,
@@ -23382,7 +23135,7 @@ impl ::sittir_core::render::Render for LtNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum LtEqNode {
     #[kind(kind::LT_EQ)]
     LtEq,
@@ -23413,7 +23166,7 @@ impl ::sittir_core::render::Render for LtEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum GtNode {
     #[kind(kind::GT)]
     Gt,
@@ -23444,7 +23197,7 @@ impl ::sittir_core::render::Render for GtNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum GtEqNode {
     #[kind(kind::GT_EQ)]
     GtEq,
@@ -23475,7 +23228,7 @@ impl ::sittir_core::render::Render for GtEqNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum AmpAmpNode {
     #[kind(kind::AMP_AMP)]
     AmpAmp,
@@ -23506,7 +23259,7 @@ impl ::sittir_core::render::Render for AmpAmpNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum PipePipeNode {
     #[kind(kind::PIPE_PIPE)]
     PipePipe,
@@ -23537,7 +23290,7 @@ impl ::sittir_core::render::Render for PipePipeNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum BquoteNode {
     #[kind(kind::BQUOTE)]
     Bquote,
@@ -23568,7 +23321,7 @@ impl ::sittir_core::render::Render for BquoteNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum DquoteNode {
     #[kind(kind::DQUOTE, folded(kind::DQUOTE2))]
     Dquote,
@@ -23599,7 +23352,7 @@ impl ::sittir_core::render::Render for DquoteNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum NullNode {
     #[kind(kind::NULL)]
     Null,
@@ -23630,7 +23383,7 @@ impl ::sittir_core::render::Render for NullNode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = stamp)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum ChanKeywordNode {
     #[kind(kind::CHAN_KEYWORD)]
     ChanKeyword,
@@ -24423,6 +24176,7 @@ impl ::sittir_core::prepare::SeatTarget for TypeNode {
         match self {
             Self::SimpleType(t) => t.seat_target(table, ctx),
             Self::ParenthesizedType(t) => t.seat_target(table, ctx),
+            Self::Verbatim { .. } => None,
         }
     }
 }
@@ -24441,7 +24195,7 @@ impl ::sittir_core::prepare::SeatTarget for SimpleTypeNode {
             Self::ChannelType(t) => t.seat_target(table, ctx),
             Self::FunctionType(t) => t.seat_target(table, ctx),
             Self::NegatedType(t) => t.seat_target(table, ctx),
-            Self::TypeIdentifier { .. } => None,
+            Self::Identifier { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -24601,7 +24355,7 @@ impl ::sittir_core::prepare::SeatTarget for FunctionDeclarationReturnTypeNodeSlo
             Self::ChannelTypeReceiveOnly(t) => t.seat_target(table, ctx),
             Self::FunctionType(t) => t.seat_target(table, ctx),
             Self::NegatedType(t) => t.seat_target(table, ctx),
-            Self::ParameterList { .. } | Self::TypeIdentifier { .. } => None,
+            Self::ParameterList { .. } | Self::Identifier { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -24620,7 +24374,7 @@ impl ::sittir_core::prepare::SeatTarget for GenericTypeTypeNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::QualifiedType(t) => t.seat_target(table, ctx),
-            Self::TypeIdentifier { .. } => None,
+            Self::Identifier { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -24715,7 +24469,7 @@ impl ::sittir_core::prepare::SeatTarget for CompositeLiteralTypeNodeSlot {
             Self::StructType(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
             Self::QualifiedType(t) => t.seat_target(table, ctx),
-            Self::ImplicitLengthArrayType { .. } | Self::TypeIdentifier { .. } => None,
+            Self::ImplicitLengthArrayType { .. } | Self::Identifier { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -24817,7 +24571,7 @@ impl ::sittir_core::prepare::SeatTarget for FieldDeclarationArmTypeNodeSlot {
         match self {
             Self::QualifiedType(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
-            Self::PointerTypeFieldDeclarationArm { .. } | Self::TypeIdentifier { .. } => None,
+            Self::PointerTypeFieldDeclarationArm { .. } | Self::Identifier { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -24827,7 +24581,7 @@ impl ::sittir_core::prepare::SeatTarget for PointerTypeFieldDeclarationArmTypeNo
         match self {
             Self::QualifiedType(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
-            Self::TypeIdentifier { .. } => None,
+            Self::Identifier { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -24915,7 +24669,7 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::ChannelTypeBidirectional(t) => t.seat_target(table, ctx),
             Self::ChannelTypeSendOnly(t) => t.seat_target(table, ctx),
             Self::ChannelTypeReceiveOnly(t) => t.seat_target(table, ctx),
-            Self::SourceFile { .. } | Self::SourceFileText { .. } | Self::PackageClause { .. } | Self::ImportSpecList { .. } | Self::VarSpecList { .. } | Self::FunctionDeclaration { .. } | Self::MethodDeclaration { .. } | Self::TypeParameterList { .. } | Self::ParameterList { .. } | Self::ExpressionList { .. } | Self::TypeArguments { .. } | Self::ImplicitLengthArrayType { .. } | Self::FieldDeclarationList { .. } | Self::StatementList { .. } | Self::ExpressionStatement { .. } | Self::ReceiveStatement { .. } | Self::EmptyLabeledStatement { .. } | Self::ForClause { .. } | Self::RangeClause { .. } | Self::SpecialArgumentList { .. } | Self::ArgumentList { .. } | Self::Identifier { .. } | Self::RawStringLiteralContent { .. } | Self::InterpretedStringLiteralContent { .. } | Self::EscapeSequenceArm1 { .. } | Self::EscapeSequenceArm2 { .. } | Self::EscapeSequenceArm3 { .. } | Self::EscapeSequenceArm4 { .. } | Self::EscapeSequenceArm5 { .. } | Self::IntLiteralArm1 { .. } | Self::IntLiteralArm3 { .. } | Self::IntLiteralArm4 { .. } | Self::IntLiteralArm5 { .. } | Self::FloatLiteralArm1 { .. } | Self::FloatLiteralArm2 { .. } | Self::FloatLiteralArm3 { .. } | Self::FloatLiteralArm4Arm1 { .. } | Self::FloatLiteralArm4Arm2 { .. } | Self::FloatLiteralArm4Arm3 { .. } | Self::ImaginaryLiteralArm1 { .. } | Self::ImaginaryLiteralArm2 { .. } | Self::ImaginaryLiteralArm3 { .. } | Self::ImaginaryLiteralArm4 { .. } | Self::ImaginaryLiteralArm5 { .. } | Self::ImaginaryLiteralArm6 { .. } | Self::ImaginaryLiteralArm7 { .. } | Self::ImaginaryLiteralArm8 { .. } | Self::ImaginaryLiteralArm9Arm1 { .. } | Self::ImaginaryLiteralArm9Arm2 { .. } | Self::ImaginaryLiteralArm9Arm3 { .. } | Self::RuneLiteralArm1 { .. } | Self::RuneLiteralArm2Arm1 { .. } | Self::RuneLiteralArm2Arm2 { .. } | Self::RuneLiteralArm2Arm3 { .. } | Self::RuneLiteralArm2Arm4 { .. } | Self::RuneLiteralArm2Arm5 { .. } | Self::CommentArm1 { .. } | Self::CommentArm2 { .. } | Self::ImportSpecs { .. } | Self::TypeParameterDeclarations { .. } | Self::ParameterListElements { .. } | Self::TypeDeclarationElements { .. } | Self::TypeElems { .. } | Self::FieldDeclarations { .. } | Self::InterfaceElems { .. } | Self::Statements { .. } | Self::ArgumentListElements { .. } | Self::Types { .. } | Self::LiteralValueElements { .. } | Self::ImportSpecListArm { .. } | Self::ImportSpecListGroup { .. } | Self::ConstDeclarationArm { .. } | Self::ConstSpecGroup { .. } | Self::VarSpecArm { .. } | Self::TypeDeclarationGroup { .. } | Self::TypeDeclarationArm { .. } | Self::FieldDeclarationListGroup { .. } | Self::FieldDeclarationArm { .. } | Self::InterfaceTypeGroup { .. } | Self::StatementListGroup { .. } | Self::StatementListArm { .. } | Self::ReceiveStatementGroup { .. } | Self::SpecialArgumentListGroup { .. } | Self::PointerTypeFieldDeclarationArm { .. } | Self::PackageIdentifier { .. } | Self::FieldIdentifier { .. } | Self::TypeConstraint { .. } | Self::TypeIdentifier { .. } | Self::LabelName { .. } | Self::Dot { .. } | Self::BlankIdentifier { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::PackageKeyword { .. } | Self::ImportKeyword { .. } | Self::DotPunctuation { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::ConstKeyword { .. } | Self::VarKeyword { .. } | Self::Eq { .. } | Self::FuncKeyword { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::DotDotDot { .. } | Self::TypeKeyword { .. } | Self::Star { .. } | Self::StructKeyword { .. } | Self::Tilde { .. } | Self::Lbrace { .. } | Self::Rbrace { .. } | Self::InterfaceKeyword { .. } | Self::MapKeyword { .. } | Self::Semi { .. } | Self::LtDash { .. } | Self::PlusPlus { .. } | Self::DashDash { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::PercentEq { .. } | Self::LtLtEq { .. } | Self::GtGtEq { .. } | Self::AmpEq { .. } | Self::AmpCaretEq { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::PipeEq { .. } | Self::CaretEq { .. } | Self::ColonEq { .. } | Self::Colon { .. } | Self::FallthroughKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::GotoKeyword { .. } | Self::ReturnKeyword { .. } | Self::GoKeyword { .. } | Self::DeferKeyword { .. } | Self::IfKeyword { .. } | Self::ElseKeyword { .. } | Self::ForKeyword { .. } | Self::RangeKeyword { .. } | Self::SwitchKeyword { .. } | Self::CaseKeyword { .. } | Self::DefaultKeyword { .. } | Self::SelectKeyword { .. } | Self::Comma { .. } | Self::Plus { .. } | Self::Dash { .. } | Self::Bang { .. } | Self::Caret { .. } | Self::Amp { .. } | Self::Slash { .. } | Self::Percent { .. } | Self::LtLt { .. } | Self::GtGt { .. } | Self::AmpCaret { .. } | Self::Pipe { .. } | Self::EqEq { .. } | Self::BangEq { .. } | Self::Lt { .. } | Self::LtEq { .. } | Self::Gt { .. } | Self::GtEq { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::Bquote { .. } | Self::Dquote { .. } | Self::Null { .. } | Self::ChanKeyword { .. } | Self::Verbatim { .. } => None,
+            Self::SourceFile { .. } | Self::SourceFileText { .. } | Self::PackageClause { .. } | Self::ImportSpecList { .. } | Self::VarSpecList { .. } | Self::FunctionDeclaration { .. } | Self::MethodDeclaration { .. } | Self::TypeParameterList { .. } | Self::ParameterList { .. } | Self::ExpressionList { .. } | Self::TypeArguments { .. } | Self::ImplicitLengthArrayType { .. } | Self::FieldDeclarationList { .. } | Self::StatementList { .. } | Self::ExpressionStatement { .. } | Self::ReceiveStatement { .. } | Self::EmptyLabeledStatement { .. } | Self::ForClause { .. } | Self::RangeClause { .. } | Self::SpecialArgumentList { .. } | Self::ArgumentList { .. } | Self::Identifier { .. } | Self::RawStringLiteralContent { .. } | Self::InterpretedStringLiteralContent { .. } | Self::EscapeSequenceArm1 { .. } | Self::EscapeSequenceArm2 { .. } | Self::EscapeSequenceArm3 { .. } | Self::EscapeSequenceArm4 { .. } | Self::EscapeSequenceArm5 { .. } | Self::IntLiteralArm1 { .. } | Self::IntLiteralArm3 { .. } | Self::IntLiteralArm4 { .. } | Self::IntLiteralArm5 { .. } | Self::FloatLiteralArm1 { .. } | Self::FloatLiteralArm2 { .. } | Self::FloatLiteralArm3 { .. } | Self::FloatLiteralArm4Arm1 { .. } | Self::FloatLiteralArm4Arm2 { .. } | Self::FloatLiteralArm4Arm3 { .. } | Self::ImaginaryLiteralArm1 { .. } | Self::ImaginaryLiteralArm2 { .. } | Self::ImaginaryLiteralArm3 { .. } | Self::ImaginaryLiteralArm4 { .. } | Self::ImaginaryLiteralArm5 { .. } | Self::ImaginaryLiteralArm6 { .. } | Self::ImaginaryLiteralArm7 { .. } | Self::ImaginaryLiteralArm8 { .. } | Self::ImaginaryLiteralArm9Arm1 { .. } | Self::ImaginaryLiteralArm9Arm2 { .. } | Self::ImaginaryLiteralArm9Arm3 { .. } | Self::RuneLiteralArm1 { .. } | Self::RuneLiteralArm2Arm1 { .. } | Self::RuneLiteralArm2Arm2 { .. } | Self::RuneLiteralArm2Arm3 { .. } | Self::RuneLiteralArm2Arm4 { .. } | Self::RuneLiteralArm2Arm5 { .. } | Self::CommentArm1 { .. } | Self::CommentArm2 { .. } | Self::ImportSpecs { .. } | Self::TypeParameterDeclarations { .. } | Self::ParameterListElements { .. } | Self::TypeDeclarationElements { .. } | Self::TypeElems { .. } | Self::FieldDeclarations { .. } | Self::InterfaceElems { .. } | Self::Statements { .. } | Self::ArgumentListElements { .. } | Self::Types { .. } | Self::LiteralValueElements { .. } | Self::ImportSpecListArm { .. } | Self::ImportSpecListGroup { .. } | Self::ConstDeclarationArm { .. } | Self::ConstSpecGroup { .. } | Self::VarSpecArm { .. } | Self::TypeDeclarationGroup { .. } | Self::TypeDeclarationArm { .. } | Self::FieldDeclarationListGroup { .. } | Self::FieldDeclarationArm { .. } | Self::InterfaceTypeGroup { .. } | Self::StatementListGroup { .. } | Self::StatementListArm { .. } | Self::ReceiveStatementGroup { .. } | Self::SpecialArgumentListGroup { .. } | Self::PointerTypeFieldDeclarationArm { .. } | Self::TypeConstraint { .. } | Self::Dot { .. } | Self::BlankIdentifier { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::PackageKeyword { .. } | Self::ImportKeyword { .. } | Self::DotPunctuation { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::ConstKeyword { .. } | Self::VarKeyword { .. } | Self::Eq { .. } | Self::FuncKeyword { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::DotDotDot { .. } | Self::TypeKeyword { .. } | Self::Star { .. } | Self::StructKeyword { .. } | Self::Tilde { .. } | Self::Lbrace { .. } | Self::Rbrace { .. } | Self::InterfaceKeyword { .. } | Self::MapKeyword { .. } | Self::Semi { .. } | Self::LtDash { .. } | Self::PlusPlus { .. } | Self::DashDash { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::PercentEq { .. } | Self::LtLtEq { .. } | Self::GtGtEq { .. } | Self::AmpEq { .. } | Self::AmpCaretEq { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::PipeEq { .. } | Self::CaretEq { .. } | Self::ColonEq { .. } | Self::Colon { .. } | Self::FallthroughKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::GotoKeyword { .. } | Self::ReturnKeyword { .. } | Self::GoKeyword { .. } | Self::DeferKeyword { .. } | Self::IfKeyword { .. } | Self::ElseKeyword { .. } | Self::ForKeyword { .. } | Self::RangeKeyword { .. } | Self::SwitchKeyword { .. } | Self::CaseKeyword { .. } | Self::DefaultKeyword { .. } | Self::SelectKeyword { .. } | Self::Comma { .. } | Self::Plus { .. } | Self::Dash { .. } | Self::Bang { .. } | Self::Caret { .. } | Self::Amp { .. } | Self::Slash { .. } | Self::Percent { .. } | Self::LtLt { .. } | Self::GtGt { .. } | Self::AmpCaret { .. } | Self::Pipe { .. } | Self::EqEq { .. } | Self::BangEq { .. } | Self::Lt { .. } | Self::LtEq { .. } | Self::Gt { .. } | Self::GtEq { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::Bquote { .. } | Self::Dquote { .. } | Self::Null { .. } | Self::ChanKeyword { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -24951,11 +24705,11 @@ fn render_source_file_text<N: SourceFileTextFields + ?Sized>(t: &N, w: &mut dyn 
 }
 
 fn render_package_clause<N: PackageClauseFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let package_identifier = node.package_identifier();
+    let identifier = node.identifier();
     w.edge(::sittir_core::types::KindId(133), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("package")?;
     w.site_at(options::SITE_PACKAGE_CLAUSE_PACKAGE_KEYWORD_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_package_identifier", ::sittir_core::types::ItemIndex(0), w, |w| package_identifier.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_identifier", ::sittir_core::types::ItemIndex(0), w, |w| identifier.render(w))?;
     w.edge(::sittir_core::types::KindId(133), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
@@ -25630,11 +25384,11 @@ fn render_continue_statement<N: ContinueStatementFields + ?Sized>(node: &N, w: &
 }
 
 fn render_goto_statement<N: GotoStatementFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let label_name = node.label_name();
+    let identifier = node.identifier();
     w.edge(::sittir_core::types::KindId(190), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("goto")?;
     w.site_at(options::SITE_GOTO_STATEMENT_GOTO_KEYWORD_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_label_name", ::sittir_core::types::ItemIndex(0), w, |w| label_name.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_identifier", ::sittir_core::types::ItemIndex(0), w, |w| identifier.render(w))?;
     w.edge(::sittir_core::types::KindId(190), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
@@ -27020,30 +26774,6 @@ fn render_pointer_type_field_declaration_arm<N: PointerTypeFieldDeclarationArmFi
     Ok(())
 }
 
-fn render_package_identifier<N: PackageIdentifierFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let content = node.content();
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
-    Ok(())
-}
-
-fn render_field_identifier<N: FieldIdentifierFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let content = node.content();
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
-    Ok(())
-}
-
-fn render_type_identifier<N: TypeIdentifierFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let content = node.content();
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
-    Ok(())
-}
-
-fn render_label_name<N: LabelNameFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let content = node.content();
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
-    Ok(())
-}
-
 fn render_dot(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     NodeLayout::render(None, Some(::sittir_core::types::KindId(136)), ::sittir_core::layout::TriviaRole::Owner, w, |w| w.text("."))
 }
@@ -27420,6 +27150,7 @@ fn render_type(t: &TypeNode, w: &mut dyn ::sittir_core::render::RenderSink) -> :
     match t {
         TypeNode::SimpleType(inner) => inner.render(w),
         TypeNode::ParenthesizedType(inner) => inner.render(w),
+        TypeNode::Verbatim(inner) => inner.render(w),
     }
 }
 
@@ -27428,6 +27159,7 @@ fn render_type_record(t: &TypeNodeRecord<'_>, w: &mut dyn ::sittir_core::render:
     match t {
         TypeNodeRecord::SimpleType(inner) => inner.render(w),
         TypeNodeRecord::ParenthesizedType(inner) => inner.render(w),
+        TypeNodeRecord::Verbatim(inner) => inner.render(w),
     }
 }
 
@@ -27435,7 +27167,7 @@ fn render_type_record(t: &TypeNodeRecord<'_>, w: &mut dyn ::sittir_core::render:
 
 fn render_simple_type(t: &SimpleTypeNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
-        SimpleTypeNode::TypeIdentifier(inner) => inner.render(w),
+        SimpleTypeNode::Identifier(inner) => inner.render(w),
         SimpleTypeNode::GenericType(inner) => inner.render(w),
         SimpleTypeNode::QualifiedType(inner) => inner.render(w),
         SimpleTypeNode::PointerType(inner) => inner.render(w),
@@ -27447,13 +27179,14 @@ fn render_simple_type(t: &SimpleTypeNode, w: &mut dyn ::sittir_core::render::Ren
         SimpleTypeNode::ChannelType(inner) => inner.render(w),
         SimpleTypeNode::FunctionType(inner) => inner.render(w),
         SimpleTypeNode::NegatedType(inner) => inner.render(w),
+        SimpleTypeNode::Verbatim(inner) => inner.render(w),
     }
 }
 
 ::sittir_core::records_codec! {
 fn render_simple_type_record(t: &SimpleTypeNodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
-        SimpleTypeNodeRecord::TypeIdentifier(inner) => inner.render(w),
+        SimpleTypeNodeRecord::Identifier(inner) => inner.render(w),
         SimpleTypeNodeRecord::GenericType(inner) => inner.render(w),
         SimpleTypeNodeRecord::QualifiedType(inner) => inner.render(w),
         SimpleTypeNodeRecord::PointerType(inner) => inner.render(w),
@@ -27465,6 +27198,7 @@ fn render_simple_type_record(t: &SimpleTypeNodeRecord<'_>, w: &mut dyn ::sittir_
         SimpleTypeNodeRecord::ChannelType(inner) => inner.render(w),
         SimpleTypeNodeRecord::FunctionType(inner) => inner.render(w),
         SimpleTypeNodeRecord::NegatedType(inner) => inner.render(w),
+        SimpleTypeNodeRecord::Verbatim(inner) => inner.render(w),
     }
 }
 
@@ -28038,11 +27772,7 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::ChannelTypeSendOnly(inner) => inner.kind_in(kinds),
             Self::ChannelTypeReceiveOnly(inner) => inner.kind_in(kinds),
             Self::PointerTypeFieldDeclarationArm(inner) => inner.kind_in(kinds),
-            Self::PackageIdentifier(inner) => inner.kind_in(kinds),
-            Self::FieldIdentifier(inner) => inner.kind_in(kinds),
             Self::TypeConstraint(inner) => inner.kind_in(kinds),
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
-            Self::LabelName(inner) => inner.kind_in(kinds),
             Self::Dot => [::sittir_core::types::KindId(136)].iter().any(|k| kinds.contains(k)),
             Self::BlankIdentifier => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::EmptyStatement(_) => [::sittir_core::types::KindId(176)].iter().any(|k| kinds.contains(k)),
@@ -28301,11 +28031,7 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::ChannelTypeSendOnly(t) => t.render(w),
             AnyNode::ChannelTypeReceiveOnly(t) => t.render(w),
             AnyNode::PointerTypeFieldDeclarationArm(t) => t.render(w),
-            AnyNode::PackageIdentifier(t) => t.render(w),
-            AnyNode::FieldIdentifier(t) => t.render(w),
             AnyNode::TypeConstraint(t) => t.render(w),
-            AnyNode::TypeIdentifier(t) => t.render(w),
-            AnyNode::LabelName(t) => t.render(w),
             AnyNode::Dot => render_dot(w),
             AnyNode::BlankIdentifier => render_blank_identifier(w),
             AnyNode::EmptyStatement(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(176), edges, w, render_empty_statement),
@@ -28565,11 +28291,7 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::ChannelTypeSendOnly(inner) => inner.kind_in(kinds),
             Self::ChannelTypeReceiveOnly(inner) => inner.kind_in(kinds),
             Self::PointerTypeFieldDeclarationArm(inner) => inner.kind_in(kinds),
-            Self::PackageIdentifier(inner) => inner.kind_in(kinds),
-            Self::FieldIdentifier(inner) => inner.kind_in(kinds),
             Self::TypeConstraint(inner) => inner.kind_in(kinds),
-            Self::TypeIdentifier(inner) => inner.kind_in(kinds),
-            Self::LabelName(inner) => inner.kind_in(kinds),
             Self::Dot => [::sittir_core::types::KindId(136)].iter().any(|k| kinds.contains(k)),
             Self::BlankIdentifier => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
             Self::EmptyStatement(_) => [::sittir_core::types::KindId(176)].iter().any(|k| kinds.contains(k)),
@@ -28828,11 +28550,7 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::ChannelTypeSendOnly(t) => t.render(w),
             AnyNodeRecord::ChannelTypeReceiveOnly(t) => t.render(w),
             AnyNodeRecord::PointerTypeFieldDeclarationArm(t) => t.render(w),
-            AnyNodeRecord::PackageIdentifier(t) => t.render(w),
-            AnyNodeRecord::FieldIdentifier(t) => t.render(w),
             AnyNodeRecord::TypeConstraint(t) => t.render(w),
-            AnyNodeRecord::TypeIdentifier(t) => t.render(w),
-            AnyNodeRecord::LabelName(t) => t.render(w),
             AnyNodeRecord::Dot => render_dot(w),
             AnyNodeRecord::BlankIdentifier => render_blank_identifier(w),
             AnyNodeRecord::EmptyStatement(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(176), edges, w, render_empty_statement),
@@ -28969,11 +28687,11 @@ const _: () = assert!(::core::mem::size_of::<ChannelTypeReceiveOnlyNode>() <= 25
 const _: () = assert!(::core::mem::size_of::<ChannelTypeSendOnlyNode>() <= 256, "ChannelTypeSendOnlyNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<CommentArm1Node>() <= 256, "CommentArm1Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<CommentArm2Node>() <= 256, "CommentArm2Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<CommunicationCaseNode>() > 256, "CommunicationCaseNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<CommunicationCaseNode>() <= 256, "CommunicationCaseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<CompositeLiteralNode>() <= 256, "CompositeLiteralNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ConstDeclarationArmNode>() <= 256, "ConstDeclarationArmNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ConstDeclarationNode>() <= 256, "ConstDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ConstSpecGroupNode>() > 256, "ConstSpecGroupNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<ConstSpecGroupNode>() <= 256, "ConstSpecGroupNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ConstSpecNode>() > 256, "ConstSpecNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ContinueStatementNode>() <= 256, "ContinueStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DecStatementNode>() <= 256, "DecStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -28994,7 +28712,6 @@ const _: () = assert!(::core::mem::size_of::<FieldDeclarationListGroupNode>() <=
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationListNode>() <= 256, "FieldDeclarationListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationNode>() > 256, "FieldDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationsNode>() <= 256, "FieldDeclarationsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<FieldIdentifierNode>() <= 256, "FieldIdentifierNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FloatLiteralArm1Node>() <= 256, "FloatLiteralArm1Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FloatLiteralArm2Node>() <= 256, "FloatLiteralArm2Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FloatLiteralArm3Node>() <= 256, "FloatLiteralArm3Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -29046,7 +28763,6 @@ const _: () = assert!(::core::mem::size_of::<InterfaceTypeNode>() <= 256, "Inter
 const _: () = assert!(::core::mem::size_of::<InterpretedStringLiteralContentNode>() <= 256, "InterpretedStringLiteralContentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<InterpretedStringLiteralNode>() <= 256, "InterpretedStringLiteralNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<KeyedElementNode>() > 256, "KeyedElementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
-const _: () = assert!(::core::mem::size_of::<LabelNameNode>() <= 256, "LabelNameNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<LabeledStatementNode>() <= 256, "LabeledStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<LiteralElementNode>() <= 256, "LiteralElementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<LiteralValueElementsNode>() <= 256, "LiteralValueElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -29056,7 +28772,6 @@ const _: () = assert!(::core::mem::size_of::<MethodDeclarationNode>() > 256, "Me
 const _: () = assert!(::core::mem::size_of::<MethodElemNode>() > 256, "MethodElemNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<NegatedTypeNode>() <= 256, "NegatedTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<PackageClauseNode>() <= 256, "PackageClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<PackageIdentifierNode>() <= 256, "PackageIdentifierNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ParameterDeclarationNode>() <= 256, "ParameterDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ParameterListElementsNode>() <= 256, "ParameterListElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ParameterListNode>() <= 256, "ParameterListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -29101,7 +28816,7 @@ const _: () = assert!(::core::mem::size_of::<StructTypeNode>() <= 256, "StructTy
 const _: () = assert!(::core::mem::size_of::<TypeAliasNode>() > 256, "TypeAliasNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<TypeArgumentsNode>() <= 256, "TypeArgumentsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeAssertionExpressionNode>() <= 256, "TypeAssertionExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<TypeCaseNode>() > 256, "TypeCaseNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<TypeCaseNode>() <= 256, "TypeCaseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeConversionExpressionNode>() <= 256, "TypeConversionExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeDeclarationArmNode>() <= 256, "TypeDeclarationArmNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeDeclarationElementsNode>() <= 256, "TypeDeclarationElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -29109,7 +28824,6 @@ const _: () = assert!(::core::mem::size_of::<TypeDeclarationGroupNode>() <= 256,
 const _: () = assert!(::core::mem::size_of::<TypeDeclarationNode>() <= 256, "TypeDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeElemNode>() <= 256, "TypeElemNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeElemsNode>() <= 256, "TypeElemsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<TypeIdentifierNode>() <= 256, "TypeIdentifierNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeInstantiationExpressionNode>() <= 256, "TypeInstantiationExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeParameterDeclarationNode>() <= 256, "TypeParameterDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeParameterDeclarationsNode>() <= 256, "TypeParameterDeclarationsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -29119,13 +28833,13 @@ const _: () = assert!(::core::mem::size_of::<TypeSwitchStatementNode>() > 256, "
 const _: () = assert!(::core::mem::size_of::<TypesNode>() <= 256, "TypesNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<UnaryExpressionNode>() <= 256, "UnaryExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<VarDeclarationNode>() <= 256, "VarDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<VarSpecArmNode>() > 256, "VarSpecArmNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<VarSpecArmNode>() <= 256, "VarSpecArmNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<VarSpecListNode>() <= 256, "VarSpecListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<VarSpecNode>() <= 256, "VarSpecNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<VarSpecNode>() > 256, "VarSpecNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<VariadicArgumentNode>() <= 256, "VariadicArgumentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<VariadicParameterDeclarationNode>() > 256, "VariadicParameterDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+const _: () = assert!(::core::mem::size_of::<VariadicParameterDeclarationNode>() <= 256, "VariadicParameterDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, TypeNode, SimpleTypeNode, ChannelTypeNode, StatementNode, SimpleStatementNode, ExpressionNode, IntLiteralNode, FloatLiteralNode, ImaginaryLiteralNode, RuneLiteralNode, FloatLiteralArm4Node, ImaginaryLiteralArm9Node, RuneLiteralArm2Node, SourceFileElementsNodeSlot, SourceFileTopLevelDeclarationNodeSlot, ImportDeclarationContentNodeSlot, ImportSpecNameNodeSlot, ImportSpecPathNodeSlot, ConstDeclarationContentNodeSlot, VarDeclarationContentNodeSlot, VarSpecContentNodeSlot, FunctionDeclarationReturnTypeNodeSlot, TypeDeclarationContentNodeSlot, GenericTypeTypeNodeSlot, StatementListContentNodeSlot, AssignmentStatementOperatorNodeSlot, IfStatementAlternativeNodeSlot, ForStatementContentNodeSlot, ExpressionSwitchStatementElementsNodeSlot, TypeSwitchStatementElementsNodeSlot, SelectStatementElementsNodeSlot, CommunicationCaseCommunicationNodeSlot, CallExpressionContentNodeSlot, TypeConversionExpressionTrailingCommaNodeSlot, CompositeLiteralTypeNodeSlot, LiteralElementContentNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InterpretedStringLiteralElementsNodeSlot, SourceFileArm1TerminatorNodeSlot, ParameterListElementsItemNodeSlot, TypeDeclarationElementsItemNodeSlot, InterfaceElemsItemNodeSlot, ArgumentListElementsItemNodeSlot, LiteralValueElementsItemNodeSlot, FieldDeclarationArmTypeNodeSlot, ReceiveStatementGroupOperatorNodeSlot, PointerTypeFieldDeclarationArmTypeNodeSlot, SourceFileNode, SourceFileTextNode, PackageClauseNode, ImportDeclarationNode, ImportSpecNode, DotNode, BlankIdentifierNode, ImportSpecListNode, ConstDeclarationNode, ConstSpecNode, VarDeclarationNode, VarSpecNode, VarSpecListNode, FunctionDeclarationNode, MethodDeclarationNode, TypeParameterListNode, TypeParameterDeclarationNode, ParameterListNode, ParameterDeclarationNode, VariadicParameterDeclarationNode, TypeAliasNode, TypeDeclarationNode, TypeSpecNode, ExpressionListNode, ParenthesizedTypeNode, GenericTypeNode, TypeArgumentsNode, PointerTypeNode, ArrayTypeNode, ImplicitLengthArrayTypeNode, SliceTypeNode, StructTypeNode, NegatedTypeNode, FieldDeclarationListNode, FieldDeclarationNode, InterfaceTypeNode, MethodElemNode, TypeElemNode, MapTypeNode, FunctionTypeNode, BlockNode, StatementListNode, EmptyStatementNode, ExpressionStatementNode, SendStatementNode, ReceiveStatementNode, IncStatementNode, DecStatementNode, AssignmentStatementNode, ShortVarDeclarationNode, LabeledStatementNode, EmptyLabeledStatementNode, FallthroughStatementNode, BreakStatementNode, ContinueStatementNode, GotoStatementNode, ReturnStatementNode, GoStatementNode, DeferStatementNode, IfStatementNode, ForStatementNode, ForClauseNode, RangeClauseNode, ExpressionSwitchStatementNode, ExpressionCaseNode, DefaultCaseNode, TypeSwitchStatementNode, TypeCaseNode, SelectStatementNode, CommunicationCaseNode, ParenthesizedExpressionNode, CallExpressionNode, VariadicArgumentNode, SpecialArgumentListNode, ArgumentListNode, SelectorExpressionNode, IndexExpressionNode, SliceExpressionNode, TypeAssertionExpressionNode, TypeConversionExpressionNode, TypeInstantiationExpressionNode, CompositeLiteralNode, LiteralValueNode, LiteralElementNode, KeyedElementNode, FuncLiteralNode, UnaryExpressionNode, BinaryExpressionNode, QualifiedTypeNode, IdentifierNode, RawStringLiteralNode, InterpretedStringLiteralNode, NilNode, TrueNode, FalseNode, IotaNode, RawStringLiteralContentNode, InterpretedStringLiteralContentNode, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, IntLiteralArm1Node, IntLiteralArm2Node, IntLiteralArm3Node, IntLiteralArm4Node, IntLiteralArm5Node, FloatLiteralArm1Node, FloatLiteralArm2Node, FloatLiteralArm3Node, FloatLiteralArm4Arm1Node, FloatLiteralArm4Arm2Node, FloatLiteralArm4Arm3Node, ImaginaryLiteralArm1Node, ImaginaryLiteralArm2Node, ImaginaryLiteralArm3Node, ImaginaryLiteralArm4Node, ImaginaryLiteralArm5Node, ImaginaryLiteralArm6Node, ImaginaryLiteralArm7Node, ImaginaryLiteralArm8Node, ImaginaryLiteralArm9Arm1Node, ImaginaryLiteralArm9Arm2Node, ImaginaryLiteralArm9Arm3Node, RuneLiteralArm1Node, RuneLiteralArm2Arm1Node, RuneLiteralArm2Arm2Node, RuneLiteralArm2Arm3Node, RuneLiteralArm2Arm4Node, RuneLiteralArm2Arm5Node, CommentArm1Node, CommentArm2Node, SourceFileArm1Node, SourceFileArm2Node, ImportSpecsNode, TypeParameterDeclarationsNode, ParameterListElementsNode, TypeDeclarationElementsNode, TypeElemsNode, FieldDeclarationsNode, InterfaceElemsNode, StatementsNode, CallExpressionArm1Node, CallExpressionArm2Node, ArgumentListElementsNode, TypesNode, LiteralValueElementsNode, ImportSpecListArmNode, ImportSpecListGroupNode, ConstDeclarationArmNode, ConstSpecGroupNode, VarSpecArmNode, TypeDeclarationGroupNode, TypeDeclarationArmNode, FieldDeclarationListGroupNode, FieldDeclarationArmNode, InterfaceTypeGroupNode, StatementListGroupNode, StatementListArmNode, ReceiveStatementGroupNode, SpecialArgumentListGroupNode, ChannelTypeBidirectionalNode, ChannelTypeSendOnlyNode, ChannelTypeReceiveOnlyNode, PointerTypeFieldDeclarationArmNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, PackageIdentifierNode, FieldIdentifierNode, TypeIdentifierNode, LabelNameNode, PackageKeywordNode, ImportKeywordNode, DotPunctuationNode, LparenNode, RparenNode, ConstKeywordNode, VarKeywordNode, EqNode, FuncKeywordNode, LbrackNode, RbrackNode, DotDotDotNode, TypeKeywordNode, StarNode, StructKeywordNode, TildeNode, LbraceNode, RbraceNode, InterfaceKeywordNode, MapKeywordNode, SemiNode, LtDashNode, PlusPlusNode, DashDashNode, StarEqNode, SlashEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, AmpEqNode, AmpCaretEqNode, PlusEqNode, DashEqNode, PipeEqNode, CaretEqNode, ColonEqNode, ColonNode, FallthroughKeywordNode, BreakKeywordNode, ContinueKeywordNode, GotoKeywordNode, ReturnKeywordNode, GoKeywordNode, DeferKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, RangeKeywordNode, SwitchKeywordNode, CaseKeywordNode, DefaultKeywordNode, SelectKeywordNode, CommaNode, PlusNode, DashNode, BangNode, CaretNode, AmpNode, SlashNode, PercentNode, LtLtNode, GtGtNode, AmpCaretNode, PipeNode, EqEqNode, BangEqNode, LtNode, LtEqNode, GtNode, GtEqNode, AmpAmpNode, PipePipeNode, BquoteNode, DquoteNode, NullNode, ChanKeywordNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, TypeNode, SimpleTypeNode, ChannelTypeNode, StatementNode, SimpleStatementNode, ExpressionNode, IntLiteralNode, FloatLiteralNode, ImaginaryLiteralNode, RuneLiteralNode, FloatLiteralArm4Node, ImaginaryLiteralArm9Node, RuneLiteralArm2Node, SourceFileElementsNodeSlot, SourceFileTopLevelDeclarationNodeSlot, ImportDeclarationContentNodeSlot, ImportSpecNameNodeSlot, ImportSpecPathNodeSlot, ConstDeclarationContentNodeSlot, VarDeclarationContentNodeSlot, VarSpecContentNodeSlot, FunctionDeclarationReturnTypeNodeSlot, TypeDeclarationContentNodeSlot, GenericTypeTypeNodeSlot, StatementListContentNodeSlot, AssignmentStatementOperatorNodeSlot, IfStatementAlternativeNodeSlot, ForStatementContentNodeSlot, ExpressionSwitchStatementElementsNodeSlot, TypeSwitchStatementElementsNodeSlot, SelectStatementElementsNodeSlot, CommunicationCaseCommunicationNodeSlot, CallExpressionContentNodeSlot, TypeConversionExpressionTrailingCommaNodeSlot, CompositeLiteralTypeNodeSlot, LiteralElementContentNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InterpretedStringLiteralElementsNodeSlot, SourceFileArm1TerminatorNodeSlot, ParameterListElementsItemNodeSlot, TypeDeclarationElementsItemNodeSlot, InterfaceElemsItemNodeSlot, ArgumentListElementsItemNodeSlot, LiteralValueElementsItemNodeSlot, FieldDeclarationArmTypeNodeSlot, ReceiveStatementGroupOperatorNodeSlot, PointerTypeFieldDeclarationArmTypeNodeSlot, SourceFileNode, SourceFileTextNode, PackageClauseNode, ImportDeclarationNode, ImportSpecNode, DotNode, BlankIdentifierNode, ImportSpecListNode, ConstDeclarationNode, ConstSpecNode, VarDeclarationNode, VarSpecNode, VarSpecListNode, FunctionDeclarationNode, MethodDeclarationNode, TypeParameterListNode, TypeParameterDeclarationNode, ParameterListNode, ParameterDeclarationNode, VariadicParameterDeclarationNode, TypeAliasNode, TypeDeclarationNode, TypeSpecNode, ExpressionListNode, ParenthesizedTypeNode, GenericTypeNode, TypeArgumentsNode, PointerTypeNode, ArrayTypeNode, ImplicitLengthArrayTypeNode, SliceTypeNode, StructTypeNode, NegatedTypeNode, FieldDeclarationListNode, FieldDeclarationNode, InterfaceTypeNode, MethodElemNode, TypeElemNode, MapTypeNode, FunctionTypeNode, BlockNode, StatementListNode, EmptyStatementNode, ExpressionStatementNode, SendStatementNode, ReceiveStatementNode, IncStatementNode, DecStatementNode, AssignmentStatementNode, ShortVarDeclarationNode, LabeledStatementNode, EmptyLabeledStatementNode, FallthroughStatementNode, BreakStatementNode, ContinueStatementNode, GotoStatementNode, ReturnStatementNode, GoStatementNode, DeferStatementNode, IfStatementNode, ForStatementNode, ForClauseNode, RangeClauseNode, ExpressionSwitchStatementNode, ExpressionCaseNode, DefaultCaseNode, TypeSwitchStatementNode, TypeCaseNode, SelectStatementNode, CommunicationCaseNode, ParenthesizedExpressionNode, CallExpressionNode, VariadicArgumentNode, SpecialArgumentListNode, ArgumentListNode, SelectorExpressionNode, IndexExpressionNode, SliceExpressionNode, TypeAssertionExpressionNode, TypeConversionExpressionNode, TypeInstantiationExpressionNode, CompositeLiteralNode, LiteralValueNode, LiteralElementNode, KeyedElementNode, FuncLiteralNode, UnaryExpressionNode, BinaryExpressionNode, QualifiedTypeNode, IdentifierNode, RawStringLiteralNode, InterpretedStringLiteralNode, NilNode, TrueNode, FalseNode, IotaNode, RawStringLiteralContentNode, InterpretedStringLiteralContentNode, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, IntLiteralArm1Node, IntLiteralArm2Node, IntLiteralArm3Node, IntLiteralArm4Node, IntLiteralArm5Node, FloatLiteralArm1Node, FloatLiteralArm2Node, FloatLiteralArm3Node, FloatLiteralArm4Arm1Node, FloatLiteralArm4Arm2Node, FloatLiteralArm4Arm3Node, ImaginaryLiteralArm1Node, ImaginaryLiteralArm2Node, ImaginaryLiteralArm3Node, ImaginaryLiteralArm4Node, ImaginaryLiteralArm5Node, ImaginaryLiteralArm6Node, ImaginaryLiteralArm7Node, ImaginaryLiteralArm8Node, ImaginaryLiteralArm9Arm1Node, ImaginaryLiteralArm9Arm2Node, ImaginaryLiteralArm9Arm3Node, RuneLiteralArm1Node, RuneLiteralArm2Arm1Node, RuneLiteralArm2Arm2Node, RuneLiteralArm2Arm3Node, RuneLiteralArm2Arm4Node, RuneLiteralArm2Arm5Node, CommentArm1Node, CommentArm2Node, SourceFileArm1Node, SourceFileArm2Node, ImportSpecsNode, TypeParameterDeclarationsNode, ParameterListElementsNode, TypeDeclarationElementsNode, TypeElemsNode, FieldDeclarationsNode, InterfaceElemsNode, StatementsNode, CallExpressionArm1Node, CallExpressionArm2Node, ArgumentListElementsNode, TypesNode, LiteralValueElementsNode, ImportSpecListArmNode, ImportSpecListGroupNode, ConstDeclarationArmNode, ConstSpecGroupNode, VarSpecArmNode, TypeDeclarationGroupNode, TypeDeclarationArmNode, FieldDeclarationListGroupNode, FieldDeclarationArmNode, InterfaceTypeGroupNode, StatementListGroupNode, StatementListArmNode, ReceiveStatementGroupNode, SpecialArgumentListGroupNode, ChannelTypeBidirectionalNode, ChannelTypeSendOnlyNode, ChannelTypeReceiveOnlyNode, PointerTypeFieldDeclarationArmNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, PackageKeywordNode, ImportKeywordNode, DotPunctuationNode, LparenNode, RparenNode, ConstKeywordNode, VarKeywordNode, EqNode, FuncKeywordNode, LbrackNode, RbrackNode, DotDotDotNode, TypeKeywordNode, StarNode, StructKeywordNode, TildeNode, LbraceNode, RbraceNode, InterfaceKeywordNode, MapKeywordNode, SemiNode, LtDashNode, PlusPlusNode, DashDashNode, StarEqNode, SlashEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, AmpEqNode, AmpCaretEqNode, PlusEqNode, DashEqNode, PipeEqNode, CaretEqNode, ColonEqNode, ColonNode, FallthroughKeywordNode, BreakKeywordNode, ContinueKeywordNode, GotoKeywordNode, ReturnKeywordNode, GoKeywordNode, DeferKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, RangeKeywordNode, SwitchKeywordNode, CaseKeywordNode, DefaultKeywordNode, SelectKeywordNode, CommaNode, PlusNode, DashNode, BangNode, CaretNode, AmpNode, SlashNode, PercentNode, LtLtNode, GtGtNode, AmpCaretNode, PipeNode, EqEqNode, BangEqNode, LtNode, LtEqNode, GtNode, GtEqNode, AmpAmpNode, PipePipeNode, BquoteNode, DquoteNode, NullNode, ChanKeywordNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AmpAmpNode>() == 0, "AmpAmpNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29163,13 +28877,13 @@ const _: () = assert!(::core::mem::size_of::<BlankIdentifierNode>() == 0, "Blank
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<BlanklineNode>() == 0, "BlanklineNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<BlockNode>() == 232, "BlockNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<BlockNode>() == 216, "BlockNode is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<BquoteNode>() == 0, "BquoteNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<BreakKeywordNode>() == 0, "BreakKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<BreakStatementNode>() == 72, "BreakStatementNode is not the 72 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<BreakStatementNode>() == 56, "BreakStatementNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<CallExpressionArm1Node>() == 96, "CallExpressionArm1Node is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29207,11 +28921,11 @@ const _: () = assert!(::core::mem::size_of::<CommentArm2Node>() == 56, "CommentA
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<CommunicationCaseCommunicationNodeSlot>() == 16, "CommunicationCaseCommunicationNodeSlot is not the 16 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<CommunicationCaseNode>() == 272, "CommunicationCaseNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<CommunicationCaseNode>() == 256, "CommunicationCaseNode is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<CompositeLiteralNode>() == 120, "CompositeLiteralNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<CompositeLiteralTypeNodeSlot>() == 208, "CompositeLiteralTypeNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<CompositeLiteralTypeNodeSlot>() == 176, "CompositeLiteralTypeNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ConstDeclarationArmNode>() == 48, "ConstDeclarationArmNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29221,13 +28935,13 @@ const _: () = assert!(::core::mem::size_of::<ConstDeclarationNode>() == 64, "Con
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ConstKeywordNode>() == 0, "ConstKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ConstSpecGroupNode>() == 272, "ConstSpecGroupNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ConstSpecGroupNode>() == 240, "ConstSpecGroupNode is not the 240 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ConstSpecNode>() == 320, "ConstSpecNode is not the 320 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ConstSpecNode>() == 288, "ConstSpecNode is not the 288 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ContinueKeywordNode>() == 0, "ContinueKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ContinueStatementNode>() == 72, "ContinueStatementNode is not the 72 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ContinueStatementNode>() == 56, "ContinueStatementNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<DashDashNode>() == 0, "DashDashNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29239,7 +28953,7 @@ const _: () = assert!(::core::mem::size_of::<DecStatementNode>() == 192, "DecSta
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<DedentNode>() == 0, "DedentNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<DefaultCaseNode>() == 232, "DefaultCaseNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<DefaultCaseNode>() == 216, "DefaultCaseNode is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<DefaultKeywordNode>() == 0, "DefaultKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29259,7 +28973,7 @@ const _: () = assert!(::core::mem::size_of::<DquoteNode>() == 0, "DquoteNode is 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ElseKeywordNode>() == 0, "ElseKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<EmptyLabeledStatementNode>() == 72, "EmptyLabeledStatementNode is not the 72 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<EmptyLabeledStatementNode>() == 56, "EmptyLabeledStatementNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<EmptyStatementNode>() == 8, "EmptyStatementNode is not the 8 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29277,7 +28991,7 @@ const _: () = assert!(::core::mem::size_of::<EscapeSequenceArm4Node>() == 56, "E
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<EscapeSequenceArm5Node>() == 56, "EscapeSequenceArm5Node is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExpressionCaseNode>() == 280, "ExpressionCaseNode is not the 280 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExpressionCaseNode>() == 264, "ExpressionCaseNode is not the 264 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExpressionListNode>() == 48, "ExpressionListNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29285,7 +28999,7 @@ const _: () = assert!(::core::mem::size_of::<ExpressionNode>() == 176, "Expressi
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExpressionStatementNode>() == 192, "ExpressionStatementNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExpressionSwitchStatementElementsNodeSlot>() == 232, "ExpressionSwitchStatementElementsNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExpressionSwitchStatementElementsNodeSlot>() == 216, "ExpressionSwitchStatementElementsNodeSlot is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExpressionSwitchStatementNode>() == 416, "ExpressionSwitchStatementNode is not the 416 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29295,19 +29009,17 @@ const _: () = assert!(::core::mem::size_of::<FallthroughStatementNode>() == 8, "
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FalseNode>() == 8, "FalseNode is not the 8 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FieldDeclarationArmNode>() == 240, "FieldDeclarationArmNode is not the 240 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FieldDeclarationArmNode>() == 208, "FieldDeclarationArmNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FieldDeclarationArmTypeNodeSlot>() == 224, "FieldDeclarationArmTypeNodeSlot is not the 224 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FieldDeclarationArmTypeNodeSlot>() == 192, "FieldDeclarationArmTypeNodeSlot is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationListGroupNode>() == 104, "FieldDeclarationListGroupNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationListNode>() == 120, "FieldDeclarationListNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FieldDeclarationNode>() == 552, "FieldDeclarationNode is not the 552 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FieldDeclarationNode>() == 488, "FieldDeclarationNode is not the 488 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationsNode>() == 48, "FieldDeclarationsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FieldIdentifierNode>() == 56, "FieldIdentifierNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FloatLiteralArm1Node>() == 80, "FloatLiteralArm1Node is not the 80 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29331,21 +29043,21 @@ const _: () = assert!(::core::mem::size_of::<ForKeywordNode>() == 0, "ForKeyword
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ForStatementContentNodeSlot>() == 176, "ForStatementContentNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ForStatementNode>() == 424, "ForStatementNode is not the 424 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ForStatementNode>() == 408, "ForStatementNode is not the 408 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FuncKeywordNode>() == 0, "FuncKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FuncLiteralNode>() == 352, "FuncLiteralNode is not the 352 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FuncLiteralNode>() == 336, "FuncLiteralNode is not the 336 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FunctionDeclarationNode>() == 624, "FunctionDeclarationNode is not the 624 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FunctionDeclarationNode>() == 576, "FunctionDeclarationNode is not the 576 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FunctionDeclarationReturnTypeNodeSlot>() == 208, "FunctionDeclarationReturnTypeNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FunctionDeclarationReturnTypeNodeSlot>() == 176, "FunctionDeclarationReturnTypeNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FunctionTypeNode>() == 120, "FunctionTypeNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<GenericTypeNode>() == 208, "GenericTypeNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<GenericTypeNode>() == 176, "GenericTypeNode is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<GenericTypeTypeNodeSlot>() == 128, "GenericTypeTypeNodeSlot is not the 128 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<GenericTypeTypeNodeSlot>() == 96, "GenericTypeTypeNodeSlot is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<GoKeywordNode>() == 0, "GoKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29353,7 +29065,7 @@ const _: () = assert!(::core::mem::size_of::<GoStatementNode>() == 192, "GoState
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<GotoKeywordNode>() == 0, "GotoKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<GotoStatementNode>() == 72, "GotoStatementNode is not the 72 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<GotoStatementNode>() == 56, "GotoStatementNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<GtEqNode>() == 0, "GtEqNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29367,9 +29079,9 @@ const _: () = assert!(::core::mem::size_of::<IdentifierNode>() == 32, "Identifie
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<IfKeywordNode>() == 0, "IfKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<IfStatementAlternativeNodeSlot>() == 232, "IfStatementAlternativeNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<IfStatementAlternativeNodeSlot>() == 216, "IfStatementAlternativeNodeSlot is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<IfStatementNode>() == 664, "IfStatementNode is not the 664 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<IfStatementNode>() == 648, "IfStatementNode is not the 648 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImaginaryLiteralArm1Node>() == 56, "ImaginaryLiteralArm1Node is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29399,9 +29111,9 @@ const _: () = assert!(::core::mem::size_of::<ImaginaryLiteralNode>() == 64, "Ima
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImplicitLengthArrayTypeNode>() == 56, "ImplicitLengthArrayTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ImportDeclarationContentNodeSlot>() == 136, "ImportDeclarationContentNodeSlot is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ImportDeclarationContentNodeSlot>() == 128, "ImportDeclarationContentNodeSlot is not the 128 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ImportDeclarationNode>() == 152, "ImportDeclarationNode is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ImportDeclarationNode>() == 144, "ImportDeclarationNode is not the 144 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportKeywordNode>() == 0, "ImportKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29411,9 +29123,9 @@ const _: () = assert!(::core::mem::size_of::<ImportSpecListGroupNode>() == 104, 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportSpecListNode>() == 120, "ImportSpecListNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ImportSpecNameNodeSlot>() == 56, "ImportSpecNameNodeSlot is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ImportSpecNameNodeSlot>() == 40, "ImportSpecNameNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ImportSpecNode>() == 128, "ImportSpecNode is not the 128 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ImportSpecNode>() == 120, "ImportSpecNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportSpecPathNodeSlot>() == 56, "ImportSpecPathNodeSlot is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29457,9 +29169,7 @@ const _: () = assert!(::core::mem::size_of::<IotaNode>() == 8, "IotaNode is not 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<KeyedElementNode>() == 400, "KeyedElementNode is not the 400 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<LabelNameNode>() == 56, "LabelNameNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<LabeledStatementNode>() == 112, "LabeledStatementNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<LabeledStatementNode>() == 96, "LabeledStatementNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<LbraceNode>() == 0, "LbraceNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29491,9 +29201,9 @@ const _: () = assert!(::core::mem::size_of::<MapKeywordNode>() == 0, "MapKeyword
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MapTypeNode>() == 96, "MapTypeNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodDeclarationNode>() == 640, "MethodDeclarationNode is not the 640 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodDeclarationNode>() == 576, "MethodDeclarationNode is not the 576 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodElemNode>() == 344, "MethodElemNode is not the 344 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodElemNode>() == 296, "MethodElemNode is not the 296 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<NegatedTypeNode>() == 56, "NegatedTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29503,15 +29213,13 @@ const _: () = assert!(::core::mem::size_of::<NilNode>() == 8, "NilNode is not th
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<NullNode>() == 0, "NullNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PackageClauseNode>() == 72, "PackageClauseNode is not the 72 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PackageIdentifierNode>() == 56, "PackageIdentifierNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<PackageClauseNode>() == 56, "PackageClauseNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<PackageKeywordNode>() == 0, "PackageKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ParameterDeclarationNode>() == 256, "ParameterDeclarationNode is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ParameterDeclarationNode>() == 224, "ParameterDeclarationNode is not the 224 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ParameterListElementsItemNodeSlot>() == 256, "ParameterListElementsItemNodeSlot is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ParameterListElementsItemNodeSlot>() == 232, "ParameterListElementsItemNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ParameterListElementsNode>() == 48, "ParameterListElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29537,13 +29245,13 @@ const _: () = assert!(::core::mem::size_of::<PlusNode>() == 0, "PlusNode is not 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<PlusPlusNode>() == 0, "PlusPlusNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PointerTypeFieldDeclarationArmNode>() == 224, "PointerTypeFieldDeclarationArmNode is not the 224 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<PointerTypeFieldDeclarationArmNode>() == 192, "PointerTypeFieldDeclarationArmNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PointerTypeFieldDeclarationArmTypeNodeSlot>() == 208, "PointerTypeFieldDeclarationArmTypeNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<PointerTypeFieldDeclarationArmTypeNodeSlot>() == 176, "PointerTypeFieldDeclarationArmTypeNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<PointerTypeNode>() == 56, "PointerTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<QualifiedTypeNode>() == 128, "QualifiedTypeNode is not the 128 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<QualifiedTypeNode>() == 96, "QualifiedTypeNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<RangeClauseNode>() == 296, "RangeClauseNode is not the 296 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29587,11 +29295,11 @@ const _: () = assert!(::core::mem::size_of::<RuneLiteralNode>() == 64, "RuneLite
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SelectKeywordNode>() == 0, "SelectKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SelectStatementElementsNodeSlot>() == 232, "SelectStatementElementsNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SelectStatementElementsNodeSlot>() == 256, "SelectStatementElementsNodeSlot is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SelectStatementNode>() == 40, "SelectStatementNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SelectorExpressionNode>() == 112, "SelectorExpressionNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SelectorExpressionNode>() == 96, "SelectorExpressionNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SemiNode>() == 0, "SemiNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29601,7 +29309,7 @@ const _: () = assert!(::core::mem::size_of::<ShortVarDeclarationNode>() == 112, 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SimpleStatementNode>() == 200, "SimpleStatementNode is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SimpleTypeNode>() == 208, "SimpleTypeNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SimpleTypeNode>() == 176, "SimpleTypeNode is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SlashEqNode>() == 0, "SlashEqNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29611,19 +29319,19 @@ const _: () = assert!(::core::mem::size_of::<SliceExpressionNode>() == 176, "Sli
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SliceTypeNode>() == 56, "SliceTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SourceFileArm1Node>() == 296, "SourceFileArm1Node is not the 296 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SourceFileArm1Node>() == 280, "SourceFileArm1Node is not the 280 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SourceFileArm1TerminatorNodeSlot>() == 40, "SourceFileArm1TerminatorNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SourceFileArm2Node>() == 216, "SourceFileArm2Node is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SourceFileArm2Node>() == 208, "SourceFileArm2Node is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SourceFileElementsNodeSlot>() == 216, "SourceFileElementsNodeSlot is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SourceFileElementsNodeSlot>() == 208, "SourceFileElementsNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SourceFileNode>() == 192, "SourceFileNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SourceFileNode>() == 184, "SourceFileNode is not the 184 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SourceFileTextNode>() == 32, "SourceFileTextNode is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SourceFileTopLevelDeclarationNodeSlot>() == 152, "SourceFileTopLevelDeclarationNodeSlot is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SourceFileTopLevelDeclarationNodeSlot>() == 144, "SourceFileTopLevelDeclarationNodeSlot is not the 144 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SpaceNode>() == 0, "SpaceNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29635,15 +29343,15 @@ const _: () = assert!(::core::mem::size_of::<StarEqNode>() == 0, "StarEqNode is 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<StarNode>() == 0, "StarNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<StatementListArmNode>() == 200, "StatementListArmNode is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<StatementListArmNode>() == 184, "StatementListArmNode is not the 184 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<StatementListContentNodeSlot>() == 200, "StatementListContentNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<StatementListContentNodeSlot>() == 184, "StatementListContentNodeSlot is not the 184 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<StatementListGroupNode>() == 136, "StatementListGroupNode is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<StatementListGroupNode>() == 120, "StatementListGroupNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<StatementListNode>() == 216, "StatementListNode is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<StatementListNode>() == 200, "StatementListNode is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<StatementNode>() == 232, "StatementNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<StatementNode>() == 216, "StatementNode is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<StatementsNode>() == 48, "StatementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29663,13 +29371,13 @@ const _: () = assert!(::core::mem::size_of::<TriviaNode>() == 96, "TriviaNode is
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TrueNode>() == 8, "TrueNode is not the 8 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeAliasNode>() == 344, "TypeAliasNode is not the 344 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeAliasNode>() == 296, "TypeAliasNode is not the 296 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeArgumentsNode>() == 64, "TypeArgumentsNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeAssertionExpressionNode>() == 96, "TypeAssertionExpressionNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeCaseNode>() == 264, "TypeCaseNode is not the 264 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeCaseNode>() == 248, "TypeCaseNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeConversionExpressionNode>() == 136, "TypeConversionExpressionNode is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29691,13 +29399,11 @@ const _: () = assert!(::core::mem::size_of::<TypeElemNode>() == 48, "TypeElemNod
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeElemsNode>() == 48, "TypeElemsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeIdentifierNode>() == 56, "TypeIdentifierNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeInstantiationExpressionNode>() == 104, "TypeInstantiationExpressionNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeKeywordNode>() == 0, "TypeKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeNode>() == 208, "TypeNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeNode>() == 176, "TypeNode is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeParameterDeclarationNode>() == 96, "TypeParameterDeclarationNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29705,9 +29411,9 @@ const _: () = assert!(::core::mem::size_of::<TypeParameterDeclarationsNode>() ==
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeParameterListNode>() == 64, "TypeParameterListNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeSpecNode>() == 344, "TypeSpecNode is not the 344 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeSpecNode>() == 296, "TypeSpecNode is not the 296 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypeSwitchStatementElementsNodeSlot>() == 232, "TypeSwitchStatementElementsNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TypeSwitchStatementElementsNodeSlot>() == 248, "TypeSwitchStatementElementsNodeSlot is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeSwitchStatementNode>() == 464, "TypeSwitchStatementNode is not the 464 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29717,20 +29423,20 @@ const _: () = assert!(::core::mem::size_of::<UnaryExpressionNode>() == 96, "Unar
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<UnaryExpressionOperatorNodeSlot>() == 1, "UnaryExpressionOperatorNodeSlot is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VarDeclarationContentNodeSlot>() == 96, "VarDeclarationContentNodeSlot is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VarDeclarationContentNodeSlot>() == 48, "VarDeclarationContentNodeSlot is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VarDeclarationNode>() == 112, "VarDeclarationNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VarDeclarationNode>() == 64, "VarDeclarationNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<VarKeywordNode>() == 0, "VarKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VarSpecArmNode>() == 272, "VarSpecArmNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VarSpecArmNode>() == 240, "VarSpecArmNode is not the 240 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VarSpecContentNodeSlot>() == 48, "VarSpecContentNodeSlot is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VarSpecContentNodeSlot>() == 240, "VarSpecContentNodeSlot is not the 240 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<VarSpecListNode>() == 48, "VarSpecListNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VarSpecNode>() == 96, "VarSpecNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VarSpecNode>() == 288, "VarSpecNode is not the 288 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<VariadicArgumentNode>() == 192, "VariadicArgumentNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<VariadicParameterDeclarationNode>() == 264, "VariadicParameterDeclarationNode is not the 264 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<VariadicParameterDeclarationNode>() == 232, "VariadicParameterDeclarationNode is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");

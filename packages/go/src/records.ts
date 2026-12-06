@@ -13,7 +13,7 @@ export const records = {
 		top_level_declaration: { word: 3, width: 3, forms: 1, built: 3 }
 	},
 	SourceFileTextNode: { words: 2, builtWords: 2 },
-	PackageClauseNode: { words: 5, builtWords: 3, package_identifier: { word: 2, width: 3, forms: 1, built: 2 } },
+	PackageClauseNode: { words: 5, builtWords: 3, identifier: { word: 2, width: 3, forms: 1, built: 2 } },
 	ImportDeclarationNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
 	ImportSpecNode: {
 		words: 9,
@@ -187,7 +187,7 @@ export const records = {
 	EmptyLabeledStatementNode: { words: 5, builtWords: 3, label: { word: 2, width: 3, forms: 1, built: 2 } },
 	BreakStatementNode: { words: 5, builtWords: 3, label: { word: 2, width: 3, forms: 1, built: 2 } },
 	ContinueStatementNode: { words: 5, builtWords: 3, label: { word: 2, width: 3, forms: 1, built: 2 } },
-	GotoStatementNode: { words: 5, builtWords: 3, label_name: { word: 2, width: 3, forms: 1, built: 2 } },
+	GotoStatementNode: { words: 5, builtWords: 3, identifier: { word: 2, width: 3, forms: 1, built: 2 } },
 	ReturnStatementNode: { words: 5, builtWords: 3, expression_list: { word: 2, width: 3, forms: 1, built: 2 } },
 	GoStatementNode: { words: 6, builtWords: 3, expression: { word: 2, width: 4, forms: 3, built: 2 } },
 	DeferStatementNode: { words: 6, builtWords: 3, expression: { word: 2, width: 4, forms: 3, built: 2 } },
@@ -645,9 +645,5 @@ export const records = {
 	ChannelTypeBidirectionalNode: { words: 5, builtWords: 3, value: { word: 2, width: 3, forms: 1, built: 2 } },
 	ChannelTypeSendOnlyNode: { words: 5, builtWords: 3, value: { word: 2, width: 3, forms: 1, built: 2 } },
 	ChannelTypeReceiveOnlyNode: { words: 5, builtWords: 3, value: { word: 2, width: 3, forms: 1, built: 2 } },
-	PointerTypeFieldDeclarationArmNode: { words: 5, builtWords: 3, type_: { word: 2, width: 3, forms: 1, built: 2 } },
-	PackageIdentifierNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
-	FieldIdentifierNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
-	TypeIdentifierNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
-	LabelNameNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } }
+	PointerTypeFieldDeclarationArmNode: { words: 5, builtWords: 3, type_: { word: 2, width: 3, forms: 1, built: 2 } }
 } as const;

@@ -636,7 +636,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly arm5: Table['buildRuneLiteralArm2Arm5'];
 	};
 	readonly simpleType: {
-		readonly identifier: Table['buildTypeIdentifier'];
+		readonly identifier: typeof F.buildIdentifier;
 		readonly generic: Table['buildGenericType'];
 		readonly qualified: Table['buildQualifiedType'];
 		readonly pointer: Table['buildPointerType'];
@@ -785,6 +785,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly channelTypeSendOnly: Table['buildChannelTypeSendOnly'];
 	readonly channelTypeReceiveOnly: Table['buildChannelTypeReceiveOnly'];
 	readonly pointerTypeFieldDeclarationArm: Table['buildPointerTypeFieldDeclarationArm'];
+	readonly typeConstraint: Table['buildTypeConstraint'];
 	readonly channelType: Routes<Table>['channelType'];
 	readonly simpleStatement: Routes<Table>['simpleStatement'];
 	readonly escapeSequence: Routes<Table>['escapeSequence'];
@@ -1270,7 +1271,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		} as const)
 	);
 	const simpleType: Routes<Table>['simpleType'] = Object.freeze({
-		identifier: $at('buildTypeIdentifier'),
+		identifier: F.buildIdentifier,
 		generic: $at('buildGenericType'),
 		qualified: $at('buildQualifiedType'),
 		pointer: $at('buildPointerType'),
@@ -1420,6 +1421,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		channelTypeSendOnly: $at('buildChannelTypeSendOnly'),
 		channelTypeReceiveOnly: $at('buildChannelTypeReceiveOnly'),
 		pointerTypeFieldDeclarationArm: $at('buildPointerTypeFieldDeclarationArm'),
+		typeConstraint: $at('buildTypeConstraint'),
 		channelType: channelType,
 		simpleStatement: simpleStatement,
 		escapeSequence: escapeSequence,

@@ -83,7 +83,7 @@ export interface SubBuilderRowKind {
 	'simpleType.channel.sendOnly': TSKindId.ChannelTypeSendOnly;
 	'simpleType.function': TSKindId.FunctionType;
 	'simpleType.generic': TSKindId.GenericType;
-	'simpleType.identifier': TSKindId.TypeIdentifier;
+	'simpleType.identifier': TSKindId.Identifier;
 	'simpleType.interface': TSKindId.InterfaceType;
 	'simpleType.map': TSKindId.MapType;
 	'simpleType.negated': TSKindId.NegatedType;
@@ -98,7 +98,7 @@ export interface SubBuilderRowKind {
 	'type.simple.channel.sendOnly': TSKindId.ChannelTypeSendOnly;
 	'type.simple.function': TSKindId.FunctionType;
 	'type.simple.generic': TSKindId.GenericType;
-	'type.simple.identifier': TSKindId.TypeIdentifier;
+	'type.simple.identifier': TSKindId.Identifier;
 	'type.simple.interface': TSKindId.InterfaceType;
 	'type.simple.map': TSKindId.MapType;
 	'type.simple.negated': TSKindId.NegatedType;

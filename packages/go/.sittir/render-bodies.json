@@ -1127,12 +1127,6 @@
 			"field": "field_declarations_after"
 		}
 	],
-	"field_identifier": [
-		{
-			"kind": "slot",
-			"name": "content"
-		}
-	],
 	"float_literal_arm1": [
 		{
 			"kind": "slot",
@@ -1537,7 +1531,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "label_name"
+			"name": "identifier"
 		},
 		{
 			"kind": "seam",
@@ -2172,12 +2166,6 @@
 			"field": "keyed_element_after"
 		}
 	],
-	"label_name": [
-		{
-			"kind": "slot",
-			"name": "content"
-		}
-	],
 	"labeled_statement": [
 		{
 			"kind": "seam",
@@ -2445,17 +2433,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "package_identifier"
+			"name": "identifier"
 		},
 		{
 			"kind": "seam",
 			"field": "package_clause_after"
-		}
-	],
-	"package_identifier": [
-		{
-			"kind": "slot",
-			"name": "content"
 		}
 	],
 	"parameter_declaration": [
@@ -3622,8 +3604,16 @@
 	],
 	"type_constraint": [
 		{
+			"kind": "seam",
+			"field": "type_elem_before"
+		},
+		{
 			"kind": "slot",
 			"name": "type"
+		},
+		{
+			"kind": "seam",
+			"field": "type_elem_after"
 		}
 	],
 	"type_conversion_expression": [
@@ -3808,12 +3798,6 @@
 		{
 			"kind": "seam",
 			"field": "type_elems_after"
-		}
-	],
-	"type_identifier": [
-		{
-			"kind": "slot",
-			"name": "content"
 		}
 	],
 	"type_instantiation_expression": [
