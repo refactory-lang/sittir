@@ -53,12 +53,26 @@ That alone does not keep master green. CI's "Regenerate every grammar" step runs
 
 **Built modifiers take the grammar's order** (the user, 2026-12-05: "A", then "Seq for rust only", then hoist the sequence "on to the object it modifies"). Flags are a set, so the order of a structure's `$flags` never changes a build. In a seq, each modifier is its own slot, written in the seq's order. Rust's function modifiers move onto the function as a seq in rustc's order, under `accepts-invalid-syntax`, and the `function_modifiers` kind and its `functionModifiers` builder go, an API row. That rides this PR as Task 1c, with the builder-exclusions spec's "Order" as the rule. Java's modifiers become a permutation phrase on each declaration, in their own PR (`docs/superpowers/specs/2026-12-05-permutation-phrase-design.md`). The build table's place stamp is not built, since that PR would remove it (brainstorm's call, 2026-12-05, from standard 2). Until then java's four field paths are built by the interpreter only, in `$flags` order.
 
-**Tooling this branch takes in place** (the user's narrow exceptions to the 2026-12-04 rule that a tooling change waits for a PR of its own). Each lands as its own red-first commit:
-- the bindings mint a claimed rule into an alias, and the rule's old build arm gives way to the mint (2026-12-04; the go/java plan's Q6, its Task 3 Step 4);
-- the witness judge admits a `read` equal to `kind` when upstream's parse of the witness holds more nodes of that kind than the branch's (2026-12-04; the vocabulary-names plan's C10 row);
-- the routes split one list by its items' kind, for python's construct pattern (2026-12-05; the vocabulary-names plan's H17 row);
-- the list given picks a struct pattern's form (2026-12-05; Task 1d Part A), replacing H17's leaf-kind build fix;
-- `hidden-terminal-nonliteral` is one of `alias-shape`'s provoking codes (2026-12-05; Task 1d Part C, Steps 1 and 2).
+**Tooling this branch takes in place.** These are the user's narrow exceptions to the 2026-12-04 rule that a tooling change waits for a PR of its own, numbered as the go/java plan's Status counts them. Each lands as its own red-first commit. The row or step named holds the detail, and a sha is given where it had landed by 46fb923e6.
+1. A claim the bindings mint into an alias yields its build arm to the mint (2026-12-04, Q6; the go/java plan's Task 3 Step 4). 5b2d3ae1f.
+2. The witness judge admits a `read` equal to `kind` when upstream's parse of the witness holds more nodes of that kind than the branch's (2026-12-04, C10 (A); the vocabulary-names plan's C10 row).
+3. The routes split one list by its items' kind, for python's construct pattern (2026-12-05, H17 (B); the H17 row).
+4. A list member whose holder node is absent reads as absent (2026-12-05; the C1 row).
+5. A spelled route to a claimed kind reads that kind as it reads everywhere, as a one-item list when the member is a list (2026-12-05; the C18 row, and the go/java plan's G20).
+6. Text seats as the leaf kind each candidate arm declares (2026-12-05; the H17 row). 16 replaces it for the struct pattern pair it was granted for.
+7. The only-item build: a list slot whose routes each hold one node builds a one-item list through the route its item's kind takes, and refuses any other length (2026-12-05; the go/java plan's Status, and the C1 row). aa21c3591.
+8. Every fixed-text kind builds as its kind id, and its read mode stays ("Split the check", 2026-12-05; the C18 row). d6bdb7532.
+9. A quoted word in a claim resolves only among unnamed tokens ("Follow tree-sitter's rule", 2026-12-05; the C18 row). d9b650cf9.
+10. An arm admitted only in slots of its own path's kinds is no root candidate, so python's `statement.if` builds standalone through `if_statement` (2026-12-05, C1's root pick; the go/java plan's Status).
+11. A nested route excludes its sibling routes' kinds, as a slot route does, so typescript's explicit else-if line is the only-item route ("Follow the spec", 2026-12-05; the C1 row).
+12. A copy keeps its authored variant labels and re-derives its automatic ones at its own site (2026-12-05, C4's copy labels; the go/java plan's Status). 6a669d22b.
+13. A registered option doesn't tell a form from its siblings, so the portable build's distinguishing slots leave it out (2026-12-05, the `using` commit's finding; the go/java plan's Status). 92a9a4ab7.
+14. When two shared arms fit a path, the arm whose slots include the others' builds at the root (2026-12-05, C4; the go/java plan's Status). c40e191f0.
+15. A base path's read type leaves out what a refinement's selector takes from the same kind (2026-12-05, C4; the go/java plan's Status). 659047911.
+16. The list given picks a struct pattern's form (2026-12-05; Task 1d Part A).
+17. `hidden-terminal-nonliteral` is one of `alias-shape`'s provoking codes (2026-12-05; Task 1d Part C, Steps 1 and 2).
+
+One tooling commit rides another ruling rather than a grant of its own. 7023fd1a8 splits the preset guard, so a keyword preset several holders deep builds through the holders' builders, and a refusal names the step's fact (`stepFactOf`). It rode the user's option (a) for the `.public.internal` presets (brainstorm's record).
 
 ## Global Constraints
 
