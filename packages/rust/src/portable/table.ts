@@ -51504,7 +51504,7 @@ export const build: PortableBuildTable = {
 			]
 		},
 		'pattern.expression.call.construct': {
-			root: false,
+			root: true,
 			arms: [
 				{
 					kind: 319,
@@ -51570,7 +51570,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: ['arguments'],
-							required: ['type']
+							required: ['fields', 'type']
 						}
 					]
 				},
@@ -51655,7 +51655,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: ['fields'],
-							required: ['type']
+							required: ['arguments', 'type']
 						}
 					]
 				}

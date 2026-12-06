@@ -2,7 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { TypeScriptMap } from './map.js';
-import { decimalSpelling } from '@sittir/common/portable/utils';
+import { decimalSpelling, noFormBuildsError } from '@sittir/common/portable/utils';
 import type { TypescriptNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is TypescriptNode => isAnyNode(value);
@@ -106194,7 +106194,7 @@ const statement_if$212_alternative$only = (value: PathInput<TypeScriptMap, 'stat
 			return b.elseClause(declaration_module_external$314(item));
 		case 'type.class':
 		case 'declaration.type.class':
-			if ((item.$flags ?? []).includes('abstract') && item.members !== undefined && item.name !== undefined)
+			if ((item.$flags ?? []).includes('abstract') && item.name !== undefined)
 				return unbuilt('statement.if.alternative', item);
 			return unbuilt('statement.if.alternative', item);
 		case 'enum':
@@ -130791,7 +130791,7 @@ const expression_interpolation = (input: PathInput<TypeScriptMap, 'expression.in
 const expression_meta = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
 	if (input === 'import.meta') return expression_meta$444(input);
 	if (input === 'new.target') return expression_meta$443(input);
-	throw new Error('portable build: no form of expression.meta builds this structure');
+	throw noFormBuildsError('typescript', 'expression.meta', input, []);
 };
 const expression_parenthesized = (input: PathInput<TypeScriptMap, 'expression.parenthesized'>) => {
 	if (
@@ -130935,7 +130935,7 @@ const modifier_visibility = (input: PathInput<TypeScriptMap, 'modifier.visibilit
 	if (input === 'public') return modifier_visibility$33(input);
 	if (input === 'private') return modifier_visibility$34(input);
 	if (input === 'protected') return modifier_visibility$35(input);
-	throw new Error('portable build: no form of modifier.visibility builds this structure');
+	throw noFormBuildsError('typescript', 'modifier.visibility', input, []);
 };
 const modifier_visibility_private = (input: PathInput<TypeScriptMap, 'modifier.visibility.private'>) => {
 	return modifier_visibility_private$34(input);
@@ -131077,7 +131077,7 @@ const type_primitive = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	if (input === 'unknown') return type_primitive$125(input);
 	if (input === 'never') return type_primitive$126(input);
 	if (input === 'object') return type_primitive$45(input);
-	throw new Error('portable build: no form of type.primitive builds this structure');
+	throw noFormBuildsError('typescript', 'type.primitive', input, []);
 };
 const type_primitive_boolean = (input: PathInput<TypeScriptMap, 'type.primitive.boolean'>) => {
 	return type_primitive_boolean$41(input);
@@ -131097,7 +131097,7 @@ const type_primitive_string = (input: PathInput<TypeScriptMap, 'type.primitive.s
 const type_primitive_symbol = (input: PathInput<TypeScriptMap, 'type.primitive.symbol'>) => {
 	if (input === 'symbol') return type_primitive_symbol$43(input);
 	if (input === 'unique symbol') return type_primitive_symbol$124(input);
-	throw new Error('portable build: no form of type.primitive.symbol builds this structure');
+	throw noFormBuildsError('typescript', 'type.primitive.symbol', input, []);
 };
 const type_primitive_unchecked = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked'>) => {
 	return type_primitive_unchecked$39(input);

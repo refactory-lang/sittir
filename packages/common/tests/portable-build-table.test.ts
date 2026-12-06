@@ -160,10 +160,10 @@ describe('the portable build table', () => {
 		});
 	});
 
-	it("gives rust's struct pattern forms one construction path, each form's arm testing the other's slot absent", () => {
+	it("gives rust's struct pattern forms one construction path, each form's arm requiring its own list and testing the other's absent", () => {
 		expect(armsOf('rust', 'pattern.expression.call.construct').map((arm) => arm.kind)).toEqual([rust.kinds.StructPattern, rust.kinds.TupleStructPattern]);
-		expect(armOf('rust', 'pattern.expression.call.construct', rust.kinds.StructPattern).when).toContainEqual({ absent: ['arguments'], required: ['type'] });
-		expect(armOf('rust', 'pattern.expression.call.construct', rust.kinds.TupleStructPattern).when).toContainEqual({ absent: ['fields'], required: ['type'] });
+		expect(armOf('rust', 'pattern.expression.call.construct', rust.kinds.StructPattern).when).toContainEqual({ absent: ['arguments'], required: ['fields', 'type'] });
+		expect(armOf('rust', 'pattern.expression.call.construct', rust.kinds.TupleStructPattern).when).toContainEqual({ absent: ['fields'], required: ['arguments', 'type'] });
 	});
 
 	it("builds a form through its holder's mount, the step saying how the mount takes its input and which of its slot's forms it enters", () => {

@@ -1503,6 +1503,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			const rest = group.filter((arm) => literal(arm) === undefined);
 			return [...fixed.map(([arm, test]): Part => [test, [arm]]), ...(rest.length === 0 ? [] : [[undefined, rest] as Part])];
 		};
+	const listSlotsOf = (arm: Arm): readonly string[] => arm.arm.slots.filter((slot) => slot.list ?? slot.multiple).map((slot) => slot.name);
 	const splitters: readonly ((group: readonly Arm[]) => readonly Part[] | undefined)[] = [
 		literalSplit((arm) => (arm.value === undefined ? undefined : { literal: arm.value })),
 		literalSplit((arm) => (arm.text === undefined ? undefined : { text: arm.text })),
@@ -1583,6 +1584,13 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			const complete = group.filter((arm) => arm.complete);
 			if (complete.length !== 1 || complete.length === group.length) return undefined;
 			return [complete[0]!, ...group.filter((arm) => !arm.complete)].map((arm): Part => [undefined, [arm]]);
+		},
+		(group) => {
+			const names = (arm: Arm): readonly string[] => builtSlots(arm.arm).map((m) => m.name);
+			const own = group.map((arm) => names(arm).filter((name) => !group.every((other) => names(other).includes(name))));
+			const alone = (name: string, i: number): boolean => own.every((other, j) => i === j || !other.includes(name));
+			if (!own.every((extra, i) => extra.length === 1 && listSlotsOf(group[i]!).includes(extra[0]!) && alone(extra[0]!, i))) return undefined;
+			return group.map((arm, i): Part => [{ absent: [], required: own[i]! }, [arm]]);
 		}
 	];
 	const paths: Record<string, PortableBuildPath> = {};
@@ -1642,7 +1650,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const takesValue = (arm: Arm): boolean => textBuilt(builderShapes, arm.arm) || arm.scalar !== undefined || arm.value !== undefined;
 		const slotNames = (arm: Arm): readonly string[] => [...builtSlots(arm.arm).map((slot) => slot.name), ...arm.spelled.map((test) => test.spelled), ...(takesValue(arm) ? [VALUE] : [])];
 		const stated = new Set(arms.flatMap(slotNames));
-		const listed = new Set(arms.flatMap((arm) => arm.arm.slots.filter((slot) => slot.list ?? slot.multiple).map((slot) => slot.name)));
+		const listed = new Set(arms.flatMap(listSlotsOf));
 		const missingOf = (arm: Arm): string[] => [...stated].filter((name) => !slotNames(arm).includes(name)).sort();
 		const emptyOf = (arm: Arm): string[] => (arm.text === undefined && arm.entry.empty === true ? missingOf(arm).filter((name) => listed.has(name)) : []);
 		const decidedOrder = decide(arms);

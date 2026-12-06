@@ -31,6 +31,7 @@ type Statement =
 	| Built<B['throwStatement']>
 	| Built<B['statementBlock']>
 	| Built<B['typeAliasDeclaration']>;
+type Presence = Extract<PortablePickTest, { readonly absent: readonly string[] }>;
 type TypeNode = string | Built<B['genericType']> | Built<B['literalType']> | Built<B['unionType']> | Built<B['lookupType']> | Built<B['typeQuery']> | Built<B['objectType']> | Built<B['readonlyType']>;
 
 class Unfit extends Error {}
@@ -436,10 +437,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return and(parts.filter((part): part is Operand => part !== true));
 	};
 	const statesName = (path: string, name: string): boolean => (name === '$value' ? textValues.has(path) || rowOf(path)?.builds !== undefined || rowOf(path)?.arms.some((arm) => arm.content !== undefined) === true : input.slots[path]?.[name] !== undefined);
+	const neededOf = (path: string, test: Presence): readonly string[] => test.required.filter((name) => input.readsEmptyWhenAbsent?.[path]?.includes(name) !== true);
 	const testOf = (test: PortablePickTest, path: string, arm: PortableBuildArm, value: Primary, structure: boolean): Operand | undefined => {
 		const stated = (names: readonly string[]) => names.filter((name) => statesName(path, name));
 		if ('absent' in test)
-			return and([...stated(test.required).map((name) => binary(statedValue(path, value, name, structure), '!==', id('undefined'))), ...stated(test.absent).map((name) => binary(statedValue(path, value, name, structure), '===', id('undefined')))]);
+			return and([...stated(neededOf(path, test)).map((name) => binary(statedValue(path, value, name, structure), '!==', id('undefined'))), ...stated(test.absent).map((name) => binary(statedValue(path, value, name, structure), '===', id('undefined')))]);
 		if ('empty' in test) return and(stated(test.empty).map((name) => binary(dot(listOf(dot(value, name)), 'length'), '===', num(0))));
 		if ('flag' in test) return test.set ? flagged(value, test.flag) : t.unaryExpression({ operator: '!', argument: flagged(value, test.flag) });
 		if ('text' in test) return statesText(path, structure) ? binary(statedValue(path, value, '$value', structure), '===', str(test.text)) : fail(`${path} picks its arms by a text its input does not state`);
@@ -458,7 +460,23 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return eitherArity(route) ? paren(ternary(call(id(uses('listed')), given), all(given), single)) : single;
 	};
 	const pickOf = (path: string, arm: PortableBuildArm, value: Primary, structure: boolean): Operand | undefined => and(arm.when.map((test) => testOf(test, path, arm, value, structure)).filter((part): part is Operand => part !== undefined));
-	const lastPickOf = (path: string, arm: PortableBuildArm, value: Primary, structure: boolean): Operand | undefined => (arm.when.some((test) => 'literal' in test || 'text' in test) ? pickOf(path, arm, value, structure) : undefined);
+	const leftOptional = (path: string, arm: PortableBuildArm, test: Presence): boolean =>
+		neededOf(path, test).some((name) => builtSlotsOf(arm).some((route) => route.name === name && route.steps[0]?.optional === true));
+	const lastPickOf = (path: string, arm: PortableBuildArm, value: Primary, structure: boolean): Operand | undefined =>
+		arm.when.some((test) => 'literal' in test || 'text' in test || ('absent' in test && leftOptional(path, arm, test))) ? pickOf(path, arm, value, structure) : undefined;
+	const noFormBuilds = (path: string, arms: readonly PortableBuildArm[], value: Primary): Statement => {
+		const presences = arms.flatMap((arm) => {
+			const presence = arm.when.find((test): test is Presence => 'absent' in test);
+			if (presence === undefined) return [];
+			const entry = obj([
+				['absent', t.array(...presence.absent.map(str))],
+				['required', t.array(...neededOf(path, presence).map(str))]
+			]);
+			const others = and(arm.when.flatMap((test) => (test === presence ? [] : [testOf(test, path, arm, value, false)].filter((part): part is Operand => part !== undefined))));
+			return [others === undefined ? entry : t.spreadElement(paren(ternary(others, t.array(entry), t.array())))];
+		});
+		return t.throwStatement(call(id(uses('noFormBuildsError')), str(input.grammar), str(path), value, t.array(...presences)));
+	};
 
 	const tableSeats = Object.values(table.paths).flatMap((row) => row.arms.flatMap((arm) => builtSlotsOf(arm).flatMap((slot) => slot.seats)));
 	const owning = new Map<number, Map<string, PortableSlotRoute>>();
@@ -1463,7 +1481,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 							break;
 						}
 						statements.push(when(condition, placed.length === 1 ? placed[0]! : block(...placed)));
-						if (i === arms.length - 1) statements.push(raise(str(`portable build: no form of ${path} builds this structure`)));
+						if (i === arms.length - 1) statements.push(noFormBuilds(path, arms, value));
 					}
 				});
 			} catch (error) {
@@ -1534,7 +1552,9 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.as({ name: 'ir', alias: 'b' }))), source: str(input.imports.builders) }).$trivia.leading(header),
 						typeImport(['BuildInput', 'PathInput', 'TailInput', 'Text', 'Unmapped'].filter((name) => live.has(name)), input.imports.vocabulary),
 						typeImport([input.map], input.imports.map),
-						...(['decimalSpelling', 'literalValueIs'].some((name) => live.has(name)) ? [valueImport(['decimalSpelling', 'literalValueIs'].filter((name) => live.has(name)), input.imports.utils)] : []),
+						...(['decimalSpelling', 'literalValueIs', 'noFormBuildsError'].some((name) => live.has(name))
+							? [valueImport(['decimalSpelling', 'literalValueIs', 'noFormBuildsError'].filter((name) => live.has(name)), input.imports.utils)]
+							: []),
 						...(live.has('isNode')
 							? [
 									typeImport([input.node], input.imports.types),

@@ -807,7 +807,7 @@ Whether a route builds a list slot's only item: the slot's declared arity is a l
 
 ### `packages/common/src/portable/facts.ts::readsEmptyWhenAbsent`
 
-Whether an absent slot of a path builds as the empty list: every arm of the path routes the slot, and every route of it is a list (`list`) with no `emptyContainer` stamp. That is what the read gives such a slot, `[]` whether or not its container is there, so a build takes the absent slot as `[]`: the interpreter's arm pick counts it as stated, and its slot values hold `[]` for it. Where some arm of the path has no route for the slot, absence picks that arm, as the read keeps rust's `mod m;` apart from `mod m {}`; on a stamped route an absent slot leaves the container out.
+Whether an absent slot of a path builds as the empty list: every arm of the path routes the slot, and every route of it is a list (`list`) with no `emptyContainer` stamp. That is what the read gives such a slot, `[]` whether or not its container is there, so a build takes the absent slot as `[]`: the interpreter's arm pick counts it as stated, and its slot values hold `[]` for it. The generated build reads the same slots from its emit input (`PortableEmitInput::readsEmptyWhenAbsent`): its presence tests don't require them, and neither build's refusal names them as needed (`noFormBuildsError`). Where some arm of the path has no route for the slot, absence picks that arm, as the read keeps rust's `mod m;` apart from `mod m {}`; on a stamped route an absent slot leaves the container out.
 
 ### `packages/common/src/portable/classify.ts::classifierOf`
 
@@ -1510,6 +1510,10 @@ Returns the portable builder for a structure, built from the build context. Give
 ### `packages/common/src/portable/build.ts::seatTakes`
 
 Whether `seat` takes `item` as it is: a number on a count seat. The interpreter passes a bare number through to a slot only where some seat takes it, and places it on the first such seat.
+
+### `packages/common/src/portable/build.ts::noFormBuildsError`
+
+The refusal of a structure that no form of a path builds, in the one wording both builds raise: `portable build: no <language> form of <path> builds this structure (<what it states>)`, then `; it needs <slots>`. What it states is its `$value`, its slot keys (`no slots` when it states neither) and its `$flags`. A text, which a generated build's text path takes at its root, states it as the value. The needed slots come from the presence tests passed in: for each test whose absent slots the structure leaves out, the required slots it leaves out too, so rust's construction pattern given neither list needs `fields, or arguments`. The interpreter passes the presence tests of the arms whose other tests the structure passes. The generated root raise passes every arm's, each arm with other tests only when they hold. Both leave out the slots that read empty when absent (`readsEmptyWhenAbsent`).
 
 ### `packages/common/src/portable/classify.ts::RowsReader::flagHolds`
 

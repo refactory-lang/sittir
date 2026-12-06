@@ -2,7 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text } from '@sittir/types/vocabulary';
 import type { RustMap } from './map.js';
-import { literalValueIs } from '@sittir/common/portable/utils';
+import { literalValueIs, noFormBuildsError } from '@sittir/common/portable/utils';
 import type { RustNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is RustNode => isAnyNode(value);
@@ -753,9 +753,11 @@ const clause_let$288_pattern = (value: clause_let$288_pattern$Item) => {
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (value.type !== undefined && value.arguments === undefined)
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
-			return pattern_expression_call_construct$318(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$318(value);
+			return unbuilt('clause.let.pattern', value);
 		case 'generic':
 		case 'pattern.generic':
 			return pattern_generic$315(value);
@@ -6502,9 +6504,11 @@ const declaration_parameter_variadic$232_pattern = (value: declaration_parameter
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (value.type !== undefined && value.arguments === undefined)
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
-			return pattern_expression_call_construct$318(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$318(value);
+			return unbuilt('declaration.parameter.variadic.pattern', value);
 		case 'generic':
 		case 'pattern.generic':
 			return pattern_generic$315(value);
@@ -8798,9 +8802,11 @@ const declaration_variable$223_name = (value: declaration_variable$223_name$Item
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (value.type !== undefined && value.arguments === undefined)
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
-			return pattern_expression_call_construct$318(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$318(value);
+			return unbuilt('declaration.variable.name', value);
 		case 'generic':
 		case 'pattern.generic':
 			return pattern_generic$315(value);
@@ -81645,9 +81651,11 @@ const pattern_as$325_pattern = (value: pattern_as$325_pattern$Item) => {
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (value.type !== undefined && value.arguments === undefined)
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
-			return pattern_expression_call_construct$318(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$318(value);
+			return unbuilt('pattern.as.pattern', value);
 		case 'generic':
 		case 'pattern.generic':
 			return pattern_generic$315(value);
@@ -81909,9 +81917,11 @@ const pattern_expression_call_construct$318_arguments$item = (
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (value.type !== undefined && value.arguments === undefined)
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
-			return pattern_expression_call_construct$318(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$318(value);
+			return unbuilt('pattern.expression.call.construct.arguments', value);
 		case 'generic':
 		case 'pattern.generic':
 			return pattern_generic$315(value);
@@ -82324,9 +82334,11 @@ const pattern_list$317_elements$item = (value: pattern_list$317_elements$item$It
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (value.type !== undefined && value.arguments === undefined)
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
-			return pattern_expression_call_construct$318(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$318(value);
+			return unbuilt('pattern.list.elements', value);
 		case 'generic':
 		case 'pattern.generic':
 			return pattern_generic$315(value);
@@ -82620,9 +82632,11 @@ const pattern_or$387_left = (value: pattern_or$387_left$Item) => {
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (value.type !== undefined && value.arguments === undefined)
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
-			return pattern_expression_call_construct$318(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$318(value);
+			return unbuilt('pattern.or.left', value);
 		case 'generic':
 		case 'pattern.generic':
 			return pattern_generic$315(value);
@@ -82886,9 +82900,11 @@ const pattern_or$387_right = (value: pattern_or$387_right$Item) => {
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (value.type !== undefined && value.arguments === undefined)
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
-			return pattern_expression_call_construct$318(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$318(value);
+			return unbuilt('pattern.or.right', value);
 		case 'generic':
 		case 'pattern.generic':
 			return pattern_generic$315(value);
@@ -83152,9 +83168,11 @@ const pattern_or$388_right = (value: pattern_or$388_right$Item) => {
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (value.type !== undefined && value.arguments === undefined)
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
-			return pattern_expression_call_construct$318(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$318(value);
+			return unbuilt('pattern.or.right', value);
 		case 'generic':
 		case 'pattern.generic':
 			return pattern_generic$315(value);
@@ -85310,9 +85328,11 @@ const pattern_reference_value$326_pattern = (value: pattern_reference_value$326_
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (value.type !== undefined && value.arguments === undefined)
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
-			return pattern_expression_call_construct$318(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$318(value);
+			return unbuilt('pattern.reference.value.pattern', value);
 		case 'generic':
 		case 'pattern.generic':
 			return pattern_generic$315(value);
@@ -85606,9 +85626,11 @@ const pattern_struct_field$416_pattern = (value: pattern_struct_field$416_patter
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (value.type !== undefined && value.arguments === undefined)
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
-			return pattern_expression_call_construct$318(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$318(value);
+			return unbuilt('pattern.struct.field.pattern', value);
 		case 'generic':
 		case 'pattern.generic':
 			return pattern_generic$315(value);
@@ -85901,9 +85923,11 @@ const pattern_tuple$316_elements$item = (value: pattern_tuple$316_elements$item$
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (value.type !== undefined && value.arguments === undefined)
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
-			return pattern_expression_call_construct$318(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$318(value);
+			return unbuilt('pattern.tuple.elements', value);
 		case 'generic':
 		case 'pattern.generic':
 			return pattern_generic$315(value);
@@ -104082,9 +104106,11 @@ const statement_loop_for_each$299_target = (value: statement_loop_for_each$299_t
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (value.type !== undefined && value.arguments === undefined)
+			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
-			return pattern_expression_call_construct$318(value);
+			if (value.arguments !== undefined && value.type !== undefined && value.fields === undefined)
+				return pattern_expression_call_construct$318(value);
+			return unbuilt('statement.loop.for_each.target', value);
 		case 'generic':
 		case 'pattern.generic':
 			return pattern_generic$315(value);
@@ -113206,7 +113232,7 @@ const element_macro_fragment = (input: PathInput<RustMap, 'element.macro.fragmen
 	if (input === 'tt') return element_macro_fragment$24(input);
 	if (input === 'ty') return element_macro_fragment$25(input);
 	if (input === 'vis') return element_macro_fragment$26(input);
-	throw new Error('portable build: no form of element.macro.fragment builds this structure');
+	throw noFormBuildsError('rust', 'element.macro.fragment', input, []);
 };
 const element_macro_token_binding = (input: PathInput<RustMap, 'element.macro.token_binding'>) => {
 	return element_macro_token_binding$184(input);
@@ -114139,7 +114165,7 @@ const identifier_receiver = (input: PathInput<RustMap, 'identifier.receiver'>) =
 const literal_boolean = (input: PathInput<RustMap, 'literal.boolean'>) => {
 	if (literalValueIs(input.$value, true)) return literal_boolean$118(input);
 	if (literalValueIs(input.$value, false)) return literal_boolean$119(input);
-	throw new Error('portable build: no form of literal.boolean builds this structure');
+	throw noFormBuildsError('rust', 'literal.boolean', input, []);
 };
 const literal_boolean_false = (input: PathInput<RustMap, 'literal.boolean.false'>) => {
 	return literal_boolean_false$119(input);
@@ -114206,6 +114232,16 @@ const modifier_visibility_public = (input: PathInput<RustMap, 'modifier.visibili
 };
 const pattern_as = (input: PathInput<RustMap, 'pattern.as'>) => {
 	return pattern_as$325(input);
+};
+const pattern_expression_call_construct = (input: PathInput<RustMap, 'pattern.expression.call.construct'>) => {
+	if (input.fields !== undefined && input.type !== undefined && input.arguments === undefined)
+		return pattern_expression_call_construct$319(input);
+	if (input.arguments !== undefined && input.type !== undefined && input.fields === undefined)
+		return pattern_expression_call_construct$318(input);
+	throw noFormBuildsError('rust', 'pattern.expression.call.construct', input, [
+		{ absent: ['arguments'], required: ['fields', 'type'] },
+		{ absent: ['fields'], required: ['arguments', 'type'] }
+	]);
 };
 const pattern_generic = (input: PathInput<RustMap, 'pattern.generic'>) => {
 	return pattern_generic$315(input);
@@ -114342,7 +114378,7 @@ const type_primitive = (input: PathInput<RustMap, 'type.primitive'>) => {
 	if (input === 'bool') return type_primitive$73(input);
 	if (input === 'str') return type_primitive$74(input);
 	if (input === 'char') return type_primitive$75(input);
-	throw new Error('portable build: no form of type.primitive builds this structure');
+	throw noFormBuildsError('rust', 'type.primitive', input, []);
 };
 const type_primitive_boolean = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
 	return type_primitive_boolean$73(input);
@@ -114359,32 +114395,32 @@ const type_primitive_floating_float64 = (input: PathInput<RustMap, 'type.primiti
 const type_primitive_integral_int128 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
 	if (input === 'u128') return type_primitive_integral_int128$67(input);
 	if (input === 'i128') return type_primitive_integral_int128$68(input);
-	throw new Error('portable build: no form of type.primitive.integral.int128 builds this structure');
+	throw noFormBuildsError('rust', 'type.primitive.integral.int128', input, []);
 };
 const type_primitive_integral_int16 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
 	if (input === 'u16') return type_primitive_integral_int16$61(input);
 	if (input === 'i16') return type_primitive_integral_int16$62(input);
-	throw new Error('portable build: no form of type.primitive.integral.int16 builds this structure');
+	throw noFormBuildsError('rust', 'type.primitive.integral.int16', input, []);
 };
 const type_primitive_integral_int32 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
 	if (input === 'u32') return type_primitive_integral_int32$63(input);
 	if (input === 'i32') return type_primitive_integral_int32$64(input);
-	throw new Error('portable build: no form of type.primitive.integral.int32 builds this structure');
+	throw noFormBuildsError('rust', 'type.primitive.integral.int32', input, []);
 };
 const type_primitive_integral_int64 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
 	if (input === 'u64') return type_primitive_integral_int64$65(input);
 	if (input === 'i64') return type_primitive_integral_int64$66(input);
-	throw new Error('portable build: no form of type.primitive.integral.int64 builds this structure');
+	throw noFormBuildsError('rust', 'type.primitive.integral.int64', input, []);
 };
 const type_primitive_integral_int8 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
 	if (input === 'u8') return type_primitive_integral_int8$59(input);
 	if (input === 'i8') return type_primitive_integral_int8$60(input);
-	throw new Error('portable build: no form of type.primitive.integral.int8 builds this structure');
+	throw noFormBuildsError('rust', 'type.primitive.integral.int8', input, []);
 };
 const type_primitive_integral_size = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
 	if (input === 'isize') return type_primitive_integral_size$69(input);
 	if (input === 'usize') return type_primitive_integral_size$70(input);
-	throw new Error('portable build: no form of type.primitive.integral.size builds this structure');
+	throw noFormBuildsError('rust', 'type.primitive.integral.size', input, []);
 };
 const type_primitive_never = (input: PathInput<RustMap, 'type.primitive.never'>) => {
 	return type_primitive_never$254(input);
@@ -114548,6 +114584,7 @@ export const portableBuild = {
 	modifier: { extern: modifier_extern, visibility: { public: modifier_visibility_public } },
 	pattern: {
 		as: pattern_as,
+		expression: { call: { construct: pattern_expression_call_construct } },
 		generic: pattern_generic,
 		list: pattern_list,
 		mutable: pattern_mutable,

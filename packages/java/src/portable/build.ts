@@ -2,6 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { JavaMap } from './map.js';
+import { noFormBuildsError } from '@sittir/common/portable/utils';
 import type { JavaNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is JavaNode => isAnyNode(value);
@@ -27803,7 +27804,7 @@ const type_primitive_character = (input: PathInput<JavaMap, 'type.primitive.char
 const type_primitive_floating = (input: PathInput<JavaMap, 'type.primitive.floating'>) => {
 	if (input === 'float') return type_primitive_floating$107(input);
 	if (input === 'double') return type_primitive_floating$108(input);
-	throw new Error('portable build: no form of type.primitive.floating builds this structure');
+	throw noFormBuildsError('java', 'type.primitive.floating', input, []);
 };
 const type_primitive_floating_float32 = (input: PathInput<JavaMap, 'type.primitive.floating.float32'>) => {
 	return type_primitive_floating_float32$107(input);
@@ -27817,7 +27818,7 @@ const type_primitive_integral = (input: PathInput<JavaMap, 'type.primitive.integ
 	if (input === 'int') return type_primitive_integral$104(input);
 	if (input === 'long') return type_primitive_integral$105(input);
 	if (input === 'char') return type_primitive_integral$106(input);
-	throw new Error('portable build: no form of type.primitive.integral builds this structure');
+	throw noFormBuildsError('java', 'type.primitive.integral', input, []);
 };
 const type_primitive_integral_int16 = (input: PathInput<JavaMap, 'type.primitive.integral.int16'>) => {
 	return type_primitive_integral_int16$103(input);

@@ -141,7 +141,7 @@ const sameSteps = (a: PortableSlotRoute, b: PortableSlotRoute): boolean => sameR
 const furthest = <T extends { readonly reached: number }>(routes: readonly T[]): T | undefined =>
 	routes.reduce<T | undefined>((best, route) => (best === undefined || route.reached > best.reached ? route : best), undefined);
 
-const slotKeys = (structure: PortableStructure): readonly string[] => Object.keys(structure).filter((key) => !key.startsWith('$'));
+const slotKeys = (structure: object): readonly string[] => Object.keys(structure).filter((key) => !key.startsWith('$'));
 
 const routeText = (steps: readonly PortableSlotStep[]): string => steps.map((step) => step.key).join('.');
 
@@ -159,6 +159,26 @@ const taken = (value: number | bigint | boolean, slot: PortableSlotRoute): Porta
 
 const spelledValue = (value: PortableStructure['$value']): string =>
 	typeof value === 'string' ? `"${value}"` : typeof value === 'bigint' ? `${value}n` : Object.is(value, -0) ? '-0' : String(value);
+
+export const noFormBuildsError = (language: string, path: string, given: object | string, presences: readonly Extract<PortablePickTest, { readonly absent: readonly string[] }>[]): Error => {
+	const structure: Partial<PortableStructure> = typeof given === 'string' ? { $value: given } : { ...given };
+	const slots = slotKeys(structure);
+	const flags = structure.$flags ?? [];
+	const stated = [
+		...(structure.$value === undefined ? [] : [`value ${spelledValue(structure.$value)}`]),
+		...(slots.length === 0 && structure.$value === undefined ? ['no slots'] : slots.length === 0 ? [] : [`slots ${slots.join(', ')}`]),
+		...(flags.length === 0 ? [] : [`flags ${flags.join(', ')}`])
+	];
+	const needed = [
+		...new Set(
+			presences.flatMap(({ required, absent }) => {
+				const missing = required.filter((name) => structure[name] === undefined);
+				return missing.length > 0 && absent.every((name) => structure[name] === undefined) ? [missing.join(' and ')] : [];
+			})
+		)
+	];
+	return new Error(`portable build: no ${language} form of ${path} builds this structure (${stated.join(', ')})${needed.length === 0 ? '' : `; it needs ${needed.join(', or ')}`}`);
+};
 
 export function portableBuilder({ language, table, builders, kindName, readsAs }: PortableBuildContext): (structure: PortableStructure) => unknown {
 	const nameOf = (kind: number): string => kindName(kind) ?? `kind ${kind}`;
@@ -397,25 +417,17 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			}
 			if (seats !== undefined && !path.arms.some((arm) => seatOf(arm, seats) !== undefined))
 				throw new Error(`portable build: no ${language} form of ${structure.$path} sits in ${slotsOf(seats)}`);
-			const slots = slotKeys(structure);
-			const flags = structure.$flags ?? [];
-			const stated = [
-				...(structure.$value === undefined ? [] : [`value ${spelledValue(structure.$value)}`]),
-				...(slots.length === 0 && structure.$value === undefined ? ['no slots'] : slots.length === 0 ? [] : [`slots ${slots.join(', ')}`]),
-				...(flags.length === 0 ? [] : [`flags ${flags.join(', ')}`])
-			];
-			const needed = [
-				...new Set(
-					path.arms.flatMap((arm) => {
-						const presence = arm.when.find((test): test is Extract<PortablePickTest, { readonly absent: readonly string[] }> => 'absent' in test);
-						if (presence === undefined || (seats !== undefined && seatOf(arm, seats) === undefined)) return [];
-						const missing = presence.required.filter((name) => structure[name] === undefined && !readsEmptyWhenAbsent(path.arms, name));
-						const otherwise = presence.absent.every((name) => structure[name] === undefined) && arm.when.every((test) => test === presence || passes(test, arm, structure, path.arms));
-						return missing.length > 0 && otherwise ? [missing.join(' and ')] : [];
-					})
-				)
-			];
-			throw new Error(`portable build: no ${language} form of ${structure.$path} builds this structure (${stated.join(', ')})${needed.length === 0 ? '' : `; it needs ${needed.join(', or ')}`}`);
+			throw noFormBuildsError(
+				language,
+				structure.$path,
+				structure,
+				path.arms.flatMap((arm) => {
+					const presence = arm.when.find((test): test is Extract<PortablePickTest, { readonly absent: readonly string[] }> => 'absent' in test);
+					if (presence === undefined || (seats !== undefined && seatOf(arm, seats) === undefined)) return [];
+					if (!arm.when.every((test) => test === presence || passes(test, arm, structure, path.arms))) return [];
+					return [{ absent: presence.absent, required: presence.required.filter((name) => !readsEmptyWhenAbsent(path.arms, name)) }];
+				})
+			);
 		};
 
 		const enter = (frame: Frame, builder: string, mounted: PortableMount, create: boolean): Reached | undefined => {

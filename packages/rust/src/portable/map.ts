@@ -35091,7 +35091,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.generic.turbofish'>
 				| T.ScopedIdentifier.Parsed
 				| T.ScopedTypeIdentifier.Parsed;
-			readonly $forms: V.Form<'type', 'arguments'> | V.Form<'type', 'fields'>;
+			readonly $forms: V.Form<'fields' | 'type', 'arguments'> | V.Form<'arguments' | 'type', 'fields'>;
 		};
 		readonly 'pattern.generic': {
 			readonly name:

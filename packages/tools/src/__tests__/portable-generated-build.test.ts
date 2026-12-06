@@ -13,7 +13,7 @@ const STORAGES = ['object', 'arena'] as const;
 
 const INTERPRETER_REFUSES: Readonly<Record<string, readonly string[]>> = { python: ['declaration.member.property.getter', 'declaration.member.method.static'] };
 
-const UNGENERATED_CEILINGS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 346, rust: 629, typescript: 542 };
+const UNGENERATED_CEILINGS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 346, rust: 601, typescript: 542 };
 
 const NOT_GENERATED = /: (\S+) is not generated$/;
 
@@ -317,33 +317,92 @@ describe('a lambda, whose block body holds statements and whose expression body 
 });
 
 describe("a construction pattern, whose braces and parentheses are two kinds of one path", () => {
-	it.each([
-		['S { a }', 'StructPattern'],
-		['S {}', 'StructPattern'],
-		['S { .. }', 'StructPattern'],
-		['m::S { a }', 'StructPattern'],
-		['m::S {}', 'StructPattern'],
-		['S()', 'TupleStructPattern'],
-		['S(a)', 'TupleStructPattern'],
-		['S(..)', 'TupleStructPattern'],
-		['m::S()', 'TupleStructPattern'],
-		['m::S(a)', 'TupleStructPattern']
-	] as const)('rust: %s reads pattern.expression.call.construct, and both builds make the kind it parses to and render it back', async (text, kind) => {
-		const path = 'pattern.expression.call.construct';
+	const path = 'pattern.expression.call.construct';
+	const constructIn = async (nodeStorage: (typeof STORAGES)[number]) => {
 		const language = await languageByName('rust');
-		using engine = await createEngine(language, { api: 'strict' });
+		const engine = await createEngine(language, { api: 'strict', nodeStorage });
 		const runtime = await portableRuntime(engine);
 		const generated = scopeBuilders(engine, (await generatedBuild('rust')) as object);
 		const readAt = (pattern: string) => [...structuresIn(runtime.read(engine.parse(`let ${pattern} = b;\n`)))].find((candidate) => candidate.$path === path)!;
-		const structure = readAt(text);
 		const construct = (language as unknown as { readonly is: { readonly portable: { readonly pattern: { readonly expression: { readonly call: { readonly construct: (node: unknown) => boolean } } } } } }).is.portable.pattern.expression.call.construct;
-		const expected = (engine.kinds as unknown as Readonly<Record<string, number>>)[kind];
-		for (const built of [runtime.build(structure), (functionAt(generated, path) as PathFunction)(structure)]) {
-			expect((built as { readonly $type: number }).$type).toBe(expected);
+		const builds = (structure: PortableStructure): readonly (() => unknown)[] => [() => runtime.build(structure), () => (functionAt(generated, path) as PathFunction)(structure)];
+		const expectBuilt = (structure: PortableStructure, text: string, kind: string): void => {
+			for (const build of builds(structure)) {
+				const built = build() as { readonly $type: number };
+				expect(built.$type).toBe((engine.kinds as unknown as Readonly<Record<string, number>>)[kind]);
+				expect(engine.render(built as never).toString()).toBe(text);
+				expect(construct(built)).toBe(true);
+				expect(readAt(text)).toEqual(structure);
+			}
+		};
+		return { engine, readAt, builds, expectBuilt };
+	};
+
+	describe.each(STORAGES)('in %s storage', (nodeStorage) => {
+		it.each([
+			['S { a }', 'StructPattern'],
+			['S {}', 'StructPattern'],
+			['S { .. }', 'StructPattern'],
+			['m::S { a }', 'StructPattern'],
+			['m::S {}', 'StructPattern'],
+			['S()', 'TupleStructPattern'],
+			['S(a)', 'TupleStructPattern'],
+			['S(..)', 'TupleStructPattern'],
+			['m::S()', 'TupleStructPattern'],
+			['m::S(a)', 'TupleStructPattern']
+		] as const)('rust: %s reads pattern.expression.call.construct, and both builds make the kind it parses to and render it back', async (text, kind) => {
+			const { engine, readAt, expectBuilt } = await constructIn(nodeStorage);
+			using _ = engine;
+			expectBuilt(readAt(text), text, kind);
+		});
+
+		it.each([
+			['S {}', 'fields', 'StructPattern'],
+			['S()', 'arguments', 'TupleStructPattern']
+		] as const)('rust: %s reads its empty list as given, empty', async (text, list, kind) => {
+			const { engine, readAt, expectBuilt } = await constructIn(nodeStorage);
+			using _ = engine;
+			expect(readAt(text)).toEqual({ $path: path, type: 'S', [list]: [] });
+			expectBuilt({ $path: path, type: 'S', [list]: [] } as PortableStructure, text, kind);
+		});
+
+		it.each([
+			[{ fields: ['a'] }, 'S { a }', 'StructPattern'],
+			[{ arguments: ['a'] }, 'S(a)', 'TupleStructPattern']
+		] as const)('rust: %j with type S builds %s', async (lists, text, kind) => {
+			const { engine, expectBuilt, readAt } = await constructIn(nodeStorage);
+			using _ = engine;
+			const read = readAt(text);
+			expectBuilt({ $path: path, type: 'S', ...Object.fromEntries(Object.keys(lists).map((list) => [list, read[list]])) } as PortableStructure, text, kind);
+		});
+
+		it.each(['S::<i32> { a }', 'S::<i32> { .. }'])('rust: %s builds back through the interpreter, and the generated build picks its braces and stops at the type arguments it does not generate', async (text) => {
+			const { engine, readAt, builds } = await constructIn(nodeStorage);
+			using _ = engine;
+			const [interpreted, generated] = builds(readAt(text));
+			const built = interpreted!() as { readonly $type: number };
+			expect(built.$type).toBe((engine.kinds as unknown as Readonly<Record<string, number>>).StructPattern);
 			expect(engine.render(built as never).toString()).toBe(text);
-			expect(construct(built)).toBe(true);
-		}
-		expect(readAt(text)).toEqual(structure);
+			expect(generated!).toThrow('type.generic.turbofish.typeArguments: element.type_argument is not generated');
+		});
+
+		it.each([
+			['neither list', {}],
+			['both lists', { fields: [], arguments: [] }]
+		] as const)('rust: both builds refuse a construction that gives %s, naming fields and arguments', async (_, lists) => {
+			const { engine, builds } = await constructIn(nodeStorage);
+			using __ = engine;
+			const refusals = builds({ $path: path, type: 'S', ...lists } as PortableStructure).map((build) => {
+				expect(build).toThrow(/\bfields\b[^]*\barguments\b|\barguments\b[^]*\bfields\b/);
+				try {
+					build();
+				} catch (error) {
+					return (error as Error).message;
+				}
+				return undefined;
+			});
+			expect(refusals[1]).toBe(refusals[0]);
+		});
 	});
 
 	it("python: a class pattern stays pattern.struct and keeps its positional and keyword fields", async () => {
