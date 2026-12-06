@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Arena, type NativeModuleLike } from '@sittir/common/engine';
 import { recordOf } from '@sittir/common/utils';
 import rust from '../src/index.ts';
+import { TSKindId } from '../src/kinds.ts';
 import { asNode, expectGiven } from './constructions.mts';
 
 const objects = await rust.createEngine({ nodeStorage: 'object' });
@@ -239,9 +240,14 @@ describe('record construction', () => {
 
 	it('keeps the $type of a type name it holds by link, as object storage does', () => {
 		const types = (engine: typeof objects): number[] => {
-			const content = (engine.parse('type A = Foo;\n').statements()[0] as unknown as { value(): Built }).value();
-			const call = engine.build.callExpression({ function: content as never, arguments: engine.build.arguments() }) as unknown as Built;
-			return [content.$type, ((call.function as () => Built)()).$type];
+			const statement = engine.parse('type A = Foo;\n').statements()[0];
+			if (typeof statement !== 'object' || statement.$type !== TSKindId.TypeItem) throw new Error('the source reads as a type item');
+			const content = statement.value();
+			if (typeof content !== 'object' || content.$type !== TSKindId.Identifier) throw new Error('its type name reads as an identifier');
+			const call = engine.build.callExpression({ function: content, arguments: engine.build.arguments() });
+			const held = call.function();
+			if (typeof held !== 'object') throw new Error('the call holds its function as a node');
+			return [content.$type, held.$type];
 		};
 		const [parsed, linked] = types(records);
 		expect(linked).toBe(parsed);
