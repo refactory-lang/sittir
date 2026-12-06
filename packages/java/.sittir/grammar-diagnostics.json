@@ -2382,14 +2382,6 @@
   {
     "scope": "grammar",
     "grammar": "java",
-    "code": "portable-claim-unplaced",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "identifier: the claim on type_identifier names no kind the grammar's model has, so nothing reads as identifier through it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,

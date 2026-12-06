@@ -207,7 +207,6 @@
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
 (identifier) @identifier
-(type_identifier) @identifier
 (scoped_identifier) @identifier.qualified
 (scoped_type_identifier) @identifier.qualified
 (this) @identifier.receiver
