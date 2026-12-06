@@ -542,8 +542,7 @@ export default grammar(enrich(base), wire({
 		'rule-reauthored-without-cause': [
 			'_simple_pattern',
 			'primary_expression',
-			'print_statement',
-			'string_content'
+			'print_statement'
 		]
 	},
 	rules: {

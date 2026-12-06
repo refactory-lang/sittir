@@ -535,7 +535,10 @@ counts on the rule it names (`ownerKind`), whether or not it blocks yet, so the
 judgement does not depend on which shape codes have been flipped to blocking.
 The table lists only codes the enriched stages are observed to report:
 `'alias-shape'` has the
-alias codes and the four collect-slots shape codes; `'ambiguity'` has none,
+alias codes, the four collect-slots shape codes and
+`hidden-terminal-nonliteral`, a visible rule over a hidden terminal the model
+can't read, which an alias restructure clears (C#'s `identifier` over its
+hidden word, python's `string_content` over its external); `'ambiguity'` has none,
 because no detector for an upstream generate conflict exists yet. A rule whose
 cause has no detector lands on its grammar's
 `rule-reauthored-without-cause` floor, named per rule, and leaves it when the

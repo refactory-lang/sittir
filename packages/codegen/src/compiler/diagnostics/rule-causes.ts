@@ -48,7 +48,8 @@ export const PROVOKING_CODES: Readonly<Record<RuleCause, readonly string[]>> = {
 		'union-slot-routed',
 		'union-slot-routed-repeated',
 		'union-slot-mixed-row',
-		'multi-slot-nested-seq'
+		'multi-slot-nested-seq',
+		'hidden-terminal-nonliteral'
 	],
 	ambiguity: [],
 	'accepts-other-kind': [],

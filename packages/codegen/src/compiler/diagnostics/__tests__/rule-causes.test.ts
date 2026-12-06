@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { blockedRecords } from '../grammar-diagnostics.ts';
+import { blockedRecords, hiddenTerminalNonliteralDiagnostics } from '../grammar-diagnostics.ts';
+import type { RawGrammar } from '../../types.ts';
 import { diagnoseRuleCauses, isWitnessVerified, unverifiedRuleNames } from '../rule-causes.ts';
 import { reauthored, ruleCauseOf } from '../../../dsl/primitives/rule-cause.ts';
 import type { StageDiagnosis } from '../../stage.ts';
@@ -153,6 +154,28 @@ describe('diagnoseRuleCauses', () => {
 			enriched: enriched({ ruleNames: new Set(['a']), diagnostics: [fired('unclassifiable-shape', 'a')] })
 		});
 		expect(ds).toEqual([]);
+	});
+
+	describe('a visible rule over a hidden word and a choice of keywords, as C#\'s identifier is', () => {
+		const word = { type: 'PATTERN', value: '@?[a-z_]+' };
+		const keywords = { type: 'CHOICE', members: [{ type: 'STRING', value: 'from' }, { type: 'STRING', value: 'select' }] };
+		const rules = { identifier: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_identifier_token' }, { type: 'SYMBOL', name: '_reserved_identifier' }] }, _identifier_token: word, _reserved_identifier: keywords };
+		const raised = hiddenTerminalNonliteralDiagnostics({ name: 'synth', rules, externals: [] } as unknown as RawGrammar);
+		const stage = enriched({ ruleNames: new Set(Object.keys(rules)), diagnostics: raised });
+
+		it('raises hidden-terminal-nonliteral on the rule, at the hidden word', () => {
+			expect(raised.map((d) => `${d.code}:${d.ownerKind}`)).toEqual(['hidden-terminal-nonliteral:identifier']);
+		});
+
+		it('is justified reauthored as alias-shape: the code provokes that cause', () => {
+			expect(diagnose({ ruleCauses: { identifier: { kind: 'reauthored', causes: [{ cause: 'alias-shape' }] } }, enriched: stage })).toEqual([]);
+		});
+
+		it('is a rule-cause-mismatch naming the code when reauthored as ambiguity', () => {
+			const ds = diagnose({ ruleCauses: { identifier: { kind: 'reauthored', causes: [{ cause: 'ambiguity' }] } }, enriched: stage });
+			expect(codesOf(ds)).toEqual(['rule-cause-mismatch:identifier']);
+			expect(ds[0]!.message).toContain('hidden-terminal-nonliteral');
+		});
 	});
 
 	it('a reauthored rule with no provocation is rule-reauthored-without-cause, blocking', () => {
