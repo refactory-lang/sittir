@@ -157,9 +157,7 @@ describe('Factory shape — leaf node', () => {
 		expect((leaf as unknown as Record<string, unknown>)['$fields']).toBeUndefined();
 	});
 
-	// See the "CONFIRMED DEFERRED" note above the branch-node isFrozen case —
-	// freeze is deliberately not yet wired.
-	it.fails('leaf: Object.isFrozen() returns true', () => {
+	it('leaf: Object.isFrozen() returns true', () => {
 		expect(Object.isFrozen(leaf)).toBe(true);
 	});
 });

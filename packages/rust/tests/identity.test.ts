@@ -379,17 +379,17 @@ describe.each([
 		expect(parsed.$equals(addressOf(parsed))).toBe(false);
 	});
 
-	it('one built leaf placed twice is one address in object storage and two in arena storage, where its site is its address', () => {
+	it('a leaf literal placed twice is two addresses, its two sites, and no view of it is $equals the literal', () => {
 		const leaf = rs.build.identifier('futures');
-		const first = asNode(rs.build.awaitExpression(leaf).expression());
+		const holder = rs.build.awaitExpression(leaf);
+		const first = asNode(holder.expression());
 		const second = asNode(rs.build.awaitExpression(leaf).expression());
 		const placedAgain = asNode(rs.build.awaitExpression(first as never).expression());
-		expect(first.$equals(leaf)).toBe(true);
-		expect(leaf.$equals(first)).toBe(true);
-		expect(first.$equals(second)).toBe(storage === 'object');
-		expect(placedAgain.$equals(first)).toBe(storage === 'object');
-		expect(placedAgain.$equals(leaf)).toBe(storage === 'object');
-		expect(asNode(rs.build.identifier('futures')).$equals(leaf)).toBe(false);
+		expect(first.$equals(asNode(holder.expression()))).toBe(true);
+		expect('$equals' in leaf).toBe(false);
+		expect(first.$equals(leaf as never)).toBe(false);
+		expect(first.$equals(second)).toBe(false);
+		expect(placedAgain.$equals(first)).toBe(false);
 	});
 
 	it('an alias envelope and its own content are not $equals', () => {

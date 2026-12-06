@@ -144,6 +144,13 @@ for (const t of tallies) {
 		rowsByRole: Object.fromEntries(Object.entries(roles).sort((a, b) => b[1].words - a[1].words).map(([k, v]) => [k, { ...v, share: +((v.words / total) * 100).toFixed(2) }])),
 		unexplained: Object.fromEntries(Object.entries(unexplained).sort((a, b) => b[1] - a[1]).slice(0, 25)),
 		cellWordsToday,
+		oneWordCell: {
+			bounds: Object.fromEntries([['largestRow', t.largest_row], ['largestChildAddress', t.largest_child_address], ['longestText', t.longest_text]].map(([name, value]) => [name, { value, bits: value === 0 ? 0 : Math.floor(Math.log2(value)) + 1, within30: value < 2 ** 30 }])),
+			rowCells: t.row_cells,
+			kindNotRowKind: Object.entries(t.row_cells ?? {}).filter(([key]) => !key.endsWith('\tkind')).reduce((sum, [, n]) => sum + n, 0),
+			kindPairs: Object.fromEntries(Object.entries(t.row_cell_kind_pairs ?? {}).sort((a, b) => b[1] - a[1]).slice(0, 12)),
+			rowOneByHolder: t.row_one_by_holder
+		},
 		stageOne: t.stage_one && { abuttingLeaves: t.stage_one.abutting_leaves, choiceLists: t.stage_one.choice_lists, choiceGaps: t.stage_one.choice_gaps, choiceOutliers: t.stage_one.choice_outliers, flankedLists: t.stage_one.flanked_lists, delimiterDisagreements: t.stage_one.delimiter_disagreements, delimiterToTrailing: t.stage_one.delimiter_to_trailing, delimiterToNone: t.stage_one.delimiter_to_none, namedFixedQueryItems: t.stage_one.named_fixed_query_items },
 		options: Object.fromEntries(Object.entries(options).map(([name, delta]) => [name, { delta, total: total + delta, share: +(((total + delta) / total) * 100).toFixed(1) }])),
 	});

@@ -4,17 +4,16 @@ import { PerformanceObserver, constants, performance } from 'node:perf_hooks';
 import os from 'node:os';
 import v8 from 'node:v8';
 import { cpuModel } from '../arena-benchmark-cpu.mjs';
-import { CASES, ROUNDS, constructionCases, gcBySample, sha } from './construction-cases.mjs';
+import { CASES, LIST_ITEMS, ROUNDS, constructionCases, gcBySample, listTextOf, sha } from './construction-cases.mjs';
 const [root, phase, out, nodeStorage = 'object'] = process.argv.slice(2);
 const rust = (await import(root + '/packages/rust/dist/index.js')).default;
 const engine = await rust.createEngine({ nodeStorage });
-const { build, rendered, release, warmup, timed } = constructionCases(engine, nodeStorage);
+const { build, rendered, warmup, timed, listEdit } = constructionCases(engine);
 let sink = 0;
 const GC_KINDS = { [constants.NODE_PERFORMANCE_GC_MINOR]: 'minor', [constants.NODE_PERFORMANCE_GC_MAJOR]: 'major', [constants.NODE_PERFORMANCE_GC_INCREMENTAL]: 'incremental', [constants.NODE_PERFORMANCE_GC_WEAKCB]: 'weakcb' };
 const gcEntries = [];
 const gcObserver = new PerformanceObserver((list) => gcEntries.push(...list.getEntries()));
-const LIST_ITEMS = 3 * 2 ** 14 + 1;
-const listText = Array.from({ length: LIST_ITEMS }, (_, i) => `x${i};\n`).join('');
+const listText = listTextOf(LIST_ITEMS);
 const heapOf = () => {
   const heap = v8.getHeapStatistics();
   return { used: heap.used_heap_size, total: heap.total_heap_size, external: heap.external_memory };
@@ -22,21 +21,7 @@ const heapOf = () => {
 const arenaMemoryOf = () => engine.diagnostics.arenaMemory?.();
 function parsedListEdit() {
   const before = { heap: heapOf(), arenaMemory: arenaMemoryOf() };
-  const root = engine.parse(listText);
-  const tail = engine.parse('tail;\n');
-  const items = root.statements();
-  let start = performance.now();
-  const changed = root.$with.statements(...items, tail.statements()[0]);
-  const editWindow = [start, performance.now()];
-  const editMs = editWindow[1] - start;
-  start = performance.now();
-  const edited = rendered([changed]);
-  const renderMs = performance.now() - start;
-  assert.equal(edited, `${listText}tail;\n`);
-  start = performance.now();
-  release([changed]);
-  const releaseMs = performance.now() - start;
-  release([root, tail]);
+  const { editMs, renderMs, releaseMs, editWindow, edited } = listEdit(listText);
   return { items: LIST_ITEMS, editMs, renderMs, releaseMs, renderSha256: sha(edited), before, editWindow };
 }
 function editGcOf(list, entries) {

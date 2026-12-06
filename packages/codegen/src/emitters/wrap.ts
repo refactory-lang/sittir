@@ -32,7 +32,7 @@ import {
 } from './shared.ts';
 import { formDefinedProperties } from './refine-emit.ts';
 import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
-import { armCrossingClears, builtTypeSurfaceOf, chainItemsAt, anyShapes, coOptionalBranchOfNode, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, seatPlanOf, separatedListSurface, splicedEnvelopeAdmission, splicedEnvelopeType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
+import { armCrossingClears, builtTypeSurfaceOf, chainItemsAt, anyShapes, coOptionalBranchOfNode, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, objectMembersOf, seatPlanOf, separatedListSurface, splicedEnvelopeAdmission, splicedEnvelopeType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
 import { collectKindEntries, errorKindEntry, findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { recordPlacesOf, recordVerbatimPlaceOf } from './record-construction.ts';
@@ -255,10 +255,6 @@ function slotReadExpr(slot: SlotModel, config: SlotAccessorConfig): string {
 	return spelledReadExpr(config.source, `hydrateSlot<${one}>(this, ${key}, tree)`);
 }
 
-function slotAccessorBody({ slot, config, hoist }: AccessorSlot): string {
-	return `return ${hoistedExpr(slotReadExpr(slot, config), hoist, ({ accessor }) => `function (this: object) { return ${slotReadExpr(accessor.slot, accessor.config)}; }`)}`;
-}
-
 const SAFE_IDENT_KEY = /^_[A-Za-z_$][A-Za-z0-9_$]*$/;
 
 function dataAccessExpr(dataExpr: string, storageKey: string): string {
@@ -348,8 +344,15 @@ function wrapHeld(node: AuthoredCompound | AssembledList | AssembledAlias<Author
 	];
 }
 
-function objectAccessorLines(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): string[] {
-	return accessorSlotsOf(node, kindEntries, nodeMap).map((accessor) => `    ${accessor.slot.propertyName}() { ${slotAccessorBody(accessor)}; },`);
+const WRAP_LINE = 'const _wrap = (data: object, tree: TreeHandle): unknown => wrapNode(data as _UntypedNode, tree);';
+
+const SLOT_HYDRATORS: readonly (readonly [name: string, source: readonly string[]])[] = [
+	['hydrateSlot', ['function hydrateSlot<T>(node: object, key: string, tree: TreeHandle): ParsedOfData<T> {', '  return hydrateSlotWith(node, key, tree, _wrap) as ParsedOfData<T>;', '}']],
+	['hydrateSlots', ['function hydrateSlots<T>(node: object, key: string, tree: TreeHandle): readonly ParsedOfData<T>[] {', '  return hydrateSlotsWith(node, key, tree, _wrap) as readonly ParsedOfData<T>[];', '}']]
+];
+
+function accessorNamesOf(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): string[] {
+	return rawAccessorSlotsOf(node, kindEntries, nodeMap).map(({ slot }) => slot.propertyName);
 }
 
 function nativeReaderName(storage: 'object' | 'record', node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, accessor: AccessorSlot): string {
@@ -374,10 +377,12 @@ function emitSeparatedListWrap(node: AssembledList | AssembledAlias<AssembledLis
 	const canonical = canonicalSeparatedListField(storageNodeOf(node));
 	const parsedType = declaredParsedType(node, kindEntries);
 	const plan = seatPlanOf(node, nodeMap, kindEntries, 'RAW.');
-	const view = listSelfViewParts(listSelfViewPlan(node, nodeMap, kindEntries), { elements: dataAccessExpr('data', canonical.storageKey) }, canonical.propertyName, 'wrap', `wrap${node.typeName}`);
+	const kindMembers = `O.${objectMembersOf(node.typeName)}`;
+	const view = listSelfViewParts(listSelfViewPlan(node, nodeMap, kindEntries), { elements: dataAccessExpr('data', canonical.storageKey) }, canonical.propertyName, 'wrap', `wrap${node.typeName}`, kindMembers);
 	const members = nodeMemberParts({
+		members: kindMembers,
 		setters: { kind: node.kind, prefix: `wrap${node.typeName}`, entries: settersOf(node, nodeMap, kindEntries, plan), held: wrapHeld(node) },
-		accessors: [],
+		accessors: accessorNamesOf(node, kindEntries, nodeMap),
 		extra: view.members,
 		tail: view.tail,
 		trivia: triviaPositionsOf(node.kind, nodeMap),
@@ -392,7 +397,6 @@ function emitSeparatedListWrap(node: AssembledList | AssembledAlias<AssembledLis
 		'  const node = {',
 		'    ...data,',
 		...typeStampLines(node, kindEntries),
-		...objectAccessorLines(node, kindEntries, nodeMap),
 		...members.members,
 		'  };',
 		...members.after,
@@ -407,12 +411,14 @@ function emitFieldCarryingWrap(node: AuthoredCompound | AssembledAlias<AuthoredC
 	const parsedType = declaredParsedType(node, kindEntries);
 	const plan = seatPlanOf(node, nodeMap, kindEntries, 'RAW.');
 	const owner = plan.viewPlan?.owner;
-	const view = plan.viewPlan !== undefined && owner !== undefined ? ownerViewParts(plan.viewPlan, dataAccessExpr('data', owner.storage), owner.accessor, 'wrap', `wrap${node.typeName}`) : undefined;
+	const kindMembers = `O.${objectMembersOf(node.typeName)}`;
+	const view = plan.viewPlan !== undefined && owner !== undefined ? ownerViewParts(plan.viewPlan, dataAccessExpr('data', owner.storage), owner.accessor, 'wrap', `wrap${node.typeName}`, kindMembers) : undefined;
 	const groupRead = ({ stored, group }: GroupSeatHint): string => `hydrateSlot<T.${group} | undefined>(node, ${JSON.stringify(stored)}, tree)`;
 	const members = nodeMemberParts({
+		members: kindMembers,
 		setters: { kind: node.kind, prefix: `wrap${node.typeName}`, entries: settersOf(node, nodeMap, kindEntries, plan), held: wrapHeld(node), readers: groupSeatReaders(plan, groupRead) },
-		accessors: [],
-		extra: [...(view?.members ?? []), ...groupSeatMembers(plan, groupRead, (stored) => `${dataAccessExpr('data', stored)} === undefined`)],
+		accessors: accessorNamesOf(node, kindEntries, nodeMap),
+		extra: [...(view?.members ?? []), ...groupSeatMembers(plan, kindMembers, (stored) => `${dataAccessExpr('data', stored)} === undefined`)],
 		tail: view?.tail,
 		trivia: triviaPositionsOf(node.kind, nodeMap),
 		parsed: true,
@@ -427,7 +433,6 @@ function emitFieldCarryingWrap(node: AuthoredCompound | AssembledAlias<AuthoredC
 		'  const node = {',
 		'    ...data,',
 		...typeStampLines(node, kindEntries),
-		...objectAccessorLines(node, kindEntries, nodeMap),
 		...members.members,
 		'  };',
 		...members.after,
@@ -877,7 +882,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		const lines: string[] = [
 			'// Auto-generated by @sittir/codegen — do not edit',
 			'',
-			`import { ${['restItems', 'admitSplicedEnvelope', 'admitSlot', 'markEdited as $edited', 'RECEIVER', 'carryParsedTree', 'indexOf', 'hydrateWith', 'hydrateSlotWith', 'hydrateSlotsWith', 'inTreeEngine', 'currentHandle', 'listSlotWith', 'hoistedWith', 'listElementsHop', 'wrapHoisted', 'elementsWith', 'seatWith', 'groupField', 'LIST_METHODS', 'listIterator', 'listItems', 'holdReadItems', 'listSeparatorOf', 'listSeparator', 'storedElements', 'ownerView', 'ownerRead', 'ownerElements', 'isCoordinate', 'readNode', 'listOption', 'checkDelimited', ...(anyShapes(this.#nodeMap, this.#kindEntries) ? ['hasSlot'] : []), 'rebuilt', 'renderText', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'SOURCE', 'Source', 'TREE', 'treeTokenOf', 'queryOf', 'snapshotOf', 'HANDLE', 'INPUT', 'READ_TREE', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', 'objectInner', 'textOf', 'isRecordPosition', 'positionWords', 'recordSlot', 'recordPresent', 'recordFlag', 'childSlot', 'childItems', 'recordLength', 'recordDelimiter', 'rowData', 'rowOf', 'rowWith', 'handleTrivia', 'handleRender', 'handleSave', 'handleToString', 'handleEngine', 'handleDispose', 'handleQuery', 'handleSnapshot', 'hoistRead', ...blankArmImports(this.#nodeMap), ...spelledReadImports(this.#nodeMap)].join(', ')} } from '@sittir/common/utils';`,
+			`import { ${['restItems', 'admitSplicedEnvelope', 'admitSlot', 'markEdited as $edited', 'RECEIVER', 'carryParsedTree', 'indexOf', 'hydrateWith', 'hydrateSlotWith', 'hydrateSlotsWith', 'inTreeEngine', 'currentHandle', 'listSlotWith', 'hoistedWith', 'listElementsHop', 'wrapHoisted', 'elementsWith', 'seatWith', 'groupField', 'LIST_METHODS', 'listIterator', 'listItems', 'holdReadItems', 'listSeparatorOf', 'listSeparator', 'storedElements', 'ownerView', 'ownerRead', 'ownerElements', 'isCoordinate', 'readNode', 'listOption', 'checkDelimited', ...(anyShapes(this.#nodeMap, this.#kindEntries) ? ['hasSlot'] : []), 'rebuilt', 'renderText', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'SOURCE', 'Source', 'TREE', 'treeTokenOf', 'queryOf', 'snapshotOf', 'HANDLE', 'INPUT', 'READ_TREE', 'WITH', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', 'objectInner', 'objectRender', 'objectEngine', 'objectQuery', 'objectText', 'textOf', 'isRecordPosition', 'positionWords', 'recordSlot', 'recordPresent', 'recordFlag', 'childSlot', 'childItems', 'recordLength', 'recordDelimiter', 'rowData', 'rowOf', 'rowWith', 'handleTrivia', 'handleRender', 'handleSave', 'handleToString', 'handleEngine', 'handleDispose', 'handleQuery', 'handleSnapshot', 'hoistRead', ...blankArmImports(this.#nodeMap), ...spelledReadImports(this.#nodeMap)].join(', ')} } from '@sittir/common/utils';`,
 			"import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';",
 			"import type { ParsedRoot } from '@sittir/common/engine';",
 			"import type { Admit, AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray } from '@sittir/types';",
@@ -886,22 +891,17 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			DELIMITER_IMPORT,
 			"import type * as T from './types-internal.js';",
 			"import * as RAW from './factories/raw.js';",
+			"import * as O from './factories/objects.js';",
 			'',
 			'export type ParsedOfData<D> = D extends { readonly $type: infer Id }',
 			'  ? Id extends keyof T.ParsedByKindId',
 			'    ? T.ParsedByKindId[Id]',
 			'    : D',
 			'  : D;',
-			'const _wrap = (data: object, tree: TreeHandle): unknown => wrapNode(data as _UntypedNode, tree);',
+			WRAP_LINE,
 			'/** A stored value as an accessor returns it: a coordinate read `depth` levels down and wrapped, a node wrapped, anything else as it is. */',
 			'export function hydrate<T>(value: T, tree: TreeHandle, depth?: number): ParsedOfData<T> {',
 			'  return hydrateWith(value, tree, _wrap, depth) as ParsedOfData<T>;',
-			'}',
-			'function hydrateSlot<T>(node: object, key: string, tree: TreeHandle): ParsedOfData<T> {',
-			'  return hydrateSlotWith(node, key, tree, _wrap) as ParsedOfData<T>;',
-			'}',
-			'function hydrateSlots<T>(node: object, key: string, tree: TreeHandle): readonly ParsedOfData<T>[] {',
-			'  return hydrateSlotsWith(node, key, tree, _wrap) as readonly ParsedOfData<T>[];',
 			'}',
 			'function viewSlot<T>(view: RecordHandle, word: number, width: number, forms: number, built: number, spellings?: Readonly<Record<string, string>>): ParsedOfData<T> {',
 			'  return childSlot(view, word, width, forms, built, _wrap, spellings) as ParsedOfData<T>;',
@@ -916,7 +916,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		if (this.#views.length > 0) lines.push(...handleSharedLines(this.#shared), '');
 		for (const [leaf, trivia] of Object.entries(LEAF_WRAPS) as [keyof typeof LEAF_WRAPS, TriviaPositions | undefined][]) {
 			if (!this.#leafWraps.has(leaf)) continue;
-			const leafMembers = nodeMemberParts({ accessors: [], parsed: true, trivia, text: 'textOf(data)' });
+			const leafMembers = nodeMemberParts({ members: leaf, accessors: [], parsed: true, trivia, text: true });
 			lines.push(
 				`function ${leaf}(data: _UntypedNode, _tree: TreeHandle): object {`,
 				'  const handle = currentHandle();',
@@ -971,6 +971,9 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			'}',
 			''
 		);
+		const readersAt = lines.indexOf(WRAP_LINE) + 1;
+		const body = lines.slice(readersAt).join('\n');
+		lines.splice(readersAt, 0, ...SLOT_HYDRATORS.flatMap(([name, source]) => (new RegExp(`\\b${name}\\b`).test(body) ? source : [])));
 		return pruneUnusedImports(lines, [
 			'Delimiter',
 			'restItems',
@@ -1019,13 +1022,27 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			'handleDispose',
 			'handleQuery',
 			'handleSnapshot',
+			'WITH',
+			'renderText',
+			'queryOf',
+			'snapshotOf',
+			'textOf',
+			'objectRender',
+			'objectEngine',
+			'objectQuery',
+			'objectText',
 			'RecordHandle',
 			'RecordPosition',
 			'admitSplicedEnvelope',
 			'Admit',
 			'NonEmptyArray',
 			'RAW',
-			'ParsedRoot'
+			'ParsedRoot',
+			'spelledMember',
+			'blankArmRead',
+			'blankArmStored',
+			'hydrateSlotWith',
+			'hydrateSlotsWith'
 		]).join('\n');
 	}
 }

@@ -23,17 +23,17 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 	'patchListOptions',
 	'handleOf',
 	'leafText',
+	'RELEASE_COUNT',
 	'leafLeading',
 	'leafTrailing',
 	'leafInner',
-	'LEAF_SITES',
 	'handleRender',
 	'handleToString',
 	'handleEngine',
 	'handleDispose'
 ] as const;
 
-export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'LeafSite', 'RecordHandle', 'TreeHandle'] as const;
+export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'ChunkWords', 'LeafSite', 'RecordHandle', 'TreeHandle'] as const;
 
 export function recordPlacesOf(
 	node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>,
@@ -83,8 +83,8 @@ interface PlacedSlot {
 
 function slotStore({ place, local }: PlacedSlot): string {
 	if ('bit' in place) return `  if (${local}) storeFlag(record.data, record.base + ${place.word}, ${2 ** place.bit});`;
-	if (place.run !== undefined) return `  storeList(arena, record, ${place.built}, ${place.word}, ${local});`;
-	return `  storeCell(arena, record, ${place.built}, ${place.word}, ${local});`;
+	if (place.run !== undefined) return `  storeList(arena, record, ${place.built}, ${local});`;
+	return `  storeCell(arena, record, ${place.built}, ${local});`;
 }
 
 function slotPatch({ place, local, accessor }: PlacedSlot): string {
@@ -159,20 +159,22 @@ export function recordRefusalLines(node: { readonly kind: string }): string[] {
 	return [`  throw new Error(${JSON.stringify(`${node.kind} has no record view, so a record engine cannot build it yet`)});`];
 }
 
-export function leafAdoptLines(maker: string, textExpr: string, result: string): string[] {
-	return [`  return engineArenaOf(handle).leaf(${maker}, ${textExpr}) as unknown as ${result};`];
+export function leafLiteralLines(typeExpr: string, textExpr: string, view: string, result: string): string[] {
+	return [`  return leafLiteral(${typeExpr}, ${textExpr}, ${view}) as unknown as ${result};`];
 }
 
 const LEAF_TRIVIA: Readonly<Record<TriviaSide, string>> = { leading: 'leafLeading', trailing: 'leafTrailing', inner: 'leafInner' };
 
 function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions | undefined): string[] {
 	return [
-		`function ${name}(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {`,
+		`function ${name}(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number): object {`,
 		'  const node = {',
 		`    $type: ${typeExpr},`,
 		'    $tree: tree,',
 		'    $entry: entry,',
 		'    $site: site,',
+		'    $words: words,',
+		'    [RELEASE_COUNT]: releaseCount,',
 		'    $_layout: undefined,',
 		'    $text: leafText,',
 		'    $render: handleRender,',
@@ -181,7 +183,6 @@ function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions 
 		'    $equals: nodeEquals,',
 		...(trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
 		'    $engine: handleEngine,',
-		'    [LEAF_SITES]: null,',
 		'    [Symbol.dispose]: handleDispose',
 		'  };',
 		...(trivia === undefined ? [] : [receivedMembers('$trivia', triviaSides(trivia).map((side) => `${side}: ${LEAF_TRIVIA[side]}`))]),

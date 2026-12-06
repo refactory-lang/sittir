@@ -77,7 +77,43 @@ struct Tally {
     cell_rows_kind_mismatch: u64,
     cell_rows_not_a_row: u64,
     cell_row_kind_pairs: BTreeMap<String, u64>,
+    /// The largest row a leaf or unit cell names, the largest record address
+    /// a child cell names, and the longest captured string: what a one-word
+    /// parsed cell keeps in 30 bits.
+    largest_row: u32,
+    largest_child_address: u32,
+    longest_text: u32,
+    /// Leaf cells and unit cells that name a row, by `form\tmissing\tkind`:
+    /// a unit's row is `MISSING` (`is`), holds a `MISSING` row (`holds`) or
+    /// neither (`no`); `kind` says whether the kind the cell holds is its
+    /// row's `NodeFacts::kind`, only its `display()`, or neither.
+    row_cells: BTreeMap<String, u64>,
+    /// Those whose kind is not their row's `NodeFacts::kind`, by
+    /// `form cell -> kind / display`.
+    row_cell_kind_pairs: BTreeMap<String, u64>,
+    /// Row-1 cells by `holder kind -> cell kind`: whether the kind a holder's
+    /// own content holds follows from the holder's kind alone.
+    row_one_by_holder: BTreeMap<String, u64>,
+    /// The first source example of each `row_cell_kind_pairs` key:
+    /// `label@start..end: text`.
+    row_cell_examples: BTreeMap<String, String>,
     stage_one: StageOne,
+}
+
+/// The form of a cell that names a row.
+#[derive(Clone, Copy)]
+enum Naming {
+    Leaf,
+    Unit,
+}
+
+impl Naming {
+    fn name(self) -> &'static str {
+        match self {
+            Naming::Leaf => "leaf",
+            Naming::Unit => "unit",
+        }
+    }
 }
 
 /// What a read with no row for a fixed token or a unit has to answer from
@@ -120,6 +156,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
     let model = ListModel::of(name);
     let mut tally = Tally { grammar: name.to_string(), corpus: corpus.to_string(), ..Tally::default() };
     for (label, source) in sources {
+        let text = source.as_str();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let parsed = engine.parse_records::<N>(source).expect("a read");
         if let Some(root) = parsed.root {
@@ -154,7 +191,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         let mut pending = vec![root];
         while let Some(at) = pending.pop() {
             if seen.insert(at) {
-                walk_record(arena, at, G::KIND_BITS, &grammar, &mut tally, &mut pending);
+                walk_record(arena, at, G::KIND_BITS, &grammar, &mut tally, &mut pending, (label, text));
             }
         }
     }
@@ -169,7 +206,11 @@ fn kind_name<G: EngineGrammar>(_: &G, kind: KindId) -> String {
     }
 }
 
-fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>) {
+fn kind_id<G: EngineGrammar>(grammar: &G, kind: KindId) -> String {
+    format!("{}#{}", kind_name(grammar, kind), kind.0)
+}
+
+fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, (label, text): (&str, &str)) {
     let header = arena.words(at, 2).expect("a header");
     let (kind, flags) = header_of(header[0], sittir_core::record::PARSED_KIND_BITS);
     if flags != 0 {
@@ -214,7 +255,8 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
         Some(*word)
     })).collect();
     let entry_at_word: HashMap<usize, usize> = word_of.iter().enumerate().map(|(entry, &word)| (word, entry)).collect();
-    let mut named: HashMap<usize, KindId> = HashMap::new();
+    let mut named: HashMap<usize, (KindId, Naming, &'static str)> = HashMap::new();
+    let mut own: Vec<(KindId, Naming)> = Vec::new();
     let record_entry: HashMap<Address, usize> = side.run.iter().enumerate().filter_map(|(entry, run_entry)| match *run_entry { RunEntry::Record { at, .. } => Some((at, entry)), RunEntry::Row { .. } => None }).collect();
     let mut lists: Vec<Vec<usize>> = Vec::new();
     if let Some(shape) = record_shape {
@@ -225,7 +267,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             let words = &record[cell.word as usize..(cell.word + cell.width) as usize];
             match cell.run {
                 None => {
-                    count_cell(words, cell, bits, grammar, tally, pending, "", &mut named);
+                    count_cell(words, cell, bits, grammar, tally, pending, "", &mut named, &mut own);
                 }
                 Some(item_width) => {
                     tally.list_cells.add(1);
@@ -235,7 +277,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                     }
                     let mut items = Vec::new();
                     for item in list.items(arena, item_width).expect("list items") {
-                        match count_cell(item, cell, bits, grammar, tally, pending, "item ", &mut named) {
+                        match count_cell(item, cell, bits, grammar, tally, pending, "item ", &mut named, &mut own) {
                             Some(Item::Row(word)) => items.extend(entry_at_word.get(&word).copied()),
                             Some(Item::Record(child)) => items.extend(record_entry.get(&child).copied()),
                             None => {}
@@ -249,7 +291,26 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             }
         }
     }
-    let named: HashMap<usize, KindId> = named.into_iter().filter_map(|(word, kind)| entry_at_word.get(&word).map(|&entry| (entry, kind))).collect();
+    for (cell_kind, naming) in own {
+        *tally.row_one_by_holder.entry(format!("{}\t{}\t{}", naming.name(), kind_id(grammar, kind), kind_id(grammar, cell_kind))).or_default() += 1;
+        let row_kind = side.at.map(|row| row.kind);
+        let compared = if row_kind == Some(cell_kind) { "kind" } else { "neither" };
+        *tally.row_cells.entry(format!("{}\trow-1\t{compared}", naming.name())).or_default() += 1;
+        let facts = match side.node {
+            None => "no facts",
+            Some(facts) => match (cell_kind == facts.kind, cell_kind == facts.stamped_kind()) {
+                (true, true) => "kind",
+                (true, false) => "kind-only",
+                (false, true) => "display-only",
+                (false, false) => "neither",
+            },
+        };
+        *tally.row_cells.entry(format!("{}\trow-1 node facts\t{facts}", naming.name())).or_default() += 1;
+        if compared != "kind" {
+            *tally.row_cell_kind_pairs.entry(format!("{} row-1 {} -> {}", naming.name(), kind_name(grammar, cell_kind), row_kind.map_or_else(|| "no AT".to_string(), |kind| kind_name(grammar, kind)))).or_default() += 1;
+        }
+    }
+    let named: HashMap<usize, (KindId, Naming, &'static str)> = named.into_iter().filter_map(|(word, named)| entry_at_word.get(&word).map(|&entry| (entry, named))).collect();
     let holder = kind_name(grammar, kind);
     let trivia_holder = extra || kind == KindId::ERROR;
     let mut open: Vec<(usize, String, &'static str)> = Vec::new();
@@ -279,11 +340,35 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                 }
             }
             RunEntry::Row { facts, span, inner } => {
-                if let Some(&cell_kind) = named.get(&entry) {
+                if let Some(&(cell_kind, naming, slot)) = named.get(&entry) {
                     tally.cell_rows_named += 1;
                     if !cell_holds_row_kind(cell_kind, facts) {
                         tally.cell_rows_kind_mismatch += 1;
                         *tally.cell_row_kind_pairs.entry(format!("{} -> {} / {}", kind_name(grammar, cell_kind), kind_name(grammar, facts.kind), kind_name(grammar, facts.stamped_kind()))).or_default() += 1;
+                    }
+                    let missing = match naming {
+                        Naming::Leaf => "-",
+                        Naming::Unit if facts.missing => "is",
+                        Naming::Unit => {
+                            let end = word_of[entry + 1] + inner as usize;
+                            let held = side.run[entry + 1..].iter().zip(&word_of[entry + 1..]).take_while(|&(_, &word)| word < end).any(|(inside, _)| matches!(inside, RunEntry::Row { facts, .. } if facts.missing));
+                            if held { "holds" } else { "no" }
+                        }
+                    };
+                    let compared = match (cell_kind == facts.kind, cell_kind == facts.stamped_kind()) {
+                        (true, true) => "kind",
+                        (true, false) => "kind-only",
+                        (false, true) => "display-only",
+                        (false, false) => "neither",
+                    };
+                    *tally.row_cells.entry(format!("{}\t{missing}\t{compared}", naming.name())).or_default() += 1;
+                    if compared != "kind" {
+                        let key = format!("{}\t{compared}\t{}\t{}\t{}\t{}\t{slot}", naming.name(), kind_id(grammar, cell_kind), kind_id(grammar, facts.kind), kind_id(grammar, facts.stamped_kind()), kind_id(grammar, kind));
+                        tally.row_cell_examples.entry(key.clone()).or_insert_with(|| {
+                            let shown: String = text.get(span.start as usize..span.end as usize).unwrap_or("?").chars().take(60).collect();
+                            format!("{label}@{}..{}: {shown:?}", span.start, span.end)
+                        });
+                        *tally.row_cell_kind_pairs.entry(key).or_default() += 1;
                     }
                 }
                 let role = if named.contains_key(&entry) {
@@ -348,7 +433,7 @@ enum Item {
 }
 
 #[allow(clippy::too_many_arguments, reason = "a cell fills the tally, the pending records and the named rows of its record")]
-fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellShape, bits: u32, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, place: &str, named: &mut HashMap<usize, KindId>) -> Option<Item> {
+fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellShape, bits: u32, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, place: &str, named: &mut HashMap<usize, (KindId, Naming, &'static str)>, own: &mut Vec<(KindId, Naming)>) -> Option<Item> {
     let width = words.len() as u64;
     let cell = Cell::decode_parsed(words, shape, bits).expect("a parsed cell");
     let item = match cell {
@@ -360,13 +445,20 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
         Cell::Absent => "absent",
         Cell::ParsedLeaf { kind, row, .. } => {
             tally.leaf_cells.entry(kind_name(grammar, kind)).or_default().add(width);
+            tally.largest_row = tally.largest_row.max(row.0);
             if row.0 >= 2 {
-                named.insert(row.0 as usize - 2, kind);
+                named.insert(row.0 as usize - 2, (kind, Naming::Leaf, shape.key));
+            } else if row.0 == 1 {
+                own.push((kind, Naming::Leaf));
             }
             "leaf"
         }
-        Cell::ParsedText { .. } => "text",
+        Cell::ParsedText { span } => {
+            tally.longest_text = tally.longest_text.max(span.end - span.start);
+            "text"
+        }
         Cell::Child { at, .. } => {
+            tally.largest_child_address = tally.largest_child_address.max(at.0);
             pending.push(at);
             "child"
         }
@@ -375,8 +467,13 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
             if row.is_none() {
                 tally.units_row_less.add(width);
             }
+            if let Some(row) = row {
+                tally.largest_row = tally.largest_row.max(row.0);
+            }
             if let Some(row) = row.filter(|row| row.0 >= 2) {
-                named.insert(row.0 as usize - 2, kind);
+                named.insert(row.0 as usize - 2, (kind, Naming::Unit, shape.key));
+            } else if row.is_some_and(|row| row.0 == 1) {
+                own.push((kind, Naming::Unit));
             }
             "unit"
         }
