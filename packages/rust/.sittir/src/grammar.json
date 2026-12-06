@@ -7406,8 +7406,15 @@
                 },
                 "named": true,
                 "value": "qualified_identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "generic_type_with_turbofish"
               }
             ]
+          },
+          "metadata": {
+            "fieldSource": "override"
           }
         },
         {

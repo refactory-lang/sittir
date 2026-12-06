@@ -51,6 +51,19 @@ const ARRAY_ATTRIBUTE_WITNESSES = [
 	}
 ] as const;
 
+const STRUCT_PATTERN_TURBOFISH_WITNESSES = [
+	{
+		text: 'fn f(b: S<i32>) { let S::<i32> { a } = b; }\n',
+		form: [{ symbol: 'generic_type_with_turbofish' }, '{', { symbol: 'field_pattern' }, '}'],
+		kind: 'struct_pattern'
+	},
+	{
+		text: 'fn g(b: S<i32>) { let S::<i32> { .. } = b; }\n',
+		form: [{ symbol: 'generic_type_with_turbofish' }, '{', { symbol: 'remaining_field_pattern' }, '}'],
+		kind: 'struct_pattern'
+	}
+] as const;
+
 const TUPLE_ATTRIBUTE_WITNESSES = [
 	{
 		text: 'fn f() { let a = (1, #[a] 2); }\n',
@@ -696,6 +709,10 @@ export default grammar(enrich(base), wire({
 		captured_pattern: reauthored('accepts-invalid-syntax', CAPTURED_TOP_ALT_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_no_top_alt))),
 
 		reference_pattern: reauthored('accepts-invalid-syntax', REFERENCE_OPERAND_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_without_range))),
+
+		struct_pattern: reauthored('rejects-valid-syntax', STRUCT_PATTERN_TURBOFISH_WITNESSES, ($, original) =>
+			replace(original, '0', field('type', choice($._type_identifier, $.scoped_type_identifier, $.generic_type_with_turbofish)))
+		),
 
 		_token_tree_punctuation: vocabulary(($) =>
 			choice(

@@ -51522,7 +51522,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [319, 'type'],
-									kinds: [1, 265],
+									kinds: [1, 247, 265],
 									leaf: 'identifier',
 									texts: [1],
 									pattern: {

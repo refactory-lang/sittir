@@ -11095,7 +11095,7 @@ function buildStructPattern$with(node: Held, setter: string, args: readonly unkn
 	const config = node[INPUT] as T.StructPattern.Config;
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericTypeWithTurbofish>) =>
 				rebuilt(node, handle, () => buildStructPattern({ ...config, type: value }))
 			);
 		case 'fields':

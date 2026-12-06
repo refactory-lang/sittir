@@ -11003,7 +11003,7 @@ export function wrapStructPattern(data: T.StructPattern, tree: TreeHandle): T.St
 		...data,
 		$type: TSKindId.StructPattern as const,
 		type() {
-			return hydrateSlot<T.Identifier | T.ScopedTypeIdentifier>(this, '_type', tree);
+			return hydrateSlot<T.Identifier | T.ScopedTypeIdentifier | T.GenericTypeWithTurbofish>(this, '_type', tree);
 		},
 		fields() {
 			return hoistRead(
@@ -27442,7 +27442,7 @@ function viewTupleStructPattern(data: RecordPosition, tree: TreeHandle): T.Tuple
 }
 
 function viewStructPattern$type(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedTypeIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifier | T.GenericTypeWithTurbofish>(this, 2, 3, 1, 2);
 }
 function viewStructPattern$fields(this: RecordHandle) {
 	return hoistRead(

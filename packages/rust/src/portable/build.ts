@@ -82040,7 +82040,7 @@ const pattern_expression_call_construct$319_type = (value: pattern_expression_ca
 		return unnumbered('pattern.expression.call.construct.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 265])) return value;
+		if (seated(value, [1, 247, 265])) return value;
 		return unseated('pattern.expression.call.construct.type', value);
 	}
 	switch (value.$path) {
@@ -82051,7 +82051,7 @@ const pattern_expression_call_construct$319_type = (value: pattern_expression_ca
 			return identifier_qualified$265(value);
 		case 'turbofish':
 		case 'type.generic.turbofish':
-			return unbuilt('pattern.expression.call.construct.type', value);
+			return type_generic_turbofish$247(value);
 		default:
 			return unbuilt('pattern.expression.call.construct.type', value);
 	}

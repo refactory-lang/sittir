@@ -6511,6 +6511,10 @@
         "required": true,
         "types": [
           {
+            "type": "generic_type_with_turbofish",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
