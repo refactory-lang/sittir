@@ -4,6 +4,7 @@ import {
 	addressOf,
 	cellFormatOf,
 	chunkOf,
+	decodeLinkedLeaf,
 	decodeListCell,
 	decodeParsedCell,
 	decodeSideDelimiter,
@@ -43,6 +44,17 @@ const fixture = JSON.parse(
 		readonly words: readonly number[];
 	}[];
 	readonly addresses: readonly { readonly chunk: number; readonly word: number; readonly address: number }[];
+	readonly links: readonly {
+		readonly kind: number;
+		readonly at: number;
+		readonly holder: number;
+		readonly site: readonly [number, number] | null;
+		readonly start: number;
+		readonly spanEnd: number;
+		readonly leading: boolean;
+		readonly trailing: boolean;
+		readonly words: readonly number[];
+	}[];
 };
 
 function expected(entry: Entry): RecordCell {
@@ -92,6 +104,26 @@ describe('the record cell decoder reads what the native codec writes', () => {
 	it('decodes a cell at its offset in a record', () => {
 		const entry = fixture.parsed.cells.find((cell) => cell.form === 'parsedLeaf' && cell.row !== 1)!;
 		expect(decodeParsedCell(recordsOf(fixture.parsed.chunks), holder, [7, 7, ...entry.words], 2, entry.forms)).toEqual(expected(entry));
+	});
+
+	it("decodes each link's holder, site and span as the native codec writes them", () => {
+		const [chunk] = fixture.parsed.chunks;
+		const records = recordsOf([{ chunk: chunk!.chunk, words: [...chunk!.words, ...fixture.links.flatMap((link) => link.words)] }]);
+		fixture.links.forEach((link, at) => {
+			expect(wordOf(link.at, format!)).toBe(chunk!.words.length + at * format!.linkWords);
+			const changed = { leading: link.leading, trailing: link.trailing };
+			expect(decodeLinkedLeaf(records, link.at, link.kind, changed)).toEqual({ form: 'linkedLeaf', kind: link.kind, at: link.at, holder: link.holder, site: link.site ?? undefined, span: { start: link.start, end: link.spanEnd }, changed });
+		});
+	});
+
+	it('refuses a link naming no holder, a site past what a node id holds, or a span ending before it starts', () => {
+		const [header, holder] = fixture.links[0]!.words;
+		const { wordBits, itemBits } = format!.nodeId;
+		const decode = (words: readonly number[]) => () => decodeLinkedLeaf(recordsOf([{ chunk: 1, words: [0, header!, ...words] }]), addressOf(1, 1, format!), 12, { leading: false, trailing: false });
+		expect(decode([0, 2, 3, 7])).toThrow(/names no holder/);
+		expect(decode([holder!, 2 ** (wordBits + itemBits) + 2, 3, 7])).toThrow(/a site past what a node's id holds/);
+		expect(decode([holder!, 2 ** wordBits, 3, 7])).toThrow(/a site past what a node's id holds/);
+		expect(decode([holder!, 2, 7, 3])).toThrow(/ending before it starts/);
 	});
 
 	it('decodes every list cell, and packs and splits every address', () => {

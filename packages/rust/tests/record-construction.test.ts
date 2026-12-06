@@ -237,6 +237,17 @@ describe('record construction', () => {
 		expect(asNode((fn.body as () => unknown)()).$equals(body)).toBe(true);
 	});
 
+	it('keeps the $type of a type name it holds by link, as object storage does', () => {
+		const types = (engine: typeof objects): number[] => {
+			const content = (engine.parse('type A = Foo;\n').statements()[0] as unknown as { value(): Built }).value();
+			const call = engine.build.callExpression({ function: content as never, arguments: engine.build.arguments() }) as unknown as { function(): Built };
+			return [content.$type, call.function().$type];
+		};
+		const [parsed, linked] = types(records);
+		expect(linked).toBe(parsed);
+		expect(types(records)).toEqual(types(objects));
+	});
+
 	it('renders a built record natively, as the object builders render the same tree', () => {
 		expect(records.render(build(records) as never).toString()).toBe(objects.render(build(objects) as never).toString());
 	});

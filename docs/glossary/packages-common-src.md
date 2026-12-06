@@ -1487,7 +1487,7 @@ The one number a node's coordinate gives the native side: a parsed tree's descen
 
 Splits a key `coordinateIndex` made back into its holder's address and packed site, site 0 for a record's own address. `Arena.rebuiltFromParsed` writes the two into a rebuilt record's name.
 
-### `packages/common/src/node-data.ts::packedSite`
+### `packages/common/src/record-cell.ts::packedSite`
 
 A cell site packed as the native side packs it, the item above the word in `NodeIdFormat`'s bits. Word 0 holds no cell, so 0 means no site. It refuses a word past those bits, and an item past them with `leafItemPastNames`.
 
@@ -1495,9 +1495,13 @@ A cell site packed as the native side packs it, the item above the word in `Node
 
 The portable reader's `$errors` for a node: its tree's regions, or, when its parse kept no tree, the arena's for that parse (`Arena.errorsOf`).
 
-### `packages/common/src/node-data.ts::unpackedSite`
+### `packages/common/src/record-cell.ts::unpackedSite`
 
-The slot word and item a packed site holds: the inverse of `packedSite`, for a site `keyName` splits off a key or a read's list of replaced ranges names.
+The slot word and item a packed site holds: the inverse of `packedSite`, for a site `keyName` splits off a key, a read's list of replaced ranges names, or a link record names (`decodeLinkedLeaf`).
+
+### `packages/common/src/record-cell.ts::decodeLinkedLeaf`
+
+Decodes a link record, the JavaScript twin of the native link decode in `Cell::decode_built`, pinned to it by the shared fixture `arena/cell-forms.json`. A link record is five words: its header (kind and the link flag), its holder's address, the node's site there (`packedSite`, 0 for the holder's own node), and the node's byte span. It keeps the span the holder could give back, since reading the holder's row costs more than the two words. It refuses a link naming no holder, a site past what a node's id holds, and a span ending before it starts. `decodeBuiltCell` reads a built cell naming a link through it; it reads only the link's own words.
 
 ### `packages/common/src/runtime.ts::SplicedEnvelope`
 

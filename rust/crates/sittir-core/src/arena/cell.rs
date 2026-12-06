@@ -114,9 +114,11 @@ impl HeaderLayout {
     }
 }
 
-/// A link record's words: its header, an empty side word, then the parsed
-/// node's tree, row, subtree end, record (0 for none) and byte span.
-pub const LINK_WORDS: u32 = 8;
+/// A link record's words: its header, then the address of the read's
+/// record that holds the node it names, that node's site there
+/// (`NodeId::packed_site`), 0 for the content that shares the record's own
+/// row, and the node's byte span.
+pub const LINK_WORDS: u32 = 5;
 
 /// The chunk-0 offset a built blank arm names: all ones, so the arm is apart
 /// from word 0, an unset slot, and from every unit's kind.
@@ -188,12 +190,9 @@ pub enum Cell {
     /// A parsed unit as a render names it, by `id` as `NamedLeaf` is.
     NamedUnit { kind: KindId, id: crate::types::NodeId },
     /// A node a read left with no record of its own, which a built record
-    /// holds through the link record at `at`: the cell row `row` of the
-    /// read's record at `holder` (1 for the content that shares the record's
-    /// own row, the word its entry starts at in its run plus 2 otherwise),
-    /// its byte span, whose
-    /// text is its source's, and the edges whose neighbour this holder
-    /// changed. Its sides are its row's.
+    /// holds through the link record at `at`: `name`, its holder and its
+    /// site there, its byte span, whose text is its source's, and the edges
+    /// whose neighbour this holder changed. Its sides are its row's.
     ReadLeaf { kind: KindId, at: Address, name: crate::types::NodeId, span: Span, changed: ChangedEdges },
     /// A captured interior string of a built node: its text in the string table.
     BuiltText { text: StringRef },
@@ -552,18 +551,9 @@ fn record_kind(kind: KindId, bits: u32) -> Result<u32, ArenaError> {
 /// holder's cell marks.
 fn linked(arena: &dyn ArenaRead, at: Address, kind: KindId, changed: ChangedEdges) -> Result<Cell, ArenaError> {
     let words = arena.words(at, LINK_WORDS)?;
-    if words[1] != 0 {
-        return Err(malformed("link record side", words[1]));
-    }
-    if words[5] != 0 {
-        return Err(malformed("link record", words[5]));
-    }
-    let holder = record(words[2])?.0;
-    let name = match words[3] {
-        0 => crate::types::NodeId::record(holder),
-        word => crate::types::NodeId::try_leaf(holder, word, words[4]).ok_or(malformed("link site", word))?,
-    };
-    Ok(Cell::ReadLeaf { kind, at, name, span: span(words[6], words[7])?, changed })
+    let holder = record(words[1])?.0;
+    let name = crate::types::NodeId::of_packed(holder, words[2]).ok_or(malformed("link site", words[2]))?;
+    Ok(Cell::ReadLeaf { kind, at, name, span: span(words[3], words[4])?, changed })
 }
 
 /// A list slot's cell: the address of its run of item cells and the items
@@ -872,7 +862,9 @@ mod tests {
     /// The arena the fixture's parsed cells name, as a read writes it: a
     /// parent and a child record, then the holder's side record, whose run
     /// holds the child, a leaf shown as an alias, a `MISSING` unit and a
-    /// leaf in a field, then the holder. Its words are the fixture's.
+    /// leaf in a field, then the run of a list of two leaves, then the
+    /// holder, holding a leaf at word 2 and the list at word 3. Its words
+    /// are the fixture's.
     fn parsed_fixture() -> (serde_json::Value, BuiltImage, Address) {
         let fixture: serde_json::Value = serde_json::from_str(include_str!("cell-forms.json")).expect("the fixture parses");
         let parsed = fixture["parsed"].clone();
@@ -894,7 +886,8 @@ mod tests {
         }
         .write(&mut |words| Ok(BuiltImage::words(&mut image, words)))
         .expect("a side record");
-        let holder = image.record(KindId(20), HEADER_WORDS, &[(1, side.0)]);
+        let list = image.run(&[13 << 2 | parsed_tag::LEAF, 4 << 2 | parsed_tag::LEAF]);
+        let holder = image.record(KindId(20), HEADER_WORDS + 2, &[(1, side.0), (2, 4 << 2 | parsed_tag::LEAF), (3, list)]);
         for chunk in parsed["chunks"].as_array().expect("chunks") {
             assert_eq!(image.chunk(fixture_number(chunk, "chunk")).map(<[u32]>::to_vec), Some(fixture_numbers(chunk, "words")), "{chunk}");
         }
@@ -1002,6 +995,37 @@ mod tests {
     }
 
     #[test]
+    fn a_link_names_its_node_by_its_holder_and_site_and_keeps_its_kind_and_span() {
+        let (parsed, mut image, holder) = parsed_fixture();
+        let bits = fixture_number(&parsed, "kindBits");
+        let fixture: serde_json::Value = serde_json::from_str(include_str!("cell-forms.json")).expect("the fixture parses");
+        for entry in fixture["links"].as_array().expect("links") {
+            let Cell::ReadLeaf { kind, at, name, span, .. } = built_fixture_cell(entry) else { panic!("{entry} is no link") };
+            assert_eq!(name.address(), holder.0, "{entry}");
+            assert_eq!(image.link(kind, name, span), at, "{entry}");
+            assert_eq!(ArenaRead::words(&image, at, LINK_WORDS).map(<[u32]>::to_vec), Ok(fixture_numbers(entry, "words")), "{entry}");
+            assert_eq!(Cell::decode_built(CellWord(fixture_number(entry, "word")), &image, bits), Ok(built_fixture_cell(entry)), "{entry}");
+        }
+    }
+
+    #[test]
+    fn a_malformed_link_is_refused() {
+        let (parsed, mut image, holder) = parsed_fixture();
+        let bits = fixture_number(&parsed, "kindBits");
+        let link = with_kind(KindId(12), bits).expect("a kind") | flag::LINK << bits;
+        let past = 1 << (crate::types::NodeId::WORD_BITS + crate::types::NodeId::ITEM_BITS);
+        for (words, why) in [
+            ([link, 0, 2, 3, 7], "no holder"),
+            ([link, holder.0, past | 2, 3, 7], "a site past the packed site's bits"),
+            ([link, holder.0, 2, 7, 3], "a span ending before it starts"),
+        ] {
+            let at = BuiltImage::words(&mut image, &words);
+            let decoded = Cell::decode_built(CellWord::of(at, ChangedEdges::default()).expect("a cell"), &image, bits);
+            assert!(matches!(decoded, Err(ArenaError::Malformed { .. })), "{why}: {decoded:?}");
+        }
+    }
+
+    #[test]
     fn every_built_form_is_decoded_as_the_shared_fixture_holds_it() {
         let fixture: serde_json::Value = serde_json::from_str(include_str!("cell-forms.json")).expect("the fixture parses");
         let built = &fixture["built"];
@@ -1013,8 +1037,6 @@ mod tests {
         let text = image.entry(KindId::BLANK, "ab");
         image.entry(KindId::ERROR, "?");
         let record = image.record(KindId(14), 3, &[(2, built_cell(name, ChangedEdges { leading: true, trailing: false }))]);
-        image.link(KindId(14), crate::types::NodeId::leaf(5000, 3, 2), Span { start: 2, end: 9 });
-        image.link(KindId(16), crate::types::NodeId::record(5000), Span { start: 4, end: 8 });
         image.run(&[built_cell(record, ChangedEdges::default()), built_cell(text, ChangedEdges::default())]);
         for chunk in built["chunks"].as_array().expect("chunks") {
             let n = fixture_number(chunk, "chunk");

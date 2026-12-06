@@ -646,7 +646,7 @@ impl ArenaChunks {
                 let header = self.word(at)?;
                 match header_of(header, self.kind_bits) {
                     (_, flag::LINK) => {
-                        let holder = self.word(at.offset(2).ok_or(malformed("link record", at.0))?)?;
+                        let holder = self.word(at.offset(1).ok_or(malformed("link record", at.0))?)?;
                         self.drop_cell(Address(holder), walk)?;
                     }
                     (kind, 0) if self.parsed_chunk(at.chunk()) => self.release_parsed(at, kind, walk)?,
@@ -1101,7 +1101,7 @@ mod tests {
         let mut built = Builder::new();
         let holder = ParsedWriter::new(&mut built.arena).push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
         built.arena.adopt(holder).expect("the link holds it");
-        let link = built.place(&[with_kind(LEAF, BITS).expect("a kind") | flag::LINK << BITS, 0, holder.0, 1, 2, 0, 0, 3], 1);
+        let link = built.place(&[with_kind(LEAF, BITS).expect("a kind") | flag::LINK << BITS, holder.0, crate::types::NodeId::leaf(holder.0, 2, 0).packed_site(), 0, 3], 1);
         built.release(link, false).expect("released");
         assert_eq!(built.arena.count_of(holder), Ok(1), "the read still holds it");
     }

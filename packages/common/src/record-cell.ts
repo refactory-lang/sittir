@@ -539,6 +539,32 @@ export function decodeParsedCell(records: RecordWords, holder: number, words: Ar
 	}
 }
 
+export function packedSite(site: CellSite | undefined, format: NodeIdFormat): number {
+	if (site === undefined) return 0;
+	const [word, item] = site;
+	if (word <= 0 || word >= 2 ** format.wordBits) throw new Error(`the site at word ${word} is past the ${2 ** format.wordBits} words a record takes in arena storage`);
+	if (item >= 2 ** format.itemBits) throw new Error(leafItemPastNames(item, format));
+	return item * 2 ** format.wordBits + word;
+}
+
+export function unpackedSite(site: number, format: NodeIdFormat): readonly [word: number, item: number] {
+	return [site % 2 ** format.wordBits, Math.floor(site / 2 ** format.wordBits)];
+}
+
+export function decodeLinkedLeaf(records: RecordWords, at: number, kind: number, changed: { readonly leading: boolean; readonly trailing: boolean }): RecordCell {
+	const { format } = records;
+	const start = wordOf(at, format);
+	const link = records.words(at, format.linkWords);
+	const holder = link[start + 1]!;
+	if (holder === 0) throw new Error(`the link record at ${at} names no holder`);
+	const packed = link[start + 2]!;
+	const site = packed === 0 ? undefined : unpackedSite(packed, format.nodeId);
+	if (site !== undefined && (site[0] === 0 || site[1] >= 2 ** format.nodeId.itemBits)) throw new Error(`the link record at ${at} names a site past what a node's id holds`);
+	const span = { start: link[start + 3]!, end: link[start + 4]! };
+	if (span.start > span.end) throw new Error(`the link record at ${at} spans ${span.start} to ${span.end}, ending before it starts`);
+	return { form: 'linkedLeaf', kind, at, holder, site, span, changed };
+}
+
 /**
  * The list a list slot's one word names in `records`: its run's first item and the items in it. A run opens with its length; 0 is the empty list.
  *

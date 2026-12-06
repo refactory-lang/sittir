@@ -317,16 +317,14 @@ impl<'a> BuiltWriter<'a> {
 
     /// The link record naming the node of `kind` that `name` names, a node
     /// a read left with no record of its own, held by the cell naming it and
-    /// holding its holder's record once more:
-    /// its holder, then the word and item of its site, both 0 for its
-    /// holder's own node, and its byte span.
+    /// holding its holder's record once more: its holder, then its packed
+    /// site there, 0 for its holder's own node, and its byte span.
     ///
     /// # Errors
     ///
     /// As `header` and `place`.
     pub fn link(&mut self, kind: KindId, name: crate::types::NodeId, span: Span) -> Result<Address, ArenaError> {
-        let [word, item] = name.site().unwrap_or([0, 0]);
-        let words = [self.header(kind, flag::LINK)?, 0, name.address(), word, item, 0, span.start, span.end];
+        let words = [self.header(kind, flag::LINK)?, name.address(), name.packed_site(), span.start, span.end];
         debug_assert_eq!(words.len(), LINK_WORDS as usize);
         self.hold_read(Address(name.address()))?;
         self.place(&words, 1)

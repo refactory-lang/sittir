@@ -1,8 +1,8 @@
 {
 	"parsed": {
 		"kindBits": 9,
-		"holder": 16412,
-		"chunks": [{ "chunk": 1, "words": [21, 0, 14, 0, 27649, 20, 0, 30, 16384, 1140850707, 20, 1, 15, 2147483648, 16386, 1140850701, 3, 7, 0, 12, 268435471, 8, 8, 0, 67305488, 9, 12, 0, 20, 16388] }],
+		"holder": 16415,
+		"chunks": [{ "chunk": 1, "words": [21, 0, 14, 0, 27649, 20, 0, 30, 16384, 1140850707, 20, 1, 15, 2147483648, 16386, 1140850701, 3, 7, 0, 12, 268435471, 8, 8, 0, 67305488, 9, 12, 0, 2, 53, 17, 20, 16388, 17, 65648] }],
 		"cells": [
 			{ "forms": 1, "form": "absent", "words": [0] },
 			{ "forms": 1, "form": "child", "kind": 14, "at": 16386, "leading": false, "trailing": false, "words": [65544] },
@@ -28,7 +28,7 @@
 	"built": {
 		"kindBits": 9,
 		"linkFlag": 1,
-		"linkWords": 8,
+		"linkWords": 5,
 		"chunks": [
 			{
 				"chunk": 1,
@@ -36,7 +36,7 @@
 			},
 			{
 				"chunk": 2,
-				"words": [14, 0, 65537, 526, 0, 5000, 3, 2, 0, 2, 9, 528, 0, 5000, 0, 0, 0, 4, 8, 2, 131072, 65568]
+				"words": [14, 0, 65537, 2, 131072, 65568]
 			}
 		],
 		"cells": [
@@ -49,30 +49,6 @@
 				"leading": false,
 				"trailing": true,
 				"word": 131074
-			},
-			{
-				"form": "linkedLeaf",
-				"kind": 14,
-				"at": 32771,
-				"holder": 5000,
-				"site": [3, 2],
-				"start": 2,
-				"spanEnd": 9,
-				"leading": true,
-				"trailing": false,
-				"word": 131085
-			},
-			{
-				"form": "linkedLeaf",
-				"kind": 16,
-				"at": 32779,
-				"holder": 5000,
-				"site": null,
-				"start": 4,
-				"spanEnd": 8,
-				"leading": false,
-				"trailing": false,
-				"word": 131116
 			},
 			{
 				"form": "builtLeaf",
@@ -95,10 +71,16 @@
 			{ "form": "builtText", "offset": 16392, "len": 2, "word": 65568 }
 		],
 		"lists": [
-			{ "word": 131148, "run": 32788, "len": 2 },
+			{ "word": 131084, "run": 32772, "len": 2 },
 			{ "word": 0, "run": 0, "len": 0 }
 		]
 	},
+	"links": [
+		{ "form": "linkedLeaf", "kind": 12, "at": 16419, "holder": 16415, "site": [2, 0], "start": 3, "spanEnd": 7, "leading": true, "trailing": false, "word": 65677, "words": [524, 16415, 2, 3, 7] },
+		{ "form": "linkedLeaf", "kind": 16, "at": 16424, "holder": 16415, "site": [3, 0], "start": 9, "spanEnd": 12, "leading": false, "trailing": false, "word": 65696, "words": [528, 16415, 3, 9, 12] },
+		{ "form": "linkedLeaf", "kind": 12, "at": 16429, "holder": 16415, "site": [3, 1], "start": 3, "spanEnd": 7, "leading": false, "trailing": false, "word": 65716, "words": [524, 16415, 35, 3, 7] },
+		{ "form": "linkedLeaf", "kind": 19, "at": 16434, "holder": 16415, "site": null, "start": 0, "spanEnd": 30, "leading": false, "trailing": true, "word": 65738, "words": [531, 16415, 0, 0, 30] }
+	],
 	"sides": [
 		{
 			"row": { "kind": 4, "start": 3, "endByte": 8 },
