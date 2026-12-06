@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A parsed node is the same view as a built one: no registry, equality by address through `$equals`, a built leaf that is plain data until it is placed, object storage's members written once per kind, every parsed cell one word, as a built cell is, and a link record holding only what its node can't give back.
+**Goal:** A parsed node is the same view as a built one: no registry, equality by address through `$equals`, a built leaf that is plain data until it is placed, object storage's members written once per kind, every parsed cell one word, as a built cell is, and a link record holding only what its node can't give back, or gives back at more cost than the words that keep it.
 
-**Architecture:** Arena storage's record views are already a plain literal of the record's position and shared per-kind functions; what still sets a parsed view apart is the registry (`packages/common/src/identity.ts`), which Task 1 removes in both storages, with `$equals` in its place. Task 2 makes a leaf builder return its kind, text, `$render` and `$engine` only, with a view and its members made when the placed leaf is read; `$with` and `$trivia` stay objects. Task 3 moves object storage's wraps and builders from per-node closures to per-kind shared functions. Task 5 makes every parsed cell one word: a child or a unit is the built cell's word, and a leaf names its row. Task 6 makes a link record name its node by its holder and packed site, and read its span from the holder.
+**Architecture:** Arena storage's record views are already a plain literal of the record's position and shared per-kind functions; what still sets a parsed view apart is the registry (`packages/common/src/identity.ts`), which Task 1 removes in both storages, with `$equals` in its place. Task 2 makes a leaf builder return its kind, text, `$render` and `$engine` only, with a view and its members made when the placed leaf is read; `$with` and `$trivia` stay objects. Task 3 moves object storage's wraps and builders from per-node closures to per-kind shared functions. Task 5 makes every parsed cell one word: a child or a unit is the built cell's word, and a leaf names its row. Task 6 makes a link record name its node by its holder and packed site, and keep its span, since recovering the span from the holder costs more than the two words that keep it.
 
 **Tech Stack:** TypeScript (ESM, `.ts` imports), Rust (`sittir-core`) and cargo for Task 5, the codegen emitters, vitest, `tsrs`, oxlint, the paired-refs CI run.
 
@@ -33,7 +33,7 @@ The maintainer, 2026-12-01: "Can prototype take up the next tasks altogether as 
 - **No step stops for a ruling before code.** Task 5's and Task 6's Step 1 findings and measurements go in the PR body, and the choices they leave open are made as each step says, then judged at the merge question. Public items are built without rows first and listed in the PR body.
 - **First, the row Task 1 left open** (the maintainer, 2026-12-02: "Take it out of the merge question"). Regex's built non-ASCII first text read was slower than master on both runners at Task 1's final head: ×1.17 [1.12, 1.18] on arm and ×1.12 [1.01, 1.28] on x64, with A/A 0.97 and 0.99. Arena is still faster than object on that row (0.57 and 0.74), and object slowed ×1.18 on arm too. The row appeared when the harness began timing reads in functions of their own. A layout check ruled out a change of shape: the first read adds no property, and every leaf keeps its properties in-object. A repeat on the same head did not confirm it: ×1.21 [0.85, 1.31] on arm and ×1.10 [0.99, 1.54] on x64, with neither interval wholly above 1. The profile shows the same time under the timed read on arm in every version (320–324 µs a batch), and no collection in the timed window. Only the largest set, 8,580 leaves, leans. The unproven hypothesis is the Neoverse-N2's 1 MiB L2: at 128 B a view (136 B with the ruled `$equals` slot) that set straddles it. Task 2 turns half that set into plain frozen literals, so the row is measured again on Task 2's head and on each PR's head under the gate. If it is worse there, and the cause is the `$equals` slot's size, that is a question for the maintainer, since the slot is ruled.
 - **What still stops the work:** a stop condition a task names, a failed gate, or an arena row slower than master's on any CI CPU. Prototype reports it to brainstorm with its cases and numbers, and nothing is reverted to pass a gate.
-- **Two master gaps are measured on each PR's head, not fixed here:** arena's first leaf text read against object's, and python's pipeline after the GC against object's, each on the arm and x64 runners. The fix is the next PR (the arena plan's order).
+- **Three master gaps are measured on each PR's head, not fixed here:** arena's first leaf text read against object's, python's pipeline after the GC against object's, and arena's parsed acquire against object's, which Task 5's one-word cell widened (§ Task 5, its gate's ruling), each on the arm and x64 runners. The fix is the next PR from master (the arena plan's order); the acquire gap joins it by the maintainer's ruling at Task 5's gate, 2026-12-06 ("Planned trade; fix from master next").
 - **Prototype reports to brainstorm only at a stop or when the PR is ready.**
 
 ## Review Focus
@@ -49,7 +49,7 @@ The maintainer, 2026-12-01: "Can prototype take up the next tasks altogether as 
 9. A `MISSING` unit inside a list, for example rust `fn f( {`: its kind comes from its row. The parity fixtures' `with_errors` cover it.
 10. A leaf at row 1, sharing its holder's own node: its kind and span come from the holder's side record `AT`. Test: Task 5, Step 2 (the shared fixture `cell-forms.json` holds one).
 11. A linked leaf the parser shows as an alias, or whose kind was restamped: its `$type` and render are as today. Test: Task 6, Step 2 (`a_linked_alias_or_restamped_leaf_keeps_its_type`).
-12. A link to content with no record of its own, which shares its holder's own row: its span comes from the holder. Test: Task 6, Step 2 (`a_link_to_content_with_no_record_reads_its_holders_span`).
+12. A link to content with no record of its own, which shares its holder's own row: the span the link keeps is the one its holder gives for that content. Test: Task 6, Step 2 (`a_link_to_content_with_no_record_reads_its_holders_span`).
 13. One parsed leaf placed in two built holders, then one released: the other still renders, and every count balances. Test: Task 6, Step 2 (`placing_and_releasing_one_leaf_twice_keeps_its_counts`).
 14. A linked leaf kept after its original root is released: it renders from the holder its link holds. Test: Task 6, Step 2 (`a_linked_leaf_outlives_its_roots_release`).
 15. A comment written beside a linked leaf, or a replaced range over its source: both render as today. Test: Task 6, Step 2 (`trivia_and_a_replacement_range_render_at_a_linked_leaf`).
@@ -285,6 +285,11 @@ A slot that can hold captured text is two words. Every other slot, and every lis
 - Captured text is `[len << 2 | 3, start]`: a start keeps all 32 bits, and the length takes 30.
 - A row and a record address each take 30 bits, as a built cell's address does (`CellWord::of`). A larger one is refused by name when the read writes it, as a row past its field is today (`CellShape::pack`).
 
+**Ruled by the maintainer at the gate, 2026-12-06 ("Planned trade; fix from master next"):**
+- Arena's parsed acquire, ×1.14–1.22 over master's arena on every grammar (paired run 47596845162, ARM64 Neoverse-N2), is a planned trade for what the one-word cell saves: deep-read words down 18 to 21%, and unread arena memory down 12 to 17%.
+- Rust's edit, ×1.027 [1.005, 1.042] on the same run, is ruled with it ("Rule it with acquire").
+- The arena-over-object acquire gap it widens is the next PR's work from master, with the other master gaps (§ Tasks 2–6 land as one PR).
+
 **Files:**
 - Modify `rust/crates/sittir-core/src/arena/cell.rs`: `Cell::encode_parsed`, `Cell::decode_parsed`, `CellShape::{pack, unpack, payload_start}`, `parsed_tag`, `PARSED_FORMS`, `parsed_record`, `parsed_cell_walk`; and the shared fixture `arena/cell-forms.json`.
 - Modify the callers of `Cell::decode_parsed` and `Cell::encode_parsed` (Infigraph, master `0874ccef3`): `arena/hydrate.rs` (`Hydration::cell`, `Hydration::list`), `arena/run_nodes.rs` (`Walk::holds_unit`, `Walk::listed_into`, `Walk::slot_edge`), `arena/view.rs` (`RecordCtx::slot_cell`, `RecordCtx::item_cell`), `arena/site.rs` (`parsed_cell`, `visit_row_sites`).
@@ -343,10 +348,21 @@ The maintainer, 2026-12-01, on a brief from Codex, reopens the arena spec's "The
 
 | link | words | what it stops storing |
 |---|---|---|
-| three words (preferred) | `[kind \| LINK, holder, packed site]` | the side word, the empty word, the slot word and item apart, and the span |
+| three words | `[kind \| LINK, holder, packed site]` | the side word, the empty word, the slot word and item apart, and the span |
 | four words | `[kind \| LINK, 0, holder, packed site]` | the same, but keeps the side word the record header has |
+| five words (ruled) | `[kind \| LINK, holder, packed site, start, end]` | the side word, the empty word, and the slot word and item apart |
 
 The four-word link is taken only for a correctness, speed or implementation advantage Step 1 shows. No field stays to keep an old offset.
+
+**Ruled by the maintainer, 2026-12-06 ("5 words, span kept").** The link is `[kind | LINK, holder, packed site, start, end]`, in place of the three words Step 1 set as its default. The rule that a link keeps a span only when the target can't give it back gains one stated exception: a link keeps a span the target gives back when recovering it costs more than the two words that keep it. Prototype measured where the span comes from, local macOS arm:
+
+| the span | what it costs |
+|---|---|
+| recovered at decode | render preparation 50 chunk lookups a built record, against its ceiling of 27 (`PREPARE_LOOKUPS_A_BUILT_RECORD`); linked acquire ×1.13–1.23 |
+| recovered at first text | first text ×2.36–2.67; reread ×1.22–1.29 |
+| kept in the link | **every row at head's speed** |
+
+Step 6's theory is then five words: 20 bytes, not 32, or 24, not 36, with its cell, before allocation overhead.
 
 **Rulings that stay:**
 - Parsed and built records share one arena and one address space.
@@ -372,8 +388,8 @@ The four-word link is taken only for a correctness, speed or implementation adva
 - Step 1 lists every other reader, writer, validator and release path it finds, generated code included.
 
 **Interfaces:**
-- Consumes: `NodeId::{packed_site, of_packed, site, address}` (`types.rs`), and Task 5's `Cell::decode_parsed`, through which a link recovers its span from its holder's cell at its site.
-- Produces: `LINK_WORDS` at the ruled width. `Cell::ReadLeaf` keeps its fields (`kind`, `at`, `name`, `span`, `changed`). Its `span` is read from the holder, and so is its `kind` where Step 1 shows the target gives it back.
+- Consumes: `NodeId::{packed_site, of_packed, site, address}` (`types.rs`), and Task 5's `Cell::decode_parsed` only where a link reads its kind from its holder's cell at its site. A link keeps its span, so it recovers none.
+- Produces: `LINK_WORDS` at the ruled five words, and the JavaScript constant with it. `Cell::ReadLeaf` keeps its fields (`kind`, `at`, `name`, `span`, `changed`). Its `span` is the link's own `start` and `end`; its `kind` is read from the holder where Step 1 shows the target gives it back.
 - Public items: Step 1 says whether the addon's `LINK_RECORD_WORDS` export counts as public. It is in the native typings, not reachable through `createEngine` (not checked).
 
 - [ ] **Step 1: Audit, and choose.** Put in the PR body:
