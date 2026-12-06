@@ -72,6 +72,7 @@ That alone does not keep master green. CI's "Regenerate every grammar" step runs
 16. The list given picks a struct pattern's form (2026-12-05; Task 1d Part A). Two changes ride it: `lastPickOf` tests a last arm whose presence test requires a slot its kind leaves optional, and one stamped fact names the slots a refusal needs, in both builds (Part A, Step 4).
 17. `hidden-terminal-nonliteral` is one of `alias-shape`'s provoking codes (2026-12-05; Task 1d Part C, Steps 1 and 2).
 18. A one-value slot whose kind-taking seats all sit in an optional member of their container, each taking a kind that isn't a text leaf (the model's `textLeaf`), leaves the presence test's `required` (2026-12-06). 33531ebcf, narrowed by c6376e4ac: a seat that takes a text leaf reads `''` when its member holds nothing, so its slot is never absent. Go's `type.object` is the only path that changes, so `struct{}` builds; rust's doc comments keep `$value` required, and no API row follows. The `emptyContainer` stamp was set aside: on a list route it means an absent slot leaves the container out.
+19. Enrich's hoist mints no visible-group display over the grammar's word, so C#'s `identifier_token` goes and its enriched stage raises `hidden-terminal-nonliteral` on `identifier` (2026-12-06, "Approve the removal"; Task 1d Part C, Step 3).
 
 **Tooling that rides another ruling.** These are fixes brainstorm approved on the branch, each on the basis named, not grants from the user:
 - 3f895e06f: an arm's spelled tests claim the values they name, so no other arm builds them. A Codex review found it on this branch (java's qualified `super`, and rust's `self` and typescript's `this` receivers), and it was fixed where found (2026-12-04).
@@ -296,7 +297,8 @@ Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
 - **Today** (7023fd1a8):
   - The word is the hidden `_identifier_token`, and `identifier: choice($._identifier_token, $._reserved_identifier)`. `_reserved_identifier` holds the 22 contextual keywords: `alias`, `ascending`, `by`, `descending`, `equals`, `file`, `from`, `global`, `group`, `into`, `join`, `let`, `notnull`, `on`, `orderby`, `scoped`, `select`, `unmanaged`, `var`, `when`, `where` and `yield`.
   - Enrich shows the hidden word as a display, `identifier_token`. So an ordinary name reads `(identifier (identifier_token))` and a contextual keyword reads `(identifier)`. Enrich also names `identifier`'s two arms as variants, `token` and `reserved_identifier`.
-  - On the merge the display goes with the other word displays, and the hidden word under `identifier` raises the blocking `hidden-terminal-nonliteral`.
+  - On the merge `unaliasWordDisplays` strips the display with the other word displays, and enrich's hoist mints it again over the hidden word. Enrich reaches no fixpoint, so C# stops at `structured-choice-arm` on `identifier` (engine-api, at the branch head, 2026-12-06). The minted alias also clears `hidden-terminal-nonliteral` at the enriched stage, so only the raw stage raises it on `identifier`, and the judge reads the enriched stage's codes.
+  - So the hoist stops minting a display over the word (the user, 2026-12-06: "Approve the removal"; a tooling exception, listed above). It is Step 3, its own commit before C#'s edit, after which the enriched stage raises `hidden-terminal-nonliteral` on `identifier`.
 - **The ruling** (the user, 2026-12-05, over keeping enrich's display as a `wordDisplaysOf` exception):
   - `word: ($) => $.identifier`, and `identifier` is the token `_identifier_token` is today, its `@` prefix included. `_identifier_token` goes.
   - Every reference to `identifier` admits the contextual keywords as an `identifier`: `choice($.identifier, alias($._reserved_identifier, $.identifier))`, as typescript's upstream spells it. One helper function in C#'s layer source writes it, as Task 1c writes rust's modifiers, not a rule.
@@ -307,13 +309,13 @@ Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
   - Tree-sitter's keyword extraction lexes `from` as the keyword in any state that admits the keyword. So a reference without the alias rejects a contextual keyword as a name wherever the keyword is also valid, as in `var y = from;`, and upstream accepts it there.
   - The corpus can show where a missing alias breaks a parse, but not where one is safe to leave out. A reference the corpus doesn't exercise would narrow silently.
   - With the alias at every reference, each reference keeps the language upstream's own `identifier` gave it.
-  - C#'s generated `grammar.json` at 7023fd1a8 holds 50 references in 47 rules, counting enrich's mints. The edits address upstream's rules, and Step 3 counts the references there (not checked).
-  - The corpus checks the result (Step 6).
+  - C#'s generated `grammar.json` at 7023fd1a8 holds 50 references in 47 rules, counting enrich's mints. The edits address upstream's rules: upstream tree-sitter-c-sharp 0.23.5 holds 51 references to `identifier` in 47 rules, and references `_reserved_identifier` only from `identifier` (engine-api's probes, 2026-12-06).
+  - The corpus checks the result (Step 7).
 - **The cause is `alias-shape`.**
   - No witnessed cause fits. Each one claims a difference from upstream's parse: a form one rule derives and the other doesn't (`rejects-valid-syntax`, `accepts-invalid-syntax`, `ruled-narrowing`), or a text read as another kind or with another meaning (`accepts-other-kind`, `misreads-valid-syntax`, `semantic-gap`). The rewrite has neither: the language at every reference is upstream's, and upstream's parser already gives `(identifier)`. `ambiguity` is a precedence or conflict fix.
   - The difference is in sittir's model, which can't read a visible kind over a hidden terminal (`hidden-terminal-nonliteral`). An alias restructure fixes it, and `alias-shape` is the cause for one: "an alias or hoist restructuring the patch forms cannot express" (the glossary's `reauthored` entry). Python's `string_content` declares `alias-shape` on the same ground: hidden arms its upstream rule holds bare.
   - **It takes no witness:** `reauthored('alias-shape', body)`. Its evidence is a provoking code or the regrouping proof. The proof fails, since the reserved arm leaves `identifier`, so the evidence is the code.
-  - **`hidden-terminal-nonliteral` becomes one of `alias-shape`'s provoking codes** (the user, 2026-12-05: "Register the diagnostic", on this branch; a tooling exception, listed above). The enriched stage raises it on `identifier`, so the reauthor is justified and C# takes no `rule-reauthored-without-cause` floor.
+  - **`hidden-terminal-nonliteral` becomes one of `alias-shape`'s provoking codes** (the user, 2026-12-05: "Register the diagnostic", on this branch; a tooling exception, listed above). Once Step 3's hoist change lands, the enriched stage raises it on `identifier`, so the reauthor is justified and C# takes no `rule-reauthored-without-cause` floor.
   - As for every provoking code, the judge counts the code on the rule's upstream body (`judgeReauthored`), not on what clears it. A reauthor that leaves the bare terminal unclaimed is still refused, by the final grammar's own blocking `hidden-terminal-nonliteral`.
 
 - [ ] **Step 1: The provoking code, tooling first, red-first.**
@@ -329,33 +331,41 @@ Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
   - Its own reauthor doesn't clear that reference. It keeps `$._string_content` bare (the `renderAs` entry makes it visible as `string_fragment`), aliases `_not_escape_sequence`, a literal token the diagnostic doesn't flag, and adds the `elements` field. The judge counts the code on the rule whatever clears it, as it does for every `alias-shape` code, so this is the table's rule and not a stop.
   - If it isn't justified, record why (no record on `string_content` in the enriched stage, or a record the judge doesn't count), and the floor entry stays.
   - Expected generated diff: the floors and the diagnostics records only. Typescript's, rust's and python's generated code is byte-identical, at +0 −0.
-- [ ] **Step 3: Probes, before C#'s edit.** Record in the ledger:
-  - on the merge, the `hidden-terminal-nonliteral` record C#'s `identifier` raises (its owner is `identifier`, so Step 1's code justifies the reauthor), and whether it is the only C# stop the word causes;
-  - the references to `identifier` in upstream's `grammar.json`, by rule;
-  - upstream's parse of `var y = from;`. If upstream doesn't read `from` there as an `identifier`, Step 4 drops that case;
-  - the parser's size and state count before the edit.
-- [ ] **Step 4: Red cases.** C# reads, in object and arena storage:
+- [ ] **Step 3: Enrich's hoist mints no display over the word, red-first** (the user, 2026-12-06: "Approve the removal"; a tooling exception, listed above). Its own codegen commit, before C#'s edit.
+  - Red cases, in enrich's tests, on a synthetic grammar whose hidden word is a choice arm under a visible rule, as `_identifier_token` is under C#'s `identifier`:
+    - enrich reaches its fixpoint, mints no visible-group alias over the word, and raises no `structured-choice-arm`. Today the hoist mints one, `unaliasWordDisplays` strips it as a word display, and the hoist mints it again;
+    - the enriched stage raises `hidden-terminal-nonliteral` on the visible rule;
+    - a hidden terminal arm that isn't the word is hoisted as it is today.
+  - The change: enrich's hoist skips an arm that is the grammar's word. Compile time only, so it costs nothing on the success path.
+  - **Census, in the same commit:** every hidden word arm under a visible rule, in every grammar (not checked: whether any grammar but C# has one). Any change to a stable grammar's outputs is a stop for design.
+  - Expected: C#'s enriched stage raises `hidden-terminal-nonliteral` on `identifier`, and `structured-choice-arm` and `identifier_token` are gone. C#'s `gen` then stops at `hidden-terminal-nonliteral`, which Step 6's rewrite clears under the registered `alias-shape`. Typescript, rust and python are byte-identical, at +0 −0, under the three-way verification (Global Constraints).
+- [ ] **Step 4: Probes, before C#'s edit.** Record in the ledger:
+  - after Step 3, the `hidden-terminal-nonliteral` record C#'s `identifier` raises (its owner is `identifier`, so Step 1's code justifies the reauthor), and whether it is the only C# stop the word causes;
+  - the references to `identifier` in upstream's `grammar.json`, by rule. Engine-api's count on upstream 0.23.5: 51 references in 47 rules, and `_reserved_identifier` referenced only from `identifier`;
+  - upstream's parse of `var y = from;`. If upstream doesn't read `from` there as an `identifier`, Step 5 drops that case. Engine-api's probes: every contextual keyword probed as a name reads `(identifier)`;
+  - the parser's size and state count before the edit. Engine-api's: 8314 states, a 32.2 MB `parser.c`.
+- [ ] **Step 5: Red cases.** C# reads, in object and arena storage:
   - in `var y = x;`, both names read as `(identifier)` with no child, by `$text`, and a build from text renders `var y = x;` and parses back with the same kinds;
   - in `var from = x;`, `int select = 1;` and `var y = from;`, the contextual keyword reads as `(identifier)` and builds back the same way;
   - `var q = from x in xs select x;` still reads a query expression;
   - no generated file names `identifier_token`.
 
-  **Expected:** red. On the merge, before the edit, C#'s `gen` stops at `hidden-terminal-nonliteral`.
-- [ ] **Step 5: The edit**, in `packages/csharp/grammar.sittir.ts`:
+  **Expected:** red. After Step 3, before the edit, C#'s `gen` stops at `hidden-terminal-nonliteral`.
+- [ ] **Step 6: The edit**, in `packages/csharp/grammar.sittir.ts`:
   - `word:`;
   - `identifier`'s reauthoring with its cause;
   - the alias at each reference, through the one helper;
-  - the `token-interior-unstructurable` entry in `expectDiagnostics` names whatever Step 6 finds. No `rule-reauthored-without-cause` entry: Step 1's code justifies the reauthor.
-- [ ] **Step 6: Regen and gates.** Expected:
+  - the `token-interior-unstructurable` entry in `expectDiagnostics` names whatever Step 7 finds. No `rule-reauthored-without-cause` entry: Step 1's code justifies the reauthor.
+- [ ] **Step 7: Regen and gates.** Expected:
   - tree-sitter generates with no new conflict;
   - every upstream C# corpus entry parses with the tree it expects and no new error;
   - `identifier` raises no `rule-reauthored-without-cause`;
-  - the parser's size and state count are recorded beside Step 3's (C# isn't stable, so no ceiling moves);
+  - the parser's size and state count are recorded beside Step 4's (C# isn't stable, so no ceiling moves);
   - typescript, rust and python are byte-identical, at +0 −0;
   - three-way verification (Global Constraints).
 
   A new conflict, a corpus entry that reads differently, or any change to a stable grammar's outputs or rows is a stop for design. The edit touches C#'s layer alone, so a stable grammar moving means a shared mechanism moved.
-- [ ] **Step 7: Commit** by pathspec: Steps 1 and 2 as one commit, then Steps 3 to 6 as C#'s.
+- [ ] **Step 8: Commit** by pathspec: Steps 1 and 2 as one commit (16b86abcb), Step 3 as its own, then Steps 4 to 7 as C#'s.
 
 ### Task 2: Kind renames reach the parser
 
