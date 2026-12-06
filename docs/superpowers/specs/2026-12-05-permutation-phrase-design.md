@@ -1,6 +1,6 @@
 # Permutation phrases: parts in any order, each at most once
 
-**Status:** draft for the user, 2026-12-05. The name is the user's (2026-12-05: "permutation"). The concept is a **permutation phrase**, and the DSL function is `permutation(…)`, beside `seq`, `choice` and `repeat`.
+**Status:** approved by the user, 2026-12-05, with the threshold at 64. The name is the user's (2026-12-05: "permutation"). The concept is a **permutation phrase**, and the DSL function is `permutation(…)`, beside `seq`, `choice` and `repeat`.
 
 ## The problem
 
@@ -33,7 +33,7 @@ Brainstorm checked these:
   A part is optional or required.
 - **Choice parts.** A language rule of the form "more than one of …" is one choice part: java's access, and its `final`, `sealed` and `non-sealed` on a class (JLS §8.1.1.2, cited from memory). Any other rule about combinations, such as javac's `abstract final` ("illegal combination of modifiers: abstract and final"), is an entry in the grammar's `exclusions:` block (builder-exclusions spec).
 - **The model.** Each part is its own field of the holder: a flag, a slot whose kinds are fixed text, or a list slot. No modifiers node remains.
-- **The read.** Parts are read in any order. Where the parse admits a part twice (the repeat form, below), the read keeps the first and sets the node's `Excluded` bit (builder-exclusions spec, §7). It never refuses. An untouched node renders as its source slice.
+- **The read.** Parts are read in any order. Where the parse admits a part twice (the `repeat` lowering, below), the read keeps the first and sets the node's `Excluded` bit (builder-exclusions spec, §7). It never refuses. An untouched node renders as its source slice.
 - **The build.** A builder can't hold a part twice, since each part has one slot. The render body writes the parts in the order the phrase lists them, so a build's order is the listed order, as a seq's is.
 - **The validators.** The AST comparison reads a phrase's parts as a set and tolerates a reorder among them, taking this from the phrase's stamp. That one fact replaces today's tolerance for "a kind's flag tokens".
 
@@ -47,34 +47,34 @@ A java field, as an example:
 
 ## The lowering
 
-The phrase has two lowerings to tree-sitter and one model, with one field per part in both. The phrase's stamp records which lowering applied, and the reauthoring witness test and the variance record read that stamp; neither works it out again.
+The phrase has two lowerings to tree-sitter and one model, with one field per part in both. Each is named for the DSL word it lowers to (the user: "why not seq vs repeat?"): `seq`, a choice of seqs, and `repeat`, a `repeat(choice(…))`. The phrase's stamp records `seq` or `repeat`, and the reauthoring witness test and the variance record read that stamp; neither works it out again.
 
 ### Which form: the count
 
-- **The count** is the number of token sequences the exact form lists. Each set of parts the phrase admits holds every required part and at least one part. For each such set, multiply the factorial of its size by the arm count of each choice part in it, then sum over the sets.
+- **The count** is the number of token sequences the `seq` lowering lists. Each set of parts the phrase admits holds every required part and at least one part. For each such set, multiply the factorial of its size by the arm count of each choice part in it, then sum over the sets.
 - For n optional single-keyword parts, the counts are 4, 15, 64, 325 and 1,956 for n = 2 to 6. Typescript's `declare` with a three-keyword access gives 1 + 3 + 2·3 = 10.
-- **The threshold** is one constant in `permutation`'s lowering. A phrase whose count is at most the threshold takes the exact form; a larger one takes the repeat form. A phrase with a repeated part always takes the repeat form.
-- **Recommended threshold: 64.** It covers every exact reach today (4, 4 and 10) with room to spare, and in the measurements the compiled parser doesn't grow at 64. The user weighs it; the reserved-word patch's +0.68 MB is the precedent.
+- **The threshold** is one constant in `permutation`'s lowering. A phrase whose count is at most the threshold lowers to `seq`; a larger one lowers to `repeat`. A phrase with a repeated part always lowers to `repeat`.
+- **The threshold is 64** (the user, 2026-12-05). It covers every `seq` reach today (4, 4 and 10) with room to spare, and in the measurements the compiled parser doesn't grow at 64.
 
-### The exact form
+### The `seq` lowering
 
 - **The shape.** A choice of seqs that lists each sequence once, factored by shared prefix. Each part leads one arm, followed by an optional phrase of the remaining parts: `choice(seq(a, optional(choice(seq(b, optional(c)), seq(c, optional(b))))), seq(b, …), seq(c, …))`.
   - Seqs of optional parts are not used, since they overlap: `seq(a?, b?)` and `seq(b?, a?)` both match `a`.
   - With the prefix shared, the next token always picks one arm.
 - **What tree-sitter makes of it.** Each part's field is single in tree-sitter's node types, and the parser itself refuses a part twice: `public private x;` is an `ERROR`. So the rewrite has no variance to record.
-- **Sharing.** Parents that take the same parts share one hidden rule holding the exact form, used as `optional($._…)`. It is not empty, so tree-sitter accepts it, and tree-sitter puts its fields on each parent.
+- **Sharing.** Parents that take the same parts share one hidden rule holding the `seq` lowering, used as `optional($._…)`. It is not empty, so tree-sitter accepts it, and tree-sitter puts its fields on each parent.
 
-### The repeat form
+### The `repeat` lowering
 
 - **The shape.** `repeat(choice(part, …))` inside the holder's seq. The holder isn't empty, so the repeat may be.
 - **What tree-sitter makes of it.** Tree-sitter's node types call each field multiple, and the phrase's stamp makes it single. The parse accepts a part twice, and two arms of a choice part.
-- **Why it's acceptable.** Refusing those in the parse is the exact form, past the threshold. So the user's 2026-12-04 exception applies, as for typescript's reserved-word shorthand: the acceptance is a recorded variance with its witnesses, and the builders refuse. That also keeps these early errors out of the parser, as the rule library's constraints require.
+- **Why it's acceptable.** Refusing those in the parse is the `seq` lowering, past the threshold. So the user's 2026-12-04 exception applies, as for typescript's reserved-word shorthand: the acceptance is a recorded variance with its witnesses, and the builders refuse. That also keeps these early errors out of the parser, as the rule library's constraints require.
 
 ### Measured
 
 Tree-sitter 0.27.1, on scratch grammars with one holder of the form `item: seq(<parts>, 'fn', identifier, ';')`. The compiled parser was built with `cc -O2`; 34 KB is the smallest that build makes. Each row generated with no conflicts.
 
-| parts | count | exact: states | exact: `parser.c` | exact: compiled | repeat: states | repeat: compiled |
+| parts | count | `seq`: states | `seq`: `parser.c` | `seq`: compiled | `repeat`: states | `repeat`: compiled |
 |---|---|---|---|---|---|---|
 | 2 | 4 | 24 | 14 KB | 34 KB | 15 | 34 KB |
 | 3 | 15 | 68 | 26 KB | 34 KB | — | — |
@@ -83,16 +83,16 @@ Tree-sitter 0.27.1, on scratch grammars with one holder of the form `item: seq(<
 | 6 | 1,956 | 7,832 | 2.6 MB | 463 KB | 19 | 34 KB |
 | 14 | — | — | — | — | 27 | 34 KB |
 
-- **Sharing.** With five parts and three holders, the exact form spread into each holder took 3,592 states and 216 KB compiled. One shared hidden rule took 353 states and 67 KB.
-- **A repeated part.** An exact form with an annotation list in every gap between keywords generates without conflicts, but it grows fast: 111, 639 and 5,071 states for 2, 3 and 4 keywords, against 24, 68 and 264 without the annotations. That is why a phrase with a repeated part takes the repeat form.
-- **A choice part.** `declare` beside a three-keyword access, in the exact form, took 19 states. Its fields are single, and the parser refuses `public private x;`.
+- **Sharing.** With five parts and three holders, the `seq` lowering spread into each holder took 3,592 states and 216 KB compiled. One shared hidden rule took 353 states and 67 KB.
+- **A repeated part.** A `seq` lowering with an annotation list in every gap between keywords generates without conflicts, but it grows fast: 111, 639 and 5,071 states for 2, 3 and 4 keywords, against 24, 68 and 264 without the annotations. That is why a phrase with a repeated part lowers to `repeat`.
+- **A choice part.** `declare` beside a three-keyword access, lowered to `seq`, took 19 states. Its fields are single, and the parser refuses `public private x;`.
 
 ## Applying it: a permitted rule rewrite
 
 - A grammar's layer reauthors a rule with the phrase under the cause `accepts-invalid-syntax`.
 - **Witnesses.**
-  - In the exact form, the grammar's own parser refuses the witnesses, which is the cause's usual check.
-  - In the repeat form, the witnesses are recorded as variance, as the reserved-word shorthand's are: upstream's parser and the grammar's own both accept them, and the builders refuse them.
+  - Lowered to `seq`, the grammar's own parser refuses the witnesses, which is the cause's usual check.
+  - Lowered to `repeat`, the witnesses are recorded as variance, as the reserved-word shorthand's are: upstream's parser and the grammar's own both accept them, and the builders refuse them.
   - Java's witnesses are `static static int x` ("repeated modifier") and `public private int x` ("illegal combination of modifiers: public and private").
 - The rewrite counts toward the reauthoring ratchet with its cause, so the count of rules reauthored without a cause doesn't rise.
 
@@ -106,16 +106,16 @@ Each declaration rule takes the parts its JLS production admits. Where one rule 
 
 | rule | JLS production | parts | form |
 |---|---|---|---|
-| `class_declaration`, `enum_declaration`, `record_declaration` | ClassModifier | annotations; access; `abstract`; `static`; one of `final`, `sealed`, `non-sealed`; `strictfp` | repeat |
-| `interface_declaration`, `annotation_type_declaration` | InterfaceModifier | annotations; access; `abstract`; `static`; one of `sealed`, `non-sealed`; `strictfp` | repeat |
-| `field_declaration` | FieldModifier | annotations; access; `static`; `final`; `transient`; `volatile` | repeat |
-| `method_declaration` | MethodModifier and InterfaceMethodModifier | annotations; access; `abstract`; `static`; `final`; `synchronized`; `native`; `strictfp`; `default` | repeat |
-| `constant_declaration` | ConstantModifier | annotations; `public`; `static`; `final` | repeat |
-| `constructor_declaration`, `compact_constructor_declaration` | ConstructorModifier | annotations; access | repeat |
-| `annotation_type_element_declaration` | AnnotationInterfaceElementModifier | annotations; `public`; `abstract` | repeat |
-| `local_variable_declaration`, `formal_parameter`, `spread_parameter`, `catch_formal_parameter`, `resource_arm`, `enhanced_for_statement` | VariableModifier | annotations; `final` | repeat |
+| `class_declaration`, `enum_declaration`, `record_declaration` | ClassModifier | annotations; access; `abstract`; `static`; one of `final`, `sealed`, `non-sealed`; `strictfp` | `repeat` |
+| `interface_declaration`, `annotation_type_declaration` | InterfaceModifier | annotations; access; `abstract`; `static`; one of `sealed`, `non-sealed`; `strictfp` | `repeat` |
+| `field_declaration` | FieldModifier | annotations; access; `static`; `final`; `transient`; `volatile` | `repeat` |
+| `method_declaration` | MethodModifier and InterfaceMethodModifier | annotations; access; `abstract`; `static`; `final`; `synchronized`; `native`; `strictfp`; `default` | `repeat` |
+| `constant_declaration` | ConstantModifier | annotations; `public`; `static`; `final` | `repeat` |
+| `constructor_declaration`, `compact_constructor_declaration` | ConstructorModifier | annotations; access | `repeat` |
+| `annotation_type_element_declaration` | AnnotationInterfaceElementModifier | annotations; `public`; `abstract` | `repeat` |
+| `local_variable_declaration`, `formal_parameter`, `spread_parameter`, `catch_formal_parameter`, `resource_arm`, `enhanced_for_statement` | VariableModifier | annotations; `final` | `repeat` |
 | `enum_constant` | EnumConstantModifier | annotations only, so a list, not a phrase | — |
-| `requires_module_directive` | RequiresModifier | `transitive`; `static` | exact, count 4 |
+| `requires_module_directive` | RequiresModifier | `transitive`; `static` | `seq`, count 4 |
 
 **Checked against javac 21.** Each of the 14 keywords was tried alone at a typical place for each rule but `spread_parameter` and `enum_constant`:
 - Javac admitted exactly the production's keywords and refused the rest with "modifier … not allowed here".
@@ -132,8 +132,8 @@ Each declaration rule takes the parts its JLS production admits. Where one rule 
 
 | grammar | rule | the compiler | form |
 |---|---|---|---|
-| csharp | `modifier`, repeated in 18 rules | csc (.NET SDK 11.0.100): any order except `partial`, which stands just before the type keyword (CS0267); a duplicate refused (CS1004); two protection modifiers refused (CS0107), except `protected internal` and `private protected` in either order | repeat, when C# gets a build table, as `seq(permutation(…), optional('partial'))`. Its access pairs are settled then |
-| typescript | the class field's `abstract` and `readonly` (count 4), and `declare` and access (count 10) | tsc 7.1: each pair in either order; the other modifiers ordered (TS1029, "'public' modifier must precede 'static' modifier") | exact. The field's spelled-out second arm is then the exact form of `permutation(abstract?, readonly?)` |
+| csharp | `modifier`, repeated in 18 rules | csc (.NET SDK 11.0.100): any order except `partial`, which stands just before the type keyword (CS0267); a duplicate refused (CS1004); two protection modifiers refused (CS0107), except `protected internal` and `private protected` in either order | `repeat`, when C# gets a build table, as `seq(permutation(…), optional('partial'))`. Its access pairs are settled then |
+| typescript | the class field's `abstract` and `readonly` (count 4), and `declare` and access (count 10) | tsc 7.1: each pair in either order; the other modifiers ordered (TS1029, "'public' modifier must precede 'static' modifier") | `seq`. The field's spelled-out second arm is then the `seq` lowering of `permutation(abstract?, readonly?)` |
 | rust | none: the function modifiers are a seq in rustc's order | | — |
 | go, python, regex, scm | none | | — |
 
@@ -155,4 +155,4 @@ Each declaration rule takes the parts its JLS production admits. Where one rule 
 - How the validators that compare a parse with an upstream corpus tree read the removed `modifiers` kind: 52 nodes in the expected trees of 3 corpus files. The same question stands for rust's `function_modifiers` (rule-library plan, Task 1c Step 1).
 - What reads the portable `modifier` path that `(modifiers) @modifier` claims.
 - C#'s `file` beside an access keyword: CS0107 or another code.
-- The exact form with a choice part beside other parts, past the one case measured.
+- The `seq` lowering of a choice part beside other parts, past the one case measured.
