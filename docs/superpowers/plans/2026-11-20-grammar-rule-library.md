@@ -10,7 +10,7 @@
 
 **Spec:** [docs/superpowers/specs/2026-11-20-grammar-rule-library-design.md](../specs/2026-11-20-grammar-rule-library-design.md). Read it before this plan; it is the authority.
 
-**Status:** Task 1 done (04ae9ea4f); Task 1b done, Steps 1 to 8, the refusal of a build no arm admits included (117e8f4, 7641804). Task 1d: Part A done (the turbofish 472e9d0d8, the split dfc49d493); Part B done in two commits (go 46fb923e6, java dd01c8553); Part C Steps 1 to 4 done (16b86abcb, 68ac91bb3), and master 59e80da69 merged at 2505dd8a0. Measured at 3fd21631e; the 8 vocabulary extensions, Go's variadic variance, Java's labels and the Fits gap go to the Go/Java follow-up (the user's rulings, 2026-12-03). Branch `feat/rule-library` (4e7dede2e: `author/csharp-fields` merged onto the body branch at e77b09679), worktree `scratchpad/wt-rule-library`. Master merged in at 5f0aec078 (master 8458775cb); the merge moves no row against the branch. Before any PR from the branch to master:
+**Status:** Task 1 done (04ae9ea4f); Task 1b done, Steps 1 to 8, the refusal of a build no arm admits included (117e8f4, 7641804). Task 1d: Part A done (the turbofish 472e9d0d8, the split dfc49d493); Part B done in two commits (go 46fb923e6, java dd01c8553); Part C done (16b86abcb, 68ac91bb3, C#'s 937029595), and master a3e558cd0 merged at 1e325315c. Measured at 3fd21631e; the 8 vocabulary extensions, Go's variadic variance, Java's labels and the Fits gap go to the Go/Java follow-up (the user's rulings, 2026-12-03). Branch `feat/rule-library` (4e7dede2e: `author/csharp-fields` merged onto the body branch at e77b09679), worktree `scratchpad/wt-rule-library`. Master merged in at 5f0aec078 (master 8458775cb); the merge moves no row against the branch. Before any PR from the branch to master:
 - **Ceilings.** Done at 646d3c1c9: the next-join commit lowers python's `read-render-parse-folded-mismatch`, `built-render-parse-ast-mismatch`, `built-render-parse-error`, `read-render-parse-ast-mismatch` and `read-render-parse-error` to 0, so `diagnostic-ceilings.json` equals master's. 42ebe60be's f-string corpus entry had raised them, under the raise-and-lower rule. The same commit raises rust's default-diff ratchet 743 → 745 by the maintainer's grant (2026-11-30): two idiomatic-corpus empty closures now render `| |`, as the spacing-writer spec rules.
 - **The branch's 17 failing tests are green.** Done at 150f0a0c7: the full suite has no failure. They failed at 41c8f401c with the same error:
   - C# `implicit_array_creation_expression`'s commas (4): green with the keyword count (00b2ba53b, acceb5619, 27436921d).
@@ -463,7 +463,7 @@ Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
   - the references to `identifier` in upstream's `grammar.json`, by rule. Engine-api's count on upstream 0.23.5: 51 references in 47 rules, and `_reserved_identifier` referenced only from `identifier`;
   - upstream's parse of `var y = from;`. If upstream doesn't read `from` there as an `identifier`, Step 5 drops that case. Engine-api's probes: every contextual keyword probed as a name reads `(identifier)`;
   - the parser's size and state count before the edit. Engine-api's: 8314 states, a 32.2 MB `parser.c`.
-- [ ] **Step 5: Red cases.** C# reads, in object and arena storage:
+- [x] **Step 5: Red cases.** Done at 937029595: `packages/csharp/tests/identifier-word.test.ts`, 52 cases. Against the hidden rule alone the reserved cases fail (the three parses, `identifier('class')`, the reserved-set test), and against the parent the package doesn't load. C# reads, in object and arena storage:
   - in `var y = x;`, both names read as `(identifier)` with no child, by `$text`, and a build from text renders `var y = x;` and parses back with the same kinds;
   - in `var from = x;`, `int select = 1;` and `var y = from;`, the contextual keyword reads as `(identifier)` and builds back the same way;
   - `var q = from x in xs select x;` still reads a query expression;
@@ -476,13 +476,13 @@ Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
   - the reserved list's test: no word in upstream's `_reserved_identifier`, and every word a keyword token of C#'s grammar.
 
   **Expected:** red. After Step 3, before the edit, C#'s `gen` stops at `hidden-terminal-nonliteral`.
-- [ ] **Step 6: The edit**, in `packages/csharp/grammar.sittir.ts`:
+- [x] **Step 6: The edit**, in `packages/csharp/grammar.sittir.ts`. Done at 937029595: the helper lands at 48 references, and `token-interior-unstructurable` stays on `identifier`:
   - `word:`;
   - `identifier`'s reauthoring with its cause;
   - `reserved: { global: … }`, the 77 reserved keywords;
   - `_identifier` as § What the edit writes rules it: `vocabulary(body)` in `rules:`, enrich's form, its keywords read from upstream's `_reserved_identifier` through `baseRulesOf`, the helper edit at upstream's references, each landing on the reference or on the field enrich puts around it, and the two replacing edits at `_lambda_parameters` and `tuple_pattern`;
   - the `token-interior-unstructurable` entry in `expectDiagnostics` names whatever Step 7 finds. No `rule-reauthored-without-cause` entry: Step 1's code justifies the reauthor.
-- [ ] **Step 7: Regen and gates.** Expected:
+- [x] **Step 7: Regen and gates.** Done at 937029595: 52 conflicts resolved as at the parent, the 11 removed being the 11 added, renamed; only `Literals` reads differently; the parser holds 8059 states (`parser.c` 31.20 MB, Step 4's 8314 and 32.24 MB); the contextual sweep fails 0 of 41,558 swaps, and the reserved sweep reads none of 145,453 as a name (107,925 refused, 7,858 read as the keyword); `validate:native` +0 −0; the suite's 33 C# failures go and none is new. Python's parity pin moves to 5830 in its own commit (302067486): master's six edge items and an elif fragment's two error-recovered ones, no valid parse's placement. Expected:
   - tree-sitter generates with no new conflict;
   - every upstream C# corpus entry parses with the tree it expects and no new error, but for `Literals`, whose `string double = $"{{nope}}";` names a variable with a reserved keyword and errors under the set, so C#'s corpus errors go from 1 to 2 (the user accepted it, 2026-12-06);
   - `identifier` raises no `rule-reauthored-without-cause`;
@@ -492,7 +492,7 @@ Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
   - three-way verification (Global Constraints).
 
   A conflict change beyond the two renames (§ What the edit writes), a corpus entry that reads differently but `Literals`, a contextual swap that fails against upstream, a reserved swap read as a name, or any change to a stable grammar's outputs or rows is a stop for design. The edit touches C#'s layer alone, so a stable grammar moving means a shared mechanism moved.
-- [ ] **Step 8: Commit** by pathspec: Steps 1 and 2 as one commit (16b86abcb), Step 3 as its own, then Steps 4 to 7 as C#'s.
+- [x] **Step 8: Commit** by pathspec: Steps 1 and 2 as one commit (16b86abcb), Step 3 as its own, then Steps 4 to 7 as C#'s. Done: 16b86abcb, 68ac91bb3, 937029595.
 
 ### Task 2: Kind renames reach the parser
 
