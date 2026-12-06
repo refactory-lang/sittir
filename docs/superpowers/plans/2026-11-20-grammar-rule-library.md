@@ -53,6 +53,32 @@ That alone does not keep master green. CI's "Regenerate every grammar" step runs
 
 **Built modifiers take the grammar's order** (the user, 2026-12-05: "A", then "Seq for rust only", then hoist the sequence "on to the object it modifies"). Flags are a set, so the order of a structure's `$flags` never changes a build. In a seq, each modifier is its own slot, written in the seq's order. Rust's function modifiers move onto the function as a seq in rustc's order, under `accepts-invalid-syntax`, and the `function_modifiers` kind and its `functionModifiers` builder go, an API row. That rides this PR as Task 1c, with the builder-exclusions spec's "Order" as the rule. Java's modifiers become a permutation phrase on each declaration, in their own PR (`docs/superpowers/specs/2026-12-05-permutation-phrase-design.md`). The build table's place stamp is not built, since that PR would remove it (brainstorm's call, 2026-12-05, from standard 2). Until then java's four field paths are built by the interpreter only, in `$flags` order.
 
+**Tooling this branch takes in place.** These are the user's narrow exceptions to the 2026-12-04 rule that a tooling change waits for a PR of its own, numbered as the go/java plan's Status counts them. Each lands as its own red-first commit. The row or step named holds the detail, and a sha is given where it had landed by 46fb923e6.
+1. A claim the bindings mint into an alias yields its build arm to the mint (2026-12-04, Q6; the go/java plan's Task 3 Step 4). 5b2d3ae1f.
+2. The witness judge admits a `read` equal to `kind` when upstream's parse of the witness holds more nodes of that kind than the branch's (2026-12-04, C10 (A); the vocabulary-names plan's C10 row).
+3. The routes split one list by its items' kind, for python's construct pattern (2026-12-05, H17 (B); the H17 row).
+4. A list member whose holder node is absent reads as absent (2026-12-05; the C1 row).
+5. A spelled route to a claimed kind reads that kind as it reads everywhere, as a one-item list when the member is a list (2026-12-05; the C18 row, and the go/java plan's G20).
+6. Text seats as the leaf kind each candidate arm declares (2026-12-05; the H17 row). 16 replaces it for the struct pattern pair it was granted for.
+7. The only-item build: a list slot whose routes each hold one node builds a one-item list through the route its item's kind takes, and refuses any other length (2026-12-05; the go/java plan's Status, and the C1 row). aa21c3591.
+8. Every fixed-text kind builds as its kind id, and its read mode stays ("Split the check", 2026-12-05; the C18 row). d6bdb7532.
+9. A quoted word in a claim resolves only among unnamed tokens ("Follow tree-sitter's rule", 2026-12-05; the C18 row). d9b650cf9.
+10. An arm admitted only in slots of its own path's kinds is no root candidate, so python's `statement.if` builds standalone through `if_statement` (2026-12-05, C1's root pick; the go/java plan's Status).
+11. A nested route excludes its sibling routes' kinds, as a slot route does, so typescript's explicit else-if line is the only-item route ("Follow the spec", 2026-12-05; the C1 row).
+12. A copy keeps its authored variant labels and re-derives its automatic ones at its own site (2026-12-05, C4's copy labels; the go/java plan's Status). 6a669d22b.
+13. A registered option doesn't tell a form from its siblings, so the portable build's distinguishing slots leave it out (2026-12-05, the `using` commit's finding; the go/java plan's Status). 92a9a4ab7.
+14. When two shared arms fit a path, the arm whose slots include the others' builds at the root (2026-12-05, C4; the go/java plan's Status). c40e191f0.
+15. A base path's read type leaves out what a refinement's selector takes from the same kind (2026-12-05, C4; the go/java plan's Status). 659047911.
+16. The list given picks a struct pattern's form (2026-12-05; Task 1d Part A). Two changes ride it: `lastPickOf` tests a last arm whose presence test requires a slot its kind leaves optional, and one stamped fact names the slots a refusal needs, in both builds (Part A, Step 4).
+17. `hidden-terminal-nonliteral` is one of `alias-shape`'s provoking codes (2026-12-05; Task 1d Part C, Steps 1 and 2).
+18. A one-value slot whose kind-taking seats all sit in an optional member of their container, each taking a kind that isn't a text leaf (the model's `textLeaf`), leaves the presence test's `required` (2026-12-06). 33531ebcf, narrowed by c6376e4ac: a seat that takes a text leaf reads `''` when its member holds nothing, so its slot is never absent. Go's `type.object` is the only path that changes, so `struct{}` builds; rust's doc comments keep `$value` required, and no API row follows. The `emptyContainer` stamp was set aside: on a list route it means an absent slot leaves the container out.
+
+**Tooling that rides another ruling.** These are fixes brainstorm approved on the branch, each on the basis named, not grants from the user:
+- 3f895e06f: an arm's spelled tests claim the values they name, so no other arm builds them. A Codex review found it on this branch (java's qualified `super`, and rust's `self` and typescript's `this` receivers), and it was fixed where found (2026-12-04).
+- 95f93a933: a member-less path's input refuses a primitive at the root. It is a base defect master shares, which brainstorm ruled fixed on this branch rather than filed (2026-12-05).
+- e559e1920: a path picked by its text takes that text at the root, so the generated build builds it (brainstorm's ruling, 2026-12-05). Its API rows go to the user in the branch's merge question, as its commit message lists them: 14 new generated root functions (rust 8, typescript 4, java 2), and 10 root inputs widened to take the text their read gives (typescript 6, python 3, rust 1).
+- 7023fd1a8: the preset guard splits, so a keyword preset several holders deep builds through the holders' builders, and a refusal names the step's fact (`stepFactOf`) (brainstorm's ruling, 2026-12-05).
+
 ## Global Constraints
 
 - A library rule is used as written: no translation, no edit, no per-language variant.
@@ -176,6 +202,160 @@ The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design
   - Step 1's probe again: `extern "C"` lands after `unsafe`.
   - Three-way verification (Global Constraints). No pass count falls, and a moved rust row is named with its cause. Rust's `portable-emit-unfit-slot` count doesn't change, since its function and method paths stop first at "builds parameters through more than one form". A message that changes on one of those rows is recorded, not a stop.
 - [ ] **Step 5: Commit** the change with its witnesses, bindings and generated outputs, by pathspec, as its own commit, and send brainstorm the API row.
+
+### Task 1d: What the word displays carried, after the merge with alias identity
+
+Merging master brings alias identity, which drops the word displays: rust's, typescript's, go's and java's aliases of the word (`type_identifier`, `field_identifier`, go's `package_identifier` and `label_name`, and the like) read as `identifier` (the alias-identity spec, "The word displays are dropped"). Three things on this branch leaned on a display. The user ruled each on 2026-12-05 from design's proposal. engine-api commits the merge with its transients named, rust's ungenerated corpus structures 599 → 629 among them, and Part A's commit lowers them. Each part lands after the merge, in the order A, B, C, each as its own commit; Part C's tooling step is one more.
+
+#### Part A: rust's `S {}` and `S()` are told apart by the list given
+
+- **Why the pick fails.** Under H17 both forms read `pattern.expression.call.construct{type?, arguments?, fields?}` (row H17 of the vocabulary-names plan, `docs/superpowers/plans/2026-12-03-vocabulary-compiler-names.md`).
+  - `fields` and `arguments` are both optional, so the build's slot-set split (`overlays/portable/build.ts`) puts the two arms in one component.
+  - On the merge, `type` admits `identifier` in both arms, so `type`'s kind can't separate them either. At 7023fd1a8, `type_identifier` against `identifier` was the only thing that did.
+  - So `decide` raises `portable-pick-undecided`, and the path is left to the interpreter.
+- **The ruling** (the user, 2026-12-05: "(A)", over a default form with a named variant and over splitting the path along syn's two shapes) is the generated-builders spec's "A struct pattern's two forms are one path, and the list given picks the form".
+  - It is the presence pick, with `[]` counting as given. It needs no name and no parser change.
+  - syn agrees: `PatStruct.fields` and `PatTupleStruct.elems` are always present and may be empty.
+- **Tooling, a narrow exception** ("Tooling this branch takes in place", above): one red-first commit after the merge. It replaces H17's build fix for this pair, and the H17 row says so.
+- **Success-path cost:** one `!== undefined` test per build of the path, among the tests the pick already runs. A path the split doesn't reach is unchanged.
+
+- [ ] **Step 1: Probes and census, before any code.** Record in the ledger:
+  - Rust's reads of `S {}`, `S()`, `S { a }` and `S(a)`, in object and arena storage. Expected, from the spec and not probed: `fields: []`, `arguments: []`, `fields: [a]` and `arguments: [a]`, each with `type: S`. If an empty form reads its list absent, stop for design.
+  - What the generated build and the interpreter make today of `{type: S, fields: []}`, `{type: S, arguments: []}`, `{type: S}` and `{type: S, fields: [], arguments: []}`. Design didn't probe the interpreter.
+  - Census: every pick in the nine grammars the new split would decide. Expected: rust's construct pattern pair only (not checked). Each other pick it decides is listed with its generated diff, and one in a stable grammar goes to design before the commit.
+- [ ] **Step 2: Red cases.**
+  - A unit test on a synthetic grammar: one path over two kinds, `seq($.name, '{', optional(<list a>), '}')` and `seq($.name, '(', optional(<list b>), ')')`, where `name` is the same kind in both and each list is non-empty, separated and fielded `a` or `b`. The generated build makes the first kind from `{name, a: []}` and `{name, a: [x]}`, and the second from `{name, b: []}`. It refuses `{name}` and `{name, a: [], b: []}`, naming `a` and `b`. Today `decide` raises `portable-pick-undecided` on it.
+  - Rust, through the generated build and the interpreter, in object and arena storage, each rendered and parsed back with the same kinds:
+    - `{type: S, fields: []}` builds `S {}` (`struct_pattern`), and `{type: S, arguments: []}` builds `S()` (`tuple_struct_pattern`);
+    - `{type: S, fields: [a]}` builds `S { a }`, and `{type: S, arguments: [a]}` builds `S(a)`;
+    - `{type: S::<i32>, fields: [a]}` builds `S::<i32> { a }`, which needs Step 3's patch;
+    - `{type: S}` is refused, naming `fields` and `arguments`;
+    - each of Step 1's four reads builds back to its own source.
+  - **Expected:** red. A case Step 1 found green stays as a case.
+- [ ] **Step 3: A struct pattern takes a turbofish type, in its own commit before the split's.**
+  - **What engine-api found:** with the split deciding by the list, `{type: <a turbofish type>, fields: […]}` picks the struct arm. Upstream's `struct_pattern` admits no turbofish (`type: choice(_type_identifier, scoped_type_identifier)`), so it refuses `let S::<T> { a } = b;`. rustc 1.100 compiles `let S::<i32> { a } = b;` and `let S::<i32> { .. } = b;` with `struct S<T> { a: T }` in scope (brainstorm and design each compiled them, 2026-12-05).
+  - **The ruling** (brainstorm, 2026-12-05, under the user's standing rule that a variance between tree-sitter and the compiler is a grammar patch): rust's layer reauthors `struct_pattern` with `rejects-valid-syntax`. Its body is upstream's with `type` widened: `replace(original, '0', field('type', choice($._type_identifier, $.scoped_type_identifier, $.generic_type_with_turbofish)))`. The layer's existing `2: field('fields')` edit still applies to the redefinition.
+  - The turbofish is admitted as `tuple_struct_pattern` holds it in sittir's enriched grammar: the plain symbol, since enrich dissolves upstream's alias of it to `generic_type`, an existing kind, under alias identity. So the construct pattern's `type` reads `S::<i32>` as one kind in both forms. An alias written in the patch stops `gen` at `layer-not-enrich-fixpoint`, and a layer entry is written in enrich's final form (the user's rule; brainstorm, 2026-12-05).
+  - **Witnesses**, each with kind `struct_pattern`:
+    - `fn f(b: S<i32>) { let S::<i32> { a } = b; }`, form `[{ symbol: 'generic_type_with_turbofish' }, '{', { symbol: 'field_pattern' }, '}']`;
+    - `fn g(b: S<i32>) { let S::<i32> { .. } = b; }`, form `[{ symbol: 'generic_type_with_turbofish' }, '{', { symbol: 'remaining_field_pattern' }, '}']`.
+  - **Expected:**
+    - the witness test passes: upstream's parser errors on both texts, and the grammar's own parses them clean;
+    - `S::<i32> { a }` reads its `type` as the same kind `S::<i32>(a)` does;
+    - rust's generated diff is the parser and `struct_pattern`'s `type` and what follows from it, with its counts. Any other rust output change is a stop for design;
+    - typescript and python are byte-identical, at +0 −0.
+  - Commit by pathspec, as its own commit. Landing it before the split keeps rust's `portable-emit-unplaced-arm` at 34 after the split (engine-api's count).
+- [ ] **Step 4: The split.**
+  - It applies to a pick whose arms no other test tells apart, each holding a list slot none of the others holds. It tests whether each arm's list is given (`!== undefined`), whatever the list reads when absent.
+  - It decides only picks no existing split decides (Step 1's census), so no other generated build changes.
+  - `lastPickOf` also tests the last arm when its presence test requires a slot its kind leaves optional. So the generated build refuses `{type: S}` and a structure with both lists, as the interpreter does.
+  - The refusal names the slots the pick needs, in both builds, from one stamped fact.
+  - Any new export gets its glossary entry.
+- [ ] **Step 5: Regen and gates.** Three-way verification (Global Constraints). Expected:
+  - rust's `portable-pick-undecided` on `pattern.expression.call.construct` is gone;
+  - the transients the merge commit names are lowered, rust's ungenerated corpus structures 629 → 599 among them;
+  - rust's `portable-emit-unplaced-arm` is at 34;
+  - no other generated change but those Step 1's census lists;
+  - typescript and python at +0 −0.
+- [ ] **Step 6: Commit** the split by pathspec, as its own commit, after Step 3's.
+
+#### Part B: go's and java's claims name `identifier` where they named a display
+
+The user ruled the three rows on 2026-12-05. engine-api read the merge's `node-types.json` against 7023fd1a8:
+- every site these lines name still holds the word, in the same field, now as `identifier`;
+- no `field_identifier`, `type_identifier`, `package_identifier` or `label_name` exists on the merge, so as written these lines name a missing kind (`label_name` is fatal).
+
+Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
+
+| row | lines | today | after |
+|---|---|---|---|
+| 1. the kind becomes `identifier` | go 19–20 (`method_declaration name:`), 37–38 (`type_spec name:`), 44–45 (`type_alias name:`), 48–49 (`field_declaration name:`) | `((method_declaration name: (field_identifier) @_n) @declaration.member.method.public (#match? @_n "^[A-Z]"))` | `… name: (identifier) @_n …`, and likewise for the others |
+| | go 53 | `(import_spec name: (package_identifier)) @clause.import.alias` | `(import_spec name: (identifier)) @clause.import.alias` |
+| | go 72, 74 | `(break_statement (label_name) @label)` | `(break_statement (identifier) @label)`, and `continue_statement` likewise |
+| | go 100 | `(composite_literal type: (type_identifier)) @expression.collection.struct` | `(composite_literal type: (identifier)) @expression.collection.struct` |
+| 2. deleted | go 176–178, java 210 | `(field_identifier) @identifier`, `(type_identifier) @identifier`, `(package_identifier) @identifier` | gone: `(identifier) @identifier` (go 175, java 209) reads them. Java's `portable-claim-unplaced` row goes with 210 |
+| 3. deleted, with no replacement | go 180 | `(label_name) @identifier.label` | gone |
+
+- **Row 1.** Each line claims the holder, or names a member of it, and names the word only as a condition in its pattern. So the derive mints no split and the parser doesn't change. Go's lines 15 and 30–34 already have this shape.
+- **Row 3: go's portable surface no longer reads `identifier.label`.**
+  - A go label is an `identifier` in its holder's `label` member: `labeled_statement`, `break_statement` and `continue_statement`. go/ast agrees: `LabeledStmt.Label` and `BranchStmt.Label` are `*ast.Ident`. Typescript's label claim went the same way under alias identity.
+  - A claim placed on the word at those holders, `(labeled_statement label: (identifier) @identifier.label)`, is refused (`placed-claim-on-word`), because it would split the word there and mint a display again. A bare `(identifier) @identifier.label` would claim every identifier.
+  - `identifier.label` stays a path: rust's `(label) @identifier.label` claims a kind of its own (`'a`).
+  - Not checked: whether go composes a feature for `identifier.label` alone. If it does, the feature guard reports it, and the feature leaves go's list in this commit.
+- **Go's 11 predeclared type names are not among these.** 114d0e569 dropped their claims on this branch (the user, 2026-12-03: go/ast reads them as identifiers, since they can be shadowed).
+
+- [ ] **Step 1:** Edit go's and java's `bindings.scm` as the table says.
+- [ ] **Step 2:** Run the inventory, `gen` for go and java, then the inventory again, then `regen:all`. Expected:
+  - go and java generate, and neither's parser changes;
+  - java's `portable-claim-unplaced` row for line 210 goes, and go's reads lose `identifier.label`;
+  - typescript, rust and python are byte-identical, and every generated change in go and java is one these rows explain. Any other change is a stop for design.
+- [ ] **Step 3:** Three-way verification (Global Constraints), with `pnpm exec vitest run packages/go/tests packages/java/tests` green. Commit by pathspec, as its own commit.
+
+#### Part C: C#'s `identifier` is the word, as typescript's is
+
+- **Today** (7023fd1a8):
+  - The word is the hidden `_identifier_token`, and `identifier: choice($._identifier_token, $._reserved_identifier)`. `_reserved_identifier` holds the 22 contextual keywords: `alias`, `ascending`, `by`, `descending`, `equals`, `file`, `from`, `global`, `group`, `into`, `join`, `let`, `notnull`, `on`, `orderby`, `scoped`, `select`, `unmanaged`, `var`, `when`, `where` and `yield`.
+  - Enrich shows the hidden word as a display, `identifier_token`. So an ordinary name reads `(identifier (identifier_token))` and a contextual keyword reads `(identifier)`. Enrich also names `identifier`'s two arms as variants, `token` and `reserved_identifier`.
+  - On the merge the display goes with the other word displays, and the hidden word under `identifier` raises the blocking `hidden-terminal-nonliteral`.
+- **The ruling** (the user, 2026-12-05, over keeping enrich's display as a `wordDisplaysOf` exception):
+  - `word: ($) => $.identifier`, and `identifier` is the token `_identifier_token` is today, its `@` prefix included. `_identifier_token` goes.
+  - Every reference to `identifier` admits the contextual keywords as an `identifier`: `choice($.identifier, alias($._reserved_identifier, $.identifier))`, as typescript's upstream spells it. One helper function in C#'s layer source writes it, as Task 1c writes rust's modifiers, not a rule.
+  - The tree is upstream's: `var y = x;` and `var from = x;` both read `(identifier)` with no child. `identifier` is a text leaf, as in typescript, rust, python, go and java.
+  - `identifier_token` and `identifier`'s `token` and `reserved_identifier` variants go, and kind ids shift. C# isn't on master, so no public builder there changes.
+  - C#'s `token-interior-unstructurable` floor names `identifier_token` today. It names `identifier` if the diagnostic still fires on the same token (not checked).
+- **The alias goes at every reference** (design's ruling, correcting its proposal, which said the corpus would decide).
+  - Tree-sitter's keyword extraction lexes `from` as the keyword in any state that admits the keyword. So a reference without the alias rejects a contextual keyword as a name wherever the keyword is also valid, as in `var y = from;`, and upstream accepts it there.
+  - The corpus can show where a missing alias breaks a parse, but not where one is safe to leave out. A reference the corpus doesn't exercise would narrow silently.
+  - With the alias at every reference, each reference keeps the language upstream's own `identifier` gave it.
+  - C#'s generated `grammar.json` at 7023fd1a8 holds 50 references in 47 rules, counting enrich's mints. The edits address upstream's rules, and Step 3 counts the references there (not checked).
+  - The corpus checks the result (Step 6).
+- **The cause is `alias-shape`.**
+  - No witnessed cause fits. Each one claims a difference from upstream's parse: a form one rule derives and the other doesn't (`rejects-valid-syntax`, `accepts-invalid-syntax`, `ruled-narrowing`), or a text read as another kind or with another meaning (`accepts-other-kind`, `misreads-valid-syntax`, `semantic-gap`). The rewrite has neither: the language at every reference is upstream's, and upstream's parser already gives `(identifier)`. `ambiguity` is a precedence or conflict fix.
+  - The difference is in sittir's model, which can't read a visible kind over a hidden terminal (`hidden-terminal-nonliteral`). An alias restructure fixes it, and `alias-shape` is the cause for one: "an alias or hoist restructuring the patch forms cannot express" (the glossary's `reauthored` entry). Python's `string_content` declares `alias-shape` on the same ground: hidden arms its upstream rule holds bare.
+  - **It takes no witness:** `reauthored('alias-shape', body)`. Its evidence is a provoking code or the regrouping proof. The proof fails, since the reserved arm leaves `identifier`, so the evidence is the code.
+  - **`hidden-terminal-nonliteral` becomes one of `alias-shape`'s provoking codes** (the user, 2026-12-05: "Register the diagnostic", on this branch; a tooling exception, listed above). The enriched stage raises it on `identifier`, so the reauthor is justified and C# takes no `rule-reauthored-without-cause` floor.
+  - As for every provoking code, the judge counts the code on the rule's upstream body (`judgeReauthored`), not on what clears it. A reauthor that leaves the bare terminal unclaimed is still refused, by the final grammar's own blocking `hidden-terminal-nonliteral`.
+
+- [ ] **Step 1: The provoking code, tooling first, red-first.**
+  - Red cases, in `rule-causes`' tests, on a synthetic grammar shaped as C#'s: a visible rule over a hidden word and a choice of keywords, so the enriched stage raises `hidden-terminal-nonliteral` on that rule:
+    - the rule reauthored `alias-shape` as Part C reauthors `identifier` raises no `rule-reauthored-without-cause`. Today it does;
+    - the same rule reauthored `ambiguity` is a `rule-cause-mismatch` naming the code, as for `alias-shape`'s other codes.
+  - The change: `hidden-terminal-nonliteral` joins `PROVOKING_CODES['alias-shape']`. Its glossary entry, which lists `alias-shape`'s codes, names it. Compile time only, so it costs nothing on the success path.
+  - **Census, in the same commit:** every reauthored rule in every grammar whose enriched stage raises `hidden-terminal-nonliteral` on it.
+    - An `alias-shape` rule is now justified, and its `rule-reauthored-without-cause` floor entry goes in this commit, since the ratchet only tightens.
+    - Any other cause on such a rule would turn from its floor into a blocking `rule-cause-mismatch`. That is a stop for design.
+- [ ] **Step 2: Python's `string_content`.**
+  - Expected: justified, and its entry leaves python's `rule-reauthored-without-cause` floor in Step 1's commit. Its upstream body holds the external `_string_content` bare, and the enriched stage records that, since python's `renderAs` entry claims the record only later (the glossary's `hiddenTerminalNonliteralDiagnostics`; not checked on the branch).
+  - Its own reauthor doesn't clear that reference. It keeps `$._string_content` bare (the `renderAs` entry makes it visible as `string_fragment`), aliases `_not_escape_sequence`, a literal token the diagnostic doesn't flag, and adds the `elements` field. The judge counts the code on the rule whatever clears it, as it does for every `alias-shape` code, so this is the table's rule and not a stop.
+  - If it isn't justified, record why (no record on `string_content` in the enriched stage, or a record the judge doesn't count), and the floor entry stays.
+  - Expected generated diff: the floors and the diagnostics records only. Typescript's, rust's and python's generated code is byte-identical, at +0 −0.
+- [ ] **Step 3: Probes, before C#'s edit.** Record in the ledger:
+  - on the merge, the `hidden-terminal-nonliteral` record C#'s `identifier` raises (its owner is `identifier`, so Step 1's code justifies the reauthor), and whether it is the only C# stop the word causes;
+  - the references to `identifier` in upstream's `grammar.json`, by rule;
+  - upstream's parse of `var y = from;`. If upstream doesn't read `from` there as an `identifier`, Step 4 drops that case;
+  - the parser's size and state count before the edit.
+- [ ] **Step 4: Red cases.** C# reads, in object and arena storage:
+  - in `var y = x;`, both names read as `(identifier)` with no child, by `$text`, and a build from text renders `var y = x;` and parses back with the same kinds;
+  - in `var from = x;`, `int select = 1;` and `var y = from;`, the contextual keyword reads as `(identifier)` and builds back the same way;
+  - `var q = from x in xs select x;` still reads a query expression;
+  - no generated file names `identifier_token`.
+
+  **Expected:** red. On the merge, before the edit, C#'s `gen` stops at `hidden-terminal-nonliteral`.
+- [ ] **Step 5: The edit**, in `packages/csharp/grammar.sittir.ts`:
+  - `word:`;
+  - `identifier`'s reauthoring with its cause;
+  - the alias at each reference, through the one helper;
+  - the `token-interior-unstructurable` entry in `expectDiagnostics` names whatever Step 6 finds. No `rule-reauthored-without-cause` entry: Step 1's code justifies the reauthor.
+- [ ] **Step 6: Regen and gates.** Expected:
+  - tree-sitter generates with no new conflict;
+  - every upstream C# corpus entry parses with the tree it expects and no new error;
+  - `identifier` raises no `rule-reauthored-without-cause`;
+  - the parser's size and state count are recorded beside Step 3's (C# isn't stable, so no ceiling moves);
+  - typescript, rust and python are byte-identical, at +0 −0;
+  - three-way verification (Global Constraints).
+
+  A new conflict, a corpus entry that reads differently, or any change to a stable grammar's outputs or rows is a stop for design. The edit touches C#'s layer alone, so a stable grammar moving means a shared mechanism moved.
+- [ ] **Step 7: Commit** by pathspec: Steps 1 and 2 as one commit, then Steps 3 to 6 as C#'s.
 
 ### Task 2: Kind renames reach the parser
 
