@@ -12,7 +12,7 @@ export default grammar(enrich(base), wire({
 	resolutions,
 	options: { indent: preference('    ') },
 	expectDiagnostics: {
-		'token-interior-unstructurable': ['identifier_token'],
+		'token-interior-unstructurable': ['_identifier_token'],
 		'unclassifiable-shape': ['interpolated_string_expression', 'lambda_expression', 'parameter', 'recursive_pattern'],
 		'union-slot-routed-repeated': ['for_statement_conditions_initializer']
 	},

@@ -2398,9 +2398,22 @@
     }
   },
   {
+    "scope": "grammar",
+    "code": "hidden-terminal-nonliteral",
+    "severity": "error",
+    "grammar": "c_sharp",
+    "ownerKind": "identifier",
+    "message": "kind 'identifier' references the hidden terminal '_identifier_token' bare; its text has no kind the parse tree reports.",
+    "proposal": "Give the text a visible rule of its own with a rule() patch.",
+    "canProceed": false,
+    "details": {
+      "target": "_identifier_token"
+    }
+  },
+  {
     "code": "token-interior-unstructurable",
-    "ownerKind": "identifier_token",
-    "message": "token interior: 'identifier_token' has an optional literal \"@\" that is not a name (not word-shaped, or only underscores), so it has no name of its own and the token stays opaque. Resolve with a patch naming it: field('<name>', ...) on the literal inside the token makes it a slot",
+    "ownerKind": "_identifier_token",
+    "message": "token interior: '_identifier_token' has an optional literal \"@\" that is not a name (not word-shaped, or only underscores), so it has no name of its own and the token stays opaque. Resolve with a patch naming it: field('<name>', ...) on the literal inside the token makes it a slot",
     "details": {
       "shape": "unnamed-flag",
       "text": "@"

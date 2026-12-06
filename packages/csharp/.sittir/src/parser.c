@@ -647,7 +647,7 @@ enum ts_symbol_identifiers {
 
 static const char * const ts_symbol_names[] = {
   [ts_builtin_sym_end] = "end",
-  [sym__identifier_token] = "identifier_token",
+  [sym__identifier_token] = "_identifier_token",
   [anon_sym_extern] = "extern",
   [anon_sym_alias] = "alias",
   [anon_sym_SEMI] = ";",
@@ -1889,7 +1889,7 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
     .named = true,
   },
   [sym__identifier_token] = {
-    .visible = true,
+    .visible = false,
     .named = true,
   },
   [anon_sym_extern] = {

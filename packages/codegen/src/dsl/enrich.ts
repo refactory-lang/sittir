@@ -2232,9 +2232,9 @@ function isLabelledSlotChoice(rule: Rule): boolean {
 	return !armTopologies(partitionChoiceArms<AnyRule>({ members }, dslArmStage)).has('structured') && members.some((m) => degenerateArmFieldName(m, dslArmStage) !== undefined);
 }
 
-function isBareWordReference(body: Rule, word: string | null): boolean {
+function isBareWordReference(name: string, body: Rule, word: string | null): boolean {
 	const shaped = body as { type?: string; name?: string };
-	return word !== null && isSymbolType(shaped.type as string) && shaped.name === word;
+	return word !== null && (name === word || (isSymbolType(shaped.type as string) && shaped.name === word));
 }
 
 function mintStructuredChoiceArm(
@@ -2272,7 +2272,7 @@ function mintStructuredChoiceArm(
 		if (typeof name !== 'string' || !name.startsWith('_')) return null;
 		if (Object.hasOwn(clauseGroupRules, name) || ctx.isPriorMint(name)) return null;
 		const body = rulesBag[name];
-		if (!body || matchesEmpty(body) || isInlineSafe(body, ctx.sourceSymbols) || isBareWordReference(body, ctx.word)) return null;
+		if (!body || matchesEmpty(body) || isInlineSafe(body, ctx.sourceSymbols) || isBareWordReference(name, body, ctx.word)) return null;
 		if (mintAddsNodeLevel(body, counter.supertypeNames?.has(name) === true) || coveredByAuthoredGroup(body, ctx)) return null;
 		const promoted = promoteExistingHiddenRuleName(name, parentKind, ctx, counter, 'arm');
 		if (!promoted) return null;

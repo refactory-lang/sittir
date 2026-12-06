@@ -11889,19 +11889,11 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_identifier_token",
-            "annotations": {
-              "variant": "token",
-              "variantOf": "identifier"
-            }
-          },
-          "named": true,
-          "value": "identifier_token",
-          "metadata": {
-            "aliasSource": "visible-group"
+          "type": "SYMBOL",
+          "name": "_identifier_token",
+          "annotations": {
+            "variant": "token",
+            "variantOf": "identifier"
           }
         },
         {
