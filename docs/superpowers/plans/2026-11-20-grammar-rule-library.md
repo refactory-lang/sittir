@@ -69,7 +69,7 @@ That alone does not keep master green. CI's "Regenerate every grammar" step runs
 13. A registered option doesn't tell a form from its siblings, so the portable build's distinguishing slots leave it out (2026-12-05, the `using` commit's finding; the go/java plan's Status). 92a9a4ab7.
 14. When two shared arms fit a path, the arm whose slots include the others' builds at the root (2026-12-05, C4; the go/java plan's Status). c40e191f0.
 15. A base path's read type leaves out what a refinement's selector takes from the same kind (2026-12-05, C4; the go/java plan's Status). 659047911.
-16. The list given picks a struct pattern's form (2026-12-05; Task 1d Part A).
+16. The list given picks a struct pattern's form (2026-12-05; Task 1d Part A). Two changes ride it: `lastPickOf` tests a last arm whose presence test requires a slot its kind leaves optional, and one stamped fact names the slots a refusal needs, in both builds (Part A, Step 4).
 17. `hidden-terminal-nonliteral` is one of `alias-shape`'s provoking codes (2026-12-05; Task 1d Part C, Steps 1 and 2).
 
 **Tooling that rides another ruling.** These are fixes brainstorm approved on the branch, each on the basis named, not grants from the user:
@@ -227,20 +227,38 @@ Merging master brings alias identity, which drops the word displays: rust's, typ
   - Rust, through the generated build and the interpreter, in object and arena storage, each rendered and parsed back with the same kinds:
     - `{type: S, fields: []}` builds `S {}` (`struct_pattern`), and `{type: S, arguments: []}` builds `S()` (`tuple_struct_pattern`);
     - `{type: S, fields: [a]}` builds `S { a }`, and `{type: S, arguments: [a]}` builds `S(a)`;
+    - `{type: S::<i32>, fields: [a]}` builds `S::<i32> { a }`, which needs Step 3's patch;
     - `{type: S}` is refused, naming `fields` and `arguments`;
     - each of Step 1's four reads builds back to its own source.
   - **Expected:** red. A case Step 1 found green stays as a case.
-- [ ] **Step 3: The split.**
+- [ ] **Step 3: A struct pattern takes a turbofish type, in its own commit before the split's.**
+  - **What engine-api found:** with the split deciding by the list, `{type: <a turbofish type>, fields: […]}` picks the struct arm. Upstream's `struct_pattern` admits no turbofish (`type: choice(_type_identifier, scoped_type_identifier)`), so it refuses `let S::<T> { a } = b;`. rustc 1.100 compiles `let S::<i32> { a } = b;` and `let S::<i32> { .. } = b;` with `struct S<T> { a: T }` in scope (brainstorm and design each compiled them, 2026-12-05).
+  - **The ruling** (brainstorm, 2026-12-05, under the user's standing rule that a variance between tree-sitter and the compiler is a grammar patch): rust's layer reauthors `struct_pattern` with `rejects-valid-syntax`. Its body is upstream's with `type` widened: `replace(original, '0', field('type', choice($._type_identifier, $.scoped_type_identifier, alias($.generic_type_with_turbofish, $.generic_type))))`. The layer's existing `2: field('fields')` edit still applies to the redefinition.
+  - The turbofish is admitted as `tuple_struct_pattern` admits it, aliased to `generic_type`, so the construct pattern's `type` reads `S::<i32>` as one kind in both forms (design's layer ruling).
+  - **Witnesses**, each with kind `struct_pattern`:
+    - `fn f(b: S<i32>) { let S::<i32> { a } = b; }`, form `[{ symbol: 'generic_type_with_turbofish' }, '{', { symbol: 'field_pattern' }, '}']`;
+    - `fn g(b: S<i32>) { let S::<i32> { .. } = b; }`, form `[{ symbol: 'generic_type_with_turbofish' }, '{', { symbol: 'remaining_field_pattern' }, '}']`.
+
+    Not checked: whether the judge's form match reads through the alias to `generic_type_with_turbofish`. If it doesn't, stop for design rather than drop the alias.
+  - **Expected:**
+    - the witness test passes: upstream's parser errors on both texts, and the grammar's own parses them clean;
+    - `S::<i32> { a }` reads its `type` as the same kind `S::<i32>(a)` does;
+    - rust's generated diff is the parser and `struct_pattern`'s `type` and what follows from it, with its counts. Any other rust output change is a stop for design;
+    - typescript and python are byte-identical, at +0 −0.
+  - Commit by pathspec, as its own commit. Landing it before the split keeps rust's `portable-emit-unplaced-arm` at 34 after the split (engine-api's count).
+- [ ] **Step 4: The split.**
   - It applies to a pick whose arms no other test tells apart, each holding a list slot none of the others holds. It tests whether each arm's list is given (`!== undefined`), whatever the list reads when absent.
   - It decides only picks no existing split decides (Step 1's census), so no other generated build changes.
-  - Where Step 1 found the interpreter building `{type: S}` or a structure with both lists, its pick refuses them too, in the same commit.
+  - `lastPickOf` also tests the last arm when its presence test requires a slot its kind leaves optional. So the generated build refuses `{type: S}` and a structure with both lists, as the interpreter does.
+  - The refusal names the slots the pick needs, in both builds, from one stamped fact.
   - Any new export gets its glossary entry.
-- [ ] **Step 4: Regen and gates.** Three-way verification (Global Constraints). Expected:
+- [ ] **Step 5: Regen and gates.** Three-way verification (Global Constraints). Expected:
   - rust's `portable-pick-undecided` on `pattern.expression.call.construct` is gone;
   - the transients the merge commit names are lowered, rust's ungenerated corpus structures 629 → 599 among them;
+  - rust's `portable-emit-unplaced-arm` is at 34;
   - no other generated change but those Step 1's census lists;
   - typescript and python at +0 −0.
-- [ ] **Step 5: Commit** by pathspec, as its own commit.
+- [ ] **Step 6: Commit** the split by pathspec, as its own commit, after Step 3's.
 
 #### Part B: go's and java's claims name `identifier` where they named a display
 
