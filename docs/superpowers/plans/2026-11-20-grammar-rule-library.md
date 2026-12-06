@@ -10,7 +10,7 @@
 
 **Spec:** [docs/superpowers/specs/2026-11-20-grammar-rule-library-design.md](../specs/2026-11-20-grammar-rule-library-design.md). Read it before this plan; it is the authority.
 
-**Status:** Task 1 done (04ae9ea4f); Task 1b done, Steps 1 to 8, the refusal of a build no arm admits included (117e8f4, 7641804). Task 1d: Part B done in two commits (go 46fb923e6, java dd01c8553); Part A's Step 3 done (472e9d0d8). Measured at 3fd21631e; the 8 vocabulary extensions, Go's variadic variance, Java's labels and the Fits gap go to the Go/Java follow-up (the user's rulings, 2026-12-03). Branch `feat/rule-library` (4e7dede2e: `author/csharp-fields` merged onto the body branch at e77b09679), worktree `scratchpad/wt-rule-library`. Master merged in at 5f0aec078 (master 8458775cb); the merge moves no row against the branch. Before any PR from the branch to master:
+**Status:** Task 1 done (04ae9ea4f); Task 1b done, Steps 1 to 8, the refusal of a build no arm admits included (117e8f4, 7641804). Task 1d: Part A done (the turbofish 472e9d0d8, the split dfc49d493); Part B done in two commits (go 46fb923e6, java dd01c8553). Measured at 3fd21631e; the 8 vocabulary extensions, Go's variadic variance, Java's labels and the Fits gap go to the Go/Java follow-up (the user's rulings, 2026-12-03). Branch `feat/rule-library` (4e7dede2e: `author/csharp-fields` merged onto the body branch at e77b09679), worktree `scratchpad/wt-rule-library`. Master merged in at 5f0aec078 (master 8458775cb); the merge moves no row against the branch. Before any PR from the branch to master:
 - **Ceilings.** Done at 646d3c1c9: the next-join commit lowers python's `read-render-parse-folded-mismatch`, `built-render-parse-ast-mismatch`, `built-render-parse-error`, `read-render-parse-ast-mismatch` and `read-render-parse-error` to 0, so `diagnostic-ceilings.json` equals master's. 42ebe60be's f-string corpus entry had raised them, under the raise-and-lower rule. The same commit raises rust's default-diff ratchet 743 → 745 by the maintainer's grant (2026-11-30): two idiomatic-corpus empty closures now render `| |`, as the spacing-writer spec rules.
 - **The branch's 17 failing tests are green.** Done at 150f0a0c7: the full suite has no failure. They failed at 41c8f401c with the same error:
   - C# `implicit_array_creation_expression`'s commas (4): green with the keyword count (00b2ba53b, acceb5619, 27436921d).
@@ -305,16 +305,16 @@ Merging master brings alias identity, which drops the word displays: rust's, typ
 - **Tooling, a narrow exception** ("Tooling this branch takes in place", above): one red-first commit after the merge. It replaces H17's build fix for this pair, and the H17 row says so.
 - **Success-path cost:** one `!== undefined` test per build of the path, among the tests the pick already runs. A path the split doesn't reach is unchanged.
 
-- [ ] **Step 1: Probes and census, before any code.** Record in the ledger:
+- [x] **Step 1: Probes and census, before any code.** Record in the ledger:
   - Rust's reads of `S {}`, `S()`, `S { a }` and `S(a)`, in object and arena storage. Expected, from the spec and not probed: `fields: []`, `arguments: []`, `fields: [a]` and `arguments: [a]`, each with `type: S`. If an empty form reads its list absent, stop for design.
   - What the generated build and the interpreter make today of `{type: S, fields: []}`, `{type: S, arguments: []}`, `{type: S}` and `{type: S, fields: [], arguments: []}`. Design didn't probe the interpreter.
   - Census: every pick in the nine grammars the new split would decide. Expected: rust's construct pattern pair only (not checked). Each other pick it decides is listed with its generated diff, and one in a stable grammar goes to design before the commit.
-- [ ] **Step 2: Red cases.**
+- [x] **Step 2: Red cases.**
   - A unit test on a synthetic grammar: one path over two kinds, `seq($.name, '{', optional(<list a>), '}')` and `seq($.name, '(', optional(<list b>), ')')`, where `name` is the same kind in both and each list is non-empty, separated and fielded `a` or `b`. The generated build makes the first kind from `{name, a: []}` and `{name, a: [x]}`, and the second from `{name, b: []}`. It refuses `{name}` and `{name, a: [], b: []}`, naming `a` and `b`. Today `decide` raises `portable-pick-undecided` on it.
   - Rust, through the generated build and the interpreter, in object and arena storage, each rendered and parsed back with the same kinds:
     - `{type: S, fields: []}` builds `S {}` (`struct_pattern`), and `{type: S, arguments: []}` builds `S()` (`tuple_struct_pattern`);
     - `{type: S, fields: [a]}` builds `S { a }`, and `{type: S, arguments: [a]}` builds `S(a)`;
-    - `{type: S::<i32>, fields: [a]}` builds `S::<i32> { a }`, which needs Step 3's patch;
+    - `{type: S::<i32>, fields: [a]}` builds `S::<i32> { a }`, which needs Step 3's patch. Done through the interpreter; the generated build picks the braces and stops at `element.type_argument is not generated`, a gap present at 7023fd1a8, and the test pins that;
     - `{type: S}` is refused, naming `fields` and `arguments`;
     - each of Step 1's four reads builds back to its own source.
   - **Expected:** red. A case Step 1 found green stays as a case.
@@ -331,19 +331,19 @@ Merging master brings alias identity, which drops the word displays: rust's, typ
     - rust's generated diff is the parser and `struct_pattern`'s `type` and what follows from it, with its counts. Any other rust output change is a stop for design;
     - typescript and python are byte-identical, at +0 −0.
   - Commit by pathspec, as its own commit. Landing it before the split keeps rust's `portable-emit-unplaced-arm` at 34 after the split (engine-api's count).
-- [ ] **Step 4: The split.**
+- [x] **Step 4: The split.**
   - It applies to a pick whose arms no other test tells apart, each holding a list slot none of the others holds. It tests whether each arm's list is given (`!== undefined`), whatever the list reads when absent.
   - It decides only picks no existing split decides (Step 1's census), so no other generated build changes.
   - `lastPickOf` also tests the last arm when its presence test requires a slot its kind leaves optional. So the generated build refuses `{type: S}` and a structure with both lists, as the interpreter does.
   - The refusal names the slots the pick needs, in both builds, from one stamped fact.
   - Any new export gets its glossary entry.
-- [ ] **Step 5: Regen and gates.** Three-way verification (Global Constraints). Expected:
+- [x] **Step 5: Regen and gates.** Three-way verification (Global Constraints). Expected:
   - rust's `portable-pick-undecided` on `pattern.expression.call.construct` is gone;
-  - the transients the merge commit names are lowered, rust's ungenerated corpus structures 629 → 599 among them;
+  - the transients the merge commit names are lowered, rust's ungenerated corpus structures 629 → 599 among them. Measured 601: the "Struct patterns" entry's `file` and first `match` now build through the interpreter and have no generated build, and the user granted 601 for those two gains;
   - rust's `portable-emit-unplaced-arm` is at 34;
   - no other generated change but those Step 1's census lists;
   - typescript and python at +0 −0.
-- [ ] **Step 6: Commit** the split by pathspec, as its own commit, after Step 3's.
+- [x] **Step 6: Commit** the split by pathspec, as its own commit, after Step 3's. Done at dfc49d493.
 
 #### Part B: go's and java's claims name `identifier` where they named a display
 
