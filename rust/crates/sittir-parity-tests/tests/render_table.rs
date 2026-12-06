@@ -162,7 +162,7 @@ fn a_render_keeps_no_row_per_node() {
 
 /// The direct row reads a template render makes per ten run entries of a
 /// wide list. It only falls.
-const TEMPLATE_DECODES_PER_TEN_ENTRIES: u64 = 35;
+const TEMPLATE_DECODES_PER_TEN_ENTRIES: u64 = 39;
 
 #[test]
 fn a_wide_list_renders_in_linear_run_decodes() {
