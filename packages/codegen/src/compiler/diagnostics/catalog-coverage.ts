@@ -3,7 +3,7 @@ import { tokenBodyOwners } from '../../dsl/rule-transforms.ts';
 import { isTerminalRootRule } from '../../dsl/rule-patterns.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { AnyRule } from '../../types/rule.ts';
-import { AssembledLexedPattern, AssembledSupertype, isNodeRef, isUnresolvedRef } from '../model/node-map.ts';
+import { storageNodeOf, AssembledLexedPattern, AssembledSupertype, isNodeRef, isUnresolvedRef } from '../model/node-map.ts';
 
 export interface CatalogCoverageSite {
 	readonly ownerKind: string;
@@ -23,8 +23,9 @@ export function catalogCoverage(nodeMap: NodeMap): CatalogCoverage {
 		into.set(`${site.ownerKind}\0${site.slot}\0${site.arm}`, site);
 	};
 	for (const [ownerKind, node] of nodeMap.nodes) {
-		if (node instanceof AssembledLexedPattern) continue;
-		for (const slot of node.slots) {
+		const nodeStorage = storageNodeOf(node);
+		if (nodeStorage instanceof AssembledLexedPattern) continue;
+		for (const slot of nodeStorage.slots) {
 			for (const value of slot.values) {
 				if (!isNodeRef(value)) {
 					if (value.resolvedKindId === undefined) {
@@ -37,7 +38,7 @@ export function catalogCoverage(nodeMap: NodeMap): CatalogCoverage {
 					record(unresolved, { ownerKind, slot: slot.name, arm: target.name });
 					continue;
 				}
-				if (target instanceof AssembledSupertype) continue;
+				if (storageNodeOf(target) instanceof AssembledSupertype) continue;
 				if (value.storageKindId === undefined || !nodeMap.nodeByKindId.has(value.storageKindId)) {
 					record(unresolved, { ownerKind, slot: slot.name, arm: target.kind });
 				}

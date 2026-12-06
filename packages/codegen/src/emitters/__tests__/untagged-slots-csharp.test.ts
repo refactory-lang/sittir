@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { storageNodeOf } from '../../compiler/model/node-map.ts';
 import { EmitHaltedError, type GrammarDiagnostic } from '../../types/diagnostics.ts';
 import { queryRoutesOf } from '../client-utils.ts';
 import { emitRenderModule, grammarRenderInputs } from '../render-module.ts';
@@ -44,7 +45,7 @@ describe("C#'s reader", () => {
 		"routes recursive_pattern's variable_designation by its field for an identifier and by its kind for a discard or a parenthesized designation",
 		async () => {
 			const { nodeMap } = await csharpEmit();
-			const slot = nodeMap.nodes.get('recursive_pattern')!.slots.find((s) => s.storageName === 'variable_designation')!;
+			const slot = storageNodeOf(nodeMap.nodes.get('recursive_pattern')!).slots.find((s) => s.storageName === 'variable_designation')!;
 			expect(queryRoutesOf(slot, nodeMap)).toEqual({ fields: ['name'], kinds: ['discard', 'parenthesized_variable_designation'] });
 		},
 		FULL_PIPELINE_TIMEOUT

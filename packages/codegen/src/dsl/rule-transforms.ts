@@ -12,7 +12,7 @@ import {
 	TOKEN
 } from '../types/rule-types.ts'; // @rule-type-consts
 import type { GrammarRule } from '../grammar-shapes/grammar-json.ts';
-import { isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
+import { isPrecWrapperType, isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
 import type { AnyRule, Rule, RuleAnnotations, RuleBase, RepeatRule, Repeat1Rule, SeqRule, DelimiterMode } from '../types/rule.ts';
 import { RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
 import { emptyChoicesAt, emptyChoicesWithin, withEmptyChoices, withoutEmptyChoices } from './annotations.ts';
@@ -252,6 +252,18 @@ export interface WordDisplayCtx {
 	readonly word: string | undefined;
 }
 
+interface HeldWordCtx {
+	readonly word: string;
+}
+
+function holdsWord(rule: AnyRule, ctx: HeldWordCtx): boolean {
+	const shaped = rule as unknown as { type: string; name?: string; members?: readonly AnyRule[]; content?: AnyRule };
+	if (shaped.type === SYMBOL) return shaped.name === ctx.word;
+	if (shaped.type === CHOICE) return (shaped.members ?? []).some((member) => holdsWord(member, ctx));
+	if (isPrecWrapperType(shaped.type) && shaped.content !== undefined) return holdsWord(shaped.content, ctx);
+	return false;
+}
+
 export function wordDisplaysOf<R extends AnyRule>(rules: Record<string, R>, ctx: WordDisplayCtx): ReadonlySet<string> {
 	const { word } = ctx;
 	const walker = new SyntacticRuleWalker<R>();
@@ -260,14 +272,65 @@ export function wordDisplaysOf<R extends AnyRule>(rules: Record<string, R>, ctx:
 	for (const rule of Object.values(rules)) {
 		walker.fold(rule, displays, (acc, r) => {
 			const alias = r as unknown as NamedAliasShape<R>;
-			if (alias.type === ALIAS && alias.named === true && alias.value && alias.content.type === SYMBOL && (alias.content as unknown as { name: string }).name === word) acc.add(alias.value);
+			if (alias.type === ALIAS && alias.named === true && alias.value && alias.value !== word && holdsWord(alias.content, { word })) acc.add(alias.value);
 			return acc;
 		});
 	}
 	return displays;
 }
 
-export type InlineTokenAliasSkip = 'display-is-rule' | 'word-display' | 'storage-name-taken' | 'bodies-disagree';
+interface ShownCtx<R extends AnyRule> {
+	readonly alias: NamedAliasShape<R>;
+}
+
+export function unaliasWordDisplays<R extends AnyRule>(rule: R, ctx: WordDisplayCtx & { readonly displays: ReadonlySet<string> }): R {
+	const { word, displays } = ctx;
+	if (word === undefined || displays.size === 0) return rule;
+	const walker = new SyntacticRuleWalker<R>();
+	const dropEqual = (members: readonly R[]): R[] =>
+		members.filter((member, at) => members.findIndex((earlier) => rulesEqual(earlier as unknown as RuntimeRule, member as unknown as RuntimeRule)) === at);
+	const shown = (content: R, shownCtx: ShownCtx<R>): R => {
+		const { alias } = shownCtx;
+		const shaped = content as unknown as { type: string; name?: string; members?: readonly R[]; content?: R };
+		if (shaped.type === SYMBOL && shaped.name === word) return content;
+		if (shaped.type === CHOICE && shaped.members !== undefined) {
+			const arms = dropEqual(shaped.members.map((arm) => shown(arm, shownCtx)));
+			return (arms.length === 1 ? arms[0] : { ...shaped, members: arms }) as unknown as R;
+		}
+		if (isPrecWrapperType(shaped.type) && shaped.content !== undefined) return { ...shaped, content: shown(shaped.content, shownCtx) } as unknown as R;
+		return { ...alias, value: word, content } as unknown as R;
+	};
+	const touched = new WeakSet<object>();
+	const rewrittenChoices = new WeakSet<object>();
+	const armsOf = (member: R): readonly R[] =>
+		rewrittenChoices.has(member as unknown as object) ? (member as unknown as { members: readonly R[] }).members : [member];
+	const unaliased = (r: R): R => {
+		const alias = r as unknown as NamedAliasShape<R>;
+		if (alias.type === ALIAS && alias.named === true && alias.value !== undefined && alias.value !== word && displays.has(alias.value)) {
+			const rewritten = shown(alias.content, { alias });
+			touched.add(rewritten as unknown as object);
+			if ((rewritten as unknown as { type: string }).type === CHOICE) rewrittenChoices.add(rewritten as unknown as object);
+			return rewritten;
+		}
+		const shaped = r as unknown as { type: string; members?: readonly R[]; content?: R };
+		const holdsRewritten = (shaped.members ?? (shaped.content === undefined ? [] : [shaped.content])).some((child) => touched.has(child as unknown as object));
+		if (!holdsRewritten) return r;
+		if (shaped.type === CHOICE && shaped.members !== undefined) {
+			const spliced = shaped.members.flatMap(armsOf);
+			const members = dropEqual(spliced);
+			if (spliced.length !== shaped.members.length || members.length !== spliced.length) {
+				const merged = (members.length === 1 ? members[0] : { ...shaped, members }) as unknown as R;
+				touched.add(merged as unknown as object);
+				return merged;
+			}
+		}
+		touched.add(r as unknown as object);
+		return r;
+	};
+	return unaliased(walker.map(rule, unaliased));
+}
+
+export type InlineTokenAliasSkip = 'display-is-rule' | 'storage-name-taken' | 'bodies-disagree';
 
 export interface InlineTokenAliasSkipSite {
 	readonly owner: string;
@@ -282,7 +345,7 @@ interface LiteralAliasSite<R> {
 	readonly body: R;
 	readonly literals: string;
 	readonly inlineToken: boolean;
-	readonly early: 'display-is-rule' | 'word-display' | undefined;
+	readonly early: 'display-is-rule' | undefined;
 }
 
 interface DisplayStorage<R> {
@@ -292,13 +355,12 @@ interface DisplayStorage<R> {
 	readonly skip: InlineTokenAliasSkip | undefined;
 }
 
-function literalAliasStoragePlan<R extends AnyRule>(rules: Record<string, R>, ctx: WordDisplayCtx) {
+function literalAliasStoragePlan<R extends AnyRule>(rules: Record<string, R>) {
 	const walker = new SyntacticRuleWalker<R>();
-	const wordDisplays = wordDisplaysOf(rules, ctx);
 	const siteOf = (r: R): LiteralAliasSite<R> | undefined => {
 		const alias = r as unknown as NamedAliasShape<R>;
 		if (alias.type !== ALIAS || alias.named !== true || !alias.value) return undefined;
-		const early = Object.hasOwn(rules, alias.value) ? 'display-is-rule' : wordDisplays.has(alias.value) ? 'word-display' : undefined;
+		const early = Object.hasOwn(rules, alias.value) ? 'display-is-rule' : undefined;
 		const content = innermostNamedAliasContent(alias.content);
 		const arms = choiceArmsOf(content);
 		if (arms !== undefined && arms.every((arm) => arm.type === STRING)) {
@@ -334,8 +396,8 @@ function literalAliasStoragePlan<R extends AnyRule>(rules: Record<string, R>, ct
 	return { walker, siteOf, displays };
 }
 
-export function inlineTokenAliasSkipsOf<R extends AnyRule>(rules: Record<string, R>, ctx: WordDisplayCtx): InlineTokenAliasSkipSite[] {
-	const { walker, siteOf, displays } = literalAliasStoragePlan(rules, ctx);
+export function inlineTokenAliasSkipsOf<R extends AnyRule>(rules: Record<string, R>): InlineTokenAliasSkipSite[] {
+	const { walker, siteOf, displays } = literalAliasStoragePlan(rules);
 	const out: InlineTokenAliasSkipSite[] = [];
 	const seen = new Set<string>();
 	for (const [owner, rule] of Object.entries(rules)) {
@@ -361,8 +423,8 @@ export function inlineTokenAliasSkipsOf<R extends AnyRule>(rules: Record<string,
 	return out;
 }
 
-export function mintInlineLiteralAliasStorage<R extends AnyRule>(rules: Record<string, R>, ctx: WordDisplayCtx): LiteralAliasStorage<R> {
-	const { walker, siteOf, displays } = literalAliasStoragePlan(rules, ctx);
+export function mintInlineLiteralAliasStorage<R extends AnyRule>(rules: Record<string, R>): LiteralAliasStorage<R> {
+	const { walker, siteOf, displays } = literalAliasStoragePlan(rules);
 	const storage = new Map<string, { name: string; body: R; reused: boolean }>();
 	for (const [display, { body, skip }] of displays) {
 		if (skip !== undefined) continue;

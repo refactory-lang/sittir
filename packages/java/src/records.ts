@@ -385,7 +385,7 @@ export const records = {
 		words: 9,
 		builtWords: 5,
 		annotations: { word: 2, width: 1, run: 3, forms: 1, built: 2 },
-		type_identifier: { word: 3, width: 3, forms: 1, built: 3 },
+		identifier: { word: 3, width: 3, forms: 1, built: 3 },
 		bounds: { word: 6, width: 3, forms: 1, built: 4 }
 	},
 	TypeBoundNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
@@ -773,6 +773,5 @@ export const records = {
 		builtWords: 4,
 		operator: { word: 2, width: 1, forms: 2, built: 2 },
 		expression: { word: 3, width: 4, forms: 3, built: 3 }
-	},
-	TypeIdentifierNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } }
+	}
 } as const;

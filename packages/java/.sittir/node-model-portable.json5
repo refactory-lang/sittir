@@ -5577,27 +5577,6 @@
         "list": true
       }
     },
-    "type_identifier": {
-      "vocab": "identifier",
-      "read": [
-        {
-          "vocab": "identifier",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [],
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "identifier"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
     "type_list": {
       "container": {
         "slot": "type",
@@ -5632,13 +5611,13 @@
           ]
         },
         {
-          "name": "typeIdentifier",
+          "name": "identifier",
           "route": "slot",
-          "slot": "type_identifier",
+          "slot": "identifier",
           "path": [
             {
               "owner": "type_parameter",
-              "slot": "type_identifier"
+              "slot": "identifier"
             }
           ]
         },
@@ -6142,7 +6121,7 @@
       {
         "depth": 1,
         "paths": 12,
-        "kinds": 7,
+        "kinds": 6,
         "refinements": 0
       },
       {

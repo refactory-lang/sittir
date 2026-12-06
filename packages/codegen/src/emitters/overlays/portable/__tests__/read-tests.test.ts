@@ -47,7 +47,7 @@ const MODEL = new Map(
 		node('binary', [slot('left', ['identifier']), slot('operator', [], { terminals: ['+', '-'] }), slot('right', ['identifier'])]),
 		node('identifier'),
 		node('boolean'),
-		{ ...node('type_identifier', [slot('content', ['identifier'])]), modelType: 'alias' },
+		{ ...node('type_identifier', [slot('content', ['identifier'])]), modelType: 'supertypeEnvelope' },
 		node('fn', [slot('params', ['params'])]),
 		node('params', [slot('items', ['param'], { multiple: true })]),
 		node('param', [slot('element', ['self', 'plain'])]),

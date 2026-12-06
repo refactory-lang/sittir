@@ -15,6 +15,7 @@ import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
 import { lead, type Split } from '../../dsl/bind.ts';
 import { match } from '../../dsl/primitives/narrow.ts';
 import { BINDINGS_MODULE, layerPath } from '../../grammars.ts';
+import { slotModelOf } from '../input.ts';
 import {
 	type BindingFacts,
 	type ClaimFact,
@@ -83,6 +84,9 @@ const node = (kind: string, extra: Partial<ModelNode> = {}): ModelNode => ({
 	spells: [],
 	...extra
 });
+const RELAXING_MODEL: SlotModel = new Map([
+	['meth_plain', node('meth_plain', { slots: [{ name: 'name', propertyName: 'name', required: true, multiple: false, storage: 'verbatim', kinds: ['identifier'], terminals: [], contextualKeywords: { identifier: ['get'] } }] })]
+]);
 const MODEL: SlotModel = new Map([
 	['let_item', node('let_item')],
 	['call', node('call')]
@@ -612,7 +616,6 @@ describe('deriveGrammarBindings', () => {
 
 	describe("a claim on a word's text", () => {
 		const symbol = (name: string) => ({ type: 'SYMBOL', name });
-		const named = (leaf: string, content: object) => ({ type: 'FIELD', name: 'name', content: { type: 'ALIAS', named: true, value: leaf, content } });
 		const optionalField = (name: string, text: string) => ({ type: 'CHOICE', members: [{ type: 'FIELD', name, content: { type: 'STRING', value: text } }, { type: 'BLANK' }] });
 		const literalGrammar = (): RawGrammar => {
 			const rules = {
@@ -621,9 +624,9 @@ describe('deriveGrammarBindings', () => {
 				member_m: { type: 'SEQ', members: [symbol('meth'), { type: 'STRING', value: ';' }] },
 				object_m: { type: 'SEQ', members: [{ type: 'STRING', value: '{' }, symbol('meth'), { type: 'STRING', value: '}' }] },
 				meth: { type: 'CHOICE', members: [symbol('meth_plain'), symbol('meth_get')] },
-				meth_plain: { type: 'SEQ', members: [optionalField('static', 'static'), named('prop_id', symbol('identifier')), symbol('_sig')] },
+				meth_plain: { type: 'SEQ', members: [optionalField('static', 'static'), { type: 'FIELD', name: 'name', content: symbol('identifier') }, symbol('_sig')] },
 				_sig: { type: 'SEQ', members: [optionalField('type_parameters', '<T>'), { type: 'STRING', value: '()' }] },
-				meth_get: { type: 'SEQ', members: [{ type: 'STRING', value: 'get' }, named('prop_id', symbol('identifier'))] },
+				meth_get: { type: 'SEQ', members: [{ type: 'STRING', value: 'get' }, { type: 'FIELD', name: 'name', content: symbol('identifier') }] },
 				text_m: { type: 'SEQ', members: [{ type: 'FIELD', name: 'name', content: symbol('string_m') }] },
 				string_m: { type: 'PATTERN', value: '"[a-z]*"' }
 			};
@@ -643,7 +646,7 @@ describe('deriveGrammarBindings', () => {
 			bind({ file: FILE, facts: { ...FACTS, claims, slots: [] }, base: literalGrammar(), vocabSlots: VOCABULARY, routes: ROUTES, model: NO_MODEL } as never);
 
 		it('splits beside its source at the site it names, through a supertype the path has to name', () => {
-			const { bindings, diagnostics } = derive([literalClaim('meth_plain', ['member_m'], 'prop_id', 'constructor')]);
+			const { bindings, diagnostics } = derive([literalClaim('meth_plain', ['member_m'], 'identifier', 'constructor')]);
 			expect(diagnostics).toEqual([]);
 			expect(bindings.splits).toEqual([
 				{
@@ -653,7 +656,7 @@ describe('deriveGrammarBindings', () => {
 						{ field: null, kind: 'meth_plain', as: null }
 					],
 					as: 'constructor_declaration',
-					literal: { field: 'name', leaf: 'prop_id', texts: ['constructor'], absent: [], relax: [] }
+					literal: { field: 'name', leaf: 'identifier', texts: ['constructor'], absent: [], relax: [] }
 				}
 			]);
 		});
@@ -662,11 +665,11 @@ describe('deriveGrammarBindings', () => {
 			const grammar = literalGrammar();
 			const rules = { ...grammar.rules, trait_m: { type: 'SEQ', members: [{ type: 'STRING', value: 'trait' }, { type: 'FIELD', name: 'body', content: { type: 'REPEAT', content: symbol('member_m') } }] } };
 			const minting = (owner: string) => claim('declaration.method', 'meth_plain', { toplevel: false, within: ['member_m', owner] });
-			const claims = [minting('class_m'), minting('trait_m'), literalClaim('method_declaration', [], 'prop_id', 'constructor')];
+			const claims = [minting('class_m'), minting('trait_m'), literalClaim('method_declaration', [], 'identifier', 'constructor')];
 			const { bindings, diagnostics, report } = bind({ file: FILE, facts: { ...FACTS, claims, slots: [] }, base: { ...grammar, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model: NO_MODEL } as never);
 			expect(diagnostics).toEqual([]);
 			expect(report.residue).toEqual([]);
-			const literal = { field: 'name', leaf: 'prop_id', texts: ['constructor'], absent: [], relax: [] };
+			const literal = { field: 'name', leaf: 'identifier', texts: ['constructor'], absent: [], relax: [] };
 			const [classMethod, traitMethod, classInit, traitInit] = bindings.splits;
 			expect(bindings.splits).toHaveLength(4);
 			expect([classMethod, traitMethod].map((split) => [split!.owner, split!.as, split!.literal])).toEqual([
@@ -675,7 +678,7 @@ describe('deriveGrammarBindings', () => {
 			]);
 			expect(classInit).toEqual({ ...classMethod, as: 'constructor_declaration', literal });
 			expect(traitInit).toEqual({ ...traitMethod, as: 'constructor_declaration', literal });
-			expect(derive([literalClaim('method_declaration', [], 'prop_id', 'constructor')]).report.residue).toContainEqual({ cause: 'literal split names no site', row: 'method_declaration → declaration.constructor' });
+			expect(derive([literalClaim('method_declaration', [], 'identifier', 'constructor')]).report.residue).toContainEqual({ cause: 'literal split names no site', row: 'method_declaration → declaration.constructor' });
 		});
 
 		it('relaxes the literal back into each display at every site that relaxes the keywords its own site does and admits the display, on the outermost choice a nested one sits in, an optional starting a site of its own', () => {
@@ -684,24 +687,24 @@ describe('deriveGrammarBindings', () => {
 			const grammar = literalGrammar();
 			const rules = {
 				...grammar.rules,
-				meth_plain: { type: 'SEQ', members: [optionalField('static', 'static'), { type: 'FIELD', name: 'name', content: { type: 'CHOICE', members: [word('prop_id'), relaxed('prop_id', 'get')] } }, symbol('_sig')] },
-				pair_m: { type: 'SEQ', members: [{ type: 'FIELD', name: 'key', content: { type: 'CHOICE', members: [word('prop_id'), relaxed('prop_id', 'get')] } }, { type: 'STRING', value: ':' }] },
+				meth_plain: { type: 'SEQ', members: [optionalField('static', 'static'), { type: 'FIELD', name: 'name', content: { type: 'CHOICE', members: [word('identifier'), relaxed('identifier', 'get')] } }, symbol('_sig')] },
+				pair_m: { type: 'SEQ', members: [{ type: 'FIELD', name: 'key', content: { type: 'CHOICE', members: [word('identifier'), relaxed('identifier', 'get')] } }, { type: 'STRING', value: ':' }] },
 				expr_m: { type: 'CHOICE', members: [symbol('identifier'), relaxed('identifier', 'get')] },
 				let_m: { type: 'CHOICE', members: [symbol('identifier'), relaxed('identifier', 'let')] },
 				nested_m: { type: 'CHOICE', members: [{ type: 'CHOICE', members: [symbol('identifier'), relaxed('identifier', 'get')] }, symbol('string_m')] },
 				hidden_m: { type: 'CHOICE', members: [{ type: 'CHOICE', members: [relaxed('identifier', 'get'), symbol('string_m')] }, { type: 'PREC', value: 1, content: symbol('_ident') }] },
 				_ident: { type: 'CHOICE', members: [symbol('string_m'), symbol('identifier')] },
-				closed_m: { type: 'CHOICE', members: [relaxed('prop_id', 'get'), relaxed('prop_id', 'set')] },
+				closed_m: { type: 'CHOICE', members: [relaxed('identifier', 'get'), relaxed('identifier', 'set')] },
 				seq_m: { type: 'CHOICE', members: [{ type: 'SEQ', members: [{ type: 'STRING', value: '(' }, symbol('identifier'), { type: 'STRING', value: ')' }] }, relaxed('identifier', 'get')] },
 				optional_one_m: { type: 'CHOICE', members: [{ type: 'CHOICE', members: [{ type: 'CHOICE', members: [symbol('identifier'), relaxed('identifier', 'get')] }, { type: 'BLANK' }] }, symbol('string_m')] },
 				optional_many_m: { type: 'CHOICE', members: [{ type: 'CHOICE', members: [relaxed('identifier', 'get'), symbol('string_m'), { type: 'BLANK' }] }, symbol('identifier')] }
 			};
-			const { bindings, diagnostics } = bind({ file: FILE, facts: { ...FACTS, claims: [literalClaim('meth_plain', ['member_m'], 'prop_id', 'constructor')], slots: [] }, base: { ...grammar, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model: NO_MODEL } as never);
+			const { bindings, diagnostics } = bind({ file: FILE, facts: { ...FACTS, claims: [literalClaim('meth_plain', ['member_m'], 'identifier', 'constructor')], slots: [] }, base: { ...grammar, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model: RELAXING_MODEL } as never);
 			expect(diagnostics).toEqual([]);
 			expect(bindings.splits.map((split) => split.literal?.relax)).toEqual([
 				[
-					{ kind: 'meth_plain', path: '1/name:', display: 'prop_id' },
-					{ kind: 'pair_m', path: '0/key:', display: 'prop_id' },
+					{ kind: 'meth_plain', path: '1/name:', display: 'identifier' },
+					{ kind: 'pair_m', path: '0/key:', display: 'identifier' },
 					{ kind: 'expr_m', path: '.', display: 'identifier' },
 					{ kind: 'nested_m', path: '.', display: 'identifier' },
 					{ kind: 'hidden_m', path: '.', display: 'identifier' },
@@ -720,15 +723,15 @@ describe('deriveGrammarBindings', () => {
 			const grammar = literalGrammar();
 			const rules = {
 				...grammar.rules,
-				meth_plain: { type: 'SEQ', members: [optionalField('static', 'static'), { type: 'FIELD', name: 'name', content: { type: 'CHOICE', members: [word('prop_id'), relaxed('prop_id', 'get')] } }, symbol('_sig')] },
+				meth_plain: { type: 'SEQ', members: [optionalField('static', 'static'), { type: 'FIELD', name: 'name', content: { type: 'CHOICE', members: [word('identifier'), relaxed('identifier', 'get')] } }, symbol('_sig')] },
 				_maybe: optional,
 				expr_m: { type: 'CHOICE', members: [symbol('_maybe'), relaxed('identifier', 'get')] }
 			};
-			const { bindings, diagnostics } = bind({ file: FILE, facts: { ...FACTS, claims: [literalClaim('meth_plain', ['member_m'], 'prop_id', 'constructor')], slots: [] }, base: { ...grammar, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model: NO_MODEL } as never);
+			const { bindings, diagnostics } = bind({ file: FILE, facts: { ...FACTS, claims: [literalClaim('meth_plain', ['member_m'], 'identifier', 'constructor')], slots: [] }, base: { ...grammar, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model: RELAXING_MODEL } as never);
 			expect(diagnostics).toEqual([]);
 			expect(bindings.splits.map((split) => split.literal?.relax)).toEqual([
 				[
-					{ kind: 'meth_plain', path: '1/name:', display: 'prop_id' },
+					{ kind: 'meth_plain', path: '1/name:', display: 'identifier' },
 					{ kind: 'expr_m', path: '.', display: 'identifier' }
 				]
 			]);
@@ -738,7 +741,7 @@ describe('deriveGrammarBindings', () => {
 			const grammar = literalGrammar();
 			const both = (child: string) => ({ type: 'SEQ', members: [{ type: 'FIELD', name: 'left', content: symbol(child) }, { type: 'STRING', value: '=' }, { type: 'FIELD', name: 'right', content: symbol(child) }] });
 			const rules = { ...grammar.rules, assign_m: both('meth_plain'), texts_m: both('text_m') };
-			const claims = [literalClaim('meth_plain', ['assign_m'], 'prop_id', 'constructor'), claim('declaration.method', 'text_m', { toplevel: false, within: ['texts_m'] })];
+			const claims = [literalClaim('meth_plain', ['assign_m'], 'identifier', 'constructor'), claim('declaration.method', 'text_m', { toplevel: false, within: ['texts_m'] })];
 			const { bindings, report } = bind({ file: FILE, facts: { ...FACTS, claims, slots: [] }, base: { ...grammar, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model: NO_MODEL } as never);
 			expect(bindings.splits).toEqual([]);
 			expect(report.residue).toEqual([
@@ -748,7 +751,7 @@ describe('deriveGrammarBindings', () => {
 		});
 
 		it('blanks each field the claim negates in its copy, through the hidden rule that holds it', () => {
-			const { bindings, diagnostics } = derive([literalClaim('meth_plain', ['member_m'], 'prop_id', 'constructor', ['static', 'type_parameters'])]);
+			const { bindings, diagnostics } = derive([literalClaim('meth_plain', ['member_m'], 'identifier', 'constructor', ['static', 'type_parameters'])]);
 			expect(diagnostics).toEqual([]);
 			expect(bindings.splits.map((split) => split.literal?.absent)).toEqual([
 				[
@@ -759,7 +762,7 @@ describe('deriveGrammarBindings', () => {
 		});
 
 		it('leaves the claim in the residue when a field it negates is no field of its kind', () => {
-			const { bindings, report } = derive([literalClaim('meth_plain', ['member_m'], 'prop_id', 'constructor', ['nope'])]);
+			const { bindings, report } = derive([literalClaim('meth_plain', ['member_m'], 'identifier', 'constructor', ['nope'])]);
 			expect(bindings.splits).toEqual([]);
 			expect(report.residue).toContainEqual({ cause: 'negated field is not a field of the split kind', row: 'meth_plain → declaration.constructor' });
 		});
@@ -773,13 +776,21 @@ describe('deriveGrammarBindings', () => {
 		});
 
 		it('refuses the split when the word does not match the literal', () => {
-			const { bindings, diagnostics } = derive([literalClaim('meth_plain', ['member_m'], 'prop_id', 'Not-A-Word')]);
+			const { bindings, diagnostics } = derive([literalClaim('meth_plain', ['member_m'], 'identifier', 'Not-A-Word')]);
 			expect(bindings.splits).toEqual([]);
 			expect(diagnostics).toMatchObject([{ code: 'literal-split-not-keyword', details: { texts: ['Not-A-Word'], reason: 'Not-A-Word is not word-shaped' } }]);
 		});
 
+		it("refuses a placed claim on the grammar's word, naming the claim", () => {
+			const { bindings, diagnostics } = derive([claim('identifier.label', 'identifier', { toplevel: false, within: ['member_m'] })]);
+			expect(bindings.splits).toEqual([]);
+			expect(diagnostics).toMatchObject([
+				{ code: 'placed-claim-on-word', canProceed: false, details: { claim: 'identifier → identifier.label', word: 'identifier' } }
+			]);
+		});
+
 		it('leaves the claim in the residue when it names no site', () => {
-			const { bindings, report } = derive([literalClaim('meth_plain', [], 'prop_id', 'constructor')]);
+			const { bindings, report } = derive([literalClaim('meth_plain', [], 'identifier', 'constructor')]);
 			expect(bindings.splits).toEqual([]);
 			expect(report.residue).toContainEqual({ cause: 'literal split names no site', row: 'meth_plain → declaration.constructor' });
 		});
@@ -1242,5 +1253,14 @@ describe('a claim on a supertype owner', () => {
 		expect(report.fieldRenames).toEqual([]);
 		expect(bindings.patches).toEqual(new Map());
 		expect(report.realizedSlots).toEqual(['arm.pattern']);
+	});
+});
+
+describe('slotModelOf', () => {
+	it("holds a slot's contextual keywords: its relaxed words less the global reserved set", () => {
+		const value = { kind: 'node-ref', parseKind: 'identifier', relaxedKeywords: ['get', 'for'] };
+		const record = { reservedWordsets: { global: ['for'] }, nodes: [{ kind: 'meth_plain', modelType: 'branch', slots: [{ name: 'name', accessor: 'name', values: [value] }] }] };
+		const [slot] = slotModelOf(record as never, { rules: {}, supertypes: [] }).get('meth_plain')!.slots;
+		expect(slot!.contextualKeywords).toEqual({ identifier: ['get'] });
 	});
 });

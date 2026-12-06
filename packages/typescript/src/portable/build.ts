@@ -883,7 +883,7 @@ const attribute_call$286_typeArguments$item = (value: attribute_call$286_typeArg
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -908,8 +908,8 @@ const attribute_call$286_typeArguments$item = (value: attribute_call$286_typeArg
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -918,7 +918,7 @@ const attribute_call$286_typeArguments$item = (value: attribute_call$286_typeArg
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('attribute.call.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -1113,12 +1113,12 @@ const attribute_member$285_property = (value: attribute_member$285_property$Item
 		return unnumbered('attribute.member.property', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [508])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('attribute.member.property', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('attribute.member.property', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('attribute.member.property', value);
 	}
@@ -3809,7 +3809,7 @@ const clause_default$373_type = (value: clause_default$373_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -3834,8 +3834,8 @@ const clause_default$373_type = (value: clause_default$373_type$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -3844,7 +3844,7 @@ const clause_default$373_type = (value: clause_default$373_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.default.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -4178,12 +4178,12 @@ const clause_extends_type$320_types = (value: clause_extends_type$320_types$Item
 		return unnumbered('clause.extends.type.types', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [318, 350, 513])) return value;
+		if (seated(value, [1, 318, 350])) return value;
 		return unseated('clause.extends.type.types', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.extends.type.types', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -4303,7 +4303,7 @@ const clause_implements$311_types = (value: clause_implements$311_types$Item) =>
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -4328,8 +4328,8 @@ const clause_implements$311_types = (value: clause_implements$311_types$Item) =>
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -4338,7 +4338,7 @@ const clause_implements$311_types = (value: clause_implements$311_types$Item) =>
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.implements.types', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -4801,7 +4801,7 @@ const clause_mapped_type$360_alias = (value: clause_mapped_type$360_alias$Item) 
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -4826,8 +4826,8 @@ const clause_mapped_type$360_alias = (value: clause_mapped_type$360_alias$Item) 
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -4836,7 +4836,7 @@ const clause_mapped_type$360_alias = (value: clause_mapped_type$360_alias$Item) 
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.mapped_type.alias', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -4989,12 +4989,12 @@ const clause_mapped_type$360_name = (value: clause_mapped_type$360_name$Item) =>
 		return unnumbered('clause.mapped_type.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [513])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('clause.mapped_type.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.mapped_type.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('clause.mapped_type.name', value);
 	}
@@ -5108,7 +5108,7 @@ const clause_mapped_type$360_type = (value: clause_mapped_type$360_type$Item) =>
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -5133,8 +5133,8 @@ const clause_mapped_type$360_type = (value: clause_mapped_type$360_type$Item) =>
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -5143,7 +5143,7 @@ const clause_mapped_type$360_type = (value: clause_mapped_type$360_type$Item) =>
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.mapped_type.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -9796,15 +9796,15 @@ const declaration_member_enum_member$323_name = (value: declaration_member_enum_
 			return b.computedPropertyName(literal_boolean_false$281({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428, 508]))
+		if (seated(value, [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428]))
 			return value;
 		if (
 			seated(
 				value,
 				[
-					1, 109, 233, 234, 235, 236, 237, 241, 244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269,
-					270, 273, 275, 277, 278, 279, 280, 281, 282, 299, 304, 305, 306, 307, 405, 406, 419, 420, 424, 425, 426, 429,
-					430, 443, 444
+					109, 233, 234, 235, 236, 237, 241, 244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270,
+					273, 275, 277, 278, 279, 280, 281, 282, 299, 304, 305, 306, 307, 405, 406, 419, 420, 424, 425, 426, 429, 430,
+					443, 444
 				]
 			)
 		)
@@ -10045,7 +10045,7 @@ const declaration_member_enum_member$323_name = (value: declaration_member_enum_
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.enum_member.name', value);
 		case 'identifier':
-			return unbuilt('declaration.member.enum_member.name', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.computedPropertyName(literal_boolean_false$281(value));
@@ -11092,15 +11092,15 @@ const declaration_member_enum_member$387_name = (value: declaration_member_enum_
 			return b.computedPropertyName(literal_boolean_false$281({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428, 508]))
+		if (seated(value, [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428]))
 			return value;
 		if (
 			seated(
 				value,
 				[
-					1, 109, 233, 234, 235, 236, 237, 241, 244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269,
-					270, 273, 275, 277, 278, 279, 280, 281, 282, 299, 304, 305, 306, 307, 405, 406, 419, 420, 424, 425, 426, 429,
-					430, 443, 444
+					109, 233, 234, 235, 236, 237, 241, 244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270,
+					273, 275, 277, 278, 279, 280, 281, 282, 299, 304, 305, 306, 307, 405, 406, 419, 420, 424, 425, 426, 429, 430,
+					443, 444
 				]
 			)
 		)
@@ -11341,7 +11341,7 @@ const declaration_member_enum_member$387_name = (value: declaration_member_enum_
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.enum_member.name', value);
 		case 'identifier':
-			return unbuilt('declaration.member.enum_member.name', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.computedPropertyName(literal_boolean_false$281(value));
@@ -11600,7 +11600,7 @@ const declaration_member_signature_construct$375_type = (
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -11625,8 +11625,8 @@ const declaration_member_signature_construct$375_type = (
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -11635,7 +11635,7 @@ const declaration_member_signature_construct$375_type = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.member.signature.construct.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -11902,7 +11902,7 @@ const declaration_member_signature_index$412_indexType = (
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -11930,8 +11930,8 @@ const declaration_member_signature_index$412_indexType = (
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -11940,7 +11940,7 @@ const declaration_member_signature_index$412_indexType = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.member.signature.index.indexType', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -12233,7 +12233,7 @@ const declaration_member_signature_index$412_type = (value: declaration_member_s
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -12276,8 +12276,8 @@ const declaration_member_signature_index$412_type = (value: declaration_member_s
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -12286,7 +12286,7 @@ const declaration_member_signature_index$412_type = (value: declaration_member_s
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.member.signature.index.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -12579,7 +12579,7 @@ const declaration_member_signature_index_mapped$413_type = (
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -12625,8 +12625,8 @@ const declaration_member_signature_index_mapped$413_type = (
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -12635,7 +12635,7 @@ const declaration_member_signature_index_mapped$413_type = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.member.signature.index.mapped.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -15696,12 +15696,12 @@ const declaration_module_property$399_name = (value: declaration_module_property
 		return unnumbered('declaration.module_property.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [508])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('declaration.module_property.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.module_property.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('declaration.module_property.name', value);
 	}
@@ -15815,7 +15815,7 @@ const declaration_module_property$399_type = (value: declaration_module_property
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -15840,8 +15840,8 @@ const declaration_module_property$399_type = (value: declaration_module_property
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -15850,7 +15850,7 @@ const declaration_module_property$399_type = (value: declaration_module_property
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.module_property.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -16856,7 +16856,7 @@ const declaration_parameter$327_type = (value: declaration_parameter$327_type$It
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -16881,8 +16881,8 @@ const declaration_parameter$327_type = (value: declaration_parameter$327_type$It
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -16891,7 +16891,7 @@ const declaration_parameter$327_type = (value: declaration_parameter$327_type$It
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -17902,7 +17902,7 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_type$It
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -17927,8 +17927,8 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_type$It
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -17937,7 +17937,7 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_type$It
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -18943,7 +18943,7 @@ const declaration_parameter_private$327_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -18968,8 +18968,8 @@ const declaration_parameter_private$327_type = (value: declaration_parameter_pri
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -18978,7 +18978,7 @@ const declaration_parameter_private$327_type = (value: declaration_parameter_pri
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -19989,7 +19989,7 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -20014,8 +20014,8 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -20024,7 +20024,7 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -21030,7 +21030,7 @@ const declaration_parameter_protected$327_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -21055,8 +21055,8 @@ const declaration_parameter_protected$327_type = (value: declaration_parameter_p
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -21065,7 +21065,7 @@ const declaration_parameter_protected$327_type = (value: declaration_parameter_p
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -22076,7 +22076,7 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -22101,8 +22101,8 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -22111,7 +22111,7 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -23117,7 +23117,7 @@ const declaration_parameter_public$327_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -23142,8 +23142,8 @@ const declaration_parameter_public$327_type = (value: declaration_parameter_publ
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -23152,7 +23152,7 @@ const declaration_parameter_public$327_type = (value: declaration_parameter_publ
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -24163,7 +24163,7 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -24188,8 +24188,8 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -24198,7 +24198,7 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -25131,7 +25131,7 @@ const declaration_parameter_receiver$477_type = (value: declaration_parameter_re
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -25156,8 +25156,8 @@ const declaration_parameter_receiver$477_type = (value: declaration_parameter_re
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -25166,7 +25166,7 @@ const declaration_parameter_receiver$477_type = (value: declaration_parameter_re
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.receiver.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -25455,7 +25455,7 @@ const declaration_type_parameter$372_bounds = (value: declaration_type_parameter
 			case 'symbol':
 				return b.constraint(43);
 			case 'this':
-				return b.constraint(512);
+				return b.constraint(508);
 			case 'unique symbol':
 				return b.constraint(124);
 			case 'unknown':
@@ -25480,8 +25480,8 @@ const declaration_type_parameter$372_bounds = (value: declaration_type_parameter
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -25490,7 +25490,7 @@ const declaration_type_parameter$372_bounds = (value: declaration_type_parameter
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.type_parameter.bounds', value);
+			return b.constraint(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -25667,12 +25667,12 @@ const declaration_type_parameter$372_name = (value: declaration_type_parameter$3
 		return unnumbered('declaration.type_parameter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [513])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('declaration.type_parameter.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.type_parameter.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('declaration.type_parameter.name', value);
 	}
@@ -25695,12 +25695,12 @@ const declaration_type_type_alias$324_name = (value: declaration_type_type_alias
 		return unnumbered('declaration.type.type_alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [513])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('declaration.type.type_alias.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.type.type_alias.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('declaration.type.type_alias.name', value);
 	}
@@ -25832,7 +25832,7 @@ const declaration_type_type_alias$324_value = (value: declaration_type_type_alia
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -25857,8 +25857,8 @@ const declaration_type_type_alias$324_value = (value: declaration_type_type_alia
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -25867,7 +25867,7 @@ const declaration_type_type_alias$324_value = (value: declaration_type_type_alia
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.type.type_alias.value', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -26204,7 +26204,7 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -26229,8 +26229,8 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -26239,7 +26239,7 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -27154,7 +27154,7 @@ const declaration_variable$442_type = (value: declaration_variable$442_type$Item
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -27179,8 +27179,8 @@ const declaration_variable$442_type = (value: declaration_variable$442_type$Item
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -27189,7 +27189,7 @@ const declaration_variable$442_type = (value: declaration_variable$442_type$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -27676,7 +27676,7 @@ const declaration_variable_pattern$441_type = (value: declaration_variable_patte
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -27701,8 +27701,8 @@ const declaration_variable_pattern$441_type = (value: declaration_variable_patte
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -27711,7 +27711,7 @@ const declaration_variable_pattern$441_type = (value: declaration_variable_patte
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.variable.pattern.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -29481,7 +29481,7 @@ const element_template_substitution$346_type = (value: element_template_substitu
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -29506,8 +29506,8 @@ const element_template_substitution$346_type = (value: element_template_substitu
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 348, 349, 350, 357, 358, 359, 361, 363, 364,
-					365, 366, 368, 377, 378, 380, 381, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 348, 349, 350, 357, 358, 359, 361, 363, 364,
+					365, 366, 368, 377, 378, 380, 381, 508
 				]
 			)
 		)
@@ -29516,7 +29516,7 @@ const element_template_substitution$346_type = (value: element_template_substitu
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('element.template.substitution.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -29712,7 +29712,7 @@ const element_tuple_member$339_type = (value: element_tuple_member$339_type$Item
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -29737,8 +29737,8 @@ const element_tuple_member$339_type = (value: element_tuple_member$339_type$Item
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -29747,7 +29747,7 @@ const element_tuple_member$339_type = (value: element_tuple_member$339_type$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('element.tuple.member.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -30019,7 +30019,7 @@ const element_tuple_member_optional$340_type = (value: element_tuple_member_opti
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -30044,8 +30044,8 @@ const element_tuple_member_optional$340_type = (value: element_tuple_member_opti
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -30054,7 +30054,7 @@ const element_tuple_member_optional$340_type = (value: element_tuple_member_opti
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('element.tuple.member.optional.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -76397,7 +76397,7 @@ const expression_call$424_typeArguments$item = (value: expression_call$424_typeA
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -76422,8 +76422,8 @@ const expression_call$424_typeArguments$item = (value: expression_call$424_typeA
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -76432,7 +76432,7 @@ const expression_call$424_typeArguments$item = (value: expression_call$424_typeA
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.call.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -78617,7 +78617,7 @@ const expression_call$426_typeArguments$item = (value: expression_call$426_typeA
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -78642,8 +78642,8 @@ const expression_call$426_typeArguments$item = (value: expression_call$426_typeA
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -78652,7 +78652,7 @@ const expression_call$426_typeArguments$item = (value: expression_call$426_typeA
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.call.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -79827,7 +79827,7 @@ const expression_call_construct$256_typeArguments$item = (
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -79852,8 +79852,8 @@ const expression_call_construct$256_typeArguments$item = (
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -79862,7 +79862,7 @@ const expression_call_construct$256_typeArguments$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.call.construct.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -80387,7 +80387,7 @@ const expression_call_construct_bare$256_typeArguments$item = (
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -80415,8 +80415,8 @@ const expression_call_construct_bare$256_typeArguments$item = (
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -80425,7 +80425,7 @@ const expression_call_construct_bare$256_typeArguments$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.call.construct.bare.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -81619,7 +81619,7 @@ const expression_cast_assertion$305_type = (value: expression_cast_assertion$305
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -81644,8 +81644,8 @@ const expression_cast_assertion$305_type = (value: expression_cast_assertion$305
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -81654,7 +81654,7 @@ const expression_cast_assertion$305_type = (value: expression_cast_assertion$305
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.cast.assertion.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -82545,7 +82545,7 @@ const expression_cast_assertion_angle_bracket$304_type = (
 			case 'symbol':
 				return b.typeArguments(b.types(43));
 			case 'this':
-				return b.typeArguments(b.types(512));
+				return b.typeArguments(b.types(508));
 			case 'unique symbol':
 				return b.typeArguments(b.types(124));
 			case 'unknown':
@@ -82573,8 +82573,8 @@ const expression_cast_assertion_angle_bracket$304_type = (
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -82583,7 +82583,7 @@ const expression_cast_assertion_angle_bracket$304_type = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
+			return b.typeArguments(b.types(identifier$1(value)));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -82829,7 +82829,7 @@ const expression_cast_assertion_angle_bracket$304_type$item = (
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -82857,8 +82857,8 @@ const expression_cast_assertion_angle_bracket$304_type$item = (
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -82867,7 +82867,7 @@ const expression_cast_assertion_angle_bracket$304_type$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -84397,7 +84397,7 @@ const expression_cast_satisfies$306_type = (value: expression_cast_satisfies$306
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -84422,8 +84422,8 @@ const expression_cast_satisfies$306_type = (value: expression_cast_satisfies$306
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -84432,7 +84432,7 @@ const expression_cast_satisfies$306_type = (value: expression_cast_satisfies$306
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.cast.satisfies.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -85278,7 +85278,7 @@ const expression_collection_object$237_properties = (value: expression_collectio
 		return unnumbered('expression.collection.object.properties', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [266, 292, 293, 458, 459, 460, 509])) return value;
+		if (seated(value, [1, 266, 292, 293, 458, 459, 460])) return value;
 		return unseated('expression.collection.object.properties', value);
 	}
 	switch (value.$path) {
@@ -85325,7 +85325,7 @@ const expression_collection_object$237_properties = (value: expression_collectio
 		case 'element.spread':
 			return element_spread$266(value);
 		case 'identifier':
-			return unbuilt('expression.collection.object.properties', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('expression.collection.object.properties', value);
 	}
@@ -88020,7 +88020,7 @@ const expression_instantiation$307_typeArguments$item = (
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -88045,8 +88045,8 @@ const expression_instantiation$307_typeArguments$item = (
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -88055,7 +88055,7 @@ const expression_instantiation$307_typeArguments$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -88896,7 +88896,7 @@ const expression_instantiation$356_typeArguments$item = (
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -88921,8 +88921,8 @@ const expression_instantiation$356_typeArguments$item = (
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -88931,7 +88931,7 @@ const expression_instantiation$356_typeArguments$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -90473,7 +90473,7 @@ const expression_parenthesized$419_type = (value: expression_parenthesized$419_t
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(512);
+				return b.typeAnnotation(508);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -90498,8 +90498,8 @@ const expression_parenthesized$419_type = (value: expression_parenthesized$419_t
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -90508,7 +90508,7 @@ const expression_parenthesized$419_type = (value: expression_parenthesized$419_t
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.parenthesized.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -101216,12 +101216,12 @@ const identifier_qualified$243_name = (value: identifier_qualified$243_name$Item
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [508])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -101287,12 +101287,12 @@ const identifier_qualified$318_name = (value: identifier_qualified$318_name$Item
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [513])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -101358,12 +101358,12 @@ const identifier_qualified$334_name = (value: identifier_qualified$334_name$Item
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [108, 508])) return value;
+		if (seated(value, [1, 108])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -101467,12 +101467,12 @@ const identifier_qualified$353_name = (value: identifier_qualified$353_name$Item
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [108, 508])) return value;
+		if (seated(value, [1, 108])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -102599,12 +102599,12 @@ const pattern_object$238_properties = (value: pattern_object$238_properties$Item
 		return unnumbered('pattern.object.properties', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [240, 291, 294, 510])) return value;
+		if (seated(value, [1, 240, 291, 294])) return value;
 		return unseated('pattern.object.properties', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.object.properties', value);
+			return identifier$1(value);
 		case 'assignment':
 		case 'pattern.object.assignment':
 			return pattern_object_assignment$240(value);
@@ -102642,12 +102642,12 @@ const pattern_object_assignment$240_left = (value: pattern_object_assignment$240
 		return unnumbered('pattern.object.assignment.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [238, 242, 510])) return value;
+		if (seated(value, [1, 238, 242])) return value;
 		return unseated('pattern.object.assignment.left', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.object.assignment.left', value);
+			return identifier$1(value);
 		case 'list':
 		case 'pattern.list':
 			return pattern_list$242(value);
@@ -103366,9 +103366,9 @@ const pattern_rest$291_pattern = (value: pattern_rest$291_pattern$Item) => {
 	}
 };
 type statement_block$210_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_block$210_label = (value: statement_block$210_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -103383,10 +103383,15 @@ const statement_block$210_label = (value: statement_block$210_label$Item) => {
 		return unnumbered('statement.block.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [511])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.block.label', value);
 	}
-	return unbuilt('statement.block.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.block.label', value);
+	}
 };
 type statement_block$210_statements$Item =
 	| ';'
@@ -104329,9 +104334,9 @@ const statement_block$210_statements = (value: statement_block$210_statements$It
 	}
 };
 type statement_break$221_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_break$221_label = (value: statement_break$221_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -104346,15 +104351,20 @@ const statement_break$221_label = (value: statement_break$221_label$Item) => {
 		return unnumbered('statement.break.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [511])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.break.label', value);
 	}
-	return unbuilt('statement.break.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.break.label', value);
+	}
 };
 type statement_continue$222_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_continue$222_label = (value: statement_continue$222_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -104369,10 +104379,15 @@ const statement_continue$222_label = (value: statement_continue$222_label$Item) 
 		return unnumbered('statement.continue.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [511])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.continue.label', value);
 	}
-	return unbuilt('statement.continue.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.continue.label', value);
+	}
 };
 type statement_export$422_value$Item =
 	| 'import.meta'
@@ -108611,9 +108626,9 @@ const statement_labeled$227_body = (value: statement_labeled$227_body$Item) => {
 	}
 };
 type statement_labeled$227_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_labeled$227_label = (value: statement_labeled$227_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -108628,10 +108643,15 @@ const statement_labeled$227_label = (value: statement_labeled$227_label$Item) =>
 		return unnumbered('statement.labeled.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [511])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.labeled.label', value);
 	}
-	return unbuilt('statement.labeled.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.labeled.label', value);
+	}
 };
 type statement_loop_counted$214_condition$Item =
 	| ';'
@@ -110614,9 +110634,9 @@ const statement_loop_counted$214_initializer = (value: statement_loop_counted$21
 	}
 };
 type statement_loop_counted$214_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_loop_counted$214_label = (value: statement_loop_counted$214_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -110631,10 +110651,15 @@ const statement_loop_counted$214_label = (value: statement_loop_counted$214_labe
 		return unnumbered('statement.loop.counted.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [511])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.loop.counted.label', value);
 	}
-	return unbuilt('statement.loop.counted.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.loop.counted.label', value);
+	}
 };
 type statement_loop_counted$214_statements$item$Item =
 	| ';'
@@ -111600,9 +111625,9 @@ const statement_loop_do_while$218_condition = (value: statement_loop_do_while$21
 	return expression_parenthesized$419(value);
 };
 type statement_loop_do_while$218_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_loop_do_while$218_label = (value: statement_loop_do_while$218_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -111617,10 +111642,15 @@ const statement_loop_do_while$218_label = (value: statement_loop_do_while$218_la
 		return unnumbered('statement.loop.do_while.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [511])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.loop.do_while.label', value);
 	}
-	return unbuilt('statement.loop.do_while.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.loop.do_while.label', value);
+	}
 };
 type statement_loop_do_while$218_statements$item$Item =
 	| ';'
@@ -113212,9 +113242,9 @@ const statement_loop_for_each$215_iterable = (value: statement_loop_for_each$215
 	}
 };
 type statement_loop_for_each$215_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_loop_for_each$215_label = (value: statement_loop_for_each$215_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -113229,10 +113259,15 @@ const statement_loop_for_each$215_label = (value: statement_loop_for_each$215_la
 		return unnumbered('statement.loop.for_each.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [511])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.loop.for_each.label', value);
 	}
-	return unbuilt('statement.loop.for_each.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.loop.for_each.label', value);
+	}
 };
 type statement_loop_for_each$215_statements$item$Item =
 	| ';'
@@ -114926,9 +114961,9 @@ const statement_loop_for_each_enumerate$215_iterable = (value: statement_loop_fo
 	}
 };
 type statement_loop_for_each_enumerate$215_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_loop_for_each_enumerate$215_label = (value: statement_loop_for_each_enumerate$215_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -114943,10 +114978,15 @@ const statement_loop_for_each_enumerate$215_label = (value: statement_loop_for_e
 		return unnumbered('statement.loop.for_each.enumerate.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [511])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.loop.for_each.enumerate.label', value);
 	}
-	return unbuilt('statement.loop.for_each.enumerate.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.loop.for_each.enumerate.label', value);
+	}
 };
 type statement_loop_for_each_enumerate$215_statements$item$Item =
 	| ';'
@@ -116016,9 +116056,9 @@ const statement_loop_while$217_condition = (value: statement_loop_while$217_cond
 	return expression_parenthesized$419(value);
 };
 type statement_loop_while$217_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_loop_while$217_label = (value: statement_loop_while$217_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -116033,10 +116073,15 @@ const statement_loop_while$217_label = (value: statement_loop_while$217_label$It
 		return unnumbered('statement.loop.while.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [511])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.loop.while.label', value);
 	}
-	return unbuilt('statement.loop.while.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.loop.while.label', value);
+	}
 };
 type statement_loop_while$217_statements$item$Item =
 	| ';'
@@ -121275,7 +121320,7 @@ const type_array$377_type = (value: type_array$377_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -121300,8 +121345,8 @@ const type_array$377_type = (value: type_array$377_type$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 365,
-					366, 368, 377, 378, 380, 381, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 365,
+					366, 368, 377, 378, 380, 381, 508
 				]
 			)
 		)
@@ -121310,7 +121355,7 @@ const type_array$377_type = (value: type_array$377_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.array.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -121468,7 +121513,7 @@ const type_conditional$349_alternative = (value: type_conditional$349_alternativ
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -121493,8 +121538,8 @@ const type_conditional$349_alternative = (value: type_conditional$349_alternativ
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -121503,7 +121548,7 @@ const type_conditional$349_alternative = (value: type_conditional$349_alternativ
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.conditional.alternative', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -121747,7 +121792,7 @@ const type_conditional$349_consequence = (value: type_conditional$349_consequenc
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -121772,8 +121817,8 @@ const type_conditional$349_consequence = (value: type_conditional$349_consequenc
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -121782,7 +121827,7 @@ const type_conditional$349_consequence = (value: type_conditional$349_consequenc
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.conditional.consequence', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -122026,7 +122071,7 @@ const type_conditional$349_left = (value: type_conditional$349_left$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -122051,8 +122096,8 @@ const type_conditional$349_left = (value: type_conditional$349_left$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -122061,7 +122106,7 @@ const type_conditional$349_left = (value: type_conditional$349_left$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.conditional.left', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -122305,7 +122350,7 @@ const type_conditional$349_right = (value: type_conditional$349_right$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -122330,8 +122375,8 @@ const type_conditional$349_right = (value: type_conditional$349_right$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -122340,7 +122385,7 @@ const type_conditional$349_right = (value: type_conditional$349_right$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.conditional.right', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -122496,12 +122541,12 @@ const type_generic$350_name = (value: type_generic$350_name$Item) => {
 		return unnumbered('type.generic.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [318, 513])) return value;
+		if (seated(value, [1, 318])) return value;
 		return unseated('type.generic.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.generic.name', value);
+			return identifier$1(value);
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -122619,7 +122664,7 @@ const type_generic$350_typeArguments$item = (value: type_generic$350_typeArgumen
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -122644,8 +122689,8 @@ const type_generic$350_typeArguments$item = (value: type_generic$350_typeArgumen
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -122654,7 +122699,7 @@ const type_generic$350_typeArguments$item = (value: type_generic$350_typeArgumen
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.generic.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -123017,7 +123062,7 @@ const type_index_query$358_type = (value: type_index_query$358_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -123042,8 +123087,8 @@ const type_index_query$358_type = (value: type_index_query$358_type$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 365,
-					366, 368, 377, 378, 380, 381, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 365,
+					366, 368, 377, 378, 380, 381, 508
 				]
 			)
 		)
@@ -123052,7 +123097,7 @@ const type_index_query$358_type = (value: type_index_query$358_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.index_query.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -123119,12 +123164,12 @@ const type_infer$348_name = (value: type_infer$348_name$Item) => {
 		return unnumbered('type.infer.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [513])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('type.infer.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.infer.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('type.infer.name', value);
 	}
@@ -123238,7 +123283,7 @@ const type_infer$348_type = (value: type_infer$348_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -123263,8 +123308,8 @@ const type_infer$348_type = (value: type_infer$348_type$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -123273,7 +123318,7 @@ const type_infer$348_type = (value: type_infer$348_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.infer.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -123517,7 +123562,7 @@ const type_intersection$381_left = (value: type_intersection$381_left$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -123542,8 +123587,8 @@ const type_intersection$381_left = (value: type_intersection$381_left$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -123552,7 +123597,7 @@ const type_intersection$381_left = (value: type_intersection$381_left$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.intersection.left', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -123796,7 +123841,7 @@ const type_intersection$381_right = (value: type_intersection$381_right$Item) =>
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -123821,8 +123866,8 @@ const type_intersection$381_right = (value: type_intersection$381_right$Item) =>
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -123831,7 +123876,7 @@ const type_intersection$381_right = (value: type_intersection$381_right$Item) =>
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.intersection.right', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -124232,7 +124277,7 @@ const type_lookup$359_indexType = (value: type_lookup$359_indexType$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -124257,8 +124302,8 @@ const type_lookup$359_indexType = (value: type_lookup$359_indexType$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -124267,7 +124312,7 @@ const type_lookup$359_indexType = (value: type_lookup$359_indexType$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.lookup.indexType', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -124496,7 +124541,7 @@ const type_lookup$359_type = (value: type_lookup$359_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -124521,8 +124566,8 @@ const type_lookup$359_type = (value: type_lookup$359_type$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 365,
-					366, 368, 377, 378, 380, 381, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 365,
+					366, 368, 377, 378, 380, 381, 508
 				]
 			)
 		)
@@ -124531,7 +124576,7 @@ const type_lookup$359_type = (value: type_lookup$359_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.lookup.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -124674,7 +124719,7 @@ const type_nullable$364_type = (value: type_nullable$364_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -124699,8 +124744,8 @@ const type_nullable$364_type = (value: type_nullable$364_type$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 365,
-					366, 368, 377, 378, 380, 381, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 365,
+					366, 368, 377, 378, 380, 381, 508
 				]
 			)
 		)
@@ -124709,7 +124754,7 @@ const type_nullable$364_type = (value: type_nullable$364_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.nullable.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -125090,7 +125135,7 @@ const type_optional$341_type = (value: type_optional$341_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -125115,8 +125160,8 @@ const type_optional$341_type = (value: type_optional$341_type$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -125125,7 +125170,7 @@ const type_optional$341_type = (value: type_optional$341_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.optional.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -125369,7 +125414,7 @@ const type_parenthesized$365_type = (value: type_parenthesized$365_type$Item) =>
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -125394,8 +125439,8 @@ const type_parenthesized$365_type = (value: type_parenthesized$365_type$Item) =>
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -125404,7 +125449,7 @@ const type_parenthesized$365_type = (value: type_parenthesized$365_type$Item) =>
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.parenthesized.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -125722,7 +125767,7 @@ const type_predicate$351_type = (value: type_predicate$351_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -125747,8 +125792,8 @@ const type_predicate$351_type = (value: type_predicate$351_type$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -125757,7 +125802,7 @@ const type_predicate$351_type = (value: type_predicate$351_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.predicate.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -126097,7 +126142,7 @@ const type_readonly$379_type = (value: type_readonly$379_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -126122,8 +126167,8 @@ const type_readonly$379_type = (value: type_readonly$379_type$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -126132,7 +126177,7 @@ const type_readonly$379_type = (value: type_readonly$379_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.readonly.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -126376,7 +126421,7 @@ const type_rest$342_type = (value: type_rest$342_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -126401,8 +126446,8 @@ const type_rest$342_type = (value: type_rest$342_type$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -126411,7 +126456,7 @@ const type_rest$342_type = (value: type_rest$342_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.rest.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -126698,7 +126743,7 @@ const type_tuple$378_tupleTypeMembers$item = (value: type_tuple$378_tupleTypeMem
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -126723,8 +126768,8 @@ const type_tuple$378_tupleTypeMembers$item = (value: type_tuple$378_tupleTypeMem
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 339, 340, 341, 342, 344, 345, 347, 348,
-					349, 350, 357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 339, 340, 341, 342, 344, 345, 347, 348,
+					349, 350, 357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -126739,7 +126784,7 @@ const type_tuple$378_tupleTypeMembers$item = (value: type_tuple$378_tupleTypeMem
 		case 'element.tuple.member.optional':
 			return element_tuple_member_optional$340(value);
 		case 'identifier':
-			return unbuilt('type.tuple.tupleTypeMembers', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -126988,7 +127033,7 @@ const type_union$380_left = (value: type_union$380_left$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -127013,8 +127058,8 @@ const type_union$380_left = (value: type_union$380_left$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -127023,7 +127068,7 @@ const type_union$380_left = (value: type_union$380_left$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.union.left', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -127267,7 +127312,7 @@ const type_union$380_right = (value: type_union$380_right$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 512;
+				return 508;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -127292,8 +127337,8 @@ const type_union$380_right = (value: type_union$380_right$Item) => {
 			seated(
 				value,
 				[
-					39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 512, 513
+					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 508
 				]
 			)
 		)
@@ -127302,7 +127347,7 @@ const type_union$380_right = (value: type_union$380_right$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.union.right', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -130325,10 +130370,10 @@ const type_readonly$379 = (
 	if (unroutedSlot !== undefined) return unrouted('type.readonly', unroutedSlot);
 	return b.readonlyType(type_readonly$379_type(input.type));
 };
-const type_receiver$512 = (input: PathInput<TypeScriptMap, 'type.receiver', 'receiver'>) => {
+const type_receiver$508 = (input: PathInput<TypeScriptMap, 'type.receiver', 'receiver'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.receiver', unroutedSlot);
-	return 512;
+	return 508;
 };
 const type_rest$342 = (input: PathInput<TypeScriptMap, 'type.rest', 'rest'>): ReturnType<typeof b.restType> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
@@ -131070,7 +131115,7 @@ const type_readonly = (input: PathInput<TypeScriptMap, 'type.readonly'>) => {
 	return type_readonly$379(input);
 };
 const type_receiver = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
-	return type_receiver$512(input);
+	return type_receiver$508(input);
 };
 const type_rest = (input: PathInput<TypeScriptMap, 'type.rest'>) => {
 	return type_rest$342(input);

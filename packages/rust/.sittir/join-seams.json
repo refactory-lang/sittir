@@ -1,7 +1,7 @@
 {
 	"parser": {
-		"source": "d48e184e02eea317c75ea4a51cdd0a1490ecd37ae8aa4c02b79dbd52346324cf",
-		"wasm": "5d19dbfceb06c20ce0f5cb09cd9b0900e38546c5fdef81d03cecdce25bc15f4f"
+		"source": "ea3e7bc49eb080bdefdbe4b2e1d70daaedb18200cbc5dd6e7da98a57c06dbc71",
+		"wasm": "739de4d7cd188a9b026dfd480b42cf1920bf8bebd52bed75eab3920ef03a4398"
 	},
 	"inputs": "75cfd6395bc2a3c6d13ad22af40c33513524000ac09ea63771efdeb748de18a6",
 	"seams": [
@@ -320,17 +320,17 @@
 		"|"
 	],
 	"blocked": [
-		{"seam":"delim_token_tree_brace:members.1/content","pair":"''","states":[135,163,174,184,194,198,395,396,397,398,400,401,404,405,406,407,408,409,411,412,413,414,415,416,417],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
-		{"seam":"delim_token_tree_bracket:members.1/content","pair":"''","states":[134,168,173,183,193,212,395,396,397,398,400,401,404,405,406,407,408,409,411,412,413,414,415,416,417],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
-		{"seam":"delim_token_tree_paren:members.1/content","pair":"''","states":[117,133,161,172,182,192,395,396,397,398,400,401,404,405,406,407,408,409,411,412,413,414,415,416,417],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
-		{"seam":"token_repetition:members.2/content","pair":"''","states":[189,354,356,359,361,362,363,364,366,369,370,371,372,374,375,376,377,378,380,381,390,391,392,393],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
-		{"seam":"token_repetition_pattern:members.2/content","pair":"''","states":[101,356,357,358,359,360,365,366,367,369,371,372,373,375,376,377,378,380,381,383,384,385,386,387,388],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
-		{"seam":"token_tree_brace:members.1/content","pair":"''","states":[155,171,354,356,359,361,362,363,364,366,369,370,371,372,374,375,376,377,378,380,381,390,391,392,393],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
-		{"seam":"token_tree_bracket:members.1/content","pair":"''","states":[154,170,354,356,359,361,362,363,364,366,369,370,371,372,374,375,376,377,378,380,381,390,391,392,393],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
-		{"seam":"token_tree_paren:members.1/content","pair":"''","states":[153,169,354,356,359,361,362,363,364,366,369,370,371,372,374,375,376,377,378,380,381,390,391,392,393],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
-		{"seam":"token_tree_pattern_brace:members.1/content","pair":"''","states":[87,111,356,357,358,359,360,365,366,367,369,371,372,373,375,376,377,378,380,381,383,384,385,386,387,388],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
-		{"seam":"token_tree_pattern_bracket:members.1/content","pair":"''","states":[86,93,356,357,358,359,360,365,366,367,369,371,372,373,375,376,377,378,380,381,383,384,385,386,387,388],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
-		{"seam":"token_tree_pattern_paren:members.1/content","pair":"''","states":[85,92,356,357,358,359,360,365,366,367,369,371,372,373,375,376,377,378,380,381,383,384,385,386,387,388],"reasons":["seam tokens not where built","the tight text does not parse as built"]}
+		{"seam":"delim_token_tree_brace:members.1/content","pair":"''","states":[117,128,136,164,175,184,393,394,395,396,397,398,399,401,402,403,405,406,408,409,411,412,413,414,415],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
+		{"seam":"delim_token_tree_bracket:members.1/content","pair":"''","states":[122,135,163,174,183,193,393,394,395,396,397,398,399,401,402,403,405,406,408,409,411,412,413,414,415],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
+		{"seam":"delim_token_tree_paren:members.1/content","pair":"''","states":[134,162,173,182,192,195,393,394,395,396,397,398,399,401,402,403,405,406,408,409,411,412,413,414,415],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
+		{"seam":"token_repetition:members.2/content","pair":"''","states":[127,352,353,354,355,356,363,364,365,366,367,369,375,376,377,378,379,380,381,384,387,388,389,390],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
+		{"seam":"token_repetition_pattern:members.2/content","pair":"''","states":[86,352,353,354,355,356,359,360,363,364,365,366,367,368,369,370,372,373,382,383,384,385,386,391,392],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
+		{"seam":"token_tree_brace:members.1/content","pair":"''","states":[156,208,352,353,354,355,356,363,364,365,366,367,369,375,376,377,378,379,380,381,384,387,388,389,390],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
+		{"seam":"token_tree_bracket:members.1/content","pair":"''","states":[155,206,352,353,354,355,356,363,364,365,366,367,369,375,376,377,378,379,380,381,384,387,388,389,390],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
+		{"seam":"token_tree_paren:members.1/content","pair":"''","states":[154,205,352,353,354,355,356,363,364,365,366,367,369,375,376,377,378,379,380,381,384,387,388,389,390],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
+		{"seam":"token_tree_pattern_brace:members.1/content","pair":"''","states":[95,111,352,353,354,355,356,359,360,363,364,365,366,367,368,369,370,372,373,382,383,384,385,386,391,392],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
+		{"seam":"token_tree_pattern_bracket:members.1/content","pair":"''","states":[92,94,352,353,354,355,356,359,360,363,364,365,366,367,368,369,370,372,373,382,383,384,385,386,391,392],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
+		{"seam":"token_tree_pattern_paren:members.1/content","pair":"''","states":[90,91,352,353,354,355,356,359,360,363,364,365,366,367,368,369,370,372,373,382,383,384,385,386,391,392],"reasons":["seam tokens not where built","the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"raw_string_literal:members.2","previous":"abc","next":"\"#","witness":"corpus","reason":"the space lexes into the previous token"},

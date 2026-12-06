@@ -285,7 +285,6 @@ export function derive(inputs: readonly GrammarInput[]): Derivation {
 		if (direct !== undefined) return scalarOf([direct]);
 		if (unclaimedOf.get(g)?.has(k)) return scalarOf([]);
 		const node = modelNode(input.model, k);
-		if (node?.aliasStorage != null && !context.includes(node.kind)) return resolveKind(input, node.aliasStorage, [...context, node.kind]);
 		if (input.textTokens.has(k) && node?.pattern != null) return scalarOf([`text:${node.pattern}`]);
 		if (node?.modelType === 'enum') return scalarOf(node.enumMembers.map((m) => `text:${m.text}`));
 		if (isFixedText(node)) return scalarOf([`literal:${k}`]);

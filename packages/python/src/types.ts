@@ -238,12 +238,12 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[65, 'format_specifier_text'],
 	[66, 'type_conversion'],
 	[67, 'print_keyword'],
-	[68, 'async_keyword'],
-	[69, 'await_keyword'],
-	[70, 'true'],
-	[71, 'false'],
-	[72, 'none'],
-	[73, 'comment'],
+	[68, 'true'],
+	[69, 'false'],
+	[70, 'none'],
+	[71, 'await_keyword'],
+	[72, 'comment'],
+	[73, 'async_keyword'],
 	[74, 'semi'],
 	[75, 'dash_gt'],
 	[76, 'plus_eq'],
@@ -605,12 +605,12 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[65, 'format_specifier_text'],
 	[66, 'type_conversion'],
 	[67, 'print'],
-	[68, 'async'],
-	[69, 'await'],
-	[70, 'true'],
-	[71, 'false'],
-	[72, 'none'],
-	[73, 'comment'],
+	[68, 'true'],
+	[69, 'false'],
+	[70, 'none'],
+	[71, 'await'],
+	[72, 'comment'],
+	[73, 'async'],
 	[74, ';'],
 	[75, '->'],
 	[76, '+='],
@@ -1042,18 +1042,18 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TypeConversion;
 		case 'print_keyword':
 			return TSKindId.PrintKeyword;
-		case 'async_keyword':
-			return TSKindId.AsyncKeyword;
-		case 'await_keyword':
-			return TSKindId.AwaitKeyword;
 		case 'true':
 			return TSKindId.True;
 		case 'false':
 			return TSKindId.False;
 		case 'none':
 			return TSKindId.None;
+		case 'await_keyword':
+			return TSKindId.AwaitKeyword;
 		case 'comment':
 			return TSKindId.Comment;
+		case 'async_keyword':
+			return TSKindId.AsyncKeyword;
 		case 'semi':
 			return TSKindId.Semi;
 		case 'dash_gt':

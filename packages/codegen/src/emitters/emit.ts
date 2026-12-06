@@ -2,6 +2,7 @@ import type { OptionsConfig } from '../dsl/wire/options-block.ts';
 import { assertReparseHostKeys, type ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
 import { emitReparseHosts } from './reparse-hosts.ts';
 import { isBuilderlessPunctuationLeaf } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AssembledEnum, AssembledKeyword, AssembledList, AssembledPattern, AssembledPunctuation, AuthoredCompound, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { DiagnosticSink, EmitHaltedError } from '../types/diagnostics.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../compiler/model/render-rules.ts';
 import type { Rule as EvaluatedRule } from '../types/rule.ts';
@@ -318,6 +319,48 @@ export function dispatchNodeMapByTaxonomy(emitters: NodeDispatchEmitters, ctx: N
 			const templateEmission = classifyTemplateEmission(node);
 
 			switch (node.modelType) {
+				case 'alias':
+					switch (node.storageNode.modelType) {
+						case 'supertype':
+							break;
+						case 'pattern':
+						case 'enum': {
+							const leaf = node as AssembledAlias<AssembledPattern | AssembledEnum>;
+							each(factoryEmission === 'emit', () => factoryEmitter.emitLeaf(leaf));
+							each(fromEmission === 'emit', () => fromEmitter.emitLeaf(leaf));
+							each(templateEmission === 'emit', () => templateEmitter.emitLeaf(leaf));
+							each(true, () => renderModuleEmitterInst?.emitLeaf?.(leaf));
+							break;
+						}
+						case 'keyword':
+						case 'punctuation': {
+							if (isBuilderlessPunctuationLeaf(node)) break;
+							const leaf = node as AssembledAlias<AssembledKeyword | AssembledPunctuation>;
+							each(factoryEmission === 'emit', () => factoryEmitter.emitLeaf(leaf));
+							each(fromEmission === 'emit', () => fromEmitter.emitLeaf(leaf));
+							each(templateEmission === 'emit', () => templateEmitter.emitLeaf(leaf));
+							each(true, () => renderModuleEmitterInst?.emitLeaf?.(leaf));
+							break;
+						}
+						case 'list': {
+							const list = node as AssembledAlias<AssembledList>;
+							each(factoryEmission === 'emit', () => factoryEmitter.emitSeparatedList(list));
+							each(fromEmission === 'emit', () => fromEmitter.emitSeparatedList(list));
+							each(wrapEmission === 'emit', () => wrapEmitter.emitSeparatedList(list));
+							each(templateEmission === 'emit', () => templateEmitter.emitBranch(list));
+							each(true, () => renderModuleEmitterInst?.emitBranch?.(list));
+							break;
+						}
+						default: {
+							const branch = node as AssembledAlias<SlotBearingCompound>;
+							each(fromEmission === 'emit', () => fromEmitter.emitBranch(branch as AssembledAlias<AuthoredCompound>));
+							each(factoryEmission === 'emit', () => factoryEmitter.emitBranch(branch as AssembledAlias<AuthoredCompound>));
+							each(wrapEmission === 'emit', () => wrapEmitter.emitBranch(branch as AssembledAlias<AuthoredCompound>));
+							each(templateEmission === 'emit', () => templateEmitter.emitBranch(branch));
+							each(true, () => renderModuleEmitterInst?.emitBranch?.(branch));
+						}
+					}
+					break;
 				case 'pattern':
 				case 'enum':
 					each(factoryEmission === 'emit', () => factoryEmitter.emitLeaf(node));
@@ -337,7 +380,7 @@ export function dispatchNodeMapByTaxonomy(emitters: NodeDispatchEmitters, ctx: N
 				case 'branch':
 				case 'lexedPattern':
 				case 'polymorph':
-				case 'alias':
+				case 'supertypeEnvelope':
 					each(fromEmission === 'emit', () => fromEmitter.emitBranch(node));
 					each(factoryEmission === 'emit', () => factoryEmitter.emitBranch(node));
 					each(wrapEmission === 'emit', () => wrapEmitter.emitBranch(node));

@@ -1,4 +1,5 @@
 import type { NodeMap } from '../types.ts';
+import { storageNodeOf } from '../model/node-map.ts';
 import { collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import { describe, expect, it } from 'vitest';
 import { buildRuleCatalog } from '../rule-catalog.ts';
@@ -37,7 +38,7 @@ function buildNodeMap(rules: Record<string, unknown>) {
 }
 
 function getCompound(nodeMap: NodeMap, kind: string) {
-	const node = nodeMap.nodes.get(kind);
+	const node = storageNodeOf(nodeMap.nodes.get(kind));
 	if (!node || !isSlotBearingCompound(node)) {
 		throw new Error(`expected '${kind}' to assemble as a compound`);
 	}

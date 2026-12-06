@@ -142,7 +142,6 @@ export interface KindMembers {
 		| TSKindId.UsesModuleDirective
 		| TSKindId.ProvidesModuleDirective;
 	[TSKindId.Type]:
-		| TSKindId.TypeIdentifier
 		| TSKindId.ByteKeyword
 		| TSKindId.ShortKeyword
 		| TSKindId.IntKeyword
@@ -151,12 +150,12 @@ export interface KindMembers {
 		| TSKindId.FloatKeyword
 		| TSKindId.DoubleKeyword
 		| TSKindId.BooleanType
+		| TSKindId.Identifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.GenericType
 		| TSKindId.ArrayType
 		| TSKindId.AnnotatedType;
 	[TSKindId.UnannotatedType]:
-		| TSKindId.TypeIdentifier
 		| TSKindId.ByteKeyword
 		| TSKindId.ShortKeyword
 		| TSKindId.IntKeyword
@@ -165,6 +164,7 @@ export interface KindMembers {
 		| TSKindId.FloatKeyword
 		| TSKindId.DoubleKeyword
 		| TSKindId.BooleanType
+		| TSKindId.Identifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.GenericType
 		| TSKindId.ArrayType;
@@ -362,7 +362,7 @@ export interface IsGuards {
 			identifier<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.Pattern };
 			readonly genericType: {
 				<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.Pattern };
-				typeIdentifier<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.Pattern };
+				identifier<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.Pattern };
 				scopedTypeIdentifier<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.Pattern };
 			};
 		};
@@ -380,7 +380,7 @@ export interface IsGuards {
 		identifier<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.RecordPattern };
 		readonly genericType: {
 			<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.RecordPattern };
-			typeIdentifier<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.RecordPattern };
+			identifier<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.RecordPattern };
 			scopedTypeIdentifier<T extends { readonly $type: number }>(
 				v: T
 			): v is T & { readonly $type: TSKindId.RecordPattern };
@@ -642,7 +642,7 @@ export interface IsGuards {
 		<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.GenericType };
-		typeIdentifier<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.GenericType };
+		identifier<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.GenericType };
 		scopedTypeIdentifier<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.GenericType };
 	};
 	arrayType<T extends { readonly $type: number } | number>(
@@ -780,9 +780,6 @@ export interface IsGuards {
 	updateExpressionPrefix<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.UpdateExpressionPrefix };
-	typeIdentifier<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TypeIdentifier };
 	kind<K extends keyof NamespaceMap>(v: { readonly $type: number }, kind: K): v is { readonly $type: number };
 	readonly literal: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.Literal]>;
@@ -1087,7 +1084,6 @@ export interface IsGuards {
 		v: T
 	): v is NarrowTo<
 		T,
-		| TSKindId.TypeIdentifier
 		| TSKindId.ByteKeyword
 		| TSKindId.ShortKeyword
 		| TSKindId.IntKeyword
@@ -1096,6 +1092,7 @@ export interface IsGuards {
 		| TSKindId.FloatKeyword
 		| TSKindId.DoubleKeyword
 		| TSKindId.BooleanType
+		| TSKindId.Identifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.GenericType
 	>;
@@ -1199,9 +1196,9 @@ const _supertype_statement_ids = new Set<number>([
 const _supertype_tryStatement_ids = new Set<number>([332, 333]);
 const _supertype_declaration_ids = new Set<number>([242, 251, 252, 258, 275, 280, 276, 254]);
 const _supertype_moduleDirective_ids = new Set<number>([245, 247, 248, 249, 250]);
-const _supertype_type_ids = new Set<number>([373, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293, 290]);
-const _supertype_unannotatedType_ids = new Set<number>([373, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 293]);
-const _supertype_simpleType_ids = new Set<number>([373, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292]);
+const _supertype_type_ids = new Set<number>([102, 103, 104, 105, 106, 107, 108, 109, 1, 291, 292, 293, 290]);
+const _supertype_unannotatedType_ids = new Set<number>([102, 103, 104, 105, 106, 107, 108, 109, 1, 291, 292, 293]);
+const _supertype_simpleType_ids = new Set<number>([102, 103, 104, 105, 106, 107, 108, 109, 1, 291, 292]);
 const _supertype_formalParameters_ids = new Set<number>([328, 329]);
 const _supertype_decimalFloatingPointLiteralArm3_ids = new Set<number>([124, 125]);
 const _supertype_decimalFloatingPointLiteralArm4_ids = new Set<number>([126, 127]);
@@ -1395,7 +1392,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_TypePattern_guard = _g(TSKindId.TypePattern);
 	const _kind_Pattern_guard = _g(TSKindId.Pattern);
 	const _kind_RecordPattern_guard = _g(TSKindId.RecordPattern);
-	const _kind_TypeIdentifier_guard = _g(TSKindId.TypeIdentifier);
 	const _kind_GenericType_guard = _g(TSKindId.GenericType);
 	const _kind_ScopedTypeIdentifier_guard = _g(TSKindId.ScopedTypeIdentifier);
 	const _kind_RecordPatternBody_guard = _g(TSKindId.RecordPatternBody);
@@ -1530,7 +1526,7 @@ export function guardsWith(test: KindTest): IsGuards {
 					_kind_RecordPattern_guard,
 					'content',
 					_vg(_g(TSKindId.GenericType), {
-						typeIdentifier: _at(_kind_GenericType_guard, 'content', _kind_TypeIdentifier_guard),
+						identifier: _at(_kind_GenericType_guard, 'content', _kind_Identifier_guard),
 						scopedTypeIdentifier: _at(_kind_GenericType_guard, 'content', _kind_ScopedTypeIdentifier_guard)
 					})
 				)
@@ -1546,7 +1542,7 @@ export function guardsWith(test: KindTest): IsGuards {
 			_kind_RecordPattern_guard,
 			'content',
 			_vg(_g(TSKindId.GenericType), {
-				typeIdentifier: _at(_kind_GenericType_guard, 'content', _kind_TypeIdentifier_guard),
+				identifier: _at(_kind_GenericType_guard, 'content', _kind_Identifier_guard),
 				scopedTypeIdentifier: _at(_kind_GenericType_guard, 'content', _kind_ScopedTypeIdentifier_guard)
 			})
 		)
@@ -1571,7 +1567,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm2: _at(_kind_ExplicitConstructorInvocation_guard, 'content', _kind_ExplicitConstructorInvocationArm2_guard)
 	});
 	const _form_GenericType_guard = _vg(_g(TSKindId.GenericType), {
-		typeIdentifier: _at(_kind_GenericType_guard, 'content', _kind_TypeIdentifier_guard),
+		identifier: _at(_kind_GenericType_guard, 'content', _kind_Identifier_guard),
 		scopedTypeIdentifier: _at(_kind_GenericType_guard, 'content', _kind_ScopedTypeIdentifier_guard)
 	});
 	const _supertype_decimalIntegerLiteral_guard = _vg(_mg(162), {
@@ -1849,7 +1845,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		tryStatementFinally: _kind_TryStatementFinally_guard,
 		updateExpressionPostfix: _kind_UpdateExpressionPostfix_guard,
 		updateExpressionPrefix: _kind_UpdateExpressionPrefix_guard,
-		typeIdentifier: _kind_TypeIdentifier_guard,
 		kind: (v: { readonly $type: number }, k: number): boolean => typeof v !== 'number' && test(v, _kinds(k)),
 		literal: _supertype_literal_guard,
 		decimalIntegerLiteral: _supertype_decimalIntegerLiteral_guard,

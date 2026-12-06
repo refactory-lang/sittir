@@ -576,6 +576,156 @@
   {
     "scope": "grammar",
     "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "let_declaration",
+    "slotName": "name",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in let_declaration's slot name"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "variadic_parameter",
+    "slotName": "pattern",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in variadic_parameter's slot pattern"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "parameter",
+    "slotName": "name",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in parameter's slot name"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "let_condition",
+    "slotName": "pattern",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in let_condition's slot pattern"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "match_pattern",
+    "slotName": "pattern",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in match_pattern's slot pattern"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "for_expression",
+    "slotName": "target",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in for_expression's slot target"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "captured_pattern",
+    "slotName": "pattern",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in captured_pattern's slot pattern"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "reference_pattern",
+    "slotName": "pattern",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in reference_pattern's slot pattern"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "tuple_pattern_elements",
+    "slotName": "item",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in tuple_pattern_elements's slot item"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "patterns",
+    "slotName": "item",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in patterns's slot item"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "or_pattern_binary",
+    "slotName": "left",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in or_pattern_binary's slot left"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "or_pattern_binary",
+    "slotName": "right",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in or_pattern_binary's slot right"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "or_pattern_prefix",
+    "slotName": "right",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in or_pattern_prefix's slot right"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "field_pattern_named",
+    "slotName": "pattern",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in field_pattern_named's slot pattern"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "closure_parameter",
+    "slotName": "content",
+    "message": "pattern.expression.call.construct: nothing picks among struct_pattern, tuple_struct_pattern in closure_parameter's slot content"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
@@ -868,6 +1018,14 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.variable.name: statement.block.const is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.expression.call.construct.type: type.generic.turbofish is a path the slot's type admits that arm 319's seats don't place, though another arm of pattern.expression.call.construct does"
   },
   {
     "scope": "grammar",
@@ -1243,7 +1401,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 481 builds parameters through more than one form"
+    "message": "declaration.member.method: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1251,7 +1409,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: arm 481 builds parameters through more than one form"
+    "message": "declaration.member.method.private: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1259,7 +1417,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: arm 481 builds parameters through more than one form"
+    "message": "declaration.member.method.public: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1267,7 +1425,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.internal: arm 481 builds parameters through more than one form"
+    "message": "declaration.member.method.public.internal: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1275,7 +1433,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.parent: arm 481 builds parameters through more than one form"
+    "message": "declaration.member.method.public.parent: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1283,7 +1441,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.restricted: arm 481 builds parameters through more than one form"
+    "message": "declaration.member.method.public.restricted: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1291,7 +1449,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.signature: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1299,7 +1457,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.private: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1307,7 +1465,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1315,7 +1473,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.internal: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.internal: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1323,7 +1481,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.parent: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.parent: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1331,7 +1489,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.restricted: arm 484 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.restricted: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",

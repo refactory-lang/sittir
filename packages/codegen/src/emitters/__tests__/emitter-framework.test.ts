@@ -9,6 +9,7 @@ import {
 	AssembledBranch,
 	AssembledPattern,
 	AssembledSupertype,
+	storageNodeOf,
 	type AssembledNode
 } from '../../compiler/model/node-map.ts';
 import { emitAll } from '../emit.ts';
@@ -37,7 +38,7 @@ function makeHiddenHelperNodeMap(kindEntries: readonly GeneratedKindEntry[]): No
 	nodes.set('identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries }));
 	for (const [kind, node] of layoutNodes(kindEntries)) nodes.set(kind, node);
 	resolveIrKeys(nodes);
-	const helperSlots = nodes.get('_assignment_eq')!.slots;
+	const helperSlots = storageNodeOf(nodes.get('_assignment_eq')!).slots;
 	return { ...makeNodeMapWith(nodes), slotByRuleId: new Map([['_assignment_eq', new Map(helperSlots.flatMap((slot) => slot.sourceRuleIds.map((id) => [id, slot] as const)))]]) };
 }
 

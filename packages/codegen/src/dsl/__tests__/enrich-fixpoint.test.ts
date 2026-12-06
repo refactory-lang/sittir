@@ -38,6 +38,20 @@ describe('enrich is a fixpoint of its own output', () => {
 		expect(out).toEqual({ names: [], minted: [] });
 	});
 
+	it('leaves a hidden rule that is a display of the word as the word, referenced from two rules', () => {
+		const rules = {
+			identifier: P('[a-z]+'),
+			_type_identifier: alias(sym('identifier'), 'type_identifier'),
+			struct_expression: seq(field('name', choice(sym('_type_identifier', true), sym('scoped'))), S('{'), S('}')),
+			generic_type: seq(field('type', choice(sym('_type_identifier', true), sym('scoped'))), S('<'), S('>')),
+			scoped: seq(sym('identifier'), S('::'), sym('identifier'))
+		};
+		const out = again(grammarWith(rules, { word: 'identifier', inline: ['_type_identifier'] }));
+		expect(out).toEqual({ names: [], minted: [] });
+		const once = rulesOf(enrich(structuredClone(grammarWith(rules, { word: 'identifier', inline: ['_type_identifier'] })) as never, {}));
+		expect(JSON.stringify(once)).not.toContain('"value":"type_identifier"');
+	});
+
 	it('leaves a visible-group alias undistributed', () => {
 		const pair = choice(seq(field('left', sym('left')), S(','), field('right', sym('right'))), seq(field('left', sym('right')), S(';'), field('right', sym('left'))));
 		const rules = { parent: seq(S('x'), choice(sym('_pair'), sym('other'))), _pair: pair, left: P('l'), right: P('r'), other: P('o') };

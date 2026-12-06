@@ -140,7 +140,6 @@ export interface PortableIds {
 		| TSKindId.TernaryExpression
 		| TSKindId.This
 		| TSKindId.True
-		| TSKindId.TypeIdentifier
 		| TSKindId.UnaryExpression
 		| TSKindId.UpdateExpressionPostfix
 		| TSKindId.UpdateExpressionPrefix;
@@ -201,8 +200,7 @@ export interface PortableIds {
 		| TSKindId.ScopedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.Super
-		| TSKindId.This
-		| TSKindId.TypeIdentifier;
+		| TSKindId.This;
 	'expression.interpolation': TSKindId.StringInterpolation;
 	'expression.lambda': TSKindId.LambdaExpression;
 	'expression.literal':
@@ -250,8 +248,7 @@ export interface PortableIds {
 		| TSKindId.ScopedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.Super
-		| TSKindId.This
-		| TSKindId.TypeIdentifier;
+		| TSKindId.This;
 	'identifier.qualified': TSKindId.ScopedIdentifier | TSKindId.ScopedTypeIdentifier;
 	'identifier.receiver': TSKindId.This;
 	'identifier.super': TSKindId.Super;
@@ -355,7 +352,6 @@ export interface PortableIds {
 		| TSKindId.Super
 		| TSKindId.This
 		| TSKindId.True
-		| TSKindId.TypeIdentifier
 		| TSKindId.UnderscorePattern;
 	'pattern.expression': TSKindId.RecordPattern;
 	'pattern.expression.call': TSKindId.RecordPattern;
@@ -365,8 +361,7 @@ export interface PortableIds {
 		| TSKindId.ScopedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.Super
-		| TSKindId.This
-		| TSKindId.TypeIdentifier;
+		| TSKindId.This;
 	'pattern.literal':
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CharacterLiteral
@@ -477,7 +472,6 @@ export interface PortableIds {
 		| TSKindId.TryStatementCatches
 		| TSKindId.TryStatementFinally
 		| TSKindId.TryWithResourcesStatement
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeParameter
 		| TSKindId.TypePattern
 		| TSKindId.UnaryExpression
@@ -555,7 +549,6 @@ export interface PortableIds {
 		| TSKindId.TernaryExpression
 		| TSKindId.This
 		| TSKindId.True
-		| TSKindId.TypeIdentifier
 		| TSKindId.UnaryExpression
 		| TSKindId.UpdateExpressionPostfix
 		| TSKindId.UpdateExpressionPrefix;
@@ -592,7 +585,6 @@ export interface PortableIds {
 		| TSKindId.ShortKeyword
 		| TSKindId.Super
 		| TSKindId.This
-		| TSKindId.TypeIdentifier
 		| TSKindId.VoidType;
 	'type.array': TSKindId.ArrayType;
 	'type.generic': TSKindId.GenericType;
@@ -601,8 +593,7 @@ export interface PortableIds {
 		| TSKindId.ScopedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.Super
-		| TSKindId.This
-		| TSKindId.TypeIdentifier;
+		| TSKindId.This;
 	'type.primitive':
 		| TSKindId.BooleanType
 		| TSKindId.ByteKeyword
@@ -2661,7 +2652,6 @@ const table: PortableTable = {
 				TSKindId.TernaryExpression,
 				TSKindId.This,
 				TSKindId.True,
-				TSKindId.TypeIdentifier,
 				TSKindId.UnaryExpression,
 				TSKindId.UpdateExpressionPostfix,
 				TSKindId.UpdateExpressionPrefix
@@ -2734,8 +2724,7 @@ const table: PortableTable = {
 				TSKindId.ScopedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.Super,
-				TSKindId.This,
-				TSKindId.TypeIdentifier
+				TSKindId.This
 			],
 			exact: true,
 			targets: ['identifier']
@@ -2798,8 +2787,7 @@ const table: PortableTable = {
 				TSKindId.ScopedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.Super,
-				TSKindId.This,
-				TSKindId.TypeIdentifier
+				TSKindId.This
 			],
 			exact: true
 		},
@@ -2930,7 +2918,6 @@ const table: PortableTable = {
 				TSKindId.Super,
 				TSKindId.This,
 				TSKindId.True,
-				TSKindId.TypeIdentifier,
 				TSKindId.UnderscorePattern
 			],
 			exact: true,
@@ -2945,8 +2932,7 @@ const table: PortableTable = {
 				TSKindId.ScopedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.Super,
-				TSKindId.This,
-				TSKindId.TypeIdentifier
+				TSKindId.This
 			],
 			exact: true,
 			targets: ['identifier']
@@ -3067,7 +3053,6 @@ const table: PortableTable = {
 				TSKindId.TryStatementCatches,
 				TSKindId.TryStatementFinally,
 				TSKindId.TryWithResourcesStatement,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeParameter,
 				TSKindId.TypePattern,
 				TSKindId.UnaryExpression,
@@ -3155,7 +3140,6 @@ const table: PortableTable = {
 				TSKindId.TernaryExpression,
 				TSKindId.This,
 				TSKindId.True,
-				TSKindId.TypeIdentifier,
 				TSKindId.UnaryExpression,
 				TSKindId.UpdateExpressionPostfix,
 				TSKindId.UpdateExpressionPrefix
@@ -3196,7 +3180,6 @@ const table: PortableTable = {
 				TSKindId.ShortKeyword,
 				TSKindId.Super,
 				TSKindId.This,
-				TSKindId.TypeIdentifier,
 				TSKindId.VoidType
 			],
 			exact: true,
@@ -3210,8 +3193,7 @@ const table: PortableTable = {
 				TSKindId.ScopedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.Super,
-				TSKindId.This,
-				TSKindId.TypeIdentifier
+				TSKindId.This
 			],
 			exact: true,
 			targets: ['identifier']
@@ -3686,7 +3668,6 @@ const table: PortableTable = {
 		[TSKindId.TryStatementFinally]: [{ path: 'statement.try', within: [], test: [] }],
 		[TSKindId.TryWithResourcesStatement]: [{ path: 'statement.resource', within: [], test: [] }],
 		[TSKindId.TypeBound]: [{ path: 'clause.bounds', within: [], test: [] }],
-		[TSKindId.TypeIdentifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.TypeParameter]: [{ path: 'declaration.type_parameter', within: [], test: [] }],
 		[TSKindId.TypePattern]: [
 			{

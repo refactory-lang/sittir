@@ -51,6 +51,8 @@ That alone does not keep master green. CI's "Regenerate every grammar" step runs
 
 **A slot-claimed choice that would lose an arm's fixed text is found at assemble and refused at emit** (brainstorm's call, 2026-11-22). Assemble stamps the kind, and emission halts on the stamp and reports it together with the other emit halts, so a compile that only reads the model still succeeds and `gen` can't get past it. A layer can't expect this refusal. A run that allows its code by name emits anyway, as the test that bootstraps an upstream grammar does, because no entry can floor it. An arm of several fixed tokens counts as fixed text even when the slot's value spells them, because nothing shows a read joins them into that one value: upstream Go's `channel_type` is refused, and Go's layer already names its three arms as variants. That refusal is the generator's fix. A kind it refuses stays refused until its layer is taken up, which landing C#, Go and Java now does for their kinds. The kinds known so far are C#'s `switch_statement`, `parameter_list` and `bracketed_parameter_list`. C#'s `yield_statement` is refused too unless the existing kind gate can write its `return`.
 
+**Built modifiers take the grammar's order** (the user, 2026-12-05: "A", then "Seq for rust only"). Flags are a set, so the order of a structure's `$flags` never changes a build. In a seq, each modifier is its own slot, written in the seq's order. Rust's `function_modifiers` is re-authored as a seq in rustc's order under `accepts-invalid-syntax`, and `functionModifiers` takes keyword slots, an API row. Java keeps `repeat1(choice(…))`, since javac accepts any order. A build writes its items in the order the choice lists their kinds, which the build table stamps and the interpreter and the generated builder both read. That holds until the grammar layer can say a rule's members come at most once each, in any order, which the user named as missing; its spec is separate. It rides this PR as Task 1c, with the builder-exclusions spec's "Order" as the rule.
+
 ## Global Constraints
 
 - A library rule is used as written: no translation, no edit, no per-language variant.
@@ -67,7 +69,7 @@ That alone does not keep master green. CI's "Regenerate every grammar" step runs
 
 ## Review Focus
 
-1. **Two kinds bound to one path.** typescript's statement `lexical_declaration` and its `for` header's `for_initializer_let_const_kind` both read as `declaration.variable`; one bound name can't hold both. Expected: the header kind's missing terminator option tells it apart, so it is not merged: it keeps its base name, the derivation lists it among the claimed kinds not merged, and both read as the path (portable spec, "A path is defined by its slots and flags"). The `for` header kinds' branch pins this, stacked on the body PR; this branch merges it before Task 2, and Task 2 keeps its test passing once kind renames reach the parser.
+1. **Two kinds bound to one path.** typescript's statement `lexical_declaration` and its `for` header's `for_initializer_let_const_kind` both read as `declaration.variable`; one bound name can't hold both. Expected: the header kind's missing terminator option tells it apart, so it is not merged: it keeps its base name, the derivation lists it among the claimed kinds not merged, and both read as the path (portable spec, "A path is defined by its slots and flags"). The `for` header kinds' branch pins this, stacked on the body PR; this branch merges it before Task 2, and Task 2 keeps its test passing once kind renames reach the parser. The `for…in` head's `for_declaration_let_const_kind` has the terminator option, so no missing member tells it apart: Task 2's known risk.
 2. **The start rule.** Each grammar's start rule binds to `file` (`program`, `source_file`, `module`), and `applyRename` refuses to rename a start rule. Expected: never skipped silently; Task 2 stops for a ruling.
 3. **A library rule that names a part a grammar lacks** (a hidden helper such as `_expressions`). Expected: adoption refused, naming the kind. Pinned in Task 5.
 4. **A `bindings.scm` claim or member capture on an adopted kind.** Expected: refused, naming the capture. Pinned in Task 5.
@@ -210,6 +212,62 @@ The seed report needs every grammar's node model and binding facts, so the gener
     - C's `generic_expression` gives its controlling expression a slot of its own, `controlling_expression` (the C standard's term), named in C's grammar layer, with the builder change listed in the PR's public changes (the user, 2026-11-21). Folding duplicate singular slots stays for slots of the same name and keeps the folded slot's rule ids; slots with different names don't fold (the user, 2026-11-21). The 13 different-named folds fire only at earlier compile stages, and stopping them moves nothing in the final model of the nine grammars.
     - Order: Java's gen with its `join-seams.json`, then the two core fixes, each its own commit, then C#'s gen. Each grammar's `join-seams.json` is committed with its generated outputs. C#'s work is done when the join-seams freshness test passes for every grammar on a clean checkout.
 
+### Task 1c: Built modifiers take the grammar's order
+
+The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design's census at `e559e1920` found two flag lists whose built text follows the caller's `$flags` order: rust's `function_modifiers` (Steps 1–5) and java's field `modifiers` (Steps 6–11). Go, python and typescript have none, and C# has no build table yet.
+
+**Rust today.** `function_modifiers` is a list, `repeat1(choice(async, default, const, unsafe, extern_modifier))`. The flags `async`, `const`, `unsafe` and `default` preset into `functionModifiers.modifiers` in the order the interpreter's `$flags` loop meets them (`packages/common/src/portable/build.ts`), and the `extern` slot writes into the same list. Tree-sitter accepts every order; rustc accepts only `default const async unsafe extern`. The paths are `declaration.function`, `declaration.function.signature`, `declaration.member.method` and `declaration.member.method.signature`, each with its five visibility refinements (24), and `type.function` (`unsafe` and `extern`).
+
+**Files:** `packages/rust/grammar.sittir.ts` (`function_modifiers`); `packages/tools/src/__tests__/reauthor-witness.test.ts`; the build tests beside rust's portable ones; rust's generated outputs.
+
+- [ ] **Step 1: Probes, before any code.** Through the interpreter, in object and arena storage, record in the ledger:
+  - `declaration.function` with `$flags: ['unsafe']` and `extern` `"C"`: where `extern "C"` lands against `unsafe`. Neither design nor brainstorm checked it.
+  - each of Step 2's builds as it renders today. Design read them from the `$flags` loop and didn't probe them.
+- [ ] **Step 2: Red cases.**
+  - Builds, through the interpreter in object and arena storage, each rendered and parsed back with the same kinds:
+    - `declaration.function`, `$flags: ['unsafe', 'async']`: `async unsafe fn f() {}`;
+    - `declaration.member.method` in an `impl`, `$flags: ['async', 'default']`: `default async fn f() {}`;
+    - `declaration.function`, `$flags: ['const', 'unsafe']`: `const unsafe fn f() {}`;
+    - `declaration.function`, `$flags: ['unsafe']` and `extern` `"C"`: `unsafe extern "C" fn f() {}`.
+  - Rust's own parser refuses the witness `unsafe async fn f() {}` (the witness test checks a witness against upstream's parser and the grammar's own).
+  - **Expected:** red. The builds write the caller's order, and the parser accepts the witness, as upstream's does. A case Step 1 found green already stays as a case.
+- [ ] **Step 3: The re-author,** `function_modifiers` in rust's layer:
+  - Its language is every non-empty in-order selection from `default`, `const`, `async`, `unsafe` and `extern_modifier`, each its own slot, as typescript's class field holds `static`, `override` and `readonly`.
+  - Tree-sitter refuses a rule that matches the empty string, so each arm leads with the first keyword it holds: `choice(seq('default', const?, async?, unsafe?, extern?), seq('const', async?, unsafe?, extern?), seq('async', unsafe?, extern?), seq('unsafe', extern?), extern)`, or a non-empty form the layer already uses.
+  - Cause `accepts-invalid-syntax`, with witnesses `unsafe async fn f() {}`, `unsafe const fn f() {}`, `extern "C" unsafe fn f() {}` and `impl T for S { async default fn f() {} }`. Rustc 1.100 refuses each as it parses, in order: "expected one of `extern` or `fn`, found keyword `async`", "expected one of `extern` or `fn`, found keyword `const`", "expected `fn`, found keyword `unsafe`", "non-item in item list" (design compiled them, 2026-12-05).
+  - The bindings' flag claims on every holder (`(function_modifiers "async" @async)` and the rest) keep matching. A claim that stops matching is a stop.
+  - Arms that share slots and stop at `shared-slot-choice` are a stop for design: the keyword each arm leads with tells them apart.
+  - **API row:** `functionModifiers` takes one slot per keyword in place of its `modifiers` list, each named for its keyword as typescript's field's are. It goes in the PR body with its callers in tests and tools.
+- [ ] **Step 4: Regen and gates.**
+  - **Expected generated diff:** rust's parser, and `function_modifiers`'s node, builder, render body and table routes, with each flag presetting its own slot. Nothing in another grammar.
+  - Step 1's probe again: `extern "C"` lands after `unsafe`.
+  - Three-way verification (Global Constraints). No pass count falls, and a moved rust row is named with its cause. Rust's `portable-emit-unfit-slot` count doesn't change, since its function and method paths stop first at "builds parameters through more than one form". A message that changes on one of those rows is recorded, not a stop.
+- [ ] **Step 5: Commit** the re-author with its witnesses and generated outputs, by pathspec, as its own commit, and send brainstorm the API row.
+
+**Java today.** `modifiers` is `repeat1(choice(_annotation, public, protected, private, abstract, static, final, strictfp, default, synchronized, native, transient, volatile, sealed, non-sealed))`, and javac accepts any order, so the rule stays. On `declaration.member.field` and its `.private`, `.protected` and `.public` refinements, the arm's access keyword is a preset at `modifiers.elements`, and the flags `static` and `readonly` (`final`) preset into the same list. The interpreter appends them in `$flags` order, so `['readonly', 'static']` builds `private final static int x;` (engine-api probed both storages). The generated build leaves the four paths out: "flag static's preset is not one keyword".
+
+**Files:** `packages/types/src/portable-build.ts` (`PortablePreset`, with its glossary entry); `packages/codegen/src/emitters/overlays/portable/build.ts` (`armsOf`); `packages/common/src/portable/build.ts` (`preset`); `packages/codegen/src/emitters/overlays/portable/emit/build.ts` (`formBuilt`); `packages/common/tests/portable-build-table.test.ts`; `packages/tools/src/__tests__/portable-generated-build.test.ts`.
+
+- [ ] **Step 6: Probe, before any code.** If a java field path routes an annotation into `modifiers.elements`, record where it lands today against the access keyword and the flags, in both storages.
+- [ ] **Step 7: Red cases.**
+  - In `portable-generated-build.test.ts`, with `bothBuilds`: `declaration.member.field.private` with type `int` and one declarator `x`, and `$flags` `['readonly', 'static']`, then `['static', 'readonly']`. Each builds `private static final int x;` in both builds.
+  - In `portable-build-table.test.ts`, over a hand-built table: a list whose items carry their places builds them in place order, whatever the `$flags` order.
+  - **Expected:** red. The interpreter writes `private final static int x;` for the first, and the generated root has no function for the path.
+- [ ] **Step 8: The stamp.**
+  - In the build table, a preset whose last step lands in a list whose rule repeats a choice carries its place. The place is the index, among the choice's members as the rule lists them, of the member its kind resolves to. A member that is a hidden rule or an alias holds its place for every kind it resolves to.
+  - A preset outside such a list carries none. After rust's re-author, java's `modifiers` is the one stamped list. Another list that gains places is a stop.
+  - `armsOf` reads the order from a model fact of the list's rule, stamped where the rule is resolved (standard 3). If none is reachable without reading the rule again by name, stop for design.
+  - `PortablePreset`'s new field gets its glossary entry, through `mcp__infigraph__doc_entry`.
+- [ ] **Step 9: Both builders read the stamp.**
+  - **The interpreter:** `preset` puts a stamped item into its list after every item whose place is lower or equal. An unstamped item keeps today's order.
+  - **The generated builder:** `formBuilt` gathers the arm's presets and the flags' presets that land in one list into one call of the list's holder builder. The items go in stamped order, the arm's unconditionally and each flag's behind its flag test, wrapped through the holders' builders as a preset is today. Its refusal "flag … preset is not one keyword" stays for every other shape.
+  - Step 7's cases pass.
+- [ ] **Step 10: Regen and gates.**
+  - **Expected generated diff:** java's build table gains the places on its `modifiers.elements` presets. Java's generated `build.ts` gains the four field paths' functions, and its `grammar-diagnostics.json` loses their four `portable-emit-unfit-slot` rows. No other grammar's table moves apart from Step 4's rust diff.
+  - Step 6's probe again: an annotation lands first, as java's choice lists `_annotation` first.
+  - Three-way verification (Global Constraints). No pass count falls. Java's portable round trip may rise; a moved row is named with its cause.
+- [ ] **Step 11: Commit** the stamp and both readers, with their tests and generated outputs, by pathspec, as one commit.
+
 ### Task 2: Kind renames reach the parser
 
 **Files:**
@@ -221,6 +279,15 @@ The seed report needs every grammar's node model and binding facts, so the gener
 
 **Interfaces:**
 - Produces: the generated layer's `edits` carry `{ [baseKind]: { '.': rename(boundName) } }` for every accepted rename. `GrammarBindings.renames` stays the derivation's output. `GrammarBindings.refusedRenames: readonly { kind: string; to: string; reason: 'merge' | 'start-rule' | 'factory-inline' | 'hiddenness' }[]`, printed by the inventory report.
+
+**Known risk: a list member and a single member of one name merge.** `sameShapeAs` compares the member names a kind supplies, not whether a member holds a list.
+- **The case** (engine-api, 2026-12-05). Typescript's statement `lexical_declaration` and the `for…in` head's `for_declaration_let_const_kind` both supply `kind`, `declarators` and the `terminator` option, so they merge under one name. But `declarators` is a list on the statement and one `for_binding` on the head.
+  - It's inert until this task, since nothing applies the generated `renames`. The `lexical_declaration → variable_declaration` rename it held before the `for_binding` commit has dropped out of them.
+  - Applied in the parser, the merge would give both kinds one name. The head's `declarators` would then read and build a list, and the builder would accept `for (let a, b of c)`, which tsc rejects (TS1091, TS1188). That's the shape the user's accessor-class grant (2026-12-05) kept out.
+  - Step 1's first test names that rename, so it can't pass while the merge stands.
+- **Design's ruling.** A member's count is part of what a kind supplies, so a list member and a single member of one name tell two kinds apart. A path is defined by its slots, and `x: T` and `x: T[]` are two slots, not one slot restricted. `lambda_within_for_in_clause` is a legitimate merge only because its body admits less.
+- **The cost.** It's a codegen change in `sameShapeAs`, compile-time only, so it needs the user's word through brainstorm before Step 3.
+- **Not checked:** which other merges in the five grammars pair a list member with a single one. Each merge the change splits keeps its base name, an API row.
 
 - [ ] **Step 1: Failing tests.** In `grammar-bindings.test.ts`: `it('a derived kind rename is a rename entry in the generated layer')`, asserting the printed module holds `rename('variable_declaration')` under `lexical_declaration` and no `export const renames`; `it('a rename onto a kind another rename already gives is refused as a merge')`, on two naming claims of one path, asserting the second appears in `refusedRenames` with `reason: 'merge'` and keeps its base name. typescript's header kinds are placed claims, pinned by the `for` header branch's test, which keeps passing.
 - [ ] **Step 2:** Run them; they fail.

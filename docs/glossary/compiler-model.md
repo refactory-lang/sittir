@@ -490,7 +490,7 @@ operator tables, the `$named` stamp) stay the grammar's. Whether the kind has
 a builder is `factoryName !== undefined`; whether it is hidden on the
 generated surface is `surfaceHidden`.
 
-### `packages/codegen/src/compiler/model/node-map.ts::surfaceHidden`
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::surfaceHidden`
 
 Whether this kind is hidden on the generated surface: `surfaceHiddenOf` over
 the node's catalog row, i.e. parser-hidden (never a visible CST node of its
@@ -519,13 +519,13 @@ Distinct from `hidden`, which means "has no factory".
 	 */
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::configTypeName`
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::configTypeName`
 
 ```text
 /** Config type alias: `${typeName}Config`. */
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::fromInputTypeName`
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::fromInputTypeName`
 
 ```text
 /** Loose-input type alias: `Loose${typeName}` — the camelCase
@@ -4637,7 +4637,7 @@ Both render-rule passes, with the `options:` block resolved between them.
 `stamp` runs on the spaced rules before each seam pass: seam fallbacks read
 the static-spacing stamp, and a declared separator arm can move it.
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::aliasTypeId`
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertypeEnvelope::aliasTypeId`
 
 ```text
 Required: the parser's
@@ -4655,20 +4655,9 @@ AssembledAlias constructor throws without it, since a display with no alias
 row could never be dispatched from a read.
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias`
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertypeEnvelope`
 
-```text
-The single-slot envelope for a display kind the parser issues only under an
-alias symbol (isAliasEnvelopeKind): its identity is the alias type id, its
-one slot the storage it displays. The content alone distinguishes the cases —
-a single storage node (`type_identifier` over `identifier`), or an enum of
-storage kinds with no parser symbol of their own (`reserved_identifier` over
-keyword terminals), where the parser issues each member's terminal under the
-alias id. Reading, wrap dispatch and the factory shape (`direct`) are the
-same for every content. When the displayed rule has its own symbol (a renamed
-hidden rule such as rust `_primitive_type`), that symbol is the container and
-the kind is a plain AssembledEnvelope.
-```
+An alias over a hidden supertype (python `as_pattern_target`, rust `closure_parameter`). It is an envelope with one `content` slot holding the supertype; its model type is `supertypeEnvelope`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isAliasEnvelopeKind`
 
@@ -5095,7 +5084,7 @@ Whether every text the pattern accepts holds a character that is not whitespace:
 
 ### `packages/codegen/src/compiler/model/delimited.ts::stampDelimited`
 
-Stamps `delimited` on every compound whose render sequence opens and closes with a token (a literal or a leaf) around free text that can hold the closing delimiter: python `string`, rust `raw_string_literal` and `block_comment`, typescript `comment_block`. A content arm is hazardous when it is variable text (it reaches a pattern leaf, no node reference) and can start with a character that starts the closing delimiter. A kind with no hazardous arm gets nothing, so a composite around node content (`parenthesized_expression`) or one whose arms cannot hold the delimiter (rust `string_literal`, whose content pattern rejects `"`) is not checked. A closing delimiter that can start with a word character (`for`, an identifier) is skipped: a word delimiter is separated by a seam, so content cannot glue to it. Every skipped composite is judged leaf by leaf (`delimitedLeafVerdicts`).
+Stamps `delimited` on every compound whose render sequence opens and closes with a token (a literal or a leaf) around free text that can hold the closing delimiter: python `string`, rust `raw_string_literal` and `block_comment`, typescript `comment_block`. An alias is skipped: the verdict is a fact of its storage's rule, stamped at the storage's own visit. A content arm is hazardous when it is variable text (it reaches a pattern leaf, no node reference) and can start with a character that starts the closing delimiter. A kind with no hazardous arm gets nothing, so a composite around node content (`parenthesized_expression`) or one whose arms cannot hold the delimiter (rust `string_literal`, whose content pattern rejects `"`) is not checked. A closing delimiter that can start with a word character (`for`, an identifier) is skipped: a word delimiter is separated by a seam, so content cannot glue to it. Every skipped composite is judged leaf by leaf (`delimitedLeafVerdicts`).
 
 `excluded` is the closing delimiter's leading characters, the leading characters of every arm that is not hazardous (python's `{`, `}` and `\` for the escape and interpolation arms), and the line terminators. Content free of them cannot end the composite or open another arm. `varying` is true when either end is a leaf, so its text differs between builds and the pair must be confirmed by a parse. `nodeKinds` are the node arms a parse-back may legitimately show among the children.
 
@@ -5880,18 +5869,6 @@ A node that is an enum over its values.
 
 A node that is a keyword: its text is a word.
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::aliasDisplays`
-
-The display names an alias envelope shows.
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::aliasStorage`
-
-The storage the node's alias envelope holds.
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::aliasStorageNode`
-
-The node that holds the alias envelope's storage.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledPunctuation`
 
 A node that is punctuation: a single anonymous literal token. A token whose
@@ -5903,14 +5880,6 @@ source bytes.
 ### `packages/codegen/src/compiler/model/node-map.ts::KindEdgeClasses`
 
 The classes of the edges between kinds.
-
-### `packages/codegen/src/compiler/model/node-map.ts::layoutDisplaysOf`
-
-The display names a node's layout shows.
-
-### `packages/codegen/src/compiler/model/node-map.ts::layoutNodeOf`
-
-The node a layout is taken from.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::LeftmostWalkCtx`
 
@@ -6382,6 +6351,94 @@ Whether a storage kind holds a repeated slot as one value: `boolean` (present or
 
 The fields the compound's form spells as one fixed word, by the kind that spells each: `dsl/rule-attrs.ts::spelledFieldsWithin` of its simplified rule. The node model writes it when there are any, and the bindings read it as `ModelNode.spelledFields`.
 
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias`
+
+An alias over a visible kind. It holds its identity (kind, type name, factory and `ir` names, provenance), model type `alias`, its storage kind id, and the per-kind facts it declares; it holds no shape and redeclares no fact derived from its storage's rule or shape. Every such read goes to its storage node.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::storageNode`
+
+Looks the storage up in the grammar's kind-id table on first read and keeps it. Throws `alias-storage-missing` when no node has the id, and `alias-storage-is-alias` when the id names another alias.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::kindId`
+
+The alias's own kind id (`kindIdOf`), never its storage's.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::surfaceHidden`
+
+Whether the alias is hidden on the generated surface, from its own identity (`surfaceHiddenOfIdentity`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::rawFactoryName`
+
+The alias's raw builder name (`rawFactoryNameOf`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::configTypeName`
+
+The alias's config type name (`configTypeNameOf`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::fromInputTypeName`
+
+The alias's loose-input type name (`fromInputTypeNameOf`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::fromFunctionName`
+
+The alias's `from` function name (`fromFunctionNameOf`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::StorageNode`
+
+Every assembled node class that holds a shape: all of `AssembledNode` but `AssembledAlias`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::storageNodeOf`
+
+The storage node when the node's model type is `alias`, the node otherwise. Every class test, model-type comparison and shape read on a node that may be an alias asks it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::aliasesByStorage`
+
+The node map's aliases, grouped by their storage kind id.
+
+### `packages/codegen/src/compiler/model/node-map.ts::DisplayIdsCtx`
+
+What `displayIdsOf` reads: the node map's nodes.
+
+### `packages/codegen/src/compiler/model/node-map.ts::displayIdsOf`
+
+The kind ids of the aliases over a storage kind.
+
+### `packages/codegen/src/compiler/model/node-map.ts::KindIdentity`
+
+The facts that name a kind and carry no shape: kind and catalog row, seating and provenance, display stamp, type, factory and `ir` names, hiddenness and annotations. A node class and an `AssembledAlias` hold the same ones.
+
+### `packages/codegen/src/compiler/model/node-map.ts::KindIdentityCtx`
+
+What `kindIdentityOf` derives an identity from.
+
+### `packages/codegen/src/compiler/model/node-map.ts::kindIdentityOf`
+
+Derives a kind's identity, for a node class and an alias alike, so the two cannot name a kind differently.
+
+### `packages/codegen/src/compiler/model/node-map.ts::kindIdOf`
+
+The id of a kind's catalog row.
+
+### `packages/codegen/src/compiler/model/node-map.ts::surfaceHiddenOfIdentity`
+
+`surfaceHiddenOf` over an identity's catalog row and kind.
+
+### `packages/codegen/src/compiler/model/node-map.ts::rawFactoryNameOf`
+
+`build<TypeName>`, when the kind has a factory.
+
+### `packages/codegen/src/compiler/model/node-map.ts::configTypeNameOf`
+
+`<TypeName>Config`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::fromInputTypeNameOf`
+
+`Loose<TypeName>`, the loose-input type.
+
+### `packages/codegen/src/compiler/model/node-map.ts::fromFunctionNameOf`
+
+`coerceTo<TypeName>`, when the kind has a factory.
+
 ### `packages/codegen/src/compiler/model/render-rules.ts::hasArmEdgeSeams`
 
 Whether a render rule has a seam at the first or last edge of its arms.
@@ -6741,3 +6798,15 @@ A spaced or merge test's verdict with its reason.
 ### `packages/codegen/src/compiler/model/join-seams/parser-tables.ts::END_SYMBOL`
 
 The symbol id tree-sitter gives the end of input (`ts_builtin_sym_end`), always 0. It is a terminal with no text, so no space can lex into it (`GrammarView.readsSpace` answers `other`).
+
+### `packages/codegen/src/compiler/model/reserved-wordsets.ts::wordLeafKinds`
+
+The kinds whose text is the grammar's word: the word rule and the aliases over it.
+
+### `packages/codegen/src/compiler/model/reserved-wordsets.ts::relaxedKeywordsOf`
+
+Every keyword some slot value relaxes into the word.
+
+### `packages/codegen/src/compiler/model/reserved-wordsets.ts::relaxedWordTexts`
+
+The texts a keyword token read as the word may have: the relaxed keywords of the slots and the names the grammar fixes on the word.

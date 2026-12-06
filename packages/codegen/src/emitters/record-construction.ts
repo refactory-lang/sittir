@@ -1,4 +1,5 @@
-import type { AssembledList, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
+import { storageNodeOf } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AssembledList, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtWithLines, receivedMembers, triviaSides, type HeldRead, type SetterEntry, type TriviaPositions, type TriviaSide } from './node-members.ts';
 import { rustFieldIdent } from './node-common.ts';
@@ -37,14 +38,14 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'LeafSite', 'RecordHandle', 'TreeHandle'] as const;
 
 export function recordPlacesOf(
-	node: AuthoredCompound | AssembledList,
+	node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>,
 	nodeMap: NodeMap
 ): ReadonlyMap<string, RecordPlace> | undefined {
 	const layout = nodeRecordLayout(node, nodeMap);
 	if (layout === undefined) return undefined;
 	const fields = new Map(layout.places.map((place) => [place.field, place]));
 	const places = new Map<string, RecordPlace>();
-	for (const slot of node.slots) {
+	for (const slot of storageNodeOf(node).slots) {
 		const place = fields.get(rustFieldIdent(slot.storageName));
 		if (place === undefined) return undefined;
 		places.set(slot.storageKey, place);
@@ -52,12 +53,12 @@ export function recordPlacesOf(
 	return places;
 }
 
-export function recordVerbatimPlaceOf(node: AuthoredCompound | AssembledList, nodeMap: NodeMap): RecordPlace | undefined {
+export function recordVerbatimPlaceOf(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, nodeMap: NodeMap): RecordPlace | undefined {
 	return nodeRecordLayout(node, nodeMap)?.places.find((place) => place.field === VERBATIM_FIELD);
 }
 
 export interface RecordConstruction {
-	readonly node: AuthoredCompound | AssembledList;
+	readonly node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>;
 	readonly kind: string;
 	readonly slots: readonly AssembledNonterminal[];
 	readonly listOptions?: { readonly delimiter: boolean; readonly separator: boolean };

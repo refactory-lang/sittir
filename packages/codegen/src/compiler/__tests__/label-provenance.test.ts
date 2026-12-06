@@ -2,15 +2,16 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { compileGrammar } from '../compile.ts';
-import { AbstractAssembledCompound, AssembledSupertype } from '../model/node-map.ts';
+import { AbstractAssembledCompound, AssembledSupertype, storageNodeOf } from '../model/node-map.ts';
 import type { NodeMap } from '../types.ts';
 
 function labelledRefsOf(nodeMap: NodeMap, owner: string): readonly { readonly variant?: string; readonly definedBy?: string }[] {
 	const out: { readonly variant?: string; readonly definedBy?: string }[] = [];
 	for (const node of nodeMap.nodes.values()) {
+		const storage = storageNodeOf(node);
 		const values = [
-			...(node instanceof AbstractAssembledCompound ? node.slots.flatMap((slot) => slot.values) : []),
-			...(node instanceof AssembledSupertype ? node.subtypes : [])
+			...(storage instanceof AbstractAssembledCompound ? storage.slots.flatMap((slot) => slot.values) : []),
+			...(storage instanceof AssembledSupertype ? storage.subtypes : [])
 		];
 		for (const value of values) if (value.variantOf === owner) out.push(value);
 	}

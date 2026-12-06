@@ -5148,12 +5148,6 @@
 			"field": "type_bound_after"
 		}
 	],
-	"type_identifier": [
-		{
-			"kind": "slot",
-			"name": "content"
-		}
-	],
 	"type_list": [
 		{
 			"kind": "seam",
@@ -5179,7 +5173,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type_identifier"
+			"name": "identifier"
 		},
 		{
 			"kind": "if",

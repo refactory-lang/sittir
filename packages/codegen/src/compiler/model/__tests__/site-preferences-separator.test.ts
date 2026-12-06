@@ -1,6 +1,6 @@
 import { CHOICE, PATTERN, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
-import { AssembledList, AssembledPattern, separatorCandidateTexts, type AssembledNode, type SeparatedListElementRule } from '../node-map.ts';
+import { AssembledList, AssembledPattern, separatorCandidateTexts, type AssembledNode, type SeparatedListElementRule, storageNodeOf } from '../node-map.ts';
 import type { RenderRule, SimplifiedRule } from '../../../types/rule.ts';
 import { makeNodeMapWith } from '../../../__tests__/helpers/node-map-fixtures.ts';
 import { collectSitePreferences, undeclaredSeparatorSites } from '../site-preferences.ts';
@@ -84,7 +84,8 @@ describe('collectSitePreferences — separator sites', () => {
 		const nodeMap = listNodeMap(SEP);
 		expect(collectSitePreferences({ nodeMap, kindEntries }).some((s) => s.source === 'separator')).toBe(false);
 		const list = nodeMap.nodes.get('member_list');
-		expect(list instanceof AssembledList ? list.resolvedSeparatorArm : 'not a list').toBeUndefined();
+		const listStorage = list === undefined ? undefined : storageNodeOf(list);
+		expect(listStorage instanceof AssembledList ? listStorage.resolvedSeparatorArm : 'not a list').toBeUndefined();
 		expect(undeclaredSeparatorSites({ nodeMap: listNodeMap(SEP), kindEntries }).map((s) => [s.kind, s.arms.map((a) => a.value)])).toEqual([
 			['member_list', ['comma', 'semi']]
 		]);

@@ -95,7 +95,6 @@ export function diagnoseMixedDisplayUnions(input: {
 
 const INLINE_TOKEN_ALIAS_CAUSES: Readonly<Record<InlineTokenAliasSkip, (display: string) => string>> = {
 	'display-is-rule': (display) => `'${display}' is also a rule of this grammar`,
-	'word-display': (display) => `'${display}' is a display of the word rule`,
 	'storage-name-taken': (display) => `the rule '_${display}' already exists with a different body`,
 	'bodies-disagree': (display) => `the sites of '${display}' alias different token bodies`
 };
@@ -104,8 +103,7 @@ function inlineTokenAliasProposal(site: InlineTokenAliasSkipSite): string {
 	const { display, reason, bodyIndex } = site;
 	switch (reason) {
 		case 'display-is-rule':
-		case 'word-display':
-			return `alias the token under a display that no rule and no word alias uses`;
+			return `alias the token under a display that no rule uses`;
 		case 'storage-name-taken':
 			return `rule('_${display}_token', <the token body>) in rules:, and alias($._${display}_token, $.${display}) at this site`;
 		case 'bodies-disagree':
@@ -115,9 +113,9 @@ function inlineTokenAliasProposal(site: InlineTokenAliasSkipSite): string {
 	}
 }
 
-export function diagnoseInlineTokenAliases(input: { grammar: string; symbols: SymbolSource; word: string | undefined }): GrammarDiagnostic[] {
+export function diagnoseInlineTokenAliases(input: { grammar: string; symbols: SymbolSource }): GrammarDiagnostic[] {
 	const rules = input.symbols.rules as Readonly<Record<string, R>>;
-	return inlineTokenAliasSkipsOf({ ...rules }, { word: input.word })
+	return inlineTokenAliasSkipsOf({ ...rules })
 		.map((site) => ({
 			scope: 'grammar',
 			code: 'alias-inline-token',

@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { compileGrammar } from '../../compile.ts';
 import { loadGeneratedIdTables } from '../../generated-metadata.ts';
 import { grammarPackage } from '../../../grammars.ts';
-import { AbstractAssembledCompound } from '../node-map.ts';
+import { AbstractAssembledCompound, storageNodeOf } from '../node-map.ts';
 import {
 	defaultTriviaForm,
 	lexicalExtrasRun,
@@ -36,7 +36,8 @@ beforeAll(() => Promise.all(['rust', 'python', 'typescript', 'scm'].map(nodeMapO
 
 function innerGapsOf(nodeMap: NodeMap, kind: string, ctx: AdmitsOnlyTightCtx = {}): unknown {
 	const node = nodeMap.nodes.get(kind);
-	return node instanceof AbstractAssembledCompound ? node.innerGaps(ctx) : undefined;
+	const storage = node === undefined ? undefined : storageNodeOf(node);
+	return storage instanceof AbstractAssembledCompound ? storage.innerGaps(ctx) : undefined;
 }
 
 function idOfText(rule: RenderRule | undefined, text: string): RuleId | undefined {
@@ -207,8 +208,12 @@ describe('trivia model facts', () => {
 
 	it('reads how a kind starts through the same edge walk as how it ends', async () => {
 		const rust = await nodeMapOf('rust');
-		expect(rust.nodes.get('line_comment_doc_inner')?.leadingTerminals).toEqual([{ symbol: 'inner_line_doc_comment_marker' }]);
-		expect(rust.nodes.get('line_comment_extra_slashes')?.leadingTerminals).toEqual([{ pattern: '\\/\\/' }]);
+		const leadingOf = (kind: string) => {
+			const node = rust.nodes.get(kind);
+			return node === undefined ? undefined : storageNodeOf(node).leadingTerminals;
+		};
+		expect(leadingOf('line_comment_doc_inner')).toEqual([{ symbol: 'inner_line_doc_comment_marker' }]);
+		expect(leadingOf('line_comment_extra_slashes')).toEqual([{ pattern: '\\/\\/' }]);
 	});
 
 	it('reads a symbol whitespace extra through the rule it names', async () => {

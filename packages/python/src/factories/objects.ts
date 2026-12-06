@@ -78,6 +78,7 @@ import {
 
 export const _reservedWordList_buildIdentifier = [
 	'False',
+	'await',
 	'else',
 	'import',
 	'pass',
@@ -106,6 +107,7 @@ export const _reservedWordList_buildIdentifier = [
 	'global',
 	'not',
 	'with',
+	'async',
 	'elif',
 	'if',
 	'or',
@@ -5476,8 +5478,8 @@ export function buildAsPattern(config: T.AsPattern.Config): T.AsPattern.Bound {
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 		[
 			[
-				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 70, 71,
-				72, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
+				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
+				70, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]

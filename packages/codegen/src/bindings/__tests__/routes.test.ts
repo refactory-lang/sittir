@@ -301,6 +301,16 @@ describe("a base's claim on its clones", () => {
 	});
 });
 
+describe("an alias's slots", () => {
+	it("take the claimed names written on its storage kind", async () => {
+		const input = await grammar(['(function_definition body: (_) @content) @declaration.function', '(method_declaration) @declaration.method'].join('\n'));
+		const model = new Map(input.model);
+		model.set('method_declaration', { ...input.model.get('function_definition')!, kind: 'method_declaration', aliasStorage: 'function_definition' });
+		const routes = resolveRoutes({ ...input, model });
+		expect(routes.slots.get('method_declaration')?.map((route) => route.name)).toContain('content');
+	});
+});
+
 describe('resolveRoutes', () => {
 	it('reads a receiver claimed once per arm exactly: a first parameter not named self is no method', async () => {
 		const routes = resolveRoutes(
@@ -615,7 +625,7 @@ describe('guaranteedBy', () => {
 	it("keys a negated slot of an alias envelope by its path through the envelope's content, on the refinement and on the entry it refines", async () => {
 		const model = new Map(MODEL.map((n) => [n.kind, n]));
 		model.set('call_storage', node('call_storage', [slot('callee', ['identifier']), slot('args', ['identifier'], { required: false })]));
-		model.set('call_alias', node('call_alias', [slot('content', ['call_storage'])], { modelType: 'alias' }));
+		model.set('call_alias', node('call_alias', [slot('content', ['call_storage'])], { modelType: 'supertypeEnvelope' }));
 		const input = { ...(await grammar('(call_alias) @expression.call\n(call_alias !args) @expression.call.bare')), model };
 		const entries = resolveRoutes(input).readEntries.get('call_alias') ?? [];
 		const bare = entries.find((entry) => entry.vocab === 'expression.call.bare')!;
@@ -698,10 +708,10 @@ describe("keptKinds over a supertype the slot holds", () => {
 		});
 	});
 
-	it('gives an alias envelope of a leaf no slots: its text is its own value', async () => {
+	it('gives an alias of a leaf no slots: it is its storage leaf under its own kind', async () => {
 		const model = new Map(MODEL.map((n) => [n.kind, n]));
 		model.set('word', node('word', [], { modelType: 'pattern', pattern: '[a-z]+' }));
-		model.set('field_name', node('field_name', [slot('content', ['word'])], { modelType: 'alias' }));
+		model.set('field_name', node('field_name', [], { modelType: 'pattern', pattern: '[a-z]+' }));
 		const input = { ...(await grammar('(field_name) @identifier')), model };
 		expect(resolveRoutes(input).slots.get('field_name')).toEqual([]);
 	});
@@ -819,7 +829,7 @@ describe("keptKinds over a supertype the slot holds", () => {
 
 	it("gives an alias envelope of a structured kind the stored kind's slots, each routed through its content", async () => {
 		const model = new Map(MODEL.map((n) => [n.kind, n]));
-		model.set('wrapped', node('wrapped', [slot('content', ['binary'])], { modelType: 'alias' }));
+		model.set('wrapped', node('wrapped', [slot('content', ['binary'])], { modelType: 'supertypeEnvelope' }));
 		const input = { ...(await grammar('(wrapped left: (_) @lhs) @expression.wrapped')), model };
 		const slots = resolveRoutes(input).slots.get('wrapped') ?? [];
 		expect(slots.map((m) => [m.name, m.path])).toEqual([
@@ -849,9 +859,9 @@ describe("keptKinds over a supertype the slot holds", () => {
 
 	it("reads a claim pattern on an alias envelope of a structured kind in the stored kind's slots, through its content", async () => {
 		const model = new Map(MODEL.map((n) => [n.kind, n]));
-		model.set('call_env', node('call_env', [slot('content', ['call_x'])], { modelType: 'alias' }));
-		model.set('bin_env', node('bin_env', [slot('content', ['binary'])], { modelType: 'alias' }));
-		model.set('outer_env', node('outer_env', [slot('content', ['outer'])], { modelType: 'alias' }));
+		model.set('call_env', node('call_env', [slot('content', ['call_x'])], { modelType: 'supertypeEnvelope' }));
+		model.set('bin_env', node('bin_env', [slot('content', ['binary'])], { modelType: 'supertypeEnvelope' }));
+		model.set('outer_env', node('outer_env', [slot('content', ['outer'])], { modelType: 'supertypeEnvelope' }));
 		const bindings = [
 			'(call_env args: (expr)) @expression.call',
 			'(bin_env) @expression.binary',

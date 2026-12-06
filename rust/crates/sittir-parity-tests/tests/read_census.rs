@@ -281,9 +281,9 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             RunEntry::Row { facts, span, inner } => {
                 if let Some(&cell_kind) = named.get(&entry) {
                     tally.cell_rows_named += 1;
-                    if cell_kind != facts.kind && cell_kind != facts.display() {
+                    if !cell_holds_row_kind(cell_kind, facts) {
                         tally.cell_rows_kind_mismatch += 1;
-                        *tally.cell_row_kind_pairs.entry(format!("{} -> {} / {}", kind_name(grammar, cell_kind), kind_name(grammar, facts.kind), kind_name(grammar, facts.display()))).or_default() += 1;
+                        *tally.cell_row_kind_pairs.entry(format!("{} -> {} / {}", kind_name(grammar, cell_kind), kind_name(grammar, facts.kind), kind_name(grammar, facts.stamped_kind()))).or_default() += 1;
                     }
                 }
                 let role = if named.contains_key(&entry) {
@@ -320,7 +320,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                 let key = format!(
                     "{role}\t{parent}\t{place}\t{}\t{}\t{}\t{shape}\t{width}",
                     kind_name(grammar, facts.kind),
-                    kind_name(grammar, facts.display()),
+                    kind_name(grammar, facts.stamped_kind()),
                     if facts.named { "named" } else { "anonymous" }
                 );
                 tally.rows.entry(key).or_default().add(u64::from(run_entry.words()));
@@ -641,6 +641,20 @@ fn stage_one<G: RecordGrammar + Copy>(grammar: G, tree: &Records<'_, G>, root: N
             tally.cases.push(format!("query\t{label}\t{} > {}\t{}..{}\t{role}\t{form}", name(holder.grammar), name(kid.grammar), kid.start, kid.end));
         }
     }
+}
+
+/// Whether a cell naming a row holds the kind the row holds: the one the read
+/// stamped the node as.
+fn cell_holds_row_kind(cell: KindId, row: sittir_core::arena::side::NodeFacts) -> bool {
+    cell == row.stamped_kind()
+}
+
+#[test]
+fn a_cell_holding_the_grammar_kind_of_a_row_stamped_as_another_does_not_match() {
+    let row = sittir_core::arena::side::NodeFacts { kind: KindId(1), field: None, alias: Some(KindId(2)), named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
+    assert!(cell_holds_row_kind(KindId(2), row));
+    assert!(!cell_holds_row_kind(KindId(1), row));
+    assert!(cell_holds_row_kind(KindId(1), sittir_core::arena::side::NodeFacts { alias: None, ..row }));
 }
 
 #[test]

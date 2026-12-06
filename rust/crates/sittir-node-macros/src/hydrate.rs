@@ -300,17 +300,10 @@ fn envelope(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Resu
     }
     let words = words_of(ident, attrs)?;
     let shape = crate::views::cell_shape(field, slot)?;
-    let wraps_hidden = attrs.wraps_hidden;
-    let message = format!("{ident}: an envelope's content read from its own row is no node with a record, since a tree holds one record per row");
-    let content = if wraps_hidden {
-        quote!(let __content = ::sittir_core::arena::hydrate_wrapped::<#inner>(cursor, ctx, records, __rt::ReadError::Unadmitted { kind: __at.grammar, index: __at.index }.into());)
-    } else {
-        quote!(let __content = <#inner as ::sittir_core::arena::HydrateNode>::hydrate(cursor, ctx, records);)
-    };
+    let content = quote!(let __content = ::sittir_core::arena::hydrate_wrapped::<#inner>(cursor, ctx, records, __rt::ReadError::Unadmitted { kind: __at.grammar, index: __at.index }.into()););
     let start = record_start(words);
     let end = record_end(&quote!(::core::option::Option::None), &quote!(::core::option::Option::None));
     Ok(quote! {
-        const _: () = assert!(#wraps_hidden || <#inner as ::sittir_core::record::Stored>::STORED & ::sittir_core::record::stored::RECORD == 0, #message);
         #start
         #content
         records.cell(__draft, #shape, ::core::option::Option::Some(__content?))?;

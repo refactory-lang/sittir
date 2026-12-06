@@ -3,6 +3,7 @@ import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../..
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { storageNodeOf } from '../../compiler/model/node-map.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/render-rules.ts';
 import { computeNodeSCC } from '../../compiler/scc.ts';
 import { collectKindEntries } from '../kind-discriminant.ts';
@@ -47,7 +48,7 @@ describe('type qualifiers on both sides of a type', () => {
 			`${kind} holds both qualifier runs in one slot that a rebuild writes before the type, so \`int const\` rebuilds as \`const int\``,
 			async () => {
 				const { nodeMap, bodies } = await emittedOnce();
-				const slots = nodeMap.nodes.get(kind)!.slots.filter((slot) => slot.values.some((value) => value.parseKind?.name === 'type_qualifier'));
+				const slots = storageNodeOf(nodeMap.nodes.get(kind)!).slots.filter((slot) => slot.values.some((value) => value.parseKind?.name === 'type_qualifier'));
 				expect(slots.map((slot) => [slot.storageName, slot.isUnnamed])).toEqual([['type_qualifiers', false]]);
 				const order = placed(bodies.get(kind));
 				expect(order.filter((name) => name === 'type_qualifiers')).toHaveLength(1);

@@ -2,7 +2,7 @@ import type { PortableMountCall } from '@sittir/types';
 import { existsSync, readFileSync } from 'node:fs';
 import { isWrittenListStorage, slotKindsOf } from '../emitters/node-model-read.ts';
 import { boundNameAt, boundNameOf } from '../dsl/bind.ts';
-import { groupLiftNames } from '../dsl/rule-metadata.ts';
+import { GLOBAL_WORDSET, groupLiftNames } from '../dsl/rule-metadata.ts';
 import { isParserHiddenName } from '../dsl/rule-patterns.ts';
 import type { Rule } from '../types/rule.ts';
 import { CHOICE, REPEAT1, SEQ, STRING, SYMBOL, TOKEN } from '../types/rule-types.ts';
@@ -21,6 +21,7 @@ export interface NodeModelValue {
 	readonly value?: string;
 	readonly name?: string;
 	readonly parseKind?: string;
+	readonly relaxedKeywords?: readonly string[];
 	readonly seat?: {
 		readonly kind: string;
 		readonly shape: string;
@@ -69,12 +70,41 @@ export interface NodeModelNode {
 	readonly separator?: string;
 }
 
+export interface NodeModelAlias {
+	readonly kind: string;
+	readonly modelType: 'alias';
+	readonly aliasStorage: string;
+	readonly typeName: string;
+	readonly irKey: string;
+	readonly builderPath?: readonly string[];
+	readonly builderPathAlternates?: readonly (readonly string[])[];
+	readonly seated?: true;
+	readonly renamedFrom?: string;
+	readonly splitFrom?: string;
+	readonly variantOf?: string;
+}
+
+export type NodeModelEntry<N extends { readonly kind: string }> = N | NodeModelAlias;
+
+export function resolvedModelNodes<N extends { readonly kind: string; readonly modelType?: string }>(entries: readonly NodeModelEntry<N>[]): readonly N[] {
+	const byKind = new Map(entries.flatMap((entry) => (entry.modelType === 'alias' ? [] : [[entry.kind, entry as N] as const])));
+	return entries.map((entry) => {
+		if (entry.modelType !== 'alias') return entry as N;
+		const alias = entry as NodeModelAlias;
+		const storage = byKind.get(alias.aliasStorage);
+		if (storage === undefined) throw new Error(`node model: alias '${alias.kind}' names storage '${alias.aliasStorage}', which has no entry`);
+		const { modelType: _alias, ...identity } = alias;
+		return { ...storage, builderPath: undefined, builderPathAlternates: undefined, renamedFrom: undefined, splitFrom: undefined, variantOf: undefined, seated: undefined, ...identity };
+	});
+}
+
 export interface NodeModelRecord {
-	readonly nodes: readonly NodeModelNode[] | Readonly<Record<string, NodeModelNode>>;
+	readonly reservedWordsets?: Readonly<Record<string, readonly string[]>>;
+	readonly nodes: readonly NodeModelEntry<NodeModelNode>[] | Readonly<Record<string, NodeModelEntry<NodeModelNode>>>;
 }
 
 const nodesOf = (record: NodeModelRecord): readonly NodeModelNode[] =>
-	Array.isArray(record.nodes) ? record.nodes : Object.values(record.nodes);
+	resolvedModelNodes(Array.isArray(record.nodes) ? record.nodes : Object.values(record.nodes));
 
 const mountsOf = (slot: NodeModelSlot): { readonly mounts?: Readonly<Record<string, ModelMount>> } => {
 	const mounts = (slot.values ?? []).flatMap(({ seat }) =>
@@ -92,6 +122,15 @@ const seatShapesOf = (slot: NodeModelSlot): { readonly flattens?: readonly strin
 	const tuples = seatedOf(slot, 'tuple');
 	return { ...(flattens.length === 0 ? {} : { flattens }), ...(tuples.length === 0 ? {} : { tuples }) };
 };
+
+function contextualKeywordsOf(slot: NodeModelSlot, reserved: ReadonlySet<string>): { readonly contextualKeywords?: Readonly<Record<string, readonly string[]>> } {
+	const byWord = (slot.values ?? []).flatMap((value) => {
+		const word = value.parseKind ?? value.name;
+		const contextual = (value.relaxedKeywords ?? []).filter((text) => !reserved.has(text));
+		return word === undefined || contextual.length === 0 ? [] : [[word, contextual] as const];
+	});
+	return byWord.length === 0 ? {} : { contextualKeywords: Object.fromEntries(byWord) };
+}
 
 function unprecedented(rule: Rule<'evaluate'>): Rule<'evaluate'> {
 	switch (rule.type) {
@@ -145,6 +184,7 @@ function spelledTokens(rules: Readonly<Record<string, Rule<'evaluate'>>>, supert
 
 export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGrammarFacts, 'rules' | 'supertypes'>): SlotModel {
 	const spells = spelledTokens(grammar.rules ?? {}, new Set(grammar.supertypes ?? []));
+	const reserved = new Set(record.reservedWordsets?.[GLOBAL_WORDSET] ?? []);
 	const out = new Map<string, ModelNode>();
 	for (const n of nodesOf(record)) {
 		out.set(n.kind, {
@@ -163,6 +203,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				storage: s.storage ?? 'verbatim',
 				kinds: slotKindsOf(s),
 				terminals: (s.values ?? []).flatMap((v) => (v.kind === 'terminal' && v.value !== undefined ? [v.value] : [])),
+				...contextualKeywordsOf(s, reserved),
 				...((s.values ?? []).length > 0 && s.values!.every((v) => v.kind === 'terminal' && v.value !== undefined) ? { fixedTokens: true as const } : {}),
 				...(s.registered === true ? { registered: true as const } : {}),
 				...(s.valueSource === true ? { valueSource: true as const } : {}),

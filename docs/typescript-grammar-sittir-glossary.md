@@ -524,6 +524,28 @@ them once each, in canonical flat order. The former per-arm kinds and their
 				// throw_statement: seq('throw', _expressions, _semicolon).
 ```
 
+### `object` / `object_pattern` / `object_assignment_pattern` — shorthand reserved words (`packages/typescript/grammar.sittir.ts`, `edits` and `rules`)
+
+An object shorthand is an identifier reference or a binding, so no reserved word
+may stand there. Two changes say so:
+
+- `edits` wraps each shorthand position in `reserved('global', …)`.
+- `rules` drops the upstream arms that alias `export` and `new` to an identifier
+  there, with the rejected texts as `accepts-invalid-syntax` witnesses. `tsc`
+  rejects every one.
+
+The strict builders refuse every word of the global wordset at those three slots.
+
+**Recorded variance.** The parser still accepts the other reserved words as a
+shorthand, such as `f({ break })` or `({ class = 1 } = o)`. After `{`, a
+shorthand and a pair key share a parse state, tree-sitter picks one reserved
+word set per state, and the key's permissive set wins. `tsc` rejects these
+texts and the strict builders refuse to build them; only reading accepts them.
+`export` and `new` differ because upstream admits them through arms of their
+own, which can be dropped.
+
+Pair keys are unaffected: `{ export: 1, new: 2 }` parses and builds.
+
 ### `function_signature` (`packages/typescript/grammar.sittir.ts`, `edits`)
 
 `function_signature: { 4: field('semicolon') }`. The base rule is

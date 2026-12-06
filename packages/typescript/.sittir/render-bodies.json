@@ -4937,6 +4937,10 @@
 	],
 	"interface_body": [
 		{
+			"kind": "seam",
+			"field": "object_type_before"
+		},
+		{
 			"kind": "slot",
 			"name": "opening",
 			"join": {
@@ -4973,6 +4977,10 @@
 				"previous": true,
 				"next": false
 			}
+		},
+		{
+			"kind": "seam",
+			"field": "object_type_after"
 		}
 	],
 	"interface_declaration": [
@@ -7396,12 +7404,6 @@
 			"field": "program_after"
 		}
 	],
-	"property_identifier": [
-		{
-			"kind": "slot",
-			"name": "content"
-		}
-	],
 	"property_signature": [
 		{
 			"kind": "seam",
@@ -8489,18 +8491,6 @@
 			"field": "setter_parameter_after"
 		}
 	],
-	"shorthand_property_identifier": [
-		{
-			"kind": "slot",
-			"name": "content"
-		}
-	],
-	"shorthand_property_identifier_pattern": [
-		{
-			"kind": "slot",
-			"name": "content"
-		}
-	],
 	"spread_element": [
 		{
 			"kind": "seam",
@@ -8577,12 +8567,6 @@
 		{
 			"kind": "seam",
 			"field": "statement_block_after"
-		}
-	],
-	"statement_identifier": [
-		{
-			"kind": "slot",
-			"name": "content"
 		}
 	],
 	"string_double": [
@@ -9307,12 +9291,6 @@
 		{
 			"kind": "seam",
 			"field": "type_assertion_after"
-		}
-	],
-	"type_identifier": [
-		{
-			"kind": "slot",
-			"name": "content"
 		}
 	],
 	"type_parameter": [

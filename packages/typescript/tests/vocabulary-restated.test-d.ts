@@ -438,15 +438,6 @@ export declare namespace Expression.Yield.Delegate {
 	}
 }
 
-export declare namespace Identifier.Label {
-	type Child = V.Identifier.Label<TypeScriptMap>;
-	type Parent = V.Identifier<TypeScriptMap, 'identifier.label'>;
-	interface Restated {
-		// @ts-expect-error identifier.label: it has no $value, its name holds its text, outside identifier's string.
-		readonly $value: Fit<Child['$value'], Parent['$value']>;
-	}
-}
-
 export declare namespace Identifier.Qualified {
 	type Child = V.Identifier.Qualified<TypeScriptMap>;
 	type Parent = V.Identifier<TypeScriptMap, 'identifier.qualified'>;

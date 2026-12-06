@@ -188,13 +188,13 @@ const declaration_variable$205_type = (value: declaration_variable$205_type$Item
 		return unnumbered('declaration.variable.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 373]))
+		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295]))
 			return value;
 		return unseated('declaration.variable.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.variable.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.variable.type', value);
@@ -289,13 +289,13 @@ const declaration_variable_constant$205_type = (value: declaration_variable_cons
 		return unnumbered('declaration.variable.constant.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295, 373]))
+		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295]))
 			return value;
 		return unseated('declaration.variable.constant.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.variable.constant.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.variable.constant.type', value);
@@ -19764,7 +19764,7 @@ const expression_binary_membership_instanceof$176_right = (
 		);
 	}
 	if (isNode(value)) {
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 205, 206, 288, 289, 290, 291, 292, 293, 294, 295, 373]))
+		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 205, 206, 288, 289, 290, 291, 292, 293, 294, 295]))
 			return value;
 		return unseated('expression.binary.membership.instanceof.right', value);
 	}
@@ -19776,7 +19776,7 @@ const expression_binary_membership_instanceof$176_right = (
 		case 'declaration.variable.constant':
 			return declaration_variable_constant$205(value);
 		case 'identifier':
-			return unbuilt('expression.binary.membership.instanceof.right', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.binary.membership.instanceof.right', value);
@@ -21611,13 +21611,13 @@ const expression_call_member$192_typeArguments$item = (value: expression_call_me
 		return unnumbered('expression.call.member.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295, 373]))
+		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295]))
 			return value;
 		return unseated('expression.call.member.typeArguments', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.call.member.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.call.member.typeArguments', value);
@@ -24250,8 +24250,7 @@ const expression_member_reference$194_object = (value: expression_member_referen
 				value,
 				[
 					1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 115, 116, 120, 121, 161, 162, 163, 164, 165,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 288, 289, 290, 291, 292, 293, 294, 295, 326, 327, 330, 331,
-					373
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 288, 289, 290, 291, 292, 293, 294, 295, 326, 327, 330, 331
 				]
 			)
 		)
@@ -24288,7 +24287,7 @@ const expression_member_reference$194_object = (value: expression_member_referen
 		case 'expression.subscript':
 			return unbuilt('expression.member_reference.object', value);
 		case 'identifier':
-			return unbuilt('expression.member_reference.object', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member_reference.object', value);
@@ -24400,13 +24399,13 @@ const expression_member_reference$194_typeArguments$item = (
 		return unnumbered('expression.member_reference.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295, 373]))
+		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295]))
 			return value;
 		return unseated('expression.member_reference.typeArguments', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.member_reference.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('expression.member_reference.typeArguments', value);
@@ -24922,12 +24921,12 @@ const literal_class$186_type = (value: literal_class$186_type$Item) => {
 		return unnumbered('literal.class.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295, 373])) return value;
+		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295])) return value;
 		return unseated('literal.class.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('literal.class.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('literal.class.type', value);

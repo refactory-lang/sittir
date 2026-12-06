@@ -1384,7 +1384,7 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.type_parameter.typeIdentifier: routed, but its interface does not declare it"
+    "message": "declaration.type_parameter.identifier: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -2378,6 +2378,14 @@
     "ownerKind": "update_expression_prefix",
     "slotName": "expression",
     "message": "literal.number.float: nothing picks among decimal_floating_point_literal, hex_floating_point_literal in update_expression_prefix's slot expression"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-claim-unplaced",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "identifier: the claim on type_identifier names no kind the grammar's model has, so nothing reads as identifier through it"
   },
   {
     "scope": "grammar",

@@ -147,11 +147,7 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 	escape_sequence_arm3: { factory: (content: string) => _resolveByKind('escape_sequence_arm3', content) },
 	escape_sequence_arm4: { factory: (content: string) => _resolveByKind('escape_sequence_arm4', content) },
 	escape_sequence_arm5: { factory: (content: string) => _resolveByKind('escape_sequence_arm5', content) },
-	text_block_white_space: { pattern: F._leafRe_buildTextBlockWhiteSpace, factory: F.buildTextBlockWhiteSpace },
-	type_identifier: {
-		pattern: F._leafRe_buildIdentifier,
-		factory: (text: string) => F.buildTypeIdentifier(F.buildIdentifier(text) as never)
-	}
+	text_block_white_space: { pattern: F._leafRe_buildTextBlockWhiteSpace, factory: F.buildTextBlockWhiteSpace }
 };
 const _AFFIXED_KINDS: ReadonlySet<string> = new Set([
 	'character_literal',
@@ -218,13 +214,10 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'hex_floating_point_literal_arm2',
 	'multiline_string_fragment',
 	'identifier',
-	'type_identifier',
 	'text_block_white_space'
 ];
 
-const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
-	type_identifier: ['identifier']
-};
+const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {};
 
 function _resolveBareText(v: string, kinds: readonly string[]): AnyUntypedNode | number | undefined {
 	for (const kind of _TEXT_KINDS_BY_RANK) {
@@ -380,8 +373,7 @@ const _STRING_CAPABLE_BRANCHES: ReadonlySet<string> = new Set([
 	'class_literal',
 	'record_pattern_component',
 	'break_statement',
-	'continue_statement',
-	'type_identifier'
+	'continue_statement'
 ]);
 const _KIND_ID_STORED: ReadonlySet<number> = new Set([
 	5, 6, 8, 9, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
@@ -396,51 +388,51 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	string_interpolation: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 318, 327, 330, 331, 334, 335, 373
+		292, 293, 294, 295, 318, 327, 330, 331, 334, 335
 	]),
 	multiline_string_literal_arm1: new Set([15, 130, 131, 132, 133, 134]),
 	parenthesized_expression: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 318, 327, 330, 331, 334, 335, 373
+		292, 293, 294, 295, 318, 327, 330, 331, 334, 335
 	]),
-	class_literal: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 291, 292, 293, 294, 295, 373]),
+	class_literal: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 291, 292, 293, 294, 295]),
 	object_creation_expression: new Set([188, 318]),
-	wildcard_bounds: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 290, 291, 292, 293, 294, 295, 320, 373]),
+	wildcard_bounds: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 290, 291, 292, 293, 294, 295, 320]),
 	switch_label: new Set([321]),
 	pattern: new Set([205, 206]),
 	record_pattern_component: new Set([67, 322]),
 	guard: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 318, 327, 330, 331, 334, 335, 373
+		292, 293, 294, 295, 318, 327, 330, 331, 334, 335
 	]),
 	expression_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 318, 327, 330, 331, 334, 335, 373
+		292, 293, 294, 295, 318, 327, 330, 331, 334, 335
 	]),
 	assert_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 318, 323, 327, 330, 331, 334, 335, 373
+		292, 293, 294, 295, 318, 323, 327, 330, 331, 334, 335
 	]),
 	break_statement: new Set([1]),
 	continue_statement: new Set([1]),
 	return_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 318, 327, 330, 331, 334, 335, 373
+		292, 293, 294, 295, 318, 327, 330, 331, 334, 335
 	]),
 	yield_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 318, 327, 330, 331, 334, 335, 373
+		292, 293, 294, 295, 318, 327, 330, 331, 334, 335
 	]),
 	throw_statement: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 291,
-		292, 293, 294, 295, 318, 327, 330, 331, 334, 335, 373
+		292, 293, 294, 295, 318, 327, 330, 331, 334, 335
 	]),
 	finally_clause: new Set([211]),
 	resource_specification: new Set([1, 189, 229, 311, 324]),
@@ -449,11 +441,11 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	element_value_array_initializer: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 235,
-		236, 240, 273, 291, 292, 293, 294, 295, 312, 318, 327, 330, 331, 334, 335, 373
+		236, 240, 273, 291, 292, 293, 294, 295, 312, 318, 327, 330, 331, 334, 335
 	]),
 	uses_module_directive: new Set([1, 273]),
 	asterisk: new Set([1, 273]),
-	superclass: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 290, 291, 292, 293, 294, 295, 373]),
+	superclass: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 290, 291, 292, 293, 294, 295]),
 	super_interfaces: new Set([265]),
 	permits: new Set([265]),
 	static_initializer: new Set([211]),
@@ -461,25 +453,24 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	array_initializer: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 287,
-		291, 292, 293, 294, 295, 316, 318, 327, 330, 331, 334, 335, 373
+		291, 292, 293, 294, 295, 316, 318, 327, 330, 331, 334, 335
 	]),
 	resources: new Set([1, 189, 229, 324]),
 	element_values: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 235,
-		236, 240, 273, 291, 292, 293, 294, 295, 312, 318, 327, 330, 331, 334, 335, 373
+		236, 240, 273, 291, 292, 293, 294, 295, 312, 318, 327, 330, 331, 334, 335
 	]),
 	enum_constants: new Set([1, 257]),
 	variable_initializers: new Set([
 		1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 120, 121, 122, 123, 124, 125, 126, 127,
 		128, 129, 163, 164, 173, 174, 175, 176, 177, 179, 180, 183, 185, 186, 187, 188, 189, 190, 191, 192, 194, 199, 287,
-		291, 292, 293, 294, 295, 316, 318, 327, 330, 331, 334, 335, 373
+		291, 292, 293, 294, 295, 316, 318, 327, 330, 331, 334, 335
 	]),
-	wildcard_bounds_arm: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 290, 291, 292, 293, 294, 295, 373]),
+	wildcard_bounds_arm: new Set([1, 102, 103, 104, 105, 106, 107, 108, 109, 290, 291, 292, 293, 294, 295]),
 	qualified_super: new Set([1, 273]),
 	qualified_this: new Set([1, 273]),
-	formal_parameters_receiver: new Set([300]),
-	type_identifier: new Set([1])
+	formal_parameters_receiver: new Set([300])
 };
 const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	87: ['requires_modifier'],
@@ -707,8 +698,7 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	qualified_super: TSKindId.QualifiedSuper,
 	qualified_this: TSKindId.QualifiedThis,
 	formal_parameters_receiver: TSKindId.FormalParametersReceiver,
-	string_literal_line: TSKindId.StringLiteralLine,
-	type_identifier: TSKindId.TypeIdentifier
+	string_literal_line: TSKindId.StringLiteralLine
 };
 
 const _wrapElementKinds: { readonly [kind: string]: string } = {
@@ -746,8 +736,7 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	enum_constants: 'enum_constant',
 	wildcard_bounds_arm: '_type',
 	for_statement_arm: 'expression',
-	formal_parameters_receiver: 'receiver_parameter',
-	type_identifier: 'identifier'
+	formal_parameters_receiver: 'receiver_parameter'
 };
 
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
@@ -786,8 +775,7 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'wildcard_bounds_arm',
 	'qualified_super',
 	'qualified_this',
-	'formal_parameters_receiver',
-	'type_identifier'
+	'formal_parameters_receiver'
 ]);
 
 const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
@@ -930,8 +918,6 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return F.buildFormalParametersReceiver(children[0] as Parameters<typeof F.buildFormalParametersReceiver>[0]);
 		case 'string_literal_line':
 			return (coerceToStringLiteralLine as (...args: unknown[]) => unknown)(...children);
-		case 'type_identifier':
-			return F.buildTypeIdentifier(children[0] as Parameters<typeof F.buildTypeIdentifier>[0]);
 		default:
 			return undefined;
 	}
@@ -1131,14 +1117,8 @@ const _K7: readonly string[] = [
 	'escape_sequence_arm4',
 	'escape_sequence_arm5'
 ];
-const _K8: readonly string[] = ['integral_type', 'floating_point_type', 'boolean_type'];
-const _K9: readonly string[] = [
-	'type_identifier',
-	'scoped_type_identifier',
-	'generic_type',
-	'array_type',
-	'annotated_type'
-];
+const _K8: readonly string[] = ['integral_type', 'floating_point_type', 'boolean_type', 'identifier'];
+const _K9: readonly string[] = ['scoped_type_identifier', 'generic_type', 'array_type', 'annotated_type'];
 const _K10: readonly string[] = [
 	'octal_integer_literal',
 	'binary_integer_literal',
@@ -1162,7 +1142,6 @@ const _K10: readonly string[] = [
 const _K11: readonly string[] = ['identifier'];
 const _K12: readonly string[] = ['field_access', 'array_access'];
 const _K13: readonly string[] = [
-	'type_identifier',
 	'scoped_type_identifier',
 	'generic_type',
 	'array_type',
@@ -1201,10 +1180,10 @@ const _K15: readonly string[] = [
 	'switch_expression',
 	'block'
 ];
-const _K16: readonly string[] = ['type_identifier', 'scoped_type_identifier', 'generic_type'];
+const _K16: readonly string[] = ['scoped_type_identifier', 'generic_type'];
 const _K17: readonly string[] = ['array_creation_expression_arm1', 'array_creation_expression_arm2'];
-const _K18: readonly string[] = ['integral_type', 'floating_point_type', 'boolean_type', 'void_type'];
-const _K19: readonly string[] = ['type_identifier', 'scoped_type_identifier', 'generic_type', 'array_type'];
+const _K18: readonly string[] = ['integral_type', 'floating_point_type', 'boolean_type', 'identifier', 'void_type'];
+const _K19: readonly string[] = ['scoped_type_identifier', 'generic_type', 'array_type'];
 const _K20: readonly string[] = ['_unqualified_object_creation_expression', 'object_creation_expression_arm'];
 const _K21: readonly string[] = [
 	'decimal_integer_literal_arm1',
@@ -1261,6 +1240,7 @@ const _K25: readonly string[] = [
 	'integral_type',
 	'floating_point_type',
 	'boolean_type',
+	'identifier',
 	'decimal_integer_literal_arm1',
 	'decimal_integer_literal_arm2',
 	'hex_integer_literal',
@@ -1268,11 +1248,9 @@ const _K25: readonly string[] = [
 	'false',
 	'null_literal',
 	'this',
-	'identifier',
 	'super'
 ];
 const _K26: readonly string[] = [
-	'type_identifier',
 	'scoped_type_identifier',
 	'generic_type',
 	'array_type',
@@ -1296,16 +1274,8 @@ const _K26: readonly string[] = [
 	'template_expression',
 	'qualified_super'
 ];
-const _K27: readonly string[] = [
-	'type_identifier',
-	'scoped_type_identifier',
-	'generic_type',
-	'array_type',
-	'annotated_type',
-	'wildcard'
-];
+const _K27: readonly string[] = ['scoped_type_identifier', 'generic_type', 'array_type', 'annotated_type', 'wildcard'];
 const _K28: readonly string[] = [
-	'type_identifier',
 	'scoped_type_identifier',
 	'generic_type',
 	'array_type',
@@ -1510,7 +1480,7 @@ const _K49: readonly string[] = [
 	'switch_expression',
 	'array_initializer'
 ];
-const _K50: readonly string[] = ['type_identifier', 'scoped_type_identifier'];
+const _K50: readonly string[] = ['scoped_type_identifier'];
 const _K51: readonly string[] = ['dimensions_expr', 'dimensions'];
 const _K52: readonly string[] = ['this', 'super'];
 const _K53: readonly string[] = [
@@ -4627,10 +4597,10 @@ export function resolveTypeParameter_annotations(
 	return _resolveMany<T.MarkerAnnotation | T.Annotation>(value, _K0, _super_annotation);
 }
 
-export function resolveTypeParameter_typeIdentifier(
-	value: T.TypeParameter.LooseConfig['typeIdentifier']
-): Admit<T.TypeParameter['_type_identifier']> {
-	return _resolveOneBranch<T.TypeIdentifier>(value, 'type_identifier');
+export function resolveTypeParameter_identifier(
+	value: T.TypeParameter.LooseConfig['identifier']
+): Admit<T.TypeParameter['_identifier']> {
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function resolveTypeParameter_bounds(
@@ -4653,7 +4623,7 @@ export function coerceToTypeParameter(input: T.TypeParameter.Loose): ReturnType<
 	currentHandle()?.admit?.(TSKindId.TypeParameter, [input]);
 	return F.buildTypeParameter({
 		annotations: resolveTypeParameter_annotations(input.annotations),
-		typeIdentifier: resolveTypeParameter_typeIdentifier(input.typeIdentifier),
+		identifier: resolveTypeParameter_identifier(input.identifier),
 		bounds: resolveTypeParameter_bounds(input.bounds)
 	});
 }
@@ -5523,7 +5493,7 @@ export function coerceToAnnotatedType(input: T.AnnotatedType.Loose): ReturnType<
 export function resolveScopedTypeIdentifier_qualifier(
 	value: T.ScopedTypeIdentifier.LooseConfig['qualifier']
 ): Admit<T.ScopedTypeIdentifier['_qualifier']> {
-	return _resolveOne<T.TypeIdentifier | T.ScopedTypeIdentifier | T.GenericType>(value, _K0, _K16);
+	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(value, _K11, _K16);
 }
 
 export function resolveScopedTypeIdentifier_annotations(
@@ -5535,7 +5505,7 @@ export function resolveScopedTypeIdentifier_annotations(
 export function resolveScopedTypeIdentifier_name(
 	value: T.ScopedTypeIdentifier.LooseConfig['name']
 ): Admit<T.ScopedTypeIdentifier['_name']> {
-	return _resolveOneBranch<T.TypeIdentifier>(value, 'type_identifier');
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
 export function coerceToScopedTypeIdentifier<const I extends T.ScopedTypeIdentifier.Loose>(
@@ -5557,7 +5527,7 @@ export function coerceToScopedTypeIdentifier(
 export function resolveGenericType_content(
 	value: T.GenericType.LooseConfig['content']
 ): Admit<T.GenericType['_content']> {
-	return _resolveOne<T.TypeIdentifier | T.ScopedTypeIdentifier>(value, _K0, _K50);
+	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier>(value, _K11, _K50);
 }
 
 export function resolveGenericType_typeArguments(
@@ -7425,27 +7395,6 @@ export function coerceToDedent(_input?: T.Dedent.Loose): typeof F.buildDedent {
 	return F.buildDedent;
 }
 
-export function resolveTypeIdentifier_content(
-	value: T.TypeIdentifier.LooseConfig['content']
-): Admit<T.TypeIdentifier['_content']> {
-	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
-}
-
-export function coerceToTypeIdentifier<const I extends T.TypeIdentifier.Loose>(
-	input: RefusingInput<I, T.TypeIdentifier.Loose>
-): ReturnType<typeof F.buildTypeIdentifier>;
-export function coerceToTypeIdentifier(input: T.TypeIdentifier.Loose): ReturnType<typeof F.buildTypeIdentifier> {
-	if (isNodeOfKind(input, TSKindId.TypeIdentifier)) return input as unknown as ReturnType<typeof F.buildTypeIdentifier>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.TypeIdentifier))
-		currentHandle()?.admit?.(TSKindId.TypeIdentifier, [input], undefined, true);
-	return F.buildTypeIdentifier(
-		_resolveOneLeaf<T.Identifier>(
-			configFieldOr(input, 'content', () => input, TSKindId.TypeIdentifier),
-			'identifier'
-		)
-	);
-}
-
 export interface _FromMap {
 	readonly program: typeof coerceToProgram;
 	readonly hex_integer_literal: typeof coerceToHexIntegerLiteral;
@@ -7634,7 +7583,6 @@ export interface _FromMap {
 	readonly _double_blankline: typeof coerceToDoubleBlankline;
 	readonly _indent: typeof coerceToIndent;
 	readonly _dedent: typeof coerceToDedent;
-	readonly type_identifier: typeof coerceToTypeIdentifier;
 }
 export const _fromMap: _FromMap = {
 	program: coerceToProgram,
@@ -7823,8 +7771,7 @@ export const _fromMap: _FromMap = {
 	_blankline: coerceToBlankline,
 	_double_blankline: coerceToDoubleBlankline,
 	_indent: coerceToIndent,
-	_dedent: coerceToDedent,
-	type_identifier: coerceToTypeIdentifier
+	_dedent: coerceToDedent
 };
 
 const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {};
@@ -7921,7 +7868,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		class_declaration: ['modifiers', 'name', 'typeParameters', 'extends', 'implements', 'permits', 'body'],
 		modifiers: ['elements'],
 		type_parameters: ['typeParameters'],
-		type_parameter: ['annotations', 'typeIdentifier', 'bounds'],
+		type_parameter: ['annotations', 'identifier', 'bounds'],
 		type_bound: ['types'],
 		superclass: ['type'],
 		super_interfaces: ['typeList'],
@@ -8010,7 +7957,6 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		try_statement_catches: ['body', 'catchClauses'],
 		try_statement_finally: ['body', 'catchClauses', 'finallyClause'],
 		update_expression_postfix: ['expression', 'operator'],
-		update_expression_prefix: ['operator', 'expression'],
-		type_identifier: ['content']
+		update_expression_prefix: ['operator', 'expression']
 	}
 );

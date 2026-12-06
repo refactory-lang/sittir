@@ -4,7 +4,7 @@ import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL 
 import { describe, it, expect } from 'vitest';
 import type { Rule } from '../../../types/rule.ts';
 import { EmitHaltedError } from '../../../types/diagnostics.ts';
-import { AssembledSupertype } from '../node-map.ts';
+import { AssembledSupertype, storageNodeOf } from '../node-map.ts';
 import {
 	armConfigKeys,
 	elementsSeatOf,
@@ -264,7 +264,7 @@ describe('sub-factories — subFactoriesOf', () => {
 			identifier: { type: PATTERN, value: '[a-z]+' },
 			number: { type: PATTERN, value: '[0-9]+' }
 		});
-		const supertype = nodeMap.nodes.get('_name');
+		const supertype = storageNodeOf(nodeMap.nodes.get('_name'));
 		if (!(supertype instanceof AssembledSupertype)) throw new Error('_name is a supertype');
 		expect(supertype.variantSubtypes?.map((ref) => ref.variant)).toEqual(['identifier', 'number', 'default']);
 		const held = subFactoriesOf(nodeMap.nodes.get('holder')!, nodeMap);

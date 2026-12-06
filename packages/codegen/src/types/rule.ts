@@ -316,6 +316,8 @@ export type SymbolRule<T extends PhaseName = 'normalize'> = RuleBase<T> & {
 	readonly kindId?: number;
 	readonly aliasedToId?: number;
 	readonly copyOf?: string;
+	readonly relaxedKeywords?: readonly string[];
+	readonly reservedWordsets?: readonly string[];
 };
 
 export function aliasTargetOf(ref: SymbolRule<PhaseName>): string | undefined {

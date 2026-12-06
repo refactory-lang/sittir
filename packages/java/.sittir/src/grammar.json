@@ -5476,13 +5476,15 @@
           }
         },
         {
-          "type": "ALIAS",
+          "type": "FIELD",
+          "name": "identifier",
           "content": {
             "type": "SYMBOL",
             "name": "identifier"
           },
-          "named": true,
-          "value": "type_identifier"
+          "metadata": {
+            "fieldSource": "enriched"
+          }
         },
         {
           "type": "CHOICE",
@@ -6796,17 +6798,12 @@
           }
         },
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "identifier",
-            "annotations": {
-              "variant": "identifier",
-              "variantOf": "_simple_type"
-            }
-          },
-          "named": true,
-          "value": "type_identifier"
+          "type": "SYMBOL",
+          "name": "identifier",
+          "annotations": {
+            "variant": "identifier",
+            "variantOf": "_simple_type"
+          }
         },
         {
           "type": "SYMBOL",
@@ -6866,13 +6863,8 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "identifier"
-                },
-                "named": true,
-                "value": "type_identifier"
+                "type": "SYMBOL",
+                "name": "identifier"
               },
               {
                 "type": "SYMBOL",
@@ -6910,13 +6902,8 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "identifier"
-            },
-            "named": true,
-            "value": "type_identifier"
+            "type": "SYMBOL",
+            "name": "identifier"
           },
           "metadata": {
             "fieldSource": "override"
@@ -6934,17 +6921,12 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "identifier",
-                  "annotations": {
-                    "variant": "type_identifier",
-                    "variantOf": "generic_type"
-                  }
-                },
-                "named": true,
-                "value": "type_identifier"
+                "type": "SYMBOL",
+                "name": "identifier",
+                "annotations": {
+                  "variant": "identifier",
+                  "variantOf": "generic_type"
+                }
               },
               {
                 "type": "SYMBOL",

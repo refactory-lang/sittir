@@ -2,7 +2,7 @@ import type { PortableCondition, QueryPlan, QuerySubject, SlotFlagRefusal, SlotF
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD } from '../../../bindings/facts.ts';
 import { capturedKinds, type SlotRoute, type SlotStep } from '../../../bindings/routes.ts';
-import type { AssembledNode, AssembledNonterminal } from '../../../compiler/model/node-map.ts';
+import { storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../../compiler/model/node-map.ts';
 import { keywordTestOf, loweredPlan, type PresenceKeywordOf, type SlotSubjectOf } from './read-tests.ts';
 
 export interface ClaimFlag {
@@ -120,9 +120,10 @@ export interface SlotFlagsRow {
 export function slotFlagsOf({ nodes, kindsOf, plans, typeOf, typesOf }: SlotFlagsInput): Map<number, SlotFlagsRow> {
 	const rows = new Map<number, SlotFlagsRow>();
 	for (const node of nodes) {
-		if (node.kindId === undefined || node.slots.length === 0) continue;
+		const storage = storageNodeOf(node);
+		if (node.kindId === undefined || storage.slots.length === 0) continue;
 		const slots = new Map<string, Map<string, SlotFlag>>();
-		for (const slot of node.slots) {
+		for (const slot of storage.slots) {
 			const flags = new Map<string, SlotFlagRefusal | { readonly types: Set<number>; readonly kinds: Set<number> }>();
 			for (const kind of kindsOf(slot)) {
 				for (const [flag, plan] of plans.get(kind) ?? []) {

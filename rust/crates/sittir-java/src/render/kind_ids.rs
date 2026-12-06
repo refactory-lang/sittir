@@ -380,15 +380,14 @@ pub const _EXPORTS_MODULE_DIRECTIVE_OPTIONAL1_REPEAT1: KindId = KindId(369);
 pub const ENUM_CONSTANTS_REPEAT1: KindId = KindId(370);
 pub const VARIABLE_INITIALIZERS_REPEAT1: KindId = KindId(371);
 pub const _FORMAL_PARAMETERS_OPTIONAL2_REPEAT1: KindId = KindId(372);
-pub const _TYPE_IDENTIFIER: KindId = KindId(373);
 pub const ERROR: KindId = KindId(65535);
-pub const UNQUALIFIED_OBJECT_CREATION_EXPRESSION: KindId = KindId(374);
+pub const UNQUALIFIED_OBJECT_CREATION_EXPRESSION: KindId = KindId(373);
 
 /// The bits a packed kind field takes: the least that holds every kind id below all-ones, which is `ERROR`.
 pub const KIND_BITS: u32 = 9;
 const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 
-/// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds whose template renders an inner side, and whether the grammar has trivia that isn't whitespace.
+/// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.
 pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {
     lists: &[KindId(311), KindId(312), KindId(313), KindId(316)],
     wrappers: &[],
@@ -403,16 +402,13 @@ pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_co
 /// The grammar's root kinds: a render whose root is one of them is a document.
 pub const ROOT_KINDS: &[KindId] = &[KindId(159)];
 
-/// The keyword tokens the grammar aliases to its word rule: a node of one of them, displayed as the word rule, reads as the word rule.
-pub const RELAXED_KEYWORDS: &[KindId] = &[KindId(113), KindId(85), KindId(99), KindId(93), KindId(114), KindId(76)];
-
-/// The display ids that stand for the word rule (an alias of it) and the keyword tokens aliased to each.
-pub const RELAXED_DISPLAYS: &[(KindId, &[KindId])] = &[];
-
-/// Whether a node with this grammar id and display id is a relaxed keyword (`ReadCtx::relaxes`).
+/// The kind a node with this grammar id and display id stamps: the display id where the grammar claims the node by it, or where the node is a token the display id folds (a keyword relaxed into its word rule among them), the grammar id everywhere else (`ReadCtx::decided_kind`).
 #[must_use]
-pub fn relaxes(grammar: KindId, display: KindId) -> bool {
-    display == KindId(1) && RELAXED_KEYWORDS.contains(&grammar)
+pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
+    match (grammar.0, display.0) {
+        (76 | 85 | 93 | 99 | 113 | 114, 1) => display,
+        _ => grammar,
+    }
 }
 
 /// Map a `KindId` back to its grammar kind string for diagnostics.
@@ -608,7 +604,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         186 => "class_literal", // "class_literal"
         187 => "object_creation_expression", // "object_creation_expression"
         188 => "_unqualified_object_creation_expression", // "_unqualified_object_creation_expression"
-        374 => "unqualified_object_creation_expression", // "_unqualified_object_creation_expression"
+        373 => "unqualified_object_creation_expression", // "_unqualified_object_creation_expression"
         189 => "field_access", // "field_access"
         190 => "template_expression", // "template_expression"
         191 => "array_access", // "array_access"
@@ -793,7 +789,6 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         370 => "enum_constants_repeat1", // "enum_constants_repeat1"
         371 => "variable_initializers_repeat1", // "variable_initializers_repeat1"
         372 => "_formal_parameters_optional2_repeat1", // "_formal_parameters_optional2_repeat1"
-        373 => "type_identifier", // "_type_identifier"
         65535 => "ERROR", // "ERROR"
         _ => "<unknown>",
     }

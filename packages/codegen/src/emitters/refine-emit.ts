@@ -1,5 +1,5 @@
 import type { NodeMap, LinkedRefineForm, NarrowedField } from '../compiler/types.ts';
-import { AbstractAssembledCompound, type AssembledNode } from '../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, storageNodeOf, type AssembledNode } from '../compiler/model/node-map.ts';
 import { pascalCase } from '../compiler/model/casing.ts';
 import { fixedTextOfKind } from '../compiler/model/node-map.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
@@ -75,19 +75,21 @@ export function refineDefaultOf(nodeMap: NodeMap, kind: string): RefineDefault |
 	const defaultName = nodeMap.refineDefaults?.get(kind);
 	if (defaultName === undefined) return undefined;
 	const form = nodeMap.refineForms?.get(kind)?.find((candidate) => candidate.name === defaultName);
-	const node = nodeMap.nodes.get(kind);
-	if (form === undefined || !(node instanceof AbstractAssembledCompound)) return undefined;
+	const found = nodeMap.nodes.get(kind);
+	const nodeStorage = found === undefined ? undefined : storageNodeOf(found);
+	if (form === undefined || !(nodeStorage instanceof AbstractAssembledCompound)) return undefined;
 	const pinned = narrowedLiteralsOf({ name: form.name, form, narrowedFields: form.narrowedFields }, nodeMap, kind);
 	if (pinned.size === 0) throw emitShapeFailure({ code: 'refine-config-invalid', ownerKind: kind, slotName: defaultName, message: `refine(${kind}): default '${defaultName}' pins no field` });
-	return { form, pinned, pinnedProperties: node.slots.filter((slot) => pinned.has(slot.name)).map((slot) => slot.propertyName) };
+	return { form, pinned, pinnedProperties: nodeStorage.slots.filter((slot) => pinned.has(slot.name)).map((slot) => slot.propertyName) };
 }
 
 export function formDefinedProperties(nodeMap: NodeMap, kind: string): ReadonlySet<string> {
 	const forms = nodeMap.refineForms?.get(kind);
-	const node = nodeMap.nodes.get(kind);
-	if (forms === undefined || !(node instanceof AbstractAssembledCompound)) return new Set();
+	const found = nodeMap.nodes.get(kind);
+	const nodeStorage = found === undefined ? undefined : storageNodeOf(found);
+	if (forms === undefined || !(nodeStorage instanceof AbstractAssembledCompound)) return new Set();
 	const pinned = new Set(forms.flatMap((form) => [...narrowedLiteralsOf({ name: form.name, form, narrowedFields: form.narrowedFields }, nodeMap, kind).keys()]));
-	return new Set(node.slots.filter((slot) => pinned.has(slot.name)).map((slot) => slot.propertyName));
+	return new Set(nodeStorage.slots.filter((slot) => pinned.has(slot.name)).map((slot) => slot.propertyName));
 }
 
 export function omittableWithDefault(fullConfig: string, pinnedProperties: readonly string[]): string {

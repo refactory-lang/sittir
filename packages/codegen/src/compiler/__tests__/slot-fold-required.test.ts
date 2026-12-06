@@ -3,7 +3,7 @@ import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { assemblePredicted, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { compileGrammar } from '../compile.ts';
-import { isMultiple, isNonEmpty, isRequired } from '../model/node-map.ts';
+import { isMultiple, isNonEmpty, isRequired, storageNodeOf } from '../model/node-map.ts';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name });
 const str = (value: string) => ({ type: 'STRING', value });
@@ -19,7 +19,7 @@ const cardinalityOf = (rule: unknown, slot = 'parts') => {
 	const { nodeMap } = assemblePredicted(
 		predictedRawGrammarOf({ root: seq(str('start'), sym('holder')), holder: seq(str('('), rule, str(')')), first: pattern('[a-z]+'), second: pattern('[0-9]+'), third: pattern('[A-Z]+') })
 	);
-	const found = nodeMap.nodes.get('holder')!.slots.find((candidate) => candidate.name === slot)!;
+	const found = storageNodeOf(nodeMap.nodes.get('holder')!).slots.find((candidate) => candidate.name === slot)!;
 	return { required: isRequired(found), multiple: isMultiple(found), nonEmpty: isNonEmpty(found) };
 };
 
@@ -52,7 +52,7 @@ describe('a slot folded from positions of one name', () => {
 describe('the grammars', () => {
 	const slotOf = async (grammar: string, kind: string, name: string) => {
 		const { nodeMap } = await compileGrammar({ package: grammarPackage(grammar) });
-		const found = nodeMap.nodes.get(kind)!.slots.find((slot) => slot.name === name)!;
+		const found = storageNodeOf(nodeMap.nodes.get(kind)!).slots.find((slot) => slot.name === name)!;
 		return { required: isRequired(found), nonEmpty: isNonEmpty(found) };
 	};
 	let java: Awaited<ReturnType<typeof slotOf>>;

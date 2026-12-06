@@ -153,6 +153,17 @@ pub fn read_fixtures(name: &str) -> Vec<String> {
 /// Lists whose separators differ from one another.
 pub const MIXED_LISTS: [&str; 3] = ["type T = { a: string, b: number; c: boolean; d: string }\n", "type T = { a: string; b: number, c: boolean }\n", "type T = {\n  a: string // c\n  b: number\n}\n"];
 
+/// For `name`, sources that put a qualified type at the edge of each holder
+/// whose boundary arm names a union member by its own kind.
+#[must_use]
+pub fn member_edge_sources(name: &str) -> &'static [&'static str] {
+    match name {
+        "rust" => &["fn f<T: std::fmt::Debug>() {}\n", "fn f(x: (a::B, c::D)) {}\n"],
+        "typescript" => &["class C implements a.B {}\n", "class C implements a.B, c.D {}\n", "type T = [a.B, c.D];\n"],
+        _ => &[],
+    }
+}
+
 /// The sources an edge chain of `name` is compared over: its read fixtures
 /// and, for typescript, the lists above.
 ///
@@ -162,6 +173,7 @@ pub const MIXED_LISTS: [&str; 3] = ["type T = { a: string, b: number; c: boolean
 #[must_use]
 pub fn edge_sources(name: &str) -> Vec<String> {
     let mut sources = read_fixtures(name);
+    sources.extend(member_edge_sources(name).iter().map(|source| (*source).to_owned()));
     if name == "typescript" {
         sources.extend(MIXED_LISTS.iter().map(|source| (*source).to_owned()));
     }
@@ -266,18 +278,20 @@ pub fn read_kids<G: sittir_core::engine::EngineGrammar, B: sittir_core::engine::
 
 /// Each node with a place in the source that `records` lists, beside the same
 /// node of `tree`, the root by being the root, at the span a record's root
-/// holds: its whole source.
+/// holds: its whole source. A record holds the kind its node stamps, so a
+/// tree node is matched by its stamped display.
 ///
 /// # Panics
 ///
 /// When the tree holds no such node.
 #[must_use]
 pub fn same_nodes<G: sittir_core::engine::EngineGrammar, B: sittir_core::engine::Backing<G>>(tree: &sittir_core::engine::ParsedTree<G>, records: &B) -> Vec<(sittir_core::nodes::Kid, sittir_core::nodes::Kid)> {
+    let ctx = tree.read_ctx();
     let mut of_tree = read_kids::<G, _>(tree).into_iter();
     read_kids::<G, _>(records)
         .into_iter()
         .map(|kid| {
-            let same = if kid.index == sittir_core::types::NodeIndex::ROOT { of_tree.next().map(|root| sittir_core::nodes::Kid { start: kid.start, end: kid.end, ..root }) } else { of_tree.by_ref().find(|other| (other.grammar, other.display, other.start, other.end) == (kid.grammar, kid.display, kid.start, kid.end)) };
+            let same = if kid.index == sittir_core::types::NodeIndex::ROOT { of_tree.next().map(|root| sittir_core::nodes::Kid { start: kid.start, end: kid.end, ..root }) } else { of_tree.by_ref().find(|other| (other.grammar, ctx.stamped_kind(other.grammar, other.display), other.start, other.end) == (kid.grammar, kid.display, kid.start, kid.end)) };
             (same.unwrap_or_else(|| panic!("the tree holds no node for {kid:?}")), kid)
         })
         .collect()
@@ -340,7 +354,7 @@ fn placed(options: &sittir_core::options::ResolvedOptions, table: &sittir_core::
     }
     for pair in pairs {
         let Some(arms) = [pair[0].stamp, pair[0].grammar].into_iter().find_map(|kind| options.boundary_arms(kind, side)) else { continue };
-        out.extend(ResolvedOptions::boundary_marks(arms, pair[1].display, pair[1].field).iter().filter(|mark| match **mark {
+        out.extend(ResolvedOptions::boundary_marks(arms, pair[1].stamp, pair[1].field).iter().filter(|mark| match **mark {
             BoundaryMark::Site(site) | BoundaryMark::Flank(site) => ![table.indent, table.dedent].contains(&options.site_arm(site).arm),
             BoundaryMark::Seam(_) => true,
         }).map(|mark| Placed::Mark(*mark)));
@@ -356,20 +370,11 @@ fn placed(options: &sittir_core::options::ResolvedOptions, table: &sittir_core::
 
 /// The levels at the `side` edge of `kid` found by position alone.
 #[cfg(feature = "arena")]
-fn levels_by_position<G: sittir_core::engine::EngineGrammar, B: sittir_core::engine::Backing<G>>(tree: &B, kid: &sittir_core::nodes::Kid, side: sittir_core::options::Side) -> Vec<sittir_core::render::EdgeLevel> {
-    use sittir_core::nodes::Nodes as _;
-    use sittir_core::options::Side;
+fn levels_by_position<G: sittir_core::engine::EngineGrammar + Copy, B: sittir_core::engine::Backing<G>>(grammar: G, tree: &B, kid: &sittir_core::nodes::Kid, side: sittir_core::options::Side) -> Vec<sittir_core::render::EdgeLevel> {
     let ctx = tree.read_ctx();
-    let level = |at: &sittir_core::nodes::Kid, field| sittir_core::render::EdgeLevel { stamp: ctx.stamped_kind(at.grammar, at.display), grammar: at.grammar, display: at.display, field };
     let mut nodes = tree.nodes();
-    let (mut levels, mut holder) = (vec![level(kid, None)], *kid);
-    while let Some(child) = nodes.edge(holder.index, side).filter(|child| match side {
-        Side::Before => child.start == holder.start,
-        Side::After => child.end == holder.end,
-    }) {
-        levels.push(level(&child, child.field));
-        holder = child;
-    }
+    let mut levels = vec![sittir_core::render::EdgeLevel { stamp: ctx.stamped_kind(kid.grammar, kid.display), grammar: kid.grammar, display: kid.display, field: None }];
+    sittir_core::nodes::for_each_edge_part(&mut nodes, kid, side, &|grammar, display| ctx.stamped_kind(grammar, display), &|nodes, holder, child| sittir_core::engine::unit_under(grammar, nodes, holder, child).0, &|_| None, &mut |level| levels.push(level));
     levels
 }
 
@@ -398,7 +403,7 @@ pub fn edge_chains<G: sittir_core::arena::RecordGrammar + Copy, N: sittir_core::
         for (same, kid) in same_nodes::<G, _>(&tree, &records) {
             let Some(id) = records.node_names().and_then(|names| names.name(kid.index)) else { continue };
             for side in [Side::Before, Side::After] {
-                let in_source = levels_by_position::<G, _>(&tree, &same, side);
+                let in_source = levels_by_position(grammar, &tree, &same, side);
                 let mut from_body = Vec::new();
                 seating.for_each_edge_level(sittir_core::slot::NodeIdOrCoordinate::of(id), side, &mut |level| from_body.push(level));
                 if from_body == in_source {

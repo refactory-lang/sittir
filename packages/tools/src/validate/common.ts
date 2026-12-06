@@ -70,6 +70,7 @@ import {
 	type FactoryEntry,
 	type Hydrate
 } from '../grammar-internals.ts';
+import { resolvedModelNodes, type NodeModelEntry } from '@sittir/codegen/bindings';
 import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE, REPO_ROOT, UPSTREAM_WASM, grammarPackageDir, grammarRequire, isGrammar, nodeModelPath, sittirDirOf, upstreamPackage } from '@sittir/codegen/grammars';
 import type {
 	CodegenSurface,
@@ -493,8 +494,8 @@ export interface LoadedNodeModel {
 	readonly delimiterFacets: Record<string, Readonly<Record<string, DelimiterFacet>>>;
 	readonly flagTokens: Record<string, FlagTokens>;
 	readonly admitsOnlyWhitespace: ReadonlySet<string>;
-	/** Whether a node with these grammar and display ids is a relaxed keyword: the model's table read as the generated reader reads it. */
-	readonly relaxes: (grammar: number, display: number) => boolean;
+	/** Whether a node is a relaxed keyword or a fixed name of the word, which reads as its display kind. */
+	readonly relaxes: (node: { readonly type: string; readonly text: string }) => boolean;
 }
 
 export interface FlagTokens {
@@ -508,69 +509,83 @@ export interface ModelFullForm {
 }
 
 interface RelaxationFacts {
-	readonly word?: { readonly display: number; readonly tokens: readonly number[] };
-	readonly displays: readonly { readonly display: number; readonly tokens: readonly number[] }[];
+	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
+	readonly nodes: readonly {
+		readonly slots?: readonly { readonly values?: readonly { readonly name?: string; readonly parseKind?: string; readonly relaxedKeywords?: readonly string[] }[] }[];
+	}[];
 }
 
 /**
- * Whether a node with these grammar and display ids reads as its display id:
- * a relaxed keyword of the word rule (`relaxes` in kind_ids.rs), or any node
- * shown as an alias of the word rule, whose display the reader stamps.
+ * Whether a node reads as its display kind because it is a relaxed keyword or
+ * a fixed name of the word: the union `decided_kind` in kind_ids.rs takes,
+ * read from the node model's word values and its fixed names.
  */
-export function relaxesOf(table: RelaxationFacts | null | undefined): (grammar: number, display: number) => boolean {
-	return (grammar, display) =>
-		table !== undefined &&
-		table !== null &&
-		((table.word?.display === display && table.word.tokens.includes(grammar)) || table.displays.some((site) => site.display === display));
+export function relaxesOf(model: RelaxationFacts): (node: { readonly type: string; readonly text: string }) => boolean {
+	const byWord = new Map<string, Set<string>>();
+	const add = (word: string, texts: readonly string[]): void => {
+		const held = byWord.get(word) ?? new Set<string>();
+		for (const text of texts) held.add(text);
+		byWord.set(word, held);
+	};
+	for (const [word, texts] of Object.entries(model.fixedNameLiterals ?? {})) add(word, texts);
+	for (const node of model.nodes) {
+		for (const value of (node.slots ?? []).flatMap((slot) => slot.values ?? [])) {
+			const word = value.parseKind ?? value.name;
+			if (word !== undefined && value.relaxedKeywords !== undefined) add(word, value.relaxedKeywords);
+		}
+	}
+	return (node) => byWord.get(node.type)?.has(node.text) ?? false;
 }
 
 interface ParsedNodeModel {
 	displayUnions?: DisplayFamilies;
 	root?: string | null;
-	relaxes?: RelaxationFacts | null;
-	nodes?: ReadonlyArray<{
-		kind: string;
-		irKey?: string;
-		builderPath?: readonly string[];
-		builderPathAlternates?: readonly (readonly string[])[];
-		modelType?: string;
-		typeName?: string;
-		seated?: true;
-		unit?: true;
-		renamedFrom?: string;
-		splitFrom?: string;
-		slots?: ReadonlyArray<{
-			name: string;
-			accessor: string;
-			required?: boolean;
-			multiple?: boolean;
-			nonEmpty?: boolean;
-			storage?: string;
-			registered?: boolean;
-			optionDefault?: number | string;
-			separator?: { readonly default?: number };
-			delimiterRole?: DelimiterFacetRole;
-			values?: ReadonlyArray<ParsedSlotValue>;
-		}>;
-		elementSeats?: readonly Seat[];
-		elementKinds?: readonly string[];
-		factoryShape?: FactoryShape;
-		factoryFields?: readonly string[];
-		subtypes?: readonly string[];
-		bareAccepts?: readonly string[];
-		textLeavesThrough?: readonly string[];
-		forwardsTo?: string;
-	forwardsArguments?: true;
-		defaultDelimiter?: string;
-		separatorCandidates?: readonly string[];
-		leafPattern?: string;
-		admitsOnlyWhitespace?: true;
-		fullForm?: ModelFullForm;
-		delimiterOf?: string;
-		preference?: { readonly name: string; readonly slot: string; readonly open: string; readonly default: string };
-	}>;
+	fixedNameLiterals?: Record<string, readonly string[]>;
+	nodes?: ReadonlyArray<NodeModelEntry<ParsedModelNode>>;
 	fieldAliasMap?: Record<string, Record<string, string>>;
 	polymorphVariants?: PolymorphVariantMap;
+}
+
+interface ParsedModelNode {
+	kind: string;
+	irKey?: string;
+	builderPath?: readonly string[];
+	builderPathAlternates?: readonly (readonly string[])[];
+	modelType?: string;
+	typeName?: string;
+	seated?: true;
+	unit?: true;
+	renamedFrom?: string;
+	splitFrom?: string;
+	slots?: ReadonlyArray<{
+		name: string;
+		accessor: string;
+		required?: boolean;
+		multiple?: boolean;
+		nonEmpty?: boolean;
+		storage?: string;
+		registered?: boolean;
+		optionDefault?: number | string;
+		separator?: { readonly default?: number };
+		delimiterRole?: DelimiterFacetRole;
+		values?: ReadonlyArray<ParsedSlotValue>;
+	}>;
+	elementSeats?: readonly Seat[];
+	elementKinds?: readonly string[];
+	factoryShape?: FactoryShape;
+	factoryFields?: readonly string[];
+	subtypes?: readonly string[];
+	bareAccepts?: readonly string[];
+	textLeavesThrough?: readonly string[];
+	forwardsTo?: string;
+	forwardsArguments?: true;
+	defaultDelimiter?: string;
+	separatorCandidates?: readonly string[];
+	leafPattern?: string;
+	admitsOnlyWhitespace?: true;
+	fullForm?: ModelFullForm;
+	delimiterOf?: string;
+	preference?: { readonly name: string; readonly slot: string; readonly open: string; readonly default: string };
 }
 
 interface ParsedSlotValue {
@@ -695,6 +710,7 @@ export async function loadBoundNameOf(grammar: string): Promise<(name: string) =
 
 export function parseNodeModel(text: string): LoadedNodeModel {
 	const model = JSON.parse(text) as ParsedNodeModel;
+	const nodes = resolvedModelNodes(model.nodes ?? []);
 	const renamedFrom: Record<string, string> = {};
 	const splitFrom: Record<string, string> = {};
 	const irKeys: Record<string, string> = {};
@@ -733,7 +749,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const flagTokens: Record<string, FlagTokens> = {};
 	const admitsOnlyWhitespace = new Set<string>();
 	const factorySlots: Record<string, Record<string, FactorySlotMeta>> = {};
-	for (const node of model.nodes ?? []) {
+	for (const node of nodes) {
 		if (node.irKey !== undefined) irKeys[node.kind] = node.irKey;
 		if (node.builderPath !== undefined) builderPaths[node.kind] = node.builderPath;
 		if (node.builderPathAlternates !== undefined) builderPathAlternates[node.kind] = node.builderPathAlternates;
@@ -845,7 +861,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		delimiterFacets,
 		flagTokens,
 		admitsOnlyWhitespace,
-		relaxes: relaxesOf(model.relaxes)
+		relaxes: relaxesOf({ fixedNameLiterals: model.fixedNameLiterals, nodes })
 	};
 }
 
@@ -1155,7 +1171,6 @@ export type { FactoryEntry, Hydrate } from '../grammar-internals.ts';
 
 export interface NodeToConfigOpts {
 	readonly accessorOf: SlotAccessorOf;
-	readonly placeText?: boolean;
 	readonly shownKind?: string;
 	readonly interiorOf?: (kind: string) => TokenInterior | undefined;
 	readonly tree?: TreeHandle;
@@ -1210,10 +1225,6 @@ function resolveChild(child: unknown, opts: NodeToConfigOpts): unknown {
 	const { tree, factoryMap, fieldAliasMap, _depth = 0, _parentKind, _fieldName } = opts;
 	if (!tree || !factoryMap) return child;
 	const hydrated = hydrateForConfig(c, opts);
-	if (opts.placeText === true && _parentKind !== undefined && opts.factoryShapes?.[_parentKind] === 'placed') {
-		const text = readNodeText(hydrated, opts);
-		if (text !== '') return text;
-	}
 	if (isFactoryNode(hydrated)) return hydrated;
 	const rawTypeId = hydrated.$type ?? c.$type;
 	const rawKind = rawTypeId !== undefined ? (opts.kindNameFromId?.(rawTypeId) ?? String(rawTypeId)) : undefined;
@@ -1908,7 +1919,6 @@ export interface FactoryDispatchOpts {
 	readonly accessorOf: SlotAccessorOf;
 	readonly tree?: TreeHandle;
 	readonly hydrate?: Hydrate;
-	readonly placeText?: boolean;
 }
 
 export function buildFactoryNodeFromReference(
@@ -1935,8 +1945,7 @@ export function buildFactoryNodeFromReference(
 		kindNameFromId: opts.kindNameFromId,
 		accessorOf: opts.accessorOf,
 		tree: opts.tree,
-		hydrate: opts.hydrate,
-		placeText: opts.placeText
+		hydrate: opts.hydrate
 	} as NodeToConfigOpts;
 	return buildWithFactory(referenceData, kind, factory, configOpts);
 }

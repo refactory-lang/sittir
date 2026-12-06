@@ -192,8 +192,7 @@ export {
 	buildBlankline,
 	buildDoubleBlankline,
 	buildIndent,
-	buildDedent,
-	buildTypeIdentifier
+	buildDedent
 } from './raw.js';
 
 export const castExpression$seated: Seat<

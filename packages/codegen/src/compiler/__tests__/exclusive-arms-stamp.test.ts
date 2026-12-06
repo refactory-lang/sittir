@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { storageNodeOf } from '../model/node-map.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import { emitWrap } from '../../__tests__/helpers/emit-wrap.ts';
@@ -36,9 +37,9 @@ function assembledOf(rules: Record<string, unknown>): ReturnType<typeof assemble
 const synthetic = (rules: Record<string, unknown>): NodeMap => assembledOf(rules).nodeMap;
 
 function held(nodeMap: NodeMap, kind: string): Record<string, readonly { arm: number; required: boolean }[] | undefined> {
-	const node = nodeMap.nodes.get(kind);
+	const node = storageNodeOf(nodeMap.nodes.get(kind));
 	if (!node || !isSlotBearingCompound(node)) throw new Error(`expected '${kind}' to assemble as a compound`);
-	return Object.fromEntries(node.slots.map((slot) => [slot.fieldName ?? '', slot.arms?.held]));
+	return Object.fromEntries(storageNodeOf(node).slots.map((slot) => [slot.fieldName ?? '', slot.arms?.held]));
 }
 
 const field = (name: string, content: unknown) => ({ type: 'FIELD', name, content });
@@ -54,11 +55,11 @@ const alias = (content: unknown, value: string, named: boolean) => ({ type: 'ALI
 function heldByName(nodeMap: NodeMap, kind: string): Record<string, readonly { arm: number; required: boolean }[] | undefined> {
 	const node = nodeMap.nodes.get(kind);
 	if (!node || !isSlotBearingCompound(node)) throw new Error(`expected '${kind}' to assemble as a compound`);
-	return Object.fromEntries(node.slots.map((slot) => [slot.name, slot.arms?.held]));
+	return Object.fromEntries(storageNodeOf(node).slots.map((slot) => [slot.name, slot.arms?.held]));
 }
 
 function slotOf(nodeMap: NodeMap, kind: string, field: string) {
-	const node = nodeMap.nodes.get(kind);
+	const node = storageNodeOf(nodeMap.nodes.get(kind));
 	if (!node || !isSlotBearingCompound(node)) throw new Error(`expected '${kind}' to assemble as a compound`);
 	return { node, slot: node.slots.find((candidate) => candidate.fieldName === field)! };
 }
@@ -224,7 +225,7 @@ describe('arms stamp', () => {
 			middle_token: { type: 'PATTERN', value: '[A-Z]+' },
 			right_token: { type: 'PATTERN', value: '[0-9]+' }
 		});
-		const node = nodeMap.nodes.get('input');
+		const node = storageNodeOf(nodeMap.nodes.get('input'));
 		if (!(node instanceof AssembledBranch)) throw new Error("expected 'input' to assemble as a branch");
 		expect(node.slots.every((slot) => slot.arms?.held.length === 2)).toBe(true);
 		expect(exclusiveArmsOf(node, node.slots)?.arms.map((arm) => arm.needed)).toEqual([
@@ -270,7 +271,7 @@ describe('arms stamp', () => {
 		const nodeMap = synthetic({ input: choice(field('value', sym('digits')), field('arguments', sym('word')), str(';')), ...leaves });
 		const node = nodeMap.nodes.get('input');
 		if (!node || !isSlotBearingCompound(node)) throw new Error("expected 'input' to assemble as a compound");
-		expect(node.slots.map((slot) => slot.arms?.armCount)).toEqual([3, 3]);
+		expect(storageNodeOf(node).slots.map((slot) => slot.arms?.armCount)).toEqual([3, 3]);
 	});
 
 	it('gives an arm that holds no slot a row with no keys, so a config that fills none builds', () => {
@@ -290,7 +291,7 @@ describe('arms stamp', () => {
 		});
 		const node = nodeMap.nodes.get('input');
 		if (!node || !isSlotBearingCompound(node)) throw new Error("expected 'input' to assemble as a compound");
-		expect(exclusiveArmsOf(node as never, node.slots)?.arms).toEqual([
+		expect(exclusiveArmsOf(node as never, storageNodeOf(node).slots)?.arms).toEqual([
 			{ keys: ['items', 'counts'], needed: ['items'] },
 			{ keys: ['items', 'counts'], needed: ['counts'] }
 		]);

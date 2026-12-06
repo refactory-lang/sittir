@@ -9,7 +9,7 @@ import { DiagnosticSink, EmitHaltedError } from '../../types/diagnostics.ts';
 import { emitShapeFailure, type EmitShapeFailure } from './emit-diagnostics.ts';
 import { buildInlinableKinds } from '../inline-sets.ts';
 import type { ParseKindCollisionDiagnostic } from '../../types/parsekind-collisions.ts';
-import { isTerminalNode, optionalFlankSlots, type AssembleWarning, type NamingEvent } from '../model/node-map.ts';
+import { storageNodeOf, isTerminalNode, optionalFlankSlots, type AssembleWarning, type NamingEvent } from '../model/node-map.ts';
 import { undeclaredSeparatorSites, type SitePreferencesConfig } from '../model/site-preferences.ts';
 import { makeSlotGroupingCollector } from '../simplify.ts';
 import { diagnoseRepeatedSeqGrouping, type SlotGroupingDiagnostic } from './slot-grouping.ts';
@@ -321,7 +321,7 @@ export function hiddenTerminalNonliteralSites(grammar: Pick<RawGrammar, 'rules' 
 
 export function unresolvedEnumTextDiagnostics(grammar: string, nodeMap: NodeMap): GrammarDiagnostic[] {
 	return [...nodeMap.nodes].flatMap(([ownerKind, node]) =>
-		node.slots.flatMap((slot): GrammarDiagnostic[] => {
+		storageNodeOf(node).slots.flatMap((slot): GrammarDiagnostic[] => {
 			if (slot.name === undefined || slot.storageInfo?.kind !== 'verbatim') return [];
 			const texts = unresolvedEnumTextsOf(slot, nodeMap, node);
 			if (texts.length === 0) return [];
@@ -522,6 +522,7 @@ const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
 	'conflict-dynamic-precedence-lost',
 	'lead-refused',
 	'literal-split-not-keyword',
+	'placed-claim-on-word',
 	'eof-not-last',
 	'eof-in-token',
 	'empty-choice',
@@ -709,7 +710,7 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 			}).diagnostics,
 			...contentAliasDiagnostics,
 			...diagnoseDistributedAliases({ grammar: rawGrammar.name, symbols }),
-			...diagnoseInlineTokenAliases({ grammar: rawGrammar.name, symbols, word: rawGrammar.word ?? undefined }),
+			...diagnoseInlineTokenAliases({ grammar: rawGrammar.name, symbols }),
 			...diagnoseMixedDisplayUnions({ grammar: rawGrammar.name, displayUnions: linked.displayUnions, symbols }),
 			...reservedMemberDiagnostics(rawGrammar.name, nodeMap.reserved, kindEntries),
 			...triviaLineEndDiagnostics(rawGrammar.name, nodeMap),

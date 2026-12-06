@@ -48,7 +48,7 @@ export const triviaFacts = Object.freeze({
 		[284, ['_elements']],
 		[285, ['_elements']]
 	]),
-	namedUnits: new Set<number>([63, 70, 71, 72, 112, 120, 121, 122, 123, 143, 153, 154, 155, 258, 263, 264, 290]),
+	namedUnits: new Set<number>([63, 68, 69, 70, 112, 120, 121, 122, 123, 143, 153, 154, 155, 258, 263, 264, 290]),
 	whitespace: Object.freeze({
 		run: /^(?:(?:(?:[\x09-\x0D\x20\f\uFEFF\u2060\u200B]|\r?\n))+)$/u,
 		kindIdByText: Object.freeze({ '': 128, ' ': 129, '\t': 130, '\n': 121, '\n\n': 131, '\n\n\n': 132 })
@@ -56,7 +56,7 @@ export const triviaFacts = Object.freeze({
 } satisfies TriviaFacts<TSKindId>);
 
 export const querySlots: QuerySlots = Object.freeze({
-	73: [['content', 0, undefined, '_content']],
+	72: [['content', 0, undefined, '_content']],
 	90: [
 		['radixPrefix', 0, undefined, '_radix_prefix'],
 		['content', 1, undefined, '_content'],
@@ -227,7 +227,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['body', 2, undefined, '_body']
 	],
 	162: [
-		['async', 0, 'async', '_async', 68],
+		['async', 0, 'async', '_async', 73],
 		['target', 1, undefined, '_target'],
 		['iterable', 2, undefined, '_iterable'],
 		['body', 3, undefined, '_body'],
@@ -251,13 +251,13 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	166: [['body', 0, undefined, '_body']],
 	167: [
-		['async', 0, 'async', '_async', 68],
+		['async', 0, 'async', '_async', 73],
 		['resources', 1, undefined, '_resources'],
 		['body', 2, undefined, '_body']
 	],
 	169: [['value', 0, undefined, '_value']],
 	170: [
-		['async', 0, 'async', '_async', 68],
+		['async', 0, 'async', '_async', 73],
 		['name', 1, undefined, '_name'],
 		['typeParameters', 2, undefined, '_type_parameters'],
 		['parameters', 3, undefined, '_parameters'],
@@ -451,7 +451,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	247: [['expression', 0, undefined, '_expression']],
 	248: [['items', 0, undefined, '_item']],
 	249: [
-		['async', 0, 'async', '_async', 68],
+		['async', 0, 'async', '_async', 73],
 		['target', 1, undefined, '_target'],
 		['iterables', 2, undefined, '_iterables'],
 		['trailingComma', 3, undefined, '_trailing_comma', undefined, true]
@@ -543,7 +543,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	315: [['name', 0, undefined, '_name']],
 	316: [['name', 0, undefined, '_name']],
 	317: [
-		['async', 0, 'async', '_async', 68],
+		['async', 0, 'async', '_async', 73],
 		['typeParameters', 1, undefined, '_type_parameters'],
 		['parameters', 2, undefined, '_parameters'],
 		['returnType', 3, undefined, '_return_type'],
@@ -563,7 +563,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['formatSpecifier', 3, undefined, '_format_specifier']
 	],
 	359: [
-		['async', 0, 'async', '_async', 68],
+		['async', 0, 'async', '_async', 73],
 		['name', 1, undefined, '_name'],
 		['typeParameters', 2, undefined, '_type_parameters'],
 		['parameters', 3, undefined, '_parameters'],
@@ -574,7 +574,7 @@ export const querySlots: QuerySlots = Object.freeze({
 });
 
 export const structure: StructureTable = Object.freeze({
-	73: {
+	72: {
 		kind: 'comment',
 		required: [['_content', 'content']],
 		single: [['_content', 'Comment.content']],
@@ -1381,7 +1381,7 @@ export const structure: StructureTable = Object.freeze({
 				'_content',
 				'SimplePattern.content',
 				'a built ClassPattern / SplatPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
-				[70, 71, 72, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 284, 285, 290, 297]
+				[68, 69, 70, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 284, 285, 290, 297]
 			]
 		],
 		config: ['content']
@@ -1418,13 +1418,13 @@ export const structure: StructureTable = Object.freeze({
 				'_left',
 				'UnionPattern.left',
 				'a built ClassPattern / SplatPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
-				[70, 71, 72, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 284, 285, 290, 297]
+				[68, 69, 70, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 284, 285, 290, 297]
 			],
 			[
 				'_right',
 				'UnionPattern.right',
 				'a built ClassPattern / SplatPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
-				[70, 71, 72, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 284, 285, 290, 297]
+				[68, 69, 70, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 284, 285, 290, 297]
 			]
 		],
 		config: ['left', 'right']
@@ -1451,7 +1451,7 @@ export const structure: StructureTable = Object.freeze({
 				'_key',
 				'KeyValuePattern.key',
 				'a built ClassPattern / SplatPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
-				[70, 71, 72, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 284, 285, 290, 297]
+				[68, 69, 70, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 284, 285, 290, 297]
 			],
 			['_value', 'KeyValuePattern.value', 'a built CasePattern', [188]]
 		],
@@ -1474,7 +1474,7 @@ export const structure: StructureTable = Object.freeze({
 				'_pattern',
 				'KeywordPattern.pattern',
 				'a built ClassPattern / SplatPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
-				[70, 71, 72, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 284, 285, 290, 297]
+				[68, 69, 70, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 284, 285, 290, 297]
 			]
 		],
 		config: ['name', 'pattern']

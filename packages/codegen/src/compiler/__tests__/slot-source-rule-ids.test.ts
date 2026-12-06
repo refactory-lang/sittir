@@ -4,6 +4,7 @@ import { grammarPackage } from '../../grammars.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { storageNodeOf } from '../model/node-map.ts';
 
 const at = (path: string) => `rule:recursive_pattern:${path}`;
 
@@ -52,7 +53,7 @@ describe("C#'s query clause slot keeps the name of the hidden rule it was inline
 	}
 });
 
-describe('a rule id held by two kinds resolves to each kind its own slot', () => {
+describe('a rule id resolves to the slot of the kind that owns it, through each alias of that kind too', () => {
 	const shared = 'rule:_import_list:members.0';
 	let nodeMap: Awaited<ReturnType<typeof compileGrammar>>['nodeMap'];
 
@@ -60,13 +61,17 @@ describe('a rule id held by two kinds resolves to each kind its own slot', () =>
 		({ nodeMap } = await compileGrammar({ package: grammarPackage('python') }));
 	}, FULL_PIPELINE_TIMEOUT);
 
-	for (const kind of ['import_list', 'names']) {
-		it(`python's ${kind}`, () => {
-			const own = (nodeMap.nodes.get(kind) as unknown as { slots: readonly { sourceRuleIds: readonly string[] }[] }).slots.find((slot) => slot.sourceRuleIds.includes(shared));
-			expect(own).toBeDefined();
-			expect(nodeMap.slotByRuleId.get(kind)?.get(shared)).toBe(own);
-		});
-	}
+	it("python's import_list", () => {
+		const own = storageNodeOf(nodeMap.nodes.get('import_list')!).slots.find((slot) => slot.sourceRuleIds.includes(shared));
+		expect(own).toBeDefined();
+		expect(nodeMap.slotByRuleId.get('import_list')?.get(shared)).toBe(own);
+	});
+
+	it("python's names, an alias of import_list", () => {
+		const storage = storageNodeOf(nodeMap.nodes.get('names')!);
+		expect(storage).toBe(nodeMap.nodes.get('import_list'));
+		expect(nodeMap.slotByRuleId.get('names')?.get(shared)).toBe(storage.slots.find((slot) => slot.sourceRuleIds.includes(shared)));
+	});
 });
 
 describe('a fielded expression before a repeated expression group is its own slot', () => {

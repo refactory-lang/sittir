@@ -261,7 +261,7 @@ function shownNameOnly(model: SlotModel, kind: string): boolean {
 }
 
 export function aliasContentSlot(node: ModelNode | undefined): ModelSlot | undefined {
-	const [content, ...rest] = node?.modelType === 'alias' ? node.slots : [];
+	const [content, ...rest] = node?.modelType === 'supertypeEnvelope' ? node.slots : [];
 	return rest.length === 0 ? content : undefined;
 }
 
@@ -314,7 +314,7 @@ export function isLayout(input: GrammarInput, owner: string, slot: ModelSlot): b
 	);
 }
 
-const TRANSPARENT_MODEL_TYPES: ReadonlySet<string> = new Set(['envelope', 'alias', 'polymorph']);
+const TRANSPARENT_MODEL_TYPES: ReadonlySet<string> = new Set(['envelope', 'supertypeEnvelope', 'polymorph']);
 
 export function layoutDefaultsOf(input: GrammarInput, readEntries: ReadonlyMap<string, readonly ReadEntry[]>): ReadonlyMap<string, string> {
 	const readsAs = (kind: string): string | undefined => {
@@ -705,10 +705,6 @@ function viaPath(model: SlotModel, owner: string, via: readonly SlotSelector[]):
 	);
 }
 
-function isLeafAlias(input: GrammarInput, node: ModelNode): boolean {
-	return node.modelType === 'alias' && node.slots.every((slot) => slot.kinds.length > 0 && slot.kinds.every((k) => modelNode(input.model, k)?.modelType === 'pattern'));
-}
-
 function heldElements(input: GrammarInput, slot: ModelSlot): readonly string[] {
 	return slot.kinds.flatMap((kind) => {
 		const node = modelNode(input.model, kind);
@@ -1044,7 +1040,7 @@ function slotsOf(
 	};
 	const routes: SlotRoute[] = [];
 	const namedKinds = new Map<SlotRoute, readonly string[]>();
-	for (const slot of isLeafAlias(input, node) ? [] : slots) {
+	for (const slot of slots) {
 		if (([...flagSlots.values()].includes(slot) && !slotNames.has(slot.name)) || slotNames.get(slot.name) === null || guaranteed.absent(pathTo(slot))) continue;
 		if (isLayout(input, holder, slot)) {
 			unrouted(slot, 'is layout');

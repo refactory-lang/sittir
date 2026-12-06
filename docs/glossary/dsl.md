@@ -6252,7 +6252,7 @@ The grammar's word rule, which decides which displays are aliases of it.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::wordDisplaysOf`
 
-The displays some rule aliases the word rule to (`alias($.identifier, $.property_identifier)`). A literal aliased to one of them is a relaxation site, so it gets no minted storage and link reads it as the display over the word. Link asks the same function for its word displays, so the two phases cannot disagree.
+The displays some rule aliases the word rule to (`alias($.identifier, $.property_identifier)`). Its one caller is `unaliasWordDisplays`, the first pass of enrich; link does not ask it.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::InlineTextTokens`
 
@@ -6350,6 +6350,10 @@ The content under a chain of named aliases.
 ### `packages/codegen/src/dsl/rule-transforms.ts::tokenBodyOwners`
 
 Token rules grouped by body (`tokenBodyKey`), in the order given: for each body, the rules that write it. tree-sitter's `extract_tokens` gives a token body several rules share one hidden `<first owner>_token<n>` symbol and makes those rules nonterminals, so the first owner in a list names the auxiliary tokens of every rule in it. The catalog coverage check and `GrammarView.auxTokensOf` both read it.
+
+### `packages/codegen/src/dsl/rule-transforms.ts::unaliasWordDisplays`
+
+Rewrites each alias to a word display (`wordDisplaysOf`) to the word itself, a keyword arm to `alias('<keyword>', <word>)`, so the parser issues the word at those sites. Only a choice holding a site it rewrote drops an equal arm.
 
 ### `packages/codegen/src/dsl/builders.ts::collapsedInto`
 
@@ -9313,14 +9317,6 @@ The grammar kinds the fixed tokens in `rule` parse as: its own `fixedTokens`, a 
 
 The fields a rule's form spells as one fixed word, by the kind that spells each: its own `spelledFields` and those of each member of a sequence or choice. As in `fixedTokensWithin`, a rule with a field gives only its own: what lies under a field belongs to that slot's content, not to the kind. `compiler/model/node-map.ts::AbstractAssembledCompound` stamps the result on the node as `spelledFields`.
 
-### `packages/codegen/src/dsl/rule-metadata.ts::aliasStorageOf`
-
-The storage a rule's alias envelope holds.
-
-### `packages/codegen/src/dsl/rule-metadata.ts::RuleMetadataShape::aliasStorage`
-
-The alias storage a rule's metadata records.
-
 ### `packages/codegen/src/dsl/rule-metadata.ts::Placement`
 
 The fact that a narrow placed this string or alias at a site through a supertype: the kind the narrow is reported on (`ownerKind`), the entry's name (`entry`, as `verbs/narrow.ts::entryLabelOf` writes it) and the outermost supertype. It is stored in the node's metadata (`RuleMetadataShape::placement`), so it travels with the node through renames, later passes and later layers, or goes with it, and it reaches `grammar.json`.
@@ -9411,3 +9407,7 @@ The name a kind entry carries in the parse tree.
 ### `packages/codegen/src/dsl/symbol-table.ts::parsesUnderOwnName`
 
 Whether a kind parses under its own name, with no alias entry for it.
+
+### `packages/codegen/src/dsl/symbol-table.ts::predictedFolds`
+
+Predicts the parser's public symbol map (public id → its raw ids) from the grammar, mirroring how tree-sitter 0.27.1 builds it. Symbols that share a default alias are shown as an unaliased symbol with the alias's name and kind if one exists, else as the lowest in tree-sitter's symbol order: externals, then terminals, then non-terminals, each by index. A terminal with no default alias is shown as the first symbol with the same name and kind. The whole map is mirrored; only the union folds are stamped onto kind entries.

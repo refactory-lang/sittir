@@ -4,6 +4,7 @@ import { WILDCARD, type CaptureSite, type PredicateFact, type SlotModel } from '
 import { Delimiter } from '@sittir/common/delimiter';
 import { aliasContentSlot, comparesOwnText, heldSteps, listItems, slotAnchor, type ChildTest, type HeldStep, type ReadEntry } from '../../../bindings/routes.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
+import { storageNodeOf } from '../../../compiler/model/node-map.ts';
 import { nodeSlotNumbers } from '../../render-module.ts';
 import { keywordPresenceValue } from '../../shared.ts';
 import { interiorTextForm } from '../../interior.ts';
@@ -29,7 +30,7 @@ export const slotSubjectOf =
 	(nodeMap: NodeMap): SlotSubjectOf =>
 	(kind, name) => {
 		const node = nodeMap.nodes.get(kind);
-		const slot = node?.slots.find((s) => s.name === name);
+		const slot = node === undefined ? undefined : storageNodeOf(node).slots.find((s) => s.name === name);
 		const number = node === undefined || slot === undefined ? undefined : nodeSlotNumbers(node, nodeMap).get(slot.storageName);
 		return node?.kindId === undefined || number === undefined ? undefined : { slots: { [node.kindId]: number } };
 	};
@@ -37,7 +38,8 @@ export const slotSubjectOf =
 export const presenceKeywordOf =
 	(nodeMap: NodeMap): PresenceKeywordOf =>
 	(kind, name) => {
-		const slot = nodeMap.nodes.get(kind)?.slots.find((s) => s.name === name);
+		const node = nodeMap.nodes.get(kind);
+		const slot = node === undefined ? undefined : storageNodeOf(node).slots.find((s) => s.name === name);
 		return slot === undefined ? undefined : keywordPresenceValue(slot, nodeMap);
 	};
 
@@ -191,7 +193,7 @@ export function ownTextClaimsOf(
 			const tests = entries.filter((entry) => entry.vocab === path).map(readTest);
 			if (!tests.some((test) => test.some((condition) => condition.up === 0 && condition.via.length === 0 && plansOwnText(condition.plan)))) continue;
 			const sole = tests.length === 1 && tests[0]!.length === 1 ? tests[0]![0]! : undefined;
-			const form = node.slots.flatMap((slot) => interiorTextForm(node, slot.name) ?? [])[0];
+			const form = storageNodeOf(node).slots.flatMap((slot) => interiorTextForm(node, slot.name) ?? [])[0];
 			const enforced = sole?.plan.op === 'match' && sole.up === 0 && sole.via.length === 0 && 'self' in sole.plan && form !== undefined;
 			(claims[path] ??= {})[node.kindId] = { kind, ...(enforced ? { fixed: form.fixed, pattern: sole.plan.pattern } : {}) };
 		}

@@ -1212,24 +1212,19 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				recordPatternBody: [
 					{ $type: TSKindId.RecordPatternComponent, content: TSKindId.UnderscorePattern as never } as never
 				],
-				content: { $type: TSKindId.TypeIdentifier, text: 'test' } as never,
+				content: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [TSKindId.BooleanType as never]
 			});
 			expect(node.$type).toBe(TSKindId.Pattern);
 			expect((node as any).content()?.$type).toBe(TSKindId.RecordPattern);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('recordPattern.genericType.typeIdentifier builds the parent', () => {
-			const node = ir.pattern.recordPattern.genericType.typeIdentifier({
+		it('recordPattern.genericType.identifier builds the parent', () => {
+			const node = ir.pattern.recordPattern.genericType.identifier({
 				recordPatternBody: [
 					{ $type: TSKindId.RecordPatternComponent, content: TSKindId.UnderscorePattern as never } as never
 				],
-				content: [
-					{
-						typeArguments: [TSKindId.BooleanType as never],
-						content: { $type: TSKindId.Identifier, text: 'test' } as never
-					}
-				]
+				content: [{ typeArguments: [TSKindId.BooleanType as never], content: ['test'] }]
 			});
 			expect(node.$type).toBe(TSKindId.Pattern);
 			expect((node as any).content()?.$type).toBe(TSKindId.RecordPattern);
@@ -1243,8 +1238,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				content: [
 					{
 						typeArguments: [TSKindId.BooleanType as never],
-						qualifier: { $type: TSKindId.TypeIdentifier, text: 'test' } as never,
-						name: { $type: TSKindId.TypeIdentifier, text: 'test' } as never
+						qualifier: { $type: TSKindId.Identifier, text: 'test' } as never,
+						name: { $type: TSKindId.Identifier, text: 'test' } as never
 					}
 				]
 			});
@@ -1322,24 +1317,19 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				recordPatternBody: [
 					{ $type: TSKindId.RecordPatternComponent, content: TSKindId.UnderscorePattern as never } as never
 				],
-				content: { $type: TSKindId.TypeIdentifier, text: 'test' } as never,
+				content: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [TSKindId.BooleanType as never]
 			});
 			expect(node.$type).toBe(TSKindId.RecordPattern);
 			expect((node as any).content()?.$type).toBe(TSKindId.GenericType);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('genericType.typeIdentifier builds the parent', () => {
-			const node = ir.recordPattern.genericType.typeIdentifier({
+		it('genericType.identifier builds the parent', () => {
+			const node = ir.recordPattern.genericType.identifier({
 				recordPatternBody: [
 					{ $type: TSKindId.RecordPatternComponent, content: TSKindId.UnderscorePattern as never } as never
 				],
-				content: [
-					{
-						typeArguments: [TSKindId.BooleanType as never],
-						content: { $type: TSKindId.Identifier, text: 'test' } as never
-					}
-				]
+				content: [{ typeArguments: [TSKindId.BooleanType as never], content: ['test'] }]
 			});
 			expect(node.$type).toBe(TSKindId.RecordPattern);
 			expect((node as any).content()?.$type).toBe(TSKindId.GenericType);
@@ -1353,8 +1343,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				content: [
 					{
 						typeArguments: [TSKindId.BooleanType as never],
-						qualifier: { $type: TSKindId.TypeIdentifier, text: 'test' } as never,
-						name: { $type: TSKindId.TypeIdentifier, text: 'test' } as never
+						qualifier: { $type: TSKindId.Identifier, text: 'test' } as never,
+						name: { $type: TSKindId.Identifier, text: 'test' } as never
 					}
 				]
 			});
@@ -2272,7 +2262,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.typeParameters({
 				$type: TSKindId.TypeParameter,
 				annotations: [],
-				typeIdentifier: { $type: TSKindId.TypeIdentifier, text: 'test' } as never,
+				identifier: { $type: TSKindId.Identifier, text: 'test' } as never,
 				bounds: [TSKindId.BooleanType as never]
 			} as never);
 			expect(node.$type).toBe(TSKindId.TypeParameters);
@@ -2282,7 +2272,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.typeParameters({
 				$type: TSKindId.TypeParameter,
 				annotations: [],
-				typeIdentifier: { $type: TSKindId.TypeIdentifier, text: 'test' } as never,
+				identifier: { $type: TSKindId.Identifier, text: 'test' } as never,
 				bounds: [TSKindId.BooleanType as never]
 			} as never);
 			const rendered = node.$render!();
@@ -2294,12 +2284,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('type_parameter', () => {
 		it('factory produces correct type', () => {
-			const node = ir.typeParameter({ typeIdentifier: { $type: TSKindId.TypeIdentifier, text: 'test' } as never });
+			const node = ir.typeParameter({ identifier: { $type: TSKindId.Identifier, text: 'test' } as never });
 			expect(node.$type).toBe(TSKindId.TypeParameter);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.typeParameter({ typeIdentifier: { $type: TSKindId.TypeIdentifier, text: 'test' } as never });
+			const node = ir.typeParameter({ identifier: { $type: TSKindId.Identifier, text: 'test' } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -2734,16 +2724,16 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('scoped_type_identifier', () => {
 		it('factory produces correct type', () => {
 			const node = ir.scopedTypeIdentifier({
-				qualifier: { $type: TSKindId.TypeIdentifier, text: 'test' } as never,
-				name: { $type: TSKindId.TypeIdentifier, text: 'test' } as never
+				qualifier: { $type: TSKindId.Identifier, text: 'test' } as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.ScopedTypeIdentifier);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.scopedTypeIdentifier({
-				qualifier: { $type: TSKindId.TypeIdentifier, text: 'test' } as never,
-				name: { $type: TSKindId.TypeIdentifier, text: 'test' } as never
+				qualifier: { $type: TSKindId.Identifier, text: 'test' } as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -2753,7 +2743,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('generic_type', () => {
 		it('factory produces correct type', () => {
 			const node = ir.genericType({
-				content: { $type: TSKindId.TypeIdentifier, text: 'test' } as never,
+				content: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [TSKindId.BooleanType as never]
 			});
 			expect(node.$type).toBe(TSKindId.GenericType);
@@ -2761,7 +2751,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.genericType({
-				content: { $type: TSKindId.TypeIdentifier, text: 'test' } as never,
+				content: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [TSKindId.BooleanType as never]
 			});
 			const rendered = node.$render!();
@@ -2770,20 +2760,17 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	});
 
 	describe('generic_type sub-factories', () => {
-		it('typeIdentifier builds the parent', () => {
-			const node = ir.genericType.typeIdentifier({
-				typeArguments: [TSKindId.BooleanType as never],
-				content: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
+		it('identifier builds the parent', () => {
+			const node = ir.genericType.identifier({ typeArguments: [TSKindId.BooleanType as never], content: ['test'] });
 			expect(node.$type).toBe(TSKindId.GenericType);
-			expect((node as any).content()?.$type).toBe(TSKindId.TypeIdentifier);
+			expect((node as any).content()?.$type).toBe(TSKindId.Identifier);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('scopedTypeIdentifier builds the parent', () => {
 			const node = ir.genericType.scopedTypeIdentifier({
 				typeArguments: [TSKindId.BooleanType as never],
-				qualifier: { $type: TSKindId.TypeIdentifier, text: 'test' } as never,
-				name: { $type: TSKindId.TypeIdentifier, text: 'test' } as never
+				qualifier: { $type: TSKindId.Identifier, text: 'test' } as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.GenericType);
 			expect((node as any).content()?.$type).toBe(TSKindId.ScopedTypeIdentifier);

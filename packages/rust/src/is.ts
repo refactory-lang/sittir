@@ -55,7 +55,6 @@ export interface KindMembers {
 	[TSKindId.ImplItem]: TSKindId.ImplItemBody | TSKindId.ImplItemSemi;
 	[TSKindId.Type]:
 		| TSKindId.ScopedIdentifier
-		| TSKindId.TypeIdentifier
 		| TSKindId.AbstractType
 		| TSKindId.ReferenceType
 		| TSKindId.Metavariable
@@ -68,6 +67,7 @@ export interface KindMembers {
 		| TSKindId.ArrayType
 		| TSKindId.FunctionTypeTraitForm
 		| TSKindId.FunctionTypeFnForm
+		| TSKindId.Identifier
 		| TSKindId.MacroInvocation
 		| TSKindId.NeverType
 		| TSKindId.DynamicType
@@ -1200,18 +1200,9 @@ export interface IsGuards {
 	parametersElementsReceiverGroup<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ParametersElementsReceiverGroup };
-	typeIdentifier<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TypeIdentifier };
-	fieldIdentifier<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.FieldIdentifier };
 	closureParameter<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ClosureParameter };
-	shorthandFieldIdentifier<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ShorthandFieldIdentifier };
 	methodDeclaration<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.MethodDeclaration };
@@ -1701,7 +1692,7 @@ const _supertype_foreignModItem_ids = new Set<number>([396, 397]);
 const _supertype_structItem_ids = new Set<number>([423, 424, 425]);
 const _supertype_implItem_ids = new Set<number>([378, 379]);
 const _supertype_type_ids = new Set<number>([
-	263, 485, 255, 252, 131, 389, 390, 246, 265, 243, 244, 240, 383, 384, 259, 254, 256, 248, 218, 59, 60, 61, 62, 63, 64,
+	263, 255, 252, 131, 389, 390, 246, 265, 243, 244, 240, 383, 384, 1, 259, 254, 256, 248, 218, 59, 60, 61, 62, 63, 64,
 	65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75
 ]);
 const _supertype_functionType_ids = new Set<number>([383, 384]);
@@ -1745,11 +1736,11 @@ const _supertype_patternWithoutRange_ids = new Set<number>([
 ]);
 const _supertype_layout_ids = new Set<number>([168, 169, 170, 171, 172, 173, 174, 175]);
 const _supertype_declarationStatementTraitItem_ids = new Set<number>([
-	481, 484, 205, 259, 417, 418, 419, 178, 190, 191, 385, 386, 396, 397, 423, 424, 425, 197, 198, 207, 378, 379, 214,
+	480, 482, 205, 259, 417, 418, 419, 178, 190, 191, 385, 386, 396, 397, 423, 424, 425, 197, 198, 207, 378, 379, 214,
 	215, 223, 224, 204, 206
 ]);
 const _supertype_declarationStatementImplItemBody_ids = new Set<number>([
-	481, 205, 259, 417, 418, 419, 178, 190, 191, 385, 386, 396, 397, 423, 424, 425, 197, 198, 207, 209, 378, 379, 214,
+	480, 205, 259, 417, 418, 419, 178, 190, 191, 385, 386, 396, 397, 423, 424, 425, 197, 198, 207, 209, 378, 379, 214,
 	215, 223, 224, 204, 206
 ]);
 
@@ -2100,10 +2091,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_AttributedParameterReceiver_guard = _g(TSKindId.AttributedParameterReceiver);
 	const _kind_ParametersElementsReceiver_guard = _g(TSKindId.ParametersElementsReceiver);
 	const _kind_ParametersElementsReceiverGroup_guard = _g(TSKindId.ParametersElementsReceiverGroup);
-	const _kind_TypeIdentifier_guard = _g(TSKindId.TypeIdentifier);
-	const _kind_FieldIdentifier_guard = _g(TSKindId.FieldIdentifier);
 	const _kind_ClosureParameter_guard = _g(TSKindId.ClosureParameter);
-	const _kind_ShorthandFieldIdentifier_guard = _g(TSKindId.ShorthandFieldIdentifier);
 	const _kind_MethodDeclaration_guard = _g(TSKindId.MethodDeclaration);
 	const _kind_SignatureMethodDeclaration_guard = _g(TSKindId.SignatureMethodDeclaration);
 	const _kind_TokenRepetitionPatternText_guard = _g(TSKindId.TokenRepetitionPatternText);
@@ -2542,10 +2530,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		attributedParameterReceiver: _kind_AttributedParameterReceiver_guard,
 		parametersElementsReceiver: _kind_ParametersElementsReceiver_guard,
 		parametersElementsReceiverGroup: _kind_ParametersElementsReceiverGroup_guard,
-		typeIdentifier: _kind_TypeIdentifier_guard,
-		fieldIdentifier: _kind_FieldIdentifier_guard,
 		closureParameter: _kind_ClosureParameter_guard,
-		shorthandFieldIdentifier: _kind_ShorthandFieldIdentifier_guard,
 		methodDeclaration: _kind_MethodDeclaration_guard,
 		signatureMethodDeclaration: _kind_SignatureMethodDeclaration_guard,
 		kind: (v: { readonly $type: number }, k: number): boolean => typeof v !== 'number' && test(v, _kinds(k)),

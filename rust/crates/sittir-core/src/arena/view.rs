@@ -117,7 +117,7 @@ impl<'a, T> RecordCtx<'a, T> {
         let id = |row: NodeIndex| -> Result<NodeId, ArenaError> {
             match row.0 {
                 0 => Err(malformed("cell row", 0)),
-                1 => Ok(NodeId::record(super::node_record(self.arena, holder)?.0)),
+                1 => Ok(NodeId::record(holder.0)),
                 _ => Ok(NodeId::leaf(holder.0, word, item)),
             }
         };
@@ -535,8 +535,7 @@ pub(super) fn parsed_cells(arena: &dyn ArenaRead, at: Address, shape: fn(KindId)
     Ok(cells)
 }
 
-/// The id of the node of the parsed record at `at`: the record's own, or an
-/// envelope's for its content; none for a built record.
+/// The id of the node of the parsed record at `at`; none for a built record.
 ///
 /// # Errors
 ///
@@ -545,7 +544,7 @@ pub fn row_of<T>(ctx: RecordCtx<'_, T>, at: Address) -> Result<Option<NodeId>, A
     if ctx.node.is_none() {
         return Ok(None);
     }
-    Ok(Some(NodeId::record(super::node_record(ctx.arena, at)?.0)))
+    Ok(Some(NodeId::record(at.0)))
 }
 
 /// The place of the record at `at`: a parsed record's node (`row_of`), or a

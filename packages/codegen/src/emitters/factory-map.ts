@@ -4,11 +4,10 @@ import type { KindEnumEntry } from './kind-discriminant.ts';
 import { armIdOf } from './render-options-rs.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { numberSlotsOf } from './interior.ts';
-import { AssembledList, deriveSlotCardinality, resolveSlotAliasPairs } from '../compiler/model/node-map.ts';
+import { AssembledList, deriveSlotCardinality, resolveSlotAliasPairs, storageNodeOf } from '../compiler/model/node-map.ts';
 import { hoistedCardinality, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
 import {
 	classifyFactoryShape,
-	placedAlias,
 	collectAliasSourceKinds,
 	forwardedTargetKind,
 	forwardsTargetArguments,
@@ -64,7 +63,7 @@ export function buildFactoryMap(nodeMap: NodeMap, kindEntries: readonly KindEnum
 
 	const fieldAliasMap: Record<string, Record<string, string>> = {};
 	for (const [kind, node] of nodeMap.nodes) {
-		for (const f of node.slots) {
+		for (const f of storageNodeOf(node).slots) {
 			const pairs = (resolveSlotAliasPairs(f, nodeMap) ?? []).filter(([t, s]) => t !== s);
 			if (pairs.length === 0) continue;
 			fieldAliasMap[`${kind}.${f.name}`] = Object.fromEntries(pairs);
@@ -82,9 +81,10 @@ export function buildFactoryMap(nodeMap: NodeMap, kindEntries: readonly KindEnum
 	for (const [kind, node] of nodeMap.nodes) {
 		if (node.surfaceHidden && !aliasSet.has(kind)) continue;
 		const slots: Record<string, FactorySlotMeta> = {};
-		const registered = new Set(registeredSlots(node));
+		const nodeStorage = storageNodeOf(node);
+		const registered = new Set(registeredSlots(nodeStorage));
 		const valueSources = new Set(factoryShapes[kind] === undefined ? [] : numberSlotsOf(node, factoryShapes[kind] === 'config').filter((slot) => !registered.has(slot)));
-		for (const field of node.slots) {
+		for (const field of nodeStorage.slots) {
 			const cardinality = cardinalityOf(nodeMap, field);
 			slots[field.name] = {
 				...createFactorySlotMeta(
@@ -95,9 +95,9 @@ export function buildFactoryMap(nodeMap: NodeMap, kindEntries: readonly KindEnum
 				...(valueSources.has(field) ? { valueSource: true as const } : {})
 			};
 		}
-		const itemSlot = node instanceof AssembledList && node.separatorRule !== undefined ? node.slots.find((slot) => deriveSlotCardinality(slot).multiple) : undefined;
+		const itemSlot = nodeStorage instanceof AssembledList && nodeStorage.separatorRule !== undefined ? nodeStorage.slots.find((slot) => deriveSlotCardinality(slot).multiple) : undefined;
 		if (itemSlot !== undefined) {
-			const declared = (node as AssembledList).resolvedSeparatorArm;
+			const declared = (storageNodeOf(node) as AssembledList).resolvedSeparatorArm;
 			slots[itemSlot.name] = {
 				...slots[itemSlot.name]!,
 				separator: declared === undefined ? {} : { default: armIdOf(kindEntries, { value: declared }, `${kind}.${itemSlot.name}`) }
@@ -117,7 +117,7 @@ function collectVariantAdoptedBranches(
 ): Record<string, PolymorphVariantDescriptor> {
 	const polymorphVariants: Record<string, PolymorphVariantDescriptor> = {};
 	for (const [kind, node] of nodeMap.nodes) {
-		if (!isAuthoredCompound(node) || node.variantChildKinds.length === 0) continue;
+		if (node.modelType === 'alias' || !isAuthoredCompound(node) || node.variantChildKinds.length === 0) continue;
 		if (node.surfaceHidden && !aliasSet.has(kind)) continue;
 		polymorphVariants[kind] = {
 			definedBy: node.variantChildKinds.every((child) => child.definedBy === 'enrich') ? 'enrich' : 'override',
@@ -136,7 +136,7 @@ function mapVariantChildKindsToNames(variantChildKinds: readonly VariantChild[])
 }
 
 function shapeOf(node: AssembledNode, nodeMap: NodeMap): FactoryShape | null {
-	return placedAlias(node, nodeMap) ? 'placed' : classifyFactoryShape(node, nodeMap);
+	return classifyFactoryShape(node, nodeMap);
 }
 
 function cardinalityOf(nodeMap: NodeMap, field: AssembledNonterminal): ReturnType<typeof deriveSlotCardinality> {

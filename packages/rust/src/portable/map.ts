@@ -35091,30 +35091,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.generic.turbofish'>
 				| T.ScopedIdentifier.Parsed
 				| T.ScopedTypeIdentifier.Parsed;
-			readonly $forms:
-				| V.Form<
-						never,
-						'arguments',
-						{
-							readonly type:
-								| V.Read<RustMap, 'identifier'>
-								| V.Text<RustMap, 'identifier'>
-								| V.Read<RustMap, 'identifier.qualified'>
-								| T.ScopedTypeIdentifier.Parsed;
-						}
-				  >
-				| V.Form<
-						never,
-						'fields',
-						{
-							readonly type:
-								| V.Read<RustMap, 'identifier'>
-								| V.Text<RustMap, 'identifier'>
-								| V.Read<RustMap, 'identifier.qualified'>
-								| V.Read<RustMap, 'type.generic.turbofish'>
-								| T.ScopedIdentifier.Parsed;
-						}
-				  >;
+			readonly $forms: V.Form<'type', 'arguments'> | V.Form<'type', 'fields'>;
 		};
 		readonly 'pattern.generic': {
 			readonly name:
@@ -41774,14 +41751,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'expression.unit': TSKindId.UnitExpression;
 			readonly 'expression.yield': TSKindId.YieldExpression;
 			readonly file: TSKindId.SourceFile;
-			readonly identifier:
-				| TSKindId.Crate
-				| TSKindId.FieldIdentifier
-				| TSKindId.Identifier
-				| TSKindId.SelfModule
-				| TSKindId.ShorthandFieldIdentifier
-				| TSKindId.Super
-				| TSKindId.TypeIdentifier;
+			readonly identifier: TSKindId.Crate | TSKindId.Identifier | TSKindId.SelfModule | TSKindId.Super;
 			readonly 'identifier.label': TSKindId.Label;
 			readonly 'identifier.lifetime': TSKindId.Lifetime;
 			readonly 'identifier.metavariable': TSKindId.Metavariable;

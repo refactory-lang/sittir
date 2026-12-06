@@ -262,9 +262,9 @@ describe('record construction', () => {
 			const name = (engine.parse('fn f() {}\n').statements()[0] as unknown as Built & { name(): never }).name();
 			return b.callExpression({ function: b.identifier('g'), arguments: b.arguments(name, b.identifier('x')) });
 		}, 'g(f, x)'],
-		['as alias content, in two holders', (engine: typeof objects) => {
+		['as a type name, in two holders', (engine: typeof objects) => {
 			const b = engine.build;
-			const content = (engine.parse('type A = Foo;\n').statements()[0] as unknown as { value(): { content(): never } }).value().content();
+			const content = (engine.parse('type A = Foo;\n').statements()[0] as unknown as { value(): never }).value();
 			return b.block({ statements: [b.expressionStatement(b.callExpression({ function: content, arguments: b.arguments() })), b.expressionStatement(b.callExpression({ function: content, arguments: b.arguments() }))] });
 		}, '{\n    Foo();\n    Foo();\n}']
 	])('renders a built record holding a parsed leaf with %s, through its tree', (_, holder, expected) => {

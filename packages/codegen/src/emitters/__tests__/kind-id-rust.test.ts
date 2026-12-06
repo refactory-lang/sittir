@@ -5,8 +5,9 @@ import { join } from 'node:path';
 import { evaluate } from '../../dsl/evaluate.ts';
 import { collectGeneratedKindEntries, predictedIdTablesOf } from '../../dsl/symbol-table.ts';
 import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
-import { emitKindIdRust, relaxedKeywordIds } from '../kind-id-rust.ts';
+import { emitKindIdRust, relaxedWordTokenIds } from '../kind-id-rust.ts';
 import { collectKindEntries } from '../kind-discriminant.ts';
+import { relaxedKeywordsOf } from '../../compiler/model/reserved-wordsets.ts';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { grammarPackage, type GrammarName } from '../../grammars.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
@@ -27,29 +28,29 @@ describe('facts the wrap layer owns', () => {
 		'resolves relaxed literals by catalog precedence regardless of row order',
 		async () => {
 			const { nodeMap } = await emittedKindIds('python');
-			expect(nodeMap.relaxedLiterals).toContain('async');
-			const anonymous = { kind: 'async', member: 'Async', id: 22, literalText: 'async', anon: true };
+			expect(relaxedKeywordsOf(nodeMap)).toContain('print');
+			const anonymous = { kind: 'print', member: 'Print', id: 22, literalText: 'print', anon: true };
 			const literal = {
-				kind: 'async_literal',
-				member: 'AsyncLiteral',
+				kind: 'print_literal',
+				member: 'PrintLiteral',
 				id: 11,
-				literalText: 'async',
+				literalText: 'print',
 				literalRule: true
 			};
-			const terminal = { kind: 'async_token', member: 'AsyncToken', id: 5, literalText: 'async', terminal: true };
-			const other = { kind: 'async_branch', member: 'AsyncBranch', id: 1, literalText: 'async' };
+			const terminal = { kind: 'print_token', member: 'PrintToken', id: 5, literalText: 'print', terminal: true };
+			const other = { kind: 'print_branch', member: 'PrintBranch', id: 1, literalText: 'print' };
 			for (const entries of [
 				[literal, anonymous],
 				[anonymous, literal],
 				[other, terminal, literal, anonymous],
 				[anonymous, literal, terminal, other]
 			])
-				expect(relaxedKeywordIds(nodeMap, entries)).toEqual([22]);
-			expect(relaxedKeywordIds(nodeMap, [other, terminal, literal])).toEqual([11]);
-			expect(relaxedKeywordIds(nodeMap, [literal, terminal, other])).toEqual([11]);
-			expect(relaxedKeywordIds(nodeMap, [other, terminal])).toEqual([5]);
-			expect(relaxedKeywordIds(nodeMap, [other])).toEqual([]);
-			expect(relaxedKeywordIds(nodeMap, [])).toEqual([]);
+				expect(relaxedWordTokenIds(nodeMap, entries)).toEqual([22]);
+			expect(relaxedWordTokenIds(nodeMap, [other, terminal, literal])).toEqual([11]);
+			expect(relaxedWordTokenIds(nodeMap, [literal, terminal, other])).toEqual([11]);
+			expect(relaxedWordTokenIds(nodeMap, [other, terminal])).toEqual([5]);
+			expect(relaxedWordTokenIds(nodeMap, [other])).toEqual([]);
+			expect(relaxedWordTokenIds(nodeMap, [])).toEqual([]);
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

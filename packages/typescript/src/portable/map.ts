@@ -33767,7 +33767,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<'pattern'>;
 		};
 		readonly 'statement.block': {
-			readonly label: V.Read<TypeScriptMap, 'identifier.label'>;
+			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -33944,10 +33944,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.YieldExpression.Parsed;
 		};
 		readonly 'statement.break': {
-			readonly label: V.Read<TypeScriptMap, 'identifier.label'>;
+			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 		};
 		readonly 'statement.continue': {
-			readonly label: V.Read<TypeScriptMap, 'identifier.label'>;
+			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 		};
 		readonly 'statement.empty': {
 			readonly $text: PortableTexts['statement.empty'];
@@ -34837,7 +34837,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
-			readonly label: V.Read<TypeScriptMap, 'identifier.label'>;
+			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly $forms: V.Form<'body' | 'label'>;
 		};
 		readonly 'statement.loop.counted': {
@@ -35245,7 +35245,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
-			readonly label: V.Read<TypeScriptMap, 'identifier.label'>;
+			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -35424,7 +35424,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.loop.do_while': {
 			readonly condition: V.Read<TypeScriptMap, 'expression.parenthesized'> | T.ParenthesizedExpressionTyped.Parsed;
-			readonly label: V.Read<TypeScriptMap, 'identifier.label'>;
+			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -35734,7 +35734,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
-			readonly label: V.Read<TypeScriptMap, 'identifier.label'>;
+			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -36062,7 +36062,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
-			readonly label: V.Read<TypeScriptMap, 'identifier.label'>;
+			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -36259,7 +36259,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.loop.while': {
 			readonly condition: V.Read<TypeScriptMap, 'expression.parenthesized'> | T.ParenthesizedExpressionTyped.Parsed;
-			readonly label: V.Read<TypeScriptMap, 'identifier.label'>;
+			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -38845,15 +38845,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'expression.yield': TSKindId.YieldExpression;
 			readonly 'expression.yield.delegate': TSKindId.YieldExpression;
 			readonly file: TSKindId.Program;
-			readonly identifier:
-				| TSKindId.DefaultKeyword
-				| TSKindId.Identifier
-				| TSKindId.PrivatePropertyIdentifier
-				| TSKindId.PropertyIdentifier
-				| TSKindId.ShorthandPropertyIdentifier
-				| TSKindId.ShorthandPropertyIdentifierPattern
-				| TSKindId.TypeIdentifier;
-			readonly 'identifier.label': TSKindId.StatementIdentifier;
+			readonly identifier: TSKindId.DefaultKeyword | TSKindId.Identifier | TSKindId.PrivatePropertyIdentifier;
 			readonly 'identifier.qualified':
 				| TSKindId.NestedIdentifier
 				| TSKindId.NestedTypeIdentifier
@@ -39306,7 +39298,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'expression.yield.delegate': never;
 		readonly file: never;
 		readonly identifier: never;
-		readonly 'identifier.label': never;
 		readonly 'identifier.qualified': never;
 		readonly 'identifier.receiver': never;
 		readonly 'identifier.super': never;
@@ -39497,9 +39488,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'expression.lambda': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'literal.string.interpolated': { readonly elements: 'expression.interpolation' };
-		readonly 'statement.block': { readonly label: 'identifier.label' };
-		readonly 'statement.break': { readonly label: 'identifier.label' };
-		readonly 'statement.continue': { readonly label: 'identifier.label' };
 		readonly 'statement.export': { readonly source: 'literal.string' };
 		readonly 'statement.export.all': { readonly source: 'literal.string' };
 		readonly 'statement.if': { readonly condition: 'expression.parenthesized' };
@@ -39514,18 +39502,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly importClause: 'clause.import.names';
 			readonly source: 'literal.string';
 		};
-		readonly 'statement.labeled': { readonly label: 'identifier.label' };
-		readonly 'statement.loop.counted': { readonly label: 'identifier.label' };
-		readonly 'statement.loop.do_while': {
-			readonly condition: 'expression.parenthesized';
-			readonly label: 'identifier.label';
-		};
-		readonly 'statement.loop.for_each': { readonly label: 'identifier.label' };
-		readonly 'statement.loop.for_each.enumerate': { readonly label: 'identifier.label' };
-		readonly 'statement.loop.while': {
-			readonly condition: 'expression.parenthesized';
-			readonly label: 'identifier.label';
-		};
+		readonly 'statement.loop.do_while': { readonly condition: 'expression.parenthesized' };
+		readonly 'statement.loop.while': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.scope': { readonly object: 'expression.parenthesized' };
 		readonly 'statement.switch': { readonly cases: 'clause.case.switch'; readonly value: 'expression.parenthesized' };
 		readonly 'statement.try': { readonly handlers: 'clause.catch' };

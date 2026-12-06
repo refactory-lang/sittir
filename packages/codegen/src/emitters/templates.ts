@@ -6,7 +6,7 @@ import { isBuilderTextLeaf, ownedSlotsOf, seamNeedsSpace, slotWrittenAt, wordCha
 import { isNonterminalRuleType, collectFixedLiteral, ruleListParts } from '../dsl/rule-patterns.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import {
-	AbstractAssembledCompound, AssembledLexedPattern,
+	AbstractAssembledCompound, AssembledLexedPattern, storageNodeOf,
 	isMultiple,
 	isRequired,
 	kindsOf,
@@ -23,7 +23,7 @@ import {
 	isUnresolvedRef,
 	isFixedTextLeaf
 } from '../compiler/model/node-map.ts';
-import type { AssembledNode, AssembledNonterminal, NodeOrTerminal, SeamEdgeClass } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AssembledNode, AssembledNonterminal, NodeOrTerminal, SeamEdgeClass, StorageNode } from '../compiler/model/node-map.ts';
 import type { Rule, RuleBase, RenderRule, Multiplicity, SeamOrigin, RuleSeparator } from '../types/rule.ts';
 import type { DiagnosticSink } from '../types/diagnostics.ts';
 import type { DroppedTokens, MisplacedToken } from '../compiler/diagnostics/grammar-diagnostics.ts';
@@ -229,14 +229,16 @@ export class TemplateEmitter implements CodegenEmitter<EmittedTemplates> {
 	}
 
 	#armWrittenSeams(node: AssembledNode, slotName: string): ReadonlySet<string> {
-		const slot = node instanceof AbstractAssembledCompound ? node.slots.find((candidate) => candidate.name === slotName) : undefined;
+		const nodeStorage = storageNodeOf(node);
+		const slot = nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.slots.find((candidate) => candidate.name === slotName) : undefined;
 		if (slot?.registeredOption !== 'choice') return new Set();
 		return new Set(this.#slotSeamNames(node, slotName).filter((name) => name !== slotName).flatMap((name) => [`${name}_before`, `${name}_after`]));
 	}
 
 	#slotSeamNames(node: AssembledNode, slotName: string): readonly string[] {
-		if (!(node instanceof AbstractAssembledCompound)) return [slotName];
-		const slot = node.slots.find((candidate) => candidate.name === slotName);
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AbstractAssembledCompound)) return [slotName];
+		const slot = nodeStorage.slots.find((candidate) => candidate.name === slotName);
 		const tokens = (slot?.values ?? []).flatMap((value) => {
 			const token = slotPunctuationTokenOfNode(
 				this.#ctx.nodeMap.nodes.get(storageKindOfValue(value) ?? ''),
@@ -249,8 +251,9 @@ export class TemplateEmitter implements CodegenEmitter<EmittedTemplates> {
 	}
 
 	#mixedSlotKeywordKinds(node: AssembledNode, slotName: string): readonly string[] | undefined {
-		if (!(node instanceof AbstractAssembledCompound)) return undefined;
-		const texts = (node.slots.find((candidate) => candidate.name === slotName)?.values ?? []).flatMap((value) =>
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AbstractAssembledCompound)) return undefined;
+		const texts = (nodeStorage.slots.find((candidate) => candidate.name === slotName)?.values ?? []).flatMap((value) =>
 			isTerminalValue(value) && value.value !== '' ? [value.value] : []
 		);
 		const keywords = texts.flatMap((text) => {
@@ -290,10 +293,11 @@ export class TemplateEmitter implements CodegenEmitter<EmittedTemplates> {
 	}
 
 	#recordDroppedTokens(node: AssembledNode, body: Body): void {
-		if (!(node instanceof AbstractAssembledCompound)) return;
-		const rule = this.#ctx.rules[node.kind] ?? node.renderRule;
-		const tokens = droppedLiteralTexts(rule, body, node);
-		const misplaced = positionedDroppedLiterals(rule, body, node, (kind) => concreteKindsOf(kind, this.#ctx.nodeMap));
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AbstractAssembledCompound)) return;
+		const rule = this.#ctx.rules[node.kind] ?? nodeStorage.renderRule;
+		const tokens = droppedLiteralTexts(rule, body, nodeStorage);
+		const misplaced = positionedDroppedLiterals(rule, body, nodeStorage, (kind) => concreteKindsOf(kind, this.#ctx.nodeMap));
 		if (tokens.length > 0 || misplaced.length > 0) this.#droppedTokens.push({ kind: node.kind, tokens, misplaced });
 	}
 }
@@ -575,8 +579,21 @@ function renderRuleEdge(
 }
 
 function ownerSlotNames(ctx: EmitCtx): ReadonlySet<string> | undefined {
-	const owner = ctx.ownerKind === undefined ? undefined : ctx.nodeMap.nodes.get(ctx.ownerKind);
+	const owner = storageNodeOf(ctx.ownerKind === undefined ? undefined : ctx.nodeMap.nodes.get(ctx.ownerKind));
 	return owner instanceof AbstractAssembledCompound ? new Set(owner.slots.map((slot) => slot.name)) : undefined;
+}
+
+function emitAliasTemplate(node: AssembledAlias<StorageNode>, ctx: EmitCtx): Body | undefined {
+	switch (node.storageNode.modelType) {
+		case 'supertype':
+		case 'pattern':
+		case 'keyword':
+		case 'punctuation':
+		case 'enum':
+			return undefined;
+		default:
+			return emitBranchTemplate(node as AssembledAlias<SlotBearingCompound>, ctx);
+	}
 }
 
 function noSlotError(rule: RenderRule, ctx: EmitCtx): Error {
@@ -589,12 +606,14 @@ function noSlotError(rule: RenderRule, ctx: EmitCtx): Error {
 function emitOne(node: AssembledNode, ctx: EmitCtx): Body | undefined {
 	const ctxK: EmitCtx = { ...ctx, currentKind: node.kind };
 	switch (node.modelType) {
+		case 'alias':
+			return emitAliasTemplate(node as AssembledAlias<StorageNode>, ctxK);
 		case 'branch':
 		case 'lexedPattern':
 		case 'envelope':
 			return emitBranchTemplate(node, ctxK);
 		case 'polymorph':
-		case 'alias':
+		case 'supertypeEnvelope':
 			return emitBranchTemplate(node, ctxK);
 		case 'supertype':
 		case 'pattern':
@@ -611,12 +630,13 @@ function emitOne(node: AssembledNode, ctx: EmitCtx): Body | undefined {
 	}
 }
 
-export function emitBranchTemplate(node: SlotBearingCompound, ctx: EmitCtx): Body {
-	const top = ctx.rules[node.kind] ?? node.renderRule;
+export function emitBranchTemplate(node: SlotBearingCompound | AssembledAlias<SlotBearingCompound>, ctx: EmitCtx): Body {
+	const nodeStorage = storageNodeOf(node);
+	const top = ctx.rules[nodeStorage.kind] ?? nodeStorage.renderRule;
 	const ctxWithSlots: EmitCtx = {
 		...ctx,
 		ownerKind: node.kind,
-		...(node instanceof AssembledLexedPattern ? { lexedTop: top } : {})
+		...(nodeStorage instanceof AssembledLexedPattern ? { lexedTop: top } : {})
 	};
 	return emitRule(top, ctxWithSlots);
 }
@@ -1666,11 +1686,12 @@ export function assertNoDuplicateSlots(node: AssembledNode, body: Body): void {
 function rendersAsDeclaredTokenSeam(value: NodeOrTerminal, body: Body): boolean {
 	if (!isNodeRef(value) || isUnresolvedRef(value.node)) return false;
 	const node = value.node;
-	return node.kindEntry?.visibleExternal === true && isFixedTextLeaf(node) && writesTokenSeam(body, node.text);
+	const nodeStorage = storageNodeOf(node);
+	return node.kindEntry?.visibleExternal === true && isFixedTextLeaf(nodeStorage) && writesTokenSeam(body, nodeStorage.text);
 }
 
 function assertSlotPreservation(node: AssembledNode, body: Body): void {
-	const slots = node.slots;
+	const slots = storageNodeOf(node).slots;
 	if (slots.length === 0) return;
 	const missing: string[] = [];
 	const seen = new Set<string>();
@@ -1704,6 +1725,23 @@ function assertSlotPreservation(node: AssembledNode, body: Body): void {
 	}
 }
 
+function emitAliasTemplateEntry(te: TemplateEmitter, node: AssembledAlias<StorageNode>): void {
+	switch (node.storageNode.modelType) {
+		case 'supertype':
+			return;
+		case 'pattern':
+		case 'enum':
+			te.emitLeaf(node);
+			return;
+		case 'keyword':
+		case 'punctuation':
+			if (isBuilderTextLeaf(node)) te.emitLeaf(node);
+			return;
+		default:
+			te.emitBranch(node);
+	}
+}
+
 export function runTemplateEmitter(config: EmitTemplatesConfig): EmittedTemplates {
 	const te = new TemplateEmitter(config);
 	for (const [, node] of config.nodeMap.nodes) {
@@ -1711,6 +1749,9 @@ export function runTemplateEmitter(config: EmitTemplatesConfig): EmittedTemplate
 		if (templateEmission !== 'emit') continue;
 
 		switch (node.modelType) {
+			case 'alias':
+				emitAliasTemplateEntry(te, node as AssembledAlias<StorageNode>);
+				break;
 			case 'pattern':
 			case 'enum':
 				te.emitLeaf(node);
@@ -1725,7 +1766,7 @@ export function runTemplateEmitter(config: EmitTemplatesConfig): EmittedTemplate
 				te.emitBranch(node);
 				break;
 			case 'polymorph':
-			case 'alias':
+			case 'supertypeEnvelope':
 				te.emitBranch(node);
 				break;
 			case 'supertype':

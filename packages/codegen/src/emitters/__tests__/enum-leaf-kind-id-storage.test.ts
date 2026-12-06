@@ -6,7 +6,8 @@ import {
 	AssembledPattern,
 	AssembledSupertype,
 	isFixedTextLeaf,
-	isKindIdStored
+	isKindIdStored,
+	storageNodeOf
 } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
@@ -87,7 +88,7 @@ describe('an enum leaf is kind-id-stored', () => {
 
 	it('a slot reaching it through a supertype classifies mixedEnum over the members', () => {
 		const nodeMap = makeNodeMap();
-		const slot = nodeMap.nodes.get('parameter')!.slots.find((s) => s.name === 'type')!;
+		const slot = storageNodeOf(nodeMap.nodes.get('parameter')!).slots.find((s) => s.name === 'type')!;
 		const info = resolveFieldStorageInfo(slot, nodeMap);
 		expect(info.kind).toBe('mixedEnum');
 		expect(info.enumKinds).toEqual(['u8', 'bool']);
@@ -104,7 +105,7 @@ describe('an enum leaf is kind-id-stored', () => {
 		};
 		const nodeMap = makeNodeMap();
 		nodeMap.nodes.set('typed', new AssembledBranch('typed', flatten(rule), flatten(rule), { kindEntries }));
-		const slot = nodeMap.nodes.get('typed')!.slots.find((s) => s.name === 'type')!;
+		const slot = storageNodeOf(nodeMap.nodes.get('typed')!).slots.find((s) => s.name === 'type')!;
 		expect(fieldTypeComponents(slot, nodeMap)).toEqual([
 			{
 				kind: 'literal',
@@ -171,7 +172,7 @@ function makeMixedEnumNodeMap(enumKind: string) {
 			{ kindEntries }
 		)
 	);
-	const slot = nodeMap.nodes.get('holder')!.slots.find((s) => s.name === 'name')!;
+	const slot = storageNodeOf(nodeMap.nodes.get('holder')!).slots.find((s) => s.name === 'name')!;
 	for (const value of slot.values) Object.assign(value, { storageKindId: 346 });
 	return { nodeMap, slot };
 }
@@ -203,7 +204,7 @@ describe('an enum member that is a layout kind spells no text', () => {
 		)
 	);
 	const nodeMap = makeNodeMapWith(nodes);
-	const slot = nodeMap.nodes.get('holder')!.slots.find((s) => s.name === 'type')!;
+	const slot = storageNodeOf(nodeMap.nodes.get('holder')!).slots.find((s) => s.name === 'type')!;
 
 	it('keeps the layout member in the member list and out of the spelled rows', () => {
 		expect(kindEnumTextEntries(slot, nodeMap, entries).map((entry) => [entry.text, entry.layout === true])).toEqual([

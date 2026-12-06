@@ -503,9 +503,6 @@
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
 (identifier) @identifier
-(type_identifier) @identifier
-(field_identifier) @identifier
-(shorthand_field_identifier) @identifier
 (metavariable) @identifier.metavariable
 (lifetime) @identifier.lifetime
 (label) @identifier.label

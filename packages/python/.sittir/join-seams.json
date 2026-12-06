@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "66af6dab54a3175460ecbf5a902bf16a639a15ec2b2f937820f96649db28f686",
-		"wasm": "63035e94f4120cfa3a74daa816112a9ab790ed531d7c0d3e2d223c3c98fdef37"
+		"source": "f1f954083332801b92268179be062e01e2a154d8b7dc0d332542c0a941c445d6",
+		"wasm": "c86d6254cba7b67ed97b322a8c62abb079e4db5a6ad1bcf2cf4face457176c4d"
 	},
-	"inputs": "ab10899b73121c4969b2bebcea51e305c2819ab3bbb858023a74165dc94f66cf",
+	"inputs": "aa10f797616e651e95303d01ae47291b5583c8f6abc256093bcf66430a1ec43c",
 	"seams": [
 		{"seam":"_parameters:members.1/content/members.1","next":"proven"},
 		{"seam":"argument_list:members.1","next":"proven"},
@@ -11,7 +11,6 @@
 		{"seam":"argument_list_elements:members.1/content/members.1","next":"proven"},
 		{"seam":"argument_list_elements:members.1/content/members.1/members.0","next":"proven"},
 		{"seam":"argument_list_elements:members.1/content/members.1/members.1","next":"proven"},
-		{"seam":"await:members.1","next":"proven"},
 		{"seam":"binary_operator:members.2/members.1","next":"proven"},
 		{"seam":"binary_operator:members.2/members.2","previous":"proven"},
 		{"seam":"dictionary:members.1","next":"proven"},

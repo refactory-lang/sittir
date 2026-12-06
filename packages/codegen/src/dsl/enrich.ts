@@ -15,6 +15,8 @@ import { keywordRuleName } from './wire/keyword-names.ts';
 import type { Rule, AnyRule } from '../types/rule.ts';
 import {
 	distributeInlineAliasChoices,
+	unaliasWordDisplays,
+	wordDisplaysOf,
 	liftAliasedHiddenRuleBodies,
 	mintInlineLiteralAliasStorage,
 	mintInlineTextTokens,
@@ -152,7 +154,9 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const unhoistableNames = new Set([...ruleListParts(externals).names, ...(wordName === null ? [] : [wordName])]);
 	const textTokenSymbol = nativeRuleFn<(name: string) => Rule>('sym');
 	const factoredOwners = new Set<string>();
-	const formTokens = mintInlineTextTokens(baseRules, {
+	const wordDisplays = wordDisplaysOf(baseRules, { word: wordName ?? undefined });
+	const unaliasedBaseRules: Record<string, Rule> = Object.fromEntries(Object.entries(baseRules).map(([ruleName, rule]) => [ruleName, unaliasWordDisplays(rule, { word: wordName ?? undefined, displays: wordDisplays })]));
+	const formTokens = mintInlineTextTokens(unaliasedBaseRules, {
 		symbol: textTokenSymbol,
 		unhoistable: unhoistableNames,
 		selects: (site, owner) => {
@@ -187,7 +191,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const priorLayout = ctx.priorOrigins.get(LAYOUT_SUPERTYPE)?.kind === 'whitespace' ? rulesBag[LAYOUT_SUPERTYPE] : undefined;
 	if (priorLayout !== undefined) delete rulesBag[LAYOUT_SUPERTYPE];
 	const enrichedRules: Record<string, Rule> = { ...rulesBag };
-	const literalAliasStorage = mintInlineLiteralAliasStorage(enrichedRules, { word: ctx.word ?? undefined });
+	const literalAliasStorage = mintInlineLiteralAliasStorage(enrichedRules);
 	Object.assign(enrichedRules, literalAliasStorage.rules);
 	for (const name of literalAliasStorage.storageNames) ruleOrigins.set(name, { kind: 'literal-alias-storage' });
 	Object.assign(enrichedRules, liftAliasedHiddenRuleBodies(enrichedRules));
@@ -2228,6 +2232,11 @@ function isLabelledSlotChoice(rule: Rule): boolean {
 	return !armTopologies(partitionChoiceArms<AnyRule>({ members }, dslArmStage)).has('structured') && members.some((m) => degenerateArmFieldName(m, dslArmStage) !== undefined);
 }
 
+function isBareWordReference(body: Rule, word: string | null): boolean {
+	const shaped = body as { type?: string; name?: string };
+	return word !== null && isSymbolType(shaped.type as string) && shaped.name === word;
+}
+
 function mintStructuredChoiceArm(
 	arm: Rule,
 	parentKind: string,
@@ -2263,7 +2272,7 @@ function mintStructuredChoiceArm(
 		if (typeof name !== 'string' || !name.startsWith('_')) return null;
 		if (Object.hasOwn(clauseGroupRules, name) || ctx.isPriorMint(name)) return null;
 		const body = rulesBag[name];
-		if (!body || matchesEmpty(body) || isInlineSafe(body, ctx.sourceSymbols)) return null;
+		if (!body || matchesEmpty(body) || isInlineSafe(body, ctx.sourceSymbols) || isBareWordReference(body, ctx.word)) return null;
 		if (mintAddsNodeLevel(body, counter.supertypeNames?.has(name) === true) || coveredByAuthoredGroup(body, ctx)) return null;
 		const promoted = promoteExistingHiddenRuleName(name, parentKind, ctx, counter, 'arm');
 		if (!promoted) return null;

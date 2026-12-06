@@ -192,8 +192,7 @@ export {
 	coerceToBlankline as buildBlankline,
 	coerceToDoubleBlankline as buildDoubleBlankline,
 	coerceToIndent as buildIndent,
-	coerceToDedent as buildDedent,
-	coerceToTypeIdentifier as buildTypeIdentifier
+	coerceToDedent as buildDedent
 } from './coerce.js';
 
 export const castExpression$seated: Seat<

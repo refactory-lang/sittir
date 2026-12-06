@@ -57,12 +57,8 @@ impl EngineGrammar for JavaGrammar {
         render::kind_ids::kind_name_from_id(kind)
     }
 
-    fn shows(self) -> fn(sittir_core::types::KindId) -> bool {
-        <AnyNode as sittir_core::read::ReadNode>::shows
-    }
-
-    fn relaxes(self) -> fn(sittir_core::types::KindId, sittir_core::types::KindId) -> bool {
-        render::kind_ids::relaxes
+    fn decided_kind(self) -> fn(sittir_core::types::KindId, sittir_core::types::KindId) -> sittir_core::types::KindId {
+        render::kind_ids::decided_kind
     }
 
     type Trivia = render::node::TriviaNode;

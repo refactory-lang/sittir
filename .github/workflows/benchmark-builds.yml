@@ -75,3 +75,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci/paired-refs/build-store.mts prune 14 "$RUNNER_TEMP/addons/store/master"
+      - name: Keep the newest 10 bundles per kind, and master's current ones
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/paired-refs/build-store.mts cap 10 "$RUNNER_TEMP/addons/store/master"

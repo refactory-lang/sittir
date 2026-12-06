@@ -223,8 +223,8 @@ const clause_bounds_removed$218_type = (value: clause_bounds_removed$218_type$It
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -239,7 +239,7 @@ const clause_bounds_removed$218_type = (value: clause_bounds_removed$218_type$It
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('clause.bounds.removed.type', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -296,12 +296,12 @@ const clause_bounds_use$249_bounds$item = (value: clause_bounds_use$249_bounds$i
 		return unnumbered('clause.bounds.use.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [239, 485])) return value;
+		if (seated(value, [1, 239])) return value;
 		return unseated('clause.bounds.use.bounds', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.bounds.use.bounds', value);
+			return identifier$1(value);
 		case undefined:
 		case 'lifetime':
 		case 'identifier.lifetime':
@@ -329,7 +329,7 @@ const clause_import_alias$228_name = (value: clause_import_alias$228_name$Item) 
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -341,14 +341,14 @@ const clause_import_alias$228_name = (value: clause_import_alias$228_name$Item) 
 		return unnumbered('clause.import.alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 131, 263, 482])) return value;
+		if (seated(value, [1, 129, 130, 131, 263, 481])) return value;
 		return unseated('clause.import.alias.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -417,7 +417,7 @@ const clause_import_list$227_useClauses$item = (value: clause_import_list$227_us
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -429,7 +429,7 @@ const clause_import_list$227_useClauses$item = (value: clause_import_list$227_us
 		return unnumbered('clause.import.list.useClauses', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 131, 226, 227, 228, 229, 263, 482])) return value;
+		if (seated(value, [1, 129, 130, 131, 226, 227, 228, 229, 263, 481])) return value;
 		return unseated('clause.import.list.useClauses', value);
 	}
 	switch (value.$path) {
@@ -448,7 +448,7 @@ const clause_import_list$227_useClauses$item = (value: clause_import_list$227_us
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -497,7 +497,7 @@ const clause_import_list_scoped$226_path = (value: clause_import_list_scoped$226
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -509,14 +509,14 @@ const clause_import_list_scoped$226_path = (value: clause_import_list_scoped$226
 		return unnumbered('clause.import.list.scoped.path', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 131, 263, 482])) return value;
+		if (seated(value, [1, 129, 130, 131, 263, 481])) return value;
 		return unseated('clause.import.list.scoped.path', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -753,12 +753,7 @@ const clause_let$288_pattern = (value: clause_let$288_pattern$Item) => {
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (
-				(value.type === undefined ||
-					[265, 485].includes(pattern_expression_call_construct$319_type$kind(value.type) ?? -1)) &&
-				value.type !== undefined &&
-				value.arguments === undefined
-			)
+			if (value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
 			return pattern_expression_call_construct$318(value);
 		case 'generic':
@@ -2898,8 +2893,8 @@ const clause_where_predicate$212_bounds$item = (value: clause_where_predicate$21
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 217, 218, 236, 239, 240, 242, 243,
-					244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 217, 218, 236, 239, 240, 242, 243,
+					244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -2917,7 +2912,7 @@ const clause_where_predicate$212_bounds$item = (value: clause_where_predicate$21
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('clause.where.predicate.bounds', value);
+			return identifier$1(value);
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$239(value);
@@ -3067,8 +3062,8 @@ const clause_where_predicate$212_left = (value: clause_where_predicate$212_left$
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 217, 239, 240, 243, 246, 252, 253, 265,
-					341, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 217, 239, 240, 243, 246, 252, 253, 265,
+					341, 389, 390
 				]
 			)
 		)
@@ -3080,7 +3075,7 @@ const clause_where_predicate$212_left = (value: clause_where_predicate$212_left$
 		case 'clause.bounds.higher_ranked':
 			return unbuilt('clause.where.predicate.left', value);
 		case 'identifier':
-			return unbuilt('clause.where.predicate.left', value);
+			return identifier$1(value);
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$239(value);
@@ -3259,8 +3254,8 @@ const declaration_constant$205_type = (value: declaration_constant$205_type$Item
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -3275,7 +3270,7 @@ const declaration_constant$205_type = (value: declaration_constant$205_type$Item
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('declaration.constant.type', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -6232,8 +6227,8 @@ const declaration_parameter_receiver$440_type = (value: declaration_parameter_re
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -6248,7 +6243,7 @@ const declaration_parameter_receiver$440_type = (value: declaration_parameter_re
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('declaration.parameter.receiver.type', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -6507,12 +6502,7 @@ const declaration_parameter_variadic$232_pattern = (value: declaration_parameter
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (
-				(value.type === undefined ||
-					[265, 485].includes(pattern_expression_call_construct$319_type$kind(value.type) ?? -1)) &&
-				value.type !== undefined &&
-				value.arguments === undefined
-			)
+			if (value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
 			return pattern_expression_call_construct$318(value);
 		case 'generic':
@@ -6687,8 +6677,8 @@ const declaration_type_parameter$221_bounds$item = (value: declaration_type_para
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 217, 218, 236, 239, 240, 242, 243,
-					244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 217, 218, 236, 239, 240, 242, 243,
+					244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -6706,7 +6696,7 @@ const declaration_type_parameter$221_bounds$item = (value: declaration_type_para
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('declaration.type_parameter.bounds', value);
+			return identifier$1(value);
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$239(value);
@@ -6879,8 +6869,8 @@ const declaration_type_parameter$221_default = (value: declaration_type_paramete
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -6895,7 +6885,7 @@ const declaration_type_parameter$221_default = (value: declaration_type_paramete
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('declaration.type_parameter.default', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -6949,12 +6939,12 @@ const declaration_type_parameter$221_name = (value: declaration_type_parameter$2
 		return unnumbered('declaration.type_parameter.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [485])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('declaration.type_parameter.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.type_parameter.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('declaration.type_parameter.name', value);
 	}
@@ -7096,8 +7086,8 @@ const declaration_type_parameter_lifetime$222_bounds$item = (
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 217, 218, 236, 239, 240, 242, 243,
-					244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 217, 218, 236, 239, 240, 242, 243,
+					244, 246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -7115,7 +7105,7 @@ const declaration_type_parameter_lifetime$222_bounds$item = (
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('declaration.type_parameter.lifetime.bounds', value);
+			return identifier$1(value);
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$239(value);
@@ -7491,8 +7481,8 @@ const declaration_type_parameter_value$220_type = (value: declaration_type_param
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -7507,7 +7497,7 @@ const declaration_type_parameter_value$220_type = (value: declaration_type_param
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('declaration.type_parameter.value.type', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -7894,8 +7884,8 @@ const declaration_variable$206_type = (value: declaration_variable$206_type$Item
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -7910,7 +7900,7 @@ const declaration_variable$206_type = (value: declaration_variable$206_type$Item
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('declaration.variable.type', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -8808,12 +8798,7 @@ const declaration_variable$223_name = (value: declaration_variable$223_name$Item
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (
-				(value.type === undefined ||
-					[265, 485].includes(pattern_expression_call_construct$319_type$kind(value.type) ?? -1)) &&
-				value.type !== undefined &&
-				value.arguments === undefined
-			)
+			if (value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
 			return pattern_expression_call_construct$318(value);
 		case 'generic':
@@ -8986,8 +8971,8 @@ const declaration_variable$223_type = (value: declaration_variable$223_type$Item
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -9002,7 +8987,7 @@ const declaration_variable$223_type = (value: declaration_variable$223_type$Item
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('declaration.variable.type', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -20901,12 +20886,12 @@ const element_struct_field$285_name = (value: element_struct_field$285_name$Item
 		return unnumbered('element.struct.field.name', 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [141, 142, 143, 144, 331, 479])) return value;
+		if (seated(value, [1, 141, 142, 143, 144, 331])) return value;
 		return unseated('element.struct.field.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('element.struct.field.name', value);
+			return identifier$1(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$141(value);
@@ -21555,12 +21540,12 @@ const element_type_binding$251_name = (value: element_type_binding$251_name$Item
 		return unnumbered('element.type_binding.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [485])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('element.type_binding.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('element.type_binding.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('element.type_binding.name', value);
 	}
@@ -21694,8 +21679,8 @@ const element_type_binding$251_type = (value: element_type_binding$251_type$Item
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -21710,7 +21695,7 @@ const element_type_binding$251_type = (value: element_type_binding$251_type$Item
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('element.type_binding.type', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -59149,8 +59134,8 @@ const expression_cast_conversion$273_type = (value: expression_cast_conversion$2
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -59165,7 +59150,7 @@ const expression_cast_conversion$273_type = (value: expression_cast_conversion$2
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('expression.cast.conversion.type', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -61118,12 +61103,12 @@ const expression_collection_struct$282_name = (value: expression_collection_stru
 		return unnumbered('expression.collection.struct.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [247, 264, 485])) return value;
+		if (seated(value, [1, 247, 264])) return value;
 		return unseated('expression.collection.struct.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.collection.struct.name', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$264(value);
@@ -62012,8 +61997,8 @@ const expression_lambda$370_returnType = (value: expression_lambda$370_returnTyp
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -62028,7 +62013,7 @@ const expression_lambda$370_returnType = (value: expression_lambda$370_returnTyp
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('expression.lambda.returnType', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -67056,12 +67041,12 @@ const expression_member$308_property = (value: expression_member$308_property$It
 		return unnumbered('expression.member.property', 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [141, 142, 143, 144, 331, 479])) return value;
+		if (seated(value, [1, 141, 142, 143, 144, 331])) return value;
 		return unseated('expression.member.property', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.member.property', value);
+			return identifier$1(value);
 		case 'integer':
 		case 'literal.number.integer':
 			return literal_number_integer$141(value);
@@ -80800,7 +80785,7 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263_qual
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -80812,14 +80797,14 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263_qual
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 131, 237, 247, 263, 482])) return value;
+		if (seated(value, [1, 129, 130, 131, 237, 247, 263, 481])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -80856,12 +80841,12 @@ const identifier_qualified$264_name = (value: identifier_qualified$264_name$Item
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [485])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -80894,7 +80879,7 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$264_qual
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -80906,14 +80891,14 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$264_qual
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 131, 247, 263, 482])) return value;
+		if (seated(value, [1, 129, 130, 131, 247, 263, 481])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -80950,12 +80935,12 @@ const identifier_qualified$265_name = (value: identifier_qualified$265_name$Item
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [485])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -80988,7 +80973,7 @@ const identifier_qualified$265_qualifier = (value: identifier_qualified$265_qual
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -81000,14 +80985,14 @@ const identifier_qualified$265_qualifier = (value: identifier_qualified$265_qual
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 131, 237, 246, 247, 263, 482])) return value;
+		if (seated(value, [1, 129, 130, 131, 237, 246, 247, 263, 481])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -81660,12 +81645,7 @@ const pattern_as$325_pattern = (value: pattern_as$325_pattern$Item) => {
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (
-				(value.type === undefined ||
-					[265, 485].includes(pattern_expression_call_construct$319_type$kind(value.type) ?? -1)) &&
-				value.type !== undefined &&
-				value.arguments === undefined
-			)
+			if (value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
 			return pattern_expression_call_construct$318(value);
 		case 'generic':
@@ -81929,12 +81909,7 @@ const pattern_expression_call_construct$318_arguments$item = (
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (
-				(value.type === undefined ||
-					[265, 485].includes(pattern_expression_call_construct$319_type$kind(value.type) ?? -1)) &&
-				value.type !== undefined &&
-				value.arguments === undefined
-			)
+			if (value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
 			return pattern_expression_call_construct$318(value);
 		case 'generic':
@@ -82065,12 +82040,12 @@ const pattern_expression_call_construct$319_type = (value: pattern_expression_ca
 		return unnumbered('pattern.expression.call.construct.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [265, 485])) return value;
+		if (seated(value, [1, 265])) return value;
 		return unseated('pattern.expression.call.construct.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.expression.call.construct.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
@@ -82079,37 +82054,6 @@ const pattern_expression_call_construct$319_type = (value: pattern_expression_ca
 			return unbuilt('pattern.expression.call.construct.type', value);
 		default:
 			return unbuilt('pattern.expression.call.construct.type', value);
-	}
-};
-type pattern_expression_call_construct$319_type$kind$Item =
-	| Text<RustMap, 'identifier'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['nodes']['identifier.qualified']
-	| BuildInput<RustMap, 'type.generic.turbofish'>
-	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
-	| RustMap['nodes']['type.generic.turbofish'];
-const pattern_expression_call_construct$319_type$kind = (
-	value: pattern_expression_call_construct$319_type$kind$Item
-): number | undefined => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value).$type;
-		return b.identifier(value).$type;
-	}
-	if (typeof value === 'number') {
-		return undefined;
-	}
-	if (isNode(value)) return value.$type;
-	switch (value.$path) {
-		case 'identifier':
-			return 485;
-		case 'qualified':
-		case 'identifier.qualified':
-			return 265;
-		default:
-			return undefined;
 	}
 };
 type pattern_generic$315_name$Item =
@@ -82380,12 +82324,7 @@ const pattern_list$317_elements$item = (value: pattern_list$317_elements$item$It
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (
-				(value.type === undefined ||
-					[265, 485].includes(pattern_expression_call_construct$319_type$kind(value.type) ?? -1)) &&
-				value.type !== undefined &&
-				value.arguments === undefined
-			)
+			if (value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
 			return pattern_expression_call_construct$318(value);
 		case 'generic':
@@ -82681,12 +82620,7 @@ const pattern_or$387_left = (value: pattern_or$387_left$Item) => {
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (
-				(value.type === undefined ||
-					[265, 485].includes(pattern_expression_call_construct$319_type$kind(value.type) ?? -1)) &&
-				value.type !== undefined &&
-				value.arguments === undefined
-			)
+			if (value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
 			return pattern_expression_call_construct$318(value);
 		case 'generic':
@@ -82952,12 +82886,7 @@ const pattern_or$387_right = (value: pattern_or$387_right$Item) => {
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (
-				(value.type === undefined ||
-					[265, 485].includes(pattern_expression_call_construct$319_type$kind(value.type) ?? -1)) &&
-				value.type !== undefined &&
-				value.arguments === undefined
-			)
+			if (value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
 			return pattern_expression_call_construct$318(value);
 		case 'generic':
@@ -83223,12 +83152,7 @@ const pattern_or$388_right = (value: pattern_or$388_right$Item) => {
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (
-				(value.type === undefined ||
-					[265, 485].includes(pattern_expression_call_construct$319_type$kind(value.type) ?? -1)) &&
-				value.type !== undefined &&
-				value.arguments === undefined
-			)
+			if (value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
 			return pattern_expression_call_construct$318(value);
 		case 'generic':
@@ -83343,7 +83267,7 @@ const pattern_range$422_start = (value: pattern_range$422_start$Item) => {
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -83367,7 +83291,7 @@ const pattern_range$422_start = (value: pattern_range$422_start$Item) => {
 				value,
 				[
 					1, 118, 119, 129, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332,
-					333, 334, 336, 368, 482
+					333, 334, 336, 368, 481
 				]
 			)
 		)
@@ -83378,7 +83302,7 @@ const pattern_range$422_start = (value: pattern_range$422_start$Item) => {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -83530,7 +83454,7 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$420_end$
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -83554,7 +83478,7 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$420_end$
 				value,
 				[
 					1, 118, 119, 129, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332,
-					333, 334, 336, 368, 482
+					333, 334, 336, 368, 481
 				]
 			)
 		)
@@ -83565,7 +83489,7 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$420_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -83717,7 +83641,7 @@ const pattern_range_exclusive$421_end = (value: pattern_range_exclusive$421_end$
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -83741,7 +83665,7 @@ const pattern_range_exclusive$421_end = (value: pattern_range_exclusive$421_end$
 				value,
 				[
 					1, 118, 119, 129, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332,
-					333, 334, 336, 368, 482
+					333, 334, 336, 368, 481
 				]
 			)
 		)
@@ -83752,7 +83676,7 @@ const pattern_range_exclusive$421_end = (value: pattern_range_exclusive$421_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -83904,7 +83828,7 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$421_st
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -83928,7 +83852,7 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$421_st
 				value,
 				[
 					1, 118, 119, 129, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332,
-					333, 334, 336, 368, 482
+					333, 334, 336, 368, 481
 				]
 			)
 		)
@@ -83939,7 +83863,7 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$421_st
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -84091,7 +84015,7 @@ const pattern_range_exclusive$422_start = (value: pattern_range_exclusive$422_st
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -84115,7 +84039,7 @@ const pattern_range_exclusive$422_start = (value: pattern_range_exclusive$422_st
 				value,
 				[
 					1, 118, 119, 129, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332,
-					333, 334, 336, 368, 482
+					333, 334, 336, 368, 481
 				]
 			)
 		)
@@ -84126,7 +84050,7 @@ const pattern_range_exclusive$422_start = (value: pattern_range_exclusive$422_st
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -84278,7 +84202,7 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$420_end$
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -84302,7 +84226,7 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$420_end$
 				value,
 				[
 					1, 118, 119, 129, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332,
-					333, 334, 336, 368, 482
+					333, 334, 336, 368, 481
 				]
 			)
 		)
@@ -84313,7 +84237,7 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$420_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -84465,7 +84389,7 @@ const pattern_range_inclusive$421_end = (value: pattern_range_inclusive$421_end$
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -84489,7 +84413,7 @@ const pattern_range_inclusive$421_end = (value: pattern_range_inclusive$421_end$
 				value,
 				[
 					1, 118, 119, 129, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332,
-					333, 334, 336, 368, 482
+					333, 334, 336, 368, 481
 				]
 			)
 		)
@@ -84500,7 +84424,7 @@ const pattern_range_inclusive$421_end = (value: pattern_range_inclusive$421_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -84652,7 +84576,7 @@ const pattern_range_inclusive$421_start = (value: pattern_range_inclusive$421_st
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -84676,7 +84600,7 @@ const pattern_range_inclusive$421_start = (value: pattern_range_inclusive$421_st
 				value,
 				[
 					1, 118, 119, 129, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332,
-					333, 334, 336, 368, 482
+					333, 334, 336, 368, 481
 				]
 			)
 		)
@@ -84687,7 +84611,7 @@ const pattern_range_inclusive$421_start = (value: pattern_range_inclusive$421_st
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -84839,7 +84763,7 @@ const pattern_range_inclusive_legacy$421_end = (value: pattern_range_inclusive_l
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -84863,7 +84787,7 @@ const pattern_range_inclusive_legacy$421_end = (value: pattern_range_inclusive_l
 				value,
 				[
 					1, 118, 119, 129, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332,
-					333, 334, 336, 368, 482
+					333, 334, 336, 368, 481
 				]
 			)
 		)
@@ -84874,7 +84798,7 @@ const pattern_range_inclusive_legacy$421_end = (value: pattern_range_inclusive_l
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -85026,7 +84950,7 @@ const pattern_range_inclusive_legacy$421_start = (value: pattern_range_inclusive
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -85050,7 +84974,7 @@ const pattern_range_inclusive_legacy$421_start = (value: pattern_range_inclusive
 				value,
 				[
 					1, 118, 119, 129, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 263, 329, 330, 331, 332,
-					333, 334, 336, 368, 482
+					333, 334, 336, 368, 481
 				]
 			)
 		)
@@ -85061,7 +84985,7 @@ const pattern_range_inclusive_legacy$421_start = (value: pattern_range_inclusive
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -85386,12 +85310,7 @@ const pattern_reference_value$326_pattern = (value: pattern_reference_value$326_
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (
-				(value.type === undefined ||
-					[265, 485].includes(pattern_expression_call_construct$319_type$kind(value.type) ?? -1)) &&
-				value.type !== undefined &&
-				value.arguments === undefined
-			)
+			if (value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
 			return pattern_expression_call_construct$318(value);
 		case 'generic':
@@ -85432,12 +85351,12 @@ const pattern_struct_field$415_name = (value: pattern_struct_field$415_name$Item
 		return unnumbered('pattern.struct.field.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [483])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('pattern.struct.field.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.struct.field.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('pattern.struct.field.name', value);
 	}
@@ -85455,12 +85374,12 @@ const pattern_struct_field$416_name = (value: pattern_struct_field$416_name$Item
 		return unnumbered('pattern.struct.field.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [479])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('pattern.struct.field.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.struct.field.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('pattern.struct.field.name', value);
 	}
@@ -85687,12 +85606,7 @@ const pattern_struct_field$416_pattern = (value: pattern_struct_field$416_patter
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (
-				(value.type === undefined ||
-					[265, 485].includes(pattern_expression_call_construct$319_type$kind(value.type) ?? -1)) &&
-				value.type !== undefined &&
-				value.arguments === undefined
-			)
+			if (value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
 			return pattern_expression_call_construct$318(value);
 		case 'generic':
@@ -85987,12 +85901,7 @@ const pattern_tuple$316_elements$item = (value: pattern_tuple$316_elements$item$
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (
-				(value.type === undefined ||
-					[265, 485].includes(pattern_expression_call_construct$319_type$kind(value.type) ?? -1)) &&
-				value.type !== undefined &&
-				value.arguments === undefined
-			)
+			if (value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
 			return pattern_expression_call_construct$318(value);
 		case 'generic':
@@ -100178,7 +100087,7 @@ const statement_import$224_argument = (value: statement_import$224_argument$Item
 			case 'crate':
 				return 130;
 			case 'self':
-				return 482;
+				return 481;
 			case 'super':
 				return 129;
 			default:
@@ -100190,7 +100099,7 @@ const statement_import$224_argument = (value: statement_import$224_argument$Item
 		return unnumbered('statement.import.argument', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 131, 226, 227, 228, 229, 263, 482])) return value;
+		if (seated(value, [1, 129, 130, 131, 226, 227, 228, 229, 263, 481])) return value;
 		return unseated('statement.import.argument', value);
 	}
 	switch (value.$path) {
@@ -100209,7 +100118,7 @@ const statement_import$224_argument = (value: statement_import$224_argument$Item
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$482(value);
+			if (value.$value === 'self') return identifier$481(value);
 			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
@@ -104173,12 +104082,7 @@ const statement_loop_for_each$299_target = (value: statement_loop_for_each$299_t
 			return pattern_as$325(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
-			if (
-				(value.type === undefined ||
-					[265, 485].includes(pattern_expression_call_construct$319_type$kind(value.type) ?? -1)) &&
-				value.type !== undefined &&
-				value.arguments === undefined
-			)
+			if (value.type !== undefined && value.arguments === undefined)
 				return pattern_expression_call_construct$319(value);
 			return pattern_expression_call_construct$318(value);
 		case 'generic':
@@ -108062,8 +107966,8 @@ const type_array$240_element = (value: type_array$240_element$Item) => {
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -108078,7 +107982,7 @@ const type_array$240_element = (value: type_array$240_element$Item) => {
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('type.array.element', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -108873,8 +108777,8 @@ const type_bounded$248_left = (value: type_bounded$248_left$Item) => {
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 239, 240, 242, 243, 244,
-					246, 248, 249, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 239, 240, 242, 243, 244,
+					246, 248, 249, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -108892,7 +108796,7 @@ const type_bounded$248_left = (value: type_bounded$248_left$Item) => {
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('type.bounded.left', value);
+			return identifier$1(value);
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$239(value);
@@ -109071,8 +108975,8 @@ const type_bounded$248_right = (value: type_bounded$248_right$Item) => {
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 239, 240, 242, 243, 244,
-					246, 248, 249, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 239, 240, 242, 243, 244,
+					246, 248, 249, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -109090,7 +108994,7 @@ const type_bounded$248_right = (value: type_bounded$248_right$Item) => {
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('type.bounded.right', value);
+			return identifier$1(value);
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$239(value);
@@ -109264,8 +109168,8 @@ const type_bracketed$237_type = (value: type_bracketed$237_type$Item) => {
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 238, 240, 242, 243, 244,
-					246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 238, 240, 242, 243, 244,
+					246, 248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -109280,7 +109184,7 @@ const type_bracketed$237_type = (value: type_bracketed$237_type$Item) => {
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('type.bracketed.type', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -109350,7 +109254,7 @@ const type_dynamic$256_trait = (value: type_dynamic$256_trait$Item) => {
 		return unnumbered('type.dynamic.trait', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [217, 242, 243, 246, 265, 383, 384, 485])) return value;
+		if (seated(value, [1, 217, 242, 243, 246, 265, 383, 384])) return value;
 		return unseated('type.dynamic.trait', value);
 	}
 	switch (value.$path) {
@@ -109358,7 +109262,7 @@ const type_dynamic$256_trait = (value: type_dynamic$256_trait$Item) => {
 		case 'clause.bounds.higher_ranked':
 			return unbuilt('type.dynamic.trait', value);
 		case 'identifier':
-			return unbuilt('type.dynamic.trait', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
@@ -109391,12 +109295,12 @@ const type_generic$246_type = (value: type_generic$246_type$Item) => {
 		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 265, 485])) return value;
+		if (seated(value, [1, 265])) return value;
 		return unseated('type.generic.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.generic.type', value);
+			return identifier$1(value);
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -109437,12 +109341,12 @@ const type_generic_turbofish$247_type = (value: type_generic_turbofish$247_type$
 		return unnumbered('type.generic.turbofish.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [263, 485])) return value;
+		if (seated(value, [1, 263])) return value;
 		return unseated('type.generic.turbofish.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.generic.turbofish.type', value);
+			return identifier$1(value);
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -109596,8 +109500,8 @@ const type_pointer$389_type = (value: type_pointer$389_type$Item) => {
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -109612,7 +109516,7 @@ const type_pointer$389_type = (value: type_pointer$389_type$Item) => {
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('type.pointer.type', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -109782,8 +109686,8 @@ const type_pointer$390_type = (value: type_pointer$390_type$Item) => {
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -109798,7 +109702,7 @@ const type_pointer$390_type = (value: type_pointer$390_type$Item) => {
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('type.pointer.type', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -109968,8 +109872,8 @@ const type_qualified$238_alias = (value: type_qualified$238_alias$Item) => {
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -109984,7 +109888,7 @@ const type_qualified$238_alias = (value: type_qualified$238_alias$Item) => {
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('type.qualified.alias', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -110154,8 +110058,8 @@ const type_qualified$238_type = (value: type_qualified$238_type$Item) => {
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -110170,7 +110074,7 @@ const type_qualified$238_type = (value: type_qualified$238_type$Item) => {
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('type.qualified.type', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -110356,8 +110260,8 @@ const type_reference$252_type = (value: type_reference$252_type$Item) => {
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -110372,7 +110276,7 @@ const type_reference$252_type = (value: type_reference$252_type$Item) => {
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('type.reference.type', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -110542,8 +110446,8 @@ const type_tuple$243_types$item = (value: type_tuple$243_types$item$Item) => {
 			seated(
 				value,
 				[
-					59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
-					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390, 485
+					1, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 131, 218, 236, 240, 242, 243, 244, 246,
+					248, 252, 253, 254, 255, 256, 259, 265, 341, 383, 384, 389, 390
 				]
 			)
 		)
@@ -110558,7 +110462,7 @@ const type_tuple$243_types$item = (value: type_tuple$243_types$item$Item) => {
 		case 'expression.call.macro':
 			return expression_call_macro$259(value);
 		case 'identifier':
-			return unbuilt('type.tuple.types', value);
+			return identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -112145,10 +112049,10 @@ const identifier$130 = (input: PathInput<RustMap, 'identifier'>) => {
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return 130;
 };
-const identifier$482 = (input: PathInput<RustMap, 'identifier'>) => {
+const identifier$481 = (input: PathInput<RustMap, 'identifier'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 482;
+	return 481;
 };
 const identifier_label$303 = (input: PathInput<RustMap, 'identifier.label'>): ReturnType<typeof b.label> => {
 	const unroutedSlot = unroutedIn(input, ['name']);
@@ -114219,9 +114123,6 @@ const expression_unit = (input: PathInput<RustMap, 'expression.unit'>) => {
 const expression_yield = (input: PathInput<RustMap, 'expression.yield'>) => {
 	return expression_yield$275(input);
 };
-const identifier = (input: PathInput<RustMap, 'identifier'>) => {
-	return identifier$1(input);
-};
 const identifier_label = (input: PathInput<RustMap, 'identifier.label'>) => {
 	return identifier_label$303(input);
 };
@@ -114305,16 +114206,6 @@ const modifier_visibility_public = (input: PathInput<RustMap, 'modifier.visibili
 };
 const pattern_as = (input: PathInput<RustMap, 'pattern.as'>) => {
 	return pattern_as$325(input);
-};
-const pattern_expression_call_construct = (input: PathInput<RustMap, 'pattern.expression.call.construct'>) => {
-	if (
-		(input.type === undefined ||
-			[265, 485].includes(pattern_expression_call_construct$319_type$kind(input.type) ?? -1)) &&
-		input.type !== undefined &&
-		input.arguments === undefined
-	)
-		return pattern_expression_call_construct$319(input);
-	return pattern_expression_call_construct$318(input);
 };
 const pattern_generic = (input: PathInput<RustMap, 'pattern.generic'>) => {
 	return pattern_generic$315(input);
@@ -114630,12 +114521,12 @@ export const portableBuild = {
 		unit: expression_unit,
 		yield: expression_yield
 	},
-	identifier: Object.assign(identifier, {
+	identifier: {
 		label: identifier_label,
 		lifetime: identifier_lifetime,
 		metavariable: identifier_metavariable,
 		receiver: identifier_receiver
-	}),
+	},
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		number: {
@@ -114657,7 +114548,6 @@ export const portableBuild = {
 	modifier: { extern: modifier_extern, visibility: { public: modifier_visibility_public } },
 	pattern: {
 		as: pattern_as,
-		expression: { call: { construct: pattern_expression_call_construct } },
 		generic: pattern_generic,
 		list: pattern_list,
 		mutable: pattern_mutable,

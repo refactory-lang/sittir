@@ -191,15 +191,15 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildTypePattern']>
 	) => ReturnType<Table['buildTypePattern']>;
 	readonly typePattern: Table['buildTypePattern'] & { readonly identifier: Routes<Table>['typePattern$identifier'] };
-	readonly genericType$typeIdentifier: <
+	readonly genericType$identifier: <
 		const V extends OmitEach<ArgsOf<Table['buildGenericType']>[0], 'content'> & {
-			content: ArgsOf<Table['buildTypeIdentifier']>[0];
+			content: ArgsOf<Table['buildIdentifier']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildGenericType']>[0], 'content'> & { content: ArgsOf<Table['buildTypeIdentifier']>[0] }
+				OmitEach<ArgsOf<Table['buildGenericType']>[0], 'content'> & { content: ArgsOf<Table['buildIdentifier']> }
 			>,
 		options?: OptionsArg<Table['buildGenericType']>
 	) => ReturnType<Table['buildGenericType']>;
@@ -216,7 +216,7 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildGenericType']>
 	) => ReturnType<Table['buildGenericType']>;
 	readonly genericType: Table['buildGenericType'] & {
-		readonly typeIdentifier: Routes<Table>['genericType$typeIdentifier'];
+		readonly identifier: Routes<Table>['genericType$identifier'];
 		readonly scopedTypeIdentifier: Routes<Table>['genericType$scopedTypeIdentifier'];
 	};
 	readonly recordPattern$identifier: <
@@ -242,16 +242,16 @@ export interface Routes<Table extends AnyTable> {
 			>,
 		options?: OptionsArg<Table['buildRecordPattern']>
 	) => ReturnType<Table['buildRecordPattern']>;
-	readonly recordPattern$genericType$typeIdentifier: <
+	readonly recordPattern$genericType$identifier: <
 		const V extends OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['genericType$typeIdentifier']>;
+			content: ArgsOf<Routes<Table>['genericType$identifier']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRecordPattern']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['genericType$typeIdentifier']>;
+					content: ArgsOf<Routes<Table>['genericType$identifier']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildRecordPattern']>
@@ -273,7 +273,7 @@ export interface Routes<Table extends AnyTable> {
 	readonly recordPattern: Table['buildRecordPattern'] & {
 		readonly identifier: Routes<Table>['recordPattern$identifier'];
 		readonly genericType: Routes<Table>['recordPattern$genericType'] & {
-			readonly typeIdentifier: Routes<Table>['recordPattern$genericType$typeIdentifier'];
+			readonly identifier: Routes<Table>['recordPattern$genericType$identifier'];
 			readonly scopedTypeIdentifier: Routes<Table>['recordPattern$genericType$scopedTypeIdentifier'];
 		};
 	};
@@ -290,14 +290,14 @@ export interface Routes<Table extends AnyTable> {
 	readonly pattern$recordPattern$genericType: Seat<
 		ArgsOf<
 			Routes<Table>['recordPattern$genericType'] & {
-				readonly typeIdentifier: Routes<Table>['recordPattern$genericType$typeIdentifier'];
+				readonly identifier: Routes<Table>['recordPattern$genericType$identifier'];
 				readonly scopedTypeIdentifier: Routes<Table>['recordPattern$genericType$scopedTypeIdentifier'];
 			}
 		>,
 		ReturnType<typeof F.buildPattern>
 	>;
-	readonly pattern$recordPattern$genericType$typeIdentifier: Seat<
-		ArgsOf<Routes<Table>['recordPattern$genericType$typeIdentifier']>,
+	readonly pattern$recordPattern$genericType$identifier: Seat<
+		ArgsOf<Routes<Table>['recordPattern$genericType$identifier']>,
 		ReturnType<typeof F.buildPattern>
 	>;
 	readonly pattern$recordPattern$genericType$scopedTypeIdentifier: Seat<
@@ -311,7 +311,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly recordPattern: Routes<Table>['pattern$recordPattern'] & {
 			readonly identifier: Routes<Table>['pattern$recordPattern$identifier'];
 			readonly genericType: Routes<Table>['pattern$recordPattern$genericType'] & {
-				readonly typeIdentifier: Routes<Table>['pattern$recordPattern$genericType$typeIdentifier'];
+				readonly identifier: Routes<Table>['pattern$recordPattern$genericType$identifier'];
 				readonly scopedTypeIdentifier: Routes<Table>['pattern$recordPattern$genericType$scopedTypeIdentifier'];
 			};
 		};
@@ -1269,12 +1269,14 @@ export interface Ir<Table extends AnyTable> {
 	readonly type: { readonly annotated: Table['buildAnnotatedType'] };
 	readonly unannotatedType: {
 		readonly boolean: typeof F.buildBooleanType;
+		readonly identifier: typeof F.buildIdentifier;
 		readonly scopedIdentifier: Table['buildScopedTypeIdentifier'];
 		readonly generic: Routes<Table>['genericType'];
 		readonly array: Table['buildArrayType'];
 	};
 	readonly simpleType: {
 		readonly boolean: typeof F.buildBooleanType;
+		readonly identifier: typeof F.buildIdentifier;
 		readonly scopedIdentifier: Table['buildScopedTypeIdentifier'];
 		readonly generic: Routes<Table>['genericType'];
 	};
@@ -1436,15 +1438,15 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 	const typePattern: Routes<Table>['typePattern'] = Object.freeze(
 		Object.assign(delegate($at('buildTypePattern')), { identifier: typePattern$identifier } as const)
 	);
-	const genericType$typeIdentifier: Routes<Table>['genericType$typeIdentifier'] = K.genericType$typeIdentifier(
+	const genericType$identifier: Routes<Table>['genericType$identifier'] = K.genericType$identifier(
 		$at('buildGenericType'),
-		$at('buildTypeIdentifier')
+		$at('buildIdentifier')
 	);
 	const genericType$scopedTypeIdentifier: Routes<Table>['genericType$scopedTypeIdentifier'] =
 		K.genericType$scopedTypeIdentifier($at('buildGenericType'), $at('buildScopedTypeIdentifier'));
 	const genericType: Routes<Table>['genericType'] = Object.freeze(
 		Object.assign(delegate($at('buildGenericType')), {
-			typeIdentifier: genericType$typeIdentifier,
+			identifier: genericType$identifier,
 			scopedTypeIdentifier: genericType$scopedTypeIdentifier
 		} as const)
 	);
@@ -1456,8 +1458,8 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		$at('buildRecordPattern'),
 		$at('buildGenericType')
 	);
-	const recordPattern$genericType$typeIdentifier: Routes<Table>['recordPattern$genericType$typeIdentifier'] =
-		K.recordPattern$genericType$typeIdentifier($at('buildRecordPattern'), genericType.typeIdentifier);
+	const recordPattern$genericType$identifier: Routes<Table>['recordPattern$genericType$identifier'] =
+		K.recordPattern$genericType$identifier($at('buildRecordPattern'), genericType.identifier);
 	const recordPattern$genericType$scopedTypeIdentifier: Routes<Table>['recordPattern$genericType$scopedTypeIdentifier'] =
 		K.recordPattern$genericType$scopedTypeIdentifier($at('buildRecordPattern'), genericType.scopedTypeIdentifier);
 	const recordPattern: Routes<Table>['recordPattern'] = Object.freeze(
@@ -1465,7 +1467,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			identifier: recordPattern$identifier,
 			genericType: Object.freeze(
 				Object.assign(recordPattern$genericType, {
-					typeIdentifier: recordPattern$genericType$typeIdentifier,
+					identifier: recordPattern$genericType$identifier,
 					scopedTypeIdentifier: recordPattern$genericType$scopedTypeIdentifier
 				} as const)
 			)
@@ -1485,8 +1487,8 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		K.pattern$recordPattern$identifier(F.buildPattern, recordPattern.identifier);
 	const pattern$recordPattern$genericType: Routes<Table>['pattern$recordPattern$genericType'] =
 		K.pattern$recordPattern$genericType(F.buildPattern, recordPattern.genericType);
-	const pattern$recordPattern$genericType$typeIdentifier: Routes<Table>['pattern$recordPattern$genericType$typeIdentifier'] =
-		K.pattern$recordPattern$genericType$typeIdentifier(F.buildPattern, recordPattern.genericType.typeIdentifier);
+	const pattern$recordPattern$genericType$identifier: Routes<Table>['pattern$recordPattern$genericType$identifier'] =
+		K.pattern$recordPattern$genericType$identifier(F.buildPattern, recordPattern.genericType.identifier);
 	const pattern$recordPattern$genericType$scopedTypeIdentifier: Routes<Table>['pattern$recordPattern$genericType$scopedTypeIdentifier'] =
 		K.pattern$recordPattern$genericType$scopedTypeIdentifier(
 			F.buildPattern,
@@ -1502,7 +1504,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 					identifier: pattern$recordPattern$identifier,
 					genericType: Object.freeze(
 						Object.assign(pattern$recordPattern$genericType, {
-							typeIdentifier: pattern$recordPattern$genericType$typeIdentifier,
+							identifier: pattern$recordPattern$genericType$identifier,
 							scopedTypeIdentifier: pattern$recordPattern$genericType$scopedTypeIdentifier
 						} as const)
 					)
@@ -2136,12 +2138,14 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		type: Object.freeze({ annotated: $at('buildAnnotatedType') } as const),
 		unannotatedType: Object.freeze({
 			boolean: F.buildBooleanType,
+			identifier: F.buildIdentifier,
 			scopedIdentifier: $at('buildScopedTypeIdentifier'),
 			generic: genericType,
 			array: $at('buildArrayType')
 		} as const),
 		simpleType: Object.freeze({
 			boolean: F.buildBooleanType,
+			identifier: F.buildIdentifier,
 			scopedIdentifier: $at('buildScopedTypeIdentifier'),
 			generic: genericType
 		} as const),

@@ -170,6 +170,7 @@ export interface ModelSlot {
 	readonly storage: string;
 	readonly kinds: readonly string[];
 	readonly terminals: readonly string[];
+	readonly contextualKeywords?: Readonly<Record<string, readonly string[]>>;
 	readonly fixedTokens?: true;
 	readonly registered?: true;
 	readonly valueSource?: true;

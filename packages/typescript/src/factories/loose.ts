@@ -276,11 +276,6 @@ export {
 	coerceToReceiverParameterDeclaration as buildReceiverParameterDeclaration,
 	coerceToFormalParametersElementsReceiver as buildFormalParametersElementsReceiver,
 	coerceToFormalParametersElementsReceiverGroup as buildFormalParametersElementsReceiverGroup,
-	coerceToStatementIdentifier as buildStatementIdentifier,
-	coerceToShorthandPropertyIdentifier as buildShorthandPropertyIdentifier,
-	coerceToShorthandPropertyIdentifierPattern as buildShorthandPropertyIdentifierPattern,
-	coerceToPropertyIdentifier as buildPropertyIdentifier,
-	coerceToTypeIdentifier as buildTypeIdentifier,
 	coerceToInterfaceBody as buildInterfaceBody,
 	coerceToThisType as buildThisType
 } from './coerce.js';

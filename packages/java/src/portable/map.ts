@@ -740,7 +740,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type_parameter': {
 			readonly bounds: V.Read<JavaMap, 'clause.bounds'>;
-			readonly $forms: V.Form<'typeIdentifier'>;
+			readonly $forms: V.Form<'identifier'>;
 		};
 		readonly 'declaration.variable': {
 			readonly declarators: V.Unmapped<'java:variable_declarator'>;
@@ -7220,7 +7220,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'expression.update.decrement': TSKindId.UpdateExpressionPostfix | TSKindId.UpdateExpressionPrefix;
 			readonly 'expression.update.increment': TSKindId.UpdateExpressionPostfix | TSKindId.UpdateExpressionPrefix;
 			readonly file: TSKindId.Program;
-			readonly identifier: TSKindId.Identifier | TSKindId.TypeIdentifier;
+			readonly identifier: TSKindId.Identifier;
 			readonly 'identifier.qualified': TSKindId.ScopedIdentifier | TSKindId.ScopedTypeIdentifier;
 			readonly 'identifier.receiver': TSKindId.This;
 			readonly 'identifier.super': TSKindId.Super;

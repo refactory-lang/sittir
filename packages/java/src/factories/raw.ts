@@ -208,7 +208,6 @@ export const buildBlankline = O.buildBlankline;
 export const buildDoubleBlankline = O.buildDoubleBlankline;
 export const buildIndent = O.buildIndent;
 export const buildDedent = O.buildDedent;
-export const buildTypeIdentifier = dispatched(() => backend().buildTypeIdentifier);
 
 export const _factoryMap = {
 	program: buildProgram,
@@ -397,7 +396,6 @@ export const _factoryMap = {
 	_blankline: buildBlankline,
 	_double_blankline: buildDoubleBlankline,
 	_indent: buildIndent,
-	_dedent: buildDedent,
-	type_identifier: buildTypeIdentifier
+	_dedent: buildDedent
 } as const;
 export type _FactoryMap = typeof _factoryMap;

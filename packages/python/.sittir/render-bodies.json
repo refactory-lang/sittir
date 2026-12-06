@@ -382,11 +382,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "expression",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "expression"
 		},
 		{
 			"kind": "seam",
@@ -2354,7 +2350,11 @@
 	"format_expression": [
 		{
 			"kind": "text",
-			"text": "{"
+			"text": "{",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -2416,11 +2416,13 @@
 						}
 					]
 				}
+			],
+			"fallback": [
+				{
+					"kind": "seam",
+					"field": "rbrace_before"
+				}
 			]
-		},
-		{
-			"kind": "seam",
-			"field": "rbrace_before"
 		},
 		{
 			"kind": "text",
@@ -3537,6 +3539,10 @@
 	],
 	"method_declaration": [
 		{
+			"kind": "seam",
+			"field": "function_definition_before"
+		},
+		{
 			"kind": "if",
 			"arms": [
 				{
@@ -3639,6 +3645,10 @@
 		{
 			"kind": "slot",
 			"name": "body"
+		},
+		{
+			"kind": "seam",
+			"field": "function_definition_after"
 		}
 	],
 	"module": [

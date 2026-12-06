@@ -122,8 +122,6 @@ enum SlotEdge {
     Content,
     /// A unit, a set flag or a count above 0: its kind.
     Unit(KindId),
-    /// The content record that shares the record's own node.
-    Shared(Address),
 }
 
 /// One answer's read of the records, with the table held for it.
@@ -234,7 +232,7 @@ impl<'t> RunNodes<'t> {
     pub fn is_source_root(&mut self, site: NodeSite) -> bool {
         self.answering(|walk| {
             let root = match site {
-                NodeSite::Record(at) => walk.node_record(at).and_then(|at| Ok(walk.side(at)?.parent.is_none())),
+                NodeSite::Record(at) => walk.side(at).map(|side| side.parent.is_none()),
                 NodeSite::Row { .. } | NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => Ok(false),
             };
             walk.answer(root, false)
@@ -242,11 +240,9 @@ impl<'t> RunNodes<'t> {
     }
 
     /// Whether the node at `index` is the one kept at `site`.
-    pub fn keeps(&mut self, index: NodeIndex, site: NodeSite) -> bool {
-        self.answering(|walk| {
-            let kept = walk.kept_at(site).map(|site| walk.site(index) == Some(site));
-            walk.answer(kept, false)
-        })
+    #[must_use]
+    pub fn keeps(&self, index: NodeIndex, site: NodeSite) -> bool {
+        self.site(index) == Some(site)
     }
 
     /// Whether the node kept at `site` lies under the node at `index`, read
@@ -294,21 +290,6 @@ impl<'t> RunNodes<'t> {
 
 }
 
-/// The record that is the node of the record at `at`: itself, or, for a
-/// content read from its envelope's own node (`SideRecord::content`), its
-/// envelope's.
-///
-/// # Errors
-///
-/// What reading a side record refuses.
-pub fn node_record(arena: &dyn ArenaRead, mut at: Address) -> Result<Address, ArenaError> {
-    loop {
-        let side = SideFacts::read(arena, super::side_of(arena, at)?)?;
-        let Some(parent) = side.parent.filter(|_| side.content) else { return Ok(at) };
-        at = parent;
-    }
-}
-
 /// The record a node kept at `site` lies in: its own, or its holder.
 fn holder_of(site: NodeSite) -> Address {
     match site {
@@ -322,14 +303,6 @@ impl<'a> Walk<'a> {
         self.table.met.get(index.0 as usize).map(|met| met.site)
     }
 
-    /// `site`, a record of a content read from its envelope's node as that
-    /// envelope's: where the node it names is kept.
-    fn kept_at(&mut self, site: NodeSite) -> Result<NodeSite, ArenaError> {
-        Ok(match site {
-            NodeSite::Record(at) => NodeSite::Record(self.node_record(at)?),
-            held @ (NodeSite::Row { .. } | NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. }) => held,
-        })
-    }
 
     /// The last record on the rightmost path from the record at `at`.
     fn rightmost(&mut self, mut at: Address) -> Result<Address, ArenaError> {
@@ -391,7 +364,6 @@ impl<'a> Walk<'a> {
     /// Whether the node kept at `site` lies under the node at `index`.
     fn under(&mut self, index: NodeIndex, site: NodeSite) -> Result<bool, ArenaError> {
         let of = self.site(index).ok_or(ArenaError::Malformed { what: "node id", word: index.0 })?;
-        let site = self.kept_at(site)?;
         if let (NodeSite::Row { holder, word }, NodeSite::Row { holder: at, word: row }) = (of, site) {
             if holder == at {
                 let (_, _, inner, entries) = self.row_at(holder, word, "run row")?;
@@ -458,35 +430,11 @@ impl<'a> Walk<'a> {
         }
     }
 
-    /// The record that is the node of the record at `at`: itself, or, for a
-    /// content read from its envelope's own node (`SideRecord::content`),
-    /// its envelope's. Only a content's parent is read.
-    fn node_record(&mut self, mut at: Address) -> Result<Address, ArenaError> {
-        loop {
-            let side = self.side(at)?;
-            let Some(parent) = side.parent.filter(|_| side.content) else { return Ok(at) };
-            at = parent;
-        }
-    }
-
-
     /// Whether the node whose record is at `at` has no children: its run
-    /// holds none, nor does a content it shares its node with, and no cell
-    /// or flag of its record names a unit.
+    /// holds none, and no cell or flag of its record names a unit.
     fn childless(&mut self, at: Address) -> Result<bool, ArenaError> {
         let read = self.read(at)?;
-        match self.table.read[read].run {
-            None => return Ok(!self.holds_unit(at)?),
-            Some(run) if !run.starts_shared(self.arena)? => return Ok(false),
-            Some(_) => {}
-        }
-        for entry in self.run_of(at)? {
-            match entry? {
-                RunEntry::Record { at: content, shared: true } if self.childless(content)? => {}
-                _ => return Ok(false),
-            }
-        }
-        Ok(!self.holds_unit(at)?)
+        Ok(self.table.read[read].run.is_none() && !self.holds_unit(at)?)
     }
 
     /// Whether a cell or set flag of the record at `at` names a unit with no
@@ -537,14 +485,13 @@ impl<'a> Walk<'a> {
             return index;
         }
         let index = NodeIndex(crate::types::narrow(table.met.len()));
-        let kid = Kid { index, start: span.start, end: span.end, count: if childless { 1 } else { 2 }, grammar: facts.kind, display: facts.display(), field: facts.field, named: facts.named, extra: facts.extra };
+        let kid = Kid { index, start: span.start, end: span.end, count: if childless { 1 } else { 2 }, grammar: facts.kind, display: facts.stamped_kind(), field: facts.field, named: facts.named, extra: facts.extra };
         table.met.push(Met { site, kid, facts, parent, kids: None });
         table.ids.insert(site, index);
         index
     }
 
     fn record(&mut self, at: Address, parent: Parent) -> Result<NodeIndex, ArenaError> {
-        let at = self.node_record(at)?;
         let side = self.side(at)?;
         let facts = side.node.ok_or(malformed("parsed record facts", at))?;
         let span = side.at.ok_or(malformed("parsed record row", at))?.span;
@@ -556,8 +503,7 @@ impl<'a> Walk<'a> {
     /// order its render body writes them, until it answers false: each cell
     /// brings the run's entries up to the one it names, so trivia keeps its
     /// place, a unit or set flag with no row comes from its cell, and the
-    /// rest of the run follows. A shared content lists its own in place of
-    /// itself. False when `visit` ended it.
+    /// rest of the run follows. False when `visit` ended it.
     fn listed_into(&mut self, at: Address, visit: &mut dyn FnMut(Listed) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
         let (shape_of, bits, _) = self.shape;
         let arena = self.arena;
@@ -606,7 +552,7 @@ impl<'a> Walk<'a> {
                 }
             }
         }
-        self.list_through(at, u32::MAX, &mut rest, visit)
+        Self::list_through(at, u32::MAX, &mut rest, visit)
     }
 
     /// Lists what the cell value `held`, item `item` of the slot `cell` of
@@ -617,14 +563,14 @@ impl<'a> Walk<'a> {
                 let site = crate::trivia_store::Site { holder: at, word: cell.word, item: crate::types::ItemIndex(crate::types::narrow(item)) };
                 visit(Listed::Unit { site: NodeSite::Unit(site), kind, alias: None, field: cell.field, listed: (cell.listed)(kind, self.shape.2) })
             }
-            Cell::Unit { row: Some(row), .. } | Cell::ParsedLeaf { row, .. } if row.0 >= 2 => self.list_through(at, row.0 - 2, rest, visit),
+            Cell::Unit { row: Some(row), .. } | Cell::ParsedLeaf { row, .. } if row.0 >= 2 => Self::list_through(at, row.0 - 2, rest, visit),
             Cell::Child { at: child, .. } => {
                 let mut ahead = rest.clone();
                 loop {
                     let word = ahead.word();
                     let Some(entry) = ahead.next().transpose()? else { return Ok(true) };
                     if matches!(entry, RunEntry::Record { at, .. } if at == child) {
-                        return self.list_through(at, word, rest, visit);
+                        return Self::list_through(at, word, rest, visit);
                     }
                 }
             }
@@ -635,7 +581,7 @@ impl<'a> Walk<'a> {
     /// Lists the entries of the run of `at` from where `rest` stands through
     /// the one starting at word `last`, a row with what lies inside it; false
     /// when `visit` ended the listing.
-    fn list_through(&mut self, at: Address, last: u32, rest: &mut RunEntries<'a>, visit: &mut dyn FnMut(Listed) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
+    fn list_through(at: Address, last: u32, rest: &mut RunEntries<'a>, visit: &mut dyn FnMut(Listed) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
         while rest.word() <= last {
             let word = rest.word();
             let Some(found) = rest.next().transpose()? else { break };
@@ -644,11 +590,7 @@ impl<'a> Walk<'a> {
                     return Err(malformed("run row entries", at));
                 }
             }
-            let go_on = match found {
-                RunEntry::Record { at: content, shared: true } => self.listed_into(content, visit)?,
-                found => visit(Listed::Entry(at, word, found))?,
-            };
-            if !go_on {
+            if !visit(Listed::Entry(at, word, found))? {
                 return Ok(false);
             }
         }
@@ -704,7 +646,6 @@ impl<'a> Walk<'a> {
     fn listed_end(arena: &dyn ArenaRead, one: Listed, at: u32) -> Result<u32, ArenaError> {
         match one {
             Listed::Entry(_, _, RunEntry::Record { at: record, .. }) => {
-                let record = node_record(arena, record)?;
                 Ok(SideFacts::row_at(arena, super::side_of(arena, record)?)?.ok_or(malformed("parsed record row", record))?.span.end)
             }
             Listed::Entry(_, _, RunEntry::Row { span, .. }) => Ok(span.end),
@@ -745,7 +686,7 @@ impl<'a> Walk<'a> {
                 return Ok(false);
             }
             let site = match one {
-                Listed::Entry(_, _, RunEntry::Record { at, .. }) => NodeSite::Record(node_record(arena, at)?),
+                Listed::Entry(_, _, RunEntry::Record { at, .. }) => NodeSite::Record(at),
                 Listed::Entry(holder, word, RunEntry::Row { .. }) => NodeSite::Row { holder, word },
                 Listed::Unit { site, .. } => site,
             };
@@ -784,23 +725,18 @@ impl<'a> Walk<'a> {
     }
 
     /// The first or last entry of the run of the record at `at` that is a
-    /// child, a shared content's in place of itself, with the record whose
-    /// run holds it and the word it starts at there.
+    /// child, with the record whose run holds it and the word it starts at
+    /// there.
     fn run_edge(&mut self, at: Address, side: Side) -> Result<Option<Listed>, ArenaError> {
         let (mut entries, mut last) = (self.run_of(at)?, None);
         loop {
             let word = entries.word();
             let Some(entry) = entries.next().transpose()? else { break };
-            let held = match entry {
-                RunEntry::Record { at: content, shared: true } => self.run_edge(content, side)?,
-                found => Some(Listed::Entry(at, word, found)),
-            };
-            if held.is_some() {
-                if side == Side::Before {
-                    return Ok(held);
-                }
-                last = held;
+            let held = Some(Listed::Entry(at, word, entry));
+            if side == Side::Before {
+                return Ok(held);
             }
+            last = held;
             if let RunEntry::Row { inner, .. } = entry {
                 if !entries.pass_words(inner) {
                     return Err(malformed("run row entries", at));
@@ -812,52 +748,45 @@ impl<'a> Walk<'a> {
 
     /// The fixed token, unit or list separator the render body of the
     /// record of the node at `index` writes at its edge on `side`: its first
-    /// part there that writes anything, through a content that shares its
-    /// node. None for a node with no record, for a source's root with an
+    /// part there that writes anything. None for a node with no record, for a source's root with an
     /// extra or `ERROR` at that edge (the parser leaves one at no other
     /// node's edge), and where that part is a child of its run.
     fn edge_token(&mut self, holder: &Kid, side: Side, arm: &dyn Fn(KindId) -> Option<KindId>) -> Result<Option<KindId>, ArenaError> {
         let (shape_of, bits, _) = self.shape;
         let index = holder.index;
-        let Some(NodeSite::Record(mut at)) = self.site(index) else { return Ok(None) };
+        let Some(NodeSite::Record(at)) = self.site(index) else { return Ok(None) };
         if self.side(at)?.parent.is_none() && self.edge(index, side).is_some_and(|kid| kid.entry() && if side == Side::Before { kid.start == holder.start } else { kid.end == holder.end }) {
             return Ok(None);
         }
         let flank = if side == Side::Before { crate::types::Delimiter::LEADING } else { crate::types::Delimiter::TRAILING };
-        'record: loop {
-            let kind = self.arena.header_kind(at, bits)?;
-            let Some(shape) = shape_of(kind) else { return Ok(None) };
-            for part in shape.edges[side as usize] {
-                let (edge, guarded) = match *part {
-                    EdgePart::Token(token) => return Ok(Some(token)),
-                    EdgePart::Slot(slot) => (self.slot_edge(at, shape, slot, None, side, bits)?, None),
-                    EdgePart::Guarded { slot, token } => (self.slot_edge(at, shape, slot, None, side, bits)?, Some(token)),
-                    EdgePart::SlotOfKind { slot, kinds } => (self.slot_edge(at, shape, slot, Some(kinds), side, bits)?, None),
-                    EdgePart::GuardedByKind { slot, kinds, token } => (self.slot_edge(at, shape, slot, Some(kinds), side, bits)?, Some(token)),
-                    EdgePart::List { cell, separator } => {
-                        let edge = self.slot_edge(at, shape, BodySlot::Cell(cell), None, side, bits)?;
-                        if !matches!(edge, SlotEdge::Absent) && self.side(at)?.delimiter.is_some_and(|set| set.has(flank)) {
-                            let word = shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?.word;
-                            let held = SideRecord::read_slots(self.arena, super::side_of(self.arena, at)?)?;
-                            let stamped = held.slots.iter().find(|slot| slot.word == word).and_then(|slot| slot.separator);
-                            return Ok(Some(stamped.or_else(|| arm(kind)).unwrap_or(separator)));
-                        }
-                        (edge, None)
+        let kind = self.arena.header_kind(at, bits)?;
+        let Some(shape) = shape_of(kind) else { return Ok(None) };
+        for part in shape.edges[side as usize] {
+            let (edge, guarded) = match *part {
+                EdgePart::Token(token) => return Ok(Some(token)),
+                EdgePart::Slot(slot) => (self.slot_edge(at, shape, slot, None, side, bits)?, None),
+                EdgePart::Guarded { slot, token } => (self.slot_edge(at, shape, slot, None, side, bits)?, Some(token)),
+                EdgePart::SlotOfKind { slot, kinds } => (self.slot_edge(at, shape, slot, Some(kinds), side, bits)?, None),
+                EdgePart::GuardedByKind { slot, kinds, token } => (self.slot_edge(at, shape, slot, Some(kinds), side, bits)?, Some(token)),
+                EdgePart::List { cell, separator } => {
+                    let edge = self.slot_edge(at, shape, BodySlot::Cell(cell), None, side, bits)?;
+                    if !matches!(edge, SlotEdge::Absent) && self.side(at)?.delimiter.is_some_and(|set| set.has(flank)) {
+                        let word = shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?.word;
+                        let held = SideRecord::read_slots(self.arena, super::side_of(self.arena, at)?)?;
+                        let stamped = held.slots.iter().find(|slot| slot.word == word).and_then(|slot| slot.separator);
+                        return Ok(Some(stamped.or_else(|| arm(kind)).unwrap_or(separator)));
                     }
-                };
-                match (edge, guarded) {
-                    (SlotEdge::Absent, _) => {}
-                    (_, Some(token)) => return Ok(Some(token)),
-                    (SlotEdge::Unit(kind), None) => return Ok(Some(kind)),
-                    (SlotEdge::Content, None) => return Ok(None),
-                    (SlotEdge::Shared(content), None) => {
-                        at = content;
-                        continue 'record;
-                    }
+                    (edge, None)
                 }
+            };
+            match (edge, guarded) {
+                (SlotEdge::Absent, _) => {}
+                (_, Some(token)) => return Ok(Some(token)),
+                (SlotEdge::Unit(kind), None) => return Ok(Some(kind)),
+                (SlotEdge::Content, None) => return Ok(None),
             }
-            return Ok(None);
         }
+        Ok(None)
     }
 
     /// What `slot` of the record at `at` holds at its edge on `side`: a
@@ -895,7 +824,6 @@ impl<'a> Walk<'a> {
             _ if !decoded.kind().is_some_and(picked) => SlotEdge::Absent,
             Cell::Unit { kind, .. } if kind == KindId::BLANK => SlotEdge::Absent,
             Cell::Unit { kind, .. } => SlotEdge::Unit(kind),
-            Cell::Child { at: child, .. } if self.side(child)?.content => SlotEdge::Shared(child),
             _ => SlotEdge::Content,
         })
     }
@@ -964,11 +892,7 @@ impl<'a> Walk<'a> {
                 continue;
             };
             match entry {
-                RunEntry::Record { at, shared: true } => {
-                    let run = self.run_of(at)?;
-                    frames.push((run, u32::MAX));
-                }
-                RunEntry::Record { at, shared: false } => {
+                RunEntry::Record { at } => {
                     let side = SideFacts::read(arena, super::side_of(arena, at)?)?;
                     let run = side.run;
                     let facts = side.node.ok_or(malformed("parsed record facts", at))?;
@@ -976,7 +900,7 @@ impl<'a> Walk<'a> {
                     if facts.abuts_next && span.end < end {
                         starts.push(span.end);
                     }
-                    if facts.extra || crate::nodes::shown_as_error(facts.display()) || own_text(at)? {
+                    if facts.extra || crate::nodes::shown_as_error(facts.stamped_kind()) || own_text(at)? {
                         lines(span, &mut starts);
                     } else if let Some(run) = run {
                         frames.push((run.in_place(arena)?, u32::MAX));
@@ -986,7 +910,7 @@ impl<'a> Walk<'a> {
                     if facts.abuts_next && span.end < end {
                         starts.push(span.end);
                     }
-                    if facts.extra || crate::nodes::shown_as_error(facts.display()) || inner == 0 {
+                    if facts.extra || crate::nodes::shown_as_error(facts.stamped_kind()) || inner == 0 {
                         lines(span, &mut starts);
                         if !entries.pass_words(inner) {
                             return Err(malformed("run row entries", holder_of(site)));

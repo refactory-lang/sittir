@@ -24,9 +24,8 @@ const remade = {
 	parsed: true,
 	snapshots: true,
 	namedRender: 'f /* kept */()',
-	content: { $type: TSKindId.Identifier, $text: 'Foo' },
-	aliasedRender: 'Foo()',
-	envelope: true
+	typeName: { $type: TSKindId.Identifier, $text: 'Foo' },
+	typedRender: 'Foo()'
 };
 
 describe('a built view its arena makes anew once its builder is collected', () => {

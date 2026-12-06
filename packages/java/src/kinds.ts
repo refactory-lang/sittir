@@ -375,7 +375,6 @@ export enum TSKindId {
 	EnumConstantsRepeat1 = 370,
 	VariableInitializersRepeat1 = 371,
 	_FormalParametersOptional2Repeat1 = 372,
-	TypeIdentifier = 373,
 	Error = 65535
 }
 Object.freeze(TSKindId);
