@@ -59,7 +59,7 @@ That alone does not keep master green. CI's "Regenerate every grammar" step runs
 3. The routes split one list by its items' kind, for python's construct pattern (2026-12-05, H17 (B); the H17 row).
 4. A list member whose holder node is absent reads as absent (2026-12-05; the C1 row).
 5. A spelled route to a claimed kind reads that kind as it reads everywhere, as a one-item list when the member is a list (2026-12-05; the C18 row, and the go/java plan's G20).
-6. Text seats as the leaf kind each candidate arm declares (2026-12-05; the H17 row). 16 replaces it for the struct pattern pair it was granted for.
+6. Text seats as the leaf kind each candidate arm declares (2026-12-05; the H17 row). Superseded by 16, the list-given pick (dfc49d493), for the struct pattern pair it was granted for: it never landed, and no test or ceiling waits on it.
 7. The only-item build: a list slot whose routes each hold one node builds a one-item list through the route its item's kind takes, and refuses any other length (2026-12-05; the go/java plan's Status, and the C1 row). aa21c3591.
 8. Every fixed-text kind builds as its kind id, and its read mode stays ("Split the check", 2026-12-05; the C18 row). d6bdb7532.
 9. A quoted word in a claim resolves only among unnamed tokens ("Follow tree-sitter's rule", 2026-12-05; the C18 row). d9b650cf9.
