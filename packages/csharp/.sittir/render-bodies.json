@@ -2229,6 +2229,10 @@
 	],
 	"element_binding_expression": [
 		{
+			"kind": "seam",
+			"field": "bracketed_argument_list_before"
+		},
+		{
 			"kind": "text",
 			"text": "["
 		},
@@ -2238,7 +2242,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "arguments"
+			"name": "arguments",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -2247,6 +2255,10 @@
 		{
 			"kind": "text",
 			"text": "]"
+		},
+		{
+			"kind": "seam",
+			"field": "bracketed_argument_list_after"
 		}
 	],
 	"enum_declaration_with_body": [
@@ -3413,12 +3425,6 @@
 			"field": "group_clause_after"
 		}
 	],
-	"identifier": [
-		{
-			"kind": "slot",
-			"name": "content"
-		}
-	],
 	"if_statement": [
 		{
 			"kind": "seam",
@@ -3615,12 +3621,6 @@
 		{
 			"kind": "seam",
 			"field": "implicit_object_creation_expression_after"
-		}
-	],
-	"implicit_parameter": [
-		{
-			"kind": "slot",
-			"name": "content"
 		}
 	],
 	"implicit_stackalloc_expression": [
@@ -4009,10 +4009,11 @@
 					"body": [
 						{
 							"kind": "slot",
-							"name": "interpolation_format_clause"
-						},
-						{
-							"kind": "adjacent"
+							"name": "interpolation_format_clause",
+							"join": {
+								"previous": false,
+								"next": true
+							}
 						}
 					]
 				}
@@ -4043,6 +4044,10 @@
 				"previous": false,
 				"next": true
 			}
+		},
+		{
+			"kind": "seam",
+			"field": "interpolation_alignment_clause_after"
 		}
 	],
 	"invocation_expression": [
@@ -7306,14 +7311,8 @@
 			"name": "raw_string_start"
 		},
 		{
-			"kind": "adjacent"
-		},
-		{
 			"kind": "slot",
 			"name": "raw_string_content"
-		},
-		{
-			"kind": "adjacent"
 		},
 		{
 			"kind": "slot",
@@ -8885,12 +8884,6 @@
 		{
 			"kind": "seam",
 			"field": "tuple_pattern_after"
-		}
-	],
-	"tuple_pattern_element_name": [
-		{
-			"kind": "slot",
-			"name": "name"
 		}
 	],
 	"tuple_type": [

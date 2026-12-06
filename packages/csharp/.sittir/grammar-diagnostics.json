@@ -64,13 +64,97 @@
         "symbolSequence": [
           "_class_declaration_initializer",
           "'{'",
-          "identifier"
+          "_identifier"
         ],
         "lookahead": "'('",
         "interpretations": [
           "_constructor_declaration_initializer",
           "_constructor_declaration_initializer",
           "_simple_name"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between _identifier, type_parameter_constraint_notnull on ';' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_identifier",
+          "type_parameter_constraint_notnull"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_identifier",
+          "_tuple_pattern_element"
+        ],
+        [
+          "type_parameter_constraint_notnull",
+          "type_parameter_constraint"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "_delegate_declaration_initializer",
+          "'where'",
+          "_identifier",
+          "':'",
+          "'notnull'"
+        ],
+        "lookahead": "';'",
+        "interpretations": [
+          "_identifier",
+          "type_parameter_constraint_notnull"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between _identifier, type_parameter_constraint_unmanaged on ';' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_identifier",
+          "type_parameter_constraint_unmanaged"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_identifier",
+          "_tuple_pattern_element"
+        ],
+        [
+          "type_parameter_constraint_unmanaged",
+          "type_parameter_constraint"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "_delegate_declaration_initializer",
+          "'where'",
+          "_identifier",
+          "':'",
+          "'unmanaged'"
+        ],
+        "lookahead": "';'",
+        "interpretations": [
+          "_identifier",
+          "type_parameter_constraint_unmanaged"
         ]
       }
     }
@@ -237,79 +321,36 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between _reserved_identifier, type_parameter_constraint_notnull on ';' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between _simple_name, _tuple_pattern_element on ',' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
-          "_reserved_identifier",
-          "type_parameter_constraint_notnull"
+          "_simple_name",
+          "_tuple_pattern_element"
         ]
       },
-      "step": "upstream-declared",
+      "step": "default",
       "sourceChains": [
         [
-          "_reserved_identifier"
+          "_simple_name"
         ],
         [
-          "type_parameter_constraint_notnull",
-          "type_parameter_constraint"
+          "_tuple_pattern_element"
         ]
       ],
       "conflict": {
         "symbolSequence": [
-          "_delegate_declaration_initializer",
-          "'where'",
-          "identifier",
-          "':'",
-          "'notnull'"
+          "type",
+          "'('",
+          "'('",
+          "_identifier"
         ],
-        "lookahead": "';'",
+        "lookahead": "','",
         "interpretations": [
-          "_reserved_identifier",
-          "type_parameter_constraint_notnull"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between _reserved_identifier, type_parameter_constraint_unmanaged on ';' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_reserved_identifier",
-          "type_parameter_constraint_unmanaged"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "_reserved_identifier"
-        ],
-        [
-          "type_parameter_constraint_unmanaged",
-          "type_parameter_constraint"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "_delegate_declaration_initializer",
-          "'where'",
-          "identifier",
-          "':'",
-          "'unmanaged'"
-        ],
-        "lookahead": "';'",
-        "interpretations": [
-          "_reserved_identifier",
-          "type_parameter_constraint_unmanaged"
+          "_simple_name",
+          "_tuple_pattern_element"
         ]
       }
     }
@@ -340,7 +381,7 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "identifier"
+          "_identifier"
         ],
         "lookahead": "'<'",
         "interpretations": [
@@ -380,52 +421,12 @@
           "expression",
           "'is'",
           "'{'",
-          "identifier"
+          "_identifier"
         ],
         "lookahead": "':'",
         "interpretations": [
           "_simple_name",
           "subpattern_arm"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between _simple_name, tuple_pattern_element_name on ',' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_simple_name",
-          "tuple_pattern_element_name"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_simple_name"
-        ],
-        [
-          "tuple_pattern_element_name",
-          "_tuple_pattern_element"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "type",
-          "'('",
-          "'('",
-          "identifier"
-        ],
-        "lookahead": "','",
-        "interpretations": [
-          "_simple_name",
-          "tuple_pattern_element_name"
         ]
       }
     }
@@ -464,7 +465,7 @@
           "expression",
           "'is'",
           "'('",
-          "identifier"
+          "_identifier"
         ],
         "lookahead": "':'",
         "interpretations": [
@@ -519,7 +520,7 @@
           "'['",
           "_name",
           "'('",
-          "identifier",
+          "_identifier",
           "':'"
         ],
         "lookahead": "'alias'",
@@ -681,7 +682,7 @@
       "conflict": {
         "symbolSequence": [
           "'class'",
-          "identifier",
+          "_identifier",
           "':'",
           "type"
         ],
@@ -838,7 +839,7 @@
           "'{'",
           "'event'",
           "type",
-          "identifier"
+          "_identifier"
         ],
         "lookahead": "';'",
         "interpretations": [
@@ -893,23 +894,24 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between from_clause, _reserved_identifier on 'alias' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between from_clause, _identifier on 'alias' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "from_clause",
-          "_reserved_identifier"
+          "_identifier"
         ]
       },
-      "step": "upstream-declared",
+      "step": "default",
       "sourceChains": [
         [
           "from_clause"
         ],
         [
-          "_reserved_identifier"
+          "_identifier",
+          "_tuple_pattern_element"
         ]
       ],
       "conflict": {
@@ -920,7 +922,7 @@
         "interpretations": [
           "from_clause",
           "from_clause",
-          "_reserved_identifier"
+          "_identifier"
         ]
       }
     }
@@ -930,23 +932,24 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between implicit_type, _reserved_identifier on 'alias' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between implicit_type, _identifier on 'alias' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "implicit_type",
-          "_reserved_identifier"
+          "_identifier"
         ]
       },
-      "step": "upstream-declared",
+      "step": "default",
       "sourceChains": [
         [
           "implicit_type"
         ],
         [
-          "_reserved_identifier"
+          "_identifier",
+          "_tuple_pattern_element"
         ]
       ],
       "conflict": {
@@ -956,7 +959,7 @@
         "lookahead": "'alias'",
         "interpretations": [
           "implicit_type",
-          "_reserved_identifier"
+          "_identifier"
         ]
       }
     }
@@ -966,7 +969,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between implicit_type, var_pattern, _reserved_identifier on 'alias' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between implicit_type, var_pattern, _identifier on 'alias' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -974,10 +977,10 @@
         "symbols": [
           "implicit_type",
           "var_pattern",
-          "_reserved_identifier"
+          "_identifier"
         ]
       },
-      "step": "upstream-declared",
+      "step": "default",
       "sourceChains": [
         [
           "implicit_type"
@@ -986,7 +989,8 @@
           "var_pattern"
         ],
         [
-          "_reserved_identifier"
+          "_identifier",
+          "_tuple_pattern_element"
         ]
       ],
       "conflict": {
@@ -999,7 +1003,7 @@
         "interpretations": [
           "implicit_type",
           "var_pattern",
-          "_reserved_identifier"
+          "_identifier"
         ]
       }
     }
@@ -1048,23 +1052,24 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between modifier, _reserved_identifier on 'alias' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between modifier, _identifier on 'alias' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "modifier",
-          "_reserved_identifier"
+          "_identifier"
         ]
       },
-      "step": "upstream-declared",
+      "step": "default",
       "sourceChains": [
         [
           "modifier"
         ],
         [
-          "_reserved_identifier"
+          "_identifier",
+          "_tuple_pattern_element"
         ]
       ],
       "conflict": {
@@ -1074,7 +1079,7 @@
         "lookahead": "'alias'",
         "interpretations": [
           "modifier",
-          "_reserved_identifier"
+          "_identifier"
         ]
       }
     }
@@ -1084,23 +1089,24 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between parameter, _reserved_identifier on '(' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between parameter, _identifier on '(' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "parameter",
-          "_reserved_identifier"
+          "_identifier"
         ]
       },
-      "step": "upstream-declared",
+      "step": "default",
       "sourceChains": [
         [
           "parameter"
         ],
         [
-          "_reserved_identifier"
+          "_identifier",
+          "_tuple_pattern_element"
         ]
       ],
       "conflict": {
@@ -1112,7 +1118,7 @@
         "interpretations": [
           "parameter",
           "parameter",
-          "_reserved_identifier"
+          "_identifier"
         ]
       }
     }
@@ -1144,12 +1150,50 @@
       "conflict": {
         "symbolSequence": [
           "'('",
-          "identifier"
+          "_identifier"
         ],
         "lookahead": "')'",
         "interpretations": [
           "parameter",
           "_simple_name"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between parameter, _tuple_pattern_element on ')' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "parameter",
+          "_tuple_pattern_element"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "parameter"
+        ],
+        [
+          "_tuple_pattern_element"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "type",
+          "'('",
+          "_identifier"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "parameter",
+          "_tuple_pattern_element"
         ]
       }
     }
@@ -1183,7 +1227,7 @@
           "'('",
           "'in'",
           "type",
-          "identifier"
+          "_identifier"
         ],
         "lookahead": "','",
         "interpretations": [
@@ -1276,7 +1320,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between parameter, scoped_type, _reserved_identifier on 'alias' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between parameter, scoped_type, _identifier on 'alias' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -1284,10 +1328,10 @@
         "symbols": [
           "parameter",
           "scoped_type",
-          "_reserved_identifier"
+          "_identifier"
         ]
       },
-      "step": "upstream-declared",
+      "step": "default",
       "sourceChains": [
         [
           "parameter"
@@ -1296,7 +1340,8 @@
           "scoped_type"
         ],
         [
-          "_reserved_identifier"
+          "_identifier",
+          "_tuple_pattern_element"
         ]
       ],
       "conflict": {
@@ -1311,7 +1356,7 @@
           "parameter",
           "parameter",
           "scoped_type",
-          "_reserved_identifier"
+          "_identifier"
         ]
       }
     }
@@ -1348,7 +1393,7 @@
         "symbolSequence": [
           "'('",
           "type",
-          "identifier"
+          "_identifier"
         ],
         "lookahead": "','",
         "interpretations": [
@@ -1388,51 +1433,12 @@
           "'delegate'",
           "'('",
           "type",
-          "identifier"
+          "_identifier"
         ],
         "lookahead": "','",
         "interpretations": [
           "parameter",
           "tuple_element"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between parameter, tuple_pattern_element_name on ')' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "parameter",
-          "tuple_pattern_element_name"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "parameter"
-        ],
-        [
-          "tuple_pattern_element_name",
-          "_tuple_pattern_element"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "type",
-          "'('",
-          "identifier"
-        ],
-        "lookahead": "')'",
-        "interpretations": [
-          "parameter",
-          "tuple_pattern_element_name"
         ]
       }
     }
@@ -1518,23 +1524,24 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between scoped_type, _reserved_identifier on 'alias' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between scoped_type, _identifier on 'alias' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "scoped_type",
-          "_reserved_identifier"
+          "_identifier"
         ]
       },
-      "step": "upstream-declared",
+      "step": "default",
       "sourceChains": [
         [
           "scoped_type"
         ],
         [
-          "_reserved_identifier"
+          "_identifier",
+          "_tuple_pattern_element"
         ]
       ],
       "conflict": {
@@ -1544,7 +1551,7 @@
         "lookahead": "'alias'",
         "interpretations": [
           "scoped_type",
-          "_reserved_identifier"
+          "_identifier"
         ]
       }
     }
@@ -1616,7 +1623,7 @@
           "'new'",
           "'('",
           "type",
-          "identifier"
+          "_identifier"
         ],
         "lookahead": "','",
         "interpretations": [
@@ -2010,9 +2017,9 @@
           "_class_declaration_initializer",
           "'{'",
           "type",
-          "identifier",
+          "_identifier",
           "'<'",
-          "identifier"
+          "_identifier"
         ],
         "lookahead": "','",
         "interpretations": [
@@ -2051,7 +2058,7 @@
           "'using'",
           "'('",
           "type",
-          "identifier"
+          "_identifier"
         ],
         "lookahead": "','",
         "interpretations": [
@@ -2086,6 +2093,120 @@
       "symbols": [
         "tuple_pattern",
         "_simple_name"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "upstream declares the conflict _reserved_identifier, modifier, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "_reserved_identifier",
+        "modifier"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "upstream declares the conflict _reserved_identifier, scoped_type, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "_reserved_identifier",
+        "scoped_type"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "upstream declares the conflict _reserved_identifier, implicit_type, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "_reserved_identifier",
+        "implicit_type"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "upstream declares the conflict _reserved_identifier, from_clause, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "_reserved_identifier",
+        "from_clause"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "upstream declares the conflict _reserved_identifier, implicit_type, var_pattern, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "_reserved_identifier",
+        "implicit_type",
+        "var_pattern"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "upstream declares the conflict _reserved_identifier, type_parameter_constraint, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "_reserved_identifier",
+        "type_parameter_constraint"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "upstream declares the conflict _reserved_identifier, parameter, scoped_type, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "_reserved_identifier",
+        "parameter",
+        "scoped_type"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "upstream declares the conflict _reserved_identifier, parameter, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "_reserved_identifier",
+        "parameter"
       ]
     }
   },
@@ -2398,22 +2519,9 @@
     }
   },
   {
-    "scope": "grammar",
-    "code": "hidden-terminal-nonliteral",
-    "severity": "error",
-    "grammar": "c_sharp",
-    "ownerKind": "identifier",
-    "message": "kind 'identifier' references the hidden terminal '_identifier_token' bare; its text has no kind the parse tree reports.",
-    "proposal": "Give the text a visible rule of its own with a rule() patch.",
-    "canProceed": false,
-    "details": {
-      "target": "_identifier_token"
-    }
-  },
-  {
     "code": "token-interior-unstructurable",
-    "ownerKind": "_identifier_token",
-    "message": "token interior: '_identifier_token' has an optional literal \"@\" that is not a name (not word-shaped, or only underscores), so it has no name of its own and the token stays opaque. Resolve with a patch naming it: field('<name>', ...) on the literal inside the token makes it a slot",
+    "ownerKind": "identifier",
+    "message": "token interior: 'identifier' has an optional literal \"@\" that is not a name (not word-shaped, or only underscores), so it has no name of its own and the token stays opaque. Resolve with a patch naming it: field('<name>', ...) on the literal inside the token makes it a slot",
     "details": {
       "shape": "unnamed-flag",
       "text": "@"

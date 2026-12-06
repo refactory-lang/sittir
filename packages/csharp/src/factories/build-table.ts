@@ -706,8 +706,6 @@ export interface Routes<Table extends AnyTable> {
 		readonly spreadElement: Routes<Table>['collectionElement$spreadElement'];
 	};
 	readonly withExpression: Table['withExpression$seated'];
-	readonly identifier$token: Seat<ArgsOf<Table['buildIdentifierToken']>, ReturnType<typeof F.buildIdentifier>>;
-	readonly identifier: Table['buildIdentifier'] & { readonly token: Routes<Table>['identifier$token'] };
 	readonly preprocLineArm1$arm1: <
 		const V extends OmitEach<ArgsOf<Table['buildPreprocLineArm1']>[0], 'integerLiteral'> & {
 			integerLiteral: ArgsOf<Table['buildIntegerLiteralArm1']>;
@@ -921,13 +919,6 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildTypeParameterConstraintDefault']>;
 	readonly typeParameterConstraintDefault: Table['buildTypeParameterConstraintDefault'] & {
 		readonly constructorConstraint: Routes<Table>['typeParameterConstraintDefault$constructorConstraint'];
-	};
-	readonly implicitParameter$token: Seat<
-		ArgsOf<Table['buildIdentifierToken']>,
-		ReturnType<typeof F.buildImplicitParameter>
-	>;
-	readonly implicitParameter: Table['buildImplicitParameter'] & {
-		readonly token: Routes<Table>['implicitParameter$token'];
 	};
 	readonly enumDeclaration: {
 		readonly withBody: Table['buildEnumDeclarationWithBody'];
@@ -4422,7 +4413,7 @@ export interface Routes<Table extends AnyTable> {
 		readonly arm2: typeof F.buildCommentArm2;
 	};
 	readonly tuplePatternElement: {
-		readonly name: Table['buildTuplePatternElementName'];
+		readonly identifier: typeof F.buildIdentifier;
 		readonly discard: typeof F.buildDiscard;
 		readonly tuplePattern: Table['buildTuplePattern'];
 	};
@@ -4639,7 +4630,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly stringLiteral: Table['buildStringLiteral'];
 	readonly verbatimStringLiteral: Table['buildVerbatimStringLiteral'];
 	readonly rawStringLiteral: Table['buildRawStringLiteral'];
-	readonly identifier: Routes<Table>['identifier'];
 	readonly preprocIf: Table['buildPreprocIf'];
 	readonly preprocElse: Table['buildPreprocElse'];
 	readonly preprocElif: Table['buildPreprocElif'];
@@ -4673,7 +4663,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly realLiteralArm4: Table['buildRealLiteralArm4'];
 	readonly attributes: Table['buildAttributes'];
 	readonly enumMemberDeclarationListElements: Table['buildEnumMemberDeclarationListElements'];
-	readonly tuplePatternElementName: Table['buildTuplePatternElementName'];
 	readonly arguments: Table['buildArguments'];
 	readonly listPatternElements: Table['buildListPatternElements'];
 	readonly subpatterns: Table['buildSubpatterns'];
@@ -4694,7 +4683,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly typeArgumentListBound: Table['buildTypeArgumentListBound'];
 	readonly recordBaseNames: Table['buildRecordBaseNames'];
 	readonly recordBasePrimaryConstructor: Table['buildRecordBasePrimaryConstructor'];
-	readonly implicitParameter: Routes<Table>['implicitParameter'];
+	readonly elementBindingExpression: Table['buildElementBindingExpression'];
 	readonly enumDeclaration: Routes<Table>['enumDeclaration'];
 	readonly recordBase: Routes<Table>['recordBase'];
 	readonly declarationListBody: Routes<Table>['declarationListBody'];
@@ -4732,7 +4721,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly stringLiteralContent: typeof F.buildStringLiteralContent;
 	readonly stringLiteralEncoding: typeof F.buildStringLiteralEncoding;
 	readonly rawStringLiteralText: typeof F.buildRawStringLiteralText;
-	readonly identifierToken: typeof F.buildIdentifierToken;
+	readonly identifier: typeof F.buildIdentifier;
 	readonly preprocIfText2: typeof F.buildPreprocIfText2;
 	readonly preprocArg: typeof F.buildPreprocArg;
 	readonly typeParameterConstraintClass: typeof F.buildTypeParameterConstraintClass;
@@ -4750,7 +4739,7 @@ export interface Ir<Table extends AnyTable> {
 		readonly array: Table['buildArrayType'];
 		readonly aliasQualifiedName: Table['buildAliasQualifiedName'];
 		readonly qualifiedName: Table['buildQualifiedName'];
-		readonly identifier: Routes<Table>['identifier'];
+		readonly identifier: typeof F.buildIdentifier;
 		readonly genericName: Table['buildGenericName'];
 		readonly nullable: Table['buildNullableType'];
 		readonly pointer: Table['buildPointerType'];
@@ -4803,9 +4792,10 @@ export interface Ir<Table extends AnyTable> {
 	readonly lvalueExpression: {
 		readonly memberAccess: Routes<Table>['memberAccessExpression'];
 		readonly tuple: Table['buildTupleExpression'];
-		readonly identifier: Routes<Table>['identifier'];
+		readonly identifier: typeof F.buildIdentifier;
 		readonly genericName: Table['buildGenericName'];
 		readonly elementAccess: Table['buildElementAccessExpression'];
+		readonly elementBinding: Table['buildElementBindingExpression'];
 		readonly pointerIndirection: Table['buildPointerIndirectionExpression'];
 		readonly parenthesized: Table['buildParenthesizedLvalueExpression'];
 	};
@@ -5311,13 +5301,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		} as const)
 	);
 	const withExpression: Routes<Table>['withExpression'] = $at('withExpression$seated');
-	const identifier$token: Routes<Table>['identifier$token'] = K.identifier$token(
-		F.buildIdentifier,
-		$at('buildIdentifierToken')
-	);
-	const identifier: Routes<Table>['identifier'] = Object.freeze(
-		Object.assign(delegate($at('buildIdentifier')), { token: identifier$token } as const)
-	);
 	const preprocLineArm1$arm1: Routes<Table>['preprocLineArm1$arm1'] = K.preprocLineArm1$arm1(
 		$at('buildPreprocLineArm1'),
 		$at('buildIntegerLiteralArm1')
@@ -5427,13 +5410,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		Object.assign(delegate($at('buildTypeParameterConstraintDefault')), {
 			constructorConstraint: typeParameterConstraintDefault$constructorConstraint
 		} as const)
-	);
-	const implicitParameter$token: Routes<Table>['implicitParameter$token'] = K.implicitParameter$token(
-		F.buildImplicitParameter,
-		$at('buildIdentifierToken')
-	);
-	const implicitParameter: Routes<Table>['implicitParameter'] = Object.freeze(
-		Object.assign(delegate($at('buildImplicitParameter')), { token: implicitParameter$token } as const)
 	);
 	const enumDeclaration: Routes<Table>['enumDeclaration'] = Object.freeze({
 		withBody: $at('buildEnumDeclarationWithBody'),
@@ -7042,7 +7018,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		Object.assign(delegate(F.buildCommentArm1), { arm1: F.buildCommentArm1, arm2: F.buildCommentArm2 } as const)
 	);
 	const tuplePatternElement: Routes<Table>['tuplePatternElement'] = Object.freeze({
-		name: $at('buildTuplePatternElementName'),
+		identifier: F.buildIdentifier,
 		discard: F.buildDiscard,
 		tuplePattern: $at('buildTuplePattern')
 	} as const);
@@ -7257,7 +7233,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		stringLiteral: $at('buildStringLiteral'),
 		verbatimStringLiteral: $at('buildVerbatimStringLiteral'),
 		rawStringLiteral: $at('buildRawStringLiteral'),
-		identifier: identifier,
 		preprocIf: $at('buildPreprocIf'),
 		preprocElse: $at('buildPreprocElse'),
 		preprocElif: $at('buildPreprocElif'),
@@ -7291,7 +7266,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		realLiteralArm4: $at('buildRealLiteralArm4'),
 		attributes: $at('buildAttributes'),
 		enumMemberDeclarationListElements: $at('buildEnumMemberDeclarationListElements'),
-		tuplePatternElementName: $at('buildTuplePatternElementName'),
 		arguments: $at('buildArguments'),
 		listPatternElements: $at('buildListPatternElements'),
 		subpatterns: $at('buildSubpatterns'),
@@ -7312,7 +7286,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		typeArgumentListBound: $at('buildTypeArgumentListBound'),
 		recordBaseNames: $at('buildRecordBaseNames'),
 		recordBasePrimaryConstructor: $at('buildRecordBasePrimaryConstructor'),
-		implicitParameter: implicitParameter,
+		elementBindingExpression: $at('buildElementBindingExpression'),
 		enumDeclaration: enumDeclaration,
 		recordBase: recordBase,
 		declarationListBody: declarationListBody,
@@ -7350,7 +7324,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		stringLiteralContent: F.buildStringLiteralContent,
 		stringLiteralEncoding: F.buildStringLiteralEncoding,
 		rawStringLiteralText: F.buildRawStringLiteralText,
-		identifierToken: F.buildIdentifierToken,
+		identifier: F.buildIdentifier,
 		preprocIfText2: F.buildPreprocIfText2,
 		preprocArg: F.buildPreprocArg,
 		typeParameterConstraintClass: F.buildTypeParameterConstraintClass,
@@ -7368,7 +7342,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			array: $at('buildArrayType'),
 			aliasQualifiedName: $at('buildAliasQualifiedName'),
 			qualifiedName: $at('buildQualifiedName'),
-			identifier: identifier,
+			identifier: F.buildIdentifier,
 			genericName: $at('buildGenericName'),
 			nullable: $at('buildNullableType'),
 			pointer: $at('buildPointerType'),
@@ -7421,9 +7395,10 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		lvalueExpression: Object.freeze({
 			memberAccess: memberAccessExpression,
 			tuple: $at('buildTupleExpression'),
-			identifier: identifier,
+			identifier: F.buildIdentifier,
 			genericName: $at('buildGenericName'),
 			elementAccess: $at('buildElementAccessExpression'),
+			elementBinding: $at('buildElementBindingExpression'),
 			pointerIndirection: $at('buildPointerIndirectionExpression'),
 			parenthesized: $at('buildParenthesizedLvalueExpression')
 		} as const),

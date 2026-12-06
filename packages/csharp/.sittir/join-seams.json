@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "a2606d098308fb7f3f8652501b10a2c8b5db3e4d7c0d7bf534efc7f3154d02dc",
-		"wasm": "8f29c1f20727052a235af58983aa0268681f56b8ecb7982825df2be3d9b2f393"
+		"source": "17fd23376ff6cd23dabfc80aba785e388ca44143f143dfbdf920988fbcd61d29",
+		"wasm": "e1f56998b6e3114b45dfa0aed08f5f594e51306d667e44f2a4580a821c64b084"
 	},
-	"inputs": "d724dbd7acd56834f98a29ee005da5cca8b24aef0d6179538c578b131123b6a7",
+	"inputs": "36a759e019e90f8de07f6e9c161eea59c1590476cd31d31677446a9092070b19",
 	"seams": [
 		{"seam":"__for_statement_conditions_optional1:members.0","next":"proven"},
 		{"seam":"__for_statement_conditions_optional1:members.1/content/members.1","next":"proven"},
@@ -120,7 +120,10 @@
 		{"seam":"initializer_expression:members.1","next":"proven"},
 		{"seam":"initializer_expression:members.1/members.0","next":"proven"},
 		{"seam":"interpolation:members.1","next":"unproven"},
+		{"seam":"interpolation:members.3","next":"unproven"},
+		{"seam":"interpolation:members.3/members.0","next":"unproven"},
 		{"seam":"interpolation_alignment_clause:members.1","next":"unproven"},
+		{"seam":"interpolation_format_clause:members.1","previous":"unproven"},
 		{"seam":"is_pattern_expression:members.2","next":"proven"},
 		{"seam":"labeled_statement:members.2","next":"proven"},
 		{"seam":"lambda_expression:members.2","next":"proven"},
@@ -210,6 +213,7 @@
 		{"pair":"*=","proof":"proven"},
 		{"pair":"++","proof":"proven"},
 		{"pair":"--","proof":"proven"},
+		{"pair":"::","proof":"unproven"},
 		{"pair":"??","proof":"proven"}
 	],
 	"joinsNextKinds": [
@@ -218,10 +222,12 @@
 		"*",
 		"+",
 		"-",
+		":",
 		"?",
 		"__for_statement_conditions_optional1",
 		"_anonymous_object_member_declarator",
 		"_argument_list_optional1",
+		"_argument_optional1",
 		"_array_base_type",
 		"_attribute_argument_list_optional1",
 		"_bracketed_parameter_list_optional1",
@@ -252,6 +258,8 @@
 		"as_expression",
 		"assignment_expression",
 		"attribute_argument",
+		"attribute_argument_arm",
+		"attribute_target_specifier",
 		"await_expression",
 		"base_list",
 		"binary_expression",
@@ -302,9 +310,11 @@
 		"select_clause",
 		"spread_element",
 		"subpattern",
+		"subpattern_arm",
 		"subpatterns",
 		"switch_expression_arm",
 		"switch_expression_arms",
+		"switch_section",
 		"switch_section_arm1",
 		"switch_section_arm2",
 		"throw_expression",
@@ -325,7 +335,9 @@
 		"with_initializer",
 		"with_initializers"
 	],
-	"blocked": [],
+	"blocked": [
+		{"seam":"interpolation_format_clause:members.1","pair":"::","states":[2072,2107,2117,2163,2173,2325,2341,2345,2355,2399,2445,2493,2506,2674,2869,2882,2889,4222,4391,4401,4422],"reasons":["the tight text does not parse as built"]}
+	],
 	"tight": [
 		{"seam":"character_literal:members.1/members.0","previous":"'","next":"0","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"character_literal:members.1/members.1","previous":"'","next":"\\xa","witness":"built","reason":"the space lexes into the next token"},
@@ -338,12 +350,7 @@
 		{"seam":"interpolated_string_expression:members.1/members.1","previous":"$","next":"\"","witness":"corpus","reason":"a space at the seam is a parse error"},
 		{"seam":"interpolated_string_expression:members.1/members.2/content","previous":"\"","next":"hello","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"interpolated_string_expression:members.1/members.2","previous":"\"","next":"hello","witness":"corpus","reason":"the space lexes into the next token"},
-		{"seam":"interpolated_string_expression:members.1/members.3","previous":", how are you?","next":"\"","witness":"corpus","reason":"the space lexes into the previous token"},
 		{"seam":"interpolated_string_expression:members.2/members.1","previous":"$","next":"\"","witness":"corpus","reason":"a space at the seam is a parse error"},
-		{"seam":"interpolation:members.4","previous":"0.00","next":"}","witness":"corpus","reason":"the space lexes into the previous token"},
-		{"seam":"interpolation_format_clause:members.1","previous":":","next":"0.00","witness":"corpus","reason":"the space lexes into the next token"},
-		{"seam":"raw_string_literal:members.1","previous":"\"\"\"","next":"Hello","witness":"corpus","reason":"the space lexes into the next token"},
-		{"seam":"raw_string_literal:members.2","previous":"Hello","next":"\"\"\"","witness":"corpus","reason":"the space lexes into the previous token"},
 		{"seam":"string_literal:members.1/content","previous":"\"","next":"\\xa","witness":"built","reason":"the space lexes into the next token"},
 		{"seam":"string_literal:members.1","previous":"\"","next":"\\xa","witness":"built","reason":"the space lexes into the next token"},
 		{"seam":"string_literal:members.2","previous":"\"","next":"\"","witness":"built","reason":"the space lexes into the next token"}

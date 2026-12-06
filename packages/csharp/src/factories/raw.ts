@@ -199,7 +199,6 @@ export const buildStringLiteralEncoding = dispatched(() => backend().buildString
 export const buildVerbatimStringLiteral = dispatched(() => backend().buildVerbatimStringLiteral);
 export const buildRawStringLiteral = dispatched(() => backend().buildRawStringLiteral);
 export const buildRawStringLiteralText = dispatched(() => backend().buildRawStringLiteralText);
-export const buildIdentifierToken = dispatched(() => backend().buildIdentifierToken);
 export const buildIdentifier = dispatched(() => backend().buildIdentifier);
 export const buildPreprocIf = dispatched(() => backend().buildPreprocIf);
 export const buildPreprocIfText2 = dispatched(() => backend().buildPreprocIfText2);
@@ -252,7 +251,6 @@ export const buildAttributes = dispatched(() => backend().buildAttributes);
 export const buildEnumMemberDeclarationListElements = dispatched(
 	() => backend().buildEnumMemberDeclarationListElements
 );
-export const buildTuplePatternElementName = dispatched(() => backend().buildTuplePatternElementName);
 export const buildArguments = dispatched(() => backend().buildArguments);
 export const buildForStatementConditionsInitializer = dispatched(
 	() => backend().buildForStatementConditionsInitializer
@@ -320,7 +318,6 @@ export const buildDoubleBlankline = O.buildDoubleBlankline;
 export const buildIndent = O.buildIndent;
 export const buildDedent = O.buildDedent;
 export const buildElementBindingExpression = dispatched(() => backend().buildElementBindingExpression);
-export const buildImplicitParameter = dispatched(() => backend().buildImplicitParameter);
 
 export const _factoryMap = {
 	compilation_unit: buildCompilationUnit,
@@ -511,7 +508,6 @@ export const _factoryMap = {
 	verbatim_string_literal: buildVerbatimStringLiteral,
 	raw_string_literal: buildRawStringLiteral,
 	raw_string_literal_text: buildRawStringLiteralText,
-	identifier_token: buildIdentifierToken,
 	identifier: buildIdentifier,
 	preproc_if: buildPreprocIf,
 	preproc_if_text2: buildPreprocIfText2,
@@ -558,7 +554,6 @@ export const _factoryMap = {
 	comment_arm2: buildCommentArm2,
 	attributes: buildAttributes,
 	enum_member_declaration_list_elements: buildEnumMemberDeclarationListElements,
-	tuple_pattern_element_name: buildTuplePatternElementName,
 	arguments: buildArguments,
 	for_statement_conditions_initializer: buildForStatementConditionsInitializer,
 	switch_section_arm1: buildSwitchSectionArm1,
@@ -619,7 +614,6 @@ export const _factoryMap = {
 	_double_blankline: buildDoubleBlankline,
 	_indent: buildIndent,
 	_dedent: buildDedent,
-	element_binding_expression: buildElementBindingExpression,
-	implicit_parameter: buildImplicitParameter
+	element_binding_expression: buildElementBindingExpression
 } as const;
 export type _FactoryMap = typeof _factoryMap;

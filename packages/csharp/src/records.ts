@@ -900,8 +900,7 @@ export const records = {
 		raw_string_literal_text: { word: 11, width: 3, forms: 1, built: 5 }
 	},
 	RawStringLiteralTextNode: { words: 2, builtWords: 2 },
-	IdentifierTokenNode: { words: 2, builtWords: 2 },
-	IdentifierNode: { words: 6, builtWords: 3, content: { word: 2, width: 4, forms: 3, built: 2 } },
+	IdentifierNode: { words: 2, builtWords: 2 },
 	PreprocIfNode: {
 		words: 13,
 		builtWords: 6,
@@ -1134,7 +1133,6 @@ export const records = {
 		builtWords: 3,
 		item: { word: 2, width: 1, run: 3, forms: 1, built: 2 }
 	},
-	TuplePatternElementNameNode: { words: 5, builtWords: 3, name: { word: 2, width: 3, forms: 1, built: 2 } },
 	ArgumentsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
 	ForStatementConditionsInitializerNode: {
 		words: 3,

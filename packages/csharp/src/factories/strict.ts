@@ -194,7 +194,6 @@ export {
 	buildVerbatimStringLiteral,
 	buildRawStringLiteral,
 	buildRawStringLiteralText,
-	buildIdentifierToken,
 	buildIdentifier,
 	buildPreprocIf,
 	buildPreprocIfText2,
@@ -241,7 +240,6 @@ export {
 	buildCommentArm2,
 	buildAttributes,
 	buildEnumMemberDeclarationListElements,
-	buildTuplePatternElementName,
 	buildArguments,
 	buildForStatementConditionsInitializer,
 	buildSwitchSectionArm1,
@@ -300,8 +298,7 @@ export {
 	buildDoubleBlankline,
 	buildIndent,
 	buildDedent,
-	buildElementBindingExpression,
-	buildImplicitParameter
+	buildElementBindingExpression
 } from './raw.js';
 
 export const forStatement$seated: Seat<

@@ -194,7 +194,6 @@ export {
 	coerceToVerbatimStringLiteral as buildVerbatimStringLiteral,
 	coerceToRawStringLiteral as buildRawStringLiteral,
 	coerceToRawStringLiteralText as buildRawStringLiteralText,
-	coerceToIdentifierToken as buildIdentifierToken,
 	coerceToIdentifier as buildIdentifier,
 	coerceToPreprocIf as buildPreprocIf,
 	coerceToPreprocIfText2 as buildPreprocIfText2,
@@ -241,7 +240,6 @@ export {
 	coerceToCommentArm2 as buildCommentArm2,
 	coerceToAttributes as buildAttributes,
 	coerceToEnumMemberDeclarationListElements as buildEnumMemberDeclarationListElements,
-	coerceToTuplePatternElementName as buildTuplePatternElementName,
 	coerceToArguments as buildArguments,
 	coerceToForStatementConditionsInitializer as buildForStatementConditionsInitializer,
 	coerceToSwitchSectionArm1 as buildSwitchSectionArm1,
@@ -300,8 +298,7 @@ export {
 	coerceToDoubleBlankline as buildDoubleBlankline,
 	coerceToIndent as buildIndent,
 	coerceToDedent as buildDedent,
-	coerceToElementBindingExpression as buildElementBindingExpression,
-	coerceToImplicitParameter as buildImplicitParameter
+	coerceToElementBindingExpression as buildElementBindingExpression
 } from './coerce.js';
 
 export const forStatement$seated: Seat<

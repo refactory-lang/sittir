@@ -248,10 +248,6 @@ export type LeafStringMap = {
 	[TSKindId.ReftypeKeyword]: '__reftype';
 	[TSKindId.RefvalueKeyword]: '__refvalue';
 	[TSKindId.Squote]: "'";
-	[TSKindId.AscendingKeyword]: 'ascending';
-	[TSKindId.DescendingKeyword]: 'descending';
-	[TSKindId.NotnullKeyword]: 'notnull';
-	[TSKindId.UnmanagedKeyword]: 'unmanaged';
 	[TSKindId.PreprocIfText1]: '#if';
 	[TSKindId.PreprocIfText3]: '#endif';
 	[TSKindId.PreprocElseText]: '#else';
@@ -273,10 +269,14 @@ export type LeafStringMap = {
 	[TSKindId.PreprocUndefText]: '#undef';
 	[TSKindId.WarningKeyword]: 'warning';
 	[TSKindId.ChecksumKeyword]: 'checksum';
+	[TSKindId.UnmanagedKeyword]: 'unmanaged';
 	[TSKindId.CdeclKeyword]: 'Cdecl';
 	[TSKindId.StdcallKeyword]: 'Stdcall';
 	[TSKindId.ThiscallKeyword]: 'Thiscall';
 	[TSKindId.FastcallKeyword]: 'Fastcall';
+	[TSKindId.AscendingKeyword]: 'ascending';
+	[TSKindId.DescendingKeyword]: 'descending';
+	[TSKindId.NotnullKeyword]: 'notnull';
 	[TSKindId.EnumKeyword]: 'enum';
 	[TSKindId.Modifier]:
 		| 'abstract'
@@ -319,33 +319,10 @@ export type LeafStringMap = {
 		| 'nuint'
 		| 'void';
 	[TSKindId.BooleanLiteral]: 'true' | 'false';
-	[TSKindId.ReservedIdentifier]:
-		| 'alias'
-		| 'ascending'
-		| 'by'
-		| 'descending'
-		| 'equals'
-		| 'file'
-		| 'from'
-		| 'global'
-		| 'group'
-		| 'into'
-		| 'join'
-		| 'let'
-		| 'notnull'
-		| 'on'
-		| 'orderby'
-		| 'scoped'
-		| 'select'
-		| 'unmanaged'
-		| 'var'
-		| 'when'
-		| 'where'
-		| 'yield';
 };
 
 export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
-	[1, 'identifier_token'],
+	[1, 'identifier'],
 	[2, 'extern_keyword'],
 	[3, 'alias_keyword'],
 	[4, 'semi'],
@@ -517,65 +494,65 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[170, 'raw_string_literal_text'],
 	[171, 'true_keyword'],
 	[172, 'false_keyword'],
-	[173, 'ascending_keyword'],
-	[174, 'descending_keyword'],
-	[175, 'global_keyword'],
-	[176, 'notnull_keyword'],
-	[177, 'unmanaged_keyword'],
-	[178, 'preproc_if_text1'],
-	[179, 'preproc_if_text2'],
-	[180, 'preproc_if_text3'],
-	[181, 'preproc_else_text'],
-	[182, 'preproc_elif_text'],
-	[183, 'preproc_arg'],
-	[184, 'preproc_region_text'],
-	[185, 'preproc_endregion_text'],
-	[186, 'hidden_keyword'],
-	[187, 'preproc_line_text'],
-	[188, 'preproc_pragma_text'],
-	[189, 'enable_keyword'],
-	[190, 'disable_keyword'],
-	[191, 'restore_keyword'],
-	[192, 'annotations_keyword'],
-	[193, 'warnings_keyword'],
-	[194, 'preproc_nullable_text'],
-	[195, 'preproc_error_text'],
-	[196, 'preproc_warning_text'],
-	[197, 'preproc_define_text'],
-	[198, 'preproc_undef_text'],
-	[199, 'shebang_directive'],
-	[200, 'integer_literal_arm1'],
-	[201, 'integer_literal_arm2'],
-	[202, 'integer_literal_arm3'],
-	[203, 'real_literal_arm1'],
-	[204, 'real_literal_arm2'],
-	[205, 'real_literal_arm3'],
-	[206, 'real_literal_arm4'],
-	[207, 'escape_sequence_arm1'],
-	[208, 'escape_sequence_arm2'],
-	[209, 'escape_sequence_arm3'],
-	[210, 'escape_sequence_arm4'],
-	[211, 'comment_arm1'],
-	[212, 'comment_arm2'],
-	[213, 'Cdecl_keyword'],
-	[214, 'Stdcall_keyword'],
-	[215, 'Thiscall_keyword'],
-	[216, 'Fastcall_keyword'],
-	[217, 'else_keyword'],
-	[218, 'warning_keyword'],
-	[219, 'checksum_keyword'],
-	[220, 'plus_eq'],
-	[221, 'dash_eq'],
-	[222, 'star_eq'],
-	[223, 'slash_eq'],
-	[224, 'percent_eq'],
-	[225, 'amp_eq'],
-	[226, 'caret_eq'],
-	[227, 'pipe_eq'],
-	[228, 'lt_lt_eq'],
-	[229, 'gt_gt_eq'],
-	[230, 'gt_gt_gt_eq'],
-	[231, 'qmark_qmark_eq'],
+	[173, 'preproc_if_text1'],
+	[174, 'preproc_if_text2'],
+	[175, 'preproc_if_text3'],
+	[176, 'preproc_else_text'],
+	[177, 'preproc_elif_text'],
+	[178, 'preproc_arg'],
+	[179, 'preproc_region_text'],
+	[180, 'preproc_endregion_text'],
+	[181, 'hidden_keyword'],
+	[182, 'preproc_line_text'],
+	[183, 'preproc_pragma_text'],
+	[184, 'enable_keyword'],
+	[185, 'disable_keyword'],
+	[186, 'restore_keyword'],
+	[187, 'annotations_keyword'],
+	[188, 'warnings_keyword'],
+	[189, 'preproc_nullable_text'],
+	[190, 'preproc_error_text'],
+	[191, 'preproc_warning_text'],
+	[192, 'preproc_define_text'],
+	[193, 'preproc_undef_text'],
+	[194, 'shebang_directive'],
+	[195, 'global_keyword'],
+	[196, 'integer_literal_arm1'],
+	[197, 'integer_literal_arm2'],
+	[198, 'integer_literal_arm3'],
+	[199, 'real_literal_arm1'],
+	[200, 'real_literal_arm2'],
+	[201, 'real_literal_arm3'],
+	[202, 'real_literal_arm4'],
+	[203, 'escape_sequence_arm1'],
+	[204, 'escape_sequence_arm2'],
+	[205, 'escape_sequence_arm3'],
+	[206, 'escape_sequence_arm4'],
+	[207, 'comment_arm1'],
+	[208, 'comment_arm2'],
+	[209, 'Cdecl_keyword'],
+	[210, 'Stdcall_keyword'],
+	[211, 'Thiscall_keyword'],
+	[212, 'Fastcall_keyword'],
+	[213, 'else_keyword'],
+	[214, 'warning_keyword'],
+	[215, 'checksum_keyword'],
+	[216, 'unmanaged_keyword'],
+	[217, 'plus_eq'],
+	[218, 'dash_eq'],
+	[219, 'star_eq'],
+	[220, 'slash_eq'],
+	[221, 'percent_eq'],
+	[222, 'amp_eq'],
+	[223, 'caret_eq'],
+	[224, 'pipe_eq'],
+	[225, 'lt_lt_eq'],
+	[226, 'gt_gt_eq'],
+	[227, 'gt_gt_gt_eq'],
+	[228, 'qmark_qmark_eq'],
+	[229, 'ascending_keyword'],
+	[230, 'descending_keyword'],
+	[231, 'notnull_keyword'],
 	[232, 'optional_semi'],
 	[233, 'interpolation_regular_start'],
 	[234, 'interpolation_verbatim_start'],
@@ -743,7 +720,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[396, 'or_pattern'],
 	[397, 'declaration_pattern'],
 	[398, '_variable_designation'],
-	[615, '_variable_designation'],
+	[612, '_variable_designation'],
 	[399, 'parenthesized_variable_designation'],
 	[400, 'expression'],
 	[401, 'non_lvalue_expression'],
@@ -832,140 +809,137 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[484, 'escape_sequence'],
 	[485, 'raw_string_literal'],
 	[486, 'boolean_literal'],
-	[487, 'identifier'],
-	[488, '_reserved_identifier'],
-	[489, 'preproc_if'],
-	[490, 'preproc_else'],
-	[491, 'preproc_elif'],
-	[492, 'preproc_if_in_top_level'],
-	[493, 'preproc_else_in_top_level'],
-	[494, 'preproc_elif_in_top_level'],
-	[495, 'preproc_if_in_expression'],
-	[496, 'preproc_else_in_expression'],
-	[497, 'preproc_elif_in_expression'],
-	[498, 'preproc_if_in_enum_member_declaration'],
-	[499, 'preproc_else_in_enum_member_declaration'],
-	[500, 'preproc_elif_in_enum_member_declaration'],
-	[501, 'preproc_if_in_attribute_list'],
-	[502, 'preproc_else_in_attribute_list'],
-	[503, 'preproc_elif_in_attribute_list'],
-	[504, '_preproc_expression'],
-	[505, 'preproc_parenthesized_expression'],
-	[506, 'unary_expression'],
-	[507, 'preproc_binary_expression'],
-	[508, 'preproc_region'],
-	[509, 'preproc_endregion'],
-	[510, 'preproc_line'],
-	[511, 'preproc_pragma'],
-	[512, 'preproc_nullable'],
-	[513, 'preproc_error'],
-	[514, 'preproc_warning'],
-	[515, 'preproc_define'],
-	[516, 'preproc_undef'],
-	[517, 'attributes'],
-	[518, 'enum_member_declaration_list_elements'],
-	[519, 'tuple_pattern_element_name'],
-	[520, '_tuple_pattern_element'],
-	[521, 'arguments'],
-	[522, 'for_statement_conditions_initializer'],
-	[523, 'switch_section_arm1'],
-	[524, 'switch_section_arm2'],
-	[525, 'list_pattern_elements'],
-	[526, 'subpatterns'],
-	[527, 'switch_expression_arms'],
-	[528, 'anonymous_object_member_declarators'],
-	[529, 'collection_elements'],
-	[530, 'expressions'],
-	[531, 'with_initializers'],
-	[532, 'preproc_line_arm1'],
-	[533, 'preproc_line_arm2'],
-	[534, 'preproc_pragma_arm1'],
-	[535, 'preproc_pragma_arm2'],
-	[536, 'attribute_argument_arm'],
-	[537, 'property_declaration_arm'],
-	[538, 'calling_convention_arm'],
-	[539, 'foreach_statement_initializer_arm'],
-	[540, 'subpattern_arm'],
-	[541, 'query_body_group'],
-	[542, 'anonymous_object_member_declarator_arm'],
-	[543, 'ref_readonly'],
-	[544, 'ordering'],
-	[545, 'switch_statement_parenthesized'],
-	[546, 'switch_statement_tuple'],
-	[547, 'type_parameter_constraint_class'],
-	[548, 'type_parameter_constraint_struct'],
-	[549, 'type_parameter_constraint_notnull'],
-	[550, 'type_parameter_constraint_unmanaged'],
-	[551, 'type_parameter_constraint_default'],
-	[552, 'enum_declaration_with_body'],
-	[553, 'enum_declaration_without_body'],
-	[554, 'declaration_list_body_with_body'],
-	[555, 'declaration_list_body_without_body'],
-	[556, 'type_argument_list_unbound'],
-	[557, 'type_argument_list_bound'],
-	[558, 'record_base_names'],
-	[559, 'record_base_primary_constructor'],
-	[560, 'using_directive_alias'],
-	[561, 'compilation_unit_repeat1'],
-	[562, '_class_declaration_initializer_repeat1'],
-	[563, '_class_declaration_initializer_repeat2'],
-	[564, '_class_declaration_initializer_repeat3'],
-	[565, '_class_declaration_initializer_repeat4'],
-	[566, '_record_declaration_initializer_repeat1'],
-	[567, 'type_parameter_list_repeat1'],
-	[568, 'base_list_repeat1'],
-	[569, 'type_parameter_constraints_clause_repeat1'],
-	[570, 'conversion_operator_declaration_repeat1'],
-	[571, 'declaration_list_repeat1'],
-	[572, 'accessor_list_repeat1'],
-	[573, 'tuple_pattern_repeat1'],
-	[574, 'block_repeat1'],
-	[575, 'variable_declaration_repeat1'],
-	[576, 'using_variable_declaration_repeat1'],
-	[577, 'array_rank_specifier_repeat1'],
-	[578, 'function_pointer_type_repeat1'],
-	[579, 'tuple_type_repeat1'],
-	[580, 'switch_body_repeat1'],
-	[581, 'try_statement_repeat1'],
-	[582, 'catch_clause_repeat1'],
-	[583, '_query_body_repeat1'],
-	[584, '_query_body_repeat2'],
-	[585, 'order_by_clause_repeat1'],
-	[586, 'interpolated_string_expression_repeat1'],
-	[587, 'interpolated_string_expression_repeat2'],
-	[588, 'interpolated_string_expression_repeat3'],
-	[589, 'implicit_array_creation_expression_repeat1'],
-	[590, 'tuple_expression_repeat1'],
-	[591, 'string_literal_repeat1'],
-	[592, 'preproc_if_in_top_level_repeat1'],
-	[593, 'attributes_repeat1'],
-	[594, '_attribute_argument_list_optional1_repeat1'],
-	[595, 'enum_member_declaration_list_elements_repeat1'],
-	[596, '_record_base_optional1_repeat1'],
-	[597, '_bracketed_parameter_list_optional1_repeat1'],
-	[598, 'arguments_repeat1'],
-	[599, '_calling_convention_optional1_repeat1'],
-	[600, 'for_statement_conditions_initializer_repeat1'],
-	[601, 'list_pattern_elements_repeat1'],
-	[602, '_positional_pattern_clause_optional1_repeat1'],
-	[603, 'subpatterns_repeat1'],
-	[604, '_parenthesized_variable_designation_optional1_repeat1'],
-	[605, 'switch_expression_arms_repeat1'],
-	[606, 'anonymous_object_member_declarators_repeat1'],
-	[607, 'collection_elements_repeat1'],
-	[608, 'expressions_repeat1'],
-	[609, 'with_initializers_repeat1'],
-	[610, '_preproc_pragma_optional1_repeat1'],
-	[611, 'type_argument_list_bound_repeat1'],
-	[612, 'element_binding_expression'],
-	[613, 'implicit_parameter'],
-	[614, 'interpolation_quote'],
+	[487, 'preproc_if'],
+	[488, 'preproc_else'],
+	[489, 'preproc_elif'],
+	[490, 'preproc_if_in_top_level'],
+	[491, 'preproc_else_in_top_level'],
+	[492, 'preproc_elif_in_top_level'],
+	[493, 'preproc_if_in_expression'],
+	[494, 'preproc_else_in_expression'],
+	[495, 'preproc_elif_in_expression'],
+	[496, 'preproc_if_in_enum_member_declaration'],
+	[497, 'preproc_else_in_enum_member_declaration'],
+	[498, 'preproc_elif_in_enum_member_declaration'],
+	[499, 'preproc_if_in_attribute_list'],
+	[500, 'preproc_else_in_attribute_list'],
+	[501, 'preproc_elif_in_attribute_list'],
+	[502, '_preproc_expression'],
+	[503, 'preproc_parenthesized_expression'],
+	[504, 'unary_expression'],
+	[505, 'preproc_binary_expression'],
+	[506, 'preproc_region'],
+	[507, 'preproc_endregion'],
+	[508, 'preproc_line'],
+	[509, 'preproc_pragma'],
+	[510, 'preproc_nullable'],
+	[511, 'preproc_error'],
+	[512, 'preproc_warning'],
+	[513, 'preproc_define'],
+	[514, 'preproc_undef'],
+	[515, 'attributes'],
+	[516, 'enum_member_declaration_list_elements'],
+	[517, '_tuple_pattern_element'],
+	[518, 'arguments'],
+	[519, 'for_statement_conditions_initializer'],
+	[520, 'switch_section_arm1'],
+	[521, 'switch_section_arm2'],
+	[522, 'list_pattern_elements'],
+	[523, 'subpatterns'],
+	[524, 'switch_expression_arms'],
+	[525, 'anonymous_object_member_declarators'],
+	[526, 'collection_elements'],
+	[527, 'expressions'],
+	[528, 'with_initializers'],
+	[529, 'preproc_line_arm1'],
+	[530, 'preproc_line_arm2'],
+	[531, 'preproc_pragma_arm1'],
+	[532, 'preproc_pragma_arm2'],
+	[533, 'attribute_argument_arm'],
+	[534, 'property_declaration_arm'],
+	[535, 'calling_convention_arm'],
+	[536, 'foreach_statement_initializer_arm'],
+	[537, 'subpattern_arm'],
+	[538, 'query_body_group'],
+	[539, 'anonymous_object_member_declarator_arm'],
+	[540, '_identifier'],
+	[541, 'ref_readonly'],
+	[542, 'ordering'],
+	[543, 'switch_statement_parenthesized'],
+	[544, 'switch_statement_tuple'],
+	[545, 'type_parameter_constraint_class'],
+	[546, 'type_parameter_constraint_struct'],
+	[547, 'type_parameter_constraint_notnull'],
+	[548, 'type_parameter_constraint_unmanaged'],
+	[549, 'type_parameter_constraint_default'],
+	[550, 'enum_declaration_with_body'],
+	[551, 'enum_declaration_without_body'],
+	[552, 'declaration_list_body_with_body'],
+	[553, 'declaration_list_body_without_body'],
+	[554, 'type_argument_list_unbound'],
+	[555, 'type_argument_list_bound'],
+	[556, 'record_base_names'],
+	[557, 'record_base_primary_constructor'],
+	[558, 'using_directive_alias'],
+	[559, 'compilation_unit_repeat1'],
+	[560, '_class_declaration_initializer_repeat1'],
+	[561, '_class_declaration_initializer_repeat2'],
+	[562, '_class_declaration_initializer_repeat3'],
+	[563, '_class_declaration_initializer_repeat4'],
+	[564, '_record_declaration_initializer_repeat1'],
+	[565, 'type_parameter_list_repeat1'],
+	[566, 'base_list_repeat1'],
+	[567, 'type_parameter_constraints_clause_repeat1'],
+	[568, 'conversion_operator_declaration_repeat1'],
+	[569, 'declaration_list_repeat1'],
+	[570, 'accessor_list_repeat1'],
+	[571, 'tuple_pattern_repeat1'],
+	[572, 'block_repeat1'],
+	[573, 'variable_declaration_repeat1'],
+	[574, 'using_variable_declaration_repeat1'],
+	[575, 'array_rank_specifier_repeat1'],
+	[576, 'function_pointer_type_repeat1'],
+	[577, 'tuple_type_repeat1'],
+	[578, 'switch_body_repeat1'],
+	[579, 'try_statement_repeat1'],
+	[580, 'catch_clause_repeat1'],
+	[581, '_query_body_repeat1'],
+	[582, '_query_body_repeat2'],
+	[583, 'order_by_clause_repeat1'],
+	[584, 'interpolated_string_expression_repeat1'],
+	[585, 'interpolated_string_expression_repeat2'],
+	[586, 'interpolated_string_expression_repeat3'],
+	[587, 'implicit_array_creation_expression_repeat1'],
+	[588, 'tuple_expression_repeat1'],
+	[589, 'string_literal_repeat1'],
+	[590, 'preproc_if_in_top_level_repeat1'],
+	[591, 'attributes_repeat1'],
+	[592, '_attribute_argument_list_optional1_repeat1'],
+	[593, 'enum_member_declaration_list_elements_repeat1'],
+	[594, '_record_base_optional1_repeat1'],
+	[595, '_bracketed_parameter_list_optional1_repeat1'],
+	[596, 'arguments_repeat1'],
+	[597, '_calling_convention_optional1_repeat1'],
+	[598, 'for_statement_conditions_initializer_repeat1'],
+	[599, 'list_pattern_elements_repeat1'],
+	[600, '_positional_pattern_clause_optional1_repeat1'],
+	[601, 'subpatterns_repeat1'],
+	[602, '_parenthesized_variable_designation_optional1_repeat1'],
+	[603, 'switch_expression_arms_repeat1'],
+	[604, 'anonymous_object_member_declarators_repeat1'],
+	[605, 'collection_elements_repeat1'],
+	[606, 'expressions_repeat1'],
+	[607, 'with_initializers_repeat1'],
+	[608, '_preproc_pragma_optional1_repeat1'],
+	[609, 'type_argument_list_bound_repeat1'],
+	[610, 'element_binding_expression'],
+	[611, 'interpolation_quote'],
 	[65535, 'ERROR']
 ]);
 
 /** Parser display label of each kind id — the spelling of an anonymous token the reader sends without text, and the label validator bridging matches. Never use for wrapNode dispatch. */
 export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
-	[1, 'identifier_token'],
+	[1, 'identifier'],
 	[2, 'extern'],
 	[3, 'alias'],
 	[4, ';'],
@@ -1137,65 +1111,65 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[170, 'raw_string_literal_text'],
 	[171, 'true'],
 	[172, 'false'],
-	[173, 'ascending'],
-	[174, 'descending'],
-	[175, 'global'],
-	[176, 'notnull'],
-	[177, 'unmanaged'],
-	[178, '#if'],
-	[179, 'preproc_if_text2'],
-	[180, '#endif'],
-	[181, '#else'],
-	[182, '#elif'],
-	[183, 'preproc_arg'],
-	[184, '#region'],
-	[185, '#endregion'],
-	[186, 'hidden'],
-	[187, '#line'],
-	[188, '#pragma'],
-	[189, 'enable'],
-	[190, 'disable'],
-	[191, 'restore'],
-	[192, 'annotations'],
-	[193, 'warnings'],
-	[194, '#nullable'],
-	[195, '#error'],
-	[196, '#warning'],
-	[197, '#define'],
-	[198, '#undef'],
-	[199, 'shebang_directive'],
-	[200, 'integer_literal_arm1'],
-	[201, 'integer_literal_arm2'],
-	[202, 'integer_literal_arm3'],
-	[203, 'real_literal_arm1'],
-	[204, 'real_literal_arm2'],
-	[205, 'real_literal_arm3'],
-	[206, 'real_literal_arm4'],
-	[207, 'escape_sequence_arm1'],
-	[208, 'escape_sequence_arm2'],
-	[209, 'escape_sequence_arm3'],
-	[210, 'escape_sequence_arm4'],
-	[211, 'comment_arm1'],
-	[212, 'comment_arm2'],
-	[213, 'Cdecl'],
-	[214, 'Stdcall'],
-	[215, 'Thiscall'],
-	[216, 'Fastcall'],
-	[217, 'else'],
-	[218, 'warning'],
-	[219, 'checksum'],
-	[220, '+='],
-	[221, '-='],
-	[222, '*='],
-	[223, '/='],
-	[224, '%='],
-	[225, '&='],
-	[226, '^='],
-	[227, '|='],
-	[228, '<<='],
-	[229, '>>='],
-	[230, '>>>='],
-	[231, '??='],
+	[173, '#if'],
+	[174, 'preproc_if_text2'],
+	[175, '#endif'],
+	[176, '#else'],
+	[177, '#elif'],
+	[178, 'preproc_arg'],
+	[179, '#region'],
+	[180, '#endregion'],
+	[181, 'hidden'],
+	[182, '#line'],
+	[183, '#pragma'],
+	[184, 'enable'],
+	[185, 'disable'],
+	[186, 'restore'],
+	[187, 'annotations'],
+	[188, 'warnings'],
+	[189, '#nullable'],
+	[190, '#error'],
+	[191, '#warning'],
+	[192, '#define'],
+	[193, '#undef'],
+	[194, 'shebang_directive'],
+	[195, 'global'],
+	[196, 'integer_literal_arm1'],
+	[197, 'integer_literal_arm2'],
+	[198, 'integer_literal_arm3'],
+	[199, 'real_literal_arm1'],
+	[200, 'real_literal_arm2'],
+	[201, 'real_literal_arm3'],
+	[202, 'real_literal_arm4'],
+	[203, 'escape_sequence_arm1'],
+	[204, 'escape_sequence_arm2'],
+	[205, 'escape_sequence_arm3'],
+	[206, 'escape_sequence_arm4'],
+	[207, 'comment_arm1'],
+	[208, 'comment_arm2'],
+	[209, 'Cdecl'],
+	[210, 'Stdcall'],
+	[211, 'Thiscall'],
+	[212, 'Fastcall'],
+	[213, 'else'],
+	[214, 'warning'],
+	[215, 'checksum'],
+	[216, 'unmanaged'],
+	[217, '+='],
+	[218, '-='],
+	[219, '*='],
+	[220, '/='],
+	[221, '%='],
+	[222, '&='],
+	[223, '^='],
+	[224, '|='],
+	[225, '<<='],
+	[226, '>>='],
+	[227, '>>>='],
+	[228, '??='],
+	[229, 'ascending'],
+	[230, 'descending'],
+	[231, 'notnull'],
 	[232, 'optional_semi'],
 	[233, 'interpolation_start'],
 	[234, 'interpolation_start'],
@@ -1363,7 +1337,7 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[396, 'or_pattern'],
 	[397, 'declaration_pattern'],
 	[398, '_variable_designation'],
-	[615, 'variable_designation'],
+	[612, 'variable_designation'],
 	[399, 'parenthesized_variable_designation'],
 	[400, 'expression'],
 	[401, 'non_lvalue_expression'],
@@ -1452,134 +1426,131 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[484, 'escape_sequence'],
 	[485, 'raw_string_literal'],
 	[486, 'boolean_literal'],
-	[487, 'identifier'],
-	[488, '_reserved_identifier'],
-	[489, 'preproc_if'],
-	[490, 'preproc_else'],
-	[491, 'preproc_elif'],
-	[492, 'preproc_if_in_top_level'],
-	[493, 'preproc_else_in_top_level'],
-	[494, 'preproc_elif_in_top_level'],
-	[495, 'preproc_if_in_expression'],
-	[496, 'preproc_else_in_expression'],
-	[497, 'preproc_elif_in_expression'],
-	[498, 'preproc_if_in_enum_member_declaration'],
-	[499, 'preproc_else_in_enum_member_declaration'],
-	[500, 'preproc_elif_in_enum_member_declaration'],
-	[501, 'preproc_if_in_attribute_list'],
-	[502, 'preproc_else_in_attribute_list'],
-	[503, 'preproc_elif_in_attribute_list'],
-	[504, '_preproc_expression'],
-	[505, 'preproc_parenthesized_expression'],
-	[506, 'unary_expression'],
-	[507, 'preproc_binary_expression'],
-	[508, 'preproc_region'],
-	[509, 'preproc_endregion'],
-	[510, 'preproc_line'],
-	[511, 'preproc_pragma'],
-	[512, 'preproc_nullable'],
-	[513, 'preproc_error'],
-	[514, 'preproc_warning'],
-	[515, 'preproc_define'],
-	[516, 'preproc_undef'],
-	[517, 'attributes'],
-	[518, 'enum_member_declaration_list_elements'],
-	[519, 'tuple_pattern_element_name'],
-	[520, '_tuple_pattern_element'],
-	[521, 'arguments'],
-	[522, 'for_statement_conditions_initializer'],
-	[523, 'switch_section_arm1'],
-	[524, 'switch_section_arm2'],
-	[525, 'list_pattern_elements'],
-	[526, 'subpatterns'],
-	[527, 'switch_expression_arms'],
-	[528, 'anonymous_object_member_declarators'],
-	[529, 'collection_elements'],
-	[530, 'expressions'],
-	[531, 'with_initializers'],
-	[532, 'preproc_line_arm1'],
-	[533, 'preproc_line_arm2'],
-	[534, 'preproc_pragma_arm1'],
-	[535, 'preproc_pragma_arm2'],
-	[536, 'attribute_argument_arm'],
-	[537, 'property_declaration_arm'],
-	[538, 'calling_convention_arm'],
-	[539, 'foreach_statement_initializer_arm'],
-	[540, 'subpattern_arm'],
-	[541, 'query_body_group'],
-	[542, 'anonymous_object_member_declarator_arm'],
-	[543, 'ref_readonly'],
-	[544, 'ordering'],
-	[545, 'switch_statement_parenthesized'],
-	[546, 'switch_statement_tuple'],
-	[547, 'type_parameter_constraint_class'],
-	[548, 'type_parameter_constraint_struct'],
-	[549, 'type_parameter_constraint_notnull'],
-	[550, 'type_parameter_constraint_unmanaged'],
-	[551, 'type_parameter_constraint_default'],
-	[552, 'enum_declaration_with_body'],
-	[553, 'enum_declaration_without_body'],
-	[554, 'declaration_list_body_with_body'],
-	[555, 'declaration_list_body_without_body'],
-	[556, 'type_argument_list_unbound'],
-	[557, 'type_argument_list_bound'],
-	[558, 'record_base_names'],
-	[559, 'record_base_primary_constructor'],
-	[560, 'using_directive_alias'],
-	[561, 'compilation_unit_repeat1'],
-	[562, '_class_declaration_initializer_repeat1'],
-	[563, '_class_declaration_initializer_repeat2'],
-	[564, '_class_declaration_initializer_repeat3'],
-	[565, '_class_declaration_initializer_repeat4'],
-	[566, '_record_declaration_initializer_repeat1'],
-	[567, 'type_parameter_list_repeat1'],
-	[568, 'base_list_repeat1'],
-	[569, 'type_parameter_constraints_clause_repeat1'],
-	[570, 'conversion_operator_declaration_repeat1'],
-	[571, 'declaration_list_repeat1'],
-	[572, 'accessor_list_repeat1'],
-	[573, 'tuple_pattern_repeat1'],
-	[574, 'block_repeat1'],
-	[575, 'variable_declaration_repeat1'],
-	[576, 'using_variable_declaration_repeat1'],
-	[577, 'array_rank_specifier_repeat1'],
-	[578, 'function_pointer_type_repeat1'],
-	[579, 'tuple_type_repeat1'],
-	[580, 'switch_body_repeat1'],
-	[581, 'try_statement_repeat1'],
-	[582, 'catch_clause_repeat1'],
-	[583, '_query_body_repeat1'],
-	[584, '_query_body_repeat2'],
-	[585, 'order_by_clause_repeat1'],
-	[586, 'interpolated_string_expression_repeat1'],
-	[587, 'interpolated_string_expression_repeat2'],
-	[588, 'interpolated_string_expression_repeat3'],
-	[589, 'implicit_array_creation_expression_repeat1'],
-	[590, 'tuple_expression_repeat1'],
-	[591, 'string_literal_repeat1'],
-	[592, 'preproc_if_in_top_level_repeat1'],
-	[593, 'attributes_repeat1'],
-	[594, '_attribute_argument_list_optional1_repeat1'],
-	[595, 'enum_member_declaration_list_elements_repeat1'],
-	[596, '_record_base_optional1_repeat1'],
-	[597, '_bracketed_parameter_list_optional1_repeat1'],
-	[598, 'arguments_repeat1'],
-	[599, '_calling_convention_optional1_repeat1'],
-	[600, 'for_statement_conditions_initializer_repeat1'],
-	[601, 'list_pattern_elements_repeat1'],
-	[602, '_positional_pattern_clause_optional1_repeat1'],
-	[603, 'subpatterns_repeat1'],
-	[604, '_parenthesized_variable_designation_optional1_repeat1'],
-	[605, 'switch_expression_arms_repeat1'],
-	[606, 'anonymous_object_member_declarators_repeat1'],
-	[607, 'collection_elements_repeat1'],
-	[608, 'expressions_repeat1'],
-	[609, 'with_initializers_repeat1'],
-	[610, '_preproc_pragma_optional1_repeat1'],
-	[611, 'type_argument_list_bound_repeat1'],
-	[612, 'element_binding_expression'],
-	[613, 'implicit_parameter'],
-	[614, 'interpolation_quote'],
+	[487, 'preproc_if'],
+	[488, 'preproc_else'],
+	[489, 'preproc_elif'],
+	[490, 'preproc_if_in_top_level'],
+	[491, 'preproc_else_in_top_level'],
+	[492, 'preproc_elif_in_top_level'],
+	[493, 'preproc_if_in_expression'],
+	[494, 'preproc_else_in_expression'],
+	[495, 'preproc_elif_in_expression'],
+	[496, 'preproc_if_in_enum_member_declaration'],
+	[497, 'preproc_else_in_enum_member_declaration'],
+	[498, 'preproc_elif_in_enum_member_declaration'],
+	[499, 'preproc_if_in_attribute_list'],
+	[500, 'preproc_else_in_attribute_list'],
+	[501, 'preproc_elif_in_attribute_list'],
+	[502, '_preproc_expression'],
+	[503, 'preproc_parenthesized_expression'],
+	[504, 'unary_expression'],
+	[505, 'preproc_binary_expression'],
+	[506, 'preproc_region'],
+	[507, 'preproc_endregion'],
+	[508, 'preproc_line'],
+	[509, 'preproc_pragma'],
+	[510, 'preproc_nullable'],
+	[511, 'preproc_error'],
+	[512, 'preproc_warning'],
+	[513, 'preproc_define'],
+	[514, 'preproc_undef'],
+	[515, 'attributes'],
+	[516, 'enum_member_declaration_list_elements'],
+	[517, '_tuple_pattern_element'],
+	[518, 'arguments'],
+	[519, 'for_statement_conditions_initializer'],
+	[520, 'switch_section_arm1'],
+	[521, 'switch_section_arm2'],
+	[522, 'list_pattern_elements'],
+	[523, 'subpatterns'],
+	[524, 'switch_expression_arms'],
+	[525, 'anonymous_object_member_declarators'],
+	[526, 'collection_elements'],
+	[527, 'expressions'],
+	[528, 'with_initializers'],
+	[529, 'preproc_line_arm1'],
+	[530, 'preproc_line_arm2'],
+	[531, 'preproc_pragma_arm1'],
+	[532, 'preproc_pragma_arm2'],
+	[533, 'attribute_argument_arm'],
+	[534, 'property_declaration_arm'],
+	[535, 'calling_convention_arm'],
+	[536, 'foreach_statement_initializer_arm'],
+	[537, 'subpattern_arm'],
+	[538, 'query_body_group'],
+	[539, 'anonymous_object_member_declarator_arm'],
+	[540, '_identifier'],
+	[541, 'ref_readonly'],
+	[542, 'ordering'],
+	[543, 'switch_statement_parenthesized'],
+	[544, 'switch_statement_tuple'],
+	[545, 'type_parameter_constraint_class'],
+	[546, 'type_parameter_constraint_struct'],
+	[547, 'type_parameter_constraint_notnull'],
+	[548, 'type_parameter_constraint_unmanaged'],
+	[549, 'type_parameter_constraint_default'],
+	[550, 'enum_declaration_with_body'],
+	[551, 'enum_declaration_without_body'],
+	[552, 'declaration_list_body_with_body'],
+	[553, 'declaration_list_body_without_body'],
+	[554, 'type_argument_list_unbound'],
+	[555, 'type_argument_list_bound'],
+	[556, 'record_base_names'],
+	[557, 'record_base_primary_constructor'],
+	[558, 'using_directive_alias'],
+	[559, 'compilation_unit_repeat1'],
+	[560, '_class_declaration_initializer_repeat1'],
+	[561, '_class_declaration_initializer_repeat2'],
+	[562, '_class_declaration_initializer_repeat3'],
+	[563, '_class_declaration_initializer_repeat4'],
+	[564, '_record_declaration_initializer_repeat1'],
+	[565, 'type_parameter_list_repeat1'],
+	[566, 'base_list_repeat1'],
+	[567, 'type_parameter_constraints_clause_repeat1'],
+	[568, 'conversion_operator_declaration_repeat1'],
+	[569, 'declaration_list_repeat1'],
+	[570, 'accessor_list_repeat1'],
+	[571, 'tuple_pattern_repeat1'],
+	[572, 'block_repeat1'],
+	[573, 'variable_declaration_repeat1'],
+	[574, 'using_variable_declaration_repeat1'],
+	[575, 'array_rank_specifier_repeat1'],
+	[576, 'function_pointer_type_repeat1'],
+	[577, 'tuple_type_repeat1'],
+	[578, 'switch_body_repeat1'],
+	[579, 'try_statement_repeat1'],
+	[580, 'catch_clause_repeat1'],
+	[581, '_query_body_repeat1'],
+	[582, '_query_body_repeat2'],
+	[583, 'order_by_clause_repeat1'],
+	[584, 'interpolated_string_expression_repeat1'],
+	[585, 'interpolated_string_expression_repeat2'],
+	[586, 'interpolated_string_expression_repeat3'],
+	[587, 'implicit_array_creation_expression_repeat1'],
+	[588, 'tuple_expression_repeat1'],
+	[589, 'string_literal_repeat1'],
+	[590, 'preproc_if_in_top_level_repeat1'],
+	[591, 'attributes_repeat1'],
+	[592, '_attribute_argument_list_optional1_repeat1'],
+	[593, 'enum_member_declaration_list_elements_repeat1'],
+	[594, '_record_base_optional1_repeat1'],
+	[595, '_bracketed_parameter_list_optional1_repeat1'],
+	[596, 'arguments_repeat1'],
+	[597, '_calling_convention_optional1_repeat1'],
+	[598, 'for_statement_conditions_initializer_repeat1'],
+	[599, 'list_pattern_elements_repeat1'],
+	[600, '_positional_pattern_clause_optional1_repeat1'],
+	[601, 'subpatterns_repeat1'],
+	[602, '_parenthesized_variable_designation_optional1_repeat1'],
+	[603, 'switch_expression_arms_repeat1'],
+	[604, 'anonymous_object_member_declarators_repeat1'],
+	[605, 'collection_elements_repeat1'],
+	[606, 'expressions_repeat1'],
+	[607, 'with_initializers_repeat1'],
+	[608, '_preproc_pragma_optional1_repeat1'],
+	[609, 'type_argument_list_bound_repeat1'],
+	[610, 'element_binding_expression'],
+	[611, 'interpolation_quote'],
 	[65535, 'ERROR']
 ]);
 
@@ -1588,8 +1559,8 @@ export const KIND_LITERAL_TEXT: ReadonlyMap<number, string> = new Map([]);
 
 export function kindIdFromName(kindName: string): TSKindId {
 	switch (kindName) {
-		case 'identifier_token':
-			return TSKindId.IdentifierToken;
+		case 'identifier':
+			return TSKindId.Identifier;
 		case 'extern_keyword':
 			return TSKindId.ExternKeyword;
 		case 'alias_keyword':
@@ -1932,16 +1903,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TrueKeyword;
 		case 'false_keyword':
 			return TSKindId.FalseKeyword;
-		case 'ascending_keyword':
-			return TSKindId.AscendingKeyword;
-		case 'descending_keyword':
-			return TSKindId.DescendingKeyword;
-		case 'global_keyword':
-			return TSKindId.GlobalKeyword;
-		case 'notnull_keyword':
-			return TSKindId.NotnullKeyword;
-		case 'unmanaged_keyword':
-			return TSKindId.UnmanagedKeyword;
 		case 'preproc_if_text1':
 			return TSKindId.PreprocIfText1;
 		case 'preproc_if_text2':
@@ -1986,6 +1947,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.PreprocUndefText;
 		case 'shebang_directive':
 			return TSKindId.ShebangDirective;
+		case 'global_keyword':
+			return TSKindId.GlobalKeyword;
 		case 'integer_literal_arm1':
 			return TSKindId.IntegerLiteralArm1;
 		case 'integer_literal_arm2':
@@ -2026,6 +1989,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.WarningKeyword;
 		case 'checksum_keyword':
 			return TSKindId.ChecksumKeyword;
+		case 'unmanaged_keyword':
+			return TSKindId.UnmanagedKeyword;
 		case 'plus_eq':
 			return TSKindId.PlusEq;
 		case 'dash_eq':
@@ -2050,6 +2015,12 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.GtGtGtEq;
 		case 'qmark_qmark_eq':
 			return TSKindId.QmarkQmarkEq;
+		case 'ascending_keyword':
+			return TSKindId.AscendingKeyword;
+		case 'descending_keyword':
+			return TSKindId.DescendingKeyword;
+		case 'notnull_keyword':
+			return TSKindId.NotnullKeyword;
 		case 'optional_semi':
 			return TSKindId.OptionalSemi;
 		case 'interpolation_regular_start':
@@ -2560,10 +2531,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.RawStringLiteral;
 		case 'boolean_literal':
 			return TSKindId.BooleanLiteral;
-		case 'identifier':
-			return TSKindId.Identifier;
-		case '_reserved_identifier':
-			return TSKindId.ReservedIdentifier;
 		case 'preproc_if':
 			return TSKindId.PreprocIf;
 		case 'preproc_else':
@@ -2624,8 +2591,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Attributes;
 		case 'enum_member_declaration_list_elements':
 			return TSKindId.EnumMemberDeclarationListElements;
-		case 'tuple_pattern_element_name':
-			return TSKindId.TuplePatternElementName;
 		case '_tuple_pattern_element':
 			return TSKindId.TuplePatternElement;
 		case 'arguments':
@@ -2672,6 +2637,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.QueryBodyGroup;
 		case 'anonymous_object_member_declarator_arm':
 			return TSKindId.AnonymousObjectMemberDeclaratorArm;
+		case '_identifier':
+			return TSKindId._Identifier;
 		case 'ref_readonly':
 			return TSKindId.RefReadonly;
 		case 'ordering':
@@ -2812,8 +2779,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TypeArgumentListBoundRepeat1;
 		case 'element_binding_expression':
 			return TSKindId.ElementBindingExpression;
-		case 'implicit_parameter':
-			return TSKindId.ImplicitParameter;
 		case 'interpolation_quote':
 			return TSKindId.InterpolationQuote;
 		case 'ERROR':
@@ -3140,16 +3105,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TrueKeyword;
 		case 'false':
 			return TSKindId.FalseKeyword;
-		case 'ascending':
-			return TSKindId.AscendingKeyword;
-		case 'descending':
-			return TSKindId.DescendingKeyword;
-		case 'global':
-			return TSKindId.GlobalKeyword;
-		case 'notnull':
-			return TSKindId.NotnullKeyword;
-		case 'unmanaged':
-			return TSKindId.UnmanagedKeyword;
 		case '#if':
 			return TSKindId.PreprocIfText1;
 		case '#endif':
@@ -3188,6 +3143,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.PreprocDefineText;
 		case '#undef':
 			return TSKindId.PreprocUndefText;
+		case 'global':
+			return TSKindId.GlobalKeyword;
 		case 'Cdecl':
 			return TSKindId.CdeclKeyword;
 		case 'Stdcall':
@@ -3202,6 +3159,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.WarningKeyword;
 		case 'checksum':
 			return TSKindId.ChecksumKeyword;
+		case 'unmanaged':
+			return TSKindId.UnmanagedKeyword;
 		case '+=':
 			return TSKindId.PlusEq;
 		case '-=':
@@ -3226,6 +3185,12 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.GtGtGtEq;
 		case '??=':
 			return TSKindId.QmarkQmarkEq;
+		case 'ascending':
+			return TSKindId.AscendingKeyword;
+		case 'descending':
+			return TSKindId.DescendingKeyword;
+		case 'notnull':
+			return TSKindId.NotnullKeyword;
 		case 'interpolation_start':
 			return TSKindId.InterpolationRegularStart;
 		case 'interpolation_brace':
@@ -3556,7 +3521,7 @@ export enum InterpolatedRawStringContentKind {
 
 export enum LambdaParametersKind {
 	ParameterList = 'parameter_list',
-	ImplicitParameter = 'implicit_parameter'
+	Identifier = 'identifier'
 }
 
 export enum AnonymousObjectMemberDeclaratorKind {
@@ -3611,7 +3576,7 @@ export enum CommentKind {
 }
 
 export enum TuplePatternElementKind {
-	TuplePatternElementName = 'tuple_pattern_element_name',
+	Identifier = 'identifier',
 	Discard = 'discard',
 	TuplePattern = 'tuple_pattern'
 }
@@ -3696,89 +3661,10 @@ export interface ExternAliasDirective {
 	readonly __slotNames__?: {
 		readonly _name: 'name';
 	};
-	readonly __inputHints__?: {
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
-	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<NonNullable<T.Identifier>>;
+		readonly name: SlotHint<T.Identifier>;
 	};
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 }
 
 export interface UsingDirective {
@@ -4051,61 +3937,7 @@ export interface ClassDeclaration {
 			| TSKindId.VirtualKeyword
 			| TSKindId.VolatileKeyword
 		>[];
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly declaration_list_body: KindEnum<';', TSKindId.Semi> | DeclarationListBody;
-	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -4114,7 +3946,7 @@ export interface ClassDeclaration {
 			true,
 			true
 		>;
-		readonly name: SlotHint<NonNullable<T.ClassDeclaration.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly elements: SlotHint<(T.TypeParameterList | T.ParameterList | T.BaseList)[], true, true>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
 		readonly declarationListBody: SlotHint<NonNullable<T.ClassDeclaration.Config>['declarationListBody']>;
@@ -4142,30 +3974,7 @@ export interface ClassDeclaration {
 		| TSKindId.VirtualKeyword
 		| TSKindId.VolatileKeyword
 	)[];
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly elements: () => readonly (TypeParameterList | ParameterList | BaseList)[];
 	readonly typeParameterConstraintsClauses: () => readonly TypeParameterConstraintsClause[];
 	readonly declarationListBody: () => DeclarationListBody;
@@ -4254,61 +4063,7 @@ export interface StructDeclaration {
 			| TSKindId.VolatileKeyword
 		>[];
 		readonly ref?: BaseBooleanKeyword<'ref'>;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly declaration_list_body: KindEnum<';', TSKindId.Semi> | DeclarationListBody;
-	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -4318,7 +4073,7 @@ export interface StructDeclaration {
 			true
 		>;
 		readonly ref: SlotHint<NonNullable<T.StructDeclaration.Config>['ref'], true>;
-		readonly name: SlotHint<NonNullable<T.StructDeclaration.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly elements: SlotHint<(T.TypeParameterList | T.ParameterList | T.BaseList)[], true, true>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
 		readonly declarationListBody: SlotHint<NonNullable<T.StructDeclaration.Config>['declarationListBody']>;
@@ -4347,30 +4102,7 @@ export interface StructDeclaration {
 		| TSKindId.VolatileKeyword
 	)[];
 	readonly ref: () => boolean;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly elements: () => readonly (TypeParameterList | ParameterList | BaseList)[];
 	readonly typeParameterConstraintsClauses: () => readonly TypeParameterConstraintsClause[];
 	readonly declarationListBody: () => DeclarationListBody;
@@ -4420,30 +4152,6 @@ export interface EnumMemberDeclaration {
 		readonly _value: 'value';
 	};
 	readonly __inputHints__?: {
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly value?:
 			| KindEnum<
 					'base' | 'null' | 'true' | 'false' | 'this',
@@ -4455,66 +4163,13 @@ export interface EnumMemberDeclaration {
 			  >
 			| Expression;
 	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
-		readonly name: SlotHint<NonNullable<T.EnumMemberDeclaration.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly value: SlotHint<NonNullable<T.EnumMemberDeclaration.Config>['value'], true>;
 	};
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly value: () => Expression | undefined;
 }
 
@@ -4600,63 +4255,13 @@ export interface InterfaceDeclaration {
 			| TSKindId.VirtualKeyword
 			| TSKindId.VolatileKeyword
 		>[];
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly type_parameters?: readonly TypeParameter[] | undefined;
 		readonly declaration_list_body: KindEnum<';', TSKindId.Semi> | DeclarationListBody;
 	};
 	readonly __wrapperHints__?: {
-		readonly name: Identifier;
 		readonly type_parameters: TypeParameterList;
 	};
 	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 		readonly type_parameters?: NonEmptyArray<TypeParameter>;
 	};
 	readonly __slotHints__?: {
@@ -4666,7 +4271,7 @@ export interface InterfaceDeclaration {
 			true,
 			true
 		>;
-		readonly name: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly typeParameters: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['typeParameters'], true>;
 		readonly baseList: SlotHint<T.BaseList, true>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
@@ -4695,30 +4300,7 @@ export interface InterfaceDeclaration {
 		| TSKindId.VirtualKeyword
 		| TSKindId.VolatileKeyword
 	)[];
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly typeParameters: () => readonly TypeParameter[] | undefined;
 	readonly baseList: () => BaseList | undefined;
 	readonly typeParameterConstraintsClauses: () => readonly TypeParameterConstraintsClause[];
@@ -4849,64 +4431,14 @@ export interface DelegateDeclaration {
 					| TSKindId.VoidKeyword
 			  >
 			| Type;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly type_parameters?: readonly TypeParameter[] | undefined;
 		readonly parameters: readonly (Parameter | ParameterArray)[];
 	};
 	readonly __wrapperHints__?: {
-		readonly name: Identifier;
 		readonly type_parameters: TypeParameterList;
 		readonly parameters: ParameterList;
 	};
 	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 		readonly type_parameters?: NonEmptyArray<TypeParameter>;
 		readonly parameters: readonly (Parameter | ParameterArray)[];
 	};
@@ -4918,7 +4450,7 @@ export interface DelegateDeclaration {
 			true
 		>;
 		readonly type: SlotHint<NonNullable<T.DelegateDeclaration.Config>['type']>;
-		readonly name: SlotHint<NonNullable<T.DelegateDeclaration.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly typeParameters: SlotHint<NonNullable<T.DelegateDeclaration.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.DelegateDeclaration.Config>['parameters']>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
@@ -4947,30 +4479,7 @@ export interface DelegateDeclaration {
 		| TSKindId.VolatileKeyword
 	)[];
 	readonly type: () => Type;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly typeParameters: () => readonly TypeParameter[] | undefined;
 	readonly parameters: () => readonly (Parameter | ParameterArray)[];
 	readonly typeParameterConstraintsClauses: () => readonly TypeParameterConstraintsClause[];
@@ -5061,61 +4570,7 @@ export interface RecordDeclaration {
 			| TSKindId.VolatileKeyword
 		>[];
 		readonly operator?: KindEnum<'class' | 'struct', TSKindId.ClassKeyword | TSKindId.StructKeyword>;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly declaration_list_body: KindEnum<';', TSKindId.Semi> | DeclarationListBody;
-	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -5125,7 +4580,7 @@ export interface RecordDeclaration {
 			true
 		>;
 		readonly operator: SlotHint<NonNullable<T.RecordDeclaration.Config>['operator'], true>;
-		readonly name: SlotHint<NonNullable<T.RecordDeclaration.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly elements: SlotHint<(T.TypeParameterList | T.ParameterList)[], true, true>;
 		readonly recordBase: SlotHint<T.RecordBase, true>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
@@ -5155,30 +4610,7 @@ export interface RecordDeclaration {
 		| TSKindId.VolatileKeyword
 	)[];
 	readonly operator: () => TSKindId.ClassKeyword | TSKindId.StructKeyword | undefined;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly elements: () => readonly (TypeParameterList | ParameterList)[];
 	readonly recordBase: () => RecordBase | undefined;
 	readonly typeParameterConstraintsClauses: () => readonly TypeParameterConstraintsClause[];
@@ -5234,92 +4666,15 @@ export interface TypeParameter {
 	};
 	readonly __inputHints__?: {
 		readonly operator?: KindEnum<'in' | 'out', TSKindId.InKeyword | TSKindId.OutKeyword>;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
-	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
 		readonly operator: SlotHint<NonNullable<T.TypeParameter.Config>['operator'], true>;
-		readonly name: SlotHint<NonNullable<T.TypeParameter.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 	};
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
 	readonly operator: () => TSKindId.InKeyword | TSKindId.OutKeyword | undefined;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 }
 
 export interface BaseList {
@@ -5396,30 +4751,6 @@ export interface TypeParameterConstraintsClause {
 		readonly _type_parameter_constraint: 'typeParameterConstraints';
 	};
 	readonly __inputHints__?: {
-		readonly identifier:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly type_parameter_constraint: NonEmptyArray<
 			| KindEnum<
 					'struct' | 'notnull' | 'unmanaged',
@@ -5428,38 +4759,8 @@ export interface TypeParameterConstraintsClause {
 			| TypeParameterConstraint
 		>;
 	};
-	readonly __wrapperHints__?: {
-		readonly identifier: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly identifier: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly identifier: SlotHint<NonNullable<T.TypeParameterConstraintsClause.Config>['identifier']>;
+		readonly identifier: SlotHint<T.Identifier>;
 		readonly typeParameterConstraints: SlotHint<
 			NonEmptyArray<
 				Extract<
@@ -5471,30 +4772,7 @@ export interface TypeParameterConstraintsClause {
 			true
 		>;
 	};
-	readonly identifier: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly identifier: () => Identifier;
 	readonly typeParameterConstraints: () => NonEmptyArray<TypeParameterConstraint>;
 }
 
@@ -6173,62 +5451,12 @@ export interface ConstructorDeclaration {
 			| TSKindId.VirtualKeyword
 			| TSKindId.VolatileKeyword
 		>[];
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly parameters: readonly (Parameter | ParameterArray)[];
 	};
 	readonly __wrapperHints__?: {
-		readonly name: Identifier;
 		readonly parameters: ParameterList;
 	};
 	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 		readonly parameters: readonly (Parameter | ParameterArray)[];
 	};
 	readonly __slotHints__?: {
@@ -6238,7 +5466,7 @@ export interface ConstructorDeclaration {
 			true,
 			true
 		>;
-		readonly name: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly parameters: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['parameters']>;
 		readonly constructorInitializer: SlotHint<T.ConstructorInitializer, true>;
 		readonly body: SlotHint<T.Block | T.ArrowExpressionClause, true>;
@@ -6266,30 +5494,7 @@ export interface ConstructorDeclaration {
 		| TSKindId.VirtualKeyword
 		| TSKindId.VolatileKeyword
 	)[];
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly parameters: () => readonly (Parameter | ParameterArray)[];
 	readonly constructorInitializer: () => ConstructorInitializer | undefined;
 	readonly body: () => Block | ArrowExpressionClause | undefined;
@@ -6311,97 +5516,24 @@ export interface DestructorDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly extern?: BaseBooleanKeyword<'extern'>;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly parameters: readonly (Parameter | ParameterArray)[];
 	};
 	readonly __wrapperHints__?: {
-		readonly name: Identifier;
 		readonly parameters: ParameterList;
 	};
 	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 		readonly parameters: readonly (Parameter | ParameterArray)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
 		readonly extern: SlotHint<NonNullable<T.DestructorDeclaration.Config>['extern'], true>;
-		readonly name: SlotHint<NonNullable<T.DestructorDeclaration.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly parameters: SlotHint<NonNullable<T.DestructorDeclaration.Config>['parameters']>;
 		readonly body: SlotHint<T.Block | T.ArrowExpressionClause, true>;
 	};
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
 	readonly extern: () => boolean;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly parameters: () => readonly (Parameter | ParameterArray)[];
 	readonly body: () => Block | ArrowExpressionClause | undefined;
 }
@@ -6535,66 +5667,16 @@ export interface MethodDeclaration {
 			  >
 			| Type;
 		readonly explicit_interface_specifier?: AliasQualifiedName | QualifiedName | Identifier | GenericName | undefined;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly type_parameters?: readonly TypeParameter[] | undefined;
 		readonly parameters: readonly (Parameter | ParameterArray)[];
 	};
 	readonly __wrapperHints__?: {
 		readonly explicit_interface_specifier: ExplicitInterfaceSpecifier;
-		readonly name: Identifier;
 		readonly type_parameters: TypeParameterList;
 		readonly parameters: ParameterList;
 	};
 	readonly __looseHints__?: {
 		readonly explicit_interface_specifier?: readonly (AliasQualifiedName | QualifiedName | Identifier | GenericName)[];
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 		readonly type_parameters?: NonEmptyArray<TypeParameter>;
 		readonly parameters: readonly (Parameter | ParameterArray)[];
 	};
@@ -6610,7 +5692,7 @@ export interface MethodDeclaration {
 			NonNullable<T.MethodDeclaration.Config>['explicitInterfaceSpecifier'],
 			true
 		>;
-		readonly name: SlotHint<NonNullable<T.MethodDeclaration.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly typeParameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['parameters']>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
@@ -6641,30 +5723,7 @@ export interface MethodDeclaration {
 	)[];
 	readonly returns: () => Type;
 	readonly explicitInterfaceSpecifier: () => AliasQualifiedName | QualifiedName | Identifier | GenericName | undefined;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly typeParameters: () => readonly TypeParameter[] | undefined;
 	readonly parameters: () => readonly (Parameter | ParameterArray)[];
 	readonly typeParameterConstraintsClauses: () => readonly TypeParameterConstraintsClause[];
@@ -6794,62 +5853,12 @@ export interface EventDeclaration {
 			  >
 			| Type;
 		readonly explicit_interface_specifier?: AliasQualifiedName | QualifiedName | Identifier | GenericName | undefined;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 	};
 	readonly __wrapperHints__?: {
 		readonly explicit_interface_specifier: ExplicitInterfaceSpecifier;
-		readonly name: Identifier;
 	};
 	readonly __looseHints__?: {
 		readonly explicit_interface_specifier?: readonly (AliasQualifiedName | QualifiedName | Identifier | GenericName)[];
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 		readonly accessors?: readonly AccessorDeclaration[];
 	};
 	readonly __slotHints__?: {
@@ -6864,7 +5873,7 @@ export interface EventDeclaration {
 			NonNullable<T.EventDeclaration.Config>['explicitInterfaceSpecifier'],
 			true
 		>;
-		readonly name: SlotHint<NonNullable<T.EventDeclaration.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly accessors: SlotHint<T.AccessorList, true>;
 	};
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
@@ -6892,30 +5901,7 @@ export interface EventDeclaration {
 	)[];
 	readonly type: () => Type;
 	readonly explicitInterfaceSpecifier: () => AliasQualifiedName | QualifiedName | Identifier | GenericName | undefined;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly accessors: () => AccessorList | undefined;
 }
 
@@ -7133,33 +6119,6 @@ export interface AccessorDeclaration {
 					| TSKindId.InitKeyword
 			  >
 			| Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -7525,62 +6484,12 @@ export interface PropertyDeclaration {
 			  >
 			| Type;
 		readonly explicit_interface_specifier?: AliasQualifiedName | QualifiedName | Identifier | GenericName | undefined;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 	};
 	readonly __wrapperHints__?: {
 		readonly explicit_interface_specifier: ExplicitInterfaceSpecifier;
-		readonly name: Identifier;
 	};
 	readonly __looseHints__?: {
 		readonly explicit_interface_specifier?: readonly (AliasQualifiedName | QualifiedName | Identifier | GenericName)[];
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -7594,7 +6503,7 @@ export interface PropertyDeclaration {
 			NonNullable<T.PropertyDeclaration.Config>['explicitInterfaceSpecifier'],
 			true
 		>;
-		readonly name: SlotHint<NonNullable<T.PropertyDeclaration.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly content: SlotHint<T.PropertyDeclarationArm | T.ArrowExpressionClause>;
 	};
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
@@ -7622,30 +6531,7 @@ export interface PropertyDeclaration {
 	)[];
 	readonly type: () => Type;
 	readonly explicitInterfaceSpecifier: () => AliasQualifiedName | QualifiedName | Identifier | GenericName | undefined;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly content: () => PropertyDeclarationArm | ArrowExpressionClause;
 }
 
@@ -7740,30 +6626,6 @@ export interface Parameter {
 					| TSKindId.VoidKeyword
 			  >
 			| Type;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly expression?:
 			| KindEnum<
 					'base' | 'null' | 'true' | 'false' | 'this',
@@ -7775,43 +6637,13 @@ export interface Parameter {
 			  >
 			| Expression;
 	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
 		readonly this: SlotHint<NonNullable<T.Parameter.Config>['this'], true>;
 		readonly scoped: SlotHint<NonNullable<T.Parameter.Config>['scoped'], true>;
 		readonly mode: SlotHint<NonNullable<T.Parameter.Config>['mode'], true>;
 		readonly type: SlotHint<NonNullable<T.Parameter.Config>['type'], true>;
-		readonly name: SlotHint<NonNullable<T.Parameter.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly expression: SlotHint<NonNullable<T.Parameter.Config>['expression'], true>;
 	};
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
@@ -7824,30 +6656,7 @@ export interface Parameter {
 		| TSKindId.InKeyword
 		| undefined;
 	readonly type: () => Type | undefined;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly expression: () => Expression | undefined;
 }
 
@@ -7904,92 +6713,15 @@ export interface ParameterArray {
 					| TSKindId.VoidKeyword
 			  >
 			| Type;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
-	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
 		readonly type: SlotHint<NonNullable<T.ParameterArray.Config>['type']>;
-		readonly name: SlotHint<NonNullable<T.ParameterArray.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 	};
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
 	readonly type: () => Type;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 }
 
 export interface ConstructorInitializer {
@@ -8056,31 +6788,6 @@ export interface Argument {
 		readonly _content: 'content';
 	};
 	readonly __inputHints__?: {
-		readonly name?:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword
-			| undefined;
 		readonly modifier?: KindEnum<'ref' | 'out' | 'in', TSKindId.RefKeyword | TSKindId.OutKeyword | TSKindId.InKeyword>;
 		readonly content:
 			| KindEnum<
@@ -8094,66 +6801,12 @@ export interface Argument {
 			| Expression
 			| DeclarationExpression;
 	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name?: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<NonNullable<T.Argument.Config>['name'], true>;
+		readonly name: SlotHint<T.Identifier, true>;
 		readonly modifier: SlotHint<NonNullable<T.Argument.Config>['modifier'], true>;
 		readonly content: SlotHint<NonNullable<T.Argument.Config>['content']>;
 	};
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword
-		| undefined;
+	readonly name: () => Identifier | undefined;
 	readonly modifier: () => TSKindId.RefKeyword | TSKindId.OutKeyword | TSKindId.InKeyword | undefined;
 	readonly content: () => Expression | DeclarationExpression;
 }
@@ -8371,30 +7024,6 @@ export interface UsingVariableDeclarator {
 		readonly _expression: 'expression';
 	};
 	readonly __inputHints__?: {
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly expression?:
 			| KindEnum<
 					'base' | 'null' | 'true' | 'false' | 'this',
@@ -8406,64 +7035,11 @@ export interface UsingVariableDeclarator {
 			  >
 			| Expression;
 	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<NonNullable<T.UsingVariableDeclarator.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly expression: SlotHint<NonNullable<T.UsingVariableDeclarator.Config>['expression'], true>;
 	};
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly expression: () => Expression | undefined;
 }
 
@@ -8506,90 +7082,11 @@ export interface AliasQualifiedName {
 		readonly _alias: 'alias';
 		readonly _name: 'name';
 	};
-	readonly __inputHints__?: {
-		readonly alias:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
-	};
-	readonly __wrapperHints__?: {
-		readonly alias: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly alias: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly alias: SlotHint<NonNullable<T.AliasQualifiedName.Config>['alias']>;
+		readonly alias: SlotHint<T.Identifier>;
 		readonly name: SlotHint<T.Identifier | T.GenericName>;
 	};
-	readonly alias: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly alias: () => Identifier;
 	readonly name: () => Identifier | GenericName;
 }
 
@@ -8617,90 +7114,11 @@ export interface GenericName {
 		readonly _identifier: 'identifier';
 		readonly _type_argument_list: 'typeArgumentList';
 	};
-	readonly __inputHints__?: {
-		readonly identifier:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
-	};
-	readonly __wrapperHints__?: {
-		readonly identifier: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly identifier: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly identifier: SlotHint<NonNullable<T.GenericName.Config>['identifier']>;
+		readonly identifier: SlotHint<T.Identifier>;
 		readonly typeArgumentList: SlotHint<T.TypeArgumentList>;
 	};
-	readonly identifier: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly identifier: () => Identifier;
 	readonly typeArgumentList: () => TypeArgumentList;
 }
 
@@ -9479,92 +7897,13 @@ export interface TupleElement {
 					| TSKindId.VoidKeyword
 			  >
 			| Type;
-		readonly name?:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword
-			| undefined;
-	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name?: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.TupleElement.Config>['type']>;
-		readonly name: SlotHint<NonNullable<T.TupleElement.Config>['name'], true>;
+		readonly name: SlotHint<T.Identifier, true>;
 	};
 	readonly type: () => Type;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword
-		| undefined;
+	readonly name: () => Identifier | undefined;
 }
 
 export interface CheckedStatement {
@@ -9980,92 +8319,13 @@ export interface CatchDeclaration {
 					| TSKindId.VoidKeyword
 			  >
 			| Type;
-		readonly name?:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword
-			| undefined;
-	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name?: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.CatchDeclaration.Config>['type']>;
-		readonly name: SlotHint<NonNullable<T.CatchDeclaration.Config>['name'], true>;
+		readonly name: SlotHint<T.Identifier, true>;
 	};
 	readonly type: () => Type;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword
-		| undefined;
+	readonly name: () => Identifier | undefined;
 }
 
 export interface CatchFilterClause {
@@ -10256,90 +8516,13 @@ export interface LabeledStatement {
 		readonly _statement: 'statement';
 	};
 	readonly __inputHints__?: {
-		readonly identifier:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly statement: KindEnum<';', TSKindId.Semi> | Statement;
 	};
-	readonly __wrapperHints__?: {
-		readonly identifier: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly identifier: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly identifier: SlotHint<NonNullable<T.LabeledStatement.Config>['identifier']>;
+		readonly identifier: SlotHint<T.Identifier>;
 		readonly statement: SlotHint<NonNullable<T.LabeledStatement.Config>['statement']>;
 	};
-	readonly identifier: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly identifier: () => Identifier;
 	readonly statement: () => Statement;
 }
 
@@ -10648,64 +8831,14 @@ export interface LocalFunctionStatement {
 					| TSKindId.VoidKeyword
 			  >
 			| Type;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly type_parameters?: readonly TypeParameter[] | undefined;
 		readonly parameters: readonly (Parameter | ParameterArray)[];
 	};
 	readonly __wrapperHints__?: {
-		readonly name: Identifier;
 		readonly type_parameters: TypeParameterList;
 		readonly parameters: ParameterList;
 	};
 	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 		readonly type_parameters?: NonEmptyArray<TypeParameter>;
 		readonly parameters: readonly (Parameter | ParameterArray)[];
 	};
@@ -10717,7 +8850,7 @@ export interface LocalFunctionStatement {
 			true
 		>;
 		readonly type: SlotHint<NonNullable<T.LocalFunctionStatement.Config>['type']>;
-		readonly name: SlotHint<NonNullable<T.LocalFunctionStatement.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly typeParameters: SlotHint<NonNullable<T.LocalFunctionStatement.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.LocalFunctionStatement.Config>['parameters']>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
@@ -10747,30 +8880,7 @@ export interface LocalFunctionStatement {
 		| TSKindId.VolatileKeyword
 	)[];
 	readonly type: () => Type;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly typeParameters: () => readonly TypeParameter[] | undefined;
 	readonly parameters: () => readonly (Parameter | ParameterArray)[];
 	readonly typeParameterConstraintsClauses: () => readonly TypeParameterConstraintsClause[];
@@ -11772,30 +9882,6 @@ export interface FromClause {
 					| TSKindId.VoidKeyword
 			  >
 			| Type;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly expression:
 			| KindEnum<
 					'base' | 'null' | 'true' | 'false' | 'this',
@@ -11807,66 +9893,13 @@ export interface FromClause {
 			  >
 			| Expression;
 	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.FromClause.Config>['type'], true>;
-		readonly name: SlotHint<NonNullable<T.FromClause.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly expression: SlotHint<NonNullable<T.FromClause.Config>['expression']>;
 	};
 	readonly type: () => Type | undefined;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly expression: () => Expression;
 }
 
@@ -11929,30 +9962,6 @@ export interface JoinClause {
 					| TSKindId.VoidKeyword
 			  >
 			| Type;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly source:
 			| KindEnum<
 					'base' | 'null' | 'true' | 'false' | 'this',
@@ -11983,149 +9992,21 @@ export interface JoinClause {
 					| TSKindId.ThisKeyword
 			  >
 			| Expression;
-		readonly join_into_clause?:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword
-			| undefined;
-	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-		readonly join_into_clause: JoinIntoClause;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-		readonly join_into_clause?: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.JoinClause.Config>['type'], true>;
-		readonly name: SlotHint<NonNullable<T.JoinClause.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly source: SlotHint<NonNullable<T.JoinClause.Config>['source']>;
 		readonly left: SlotHint<NonNullable<T.JoinClause.Config>['left']>;
 		readonly right: SlotHint<NonNullable<T.JoinClause.Config>['right']>;
-		readonly joinIntoClause: SlotHint<NonNullable<T.JoinClause.Config>['joinIntoClause'], true>;
+		readonly joinIntoClause: SlotHint<T.JoinIntoClause, true>;
 	};
 	readonly type: () => Type | undefined;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly source: () => Expression;
 	readonly left: () => Expression;
 	readonly right: () => Expression;
-	readonly joinIntoClause: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword
-		| undefined;
+	readonly joinIntoClause: () => JoinIntoClause | undefined;
 }
 
 export interface JoinIntoClause {
@@ -12134,89 +10015,10 @@ export interface JoinIntoClause {
 	readonly __slotNames__?: {
 		readonly _identifier: 'identifier';
 	};
-	readonly __inputHints__?: {
-		readonly identifier:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
-	};
-	readonly __wrapperHints__?: {
-		readonly identifier: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly identifier: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly identifier: SlotHint<NonNullable<T.Identifier>>;
+		readonly identifier: SlotHint<T.Identifier>;
 	};
-	readonly identifier: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly identifier: () => Identifier;
 }
 
 export interface LetClause {
@@ -12228,30 +10030,6 @@ export interface LetClause {
 		readonly _expression: 'expression';
 	};
 	readonly __inputHints__?: {
-		readonly identifier:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly expression:
 			| KindEnum<
 					'base' | 'null' | 'true' | 'false' | 'this',
@@ -12263,64 +10041,11 @@ export interface LetClause {
 			  >
 			| Expression;
 	};
-	readonly __wrapperHints__?: {
-		readonly identifier: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly identifier: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly identifier: SlotHint<NonNullable<T.LetClause.Config>['identifier']>;
+		readonly identifier: SlotHint<T.Identifier>;
 		readonly expression: SlotHint<NonNullable<T.LetClause.Config>['expression']>;
 	};
-	readonly identifier: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly identifier: () => Identifier;
 	readonly expression: () => Expression;
 }
 
@@ -13392,7 +11117,7 @@ export interface LambdaExpression {
 	readonly _static: boolean;
 	readonly _async: boolean;
 	readonly _type?: Type;
-	readonly _parameters: ParameterList | ImplicitParameter;
+	readonly _parameters: ParameterList | Identifier;
 	readonly _body: Block | Expression;
 	readonly __slotNames__?: {
 		readonly _attribute_lists: 'attributeLists';
@@ -13464,14 +11189,14 @@ export interface LambdaExpression {
 		readonly static: SlotHint<NonNullable<T.LambdaExpression.Config>['static'], true>;
 		readonly async: SlotHint<NonNullable<T.LambdaExpression.Config>['async'], true>;
 		readonly type: SlotHint<NonNullable<T.LambdaExpression.Config>['type'], true>;
-		readonly parameters: SlotHint<T.ParameterList | T.ImplicitParameter>;
+		readonly parameters: SlotHint<T.ParameterList | T.Identifier>;
 		readonly body: SlotHint<NonNullable<T.LambdaExpression.Config>['body']>;
 	};
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
 	readonly static: () => boolean;
 	readonly async: () => boolean;
 	readonly type: () => Type | undefined;
-	readonly parameters: () => ParameterList | ImplicitParameter;
+	readonly parameters: () => ParameterList | Identifier;
 	readonly body: () => Block | Expression;
 }
 
@@ -13813,90 +11538,13 @@ export interface DeclarationExpression {
 					| TSKindId.VoidKeyword
 			  >
 			| Type;
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
-	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.DeclarationExpression.Config>['type']>;
-		readonly name: SlotHint<NonNullable<T.DeclarationExpression.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 	};
 	readonly type: () => Type;
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 }
 
 export interface DefaultExpression {
@@ -14002,30 +11650,6 @@ export interface WithInitializer {
 		readonly _expression: 'expression';
 	};
 	readonly __inputHints__?: {
-		readonly identifier:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly expression:
 			| KindEnum<
 					'base' | 'null' | 'true' | 'false' | 'this',
@@ -14037,64 +11661,11 @@ export interface WithInitializer {
 			  >
 			| Expression;
 	};
-	readonly __wrapperHints__?: {
-		readonly identifier: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly identifier: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly identifier: SlotHint<NonNullable<T.WithInitializer.Config>['identifier']>;
+		readonly identifier: SlotHint<T.Identifier>;
 		readonly expression: SlotHint<NonNullable<T.WithInitializer.Config>['expression']>;
 	};
-	readonly identifier: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly identifier: () => Identifier;
 	readonly expression: () => Expression;
 }
 
@@ -14490,140 +12061,6 @@ export interface RawStringLiteral {
 	readonly rawStringContent: () => RawStringContent;
 	readonly rawStringEnd: () => RawStringEnd;
 	readonly rawStringLiteralText: () => RawStringLiteralText | undefined;
-}
-
-export interface Identifier {
-	readonly $type: TSKindId.Identifier;
-	readonly _content:
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
-	readonly __slotNames__?: {
-		readonly _content: 'content';
-	};
-	readonly __inputHints__?: {
-		readonly content:
-			| KindEnum<
-					| 'alias'
-					| 'ascending'
-					| 'by'
-					| 'descending'
-					| 'equals'
-					| 'file'
-					| 'from'
-					| 'global'
-					| 'group'
-					| 'into'
-					| 'join'
-					| 'let'
-					| 'notnull'
-					| 'on'
-					| 'orderby'
-					| 'scoped'
-					| 'select'
-					| 'unmanaged'
-					| 'var'
-					| 'when'
-					| 'where'
-					| 'yield',
-					| TSKindId.AliasKeyword
-					| TSKindId.AscendingKeyword
-					| TSKindId.ByKeyword
-					| TSKindId.DescendingKeyword
-					| TSKindId.EqualsKeyword
-					| TSKindId.FileKeyword
-					| TSKindId.FromKeyword
-					| TSKindId.GlobalKeyword
-					| TSKindId.GroupKeyword
-					| TSKindId.IntoKeyword
-					| TSKindId.JoinKeyword
-					| TSKindId.LetKeyword
-					| TSKindId.NotnullKeyword
-					| TSKindId.OnKeyword
-					| TSKindId.OrderbyKeyword
-					| TSKindId.ScopedKeyword
-					| TSKindId.SelectKeyword
-					| TSKindId.UnmanagedKeyword
-					| TSKindId.VarKeyword
-					| TSKindId.WhenKeyword
-					| TSKindId.WhereKeyword
-					| TSKindId.YieldKeyword
-			  >
-			| IdentifierToken;
-	};
-	readonly __slotHints__?: {
-		readonly content: SlotHint<
-			NonNullable<
-				| T.IdentifierToken
-				| TSKindId.AliasKeyword
-				| TSKindId.AscendingKeyword
-				| TSKindId.ByKeyword
-				| TSKindId.DescendingKeyword
-				| TSKindId.EqualsKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FromKeyword
-				| TSKindId.GlobalKeyword
-				| TSKindId.GroupKeyword
-				| TSKindId.IntoKeyword
-				| TSKindId.JoinKeyword
-				| TSKindId.LetKeyword
-				| TSKindId.NotnullKeyword
-				| TSKindId.OnKeyword
-				| TSKindId.OrderbyKeyword
-				| TSKindId.ScopedKeyword
-				| TSKindId.SelectKeyword
-				| TSKindId.UnmanagedKeyword
-				| TSKindId.VarKeyword
-				| TSKindId.WhenKeyword
-				| TSKindId.WhereKeyword
-				| TSKindId.YieldKeyword
-			>
-		>;
-	};
-	readonly content: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
 }
 
 export interface PreprocIf {
@@ -15846,97 +13283,6 @@ export interface EnumMemberDeclarationListElements {
 	readonly items: () => NonEmptyArray<EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration>;
 }
 
-export interface TuplePatternElementName {
-	readonly $type: TSKindId.TuplePatternElementName;
-	readonly _name: Identifier;
-	readonly __slotNames__?: {
-		readonly _name: 'name';
-	};
-	readonly __inputHints__?: {
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
-	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
-	readonly __slotHints__?: {
-		readonly name: SlotHint<NonNullable<T.Identifier>>;
-	};
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
-}
-
 export interface Arguments {
 	readonly $type: TSKindId.Arguments;
 	readonly _item: NonEmptyArray<Argument>;
@@ -16253,90 +13599,13 @@ export interface AttributeArgumentArm {
 		readonly _operator: 'operator';
 	};
 	readonly __inputHints__?: {
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly operator: KindEnum<':' | '=', TSKindId.Colon | TSKindId.Eq>;
 	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<NonNullable<T.AttributeArgumentArm.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly operator: SlotHint<NonNullable<T.AttributeArgumentArm.Config>['operator']>;
 	};
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly operator: () => TSKindId.Colon | TSKindId.Eq;
 }
 
@@ -16497,93 +13766,14 @@ export interface SubpatternArm {
 					| TSKindId.ThisKeyword
 			  >
 			| Expression;
-		readonly identifier?:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword
-			| undefined;
-	};
-	readonly __wrapperHints__?: {
-		readonly identifier: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly identifier?: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<NonNullable<T.SubpatternArm.Config>['expression']>>;
-		readonly identifier: SlotHint<NonNullable<NonNullable<T.SubpatternArm.Config>['identifier']>>;
+		readonly identifier: SlotHint<NonNullable<T.Identifier>>;
 		readonly $clears: { readonly expression: 'identifier'; readonly identifier: 'expression' };
 	};
 	readonly expression: () => Expression | undefined;
-	readonly identifier: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword
-		| undefined;
+	readonly identifier: () => Identifier | undefined;
 }
 
 export interface QueryBodyGroup {
@@ -16596,64 +13786,8 @@ export interface QueryBodyGroup {
 		readonly _query_clauses: 'queryClauses';
 		readonly _select_or_group_clause: 'selectOrGroupClause';
 	};
-	readonly __inputHints__?: {
-		readonly identifier:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
-	};
-	readonly __wrapperHints__?: {
-		readonly identifier: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly identifier: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly identifier: SlotHint<NonNullable<T.QueryBodyGroup.Config>['identifier']>;
+		readonly identifier: SlotHint<T.Identifier>;
 		readonly queryClauses: SlotHint<
 			(T.FromClause | T.JoinClause | T.LetClause | T.OrderByClause | T.WhereClause)[],
 			true,
@@ -16661,30 +13795,7 @@ export interface QueryBodyGroup {
 		>;
 		readonly selectOrGroupClause: SlotHint<T.GroupClause | T.SelectClause>;
 	};
-	readonly identifier: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly identifier: () => Identifier;
 	readonly queryClauses: () => readonly (FromClause | JoinClause | LetClause | OrderByClause | WhereClause)[];
 	readonly selectOrGroupClause: () => GroupClause | SelectClause;
 }
@@ -16698,30 +13809,6 @@ export interface AnonymousObjectMemberDeclaratorArm {
 		readonly _value: 'value';
 	};
 	readonly __inputHints__?: {
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly value:
 			| KindEnum<
 					'base' | 'null' | 'true' | 'false' | 'this',
@@ -16733,64 +13820,11 @@ export interface AnonymousObjectMemberDeclaratorArm {
 			  >
 			| Expression;
 	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<NonNullable<T.AnonymousObjectMemberDeclaratorArm.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly value: SlotHint<NonNullable<T.AnonymousObjectMemberDeclaratorArm.Config>['value']>;
 	};
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly value: () => Expression;
 }
 
@@ -17021,62 +14055,12 @@ export interface EnumDeclarationWithBody {
 			| TSKindId.VirtualKeyword
 			| TSKindId.VolatileKeyword
 		>[];
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly body: readonly (EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration)[];
 	};
 	readonly __wrapperHints__?: {
-		readonly name: Identifier;
 		readonly body: EnumMemberDeclarationList;
 	};
 	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 		readonly body:
 			| NonEmptyArray<EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration>
 			| EnumMemberDeclarationListElements;
@@ -17088,7 +14072,7 @@ export interface EnumDeclarationWithBody {
 			true,
 			true
 		>;
-		readonly name: SlotHint<NonNullable<T.EnumDeclarationWithBody.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly baseList: SlotHint<T.BaseList, true>;
 		readonly body: SlotHint<NonNullable<T.EnumDeclarationWithBody.Config>['body']>;
 		readonly $listSlots: {
@@ -17121,30 +14105,7 @@ export interface EnumDeclarationWithBody {
 		| TSKindId.VirtualKeyword
 		| TSKindId.VolatileKeyword
 	)[];
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly baseList: () => BaseList | undefined;
 	readonly body: () => readonly (EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration)[];
 }
@@ -17225,60 +14186,6 @@ export interface EnumDeclarationWithoutBody {
 			| TSKindId.VirtualKeyword
 			| TSKindId.VolatileKeyword
 		>[];
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
-	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -17287,7 +14194,7 @@ export interface EnumDeclarationWithoutBody {
 			true,
 			true
 		>;
-		readonly name: SlotHint<NonNullable<T.EnumDeclarationWithoutBody.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly baseList: SlotHint<T.BaseList, true>;
 	};
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
@@ -17313,30 +14220,7 @@ export interface EnumDeclarationWithoutBody {
 		| TSKindId.VirtualKeyword
 		| TSKindId.VolatileKeyword
 	)[];
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly baseList: () => BaseList | undefined;
 }
 
@@ -17474,30 +14358,6 @@ export interface UsingDirectiveAlias {
 		readonly _type: 'type';
 	};
 	readonly __inputHints__?: {
-		readonly name:
-			| IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword;
 		readonly type:
 			| KindEnum<
 					| 'var'
@@ -17541,64 +14401,11 @@ export interface UsingDirectiveAlias {
 			  >
 			| Type;
 	};
-	readonly __wrapperHints__?: {
-		readonly name: Identifier;
-	};
-	readonly __looseHints__?: {
-		readonly name: readonly (
-			| IdentifierToken
-			| 'alias'
-			| 'ascending'
-			| 'by'
-			| 'descending'
-			| 'equals'
-			| 'file'
-			| 'from'
-			| 'global'
-			| 'group'
-			| 'into'
-			| 'join'
-			| 'let'
-			| 'notnull'
-			| 'on'
-			| 'orderby'
-			| 'scoped'
-			| 'select'
-			| 'unmanaged'
-			| 'var'
-			| 'when'
-			| 'where'
-			| 'yield'
-		)[];
-	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<NonNullable<T.UsingDirectiveAlias.Config>['name']>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly type: SlotHint<NonNullable<T.UsingDirectiveAlias.Config>['type']>;
 	};
-	readonly name: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
+	readonly name: () => Identifier;
 	readonly type: () => Type;
 }
 
@@ -17627,140 +14434,6 @@ export interface ElementBindingExpression {
 		};
 	};
 	readonly arguments: () => NonEmptyArray<Argument>;
-}
-
-export interface ImplicitParameter {
-	readonly $type: TSKindId.ImplicitParameter;
-	readonly _content:
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
-	readonly __slotNames__?: {
-		readonly _content: 'content';
-	};
-	readonly __inputHints__?: {
-		readonly content:
-			| KindEnum<
-					| 'alias'
-					| 'ascending'
-					| 'by'
-					| 'descending'
-					| 'equals'
-					| 'file'
-					| 'from'
-					| 'global'
-					| 'group'
-					| 'into'
-					| 'join'
-					| 'let'
-					| 'notnull'
-					| 'on'
-					| 'orderby'
-					| 'scoped'
-					| 'select'
-					| 'unmanaged'
-					| 'var'
-					| 'when'
-					| 'where'
-					| 'yield',
-					| TSKindId.AliasKeyword
-					| TSKindId.AscendingKeyword
-					| TSKindId.ByKeyword
-					| TSKindId.DescendingKeyword
-					| TSKindId.EqualsKeyword
-					| TSKindId.FileKeyword
-					| TSKindId.FromKeyword
-					| TSKindId.GlobalKeyword
-					| TSKindId.GroupKeyword
-					| TSKindId.IntoKeyword
-					| TSKindId.JoinKeyword
-					| TSKindId.LetKeyword
-					| TSKindId.NotnullKeyword
-					| TSKindId.OnKeyword
-					| TSKindId.OrderbyKeyword
-					| TSKindId.ScopedKeyword
-					| TSKindId.SelectKeyword
-					| TSKindId.UnmanagedKeyword
-					| TSKindId.VarKeyword
-					| TSKindId.WhenKeyword
-					| TSKindId.WhereKeyword
-					| TSKindId.YieldKeyword
-			  >
-			| IdentifierToken;
-	};
-	readonly __slotHints__?: {
-		readonly content: SlotHint<
-			NonNullable<
-				| T.IdentifierToken
-				| TSKindId.AliasKeyword
-				| TSKindId.AscendingKeyword
-				| TSKindId.ByKeyword
-				| TSKindId.DescendingKeyword
-				| TSKindId.EqualsKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FromKeyword
-				| TSKindId.GlobalKeyword
-				| TSKindId.GroupKeyword
-				| TSKindId.IntoKeyword
-				| TSKindId.JoinKeyword
-				| TSKindId.LetKeyword
-				| TSKindId.NotnullKeyword
-				| TSKindId.OnKeyword
-				| TSKindId.OrderbyKeyword
-				| TSKindId.ScopedKeyword
-				| TSKindId.SelectKeyword
-				| TSKindId.UnmanagedKeyword
-				| TSKindId.VarKeyword
-				| TSKindId.WhenKeyword
-				| TSKindId.WhereKeyword
-				| TSKindId.YieldKeyword
-			>
-		>;
-	};
-	readonly content: () =>
-		| IdentifierToken
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
 }
 
 // Leaf node types
@@ -17818,30 +14491,7 @@ export type StringLiteralContent = Terminal<TSKindId.StringLiteralContent, strin
 export type StringLiteralEncoding = Terminal<TSKindId.StringLiteralEncoding, string>;
 export type RawStringLiteralText = Terminal<TSKindId.RawStringLiteralText, string>;
 export type BooleanLiteral = TSKindId.TrueKeyword | TSKindId.FalseKeyword;
-export type IdentifierToken = Terminal<TSKindId.IdentifierToken, string>;
-export type ReservedIdentifier =
-	| TSKindId.AliasKeyword
-	| TSKindId.AscendingKeyword
-	| TSKindId.ByKeyword
-	| TSKindId.DescendingKeyword
-	| TSKindId.EqualsKeyword
-	| TSKindId.FileKeyword
-	| TSKindId.FromKeyword
-	| TSKindId.GlobalKeyword
-	| TSKindId.GroupKeyword
-	| TSKindId.IntoKeyword
-	| TSKindId.JoinKeyword
-	| TSKindId.LetKeyword
-	| TSKindId.NotnullKeyword
-	| TSKindId.OnKeyword
-	| TSKindId.OrderbyKeyword
-	| TSKindId.ScopedKeyword
-	| TSKindId.SelectKeyword
-	| TSKindId.UnmanagedKeyword
-	| TSKindId.VarKeyword
-	| TSKindId.WhenKeyword
-	| TSKindId.WhereKeyword
-	| TSKindId.YieldKeyword;
+export type Identifier = Terminal<TSKindId.Identifier, string>;
 export type PreprocIfText2 = Terminal<TSKindId.PreprocIfText2, string>;
 export type PreprocArg = Terminal<TSKindId.PreprocArg, string>;
 export type IntegerLiteralArm1 = Terminal<TSKindId.IntegerLiteralArm1, string>;
@@ -18058,7 +14708,7 @@ export type EscapeSequence = EscapeSequenceArm1 | EscapeSequenceArm2 | EscapeSeq
 
 export type Comment = CommentArm1 | CommentArm2;
 
-export type TuplePatternElement = TuplePatternElementName | Discard | TuplePattern;
+export type TuplePatternElement = Identifier | Discard | TuplePattern;
 
 export type Layout = Tight | Space | Tab | Newline | Blankline | DoubleBlankline | Indent | Dedent;
 
@@ -18419,6 +15069,7 @@ export interface OptionsHintMap {
 	constructorConstraint: ConstructorConstraint.Hints;
 	breakStatement: BreakStatement.Hints;
 	continueStatement: ContinueStatement.Hints;
+	interpolationFormatClause: InterpolationFormatClause.Hints;
 	refReadonly: RefReadonly.Hints;
 	typeParameterConstraintClass: TypeParameterConstraintClass.Hints;
 }
@@ -20407,7 +17058,11 @@ export namespace ElementAccessExpression {
 
 export namespace InterpolationAlignmentClause {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly before?: LayoutKindId; readonly comma?: { readonly after?: LayoutKindId } };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly comma?: { readonly after?: LayoutKindId };
+		};
 	}
 }
 
@@ -21871,6 +18526,12 @@ export namespace ContinueStatement {
 			readonly continueKeyword?: { readonly after?: LayoutKindId };
 			readonly semi?: { readonly before?: LayoutKindId };
 		};
+	}
+}
+
+export namespace InterpolationFormatClause {
+	export interface Hints {
+		readonly __optionsHint__?: { readonly colon?: { readonly after?: LayoutKindId } };
 	}
 }
 
@@ -24340,20 +21001,6 @@ export interface RawStringLiteralNs extends NodeNs<
 	readonly BuildArgs: RawStringLiteral.BuildArgs;
 	readonly LooseArgs: RawStringLiteral.LooseArgs;
 }
-export interface IdentifierNs extends NodeNs<
-	Identifier,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	Identifier.Bound,
-	'content',
-	TSKindId.Identifier,
-	Identifier.Parsed,
-	never
-> {
-	readonly BuildArgs: Identifier.BuildArgs;
-	readonly LooseArgs: Identifier.LooseArgs;
-}
 export interface PreprocIfNs extends NodeNs<
 	PreprocIf,
 	LeafScalarMap,
@@ -24859,20 +21506,6 @@ export interface EnumMemberDeclarationListElementsNs extends NodeNs<
 	readonly BuildArgs: EnumMemberDeclarationListElements.BuildArgs;
 	readonly LooseArgs: EnumMemberDeclarationListElements.LooseArgs;
 }
-export interface TuplePatternElementNameNs extends NodeNs<
-	TuplePatternElementName,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	TuplePatternElementName.Bound,
-	'name',
-	TSKindId.TuplePatternElementName,
-	TuplePatternElementName.Parsed,
-	never
-> {
-	readonly BuildArgs: TuplePatternElementName.BuildArgs;
-	readonly LooseArgs: TuplePatternElementName.LooseArgs;
-}
 export interface ArgumentsNs extends NodeNs<
 	Arguments,
 	LeafScalarMap,
@@ -25363,20 +21996,6 @@ export interface ElementBindingExpressionNs extends NodeNs<
 	readonly BuildArgs: ElementBindingExpression.BuildArgs;
 	readonly LooseArgs: ElementBindingExpression.LooseArgs;
 }
-export interface ImplicitParameterNs extends NodeNs<
-	ImplicitParameter,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	ImplicitParameter.Bound,
-	'content',
-	TSKindId.ImplicitParameter,
-	ImplicitParameter.Parsed,
-	never
-> {
-	readonly BuildArgs: ImplicitParameter.BuildArgs;
-	readonly LooseArgs: ImplicitParameter.LooseArgs;
-}
 export interface ConstructorConstraintNs extends KeywordNs<
 	TSKindId.ConstructorConstraint,
 	'new()',
@@ -25460,12 +22079,7 @@ export interface RawStringLiteralTextNs extends LeafNs<
 	RawStringLiteralText.Bound,
 	TSKindId.RawStringLiteralText
 > {}
-export interface IdentifierTokenNs extends LeafNs<
-	IdentifierToken,
-	string,
-	IdentifierToken.Bound,
-	TSKindId.IdentifierToken
-> {}
+export interface IdentifierNs extends LeafNs<Identifier, string, Identifier.Bound, TSKindId.Identifier> {}
 export interface PreprocIfText2Ns extends LeafNs<
 	PreprocIfText2,
 	string,
@@ -25754,7 +22368,6 @@ export interface NamespaceMap {
 	[TSKindId.StringLiteral]: StringLiteralNs;
 	[TSKindId.VerbatimStringLiteral]: VerbatimStringLiteralNs;
 	[TSKindId.RawStringLiteral]: RawStringLiteralNs;
-	[TSKindId.Identifier]: IdentifierNs;
 	[TSKindId.PreprocIf]: PreprocIfNs;
 	[TSKindId.PreprocElse]: PreprocElseNs;
 	[TSKindId.PreprocElif]: PreprocElifNs;
@@ -25791,7 +22404,6 @@ export interface NamespaceMap {
 	[TSKindId.CommentArm2]: CommentArm2Ns;
 	[TSKindId.Attributes]: AttributesNs;
 	[TSKindId.EnumMemberDeclarationListElements]: EnumMemberDeclarationListElementsNs;
-	[TSKindId.TuplePatternElementName]: TuplePatternElementNameNs;
 	[TSKindId.Arguments]: ArgumentsNs;
 	[TSKindId.ForStatementConditionsInitializer]: ForStatementConditionsInitializerNs;
 	[TSKindId.SwitchSectionArm1]: SwitchSectionArm1Ns;
@@ -25827,7 +22439,6 @@ export interface NamespaceMap {
 	[TSKindId.RecordBasePrimaryConstructor]: RecordBasePrimaryConstructorNs;
 	[TSKindId.UsingDirectiveAlias]: UsingDirectiveAliasNs;
 	[TSKindId.ElementBindingExpression]: ElementBindingExpressionNs;
-	[TSKindId.ImplicitParameter]: ImplicitParameterNs;
 	[TSKindId.ConstructorConstraint]: ConstructorConstraintNs;
 	[TSKindId.ImplicitType]: ImplicitTypeNs;
 	[TSKindId.BreakStatement]: BreakStatementNs;
@@ -25857,7 +22468,7 @@ export interface NamespaceMap {
 	[TSKindId.StringLiteralContent]: StringLiteralContentNs;
 	[TSKindId.StringLiteralEncoding]: StringLiteralEncodingNs;
 	[TSKindId.RawStringLiteralText]: RawStringLiteralTextNs;
-	[TSKindId.IdentifierToken]: IdentifierTokenNs;
+	[TSKindId.Identifier]: IdentifierNs;
 	[TSKindId.PreprocIfText2]: PreprocIfText2Ns;
 	[TSKindId.PreprocArg]: PreprocArgNs;
 	[TSKindId.IntegerLiteralArm1]: IntegerLiteralArm1Ns;
@@ -26057,7 +22668,6 @@ export interface BoundByKindId {
 	[TSKindId.StringLiteral]: StringLiteral.Bound;
 	[TSKindId.VerbatimStringLiteral]: VerbatimStringLiteral.Bound;
 	[TSKindId.RawStringLiteral]: RawStringLiteral.Bound;
-	[TSKindId.Identifier]: Identifier.Bound;
 	[TSKindId.PreprocIf]: PreprocIf.Bound;
 	[TSKindId.PreprocElse]: PreprocElse.Bound;
 	[TSKindId.PreprocElif]: PreprocElif.Bound;
@@ -26094,7 +22704,6 @@ export interface BoundByKindId {
 	[TSKindId.CommentArm2]: CommentArm2.Bound;
 	[TSKindId.Attributes]: Attributes.Bound;
 	[TSKindId.EnumMemberDeclarationListElements]: EnumMemberDeclarationListElements.Bound;
-	[TSKindId.TuplePatternElementName]: TuplePatternElementName.Bound;
 	[TSKindId.Arguments]: Arguments.Bound;
 	[TSKindId.ForStatementConditionsInitializer]: ForStatementConditionsInitializer.Bound;
 	[TSKindId.SwitchSectionArm1]: SwitchSectionArm1.Bound;
@@ -26130,14 +22739,13 @@ export interface BoundByKindId {
 	[TSKindId.RecordBasePrimaryConstructor]: RecordBasePrimaryConstructor.Bound;
 	[TSKindId.UsingDirectiveAlias]: UsingDirectiveAlias.Bound;
 	[TSKindId.ElementBindingExpression]: ElementBindingExpression.Bound;
-	[TSKindId.ImplicitParameter]: ImplicitParameter.Bound;
 	[TSKindId.AttributeTargetSpecifier]: AttributeTargetSpecifier.Bound;
 	[TSKindId.InterpolationFormatClause]: InterpolationFormatClause.Bound;
 	[TSKindId.CharacterLiteralContent]: CharacterLiteralContent.Bound;
 	[TSKindId.StringLiteralContent]: StringLiteralContent.Bound;
 	[TSKindId.StringLiteralEncoding]: StringLiteralEncoding.Bound;
 	[TSKindId.RawStringLiteralText]: RawStringLiteralText.Bound;
-	[TSKindId.IdentifierToken]: IdentifierToken.Bound;
+	[TSKindId.Identifier]: Identifier.Bound;
 	[TSKindId.PreprocIfText2]: PreprocIfText2.Bound;
 	[TSKindId.PreprocArg]: PreprocArg.Bound;
 	[TSKindId.IntegerLiteralArm1]: IntegerLiteralArm1.Bound;
@@ -26337,7 +22945,6 @@ export interface ParsedByKindId {
 	[TSKindId.StringLiteral]: StringLiteral.Parsed;
 	[TSKindId.VerbatimStringLiteral]: VerbatimStringLiteral.Parsed;
 	[TSKindId.RawStringLiteral]: RawStringLiteral.Parsed;
-	[TSKindId.Identifier]: Identifier.Parsed;
 	[TSKindId.PreprocIf]: PreprocIf.Parsed;
 	[TSKindId.PreprocElse]: PreprocElse.Parsed;
 	[TSKindId.PreprocElif]: PreprocElif.Parsed;
@@ -26374,7 +22981,6 @@ export interface ParsedByKindId {
 	[TSKindId.CommentArm2]: CommentArm2.Parsed;
 	[TSKindId.Attributes]: Attributes.Parsed;
 	[TSKindId.EnumMemberDeclarationListElements]: EnumMemberDeclarationListElements.Parsed;
-	[TSKindId.TuplePatternElementName]: TuplePatternElementName.Parsed;
 	[TSKindId.Arguments]: Arguments.Parsed;
 	[TSKindId.ForStatementConditionsInitializer]: ForStatementConditionsInitializer.Parsed;
 	[TSKindId.SwitchSectionArm1]: SwitchSectionArm1.Parsed;
@@ -26410,14 +23016,13 @@ export interface ParsedByKindId {
 	[TSKindId.RecordBasePrimaryConstructor]: RecordBasePrimaryConstructor.Parsed;
 	[TSKindId.UsingDirectiveAlias]: UsingDirectiveAlias.Parsed;
 	[TSKindId.ElementBindingExpression]: ElementBindingExpression.Parsed;
-	[TSKindId.ImplicitParameter]: ImplicitParameter.Parsed;
 	[TSKindId.AttributeTargetSpecifier]: AttributeTargetSpecifier.Parsed;
 	[TSKindId.InterpolationFormatClause]: InterpolationFormatClause.Parsed;
 	[TSKindId.CharacterLiteralContent]: CharacterLiteralContent.Parsed;
 	[TSKindId.StringLiteralContent]: StringLiteralContent.Parsed;
 	[TSKindId.StringLiteralEncoding]: StringLiteralEncoding.Parsed;
 	[TSKindId.RawStringLiteralText]: RawStringLiteralText.Parsed;
-	[TSKindId.IdentifierToken]: IdentifierToken.Parsed;
+	[TSKindId.Identifier]: Identifier.Parsed;
 	[TSKindId.PreprocIfText2]: PreprocIfText2.Parsed;
 	[TSKindId.PreprocArg]: PreprocArg.Parsed;
 	[TSKindId.IntegerLiteralArm1]: IntegerLiteralArm1.Parsed;
@@ -26637,10 +23242,6 @@ export type FixedTextKindId =
 	| TSKindId.ReftypeKeyword
 	| TSKindId.RefvalueKeyword
 	| TSKindId.Squote
-	| TSKindId.AscendingKeyword
-	| TSKindId.DescendingKeyword
-	| TSKindId.NotnullKeyword
-	| TSKindId.UnmanagedKeyword
 	| TSKindId.PreprocIfText1
 	| TSKindId.PreprocIfText3
 	| TSKindId.PreprocElseText
@@ -26662,10 +23263,14 @@ export type FixedTextKindId =
 	| TSKindId.PreprocUndefText
 	| TSKindId.WarningKeyword
 	| TSKindId.ChecksumKeyword
+	| TSKindId.UnmanagedKeyword
 	| TSKindId.CdeclKeyword
 	| TSKindId.StdcallKeyword
 	| TSKindId.ThiscallKeyword
 	| TSKindId.FastcallKeyword
+	| TSKindId.AscendingKeyword
+	| TSKindId.DescendingKeyword
+	| TSKindId.NotnullKeyword
 	| TSKindId.EnumKeyword;
 
 export interface TypeKeyOf {
@@ -26844,7 +23449,6 @@ export interface TypeKeyOf {
 	[TSKindId.StringLiteral]: 'stringLiteral';
 	[TSKindId.VerbatimStringLiteral]: 'verbatimStringLiteral';
 	[TSKindId.RawStringLiteral]: 'rawStringLiteral';
-	[TSKindId.Identifier]: 'identifier';
 	[TSKindId.PreprocIf]: 'preprocIf';
 	[TSKindId.PreprocElse]: 'preprocElse';
 	[TSKindId.PreprocElif]: 'preprocElif';
@@ -26881,7 +23485,6 @@ export interface TypeKeyOf {
 	[TSKindId.CommentArm2]: 'commentArm2';
 	[TSKindId.Attributes]: 'attributes';
 	[TSKindId.EnumMemberDeclarationListElements]: 'enumMemberDeclarationListElements';
-	[TSKindId.TuplePatternElementName]: 'tuplePatternElementName';
 	[TSKindId.Arguments]: 'arguments';
 	[TSKindId.ForStatementConditionsInitializer]: 'forStatementConditionsInitializer';
 	[TSKindId.SwitchSectionArm1]: 'switchSectionArm1';
@@ -26917,7 +23520,6 @@ export interface TypeKeyOf {
 	[TSKindId.RecordBasePrimaryConstructor]: 'recordBasePrimaryConstructor';
 	[TSKindId.UsingDirectiveAlias]: 'usingDirectiveAlias';
 	[TSKindId.ElementBindingExpression]: 'elementBindingExpression';
-	[TSKindId.ImplicitParameter]: 'implicitParameter';
 	[TSKindId.ConstructorConstraint]: 'constructorConstraint';
 	[TSKindId.ImplicitType]: 'implicitType';
 	[TSKindId.BreakStatement]: 'breakStatement';
@@ -26947,7 +23549,7 @@ export interface TypeKeyOf {
 	[TSKindId.StringLiteralContent]: 'stringLiteralContent';
 	[TSKindId.StringLiteralEncoding]: 'stringLiteralEncoding';
 	[TSKindId.RawStringLiteralText]: 'rawStringLiteralText';
-	[TSKindId.IdentifierToken]: 'identifierToken';
+	[TSKindId.Identifier]: 'identifier';
 	[TSKindId.PreprocIfText2]: 'preprocIfText2';
 	[TSKindId.PreprocArg]: 'preprocArg';
 	[TSKindId.IntegerLiteralArm1]: 'integerLiteralArm1';
@@ -27050,35 +23652,7 @@ export namespace ExternAliasDirective {
 	}
 	export type Loose = LooseFor<TSKindId.ExternAliasDirective>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ExternAliasDirective>;
-	export type BuildArgs =
-		| [value: Admit<T.Identifier>]
-		| [
-				value: Admit<
-					| T.IdentifierToken
-					| TSKindId.AliasKeyword
-					| TSKindId.AscendingKeyword
-					| TSKindId.ByKeyword
-					| TSKindId.DescendingKeyword
-					| TSKindId.EqualsKeyword
-					| TSKindId.FileKeyword
-					| TSKindId.FromKeyword
-					| TSKindId.GlobalKeyword
-					| TSKindId.GroupKeyword
-					| TSKindId.IntoKeyword
-					| TSKindId.JoinKeyword
-					| TSKindId.LetKeyword
-					| TSKindId.NotnullKeyword
-					| TSKindId.OnKeyword
-					| TSKindId.OrderbyKeyword
-					| TSKindId.ScopedKeyword
-					| TSKindId.SelectKeyword
-					| TSKindId.UnmanagedKeyword
-					| TSKindId.VarKeyword
-					| TSKindId.WhenKeyword
-					| TSKindId.WhereKeyword
-					| TSKindId.YieldKeyword
-				>
-		  ];
+	export type BuildArgs = [value: Admit<T.Identifier>];
 	export type LooseArgs = [value: T.ExternAliasDirective.Loose];
 	export type Kind = TSKindId.ExternAliasDirective;
 }
@@ -30392,35 +26966,7 @@ export namespace JoinIntoClause {
 	}
 	export type Loose = LooseFor<TSKindId.JoinIntoClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.JoinIntoClause>;
-	export type BuildArgs =
-		| [value: Admit<T.Identifier>]
-		| [
-				value: Admit<
-					| T.IdentifierToken
-					| TSKindId.AliasKeyword
-					| TSKindId.AscendingKeyword
-					| TSKindId.ByKeyword
-					| TSKindId.DescendingKeyword
-					| TSKindId.EqualsKeyword
-					| TSKindId.FileKeyword
-					| TSKindId.FromKeyword
-					| TSKindId.GlobalKeyword
-					| TSKindId.GroupKeyword
-					| TSKindId.IntoKeyword
-					| TSKindId.JoinKeyword
-					| TSKindId.LetKeyword
-					| TSKindId.NotnullKeyword
-					| TSKindId.OnKeyword
-					| TSKindId.OrderbyKeyword
-					| TSKindId.ScopedKeyword
-					| TSKindId.SelectKeyword
-					| TSKindId.UnmanagedKeyword
-					| TSKindId.VarKeyword
-					| TSKindId.WhenKeyword
-					| TSKindId.WhereKeyword
-					| TSKindId.YieldKeyword
-				>
-		  ];
+	export type BuildArgs = [value: Admit<T.Identifier>];
 	export type LooseArgs = [value: T.JoinIntoClause.Loose];
 	export type Kind = TSKindId.JoinIntoClause;
 }
@@ -31917,56 +28463,6 @@ export namespace RawStringLiteral {
 	export type LooseArgs = [config: T.RawStringLiteral.Loose];
 	export type Kind = TSKindId.RawStringLiteral;
 }
-export namespace Identifier {
-	export type Config = ConfigFor<TSKindId.Identifier>;
-	export interface Bound extends BoundOf<T.Identifier, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.Identifier['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.Identifier, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.Identifier['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.Identifier['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.Identifier>;
-	export type LooseConfig = LooseConfigFor<TSKindId.Identifier>;
-	export type BuildArgs = [
-		value: Admit<
-			| T.IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword
-		>
-	];
-	export type LooseArgs = [value: T.Identifier.Loose];
-	export type Kind = TSKindId.Identifier;
-}
 export namespace PreprocIf {
 	export type Config = ConfigFor<TSKindId.PreprocIf>;
 	export interface Bound extends BoundOf<T.PreprocIf, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -33096,59 +29592,6 @@ export namespace EnumMemberDeclarationListElements {
 		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
 	>;
 }
-export namespace TuplePatternElementName {
-	export type Config = ConfigFor<TSKindId.TuplePatternElementName>;
-	export interface Bound extends BoundOf<T.TuplePatternElementName, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.TuplePatternElementName['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.TuplePatternElementName, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.TuplePatternElementName['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.TuplePatternElementName['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.TuplePatternElementName>;
-	export type LooseConfig = LooseConfigFor<TSKindId.TuplePatternElementName>;
-	export type BuildArgs =
-		| [value: Admit<T.Identifier>]
-		| [
-				value: Admit<
-					| T.IdentifierToken
-					| TSKindId.AliasKeyword
-					| TSKindId.AscendingKeyword
-					| TSKindId.ByKeyword
-					| TSKindId.DescendingKeyword
-					| TSKindId.EqualsKeyword
-					| TSKindId.FileKeyword
-					| TSKindId.FromKeyword
-					| TSKindId.GlobalKeyword
-					| TSKindId.GroupKeyword
-					| TSKindId.IntoKeyword
-					| TSKindId.JoinKeyword
-					| TSKindId.LetKeyword
-					| TSKindId.NotnullKeyword
-					| TSKindId.OnKeyword
-					| TSKindId.OrderbyKeyword
-					| TSKindId.ScopedKeyword
-					| TSKindId.SelectKeyword
-					| TSKindId.UnmanagedKeyword
-					| TSKindId.VarKeyword
-					| TSKindId.WhenKeyword
-					| TSKindId.WhereKeyword
-					| TSKindId.YieldKeyword
-				>
-		  ];
-	export type LooseArgs = [value: T.TuplePatternElementName.Loose];
-	export type Kind = TSKindId.TuplePatternElementName;
-}
 export namespace Arguments {
 	export type Config = ConfigFor<TSKindId.Arguments>;
 	export interface Bound extends BoundOf<T.Arguments, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -33912,20 +30355,48 @@ export namespace CallingConventionArm {
 							T.LeafStringMap,
 							T.NamespaceMap
 					  >
+					| LooseValue<
+							| (
+									| TSKindId.CdeclKeyword
+									| TSKindId.StdcallKeyword
+									| TSKindId.ThiscallKeyword
+									| TSKindId.FastcallKeyword
+									| T.Identifier
+							  )
+							| string,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+					  >
 				)[]
 		  ]
 		| [
 				children: Readonly<
-					LooseValue<
-						| TSKindId.CdeclKeyword
-						| TSKindId.StdcallKeyword
-						| TSKindId.ThiscallKeyword
-						| TSKindId.FastcallKeyword
-						| T.Identifier,
-						T.LeafScalarMap,
-						T.LeafStringMap,
-						T.NamespaceMap
-					>[]
+					(
+						| LooseValue<
+								| TSKindId.CdeclKeyword
+								| TSKindId.StdcallKeyword
+								| TSKindId.ThiscallKeyword
+								| TSKindId.FastcallKeyword
+								| T.Identifier,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap
+						  >
+						| LooseValue<
+								| (
+										| TSKindId.CdeclKeyword
+										| TSKindId.StdcallKeyword
+										| TSKindId.ThiscallKeyword
+										| TSKindId.FastcallKeyword
+										| T.Identifier
+								  )
+								| string,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap
+						  >
+					)[]
 				>
 		  ];
 	export type Kind = TSKindId.CallingConventionArm;
@@ -34436,59 +30907,9 @@ export namespace ElementBindingExpression {
 	}
 	export type Loose = LooseFor<TSKindId.ElementBindingExpression>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ElementBindingExpression>;
-	export type BuildArgs = [value: Admit<T.Arguments>];
-	export type LooseArgs = [value: T.ElementBindingExpression.Loose];
+	export type BuildArgs = [value: Admit<T.Arguments>] | T.Arguments.BuildArgs;
+	export type LooseArgs = [value: T.ElementBindingExpression.Loose] | T.Arguments.LooseArgs;
 	export type Kind = TSKindId.ElementBindingExpression;
-}
-export namespace ImplicitParameter {
-	export type Config = ConfigFor<TSKindId.ImplicitParameter>;
-	export interface Bound extends BoundOf<T.ImplicitParameter, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ImplicitParameter['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.ImplicitParameter, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ImplicitParameter['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.ImplicitParameter['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.ImplicitParameter>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ImplicitParameter>;
-	export type BuildArgs = [
-		value: Admit<
-			| T.IdentifierToken
-			| TSKindId.AliasKeyword
-			| TSKindId.AscendingKeyword
-			| TSKindId.ByKeyword
-			| TSKindId.DescendingKeyword
-			| TSKindId.EqualsKeyword
-			| TSKindId.FileKeyword
-			| TSKindId.FromKeyword
-			| TSKindId.GlobalKeyword
-			| TSKindId.GroupKeyword
-			| TSKindId.IntoKeyword
-			| TSKindId.JoinKeyword
-			| TSKindId.LetKeyword
-			| TSKindId.NotnullKeyword
-			| TSKindId.OnKeyword
-			| TSKindId.OrderbyKeyword
-			| TSKindId.ScopedKeyword
-			| TSKindId.SelectKeyword
-			| TSKindId.UnmanagedKeyword
-			| TSKindId.VarKeyword
-			| TSKindId.WhenKeyword
-			| TSKindId.WhereKeyword
-			| TSKindId.YieldKeyword
-		>
-	];
-	export type LooseArgs = [value: T.ImplicitParameter.Loose];
-	export type Kind = TSKindId.ImplicitParameter;
 }
 export namespace ConstructorConstraint {
 	export type Config = ConstructorConstraintNs['Config'];
@@ -34816,21 +31237,21 @@ export namespace RawStringLiteralText {
 	export type LooseArgs = RawStringLiteralTextNs['LooseArgs'];
 	export type Kind = TSKindId.RawStringLiteralText;
 }
-export namespace IdentifierToken {
-	export type Config = IdentifierTokenNs['Config'];
+export namespace Identifier {
+	export type Config = IdentifierNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
-		readonly $type: TSKindId.IdentifierToken;
+		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
 	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: TSKindId.IdentifierToken;
+		readonly $type: TSKindId.Identifier;
 		$text(): string;
 	}
-	export type Loose = IdentifierTokenNs['Loose'];
-	export type LooseConfig = IdentifierTokenNs['LooseConfig'];
-	export type BuildArgs = IdentifierTokenNs['BuildArgs'];
-	export type LooseArgs = IdentifierTokenNs['LooseArgs'];
-	export type Kind = TSKindId.IdentifierToken;
+	export type Loose = IdentifierNs['Loose'];
+	export type LooseConfig = IdentifierNs['LooseConfig'];
+	export type BuildArgs = IdentifierNs['BuildArgs'];
+	export type LooseArgs = IdentifierNs['LooseArgs'];
+	export type Kind = TSKindId.Identifier;
 }
 export namespace PreprocIfText2 {
 	export type Config = PreprocIfText2Ns['Config'];

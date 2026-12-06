@@ -34,17 +34,16 @@ import type {
 	ObjectCreationExpression,
 	ParenthesizedExpression,
 	CharacterLiteral,
-	Identifier,
 	PreprocIfInTopLevel,
 	PreprocIfInAttributeList,
 	PreprocParenthesizedExpression,
 	UnaryExpression,
 	PreprocBinaryExpression,
 	AnonymousObjectMemberDeclaratorArm,
-	ImplicitParameter,
 	ImplicitType,
 	PredefinedType,
 	BooleanLiteral,
+	Identifier,
 	StringContent,
 	TypeDeclaration,
 	Expression,
@@ -127,7 +126,7 @@ export type InterpolatedVerbatimStringContent = StringContent | Interpolation;
 
 export type InterpolatedRawStringContent = StringContent | Interpolation;
 
-export type LambdaParameters = ParameterList | ImplicitParameter;
+export type LambdaParameters = ParameterList | Identifier;
 
 export type AnonymousObjectMemberDeclarator = AnonymousObjectMemberDeclaratorArm | Expression;
 
@@ -294,7 +293,7 @@ export interface SubBuilderRowKind {
 	'switchStatement.parenthesized': TSKindId.SwitchStatementParenthesized;
 	'switchStatement.tuple': TSKindId.SwitchStatementTuple;
 	'tuplePatternElement.discard': TSKindId.Discard;
-	'tuplePatternElement.name': TSKindId.TuplePatternElementName;
+	'tuplePatternElement.identifier': TSKindId.Identifier;
 	'tuplePatternElement.tuplePattern': TSKindId.TuplePattern;
 	'typeArgumentList.bound': TSKindId.TypeArgumentListBound;
 	'typeArgumentList.unbound': TSKindId.TypeArgumentListUnbound;

@@ -277,7 +277,7 @@ export interface KindMembers {
 		| TSKindId.EscapeSequenceArm2
 		| TSKindId.EscapeSequenceArm3
 		| TSKindId.EscapeSequenceArm4;
-	[TSKindId.TuplePatternElement]: TSKindId.TuplePatternElementName | TSKindId.Discard | TSKindId.TuplePattern;
+	[TSKindId.TuplePatternElement]: TSKindId.Identifier | TSKindId.Discard | TSKindId.TuplePattern;
 	[TSKindId.Modifier]:
 		| TSKindId.AbstractKeyword
 		| TSKindId.AsyncKeyword
@@ -319,29 +319,6 @@ export interface KindMembers {
 		| TSKindId.NuintKeyword
 		| TSKindId.VoidKeyword;
 	[TSKindId.BooleanLiteral]: TSKindId.TrueKeyword | TSKindId.FalseKeyword;
-	[TSKindId.ReservedIdentifier]:
-		| TSKindId.AliasKeyword
-		| TSKindId.AscendingKeyword
-		| TSKindId.ByKeyword
-		| TSKindId.DescendingKeyword
-		| TSKindId.EqualsKeyword
-		| TSKindId.FileKeyword
-		| TSKindId.FromKeyword
-		| TSKindId.GlobalKeyword
-		| TSKindId.GroupKeyword
-		| TSKindId.IntoKeyword
-		| TSKindId.JoinKeyword
-		| TSKindId.LetKeyword
-		| TSKindId.NotnullKeyword
-		| TSKindId.OnKeyword
-		| TSKindId.OrderbyKeyword
-		| TSKindId.ScopedKeyword
-		| TSKindId.SelectKeyword
-		| TSKindId.UnmanagedKeyword
-		| TSKindId.VarKeyword
-		| TSKindId.WhenKeyword
-		| TSKindId.WhereKeyword
-		| TSKindId.YieldKeyword;
 }
 
 // IsGuards — per-kind + supertype type-narrowing guards.
@@ -966,14 +943,6 @@ export interface IsGuards {
 	rawStringLiteral<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RawStringLiteral };
-	readonly identifier: {
-		<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.Identifier };
-		token<T extends { readonly $type: number }>(
-			v: T
-		): v is T & { readonly $type: TSKindId.Identifier | TSKindId.IdentifierToken };
-	};
 	preprocIf<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.PreprocIf };
@@ -1090,9 +1059,6 @@ export interface IsGuards {
 	enumMemberDeclarationListElements<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.EnumMemberDeclarationListElements };
-	tuplePatternElementName<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TuplePatternElementName };
 	arguments<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.Arguments };
@@ -1198,9 +1164,6 @@ export interface IsGuards {
 	elementBindingExpression<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ElementBindingExpression };
-	implicitParameter<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ImplicitParameter };
 	kind<K extends keyof NamespaceMap>(v: { readonly $type: number }, kind: K): v is { readonly $type: number };
 	readonly typeDeclaration: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.TypeDeclaration]>;
@@ -1570,9 +1533,9 @@ export interface IsGuards {
 	};
 	readonly tuplePatternElement: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.TuplePatternElement]>;
-		name<T extends { readonly $type: number } | number>(
+		identifier<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TuplePatternElementName };
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.Identifier };
 		discard<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, TSKindId.Discard>;
 		tuplePattern<T extends { readonly $type: number } | number>(
 			v: T
@@ -1625,12 +1588,9 @@ export interface IsGuards {
 	booleanLiteral<T extends { readonly $type: number } | number>(
 		v: T
 	): v is NarrowTo<T, KindMembers[TSKindId.BooleanLiteral]>;
-	identifierToken<T extends { readonly $type: number } | number>(
+	identifier<T extends { readonly $type: number } | number>(
 		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.IdentifierToken };
-	reservedIdentifier<T extends { readonly $type: number } | number>(
-		v: T
-	): v is NarrowTo<T, KindMembers[TSKindId.ReservedIdentifier]>;
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.Identifier };
 	preprocIfText2<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.PreprocIfText2 };
@@ -1689,42 +1649,42 @@ export interface IsGuards {
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RawStringContent };
 }
 
-const _supertype_typeDeclaration_ids = new Set<number>([267, 269, 552, 553, 275, 277, 279]);
-const _supertype_enumDeclaration_ids = new Set<number>([552, 553]);
-const _supertype_recordBase_ids = new Set<number>([558, 559]);
-const _supertype_declarationListBody_ids = new Set<number>([554, 555]);
-const _supertype_typeParameterConstraint_ids = new Set<number>([547, 548, 549, 550, 551]);
+const _supertype_typeDeclaration_ids = new Set<number>([267, 269, 550, 551, 275, 277, 279]);
+const _supertype_enumDeclaration_ids = new Set<number>([550, 551]);
+const _supertype_recordBase_ids = new Set<number>([556, 557]);
+const _supertype_declarationListBody_ids = new Set<number>([552, 553]);
+const _supertype_typeParameterConstraint_ids = new Set<number>([545, 546, 547, 548, 549]);
 const _supertype_declaration_ids = new Set<number>([
-	267, 269, 552, 553, 277, 295, 299, 300, 301, 279, 296, 298, 304, 275, 264, 291, 292, 306, 256, 489
+	267, 269, 550, 551, 277, 295, 299, 300, 301, 279, 296, 298, 304, 275, 264, 291, 292, 306, 256, 487
 ]);
-const _supertype_typeArgumentList_ids = new Set<number>([556, 557]);
+const _supertype_typeArgumentList_ids = new Set<number>([554, 555]);
 const _supertype_type_ids = new Set<number>([
-	330, 331, 324, 326, 487, 327, 334, 335, 337, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93,
+	330, 331, 324, 326, 1, 327, 334, 335, 337, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93,
 	345, 341, 343
 ]);
 const _supertype_statement_ids = new Set<number>([
-	315, 348, 349, 350, 351, 352, 353, 354, 355, 357, 358, 359, 545, 546, 363, 364, 369, 370, 371, 373, 374, 375, 376,
-	377, 378, 492
+	315, 348, 349, 350, 351, 352, 353, 354, 355, 357, 358, 359, 543, 544, 363, 364, 369, 370, 371, 373, 374, 375, 376,
+	377, 378, 490
 ]);
-const _supertype_switchStatement_ids = new Set<number>([545, 546]);
+const _supertype_switchStatement_ids = new Set<number>([543, 544]);
 const _supertype_pattern_ids = new Set<number>([382, 397, 113, 389, 386, 394, 381, 385, 393, 396, 395, 388, 387]);
 const _supertype_expression_ids = new Set<number>([
-	69, 405, 438, 423, 424, 162, 480, 200, 201, 202, 203, 204, 205, 206, 171, 172, 483, 169, 485, 404, 430, 406, 407, 435,
+	69, 405, 438, 423, 424, 162, 480, 196, 197, 198, 199, 200, 201, 202, 171, 172, 483, 169, 485, 404, 430, 406, 407, 435,
 	447, 448, 426, 427, 425, 428, 429, 460, 431, 436, 466, 450, 467, 470, 471, 472, 473, 474, 475, 476, 477, 453, 454,
-	455, 457, 458, 459, 464, 409, 495, 612, 64, 445, 478, 487, 327, 437, 408, 449
+	455, 457, 458, 459, 464, 409, 493, 610, 64, 445, 478, 1, 327, 437, 408, 449
 ]);
 const _supertype_nonLvalueExpression_ids = new Set<number>([
-	69, 405, 438, 423, 424, 162, 480, 200, 201, 202, 203, 204, 205, 206, 171, 172, 483, 169, 485, 404, 430, 406, 407, 435,
+	69, 405, 438, 423, 424, 162, 480, 196, 197, 198, 199, 200, 201, 202, 171, 172, 483, 169, 485, 404, 430, 406, 407, 435,
 	447, 448, 426, 427, 425, 428, 429, 460, 431, 436, 466, 450, 467, 470, 471, 472, 473, 474, 475, 476, 477, 453, 454,
-	455, 457, 458, 459, 464, 409, 495
+	455, 457, 458, 459, 464, 409, 493
 ]);
-const _supertype_lvalueExpression_ids = new Set<number>([612, 64, 445, 478, 487, 327, 437, 408, 449]);
-const _supertype_literal_ids = new Set<number>([162, 480, 200, 201, 202, 203, 204, 205, 206, 171, 172, 483, 169, 485]);
-const _supertype_integerLiteral_ids = new Set<number>([200, 201, 202]);
-const _supertype_realLiteral_ids = new Set<number>([203, 204, 205, 206]);
-const _supertype_escapeSequence_ids = new Set<number>([207, 208, 209, 210]);
-const _supertype_comment_ids = new Set<number>([211, 212]);
-const _supertype_tuplePatternElement_ids = new Set<number>([519, 113, 313]);
+const _supertype_lvalueExpression_ids = new Set<number>([610, 64, 445, 478, 1, 327, 437, 408, 449]);
+const _supertype_literal_ids = new Set<number>([162, 480, 196, 197, 198, 199, 200, 201, 202, 171, 172, 483, 169, 485]);
+const _supertype_integerLiteral_ids = new Set<number>([196, 197, 198]);
+const _supertype_realLiteral_ids = new Set<number>([199, 200, 201, 202]);
+const _supertype_escapeSequence_ids = new Set<number>([203, 204, 205, 206]);
+const _supertype_comment_ids = new Set<number>([207, 208]);
+const _supertype_tuplePatternElement_ids = new Set<number>([1, 113, 313]);
 const _supertype_layout_ids = new Set<number>([244, 245, 246, 247, 248, 249, 250, 251]);
 
 const _members = new Map<number, ReadonlySet<number>>([
@@ -1749,13 +1709,7 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.TuplePatternElement, _supertype_tuplePatternElement_ids],
 	[TSKindId.Modifier, new Set<number>([30, 31, 32, 2, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48])],
 	[TSKindId.PredefinedType, new Set<number>([76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93])],
-	[TSKindId.BooleanLiteral, new Set<number>([171, 172])],
-	[
-		TSKindId.ReservedIdentifier,
-		new Set<number>([
-			3, 173, 146, 174, 140, 33, 137, 175, 145, 141, 138, 142, 176, 139, 144, 66, 147, 177, 72, 107, 54, 102
-		])
-	]
+	[TSKindId.BooleanLiteral, new Set<number>([171, 172])]
 ]);
 const _single = new Map<number, ReadonlySet<number>>();
 function _kinds(kind: number): ReadonlySet<number> {
@@ -1910,7 +1864,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_EscapeSequenceArm4_guard = _g(TSKindId.EscapeSequenceArm4);
 	const _kind_CommentArm1_guard = _g(TSKindId.CommentArm1);
 	const _kind_CommentArm2_guard = _g(TSKindId.CommentArm2);
-	const _kind_TuplePatternElementName_guard = _g(TSKindId.TuplePatternElementName);
+	const _kind_Identifier_guard = _g(TSKindId.Identifier);
 	const _kind_TuplePattern_guard = _g(TSKindId.TuplePattern);
 	const _kind_CompilationUnit_guard = _g(TSKindId.CompilationUnit);
 	const _kind_GlobalStatement_guard = _g(TSKindId.GlobalStatement);
@@ -2030,8 +1984,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_StringLiteral_guard = _g(TSKindId.StringLiteral);
 	const _kind_VerbatimStringLiteral_guard = _g(TSKindId.VerbatimStringLiteral);
 	const _kind_RawStringLiteral_guard = _g(TSKindId.RawStringLiteral);
-	const _kind_IdentifierToken_guard = _g(TSKindId.IdentifierToken);
-	const _kind_Identifier_guard = _g(TSKindId.Identifier);
 	const _kind_PreprocElse_guard = _g(TSKindId.PreprocElse);
 	const _kind_PreprocElif_guard = _g(TSKindId.PreprocElif);
 	const _kind_PreprocElseInTopLevel_guard = _g(TSKindId.PreprocElseInTopLevel);
@@ -2077,7 +2029,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_AnonymousObjectMemberDeclaratorArm_guard = _g(TSKindId.AnonymousObjectMemberDeclaratorArm);
 	const _kind_Ordering_guard = _g(TSKindId.Ordering);
 	const _kind_TypeParameterConstraintDefault_guard = _g(TSKindId.TypeParameterConstraintDefault);
-	const _kind_ImplicitParameter_guard = _g(TSKindId.ImplicitParameter);
 	const _kind_AttributeTargetSpecifier_guard = _g(TSKindId.AttributeTargetSpecifier);
 	const _kind_Modifier_guard = _mg(TSKindId.Modifier);
 	const _kind_ConstructorConstraint_guard = _mg(TSKindId.ConstructorConstraint);
@@ -2089,7 +2040,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_StringLiteralEncoding_guard = _g(TSKindId.StringLiteralEncoding);
 	const _kind_RawStringLiteralText_guard = _g(TSKindId.RawStringLiteralText);
 	const _kind_BooleanLiteral_guard = _mg(TSKindId.BooleanLiteral);
-	const _kind_ReservedIdentifier_guard = _mg(TSKindId.ReservedIdentifier);
 	const _kind_PreprocIfText2_guard = _g(TSKindId.PreprocIfText2);
 	const _kind_PreprocArg_guard = _g(TSKindId.PreprocArg);
 	const _kind_RefReadonly_guard = _mg(TSKindId.RefReadonly);
@@ -2184,9 +2134,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _form_CharacterLiteral_guard = _vg(_g(TSKindId.CharacterLiteral), {
 		content: _at(_kind_CharacterLiteral_guard, 'content', _kind_CharacterLiteralContent_guard)
 	});
-	const _form_Identifier_guard = _vg(_g(TSKindId.Identifier), {
-		token: _at(_kind_Identifier_guard, 'content', _kind_IdentifierToken_guard, true)
-	});
 	const _form_PreprocLine_guard = _vg(_g(TSKindId.PreprocLine), {
 		arm1: _at(_kind_PreprocLine_guard, 'content', _kind_PreprocLineArm1_guard),
 		arm2: _at(_kind_PreprocLine_guard, 'content', _kind_PreprocLineArm2_guard)
@@ -2278,8 +2225,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm1: _kind_CommentArm1_guard,
 		arm2: _kind_CommentArm2_guard
 	});
-	const _supertype_tuplePatternElement_guard = _vg(_mg(520), {
-		name: _kind_TuplePatternElementName_guard,
+	const _supertype_tuplePatternElement_guard = _vg(_mg(517), {
+		identifier: _kind_Identifier_guard,
 		discard: _kind_Discard_guard,
 		tuplePattern: _kind_TuplePattern_guard
 	});
@@ -2494,7 +2441,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		stringLiteral: _kind_StringLiteral_guard,
 		verbatimStringLiteral: _kind_VerbatimStringLiteral_guard,
 		rawStringLiteral: _kind_RawStringLiteral_guard,
-		identifier: _form_Identifier_guard,
 		preprocIf: _kind_PreprocIf_guard,
 		preprocElse: _kind_PreprocElse_guard,
 		preprocElif: _kind_PreprocElif_guard,
@@ -2531,7 +2477,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		commentArm2: _kind_CommentArm2_guard,
 		attributes: _kind_Attributes_guard,
 		enumMemberDeclarationListElements: _kind_EnumMemberDeclarationListElements_guard,
-		tuplePatternElementName: _kind_TuplePatternElementName_guard,
 		arguments: _kind_Arguments_guard,
 		forStatementConditionsInitializer: _kind_ForStatementConditionsInitializer_guard,
 		switchSectionArm1: _kind_SwitchSectionArm1_guard,
@@ -2567,7 +2512,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		recordBasePrimaryConstructor: _kind_RecordBasePrimaryConstructor_guard,
 		usingDirectiveAlias: _kind_UsingDirectiveAlias_guard,
 		elementBindingExpression: _kind_ElementBindingExpression_guard,
-		implicitParameter: _kind_ImplicitParameter_guard,
 		kind: (v: { readonly $type: number }, k: number): boolean => typeof v !== 'number' && test(v, _kinds(k)),
 		typeDeclaration: _supertype_typeDeclaration_guard,
 		enumDeclaration: _supertype_enumDeclaration_guard,
@@ -2606,8 +2550,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		stringLiteralEncoding: _kind_StringLiteralEncoding_guard,
 		rawStringLiteralText: _kind_RawStringLiteralText_guard,
 		booleanLiteral: _kind_BooleanLiteral_guard,
-		identifierToken: _kind_IdentifierToken_guard,
-		reservedIdentifier: _kind_ReservedIdentifier_guard,
+		identifier: _kind_Identifier_guard,
 		preprocIfText2: _kind_PreprocIfText2_guard,
 		preprocArg: _kind_PreprocArg_guard,
 		refReadonly: _kind_RefReadonly_guard,

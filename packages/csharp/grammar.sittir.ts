@@ -1,18 +1,39 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
-import { alias, enrich, field, preference, refine, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { baseRulesOf } from '../codegen/src/dsl/shared.ts';
+import { replaceSymbols } from '../codegen/src/dsl/rule-patterns.ts';
+import type { ReplacingFn } from '../codegen/src/dsl/transform/transform.ts';
+import type { ChoiceRule, GrammarRule, StringRule, TokenRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
+import type { RuntimeRule } from '../codegen/src/types/runtime-shapes.ts';
+import { alias, enrich, field, preference, reauthored, refine, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const flag = (word: string) => optional(field(word, word));
 const staticAsync = () => choice(seq(flag('static'), flag('async')), seq(flag('async'), flag('static')));
+
+const isStringRule = (rule: GrammarRule): rule is StringRule => rule.type === 'STRING';
+const isChoiceOfStrings = (rule: GrammarRule | undefined): rule is ChoiceRule<readonly StringRule[]> => rule?.type === 'CHOICE' && rule.members.every(isStringRule);
+const isTokenRule = (rule: GrammarRule | undefined): rule is TokenRule => rule?.type === 'TOKEN';
+
+const upstreamRules = baseRulesOf<GrammarRule>(base);
+const identifierToken = upstreamRules?._identifier_token;
+if (!isTokenRule(identifierToken)) throw new Error("C#'s upstream _identifier_token is no longer a token");
+const reservedIdentifier = upstreamRules?._reserved_identifier;
+if (!isChoiceOfStrings(reservedIdentifier)) throw new Error("C#'s upstream _reserved_identifier is no longer a choice of keywords");
+const CONTEXTUAL_KEYWORDS = reservedIdentifier.members.map((member) => member.value);
+const RESERVED_KEYWORDS = ['abstract', 'as', 'base', 'bool', 'break', 'byte', 'case', 'catch', 'char', 'checked', 'class', 'const', 'continue', 'decimal', 'default', 'delegate', 'do', 'double', 'else', 'enum', 'event', 'explicit', 'extern', 'false', 'finally', 'fixed', 'float', 'for', 'foreach', 'goto', 'if', 'implicit', 'in', 'int', 'interface', 'internal', 'is', 'lock', 'long', 'namespace', 'new', 'null', 'object', 'operator', 'out', 'override', 'params', 'private', 'protected', 'public', 'readonly', 'ref', 'return', 'sbyte', 'sealed', 'short', 'sizeof', 'stackalloc', 'static', 'string', 'struct', 'switch', 'this', 'throw', 'true', 'try', 'typeof', 'uint', 'ulong', 'unchecked', 'unsafe', 'ushort', 'using', 'virtual', 'void', 'volatile', 'while'];
+
+const identifierOrContextualKeyword: ReplacingFn = (_$, member) => replaceSymbols(member, (name) => (name === 'identifier' ? '_identifier' : name)) as RuntimeRule;
 
 const realExponent = () => seq(field('marker', choice('e', 'E')), field('exponent_sign', optional(choice('-', '+'))), field('exponent', /[0-9][0-9_]*/));
 
 export default grammar(enrich(base), wire({
 	resolutions,
+	word: ($) => $.identifier,
+	reserved: { global: () => RESERVED_KEYWORDS },
 	options: { indent: preference('    ') },
 	expectDiagnostics: {
-		'token-interior-unstructurable': ['_identifier_token'],
+		'token-interior-unstructurable': ['identifier'],
 		'unclassifiable-shape': ['interpolated_string_expression', 'lambda_expression', 'parameter', 'recursive_pattern'],
 		'union-slot-routed-repeated': ['for_statement_conditions_initializer']
 	},
@@ -44,11 +65,11 @@ export default grammar(enrich(base), wire({
 			'2/0/1': realExponent(),
 			'3/0/0': field('integer')
 		},
-		argument: { 1: field('modifier') },
+		argument: { '0/0/0/0': identifierOrContextualKeyword, 1: field('modifier') },
 		character_literal: { 2: token.immediate("'") },
 		preproc_nullable: { 1: field('setting'), 2: field('target') },
 		preproc_line: { '1/3/1': field('start_line'), '1/3/3': field('start_character'), '1/3/7': field('end_line'), '1/3/9': field('end_character'), '1/3/11/0': field('character_offset') },
-		preproc_pragma: { '1/1/1': field('file_name'), '1/1/2': field('guid'), '1/1/3': field('checksum') },
+		preproc_pragma: { '1/0/2/0/0/0': identifierOrContextualKeyword, '1/0/2/0/1/0/1/0': identifierOrContextualKeyword, '1/1/1': field('file_name'), '1/1/2': field('guid'), '1/1/3': field('checksum') },
 		enum_declaration: { '1/0': variant('with_body'), '1/1': variant('without_body') },
 		_declaration_list_body: { 0: variant('with_body'), 1: variant('without_body') },
 		class_declaration: { 1: field('declaration_list_body') },
@@ -57,12 +78,12 @@ export default grammar(enrich(base), wire({
 		struct_declaration: { 1: field('declaration_list_body') },
 		type_argument_list: { '1/0': variant('unbound'), '1/1': variant('bound') },
 		record_base: { 0: variant('names'), 1: variant('primary_constructor') },
-		_join_header: { 1: field('name'), 3: field('source') },
+		_join_header: [{ 1: identifierOrContextualKeyword }, { 1: field('name'), 3: field('source') }],
 		_join_body: { 1: field('left'), 3: field('right') },
-		_anonymous_object_member_declarator: { '0/0': field('name'), '0/2': field('value') },
+		_anonymous_object_member_declarator: [{ '0/0': identifierOrContextualKeyword }, { '0/0': field('name'), '0/2': field('value') }],
 		_parenthesized_pattern_with_designation: { 1: field('pattern') },
 		using_directive: [
-			{ 1: () => seq('using', flag('static'), flag('unsafe')), '2/0': ($) => seq(field('name', $.identifier), '=', $.type), '2/1': ($) => $._name },
+			{ 1: () => seq('using', flag('static'), flag('unsafe')), '2/0': ($) => seq(field('name', $._identifier), '=', $.type), '2/1': ($) => $._name },
 			{ '2/0': variant('alias') }
 		],
 		_lambda_expression_init: { '.': ($) => seq(field('attribute_lists', repeat($._attribute_list)), staticAsync(), optional(field('type', $.type)), field('parameters', $._lambda_parameters)) },
@@ -90,16 +111,60 @@ export default grammar(enrich(base), wire({
 		order_by_clause: { '.': ($) => seq('orderby', field('orderings', seq($.ordering, repeat(seq(',', $.ordering))))) },
 		anonymous_method_expression: { '.': ($) => seq(staticAsync(), 'delegate', optional(field('parameters', $.parameter_list)), field('block', $.block)) },
 		parameter: {
+			'2/0': identifierOrContextualKeyword,
 			1: ($) => {
 				const mode = () => optional(field('mode', prec.dynamic(1, choice('ref', $.ref_readonly, 'out', 'in'))));
 				return seq(choice(seq(flag('this'), optional(field('scoped', prec.dynamic(1, 'scoped'))), mode()), seq(mode(), flag('this'))), optional(field('type', $.type)));
 			}
 		},
+		extern_alias_directive: { '2/0': identifierOrContextualKeyword },
+		attribute_argument: { '0/0/0/0': identifierOrContextualKeyword },
+		_class_declaration_initializer: { '3/0': identifierOrContextualKeyword },
+		_struct_declaration_initializer: { '4/0': identifierOrContextualKeyword },
+		_enum_declaration_initializer: { '3/0': identifierOrContextualKeyword },
+		enum_member_declaration: { '1/0': identifierOrContextualKeyword },
+		_interface_declaration_initializer: { '3/0': identifierOrContextualKeyword },
+		_delegate_declaration_initializer: { '4/0': identifierOrContextualKeyword },
+		_record_declaration_initializer: { '4/0': identifierOrContextualKeyword },
+		type_parameter: { '2/0': identifierOrContextualKeyword },
+		type_parameter_constraints_clause: { 1: identifierOrContextualKeyword },
+		_constructor_declaration_initializer: { '2/0': identifierOrContextualKeyword },
+		destructor_declaration: { '3/0': identifierOrContextualKeyword },
+		method_declaration: { '4/0': identifierOrContextualKeyword },
+		event_declaration: { '5/0': identifierOrContextualKeyword },
+		accessor_declaration: { '2/0/5': identifierOrContextualKeyword },
+		property_declaration: { '4/0': identifierOrContextualKeyword },
+		_parameter_array: { '3/0': identifierOrContextualKeyword },
+		tuple_pattern: { '1/0/0/0': ($) => $._identifier },
+		variable_declarator: { '0/0/0': identifierOrContextualKeyword },
+		using_variable_declarator: { '0/0': identifierOrContextualKeyword },
+		qualified_identifier: { 0: identifierOrContextualKeyword, '1/0/1': identifierOrContextualKeyword },
+		alias_qualified_name: { '0/0': identifierOrContextualKeyword },
+		_simple_name: { 0: identifierOrContextualKeyword },
+		generic_name: { 0: identifierOrContextualKeyword },
+		calling_convention: { '1/1/0/1/0': identifierOrContextualKeyword, '1/1/0/1/1/0/1': identifierOrContextualKeyword },
+		tuple_element: { '1/0/0': identifierOrContextualKeyword },
+		catch_declaration: { '2/0/0': identifierOrContextualKeyword },
+		_foreach_statement_initializer: { '3/0/1/0/0': identifierOrContextualKeyword },
+		labeled_statement: { 0: identifierOrContextualKeyword },
+		_local_function_declaration: { '3/0': identifierOrContextualKeyword },
+		subpattern: { '0/0/1/0': identifierOrContextualKeyword },
+		_variable_designation: { '2/0': identifierOrContextualKeyword },
+		from_clause: { '2/0': identifierOrContextualKeyword },
+		_query_body: { '1/0/0/1': identifierOrContextualKeyword },
+		join_into_clause: { 1: identifierOrContextualKeyword },
+		let_clause: { 1: identifierOrContextualKeyword },
+		_lambda_parameters: { 1: ($) => $._identifier },
+		declaration_expression: { '1/0': identifierOrContextualKeyword },
+		with_initializer: { 0: identifierOrContextualKeyword },
+		_preproc_expression: { 0: identifierOrContextualKeyword },
 		// The extras' `\s` also matches `\n`, so the lexer reads a whole run of
 		// line breaks as this directive end; the rule says what the lexer reads.
 		preproc_if_text2: { '.': /\n+/ }
 	},
 	rules: {
+		_identifier: vocabulary(($) => choice($.identifier, ...CONTEXTUAL_KEYWORDS.map((keyword) => alias(keyword, $.identifier)))),
+		identifier: reauthored('alias-shape', () => identifierToken),
 		ref_readonly: vocabulary(() => seq('ref', 'readonly')),
 		ordering: vocabulary(($) =>
 			refine(seq(field('expression', $.expression), optional(field('direction', choice('ascending', 'descending')))), {
