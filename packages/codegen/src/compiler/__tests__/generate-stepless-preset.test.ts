@@ -7,7 +7,7 @@ import { bindingsPath } from '../../bindings/facts.ts';
 import { generate } from '../generate.ts';
 import { GrammarDiagnosticError, unexpectableExpectEntries } from '../diagnostics/grammar-diagnostics.ts';
 
-const SELF_TEXT_CLAIM = '((type_identifier) @type.primitive.boolean (#eq? @type.primitive.boolean "bool"))';
+const SELF_TEXT_CLAIM = '((identifier) @type.primitive.boolean (#eq? @type.primitive.boolean "bool"))';
 
 vi.mock('../../bindings/input.ts', async (importOriginal) => {
 	const actual = await importOriginal<typeof import('../../bindings/input.ts')>();
@@ -33,7 +33,7 @@ describe('generate on a claim that tests the claimed node\'s own text', () => {
 		expect(failure).toBeInstanceOf(GrammarDiagnosticError);
 		const refused = (failure as GrammarDiagnosticError).diagnostics.filter(({ code }) => code === 'portable-preset-stepless');
 		expect(refused.length).toBeGreaterThan(0);
-		expect(refused.every(({ ownerKind, canProceed }) => ownerKind === 'type_identifier' && canProceed === false)).toBe(true);
+		expect(refused.every(({ ownerKind, canProceed }) => ownerKind === 'identifier' && canProceed === false)).toBe(true);
 		expect(refused.some(({ message }) => message.startsWith('type.primitive.boolean:'))).toBe(true);
 	}, FULL_PIPELINE_TIMEOUT);
 
@@ -44,7 +44,7 @@ describe('generate on a claim that tests the claimed node\'s own text', () => {
 	}, FULL_PIPELINE_TIMEOUT);
 
 	it('cannot be expected by a grammar, as no refused portable code can', () => {
-		const expected = { 'portable-preset-stepless': ['type_identifier'], 'portable-presence-unflagged': ['type_identifier'] };
+		const expected = { 'portable-preset-stepless': ['identifier'], 'portable-presence-unflagged': ['identifier'] };
 		expect(unexpectableExpectEntries('go', expected).map((record) => record.details?.code)).toEqual(Object.keys(expected));
 	});
 });
