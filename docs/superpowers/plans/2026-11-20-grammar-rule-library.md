@@ -72,7 +72,11 @@ That alone does not keep master green. CI's "Regenerate every grammar" step runs
 16. The list given picks a struct pattern's form (2026-12-05; Task 1d Part A).
 17. `hidden-terminal-nonliteral` is one of `alias-shape`'s provoking codes (2026-12-05; Task 1d Part C, Steps 1 and 2).
 
-One tooling commit rides another ruling rather than a grant of its own. 7023fd1a8 splits the preset guard, so a keyword preset several holders deep builds through the holders' builders, and a refusal names the step's fact (`stepFactOf`). It rode the user's option (a) for the `.public.internal` presets (brainstorm's record).
+**Tooling that rides another ruling.** These are fixes brainstorm approved on the branch, each on the basis named, not grants from the user:
+- 3f895e06f: an arm's spelled tests claim the values they name, so no other arm builds them. A Codex review found it on this branch (java's qualified `super`, and rust's `self` and typescript's `this` receivers), and it was fixed where found (2026-12-04).
+- 95f93a933: a member-less path's input refuses a primitive at the root. It is a base defect master shares, which brainstorm ruled fixed on this branch rather than filed (2026-12-05).
+- e559e1920: a path picked by its text takes that text at the root, so the generated build builds it (brainstorm's ruling, 2026-12-05). Its API rows go to the user in the branch's merge question, as its commit message lists them: 14 new generated root functions (rust 8, typescript 4, java 2), and 10 root inputs widened to take the text their read gives (typescript 6, python 3, rust 1).
+- 7023fd1a8: the preset guard splits, so a keyword preset several holders deep builds through the holders' builders, and a refusal names the step's fact (`stepFactOf`) (brainstorm's ruling, 2026-12-05).
 
 ## Global Constraints
 
