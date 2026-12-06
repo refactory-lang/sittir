@@ -5583,9 +5583,6 @@ export interface GoMap extends V.GrammarMap {
 				| T.ArrayType.Parsed;
 			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
 		};
-		readonly 'type.object': {
-			readonly $forms: V.Form<'fieldDeclarationList'>;
-		};
 		readonly 'type.parenthesized': {
 			readonly type:
 				| V.Read<GoMap, 'identifier'>

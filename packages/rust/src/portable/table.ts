@@ -1976,12 +1976,7 @@ export const build: PortableBuildTable = {
 							}
 						]
 					},
-					when: [
-						{
-							absent: [],
-							required: ['$value']
-						}
-					]
+					when: []
 				}
 			]
 		},
@@ -2040,12 +2035,7 @@ export const build: PortableBuildTable = {
 							}
 						]
 					},
-					when: [
-						{
-							absent: [],
-							required: ['$value']
-						}
-					]
+					when: []
 				}
 			]
 		},

@@ -715,6 +715,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const leftOut = (seat: Seat): boolean => seat.within.slice(0, -1).some((container) => container.optional === true) || path.some((step) => slotOf(step.owner, step.slot) !== seat.slot && !required(step));
 		return otherFormHoldsNoRoute(path, same, guaranteed) || lists.every(leftOut) ? { emptyContainer: true } : {};
 	};
+	const heldInOptionalMember = (seats: readonly Seat[]): boolean => {
+		const placed = seats.filter((seat) => [...seat.kinds].some((kind) => typeOf(kind) !== undefined));
+		return !seats.some((seat) => seat.many) && placed.length > 0 && placed.every((seat) => seat.within.some((container) => container.optional === true));
+	};
 	const portableSlotOf = (route: SlotRoute, guaranteed?: Guaranteed, siblings: readonly SlotRoute[] = [route]): { readonly slot: PortableSlotRoute; readonly seats: readonly Seat[] } | undefined => {
 		if (route.flag === true || route.spelled === true || route.path === undefined) return undefined;
 		const steps = stepsOf(route.path, guaranteed);
@@ -1263,6 +1267,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 					!dropped.has(route.path) &&
 					!pinnedOut.has(route.path) &&
 					!sharedSlot(route.name, route.path) &&
+					!completed.some(({ site, seats }) => site.path === route.path && heldInOptionalMember(seats)) &&
 					requiredPath(route.name, route.path)
 						? [route.name]
 						: []

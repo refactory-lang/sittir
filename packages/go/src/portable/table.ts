@@ -108018,12 +108018,7 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['fieldDeclarationList']
-						}
-					]
+					when: []
 				}
 			]
 		},
