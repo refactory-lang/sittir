@@ -397,7 +397,7 @@ Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
   - the `token-interior-unstructurable` entry in `expectDiagnostics` names whatever Step 7 finds. No `rule-reauthored-without-cause` entry: Step 1's code justifies the reauthor.
 - [ ] **Step 7: Regen and gates.** Expected:
   - tree-sitter generates with no new conflict;
-  - every upstream C# corpus entry parses with the tree it expects and no new error, but for `Literals`, whose `string double = $"{{nope}}";` names a variable with a reserved keyword and errors under the set;
+  - every upstream C# corpus entry parses with the tree it expects and no new error, but for `Literals`, whose `string double = $"{{nope}}";` names a variable with a reserved keyword and errors under the set, so C#'s corpus errors go from 1 to 2 (the user accepted it, 2026-12-06);
   - `identifier` raises no `rule-reauthored-without-cause`;
   - the parser's size and state count are recorded beside Step 4's (C# isn't stable, so no ceiling moves);
   - the keyword sweeps, with upstream's parser as the oracle: every corpus identifier swapped with each of the 22 contextual keywords fails 0 swaps, and with each of the 77 reserved keywords reads none with the keyword as a name. The script reads the 22 from upstream's `_reserved_identifier` and the 77 from the generated grammar's `reserved.global`, and is committed with C#'s commit as a probe under `docs/superpowers/probes/`. `Literals` errors before any swap, so its sites drop out of both sweeps;
