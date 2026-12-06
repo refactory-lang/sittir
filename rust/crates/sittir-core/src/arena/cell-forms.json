@@ -81,6 +81,19 @@
 		{ "form": "linkedLeaf", "kind": 12, "at": 16429, "holder": 16415, "site": [3, 1], "start": 3, "spanEnd": 7, "leading": false, "trailing": false, "word": 65716, "words": [524, 16415, 35, 3, 7] },
 		{ "form": "linkedLeaf", "kind": 19, "at": 16434, "holder": 16415, "site": null, "start": 0, "spanEnd": 30, "leading": false, "trailing": true, "word": 65738, "words": [531, 16415, 0, 0, 30] }
 	],
+	"linkLimits": {
+		"read": [
+			{ "holder": 1073741824, "site": null, "start": 0, "spanEnd": 30, "words": [524, 1073741824, 0, 0, 30] },
+			{ "holder": 1073741823, "site": [31, 262143], "start": 3, "spanEnd": 7, "words": [524, 1073741823, 8388607, 3, 7] }
+		],
+		"refused": [
+			{ "why": "names no holder", "words": [524, 0, 2, 3, 7] },
+			{ "why": "a holder past what a node's id holds", "words": [524, 1073741824, 2, 3, 7] },
+			{ "why": "a site at word 0", "words": [524, 16415, 32, 3, 7] },
+			{ "why": "an item past what a node's id holds", "words": [524, 16415, 8388610, 3, 7] },
+			{ "why": "ending before it starts", "words": [524, 16415, 2, 7, 3] }
+		]
+	},
 	"sides": [
 		{
 			"row": { "kind": 4, "start": 3, "endByte": 8 },

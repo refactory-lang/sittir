@@ -322,11 +322,21 @@ impl<'a> BuiltWriter<'a> {
     ///
     /// # Errors
     ///
-    /// As `header` and `place`.
+    /// `ArenaError::Unwritable` for a holder no read left, whose count a
+    /// link's release would drop without the link having taken it, and,
+    /// under `read-debug-checks`, for a kind or span the holder's cell at
+    /// the site does not give; else as `header` and `place`.
     pub fn link(&mut self, kind: KindId, name: crate::types::NodeId, span: Span) -> Result<Address, ArenaError> {
         let words = [self.header(kind, flag::LINK)?, name.address(), name.packed_site(), span.start, span.end];
         debug_assert_eq!(words.len(), LINK_WORDS as usize);
-        self.hold_read(Address(name.address()))?;
+        let holder = Address(name.address());
+        if !super::ArenaRead::read_entry(&*self.chunks, holder) {
+            return Err(ArenaError::Unwritable("a link to a node no read left"));
+        }
+        if crate::read::DEBUG_READ_CHECKS && name.site().is_some() && super::cell::held_row(&*self.chunks, name)? != (kind, span) {
+            return Err(ArenaError::Unwritable("a link whose kind or span is not its holder's cell's"));
+        }
+        self.chunks.hold(holder)?;
         self.place(&words, 1)
     }
 

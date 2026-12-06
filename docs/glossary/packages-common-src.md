@@ -1074,7 +1074,7 @@ Decodes one parsed cell, the JavaScript twin of the native `Cell::decode_parsed`
 
 ### `packages/common/src/record-cell.ts::cellRow`
 
-The kind and byte span of the row a parsed leaf or `MISSING` unit cell names, the JavaScript twin of the native `SideFacts::cell_row`. Row 1 is the holder's own node: its side record's `at` row. Any other row `r` is the run entry starting at word `r - 2` of the holder's run, and its kind is the stamped kind (the alias word when the entry is shown as an alias, else the grammar kind under `NODE_KIND_MASK`), since the read writes the kind it decides into the row. It finds the run by reading the holder's header word 1, passing a side record of rows to the one under it (`sideUnderRows`), then summing the words of each field the mask names before the run, in `SideRunFormat` order: the fixed fields, the slot entries, the parent, and the node word with its alias. Each word is read through `records.words`, so a side record cut short is refused rather than read past. It refuses row 0, a row past the run, and a run entry naming a record.
+The kind and byte span of the row a parsed leaf or `MISSING` unit cell names, the JavaScript twin of the native `SideFacts::cell_row`. Row 1 is the holder's own node: its side record's `at` row. Any other row `r` is the run entry starting at word `r - 2` of the holder's run, and its kind is the stamped kind (the alias word when the entry is shown as an alias, else the grammar kind under `NODE_KIND_MASK`), since the read writes the kind it decides into the row. It finds the run by reading the holder's header word 1, passing a side record of rows to the one under it (`sideUnderRows`), then summing the words of each field the mask names before the run, in `SideRunFormat` order: the fixed fields, the slot entries, the parent, and the node word with its alias. Each word is read through `records.words`, so a side record cut short is refused rather than read past. It refuses row 0, a row past the run, a run entry naming a record, and a row whose span ends before it starts, as the native run-entry decode does. It does not check that the row starts a run entry: only corrupt words name one inside an entry, and the native side checks that under `read-debug-checks` alone.
 
 ### `packages/common/src/record-cell.ts::SideRunFormat`
 
@@ -1489,7 +1489,7 @@ Splits a key `coordinateIndex` made back into its holder's address and packed si
 
 ### `packages/common/src/record-cell.ts::packedSite`
 
-A cell site packed as the native side packs it, the item above the word in `NodeIdFormat`'s bits. Word 0 holds no cell, so 0 means no site. It refuses a word past those bits, and an item past them with `leafItemPastNames`.
+A cell site packed as the native side packs it, the item above the word in `NodeIdFormat`'s bits. Word 0 holds no cell, so 0 means no site. It refuses a word that is not a whole number from 1 to the last word those bits hold, an item that is not a whole number, and a whole item past them with `leafItemPastNames`. Each test masks the value with its bits and compares it to itself, which checks whole and in range in one compare, and the site is packed by shift and or, so it is a small integer, as the item and word `unpackedSite` gives back are. Multiplying, dividing and `Math.floor` would give floats, and a linked leaf's `$site` an array of doubles, which slows each linked acquire.
 
 ### `packages/common/src/node-data.ts::parseErrorsOf`
 
@@ -1497,11 +1497,11 @@ The portable reader's `$errors` for a node: its tree's regions, or, when its par
 
 ### `packages/common/src/record-cell.ts::unpackedSite`
 
-The slot word and item a packed site holds: the inverse of `packedSite`, for a site `keyName` splits off a key, a read's list of replaced ranges names, or a link record names (`decodeLinkedLeaf`).
+The slot word and item a packed site holds, by mask and shift: the inverse of `packedSite`, for a site `keyName` splits off a key, a read's list of replaced ranges names, or a link record names (`decodeLinkedLeaf`).
 
 ### `packages/common/src/record-cell.ts::decodeLinkedLeaf`
 
-Decodes a link record, the JavaScript twin of the native link decode in `Cell::decode_built`, pinned to it by the shared fixture `arena/cell-forms.json`. A link record is five words: its header (kind and the link flag), its holder's address, the node's site there (`packedSite`, 0 for the holder's own node), and the node's byte span. It keeps the span the holder could give back, since reading the holder's row costs more than the two words. It refuses a link naming no holder, a site past what a node's id holds, and a span ending before it starts. `decodeBuiltCell` reads a built cell naming a link through it; it reads only the link's own words.
+Decodes a link record, the JavaScript twin of the native link decode in `Cell::decode_built`, pinned to it by the shared fixture `arena/cell-forms.json`. A link record is five words: its header (kind and the link flag), its holder's address, the node's site there (`packedSite`, 0 for the holder's own node), and the node's byte span. It keeps the span the holder could give back, since reading the holder's row costs more than the two words. It refuses a link naming no holder and a span ending before it starts, and, for a link with a site, what `NodeId::of_packed` refuses: a holder past `NodeIdFormat.holderBits`, a site at word 0 and an item past its bits. A link with no site names its holder's own node, so its holder is any address. The fixture's `linkLimits` holds a link at each limit, read, and one past each, refused, and both codecs decode them. `decodeBuiltCell` reads a built cell naming a link through it; it reads only the link's own words.
 
 ### `packages/common/src/runtime.ts::SplicedEnvelope`
 

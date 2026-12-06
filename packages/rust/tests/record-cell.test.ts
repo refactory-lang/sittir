@@ -55,6 +55,16 @@ const fixture = JSON.parse(
 		readonly trailing: boolean;
 		readonly words: readonly number[];
 	}[];
+	readonly linkLimits: {
+		readonly read: readonly {
+			readonly holder: number;
+			readonly site: readonly [number, number] | null;
+			readonly start: number;
+			readonly spanEnd: number;
+			readonly words: readonly number[];
+		}[];
+		readonly refused: readonly { readonly why: string; readonly words: readonly number[] }[];
+	};
 };
 
 function expected(entry: Entry): RecordCell {
@@ -116,14 +126,14 @@ describe('the record cell decoder reads what the native codec writes', () => {
 		});
 	});
 
-	it('refuses a link naming no holder, a site past what a node id holds, or a span ending before it starts', () => {
-		const [header, holder] = fixture.links[0]!.words;
-		const { wordBits, itemBits } = format!.nodeId;
-		const decode = (words: readonly number[]) => () => decodeLinkedLeaf(recordsOf([{ chunk: 1, words: [0, header!, ...words] }]), addressOf(1, 1, format!), 12, { leading: false, trailing: false });
-		expect(decode([0, 2, 3, 7])).toThrow(/names no holder/);
-		expect(decode([holder!, 2 ** (wordBits + itemBits) + 2, 3, 7])).toThrow(/a site past what a node's id holds/);
-		expect(decode([holder!, 2 ** wordBits, 3, 7])).toThrow(/a site past what a node's id holds/);
-		expect(decode([holder!, 2, 7, 3])).toThrow(/ending before it starts/);
+	it("reads a link at the limits of a node's id and refuses one past them, or naming no holder, or a span ending before it starts", () => {
+		const at = addressOf(1, 1, format!);
+		const changed = { leading: false, trailing: false };
+		const decode = (words: readonly number[]) => () => decodeLinkedLeaf(recordsOf([{ chunk: 1, words: [0, ...words] }]), at, 12, changed);
+		for (const link of fixture.linkLimits.read) {
+			expect(decode(link.words)()).toEqual({ form: 'linkedLeaf', kind: 12, at, holder: link.holder, site: link.site ?? undefined, span: { start: link.start, end: link.spanEnd }, changed });
+		}
+		for (const link of fixture.linkLimits.refused) expect(decode(link.words), link.why).toThrow(link.why);
 	});
 
 	it('decodes every list cell, and packs and splits every address', () => {
@@ -144,7 +154,7 @@ describe('the record cell decoder reads what the native codec writes', () => {
 		}
 	});
 
-	it('refuses a form its slot does not hold, a row its holder has not, and a cell cut short', () => {
+	it('refuses a form its slot does not hold, a row its holder has not, a reversed span, and a cell cut short', () => {
 		const records = recordsOf(fixture.parsed.chunks);
 		const { node, unit, text } = format!.forms;
 		const decode = (words: readonly number[], forms: number) => () => decodeParsedCell(records, holder, words, 0, forms);
@@ -153,6 +163,7 @@ describe('the record cell decoder reads what the native codec writes', () => {
 		expect(decode([(4 << 2) | 1], unit)).toThrow(/which its slot of forms 2 does not hold/);
 		expect(decode([(99 << 2) | 1], node)).toThrow(/row 99, which no row of its holder's run starts/);
 		expect(decode([(2 << 2) | 1], node)).toThrow(/row 2, which no row of its holder's run starts/);
+		expect(decode([(5 << 2) | 1], node)).toThrow(/row 5, which spans 7 to 0, ending before it starts/);
 		expect(decode([1], node)).toThrow(/row 0/);
 		expect(decode([0, 5], text)).toThrow(/word 1 holds 5 after a one-word cell/);
 		expect(decode([(4 << 2) | 1, 9], node | text)).toThrow(/word 1 holds 9 after a one-word cell/);

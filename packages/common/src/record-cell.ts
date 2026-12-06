@@ -488,7 +488,9 @@ export function cellRow(records: RecordWords, holder: number, row: number): Side
 	const facts = word(entry);
 	if ((facts & run.record) !== 0) throw outside();
 	const kind = (facts & run.aliased) !== 0 ? word(entry + run.rowWords) : facts & run.kindMask;
-	return { kind, span: { start: word(entry + 1), end: word(entry + 2) } };
+	const span = { start: word(entry + 1), end: word(entry + 2) };
+	if (span.start > span.end) throw new Error(`a cell names row ${row}, which spans ${span.start} to ${span.end}, ending before it starts`);
+	return { kind, span };
 }
 
 /**
@@ -542,13 +544,14 @@ export function decodeParsedCell(records: RecordWords, holder: number, words: Ar
 export function packedSite(site: CellSite | undefined, format: NodeIdFormat): number {
 	if (site === undefined) return 0;
 	const [word, item] = site;
-	if (word <= 0 || word >= 2 ** format.wordBits) throw new Error(`the site at word ${word} is past the ${2 ** format.wordBits} words a record takes in arena storage`);
-	if (item >= 2 ** format.itemBits) throw new Error(leafItemPastNames(item, format));
-	return item * 2 ** format.wordBits + word;
+	const wordMask = (1 << format.wordBits) - 1;
+	if (word === 0 || (word & wordMask) !== word) throw new Error(`a site names word ${word}, where a record in arena storage holds a cell only at a whole word from 1 to ${wordMask}`);
+	if ((item & ((1 << format.itemBits) - 1)) !== item) throw new Error(Number.isInteger(item) && item > 0 ? leafItemPastNames(item, format) : `a site names item ${item}, which is no whole number`);
+	return (item << format.wordBits) | word;
 }
 
 export function unpackedSite(site: number, format: NodeIdFormat): readonly [word: number, item: number] {
-	return [site % 2 ** format.wordBits, Math.floor(site / 2 ** format.wordBits)];
+	return [site & ((1 << format.wordBits) - 1), site >>> format.wordBits];
 }
 
 export function decodeLinkedLeaf(records: RecordWords, at: number, kind: number, changed: { readonly leading: boolean; readonly trailing: boolean }): RecordCell {
@@ -558,8 +561,13 @@ export function decodeLinkedLeaf(records: RecordWords, at: number, kind: number,
 	const holder = link[start + 1]!;
 	if (holder === 0) throw new Error(`the link record at ${at} names no holder`);
 	const packed = link[start + 2]!;
+	if (packed !== 0) {
+		const { holderBits, itemBits, wordBits } = format.nodeId;
+		if (holder >>> holderBits !== 0) throw new Error(`the link record at ${at} names ${holder}, a holder past what a node's id holds`);
+		if ((packed & ((1 << wordBits) - 1)) === 0) throw new Error(`the link record at ${at} names a site at word 0, its holder's header`);
+		if (packed >>> (wordBits + itemBits) !== 0) throw new Error(`the link record at ${at} names item ${packed >>> wordBits}, an item past what a node's id holds`);
+	}
 	const site = packed === 0 ? undefined : unpackedSite(packed, format.nodeId);
-	if (site !== undefined && (site[0] === 0 || site[1] >= 2 ** format.nodeId.itemBits)) throw new Error(`the link record at ${at} names a site past what a node's id holds`);
 	const span = { start: link[start + 3]!, end: link[start + 4]! };
 	if (span.start > span.end) throw new Error(`the link record at ${at} spans ${span.start} to ${span.end}, ending before it starts`);
 	return { form: 'linkedLeaf', kind, at, holder, site, span, changed };

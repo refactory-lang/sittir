@@ -1188,17 +1188,25 @@ impl SideFacts {
     /// # Errors
     ///
     /// `ArenaError::Malformed` for a row its record's run does not start,
-    /// and what reading the run refuses.
+    /// and what reading the run refuses. Under `read-debug-checks`, a row
+    /// naming a word inside an entry is refused too, by walking the run from
+    /// its first entry.
     pub(super) fn cell_row(&self, arena: &dyn ArenaRead, row: NodeIndex) -> Result<(KindId, Span), ArenaError> {
         let outside = || malformed("a cell row its holder's run does not start", row.0);
         match row.0 {
             0 => Err(outside()),
             1 => self.at.map(|at| (at.kind, at.span)).ok_or_else(outside),
-            word => match self.run.ok_or_else(outside)?.in_place(arena)?.at_word(word - 2).ok_or_else(outside)?.next() {
-                Some(Ok(RunEntry::Row { facts, span, .. })) => Ok((facts.stamped_kind(), span)),
-                Some(Err(refused)) => Err(refused),
-                _ => Err(outside()),
-            },
+            word => {
+                let entries = self.run.ok_or_else(outside)?.in_place(arena)?;
+                if crate::read::DEBUG_READ_CHECKS && !starts_an_entry(entries.clone(), word - 2)? {
+                    return Err(outside());
+                }
+                match entries.at_word(word - 2).ok_or_else(outside)?.next() {
+                    Some(Ok(RunEntry::Row { facts, span, .. })) => Ok((facts.stamped_kind(), span)),
+                    Some(Err(refused)) => Err(refused),
+                    _ => Err(outside()),
+                }
+            }
         }
     }
 
@@ -1549,6 +1557,17 @@ impl RunAt {
     pub(super) fn in_place(self, arena: &dyn ArenaRead) -> Result<RunEntries<'_>, ArenaError> {
         Ok(RunEntries { words: arena.words(self.at, self.len)?, word: 0 })
     }
+}
+
+/// Whether an entry of `entries` starts at word `word`, walking them from
+/// the first.
+fn starts_an_entry(mut entries: RunEntries<'_>, word: u32) -> Result<bool, ArenaError> {
+    while entries.word() < word {
+        if entries.next().transpose()?.is_none() {
+            return Ok(false);
+        }
+    }
+    Ok(entries.word() == word)
 }
 
 /// A run's entries from one of them on, read in place.

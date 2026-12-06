@@ -240,8 +240,8 @@ describe('record construction', () => {
 	it('keeps the $type of a type name it holds by link, as object storage does', () => {
 		const types = (engine: typeof objects): number[] => {
 			const content = (engine.parse('type A = Foo;\n').statements()[0] as unknown as { value(): Built }).value();
-			const call = engine.build.callExpression({ function: content as never, arguments: engine.build.arguments() }) as unknown as { function(): Built };
-			return [content.$type, call.function().$type];
+			const call = engine.build.callExpression({ function: content as never, arguments: engine.build.arguments() }) as unknown as Built;
+			return [content.$type, ((call.function as () => Built)()).$type];
 		};
 		const [parsed, linked] = types(records);
 		expect(linked).toBe(parsed);

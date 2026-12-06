@@ -556,6 +556,45 @@ fn linked(arena: &dyn ArenaRead, at: Address, kind: KindId, changed: ChangedEdge
     Ok(Cell::ReadLeaf { kind, at, name, span: span(words[3], words[4])?, changed })
 }
 
+/// The kind and byte span the read's record holding the node `name` names
+/// gives it: the row its holder's cell at its site names, or its holder's
+/// own row for no site.
+///
+/// # Errors
+///
+/// `ArenaError::Malformed` for a site whose cell names no row, and what
+/// reading the holder's row refuses.
+pub(super) fn held_row(arena: &dyn ArenaRead, name: crate::types::NodeId) -> Result<(KindId, Span), ArenaError> {
+    let holder = record(name.address())?;
+    let row = match name.site() {
+        None => NodeIndex(1),
+        Some([word, item]) => site_row(arena, holder, word, item)?,
+    };
+    HolderRows::new(arena, holder).row(row)
+}
+
+/// The row the parsed cell at `word`, item `item`, of the record at
+/// `holder` names: a leaf or `MISSING` unit alone in its slot, or an item of
+/// the list the slot's cell names.
+fn site_row(arena: &dyn ArenaRead, holder: Address, word: u32, item: u32) -> Result<NodeIndex, ArenaError> {
+    if word < HEADER_WORDS {
+        return Err(malformed("link site word", word));
+    }
+    let held = arena.word(holder.offset(word).ok_or(malformed("link site word", word))?)?;
+    let cell = match held & 3 {
+        parsed_tag::BUILT if held != 0 => {
+            let list = ListCell::of_word(CellWord(held), arena)?;
+            *list.items(arena, 1)?.nth(item as usize).ok_or(malformed("link site item", item))?.first().ok_or(malformed("link site item", item))?
+        }
+        _ if item == 0 => held,
+        _ => return Err(malformed("link site item", item)),
+    };
+    match cell & 3 {
+        parsed_tag::LEAF | parsed_tag::MISSING if cell >> 2 != 0 => Ok(NodeIndex(cell >> 2)),
+        _ => Err(malformed("a link site naming no row", word)),
+    }
+}
+
 /// A list slot's cell: the address of its run of item cells and the items
 /// in it. An empty list has no run.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -914,6 +953,16 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "read-debug-checks")]
+    fn a_cell_naming_a_row_inside_a_run_entry_is_refused_under_read_debug_checks() {
+        let (parsed, image, holder) = parsed_fixture();
+        let bits = fixture_number(&parsed, "kindBits");
+        let entry = parsed["cells"].as_array().expect("cells").iter().find(|entry| entry["row"].as_u64() == Some(4)).expect("a leaf at row 4");
+        let decoded = Cell::decode_parsed(&[6 << 2 | parsed_tag::LEAF], parsed_shape(entry), holder, &image, bits);
+        assert!(matches!(decoded, Err(ArenaError::Malformed { .. })), "{decoded:?}");
+    }
+
+    #[test]
     fn a_parsed_child_or_unit_cell_is_the_built_cell() {
         let (parsed, image, holder) = parsed_fixture();
         let bits = fixture_number(&parsed, "kindBits");
@@ -1008,20 +1057,36 @@ mod tests {
         }
     }
 
+    fn link_limits(key: &str) -> Vec<serde_json::Value> {
+        let fixture: serde_json::Value = serde_json::from_str(include_str!("cell-forms.json")).expect("the fixture parses");
+        fixture["linkLimits"][key].as_array().expect("link limits").clone()
+    }
+
+    #[test]
+    fn a_link_at_the_limits_of_a_node_s_id_is_read() {
+        let (parsed, mut image, _) = parsed_fixture();
+        let bits = fixture_number(&parsed, "kindBits");
+        for entry in link_limits("read") {
+            let at = BuiltImage::words(&mut image, &fixture_numbers(&entry, "words"));
+            let decoded = Cell::decode_built(CellWord::of(at, ChangedEdges::default()).expect("a cell"), &image, bits);
+            let Ok(Cell::ReadLeaf { name, span, .. }) = decoded else { panic!("{entry}: {decoded:?}") };
+            let site = entry["site"].as_array().map(|_| {
+                let site = fixture_numbers(&entry, "site");
+                [site[0], site[1]]
+            });
+            assert_eq!((name.address(), name.site()), (fixture_number(&entry, "holder"), site), "{entry}");
+            assert_eq!(span, Span { start: fixture_number(&entry, "start"), end: fixture_number(&entry, "spanEnd") }, "{entry}");
+        }
+    }
+
     #[test]
     fn a_malformed_link_is_refused() {
-        let (parsed, mut image, holder) = parsed_fixture();
+        let (parsed, mut image, _) = parsed_fixture();
         let bits = fixture_number(&parsed, "kindBits");
-        let link = with_kind(KindId(12), bits).expect("a kind") | flag::LINK << bits;
-        let past = 1 << (crate::types::NodeId::WORD_BITS + crate::types::NodeId::ITEM_BITS);
-        for (words, why) in [
-            ([link, 0, 2, 3, 7], "no holder"),
-            ([link, holder.0, past | 2, 3, 7], "a site past the packed site's bits"),
-            ([link, holder.0, 2, 7, 3], "a span ending before it starts"),
-        ] {
-            let at = BuiltImage::words(&mut image, &words);
+        for entry in link_limits("refused") {
+            let at = BuiltImage::words(&mut image, &fixture_numbers(&entry, "words"));
             let decoded = Cell::decode_built(CellWord::of(at, ChangedEdges::default()).expect("a cell"), &image, bits);
-            assert!(matches!(decoded, Err(ArenaError::Malformed { .. })), "{why}: {decoded:?}");
+            assert!(matches!(decoded, Err(ArenaError::Malformed { .. })), "{entry}: {decoded:?}");
         }
     }
 
