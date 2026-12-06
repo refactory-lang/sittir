@@ -1577,6 +1577,12 @@ export interface RustMap extends V.GrammarMap {
 			readonly wherePredicates: never;
 			readonly $forms: V.Form<'left', never, {}, 'bounds'>;
 		};
+		readonly 'comment.block.doc': {
+			readonly $forms: V.Form<'$value'>;
+		};
+		readonly 'comment.block.doc.inner': {
+			readonly $forms: V.Form<'$value'>;
+		};
 		readonly 'comment.line': {
 			readonly $forms: V.Form<'$value'>;
 		};

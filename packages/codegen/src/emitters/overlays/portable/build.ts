@@ -717,7 +717,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	};
 	const heldInOptionalMember = (seats: readonly Seat[]): boolean => {
 		const placed = seats.filter((seat) => [...seat.kinds].some((kind) => typeOf(kind) !== undefined));
-		return !seats.some((seat) => seat.many) && placed.length > 0 && placed.every((seat) => seat.within.some((container) => container.optional === true));
+		return !seats.some((seat) => seat.many) && placed.length > 0 && placed.every((seat) => ![...seat.kinds].every(textLeaf) && seat.within.some((container) => container.optional === true));
 	};
 	const portableSlotOf = (route: SlotRoute, guaranteed?: Guaranteed, siblings: readonly SlotRoute[] = [route]): { readonly slot: PortableSlotRoute; readonly seats: readonly Seat[] } | undefined => {
 		if (route.flag === true || route.spelled === true || route.path === undefined) return undefined;
