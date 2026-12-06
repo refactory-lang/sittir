@@ -790,6 +790,10 @@ macro_rules! napi_engine {
             /// its layout codes lie above them (`arena::cell::flag::BITS`).
             #[::napi_derive::napi]
             pub const RECORD_FLAG_BITS: u32 = $crate::arena::cell::flag::BITS;
+            /// The bit a record header holds once the record is released
+            /// (`arena::cell::RELEASED`).
+            #[::napi_derive::napi]
+            pub const RECORD_RELEASED: u32 = $crate::arena::cell::RELEASED;
             /// The layout codes a record header holds above its flags
             /// (`arena::cell::HeaderLayout`): the bits each takes, and how
             /// many its leading side and its trailing side hold.

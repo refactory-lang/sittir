@@ -1002,6 +1002,10 @@ A branch-typed node of the given shape as a setter returns it: the surface witho
 
 The `$has` of a node with an optional branch, declared once for both shapes. Naming a slot the branch requires narrows the node to its present shape when true and to its absent shape when false, and any one required slot decides it; naming any other slot of the branch answers a boolean and narrows nothing, since an optional slot says nothing about the branch.
 
+### `packages/types/src/node-surface.ts::LeafLiteral`
+
+The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a generated factory). It carries the source mark (`HoldsSource`), so a slot admits it (`Admit`) as it admits a built node of the kind, and nothing a placed node has: no `$trivia`, `$equals`, `$with` or `toString`. The read type of the slot keeps the kind's `.Bound` members, which is where trivia is written.
+
 ### `packages/types/src/engine-api.ts::StructureRow::single`
 
 The single-slot entries of a structure row, as storage key and label pairs.

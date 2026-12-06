@@ -1867,6 +1867,14 @@ A grammar's engine of the named node storage, built with `createEngine`'s defaul
 
 The cached native engine the read-render-parse check uses. Its parses adopt each source's style as the engine's options (`adoptStyle`), so it is cached apart from `loadNativeEngine`'s engine, whose options the other validators rely on.
 
+### `packages/tools/src/validate/common.ts::writePlacedLeafSides`
+
+A leaf builder's result holds no trivia, so the rebuild writes a leaf's sides once its holder is built: slot by slot and item by item, each item of the reference beside the one the built holder holds, the sides of the reference's leaf (`groupSides`) are written through the built holder's read of that leaf (`storedSlotRead`). It descends into the children the holder's factory built from a config, by the decision `nodeToConfig` made (`seatProjects`), and stops at a child built by a call of its own, which wrote its own leaves. A reference item that is itself a literal (data whose leaves were rebuilt first, as `rebuildChildren` passes it) reads its sides from the reference the literal was built from (`leafSources`, which the text branch of `buildWithFactory` fills).
+
+### `packages/tools/src/validate/common.ts::isTextKind`
+
+Whether a value's kind builds through a text factory (`factoryShapes`), so its holder places it as a leaf: as a literal, an arena site view or an object-storage view alike.
+
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripStage`
 
 The stage a round-trip failure reached: read, build, render, reparse or ast.

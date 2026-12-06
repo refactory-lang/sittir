@@ -533,6 +533,12 @@ export declare const RECORD_FLAG_LINK: number
 export declare const RECORD_HEADER_WORDS: number
 
 /**
+ * r" The bit a record header holds once the record is released
+ * r" (`arena::cell::RELEASED`).
+ */
+export declare const RECORD_RELEASED: number
+
+/**
  * Render a typed node object (napi-native, numeric `$type`).
  *
  * The options a render takes are the call's own over the

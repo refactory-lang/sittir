@@ -59,7 +59,7 @@ const built = () => {
   return Array.from({ length: BUILT_ROOTS }, () => b.functionItem({ name: b.identifier('x'), parameters: b.parameters(), body: b.block({ statements: [] }) }));
 };
 function workerPhase() {
-  const { timed } = constructionCases(engine, storage);
+  const { timed } = constructionCases(engine);
   const texts = [];
   for (let round = 0; round < ROUNDS; round++) {
     for (let j = 0; j < CASES.length; j++) {

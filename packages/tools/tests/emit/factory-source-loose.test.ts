@@ -169,11 +169,11 @@ describe('loose surface printing', () => {
 			'ir.pair({\n\titem: ir.wrapper("x"),\n})'
 		);
 	});
-	it('keeps the call of a node that carries trivia', () => {
+	it('writes the trivia of a leaf it holds through its accessor, and returns the holder', () => {
 		const leaf = map.identifier!('main') as Printed;
 		leaf.$_layout = { trivia: { leading: [new Printed(3, 'ir.lineComment(" a")', 'line_comment')] } } as never;
 		expect(expectPrinted(map.function_item!({ name: leaf })).source).toBe(
-			'ir.functionItem({\n\tname: ir.identifier("main").$trivia.leading(ir.lineComment(" a")),\n})'
+			'((node) => (node.name().$trivia.leading(ir.lineComment(" a")), node))(ir.functionItem({\n\tname: ir.identifier("main"),\n}))'
 		);
 	});
 	it('keeps a wrapper whose inner kind an alias of the slot already admits by id', () => {
@@ -352,3 +352,43 @@ describe('hoisted routes, on both surfaces', () => {
 	});
 });
 
+
+describe('the trivia of the leaves a list or holder holds', () => {
+	const commented = (map: ReturnType<typeof mapFor>, text: string): Printed => {
+		const leaf = map.identifier!(text) as Printed;
+		leaf.$_layout = { trivia: { leading: [new Printed(3, 'ir.lineComment(" a")', 'line_comment')] } } as never;
+		return leaf;
+	};
+	const listed = {
+		...ctx.slotKinds,
+		elements: { items: ['identifier', 'attributed'] },
+		arguments: { items: ['identifier'] }
+	};
+
+	it("is written at the leaf's own index after a seated config element", () => {
+		const seated = mapFor({
+			...ctx,
+			surface: 'strict',
+			slotKinds: listed,
+			seats: { elements: { '*': { attributed: { kind: 'attributed', shape: 'elements' } } } }
+		});
+		const list = seated.elements!(attributed({ attrs: seated.identifier!('a'), expression: seated.identifier!('x') }), commented(seated, 'y'));
+		expect(expectPrinted(list).source).toMatch(/^\(\(node\) => \(node\.items\(\)\[1\]\.\$trivia\.leading\(/);
+	});
+	it('stays with its list when an owner forwards to that list', () => {
+		const owning = mapFor({ ...ctx, surface: 'strict', slotKinds: listed, facts: { ...facts, forwardsTo: { ...facts.forwardsTo, wrapper: 'elements' } } });
+		expect(expectPrinted(owning.wrapper!(owning.elements!(commented(owning, 'x')))).source).toContain('$trivia.leading(ir.lineComment(" a"))');
+	});
+	it('stays with its list where a loose slot would take the list as a bare array', () => {
+		const loose = mapFor({ ...ctx, slotKinds: listed });
+		expect(expectPrinted(loose.function_item!({ params: loose.arguments!(commented(loose, 'x')) })).source).toContain(
+			'$trivia.leading(ir.lineComment(" a"))'
+		);
+	});
+	it('stays with its holder where a nested config would take the holder as its config', () => {
+		const configs = mapFor({ ...ctx, nested: 'configs' });
+		expect(expectPrinted(configs.function_item!({ body: configs.block!({ statements: [commented(configs, 'x')] }) })).source).toContain(
+			'$trivia.leading(ir.lineComment(" a"))'
+		);
+	});
+});
