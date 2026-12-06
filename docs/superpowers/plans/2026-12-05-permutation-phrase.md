@@ -13,15 +13,11 @@
 
 **Base:** master after the grammar rule library merges (`feat/rule-library`). Java exists only on that branch, and so does the answer this plan reuses from its Task 1c Step 1: how the corpus-tree validators read a kind the layer removed. If the work must start sooner, the branch stacks on `feat/rule-library` with its PR based there, and the two merge top down. The implementer is named then.
 
-**Status:** written 2026-12-05 by sittir-design. Not started. Ruling R1 is needed before Task 3.
+**Status:** written 2026-12-05 by sittir-design. Not started.
 
-## Rulings needed before code
+## Rulings
 
-- **R1. A part read twice, under the `repeat` lowering.** The spec says the read keeps the first and sets the node's `Excluded` bit (builder-exclusions spec, §7). Neither exists in code: there is no `excludedBy`, no `exclusionGroups` stamp, no contexts mask, and no `Excluded` bit, on master or on the rule library at `7023fd1a8`.
-  - Design's proposal: until the builder-exclusions primitive lands, the read keeps the first occurrence and marks nothing. The variance record with its witnesses is the record that the parse admits it.
-  - An untouched node still renders as its source slice. A rebuilt node holds the part once.
-  - When the primitive lands, the read sets the bit as the spec says.
-  - This amends the approved spec, so it goes to the user.
+- **A part read twice, under the `repeat` lowering** (the user, 2026-12-05: "Keep first, mark nothing"). The read keeps the first occurrence and marks nothing; the variance record with its witnesses is the record that the parse admits it. The builder-exclusions primitive, whose `Excluded` bit the spec first named, isn't built (no `excludedBy`, `exclusionGroups`, contexts mask or `Excluded` bit in code); the bit comes with it.
 - **Not in this plan:** javac's other illegal combinations, such as `abstract final`, are exclusions, and the exclusions primitive isn't built. They stay unrefused by the builders, as today.
 
 ## Global Constraints
@@ -99,7 +95,7 @@ Design's census, at rule library `e559e1920`:
   **Expected:** no conflicts, and the spec's § Measured states within 5%.
 - [ ] **Step 4:** Glossary entries for `permutation`, its threshold constant and the stamp's annotation member.
 
-### Task 3: The model reads the stamp (after R1)
+### Task 3: The model reads the stamp
 
 **Files:** link, where a slot's multiplicity and its field are derived from a rule; the native read of a singular slot; tests beside them. Find each site with Infigraph `search` and `get_doc_context`, and list them in the ledger before editing.
 
@@ -107,12 +103,12 @@ Design's census, at rule library `e559e1920`:
   - each part is one slot of the holder: a keyword is a flag, a choice part a slot whose kinds are fixed text, a repeated part a list slot;
   - under the `repeat` lowering, a keyword part is singular, although tree-sitter's node types call its field multiple;
   - a `seq` lowering held by a hidden rule puts its parts on each holder;
-  - a read of `static static` under the `repeat` lowering keeps one `static` (R1);
+  - a read of `static static` under the `repeat` lowering keeps one `static` and marks nothing (§ Rulings);
   - a read in any order fills the same slots.
 
   **Expected:** red.
 - [ ] **Step 2:** Link reads the stamp once, where the rule is resolved, and stamps each part's slot (standard 3). No later pass reads the rule again by name.
-- [ ] **Step 3:** The read of a singular slot that meets its field twice keeps the first (R1). Step 1 passes in object and arena storage.
+- [ ] **Step 3:** The read of a singular slot that meets its field twice keeps the first (§ Rulings). Step 1 passes in object and arena storage.
 
 ### Task 4: Java's declarations take the phrase
 
@@ -180,7 +176,7 @@ Design's census, at rule library `e559e1920`:
 - [ ] **Step 3:** Open the PR, `Owner: <the implementer>`, with:
   - the census;
   - the API rows: java's `modifiers` kind and builder go, each declaration's builder takes its parts, and `requires_modifier` goes if Step 2 of Task 4 removed it;
-  - R1's ruling;
+  - the read-twice ruling;
   - every `Ruling:` from the ledger.
 
 ## Later

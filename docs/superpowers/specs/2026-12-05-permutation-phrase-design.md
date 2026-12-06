@@ -33,7 +33,7 @@ Brainstorm checked these:
   A part is optional or required.
 - **Choice parts.** A language rule of the form "more than one of …" is one choice part: java's access, and its `final`, `sealed` and `non-sealed` on a class (JLS §8.1.1.2, cited from memory). Any other rule about combinations, such as javac's `abstract final` ("illegal combination of modifiers: abstract and final"), is an entry in the grammar's `exclusions:` block (builder-exclusions spec).
 - **The model.** Each part is its own field of the holder: a flag, a slot whose kinds are fixed text, or a list slot. No modifiers node remains.
-- **The read.** Parts are read in any order. Where the parse admits a part twice (the `repeat` lowering, below), the read keeps the first and sets the node's `Excluded` bit (builder-exclusions spec, §7). It never refuses. An untouched node renders as its source slice.
+- **The read.** Parts are read in any order. Where the parse admits a part twice (the `repeat` lowering, below), the read keeps the first and marks nothing (the user, 2026-12-05: "Keep first, mark nothing"). It never refuses. The variance record and its witnesses are the record that the parse admits it. An untouched node renders as its source slice, and a rebuilt node holds the part once. The `Excluded` bit (builder-exclusions spec, §7) comes with the exclusions primitive, which isn't built yet.
 - **The build.** A builder can't hold a part twice, since each part has one slot. The render body writes the parts in the order the phrase lists them, so a build's order is the listed order, as a seq's is.
 - **The validators.** The AST comparison reads a phrase's parts as a set and tolerates a reorder among them, taking this from the phrase's stamp. That one fact replaces today's tolerance for "a kind's flag tokens".
 
@@ -43,7 +43,7 @@ A java field, as an example:
 |---|---|---|
 | `final static int x;` | `static`, `final` | `static final int x;` |
 | `public @A static int x;` | access `public`, annotations `[@A]`, `static` | `@A public static int x;` |
-| `static static int x;` | `static`, with the `Excluded` bit | none holds `static` twice |
+| `static static int x;` | `static`, once | `static int x;` |
 
 ## The lowering
 
