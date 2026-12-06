@@ -233,13 +233,11 @@ Merging master brings alias identity, which drops the word displays: rust's, typ
   - **Expected:** red. A case Step 1 found green stays as a case.
 - [ ] **Step 3: A struct pattern takes a turbofish type, in its own commit before the split's.**
   - **What engine-api found:** with the split deciding by the list, `{type: <a turbofish type>, fields: […]}` picks the struct arm. Upstream's `struct_pattern` admits no turbofish (`type: choice(_type_identifier, scoped_type_identifier)`), so it refuses `let S::<T> { a } = b;`. rustc 1.100 compiles `let S::<i32> { a } = b;` and `let S::<i32> { .. } = b;` with `struct S<T> { a: T }` in scope (brainstorm and design each compiled them, 2026-12-05).
-  - **The ruling** (brainstorm, 2026-12-05, under the user's standing rule that a variance between tree-sitter and the compiler is a grammar patch): rust's layer reauthors `struct_pattern` with `rejects-valid-syntax`. Its body is upstream's with `type` widened: `replace(original, '0', field('type', choice($._type_identifier, $.scoped_type_identifier, alias($.generic_type_with_turbofish, $.generic_type))))`. The layer's existing `2: field('fields')` edit still applies to the redefinition.
-  - The turbofish is admitted as `tuple_struct_pattern` admits it, aliased to `generic_type`, so the construct pattern's `type` reads `S::<i32>` as one kind in both forms (design's layer ruling).
+  - **The ruling** (brainstorm, 2026-12-05, under the user's standing rule that a variance between tree-sitter and the compiler is a grammar patch): rust's layer reauthors `struct_pattern` with `rejects-valid-syntax`. Its body is upstream's with `type` widened: `replace(original, '0', field('type', choice($._type_identifier, $.scoped_type_identifier, $.generic_type_with_turbofish)))`. The layer's existing `2: field('fields')` edit still applies to the redefinition.
+  - The turbofish is admitted as `tuple_struct_pattern` holds it in sittir's enriched grammar: the plain symbol, since enrich dissolves upstream's alias of it to `generic_type`, an existing kind, under alias identity. So the construct pattern's `type` reads `S::<i32>` as one kind in both forms. An alias written in the patch stops `gen` at `layer-not-enrich-fixpoint`, and a layer entry is written in enrich's final form (the user's rule; brainstorm, 2026-12-05).
   - **Witnesses**, each with kind `struct_pattern`:
     - `fn f(b: S<i32>) { let S::<i32> { a } = b; }`, form `[{ symbol: 'generic_type_with_turbofish' }, '{', { symbol: 'field_pattern' }, '}']`;
     - `fn g(b: S<i32>) { let S::<i32> { .. } = b; }`, form `[{ symbol: 'generic_type_with_turbofish' }, '{', { symbol: 'remaining_field_pattern' }, '}']`.
-
-    Not checked: whether the judge's form match reads through the alias to `generic_type_with_turbofish`. If it doesn't, stop for design rather than drop the alias.
   - **Expected:**
     - the witness test passes: upstream's parser errors on both texts, and the grammar's own parses them clean;
     - `S::<i32> { a }` reads its `type` as the same kind `S::<i32>(a)` does;
