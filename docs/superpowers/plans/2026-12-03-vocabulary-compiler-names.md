@@ -186,6 +186,18 @@ The clause dissolves, as "a bounds clause is its bounds, read at its holder" alr
 ### V: syntax tree-sitter accepts and tsc rejects (grammar patches)
 
 Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9, copies for V5, V6, V8, V10 and V11, since their arms sit under supertypes, and for V7 sub-supertypes written out in the layer. For V1–V4 a local corpus entry records tsc's refusal, as the `typeof f()` entries at `packages/typescript/grammar.sittir.ts:92–98` do (the layout-table spec, "Where the parser and the language's compiler disagree").
+
+**No API name comes from a hidden copy** (the user, 2026-12-07, "Types too").
+- No type, kind-id entry, `is` guard or builder is named after a hidden copy. A slot that holds one is typed as its source narrowed: `_declaration_without_using`'s slot is `Exclude<Declaration, UsingDeclaration>`. This completes the authoring spec §4.1's "a slot that holds a copy takes the copy's own shape".
+- **Scope.** The rule covers the hidden supertypes these rows make:
+  - V5's `_case_clause_statement` and `_declaration_without_using`;
+  - V6's `_single_statement`, `_if_consequence`, `_single_statement_declaration` and `_statement_without_declaration`;
+  - V7's two sub-supertypes, written out rather than copied, but held by their slot the same way;
+  - V8's `_declaration_after_declare`;
+  - V10's four.
+- **API rows.** For each one already landed, its type, its kind-id entry and its `is` guard go, an API row each. At the branch head: `TSKindId.CaseClauseStatement = 458`, `DeclarationWithoutUsing = 459`, `IfConsequence = 461` and `SingleStatementDeclaration = 462`, each with its guard. Engine-api implements the rule on the rule-library branch.
+- A hidden supertype never shows as a node, so no parsed coordinate carries its id. Its parser id stays, and only the name leaves the generated code (read, not run). For these copies this replaces the 2026-10-19 ruling that kinds.ts covers the whole parser catalog.
+- **Not checked: a copy shown under its source's name** (V10's five visible copies). A parsed coordinate carries the copy's own pre-alias grammar id, as rust's `LetChain = 289` is carried for `_let_chain`. So that id needs a way to read. Design's reading is that the id resolves to its display kind in the generated id tables and gets no enum member of its own. Brainstorm's question; until it's ruled, a regen that names such an id after its copy is a stop.
 - **V1:** Flow's `{| a: string |}`. `object_type`'s `flow` arm goes (lines 906–912), and with it the `opening`/`closing` fields (L) and `type.object`'s `opening`, `closing`. `object_type` is already reauthored, under a stale `ambiguity` cause that typescript's `expectDiagnostics` lists as `rule-reauthored-without-cause`. It becomes `reauthored('accepts-invalid-syntax', <the Flow witnesses>, …)`, and that expected diagnostic goes (engine-api, 2026-12-04). With one slot left, `object_type` makes upstream's `interface_body` alias an envelope over `object_type_content`, so the interface's members capture is `body: (interface_body (_)? @members)`. The grammar edit lands after the rule-library branch rebases onto alias identity (2026-12-05). On the branch, `interface_body` then assembles as master's `AssembledAlias`, an alias over an envelope, which `irKeyedNodes` skips, so `build.interfaceBody` and the body's build step are lost. Alias identity classes an alias by its storage and asks its class tests of `storageNodeOf`, skipping only supertype envelopes, so `interface_body` keeps its key through `object_type`. No `irKeyedNodes` change rides the branch. Until the rebase, the renames commit keeps base's `object_type`. Not checked: that V1's `object_type` keeps `ownSurface` after the rebase. Go's `type_constraint` and C#'s `element_binding_expression` are base entries that alias identity's rebase note lists.
 - **V2:** Flow's `import typeof`, `import { typeof X }` and `export { typeof X }`. The `typeof` arms of `type_keyword` go; bindings lines 228, 284, 286 and 292 go, with the paths `statement.import.typeof`, `clause.import.specifier.typeof` and `clause.export.specifier.typeof`.
 - **V3:** Flow's existential type `*`. `existential_type` leaves the type rules, and `type.existential` goes.
@@ -221,7 +233,7 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
   - **Parse:** the typescript corpus holds no `using`, and no import or export directly in a case clause (checked at the branch head), so no corpus tree changes and no local entry is added. The refused texts parse with an error, whose recovered tree isn't predicted. The admitted texts parse as at the base. A tree-sitter conflict is stop 8.
   - **Parser size and states.** At the branch head, 37a772314: `STATE_COUNT` 7766, `LARGE_STATE_COUNT` 1117, `SYMBOL_COUNT` 506, `SUPERTYPE_COUNT` 29, `parser.c` 11,506,086 bytes and `parser.wasm` 1,907,348 bytes. The copies should add two symbols and two supertypes (508 and 31); not measured. The regen measures the state count and both sizes, which go to brainstorm with the commit's sha, with no threshold. A case's statement reduces through the copies where it reduced through `statement` and `declaration`, the same number of hidden reductions, so the parse does no more work per statement (not measured). Read and build do no new work.
   - **API rows:**
-    - `_case_clause_statement` and `_declaration_without_using` are new supertypes, so each brings a new public type and kind enum, as rust's `_pattern_no_top_alt` gives `PatternNoTopAlt` and `PatternNoTopAltKind`. The exact names aren't checked.
+    - `_case_clause_statement` and `_declaration_without_using` are new supertypes. By the § V intro's rule they get no type, kind-id entry or guard. The branch head has all three for each, so their removal is an API row.
     - `switch_case`'s and `switch_default`'s `statements` hold `_case_clause_statement`. A value typed as the whole `statement` no longer fits without narrowing, and a `using_declaration`, an `import_statement` or an `export_statement` never fits.
     - Portable: `clause.case.switch`'s `statements` leaves out bare `declaration.variable`, `statement.import` and `statement.export`, read and build. `using_declaration` is the one statement that reads as a bare `declaration.variable`, since `lexical_declaration` always reads as `.constant` or `.reassignable` (checked in the branch head's `node-model-portable.json5` and bindings lines 120–123). `statement.block`'s `statements` keeps it.
   - **Tests, red first:**
@@ -342,7 +354,7 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
     - A rise of more than 10% in `STATE_COUNT` is a stop: the numbers go to brainstorm before engine-api commits.
     - A body's statement reduces through one hidden rule, and a declaration in it through two, as today, so the parse does no more work per statement (not measured). Read and build do no new work.
   - **API rows:**
-    - `_single_statement`, `_if_consequence`, `_single_statement_declaration` and `_statement_without_declaration` are new supertypes, each with a public type and kind enum, as V5's are. The names aren't checked.
+    - `_single_statement`, `_if_consequence`, `_single_statement_declaration` and `_statement_without_declaration` are new supertypes. By the § V intro's rule they get no type, kind-id entry or guard. The branch head has them, so their removal is an API row.
     - The `if` consequence holds `_if_consequence`, the bodies of `else`, `for`, `for…in`, `while`, `do` and `with` hold `_single_statement`, a label's body holds `_statement_without_declaration`, and `export`'s declaration holds `_declaration_without_using`. Each slot's type leaves out the refused kinds and the portable paths they read. The regen's portable diff lists those paths; they aren't listed here.
   - **Tests, red first:**
     - `packages/typescript/tests/acceptance.test.ts` gains `describe('declarations in a one-statement body')`, in the file's `errorsOf` form.
@@ -441,7 +453,7 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
   - **Stop for engine-api:** sittir's supertype reader must keep the two `prec.dynamic` arms. `supertypeArmsOf` (`dsl/symbol-table.ts`) keeps only `SYMBOL` arms, and the model reads a supertype's members from the normalized rules. sittir already models `_declaration_without_using`'s precedence-wrapped `internal_module` arm as a member, but a `prec.dynamic` arm isn't checked. If either arm drops out of `_expression_statement_expression`'s members, stop, and the finding goes to brainstorm.
   - **Not checked:** that the model reads `sequence_expression` from both bodies, upstream's and the alias over `_expression_statement_sequence_expression`, as one kind, as it reads a copy aliased back to its source.
   - **API rows:**
-    - `_expression_statement_expression` and `_expression_statement_primary_expression` are new supertypes, each with a public type and kind enum. The names aren't checked.
+    - `_expression_statement_expression` and `_expression_statement_primary_expression` are new supertypes. By the § V intro's rule they get no type, kind-id entry or guard. A slot holding one is typed as `expression` or `primary_expression` narrowed.
     - `expression_statement`'s `expression` holds the expression sub-supertype or a sequence. A function, generator, class or object expression doesn't fit as the whole expression, read or build. The regen's portable diff lists the paths; they aren't listed here.
   - **Tests, red first:**
     - `packages/typescript/tests/acceptance.test.ts`: V6's test that pins `L: function g() {}` and `L: class C {}` reading as an expression statement goes. A new `describe('an expression statement that is a function, class or object expression')`, in the file's `errorsOf` form:
@@ -515,7 +527,7 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
 
     The regen measures against V7's commit and sends the numbers to brainstorm with the sha. A rise of more than 10% in `STATE_COUNT` is a stop.
   - **API rows:**
-    - `_declaration_after_declare` is a new supertype, with a public type and kind enum. The names aren't checked.
+    - `_declaration_after_declare` is a new supertype. By the § V intro's rule it gets no type, kind-id entry or guard, and `ambient_declaration`'s slot is `declaration` narrowed.
     - `ambient_declaration`'s declaration leaves out the five kinds. In the portable read and build, `declaration.ambient`'s `body` leaves out the paths they read. The regen's portable diff lists those paths; they aren't listed here.
   - **Tests, red first:** `packages/typescript/tests/acceptance.test.ts` gains `describe('a declaration tsc refuses after declare')`, in the file's `errorsOf` form.
     - It rejects the ten witness texts. All are red at 6a56399a6.
@@ -561,7 +573,8 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
     - any statement that isn't a declaration (TS1036): `declare namespace N { f(); }`, `declare global { if (x) {} }`, `declare module 'm' { f(); }`, `declare namespace N { ; }`, and `export declare namespace N { f(); }` through V8's site;
     - a function with a body, `declare namespace N { function g() {} }` (TS1183), and a generator, `function* g() {}` (TS1183, TS1221);
     - `using` and `await using`: `declare namespace A { namespace B { using u: Disposable; } }` (TS1545), where the nested namespace is ambient too, and `declare namespace N { await using u: AsyncDisposable; }` (TS1546);
-    - a nested `declare`, `declare namespace N { declare const y: number; }` (TS1038).
+    - a nested `declare`, `declare namespace N { declare const y: number; }` (TS1038);
+    - the same through an export: `declare namespace N { export function g() {} }` (TS1183), `declare namespace N { export declare const y: number; }` (TS1038) and `declare namespace A { export namespace B { f(); } }` (TS1036).
   - **What stays accepted** (checked):
     - `declare namespace N { let y: number; function g(): void; export const z: number; import a = M; interface I {} type T = 1; enum E { A } namespace B {} class C {} }`, so an ambient body keeps `import A = B`, which V8's site refuses;
     - `declare module 'm' { import y from 'z'; export default M; export = M; }`;
@@ -572,21 +585,15 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
     - an ambient class's member bodies (TS1183) and field initializers (TS1039);
     - initializers on `let`, `var` and non-literal `const` (TS1039, TS1254);
     - `export =`, `export default` and `import … from` in a namespace (TS1063, TS1319, TS1147), which tsc refuses in every namespace, ambient or not.
-  - **Departure from the user's pick: the export chain.** The tier the user picked has ten copies: the six below, plus four for `export` (`export_statement`, its `default` supertype, `export_statement_default_declaration` and its `default` keyword form), measured at 8047 states on V9 (+251, 3.2%).
-    - Those four can't be authored as copies. `export_statement`'s forms are minted by its `variant()` edits (`edits:`, line 666), and `copy()` starts from a rule's deposit or base body, never its edited body (`wire/wire.ts::wireCopy`, `copySourceBody`). So a copy of `export_statement` has none of the forms. Restating the variant edits on the copy would mint forms named for the copy, which the visible-names ruling forbids: a hidden copy never becomes a route segment or a sub-factory name.
-    - Without them an export in an ambient body is the ordinary `export_statement`. So `declare namespace N { export function g() {} }` (TS1183), `export declare const y` there (TS1038) and `declare namespace A { export namespace B { f(); } }` (TS1036) stay accepted (measured).
-    - Closing them needs a tooling change: a copy that carries its source's variant edits, with each form shown as the source's form. That goes to brainstorm as its own row.
-    - The six copies cost more states than the ten: 8128 against 8047.
-  - **Six copies along the body chain, V5's form.** Each visible copy is aliased to its source at every reference, so trees and kinds don't change for any text the row admits.
+  - **Ten copies along the body chain, V5's form.** The layer authors seven. Item 24 of the rule-library plan's tooling list mints the other three from the export copy. Each visible copy is shown under its source's name at every reference, so trees and kinds don't change for any text the row admits.
     - `_ambient_body` is `statement_block` whose item is `_statement_in_ambient_body`. It's shown as `statement_block`.
-    - `_statement_in_ambient_body` is `statement` without its 17 statement kinds that aren't declarations, import or export, and its `declaration` member is `_declaration_in_ambient_body`.
+    - `_statement_in_ambient_body` is `statement` without its 17 statement kinds that aren't declarations, import or export. Its `export_statement` member is `_export_statement_in_ambient_body`, and its `declaration` member is `_declaration_in_ambient_body`.
     - `_declaration_in_ambient_body` is `declaration` without `function_declaration`, `generator_function_declaration`, `ambient_declaration` and `using_declaration`. Its namespace and module are the ambient copies.
+    - `_export_statement_in_ambient_body` is `export_statement` whose two `declaration` fields hold `_declaration_in_ambient_body`. It carries `export_statement`'s variant edits (the rule-library plan's tooling item 24), so it mints the three forms its edit changes: the `default` supertype, `export_statement_default_declaration` and its `default` keyword form. Each minted form is shown under the source's form name. The forms its edit leaves unchanged are the source's own: the `from` forms, `export =` and `export as namespace`.
     - `_ambient_internal_module` and `_ambient_module` are `internal_module` and `module` holding `_module_with_ambient_body`, shown as `internal_module` and `module`.
     - `_module_with_ambient_body` is `_module` whose body is `_ambient_body`.
 
     V8's `_declaration_after_declare` holds the two ambient module copies, and `ambient_declaration_global`'s body is `_ambient_body`. So the chain starts at `declare`, and `export declare …` reaches it through V8's site.
-
-    The names avoid `_ambient_declaration`, whose type name would collide with `ambient_declaration`'s.
   - **Grammar,** in `packages/typescript/grammar.sittir.ts`, beside V9's:
     ```ts
     const AMBIENT_BODY = 'TypeScript ambient context: the body of `declare namespace`, `declare module` or `declare global`, and of a namespace or module inside one, holds declarations only: no statement, no function or generator body, no `using` and no second `declare` (tsc TS1036, TS1183, TS1221, TS1545, TS1546, TS1038)';
@@ -601,6 +608,9 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
     	inAmbientBody('declare namespace N { ; }\n', 'internal_module'),
     	inAmbientBody("declare module 'm' { f(); }\n", 'module'),
     	inAmbientBody('export declare namespace N { f(); }\n', 'internal_module'),
+    	inAmbientBody('declare namespace N { export function g() {} }\n', 'internal_module'),
+    	inAmbientBody('declare namespace N { export declare const y: number; }\n', 'internal_module'),
+    	inAmbientBody('declare namespace A { export namespace B { f(); } }\n', 'internal_module'),
     	{ text: 'declare global { if (x) {} }\n', form: ['declare', 'global', { symbol: 'statement_block' }], kind: 'ambient_declaration', production: AMBIENT_BODY }
     ] as const;
     const NOT_IN_AMBIENT_BODY = ['debugger_statement', 'expression_statement', 'statement_block', 'if_statement', 'switch_statement', 'for_statement', 'for_in_statement', 'while_statement', 'do_statement', 'try_statement', 'with_statement', 'break_statement', 'continue_statement', 'return_statement', 'throw_statement', 'empty_statement', 'labeled_statement'];
@@ -620,7 +630,17 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
     ),
     _ambient_body: vocabulary(($) => edit(copy('statement_block', { name: '_ambient_body' }), { ...STATEMENT_BLOCK_TERMINATOR, '1/0': $._statement_in_ambient_body })),
     _statement_in_ambient_body: vocabulary(($) =>
-    	edit(copy('statement', { name: '_statement_in_ambient_body' }), { 4: $._declaration_in_ambient_body, '.': narrow.except(...NOT_IN_AMBIENT_BODY.map((kind) => match(kind))) })
+    	edit(copy('statement', { name: '_statement_in_ambient_body' }), {
+    		0: $._export_statement_in_ambient_body,
+    		4: $._declaration_in_ambient_body,
+    		'.': narrow.except(...NOT_IN_AMBIENT_BODY.map((kind) => match(kind)))
+    	})
+    ),
+    _export_statement_in_ambient_body: vocabulary(($) =>
+    	edit(copy('export_statement', { name: '_export_statement_in_ambient_body' }), {
+    		'0/1/2/0': field('declaration', $._declaration_in_ambient_body),
+    		'0/1/2/1/1/0': field('declaration', $._declaration_in_ambient_body)
+    	})
     ),
     _declaration_in_ambient_body: vocabulary(($) =>
     	edit(copy('declaration', { name: '_declaration_in_ambient_body' }), {
@@ -633,7 +653,8 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
     _module_with_ambient_body: vocabulary(($) => edit(copy('_module', { name: '_module_with_ambient_body' }), ambientBody($))),
     ```
     - **Paths,** read from upstream's `grammar.json`, not run:
-      - `statement`'s member 4 is `declaration`.
+      - `statement`'s member 0 is `export_statement` and member 4 is `declaration`.
+      - In `export_statement`'s redefinition (layer line 934), `0/1/2/0` and `0/1/2/1/1/0` are its two `declaration` fields: the plain arm and the `default` arm. These are the paths V6's `export` part writes on the `default` form as `1/2/0` and `1/2/1/1/0`.
       - `declaration`'s members 3 and 4 are `module` and `internal_module`; member 4 sits in `prec('declaration', …)`, which a path passes through.
       - `internal_module`'s and `module`'s member 1 is `_module`.
       - `_module`'s member 1 is its `body` field, whose arm 0 is `statement_block`.
@@ -644,33 +665,34 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
     - The generated bindings layer's `_module: { '0/0/2': alias('qualified_identifier') }` names `_module` only. Not checked: that the bindings generator emits the same alias for `_module_with_ambient_body`. If `declare namespace A.B {}` reads `nested_identifier` after the regen, stop.
     - **Options.** `statement_block`'s preferences (`before` and `terminator:`, line 307) reach `_ambient_body`: a copy made by `copy()` inherits its source's options (§4.1). Not run.
     - **Written list.** `NOT_IN_AMBIENT_BODY` is upstream's `statement` arms without `export_statement`, `import_statement` and `declaration` (checked against upstream's `grammar.json`). A statement kind upstream adds later stays admitted until it's added here, as V7's written lists cost.
-  - **Cause.** `accepts-invalid-syntax`, on `ambient_declaration`, whose witnesses gain the ten above. The copies, `ambient_declaration_global` and V8's helper are reached only from that reauthoring, so they're verified helpers.
+    - **V6's literal edits.** If V6's `export_statement_default` literal-symbol edits stay (engine-api's `export` report), they are edits on a form, not variant edits. So item 24 doesn't carry them, and the copy's `export_statement_default_declaration` would keep the `declaration` field that the source's form drops in the parser. Not checked. If the regen shows the copy's form with a field the source's form lacks, stop.
+  - **Cause.** `accepts-invalid-syntax`, on `ambient_declaration`, whose witnesses gain the thirteen above. The copies, `ambient_declaration_global` and V8's helper are reached only from that reauthoring, so they're verified helpers.
     - Each witness's top-level form, `['declare', <namespace or module>]`, is one the edited rule still derives: the refusal lies inside the child's body.
     - Not checked: that the witness judge accepts a witness whose refused form sits below the named child. The witness test parses each text with both parsers, and every text parses with an error after the copies (measured). If the judge refuses a witness, stop.
-  - **Visible names.** `statement_block`, `internal_module` and `module` are shown by their copies under their own names, so no copy name becomes a kind, a builder, a route segment or a sub-factory name (the visible-names ruling).
-    - `_statement_in_ambient_body` and `_declaration_in_ambient_body` are hidden supertype copies. V5–V8's rows give each such copy a public type and kind enum. Whether the ruling also keeps those type names out is brainstorm's question. It would apply to V5–V8's eight copies too.
+  - **Visible names.** `statement_block`, `internal_module`, `module`, `export_statement_default_declaration` and its `default` keyword form are shown by their copies under their own names. So no copy name becomes a kind, a builder, a route segment or a sub-factory name (the visible-names ruling).
+    - The four hidden supertype copies (`_statement_in_ambient_body`, `_declaration_in_ambient_body`, `_export_statement_in_ambient_body` and its `default` form) get no type and no kind-id entry. A slot that holds one is typed as its source narrowed, by the § V intro's rule.
   - **Bindings:** none. The claims match the displayed kinds: `(internal_module) @declaration.module`, `(module) @declaration.module.external`, and `(internal_module body: (statement_block statements: (_) @statements))` and `module`'s, which the aliases show. Not checked: that the bindings compiler resolves a claim through an alias of a copy. No V5–V9 copy is shown as a visible kind. If a claim finds no slot, that's stop 6.
-  - **Parse,** measured on scratch builds of V9's grammar with the six copies:
+  - **Parse,** measured on scratch builds of V9's grammar with the ten copies:
     - The repo's 1648 files parse unchanged.
     - Upstream `declarations.txt` "Ambient declarations" holds `declare module Foo { break; continue; debugger; … finally { } }`, which tsc refuses (TS1036), so it parses with an error.
     - Under the rule for rejected upstream syntax, `local.txt` gains that entry with only `declare module Foo {` respelled `namespace Foo {`. That body isn't ambient, so every statement row stays. local.txt's own "Ambient declarations with for-let" changes the same way, in place. Both parse without error after the copies (measured). Their trees come from the built parser.
     - The respelling uses `namespace` rather than `module`, so V11 needn't change it again.
     - If the baseline check refuses the drop, stop. No other corpus tree changes.
   - **Parser size and states,** against the V9 scratch build:
-    - `STATE_COUNT` 8128 (+332, 4.3%), `LARGE_STATE_COUNT` 1041, `SYMBOL_COUNT` 523 and `SUPERTYPE_COUNT` 40;
-    - `parser.c` 11,504,763 bytes (+3.3%) and `parser.wasm` 1,900,723 bytes (+4.1%);
+    - `STATE_COUNT` 8047 (+251, 3.2%), `LARGE_STATE_COUNT` 1033, `SYMBOL_COUNT` 527 and `SUPERTYPE_COUNT` 42;
+    - `parser.c` 11,393,610 bytes (+2.3%) and `parser.wasm` 1,894,917 bytes (+3.8%);
     - no conflict added.
+    - Without the export copy, six copies measure 8128, more than the ten.
 
     The regen measures against V9's commit and sends the numbers to brainstorm with the sha. A rise of more than 10% in `STATE_COUNT` is a stop. Parse time isn't measured.
   - **API rows:**
-    - The two hidden supertype copies, under "Visible names".
-    - An ambient namespace's and module's `statements` take the copy's shape: a slot that holds a copy takes the copy's own shape (§4.1). So building `declare namespace N { f(); }` is a type error, in read and build. The regen's portable diff lists the paths; they aren't listed here.
+    - No new type or kind-id entry: the hidden copies under "Visible names" get none.
+    - An ambient namespace's and module's `statements` take the copy's shape: a slot that holds a copy is typed as its source narrowed (§4.1). So building `declare namespace N { f(); }` or `declare namespace N { export function g() {} }` is a type error, in read and build. The regen's portable diff lists the paths; they aren't listed here.
   - **Tests, red first:** `packages/typescript/tests/acceptance.test.ts` gains `describe('an ambient body holds declarations only')`, in the file's `errorsOf` form.
-    - It rejects the ten witness texts, red at 6a56399a6.
-    - It accepts the five texts under "What stays accepted".
-    - It pins the export chain's three open texts as accepted, for the tooling row to flip.
+    - It rejects the thirteen witness texts, red at 6a56399a6.
+    - It accepts the five texts under "What stays accepted", and also `declare namespace N { export const y: number; export function g(): void; export namespace B { let z: number; } }` and `declare module 'm' { export default M; export = M; export * from 'x'; export { a } from 'b'; }`, which keep the export forms the copy leaves unchanged (measured).
     - The two local corpus entries above.
-  - **Placement:** on the rule-library branch, its own commit after V9's: the grammar, the tests, the corpus entries and the regenerated outputs.
+  - **Placement:** on the rule-library branch, its own commit after V9's and after item 24 of the rule-library plan's tooling list: the grammar, the tests, the corpus entries and the regenerated outputs.
 - **V11:** `module` takes only a string name. TypeScript spells an internal module `namespace`. tsc 7.1.0-beta and 6.0.3 refuse `module` with an identifier or qualified name as an error, TS1540: "A 'namespace' declaration should not be declared using the 'module' keyword". It does so in strict, sloppy and module code, and `--ignoreDeprecations 6.0` doesn't silence it (checked, 2026-12-07). Not checked: tsc 5.x, which isn't installed here. The user ruled to refuse it (2026-12-07, "refuse it").
   - **What this row refuses** (TS1540 in every mode above): `module M {}`, `declare module M {}`, `declare module Foo.Bar {}`, `export module M {}`, and `declare namespace A { module B {} }` through V10's ambient copy.
   - **What stays accepted** (checked): `declare module 'm' {}`, `namespace N {}`, `declare namespace N.M {}` and `module.exports = 1;`.
@@ -696,12 +718,12 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
     - Neither copy holds `nested_identifier`, so the bindings layer's `qualified_identifier` alias has nothing to reach in them.
   - **Cause.** `accepts-invalid-syntax`. Each witness's form is one that upstream's `module` derives through `_module`, hidden, and that the edited rule doesn't. The two copies are verified helpers.
   - **Bindings:** none. `(module) @declaration.module.external` takes the node, and its `name` claim takes any child.
-  - **Parse,** measured on a scratch build of V10's six copies plus these two:
+  - **Parse,** measured on a scratch build of V10's ten copies plus these two:
     - The repo's 1648 files parse unchanged; none holds a `module` with an identifier name.
     - Five corpus entries hold one and parse with an error: upstream `declarations.txt` "Import aliases in modules" (`module C`), "Export import aliases" (`module M`, `export module N`) and "Ambient module declarations" (`module Promise`), plus V10's two local "Ambient declarations" entries (`declare module Foo.Bar`).
     - Under the rule for rejected upstream syntax, `local.txt` gains the three upstream entries with each `module <name>` respelled `namespace <name>`, and V10's two local entries are respelled in place. All five parse without error after the change (measured). Their trees come from the built parser.
     - If the baseline check refuses the drop, stop. No other corpus tree changes.
-  - **Parser size and states,** against the V10 scratch build: `STATE_COUNT` 8140 (+12, 0.15%), `LARGE_STATE_COUNT` 1042, `SYMBOL_COUNT` 525 (+2) and `SUPERTYPE_COUNT` 40, with `parser.c` +0.15% and `parser.wasm` +0.34%. No conflict is added. The regen measures against V10's commit, and a rise of more than 10% in `STATE_COUNT` is a stop.
+  - **Parser size and states,** against the V10 scratch build: `STATE_COUNT` 8057 (+10, 0.12%), `LARGE_STATE_COUNT` 1034, `SYMBOL_COUNT` 529 (+2) and `SUPERTYPE_COUNT` 42, with `parser.c` +0.14% and `parser.wasm` +0.33%. No conflict is added. The regen measures against V10's commit, and a rise of more than 10% in `STATE_COUNT` is a stop.
   - **API rows:** no kind or path changes. `module`'s `name` slot narrows from a string, identifier or qualified name to a string, in read and build. So `declaration.module.external`'s `name` takes a string only, and `ir.module({ name })` with an identifier is a type error.
   - **Tests, red first:** `packages/typescript/tests/acceptance.test.ts` gains `describe('module takes a string name')`. It rejects the five witness texts, red at 6a56399a6, and accepts the four texts above. The five corpus entries above.
   - **Placement:** on the rule-library branch, its own commit after V10's: the grammar, the tests, the corpus entries and the regenerated outputs.
