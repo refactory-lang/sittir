@@ -6,21 +6,21 @@
 export const RECORD_HEADER_WORDS = 2;
 
 export const records = {
-	PatternNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
-	AlternationNode: { words: 3, builtWords: 3, terms: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
-	TermNode: { words: 3, builtWords: 3, term_group: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
-	LookaroundAssertionNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
+	PatternNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
+	AlternationNode: { words: 3, builtWords: 3, terms: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
+	TermNode: { words: 3, builtWords: 3, term_group: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
+	LookaroundAssertionNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
 	LookaheadAssertionNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
 		operator: { word: 2, width: 1, forms: 2, built: 2 },
-		pattern: { word: 3, width: 3, forms: 1, built: 3 }
+		pattern: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	LookbehindAssertionNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
 		operator: { word: 2, width: 1, forms: 2, built: 2 },
-		pattern: { word: 3, width: 3, forms: 1, built: 3 }
+		pattern: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	PatternCharacterNode: { words: 2, builtWords: 2 },
 	CharacterClassNode: {
@@ -28,49 +28,49 @@ export const records = {
 		builtWords: 4,
 		negation: { word: 2, bit: 0 },
 		leading: { word: 2, bit: 1 },
-		class_atoms: { word: 3, width: 1, run: 3, forms: 1, built: 3 },
+		class_atoms: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
 		trailing: { word: 2, bit: 2 }
 	},
-	PosixCharacterClassNode: { words: 5, builtWords: 3, posix_class_name: { word: 2, width: 3, forms: 1, built: 2 } },
+	PosixCharacterClassNode: { words: 3, builtWords: 3, posix_class_name: { word: 2, width: 1, forms: 1, built: 2 } },
 	PosixClassNameNode: { words: 2, builtWords: 2 },
 	ClassRangeNode: {
-		words: 10,
+		words: 4,
 		builtWords: 4,
-		start: { word: 2, width: 4, forms: 3, built: 2 },
-		end: { word: 6, width: 4, forms: 3, built: 3 }
+		start: { word: 2, width: 1, forms: 3, built: 2 },
+		end: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ClassCharacterNode: { words: 2, builtWords: 2 },
-	AnonymousCapturingGroupNode: { words: 5, builtWords: 3, pattern: { word: 2, width: 3, forms: 1, built: 2 } },
+	AnonymousCapturingGroupNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 1, built: 2 } },
 	NamedCapturingGroupNode: {
-		words: 9,
+		words: 5,
 		builtWords: 5,
 		operator: { word: 2, width: 1, forms: 2, built: 2 },
-		group_name: { word: 3, width: 3, forms: 1, built: 3 },
-		pattern: { word: 6, width: 3, forms: 1, built: 4 }
+		group_name: { word: 3, width: 1, forms: 1, built: 3 },
+		pattern: { word: 4, width: 1, forms: 1, built: 4 }
 	},
-	NonCapturingGroupNode: { words: 5, builtWords: 3, pattern: { word: 2, width: 3, forms: 1, built: 2 } },
+	NonCapturingGroupNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 1, built: 2 } },
 	FlagsNode: { words: 2, builtWords: 2 },
 	ZeroOrMoreNode: { words: 3, builtWords: 3, lazy: { word: 2, bit: 0 } },
 	OneOrMoreNode: { words: 3, builtWords: 3, lazy: { word: 2, bit: 0 } },
 	OptionalNode: { words: 3, builtWords: 3, lazy: { word: 2, bit: 0 } },
 	CountQuantifierNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 3, width: 3, forms: 1, built: 3 },
+		content: { word: 3, width: 1, forms: 1, built: 3 },
 		lazy: { word: 2, bit: 0 }
 	},
-	BackreferenceEscapeNode: { words: 5, builtWords: 3, group_name: { word: 2, width: 3, forms: 1, built: 2 } },
-	NamedGroupBackreferenceNode: { words: 5, builtWords: 3, group_name: { word: 2, width: 3, forms: 1, built: 2 } },
+	BackreferenceEscapeNode: { words: 3, builtWords: 3, group_name: { word: 2, width: 1, forms: 1, built: 2 } },
+	NamedGroupBackreferenceNode: { words: 3, builtWords: 3, group_name: { word: 2, width: 1, forms: 1, built: 2 } },
 	DecimalEscapeNode: { words: 2, builtWords: 2 },
-	CharacterClassEscapeNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
+	CharacterClassEscapeNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
 	CharacterClassEscapeText1Node: { words: 2, builtWords: 2 },
 	CharacterClassEscapeText2Node: { words: 2, builtWords: 2 },
 	UnicodeCharacterEscapeNode: { words: 2, builtWords: 2 },
 	UnicodePropertyValueExpressionNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		unicode_property_value_expression_group: { word: 2, width: 3, forms: 1, built: 2 },
-		unicode_property_value: { word: 5, width: 3, forms: 1, built: 3 }
+		unicode_property_value_expression_group: { word: 2, width: 1, forms: 1, built: 2 },
+		unicode_property_value: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	UnicodePropertyValueNode: { words: 2, builtWords: 2 },
 	ControlEscapeNode: { words: 2, builtWords: 2 },
@@ -84,46 +84,46 @@ export const records = {
 	GroupNameNode: { words: 2, builtWords: 2 },
 	DecimalDigitsNode: { words: 2, builtWords: 2 },
 	TermGroupNode: {
-		words: 9,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 4, forms: 3, built: 2 },
-		quantifier: { word: 6, width: 3, forms: 1, built: 3 }
+		content: { word: 2, width: 1, forms: 3, built: 2 },
+		quantifier: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	CountQuantifierGroupNode: { words: 5, builtWords: 3, decimal_digits: { word: 2, width: 3, forms: 1, built: 2 } },
+	CountQuantifierGroupNode: { words: 3, builtWords: 3, decimal_digits: { word: 2, width: 1, forms: 1, built: 2 } },
 	CountQuantifierArmNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		decimal_digits: { word: 2, width: 3, forms: 1, built: 2 },
-		count_quantifier_group: { word: 5, width: 3, forms: 1, built: 3 }
+		decimal_digits: { word: 2, width: 1, forms: 1, built: 2 },
+		count_quantifier_group: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	CharacterClassEscapeArmNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		character_class_escape_text2: { word: 2, width: 3, forms: 1, built: 2 },
-		unicode_property_value_expression: { word: 5, width: 3, forms: 1, built: 3 }
+		character_class_escape_text2: { word: 2, width: 1, forms: 1, built: 2 },
+		unicode_property_value_expression: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	UnicodePropertyValueExpressionGroupNode: {
-		words: 5,
+		words: 3,
 		builtWords: 3,
-		unicode_property_name: { word: 2, width: 3, forms: 1, built: 2 }
+		unicode_property_name: { word: 2, width: 1, forms: 1, built: 2 }
 	},
 	InlineFlagsGroupEnableNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		enabled: { word: 2, width: 3, forms: 1, built: 2 },
-		pattern: { word: 5, width: 3, forms: 1, built: 3 }
+		enabled: { word: 2, width: 1, forms: 1, built: 2 },
+		pattern: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	InlineFlagsGroupToggleNode: {
-		words: 11,
+		words: 5,
 		builtWords: 5,
-		enabled: { word: 2, width: 3, forms: 1, built: 2 },
-		disabled: { word: 5, width: 3, forms: 1, built: 3 },
-		pattern: { word: 8, width: 3, forms: 1, built: 4 }
+		enabled: { word: 2, width: 1, forms: 1, built: 2 },
+		disabled: { word: 3, width: 1, forms: 1, built: 3 },
+		pattern: { word: 4, width: 1, forms: 1, built: 4 }
 	},
 	InlineFlagsGroupDisableNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		disabled: { word: 2, width: 3, forms: 1, built: 2 },
-		pattern: { word: 5, width: 3, forms: 1, built: 3 }
+		disabled: { word: 2, width: 1, forms: 1, built: 2 },
+		pattern: { word: 3, width: 1, forms: 1, built: 3 }
 	}
 } as const;

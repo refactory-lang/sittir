@@ -8022,7 +8022,7 @@ impl ::sittir_core::render::Render for PointerTypeFieldDeclarationArmTypeNodeSlo
 
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SOURCE_FILE, words = 6, built_words = 4, order = [elements, top_level_declaration], edges = ([slot(elements), slot(top_level_declaration)], [slot(top_level_declaration), slot(elements)]), fields = SourceFileFields, prepare = SourceFilePrepare, view = SourceFileNodeRecord, prepare_fn = prepare_source_file)]
+#[node(kind = kind::SOURCE_FILE, words = 4, built_words = 4, order = [elements, top_level_declaration], edges = ([slot(elements), slot(top_level_declaration)], [slot(top_level_declaration), slot(elements)]), fields = SourceFileFields, prepare = SourceFilePrepare, view = SourceFileNodeRecord, prepare_fn = prepare_source_file)]
 pub struct SourceFileNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -8030,10 +8030,10 @@ pub struct SourceFileNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(field = field::ELEMENTS, word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub elements: Vec<::sittir_core::SlotValue<SourceFileElementsNodeSlot>>,
     #[wire(key = "_top_level_declaration")]
-    #[slot(word = 3, width = 3, forms = 1, built = 3)]
+    #[slot(word = 3, width = 1, forms = 1, built = 3)]
     pub top_level_declaration: Option<::sittir_core::SlotValue<SourceFileTopLevelDeclarationNodeSlot>>,
     #[wire(key = "_elements_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_SOURCE_FILE_ELEMENTS_SEPARATOR_SPACE)]
@@ -8184,7 +8184,7 @@ fn prepare_source_file_text<N: SourceFileTextPrepare + ?Sized>(node: &mut N, ove
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PACKAGE_CLAUSE, layout = [kind::PACKAGE_KEYWORD], words = 5, built_words = 3, order = [identifier], edges = ([token(kind::PACKAGE_KEYWORD)], [slot(identifier)]), fields = PackageClauseFields, prepare = PackageClausePrepare, view = PackageClauseNodeRecord, prepare_fn = prepare_package_clause)]
+#[node(kind = kind::PACKAGE_CLAUSE, layout = [kind::PACKAGE_KEYWORD], words = 3, built_words = 3, order = [identifier], edges = ([token(kind::PACKAGE_KEYWORD)], [slot(identifier)]), fields = PackageClauseFields, prepare = PackageClausePrepare, view = PackageClauseNodeRecord, prepare_fn = prepare_package_clause)]
 pub struct PackageClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -8192,7 +8192,7 @@ pub struct PackageClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_identifier")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub identifier: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -8259,7 +8259,7 @@ fn prepare_package_clause<N: PackageClausePrepare + ?Sized>(node: &mut N, overla
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IMPORT_DECLARATION, layout = [kind::IMPORT_KEYWORD], words = 5, built_words = 3, order = [content], edges = ([token(kind::IMPORT_KEYWORD)], [slot(content)]), fields = ImportDeclarationFields, prepare = ImportDeclarationPrepare, view = ImportDeclarationNodeRecord, prepare_fn = prepare_import_declaration, seat_through = content)]
+#[node(kind = kind::IMPORT_DECLARATION, layout = [kind::IMPORT_KEYWORD], words = 3, built_words = 3, order = [content], edges = ([token(kind::IMPORT_KEYWORD)], [slot(content)]), fields = ImportDeclarationFields, prepare = ImportDeclarationPrepare, view = ImportDeclarationNodeRecord, prepare_fn = prepare_import_declaration, seat_through = content)]
 pub struct ImportDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -8267,7 +8267,7 @@ pub struct ImportDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub content: ::sittir_core::SlotValue<ImportDeclarationContentNodeSlot>,
 }
 
@@ -8334,7 +8334,7 @@ fn prepare_import_declaration<N: ImportDeclarationPrepare + ?Sized>(node: &mut N
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IMPORT_SPEC, words = 9, built_words = 4, order = [name, path], edges = ([slot(name), slot(path)], [slot(path)]), fields = ImportSpecFields, prepare = ImportSpecPrepare, view = ImportSpecNodeRecord, prepare_fn = prepare_import_spec)]
+#[node(kind = kind::IMPORT_SPEC, words = 4, built_words = 4, order = [name, path], edges = ([slot(name), slot(path)], [slot(path)]), fields = ImportSpecFields, prepare = ImportSpecPrepare, view = ImportSpecNodeRecord, prepare_fn = prepare_import_spec)]
 pub struct ImportSpecNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -8342,10 +8342,10 @@ pub struct ImportSpecNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::NAME, word = 2, width = 1, forms = 3, built = 2)]
     pub name: Option<::sittir_core::SlotValue<ImportSpecNameNodeSlot>>,
     #[wire(key = "_path")]
-    #[slot(field = field::PATH, word = 6, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::PATH, word = 3, width = 1, forms = 1, built = 3)]
     pub path: ::sittir_core::SlotValue<ImportSpecPathNodeSlot>,
 }
 
@@ -8475,7 +8475,7 @@ impl ::sittir_core::render::Render for BlankIdentifierNode {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IMPORT_SPEC_LIST, layout = [kind::LPAREN, kind::RPAREN], words = 5, built_words = 3, order = [import_spec_list_group], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ImportSpecListFields, prepare = ImportSpecListPrepare, view = ImportSpecListNodeRecord, prepare_fn = prepare_import_spec_list)]
+#[node(kind = kind::IMPORT_SPEC_LIST, layout = [kind::LPAREN, kind::RPAREN], words = 3, built_words = 3, order = [import_spec_list_group], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ImportSpecListFields, prepare = ImportSpecListPrepare, view = ImportSpecListNodeRecord, prepare_fn = prepare_import_spec_list)]
 pub struct ImportSpecListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -8483,7 +8483,7 @@ pub struct ImportSpecListNode {
     #[height]
     height: u16,
     #[wire(key = "_import_spec_list_group")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub import_spec_list_group: Option<::sittir_core::SlotValue<ImportSpecListGroupNode>>,
 }
 
@@ -8550,7 +8550,7 @@ fn prepare_import_spec_list<N: ImportSpecListPrepare + ?Sized>(node: &mut N, ove
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CONST_DECLARATION, layout = [kind::CONST_KEYWORD], words = 5, built_words = 3, order = [content], edges = ([token(kind::CONST_KEYWORD)], [slot(content)]), fields = ConstDeclarationFields, prepare = ConstDeclarationPrepare, view = ConstDeclarationNodeRecord, prepare_fn = prepare_const_declaration, seat_through = content)]
+#[node(kind = kind::CONST_DECLARATION, layout = [kind::CONST_KEYWORD], words = 3, built_words = 3, order = [content], edges = ([token(kind::CONST_KEYWORD)], [slot(content)]), fields = ConstDeclarationFields, prepare = ConstDeclarationPrepare, view = ConstDeclarationNodeRecord, prepare_fn = prepare_const_declaration, seat_through = content)]
 pub struct ConstDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -8558,7 +8558,7 @@ pub struct ConstDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub content: ::sittir_core::SlotValue<ConstDeclarationContentNodeSlot>,
 }
 
@@ -8625,7 +8625,7 @@ fn prepare_const_declaration<N: ConstDeclarationPrepare + ?Sized>(node: &mut N, 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CONST_SPEC, words = 6, built_words = 4, order = [name, const_spec_group], edges = ([slot(name)], [slot(const_spec_group), slot(name)]), fields = ConstSpecFields, prepare = ConstSpecPrepare, view = ConstSpecNodeRecord, prepare_fn = prepare_const_spec)]
+#[node(kind = kind::CONST_SPEC, words = 4, built_words = 4, order = [name, const_spec_group], edges = ([slot(name)], [slot(const_spec_group), slot(name)]), fields = ConstSpecFields, prepare = ConstSpecPrepare, view = ConstSpecNodeRecord, prepare_fn = prepare_const_spec)]
 pub struct ConstSpecNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -8633,10 +8633,10 @@ pub struct ConstSpecNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, width = 1, run = 3, forms = 1, built = 2)]
+    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 1, built = 2)]
     pub name: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_const_spec_group")]
-    #[slot(word = 3, width = 3, forms = 1, built = 3)]
+    #[slot(word = 3, width = 1, forms = 1, built = 3)]
     pub const_spec_group: Option<::sittir_core::SlotValue<ConstSpecGroupNode>>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_CONST_SPEC_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -8713,7 +8713,7 @@ fn prepare_const_spec<N: ConstSpecPrepare + ?Sized>(node: &mut N, overlay: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::VAR_DECLARATION, layout = [kind::VAR_KEYWORD], words = 5, built_words = 3, order = [content], edges = ([token(kind::VAR_KEYWORD)], [slot(content)]), fields = VarDeclarationFields, prepare = VarDeclarationPrepare, view = VarDeclarationNodeRecord, prepare_fn = prepare_var_declaration, seat_through = content)]
+#[node(kind = kind::VAR_DECLARATION, layout = [kind::VAR_KEYWORD], words = 3, built_words = 3, order = [content], edges = ([token(kind::VAR_KEYWORD)], [slot(content)]), fields = VarDeclarationFields, prepare = VarDeclarationPrepare, view = VarDeclarationNodeRecord, prepare_fn = prepare_var_declaration, seat_through = content)]
 pub struct VarDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -8721,7 +8721,7 @@ pub struct VarDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub content: ::sittir_core::SlotValue<VarDeclarationContentNodeSlot>,
 }
 
@@ -8788,7 +8788,7 @@ fn prepare_var_declaration<N: VarDeclarationPrepare + ?Sized>(node: &mut N, over
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::VAR_SPEC, layout = [kind::EQ], words = 6, built_words = 4, order = [name, content], edges = ([slot(name)], [slot(content)]), fields = VarSpecFields, prepare = VarSpecPrepare, view = VarSpecNodeRecord, prepare_fn = prepare_var_spec)]
+#[node(kind = kind::VAR_SPEC, layout = [kind::EQ], words = 4, built_words = 4, order = [name, content], edges = ([slot(name)], [slot(content)]), fields = VarSpecFields, prepare = VarSpecPrepare, view = VarSpecNodeRecord, prepare_fn = prepare_var_spec)]
 pub struct VarSpecNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -8796,10 +8796,10 @@ pub struct VarSpecNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, width = 1, run = 3, forms = 1, built = 2)]
+    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 1, built = 2)]
     pub name: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_content")]
-    #[slot(field = field::VALUE, untagged, word = 3, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::VALUE, untagged, word = 3, width = 1, forms = 1, built = 3)]
     pub content: ::sittir_core::SlotValue<VarSpecContentNodeSlot>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_VAR_SPEC_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -8884,7 +8884,7 @@ pub struct VarSpecListNode {
     #[height]
     height: u16,
     #[wire(key = "_var_spec")]
-    #[slot(separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub var_spec: Vec<::sittir_core::SlotValue<VarSpecNode>>,
     #[wire(key = "_separator")]
     #[separator_kind(candidates = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL])]
@@ -8968,7 +8968,7 @@ fn prepare_var_spec_list<N: VarSpecListPrepare + ?Sized>(node: &mut N, overlay: 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FUNCTION_DECLARATION, layout = [kind::FUNC_KEYWORD], words = 17, built_words = 7, order = [name, type_parameters, parameters, return_type, body], edges = ([token(kind::FUNC_KEYWORD)], [slot(body), slot(return_type), slot(parameters)]), fields = FunctionDeclarationFields, prepare = FunctionDeclarationPrepare, view = FunctionDeclarationNodeRecord, prepare_fn = prepare_function_declaration)]
+#[node(kind = kind::FUNCTION_DECLARATION, layout = [kind::FUNC_KEYWORD], words = 7, built_words = 7, order = [name, type_parameters, parameters, return_type, body], edges = ([token(kind::FUNC_KEYWORD)], [slot(body), slot(return_type), slot(parameters)]), fields = FunctionDeclarationFields, prepare = FunctionDeclarationPrepare, view = FunctionDeclarationNodeRecord, prepare_fn = prepare_function_declaration)]
 pub struct FunctionDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -8976,19 +8976,19 @@ pub struct FunctionDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::NAME, word = 2, width = 1, forms = 1, built = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameters")]
-    #[slot(field = field::TYPE_PARAMETERS, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::TYPE_PARAMETERS, word = 3, width = 1, forms = 1, built = 3)]
     pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 8, width = 3, forms = 1, built = 4)]
+    #[slot(field = field::PARAMETERS, word = 4, width = 1, forms = 1, built = 4)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_return_type")]
-    #[slot(field = field::RETURN_TYPE, word = 11, width = 3, forms = 1, built = 5)]
+    #[slot(field = field::RETURN_TYPE, word = 5, width = 1, forms = 1, built = 5)]
     pub return_type: Option<::sittir_core::SlotValue<FunctionDeclarationReturnTypeNodeSlot>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 14, width = 3, forms = 1, built = 6)]
+    #[slot(field = field::BODY, word = 6, width = 1, forms = 1, built = 6)]
     pub body: Option<::sittir_core::SlotValue<BlockNode>>,
 }
 
@@ -9059,7 +9059,7 @@ fn prepare_function_declaration<N: FunctionDeclarationPrepare + ?Sized>(node: &m
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::METHOD_DECLARATION, layout = [kind::FUNC_KEYWORD], words = 17, built_words = 7, order = [receiver, name, parameters, return_type, body], edges = ([token(kind::FUNC_KEYWORD)], [slot(body), slot(return_type), slot(parameters)]), fields = MethodDeclarationFields, prepare = MethodDeclarationPrepare, view = MethodDeclarationNodeRecord, prepare_fn = prepare_method_declaration)]
+#[node(kind = kind::METHOD_DECLARATION, layout = [kind::FUNC_KEYWORD], words = 7, built_words = 7, order = [receiver, name, parameters, return_type, body], edges = ([token(kind::FUNC_KEYWORD)], [slot(body), slot(return_type), slot(parameters)]), fields = MethodDeclarationFields, prepare = MethodDeclarationPrepare, view = MethodDeclarationNodeRecord, prepare_fn = prepare_method_declaration)]
 pub struct MethodDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -9067,19 +9067,19 @@ pub struct MethodDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_receiver")]
-    #[slot(field = field::RECEIVER, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::RECEIVER, word = 2, width = 1, forms = 1, built = 2)]
     pub receiver: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::NAME, word = 3, width = 1, forms = 1, built = 3)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 8, width = 3, forms = 1, built = 4)]
+    #[slot(field = field::PARAMETERS, word = 4, width = 1, forms = 1, built = 4)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_return_type")]
-    #[slot(field = field::RETURN_TYPE, word = 11, width = 3, forms = 1, built = 5)]
+    #[slot(field = field::RETURN_TYPE, word = 5, width = 1, forms = 1, built = 5)]
     pub return_type: Option<::sittir_core::SlotValue<FunctionDeclarationReturnTypeNodeSlot>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 14, width = 3, forms = 1, built = 6)]
+    #[slot(field = field::BODY, word = 6, width = 1, forms = 1, built = 6)]
     pub body: Option<::sittir_core::SlotValue<BlockNode>>,
 }
 
@@ -9150,7 +9150,7 @@ fn prepare_method_declaration<N: MethodDeclarationPrepare + ?Sized>(node: &mut N
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_PARAMETER_LIST, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 5, built_words = 3, order = [type_parameter_declarations], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = TypeParameterListFields, prepare = TypeParameterListPrepare, view = TypeParameterListNodeRecord, prepare_fn = prepare_type_parameter_list)]
+#[node(kind = kind::TYPE_PARAMETER_LIST, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 3, built_words = 3, order = [type_parameter_declarations], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = TypeParameterListFields, prepare = TypeParameterListPrepare, view = TypeParameterListNodeRecord, prepare_fn = prepare_type_parameter_list)]
 pub struct TypeParameterListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -9158,7 +9158,7 @@ pub struct TypeParameterListNode {
     #[height]
     height: u16,
     #[wire(key = "_type_parameter_declarations")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub type_parameter_declarations: ::sittir_core::SlotValue<TypeParameterDeclarationsNode>,
 }
 
@@ -9225,7 +9225,7 @@ fn prepare_type_parameter_list<N: TypeParameterListPrepare + ?Sized>(node: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_PARAMETER_DECLARATION, words = 6, built_words = 4, order = [name, bounds], edges = ([slot(name)], [slot(bounds)]), fields = TypeParameterDeclarationFields, prepare = TypeParameterDeclarationPrepare, view = TypeParameterDeclarationNodeRecord, prepare_fn = prepare_type_parameter_declaration)]
+#[node(kind = kind::TYPE_PARAMETER_DECLARATION, words = 4, built_words = 4, order = [name, bounds], edges = ([slot(name)], [slot(bounds)]), fields = TypeParameterDeclarationFields, prepare = TypeParameterDeclarationPrepare, view = TypeParameterDeclarationNodeRecord, prepare_fn = prepare_type_parameter_declaration)]
 pub struct TypeParameterDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -9233,10 +9233,10 @@ pub struct TypeParameterDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, width = 1, run = 3, forms = 1, built = 2)]
+    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 1, built = 2)]
     pub name: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_bounds")]
-    #[slot(field = field::BOUNDS, word = 3, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::BOUNDS, word = 3, width = 1, forms = 1, built = 3)]
     pub bounds: ::sittir_core::SlotValue<TypeElemNode>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_TYPE_PARAMETER_DECLARATION_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -9313,7 +9313,7 @@ fn prepare_type_parameter_declaration<N: TypeParameterDeclarationPrepare + ?Size
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PARAMETER_LIST, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 5, built_words = 3, order = [elements], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParameterListFields, prepare = ParameterListPrepare, view = ParameterListNodeRecord, prepare_fn = prepare_parameter_list)]
+#[node(kind = kind::PARAMETER_LIST, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, built_words = 3, order = [elements], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParameterListFields, prepare = ParameterListPrepare, view = ParameterListNodeRecord, prepare_fn = prepare_parameter_list)]
 pub struct ParameterListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -9321,7 +9321,7 @@ pub struct ParameterListNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::ELEMENTS, word = 2, width = 1, forms = 1, built = 2)]
     pub elements: Option<::sittir_core::SlotValue<ParameterListElementsNode>>,
 }
 
@@ -9388,7 +9388,7 @@ fn prepare_parameter_list<N: ParameterListPrepare + ?Sized>(node: &mut N, overla
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PARAMETER_DECLARATION, words = 6, built_words = 4, order = [name, type_], edges = ([slot(name), slot(type_)], [slot(type_)]), fields = ParameterDeclarationFields, prepare = ParameterDeclarationPrepare, view = ParameterDeclarationNodeRecord, prepare_fn = prepare_parameter_declaration)]
+#[node(kind = kind::PARAMETER_DECLARATION, words = 4, built_words = 4, order = [name, type_], edges = ([slot(name), slot(type_)], [slot(type_)]), fields = ParameterDeclarationFields, prepare = ParameterDeclarationPrepare, view = ParameterDeclarationNodeRecord, prepare_fn = prepare_parameter_declaration)]
 pub struct ParameterDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -9396,10 +9396,10 @@ pub struct ParameterDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, width = 1, run = 3, forms = 1, built = 2)]
+    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 1, built = 2)]
     pub name: Vec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 3, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::TYPE, word = 3, width = 1, forms = 1, built = 3)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_PARAMETER_DECLARATION_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -9476,7 +9476,7 @@ fn prepare_parameter_declaration<N: ParameterDeclarationPrepare + ?Sized>(node: 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::VARIADIC_PARAMETER_DECLARATION, layout = [kind::DOT_DOT_DOT], words = 8, built_words = 4, order = [name, type_], edges = ([slot(name), token(kind::DOT_DOT_DOT)], [slot(type_)]), fields = VariadicParameterDeclarationFields, prepare = VariadicParameterDeclarationPrepare, view = VariadicParameterDeclarationNodeRecord, prepare_fn = prepare_variadic_parameter_declaration)]
+#[node(kind = kind::VARIADIC_PARAMETER_DECLARATION, layout = [kind::DOT_DOT_DOT], words = 4, built_words = 4, order = [name, type_], edges = ([slot(name), token(kind::DOT_DOT_DOT)], [slot(type_)]), fields = VariadicParameterDeclarationFields, prepare = VariadicParameterDeclarationPrepare, view = VariadicParameterDeclarationNodeRecord, prepare_fn = prepare_variadic_parameter_declaration)]
 pub struct VariadicParameterDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -9484,10 +9484,10 @@ pub struct VariadicParameterDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::NAME, word = 2, width = 1, forms = 1, built = 2)]
     pub name: Option<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::TYPE, word = 3, width = 1, forms = 1, built = 3)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
 }
 
@@ -9555,7 +9555,7 @@ fn prepare_variadic_parameter_declaration<N: VariadicParameterDeclarationPrepare
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_ALIAS, layout = [kind::EQ], words = 11, built_words = 5, order = [name, type_parameters, type_], edges = ([slot(name)], [slot(type_)]), fields = TypeAliasFields, prepare = TypeAliasPrepare, view = TypeAliasNodeRecord, prepare_fn = prepare_type_alias)]
+#[node(kind = kind::TYPE_ALIAS, layout = [kind::EQ], words = 5, built_words = 5, order = [name, type_parameters, type_], edges = ([slot(name)], [slot(type_)]), fields = TypeAliasFields, prepare = TypeAliasPrepare, view = TypeAliasNodeRecord, prepare_fn = prepare_type_alias)]
 pub struct TypeAliasNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -9563,13 +9563,13 @@ pub struct TypeAliasNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::NAME, word = 2, width = 1, forms = 1, built = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameters")]
-    #[slot(field = field::TYPE_PARAMETERS, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::TYPE_PARAMETERS, word = 3, width = 1, forms = 1, built = 3)]
     pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 8, width = 3, forms = 1, built = 4)]
+    #[slot(field = field::TYPE, word = 4, width = 1, forms = 1, built = 4)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
 }
 
@@ -9638,7 +9638,7 @@ fn prepare_type_alias<N: TypeAliasPrepare + ?Sized>(node: &mut N, overlay: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_DECLARATION, layout = [kind::TYPE_KEYWORD], words = 5, built_words = 3, order = [content], edges = ([token(kind::TYPE_KEYWORD)], [slot(content)]), fields = TypeDeclarationFields, prepare = TypeDeclarationPrepare, view = TypeDeclarationNodeRecord, prepare_fn = prepare_type_declaration, seat_through = content)]
+#[node(kind = kind::TYPE_DECLARATION, layout = [kind::TYPE_KEYWORD], words = 3, built_words = 3, order = [content], edges = ([token(kind::TYPE_KEYWORD)], [slot(content)]), fields = TypeDeclarationFields, prepare = TypeDeclarationPrepare, view = TypeDeclarationNodeRecord, prepare_fn = prepare_type_declaration, seat_through = content)]
 pub struct TypeDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -9646,7 +9646,7 @@ pub struct TypeDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub content: ::sittir_core::SlotValue<TypeDeclarationContentNodeSlot>,
 }
 
@@ -9713,7 +9713,7 @@ fn prepare_type_declaration<N: TypeDeclarationPrepare + ?Sized>(node: &mut N, ov
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_SPEC, words = 11, built_words = 5, order = [name, type_parameters, type_], edges = ([slot(name)], [slot(type_)]), fields = TypeSpecFields, prepare = TypeSpecPrepare, view = TypeSpecNodeRecord, prepare_fn = prepare_type_spec)]
+#[node(kind = kind::TYPE_SPEC, words = 5, built_words = 5, order = [name, type_parameters, type_], edges = ([slot(name)], [slot(type_)]), fields = TypeSpecFields, prepare = TypeSpecPrepare, view = TypeSpecNodeRecord, prepare_fn = prepare_type_spec)]
 pub struct TypeSpecNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -9721,13 +9721,13 @@ pub struct TypeSpecNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::NAME, word = 2, width = 1, forms = 1, built = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameters")]
-    #[slot(field = field::TYPE_PARAMETERS, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::TYPE_PARAMETERS, word = 3, width = 1, forms = 1, built = 3)]
     pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 8, width = 3, forms = 1, built = 4)]
+    #[slot(field = field::TYPE, word = 4, width = 1, forms = 1, built = 4)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
 }
 
@@ -9804,7 +9804,7 @@ pub struct ExpressionListNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, separator = kind::COMMA, word = 2, width = 1, run = 4, forms = 3, built = 2, seated)]
+    #[slot(field = field::EXPRESSION, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 3, built = 2, seated)]
     pub expression: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_expression_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_EXPRESSION_LIST_EXPRESSION_SEPARATOR_SPACE_BEFORE)]
@@ -9881,7 +9881,7 @@ fn prepare_expression_list<N: ExpressionListPrepare + ?Sized>(node: &mut N, over
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PARENTHESIZED_TYPE, layout = [kind::LPAREN, kind::RPAREN], words = 5, built_words = 3, order = [type_], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParenthesizedTypeFields, prepare = ParenthesizedTypePrepare, view = ParenthesizedTypeNodeRecord, prepare_fn = prepare_parenthesized_type)]
+#[node(kind = kind::PARENTHESIZED_TYPE, layout = [kind::LPAREN, kind::RPAREN], words = 3, built_words = 3, order = [type_], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParenthesizedTypeFields, prepare = ParenthesizedTypePrepare, view = ParenthesizedTypeNodeRecord, prepare_fn = prepare_parenthesized_type)]
 pub struct ParenthesizedTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -9889,7 +9889,7 @@ pub struct ParenthesizedTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -9956,7 +9956,7 @@ fn prepare_parenthesized_type<N: ParenthesizedTypePrepare + ?Sized>(node: &mut N
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::GENERIC_TYPE, words = 8, built_words = 4, order = [type_, type_arguments], edges = ([slot(type_)], [slot(type_arguments)]), fields = GenericTypeFields, prepare = GenericTypePrepare, view = GenericTypeNodeRecord, prepare_fn = prepare_generic_type)]
+#[node(kind = kind::GENERIC_TYPE, words = 4, built_words = 4, order = [type_, type_arguments], edges = ([slot(type_)], [slot(type_arguments)]), fields = GenericTypeFields, prepare = GenericTypePrepare, view = GenericTypeNodeRecord, prepare_fn = prepare_generic_type)]
 pub struct GenericTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -9964,10 +9964,10 @@ pub struct GenericTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
     pub type_: ::sittir_core::SlotValue<GenericTypeTypeNodeSlot>,
     #[wire(key = "_type_arguments")]
-    #[slot(field = field::TYPE_ARGUMENTS, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::TYPE_ARGUMENTS, word = 3, width = 1, forms = 1, built = 3)]
     pub type_arguments: ::sittir_core::SlotValue<TypeArgumentsNode>,
 }
 
@@ -10035,7 +10035,7 @@ fn prepare_generic_type<N: GenericTypePrepare + ?Sized>(node: &mut N, overlay: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_ARGUMENTS, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 5, built_words = 3, order = [type_elems], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = TypeArgumentsFields, prepare = TypeArgumentsPrepare, view = TypeArgumentsNodeRecord, prepare_fn = prepare_type_arguments)]
+#[node(kind = kind::TYPE_ARGUMENTS, min_depth = 2, layout = [kind::LBRACK, kind::RBRACK], words = 3, built_words = 3, order = [type_elems], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = TypeArgumentsFields, prepare = TypeArgumentsPrepare, view = TypeArgumentsNodeRecord, prepare_fn = prepare_type_arguments)]
 pub struct TypeArgumentsNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -10043,7 +10043,7 @@ pub struct TypeArgumentsNode {
     #[height]
     height: u16,
     #[wire(key = "_type_elems")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub type_elems: ::sittir_core::SlotValue<TypeElemsNode>,
 }
 
@@ -10110,7 +10110,7 @@ fn prepare_type_arguments<N: TypeArgumentsPrepare + ?Sized>(node: &mut N, overla
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::POINTER_TYPE, layout = [kind::STAR], words = 5, built_words = 3, order = [type_], edges = ([token(kind::STAR)], [slot(type_)]), fields = PointerTypeFields, prepare = PointerTypePrepare, view = PointerTypeNodeRecord, prepare_fn = prepare_pointer_type)]
+#[node(kind = kind::POINTER_TYPE, layout = [kind::STAR], words = 3, built_words = 3, order = [type_], edges = ([token(kind::STAR)], [slot(type_)]), fields = PointerTypeFields, prepare = PointerTypePrepare, view = PointerTypeNodeRecord, prepare_fn = prepare_pointer_type)]
 pub struct PointerTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -10118,7 +10118,7 @@ pub struct PointerTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -10185,7 +10185,7 @@ fn prepare_pointer_type<N: PointerTypePrepare + ?Sized>(node: &mut N, overlay: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ARRAY_TYPE, layout = [kind::LBRACK, kind::RBRACK], words = 9, built_words = 4, order = [length, element], edges = ([token(kind::LBRACK)], [slot(element)]), fields = ArrayTypeFields, prepare = ArrayTypePrepare, view = ArrayTypeNodeRecord, prepare_fn = prepare_array_type)]
+#[node(kind = kind::ARRAY_TYPE, layout = [kind::LBRACK, kind::RBRACK], words = 4, built_words = 4, order = [length, element], edges = ([token(kind::LBRACK)], [slot(element)]), fields = ArrayTypeFields, prepare = ArrayTypePrepare, view = ArrayTypeNodeRecord, prepare_fn = prepare_array_type)]
 pub struct ArrayTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -10193,10 +10193,10 @@ pub struct ArrayTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_length")]
-    #[slot(field = field::LENGTH, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::LENGTH, word = 2, width = 1, forms = 3, built = 2)]
     pub length: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, word = 6, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::ELEMENT, word = 3, width = 1, forms = 1, built = 3)]
     pub element: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -10264,7 +10264,7 @@ fn prepare_array_type<N: ArrayTypePrepare + ?Sized>(node: &mut N, overlay: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IMPLICIT_LENGTH_ARRAY_TYPE, layout = [kind::LBRACK, kind::DOT_DOT_DOT, kind::RBRACK], words = 5, built_words = 3, order = [element], edges = ([token(kind::LBRACK)], [slot(element)]), fields = ImplicitLengthArrayTypeFields, prepare = ImplicitLengthArrayTypePrepare, view = ImplicitLengthArrayTypeNodeRecord, prepare_fn = prepare_implicit_length_array_type)]
+#[node(kind = kind::IMPLICIT_LENGTH_ARRAY_TYPE, layout = [kind::LBRACK, kind::DOT_DOT_DOT, kind::RBRACK], words = 3, built_words = 3, order = [element], edges = ([token(kind::LBRACK)], [slot(element)]), fields = ImplicitLengthArrayTypeFields, prepare = ImplicitLengthArrayTypePrepare, view = ImplicitLengthArrayTypeNodeRecord, prepare_fn = prepare_implicit_length_array_type)]
 pub struct ImplicitLengthArrayTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -10272,7 +10272,7 @@ pub struct ImplicitLengthArrayTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::ELEMENT, word = 2, width = 1, forms = 1, built = 2)]
     pub element: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -10339,7 +10339,7 @@ fn prepare_implicit_length_array_type<N: ImplicitLengthArrayTypePrepare + ?Sized
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SLICE_TYPE, layout = [kind::LBRACK, kind::RBRACK], words = 5, built_words = 3, order = [element], edges = ([token(kind::LBRACK)], [slot(element)]), fields = SliceTypeFields, prepare = SliceTypePrepare, view = SliceTypeNodeRecord, prepare_fn = prepare_slice_type)]
+#[node(kind = kind::SLICE_TYPE, layout = [kind::LBRACK, kind::RBRACK], words = 3, built_words = 3, order = [element], edges = ([token(kind::LBRACK)], [slot(element)]), fields = SliceTypeFields, prepare = SliceTypePrepare, view = SliceTypeNodeRecord, prepare_fn = prepare_slice_type)]
 pub struct SliceTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -10347,7 +10347,7 @@ pub struct SliceTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::ELEMENT, word = 2, width = 1, forms = 1, built = 2)]
     pub element: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -10414,7 +10414,7 @@ fn prepare_slice_type<N: SliceTypePrepare + ?Sized>(node: &mut N, overlay: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::STRUCT_TYPE, layout = [kind::STRUCT_KEYWORD], words = 5, built_words = 3, order = [field_declaration_list], edges = ([token(kind::STRUCT_KEYWORD)], [slot(field_declaration_list)]), fields = StructTypeFields, prepare = StructTypePrepare, view = StructTypeNodeRecord, prepare_fn = prepare_struct_type)]
+#[node(kind = kind::STRUCT_TYPE, layout = [kind::STRUCT_KEYWORD], words = 3, built_words = 3, order = [field_declaration_list], edges = ([token(kind::STRUCT_KEYWORD)], [slot(field_declaration_list)]), fields = StructTypeFields, prepare = StructTypePrepare, view = StructTypeNodeRecord, prepare_fn = prepare_struct_type)]
 pub struct StructTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -10422,7 +10422,7 @@ pub struct StructTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_field_declaration_list")]
-    #[slot(field = field::FIELD_DECLARATION_LIST, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::FIELD_DECLARATION_LIST, word = 2, width = 1, forms = 1, built = 2)]
     pub field_declaration_list: ::sittir_core::SlotValue<FieldDeclarationListNode>,
 }
 
@@ -10489,7 +10489,7 @@ fn prepare_struct_type<N: StructTypePrepare + ?Sized>(node: &mut N, overlay: &mu
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NEGATED_TYPE, layout = [kind::TILDE], words = 5, built_words = 3, order = [type_], edges = ([token(kind::TILDE)], [slot(type_)]), fields = NegatedTypeFields, prepare = NegatedTypePrepare, view = NegatedTypeNodeRecord, prepare_fn = prepare_negated_type)]
+#[node(kind = kind::NEGATED_TYPE, layout = [kind::TILDE], words = 3, built_words = 3, order = [type_], edges = ([token(kind::TILDE)], [slot(type_)]), fields = NegatedTypeFields, prepare = NegatedTypePrepare, view = NegatedTypeNodeRecord, prepare_fn = prepare_negated_type)]
 pub struct NegatedTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -10497,7 +10497,7 @@ pub struct NegatedTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -10564,7 +10564,7 @@ fn prepare_negated_type<N: NegatedTypePrepare + ?Sized>(node: &mut N, overlay: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FIELD_DECLARATION_LIST, layout = [kind::LBRACE, kind::RBRACE], words = 5, built_words = 3, order = [field_declaration_list_group], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = FieldDeclarationListFields, prepare = FieldDeclarationListPrepare, view = FieldDeclarationListNodeRecord, prepare_fn = prepare_field_declaration_list)]
+#[node(kind = kind::FIELD_DECLARATION_LIST, layout = [kind::LBRACE, kind::RBRACE], words = 3, built_words = 3, order = [field_declaration_list_group], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = FieldDeclarationListFields, prepare = FieldDeclarationListPrepare, view = FieldDeclarationListNodeRecord, prepare_fn = prepare_field_declaration_list)]
 pub struct FieldDeclarationListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -10572,7 +10572,7 @@ pub struct FieldDeclarationListNode {
     #[height]
     height: u16,
     #[wire(key = "_field_declaration_list_group")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub field_declaration_list_group: Option<::sittir_core::SlotValue<FieldDeclarationListGroupNode>>,
 }
 
@@ -10639,7 +10639,7 @@ fn prepare_field_declaration_list<N: FieldDeclarationListPrepare + ?Sized>(node:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FIELD_DECLARATION, words = 12, built_words = 6, order = [name, type_, field_declaration_arm, tag], edges = ([slot(name), slot(field_declaration_arm), slot(tag)], [slot(tag), slot(field_declaration_arm), slot(type_), slot(name)]), fields = FieldDeclarationFields, prepare = FieldDeclarationPrepare, view = FieldDeclarationNodeRecord, prepare_fn = prepare_field_declaration)]
+#[node(kind = kind::FIELD_DECLARATION, words = 6, built_words = 6, order = [name, type_, field_declaration_arm, tag], edges = ([slot(name), slot(field_declaration_arm), slot(tag)], [slot(tag), slot(field_declaration_arm), slot(type_), slot(name)]), fields = FieldDeclarationFields, prepare = FieldDeclarationPrepare, view = FieldDeclarationNodeRecord, prepare_fn = prepare_field_declaration)]
 pub struct FieldDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -10647,16 +10647,16 @@ pub struct FieldDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, width = 1, run = 3, forms = 1, built = 2)]
+    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 1, built = 2)]
     pub name: Vec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 3, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::TYPE, word = 3, width = 1, forms = 1, built = 3)]
     pub type_: Option<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_field_declaration_arm")]
-    #[slot(word = 6, width = 3, forms = 1, built = 4)]
+    #[slot(word = 4, width = 1, forms = 1, built = 4)]
     pub field_declaration_arm: Option<::sittir_core::SlotValue<FieldDeclarationArmNode>>,
     #[wire(key = "_tag")]
-    #[slot(field = field::TAG, word = 9, width = 3, forms = 1, built = 5)]
+    #[slot(field = field::TAG, word = 5, width = 1, forms = 1, built = 5)]
     pub tag: Option<::sittir_core::SlotValue<ImportSpecPathNodeSlot>>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_FIELD_DECLARATION_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -10735,7 +10735,7 @@ fn prepare_field_declaration<N: FieldDeclarationPrepare + ?Sized>(node: &mut N, 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTERFACE_TYPE, layout = [kind::INTERFACE_KEYWORD, kind::LBRACE, kind::RBRACE], words = 5, built_words = 3, order = [interface_type_group], edges = ([token(kind::INTERFACE_KEYWORD)], [token(kind::RBRACE)]), fields = InterfaceTypeFields, prepare = InterfaceTypePrepare, view = InterfaceTypeNodeRecord, prepare_fn = prepare_interface_type)]
+#[node(kind = kind::INTERFACE_TYPE, layout = [kind::INTERFACE_KEYWORD, kind::LBRACE, kind::RBRACE], words = 3, built_words = 3, order = [interface_type_group], edges = ([token(kind::INTERFACE_KEYWORD)], [token(kind::RBRACE)]), fields = InterfaceTypeFields, prepare = InterfaceTypePrepare, view = InterfaceTypeNodeRecord, prepare_fn = prepare_interface_type)]
 pub struct InterfaceTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -10743,7 +10743,7 @@ pub struct InterfaceTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_interface_type_group")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub interface_type_group: Option<::sittir_core::SlotValue<InterfaceTypeGroupNode>>,
 }
 
@@ -10810,7 +10810,7 @@ fn prepare_interface_type<N: InterfaceTypePrepare + ?Sized>(node: &mut N, overla
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::METHOD_ELEM, words = 11, built_words = 5, order = [name, parameters, return_type], edges = ([slot(name)], [slot(return_type), slot(parameters)]), fields = MethodElemFields, prepare = MethodElemPrepare, view = MethodElemNodeRecord, prepare_fn = prepare_method_elem)]
+#[node(kind = kind::METHOD_ELEM, words = 5, built_words = 5, order = [name, parameters, return_type], edges = ([slot(name)], [slot(return_type), slot(parameters)]), fields = MethodElemFields, prepare = MethodElemPrepare, view = MethodElemNodeRecord, prepare_fn = prepare_method_elem)]
 pub struct MethodElemNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -10818,13 +10818,13 @@ pub struct MethodElemNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::NAME, word = 2, width = 1, forms = 1, built = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::PARAMETERS, word = 3, width = 1, forms = 1, built = 3)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_return_type")]
-    #[slot(field = field::RETURN_TYPE, word = 8, width = 3, forms = 1, built = 4)]
+    #[slot(field = field::RETURN_TYPE, word = 4, width = 1, forms = 1, built = 4)]
     pub return_type: Option<::sittir_core::SlotValue<FunctionDeclarationReturnTypeNodeSlot>>,
 }
 
@@ -10903,7 +10903,7 @@ pub struct TypeElemNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, separator = kind::PIPE, word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(field = field::TYPE, separator = kind::PIPE, word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub type_: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_type_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_TYPE_ELEM_TYPE_SEPARATOR_SPACE_BEFORE)]
@@ -10980,7 +10980,7 @@ fn prepare_type_elem<N: TypeElemPrepare + ?Sized>(node: &mut N, overlay: &mut N:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::MAP_TYPE, layout = [kind::MAP_KEYWORD, kind::LBRACK, kind::RBRACK], words = 8, built_words = 4, order = [key, value], edges = ([token(kind::MAP_KEYWORD)], [slot(value)]), fields = MapTypeFields, prepare = MapTypePrepare, view = MapTypeNodeRecord, prepare_fn = prepare_map_type)]
+#[node(kind = kind::MAP_TYPE, layout = [kind::MAP_KEYWORD, kind::LBRACK, kind::RBRACK], words = 4, built_words = 4, order = [key, value], edges = ([token(kind::MAP_KEYWORD)], [slot(value)]), fields = MapTypeFields, prepare = MapTypePrepare, view = MapTypeNodeRecord, prepare_fn = prepare_map_type)]
 pub struct MapTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -10988,10 +10988,10 @@ pub struct MapTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_key")]
-    #[slot(field = field::KEY, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::KEY, word = 2, width = 1, forms = 1, built = 2)]
     pub key: ::sittir_core::SlotValue<Box<TypeNode>>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::VALUE, word = 3, width = 1, forms = 1, built = 3)]
     pub value: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -11059,7 +11059,7 @@ fn prepare_map_type<N: MapTypePrepare + ?Sized>(node: &mut N, overlay: &mut N::O
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FUNCTION_TYPE, layout = [kind::FUNC_KEYWORD], words = 8, built_words = 4, order = [parameters, result], edges = ([token(kind::FUNC_KEYWORD)], [slot(result), slot(parameters)]), fields = FunctionTypeFields, prepare = FunctionTypePrepare, view = FunctionTypeNodeRecord, prepare_fn = prepare_function_type)]
+#[node(kind = kind::FUNCTION_TYPE, layout = [kind::FUNC_KEYWORD], words = 4, built_words = 4, order = [parameters, result], edges = ([token(kind::FUNC_KEYWORD)], [slot(result), slot(parameters)]), fields = FunctionTypeFields, prepare = FunctionTypePrepare, view = FunctionTypeNodeRecord, prepare_fn = prepare_function_type)]
 pub struct FunctionTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -11067,10 +11067,10 @@ pub struct FunctionTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::PARAMETERS, word = 2, width = 1, forms = 1, built = 2)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_result")]
-    #[slot(field = field::RESULT, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::RESULT, word = 3, width = 1, forms = 1, built = 3)]
     pub result: Option<::sittir_core::SlotValue<Box<FunctionDeclarationReturnTypeNodeSlot>>>,
 }
 
@@ -11138,7 +11138,7 @@ fn prepare_function_type<N: FunctionTypePrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::BLOCK, layout = [kind::LBRACE, kind::RBRACE], words = 5, built_words = 3, order = [statement_list], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = BlockFields, prepare = BlockPrepare, view = BlockNodeRecord, prepare_fn = prepare_block)]
+#[node(kind = kind::BLOCK, layout = [kind::LBRACE, kind::RBRACE], words = 3, built_words = 3, order = [statement_list], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = BlockFields, prepare = BlockPrepare, view = BlockNodeRecord, prepare_fn = prepare_block)]
 pub struct BlockNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -11146,7 +11146,7 @@ pub struct BlockNode {
     #[height]
     height: u16,
     #[wire(key = "_statement_list")]
-    #[slot(field = field::STATEMENT_LIST, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::STATEMENT_LIST, word = 2, width = 1, forms = 1, built = 2)]
     pub statement_list: Option<::sittir_core::SlotValue<StatementListNode>>,
 }
 
@@ -11213,7 +11213,7 @@ fn prepare_block<N: BlockPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overla
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::STATEMENT_LIST, words = 5, built_words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = StatementListFields, prepare = StatementListPrepare, view = StatementListNodeRecord, prepare_fn = prepare_statement_list)]
+#[node(kind = kind::STATEMENT_LIST, words = 3, built_words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = StatementListFields, prepare = StatementListPrepare, view = StatementListNodeRecord, prepare_fn = prepare_statement_list)]
 pub struct StatementListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -11221,7 +11221,7 @@ pub struct StatementListNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub content: ::sittir_core::SlotValue<StatementListContentNodeSlot>,
 }
 
@@ -11338,7 +11338,7 @@ impl ::sittir_core::render::Render for EmptyStatementNode {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXPRESSION_STATEMENT, words = 6, built_words = 3, order = [expression], edges = ([slot(expression)], [slot(expression)]), fields = ExpressionStatementFields, prepare = ExpressionStatementPrepare, view = ExpressionStatementNodeRecord, prepare_fn = prepare_expression_statement)]
+#[node(kind = kind::EXPRESSION_STATEMENT, words = 3, built_words = 3, order = [expression], edges = ([slot(expression)], [slot(expression)]), fields = ExpressionStatementFields, prepare = ExpressionStatementPrepare, view = ExpressionStatementNodeRecord, prepare_fn = prepare_expression_statement)]
 pub struct ExpressionStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -11346,7 +11346,7 @@ pub struct ExpressionStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(word = 2, width = 1, forms = 3, built = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -11412,7 +11412,7 @@ fn prepare_expression_statement<N: ExpressionStatementPrepare + ?Sized>(node: &m
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SEND_STATEMENT, layout = [kind::LT_DASH], words = 10, built_words = 4, order = [channel, value], edges = ([slot(channel)], [slot(value)]), fields = SendStatementFields, prepare = SendStatementPrepare, view = SendStatementNodeRecord, prepare_fn = prepare_send_statement)]
+#[node(kind = kind::SEND_STATEMENT, layout = [kind::LT_DASH], words = 4, built_words = 4, order = [channel, value], edges = ([slot(channel)], [slot(value)]), fields = SendStatementFields, prepare = SendStatementPrepare, view = SendStatementNodeRecord, prepare_fn = prepare_send_statement)]
 pub struct SendStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -11420,10 +11420,10 @@ pub struct SendStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_channel")]
-    #[slot(field = field::CHANNEL, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::CHANNEL, word = 2, width = 1, forms = 3, built = 2)]
     pub channel: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 6, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::VALUE, word = 3, width = 1, forms = 3, built = 3)]
     pub value: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -11491,7 +11491,7 @@ fn prepare_send_statement<N: SendStatementPrepare + ?Sized>(node: &mut N, overla
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::RECEIVE_STATEMENT, words = 9, built_words = 4, order = [receive_statement_group, right], edges = ([slot(receive_statement_group), slot(right)], [slot(right)]), fields = ReceiveStatementFields, prepare = ReceiveStatementPrepare, view = ReceiveStatementNodeRecord, prepare_fn = prepare_receive_statement)]
+#[node(kind = kind::RECEIVE_STATEMENT, words = 4, built_words = 4, order = [receive_statement_group, right], edges = ([slot(receive_statement_group), slot(right)], [slot(right)]), fields = ReceiveStatementFields, prepare = ReceiveStatementPrepare, view = ReceiveStatementNodeRecord, prepare_fn = prepare_receive_statement)]
 pub struct ReceiveStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -11499,10 +11499,10 @@ pub struct ReceiveStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_receive_statement_group")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub receive_statement_group: Option<::sittir_core::SlotValue<ReceiveStatementGroupNode>>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 5, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::RIGHT, word = 3, width = 1, forms = 3, built = 3)]
     pub right: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -11570,7 +11570,7 @@ fn prepare_receive_statement<N: ReceiveStatementPrepare + ?Sized>(node: &mut N, 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INC_STATEMENT, layout = [kind::PLUS_PLUS], words = 6, built_words = 3, order = [expression], edges = ([slot(expression)], [token(kind::PLUS_PLUS)]), fields = IncStatementFields, prepare = IncStatementPrepare, view = IncStatementNodeRecord, prepare_fn = prepare_inc_statement)]
+#[node(kind = kind::INC_STATEMENT, layout = [kind::PLUS_PLUS], words = 3, built_words = 3, order = [expression], edges = ([slot(expression)], [token(kind::PLUS_PLUS)]), fields = IncStatementFields, prepare = IncStatementPrepare, view = IncStatementNodeRecord, prepare_fn = prepare_inc_statement)]
 pub struct IncStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -11578,7 +11578,7 @@ pub struct IncStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::EXPRESSION, word = 2, width = 1, forms = 3, built = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -11645,7 +11645,7 @@ fn prepare_inc_statement<N: IncStatementPrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DEC_STATEMENT, layout = [kind::DASH_DASH], words = 6, built_words = 3, order = [expression], edges = ([slot(expression)], [token(kind::DASH_DASH)]), fields = DecStatementFields, prepare = DecStatementPrepare, view = DecStatementNodeRecord, prepare_fn = prepare_dec_statement)]
+#[node(kind = kind::DEC_STATEMENT, layout = [kind::DASH_DASH], words = 3, built_words = 3, order = [expression], edges = ([slot(expression)], [token(kind::DASH_DASH)]), fields = DecStatementFields, prepare = DecStatementPrepare, view = DecStatementNodeRecord, prepare_fn = prepare_dec_statement)]
 pub struct DecStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -11653,7 +11653,7 @@ pub struct DecStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::EXPRESSION, word = 2, width = 1, forms = 3, built = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -11720,7 +11720,7 @@ fn prepare_dec_statement<N: DecStatementPrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ASSIGNMENT_STATEMENT, words = 9, built_words = 5, order = [left, operator, right], edges = ([slot(left)], [slot(right)]), fields = AssignmentStatementFields, prepare = AssignmentStatementPrepare, view = AssignmentStatementNodeRecord, prepare_fn = prepare_assignment_statement)]
+#[node(kind = kind::ASSIGNMENT_STATEMENT, words = 5, built_words = 5, order = [left, operator, right], edges = ([slot(left)], [slot(right)]), fields = AssignmentStatementFields, prepare = AssignmentStatementPrepare, view = AssignmentStatementNodeRecord, prepare_fn = prepare_assignment_statement)]
 pub struct AssignmentStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -11728,13 +11728,13 @@ pub struct AssignmentStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::LEFT, word = 2, width = 1, forms = 1, built = 2)]
     pub left: ::sittir_core::SlotValue<ExpressionListNode>,
     #[wire(key = "_operator")]
-    #[slot(field = field::OPERATOR, word = 5, width = 1, forms = 2, built = 3)]
+    #[slot(field = field::OPERATOR, word = 3, width = 1, forms = 2, built = 3)]
     pub operator: ::sittir_core::SlotValue<AssignmentStatementOperatorNodeSlot>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 6, width = 3, forms = 1, built = 4)]
+    #[slot(field = field::RIGHT, word = 4, width = 1, forms = 1, built = 4)]
     pub right: ::sittir_core::SlotValue<ExpressionListNode>,
 }
 
@@ -11803,7 +11803,7 @@ fn prepare_assignment_statement<N: AssignmentStatementPrepare + ?Sized>(node: &m
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SHORT_VAR_DECLARATION, layout = [kind::COLON_EQ], words = 8, built_words = 4, order = [left, right], edges = ([slot(left)], [slot(right)]), fields = ShortVarDeclarationFields, prepare = ShortVarDeclarationPrepare, view = ShortVarDeclarationNodeRecord, prepare_fn = prepare_short_var_declaration)]
+#[node(kind = kind::SHORT_VAR_DECLARATION, layout = [kind::COLON_EQ], words = 4, built_words = 4, order = [left, right], edges = ([slot(left)], [slot(right)]), fields = ShortVarDeclarationFields, prepare = ShortVarDeclarationPrepare, view = ShortVarDeclarationNodeRecord, prepare_fn = prepare_short_var_declaration)]
 pub struct ShortVarDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -11811,10 +11811,10 @@ pub struct ShortVarDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::LEFT, word = 2, width = 1, forms = 1, built = 2)]
     pub left: ::sittir_core::SlotValue<ExpressionListNode>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::RIGHT, word = 3, width = 1, forms = 1, built = 3)]
     pub right: ::sittir_core::SlotValue<ExpressionListNode>,
 }
 
@@ -11882,7 +11882,7 @@ fn prepare_short_var_declaration<N: ShortVarDeclarationPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LABELED_STATEMENT, layout = [kind::COLON], words = 9, built_words = 4, order = [label, statement], edges = ([slot(label)], [slot(statement)]), fields = LabeledStatementFields, prepare = LabeledStatementPrepare, view = LabeledStatementNodeRecord, prepare_fn = prepare_labeled_statement)]
+#[node(kind = kind::LABELED_STATEMENT, layout = [kind::COLON], words = 4, built_words = 4, order = [label, statement], edges = ([slot(label)], [slot(statement)]), fields = LabeledStatementFields, prepare = LabeledStatementPrepare, view = LabeledStatementNodeRecord, prepare_fn = prepare_labeled_statement)]
 pub struct LabeledStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -11890,10 +11890,10 @@ pub struct LabeledStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_label")]
-    #[slot(field = field::LABEL, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::LABEL, word = 2, width = 1, forms = 1, built = 2)]
     pub label: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_statement")]
-    #[slot(field = field::STATEMENT, word = 5, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::STATEMENT, word = 3, width = 1, forms = 3, built = 3)]
     pub statement: ::sittir_core::SlotValue<Box<StatementNode>>,
 }
 
@@ -11961,7 +11961,7 @@ fn prepare_labeled_statement<N: LabeledStatementPrepare + ?Sized>(node: &mut N, 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EMPTY_LABELED_STATEMENT, layout = [kind::COLON], words = 5, built_words = 3, order = [label], edges = ([slot(label)], [token(kind::COLON)]), fields = EmptyLabeledStatementFields, prepare = EmptyLabeledStatementPrepare, view = EmptyLabeledStatementNodeRecord, prepare_fn = prepare_empty_labeled_statement)]
+#[node(kind = kind::EMPTY_LABELED_STATEMENT, layout = [kind::COLON], words = 3, built_words = 3, order = [label], edges = ([slot(label)], [token(kind::COLON)]), fields = EmptyLabeledStatementFields, prepare = EmptyLabeledStatementPrepare, view = EmptyLabeledStatementNodeRecord, prepare_fn = prepare_empty_labeled_statement)]
 pub struct EmptyLabeledStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -11969,7 +11969,7 @@ pub struct EmptyLabeledStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_label")]
-    #[slot(field = field::LABEL, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::LABEL, word = 2, width = 1, forms = 1, built = 2)]
     pub label: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -12087,7 +12087,7 @@ impl ::sittir_core::render::Render for FallthroughStatementNode {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::BREAK_STATEMENT, layout = [kind::BREAK_KEYWORD], words = 5, built_words = 3, order = [label], edges = ([token(kind::BREAK_KEYWORD)], [slot(label), token(kind::BREAK_KEYWORD)]), fields = BreakStatementFields, prepare = BreakStatementPrepare, view = BreakStatementNodeRecord, prepare_fn = prepare_break_statement)]
+#[node(kind = kind::BREAK_STATEMENT, layout = [kind::BREAK_KEYWORD], words = 3, built_words = 3, order = [label], edges = ([token(kind::BREAK_KEYWORD)], [slot(label), token(kind::BREAK_KEYWORD)]), fields = BreakStatementFields, prepare = BreakStatementPrepare, view = BreakStatementNodeRecord, prepare_fn = prepare_break_statement)]
 pub struct BreakStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -12095,7 +12095,7 @@ pub struct BreakStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_label")]
-    #[slot(field = field::LABEL, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::LABEL, word = 2, width = 1, forms = 1, built = 2)]
     pub label: Option<::sittir_core::SlotValue<IdentifierNode>>,
 }
 
@@ -12162,7 +12162,7 @@ fn prepare_break_statement<N: BreakStatementPrepare + ?Sized>(node: &mut N, over
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CONTINUE_STATEMENT, layout = [kind::CONTINUE_KEYWORD], words = 5, built_words = 3, order = [label], edges = ([token(kind::CONTINUE_KEYWORD)], [slot(label), token(kind::CONTINUE_KEYWORD)]), fields = ContinueStatementFields, prepare = ContinueStatementPrepare, view = ContinueStatementNodeRecord, prepare_fn = prepare_continue_statement)]
+#[node(kind = kind::CONTINUE_STATEMENT, layout = [kind::CONTINUE_KEYWORD], words = 3, built_words = 3, order = [label], edges = ([token(kind::CONTINUE_KEYWORD)], [slot(label), token(kind::CONTINUE_KEYWORD)]), fields = ContinueStatementFields, prepare = ContinueStatementPrepare, view = ContinueStatementNodeRecord, prepare_fn = prepare_continue_statement)]
 pub struct ContinueStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -12170,7 +12170,7 @@ pub struct ContinueStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_label")]
-    #[slot(field = field::LABEL, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::LABEL, word = 2, width = 1, forms = 1, built = 2)]
     pub label: Option<::sittir_core::SlotValue<IdentifierNode>>,
 }
 
@@ -12237,7 +12237,7 @@ fn prepare_continue_statement<N: ContinueStatementPrepare + ?Sized>(node: &mut N
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::GOTO_STATEMENT, layout = [kind::GOTO_KEYWORD], words = 5, built_words = 3, order = [identifier], edges = ([token(kind::GOTO_KEYWORD)], [slot(identifier)]), fields = GotoStatementFields, prepare = GotoStatementPrepare, view = GotoStatementNodeRecord, prepare_fn = prepare_goto_statement)]
+#[node(kind = kind::GOTO_STATEMENT, layout = [kind::GOTO_KEYWORD], words = 3, built_words = 3, order = [identifier], edges = ([token(kind::GOTO_KEYWORD)], [slot(identifier)]), fields = GotoStatementFields, prepare = GotoStatementPrepare, view = GotoStatementNodeRecord, prepare_fn = prepare_goto_statement)]
 pub struct GotoStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -12245,7 +12245,7 @@ pub struct GotoStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_identifier")]
-    #[slot(field = field::IDENTIFIER, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::IDENTIFIER, word = 2, width = 1, forms = 1, built = 2)]
     pub identifier: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -12312,7 +12312,7 @@ fn prepare_goto_statement<N: GotoStatementPrepare + ?Sized>(node: &mut N, overla
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::RETURN_STATEMENT, layout = [kind::RETURN_KEYWORD], words = 5, built_words = 3, order = [expression_list], edges = ([token(kind::RETURN_KEYWORD)], [slot(expression_list), token(kind::RETURN_KEYWORD)]), fields = ReturnStatementFields, prepare = ReturnStatementPrepare, view = ReturnStatementNodeRecord, prepare_fn = prepare_return_statement)]
+#[node(kind = kind::RETURN_STATEMENT, layout = [kind::RETURN_KEYWORD], words = 3, built_words = 3, order = [expression_list], edges = ([token(kind::RETURN_KEYWORD)], [slot(expression_list), token(kind::RETURN_KEYWORD)]), fields = ReturnStatementFields, prepare = ReturnStatementPrepare, view = ReturnStatementNodeRecord, prepare_fn = prepare_return_statement)]
 pub struct ReturnStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -12320,7 +12320,7 @@ pub struct ReturnStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression_list")]
-    #[slot(field = field::EXPRESSION_LIST, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::EXPRESSION_LIST, word = 2, width = 1, forms = 1, built = 2)]
     pub expression_list: Option<::sittir_core::SlotValue<ExpressionListNode>>,
 }
 
@@ -12387,7 +12387,7 @@ fn prepare_return_statement<N: ReturnStatementPrepare + ?Sized>(node: &mut N, ov
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::GO_STATEMENT, layout = [kind::GO_KEYWORD], words = 6, built_words = 3, order = [expression], edges = ([token(kind::GO_KEYWORD)], [slot(expression)]), fields = GoStatementFields, prepare = GoStatementPrepare, view = GoStatementNodeRecord, prepare_fn = prepare_go_statement)]
+#[node(kind = kind::GO_STATEMENT, layout = [kind::GO_KEYWORD], words = 3, built_words = 3, order = [expression], edges = ([token(kind::GO_KEYWORD)], [slot(expression)]), fields = GoStatementFields, prepare = GoStatementPrepare, view = GoStatementNodeRecord, prepare_fn = prepare_go_statement)]
 pub struct GoStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -12395,7 +12395,7 @@ pub struct GoStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::EXPRESSION, word = 2, width = 1, forms = 3, built = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -12462,7 +12462,7 @@ fn prepare_go_statement<N: GoStatementPrepare + ?Sized>(node: &mut N, overlay: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DEFER_STATEMENT, layout = [kind::DEFER_KEYWORD], words = 6, built_words = 3, order = [expression], edges = ([token(kind::DEFER_KEYWORD)], [slot(expression)]), fields = DeferStatementFields, prepare = DeferStatementPrepare, view = DeferStatementNodeRecord, prepare_fn = prepare_defer_statement)]
+#[node(kind = kind::DEFER_STATEMENT, layout = [kind::DEFER_KEYWORD], words = 3, built_words = 3, order = [expression], edges = ([token(kind::DEFER_KEYWORD)], [slot(expression)]), fields = DeferStatementFields, prepare = DeferStatementPrepare, view = DeferStatementNodeRecord, prepare_fn = prepare_defer_statement)]
 pub struct DeferStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -12470,7 +12470,7 @@ pub struct DeferStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::EXPRESSION, word = 2, width = 1, forms = 3, built = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -12537,7 +12537,7 @@ fn prepare_defer_statement<N: DeferStatementPrepare + ?Sized>(node: &mut N, over
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IF_STATEMENT, layout = [kind::IF_KEYWORD, kind::SEMI, kind::ELSE_KEYWORD], words = 15, built_words = 6, order = [initializer, condition, consequence, alternative], edges = ([token(kind::IF_KEYWORD)], [slot(alternative), slot(consequence)]), fields = IfStatementFields, prepare = IfStatementPrepare, view = IfStatementNodeRecord, prepare_fn = prepare_if_statement)]
+#[node(kind = kind::IF_STATEMENT, layout = [kind::IF_KEYWORD, kind::SEMI, kind::ELSE_KEYWORD], words = 6, built_words = 6, order = [initializer, condition, consequence, alternative], edges = ([token(kind::IF_KEYWORD)], [slot(alternative), slot(consequence)]), fields = IfStatementFields, prepare = IfStatementPrepare, view = IfStatementNodeRecord, prepare_fn = prepare_if_statement)]
 pub struct IfStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -12545,16 +12545,16 @@ pub struct IfStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_initializer")]
-    #[slot(field = field::INITIALIZER, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::INITIALIZER, word = 2, width = 1, forms = 1, built = 2)]
     pub initializer: Option<::sittir_core::SlotValue<SimpleStatementNode>>,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 5, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::CONDITION, word = 3, width = 1, forms = 3, built = 3)]
     pub condition: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_consequence")]
-    #[slot(field = field::CONSEQUENCE, word = 9, width = 3, forms = 1, built = 4)]
+    #[slot(field = field::CONSEQUENCE, word = 4, width = 1, forms = 1, built = 4)]
     pub consequence: ::sittir_core::SlotValue<BlockNode>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 12, width = 3, forms = 1, built = 5)]
+    #[slot(field = field::ALTERNATIVE, word = 5, width = 1, forms = 1, built = 5)]
     pub alternative: Option<::sittir_core::SlotValue<Box<IfStatementAlternativeNodeSlot>>>,
 }
 
@@ -12624,7 +12624,7 @@ fn prepare_if_statement<N: IfStatementPrepare + ?Sized>(node: &mut N, overlay: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FOR_STATEMENT, layout = [kind::FOR_KEYWORD], words = 9, built_words = 4, order = [content, body], edges = ([token(kind::FOR_KEYWORD)], [slot(body)]), fields = ForStatementFields, prepare = ForStatementPrepare, view = ForStatementNodeRecord, prepare_fn = prepare_for_statement)]
+#[node(kind = kind::FOR_STATEMENT, layout = [kind::FOR_KEYWORD], words = 4, built_words = 4, order = [content, body], edges = ([token(kind::FOR_KEYWORD)], [slot(body)]), fields = ForStatementFields, prepare = ForStatementPrepare, view = ForStatementNodeRecord, prepare_fn = prepare_for_statement)]
 pub struct ForStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -12632,10 +12632,10 @@ pub struct ForStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(word = 2, width = 1, forms = 3, built = 2)]
     pub content: Option<::sittir_core::SlotValue<ForStatementContentNodeSlot>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 6, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::BODY, word = 3, width = 1, forms = 1, built = 3)]
     pub body: ::sittir_core::SlotValue<BlockNode>,
 }
 
@@ -12703,7 +12703,7 @@ fn prepare_for_statement<N: ForStatementPrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FOR_CLAUSE, layout = [kind::SEMI], words = 12, built_words = 5, order = [initializer, condition, update], edges = ([slot(initializer), token(kind::SEMI)], [slot(update), token(kind::SEMI)]), fields = ForClauseFields, prepare = ForClausePrepare, view = ForClauseNodeRecord, prepare_fn = prepare_for_clause)]
+#[node(kind = kind::FOR_CLAUSE, layout = [kind::SEMI], words = 5, built_words = 5, order = [initializer, condition, update], edges = ([slot(initializer), token(kind::SEMI)], [slot(update), token(kind::SEMI)]), fields = ForClauseFields, prepare = ForClausePrepare, view = ForClauseNodeRecord, prepare_fn = prepare_for_clause)]
 pub struct ForClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -12711,13 +12711,13 @@ pub struct ForClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_initializer")]
-    #[slot(field = field::INITIALIZER, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::INITIALIZER, word = 2, width = 1, forms = 1, built = 2)]
     pub initializer: Option<::sittir_core::SlotValue<SimpleStatementNode>>,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 5, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::CONDITION, word = 3, width = 1, forms = 3, built = 3)]
     pub condition: Option<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_update")]
-    #[slot(field = field::UPDATE, word = 9, width = 3, forms = 1, built = 4)]
+    #[slot(field = field::UPDATE, word = 4, width = 1, forms = 1, built = 4)]
     pub update: Option<::sittir_core::SlotValue<SimpleStatementNode>>,
 }
 
@@ -12786,7 +12786,7 @@ fn prepare_for_clause<N: ForClausePrepare + ?Sized>(node: &mut N, overlay: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::RANGE_CLAUSE, layout = [kind::RANGE_KEYWORD], words = 9, built_words = 4, order = [receive_statement_group, right], edges = ([slot(receive_statement_group), token(kind::RANGE_KEYWORD)], [slot(right)]), fields = RangeClauseFields, prepare = RangeClausePrepare, view = RangeClauseNodeRecord, prepare_fn = prepare_range_clause)]
+#[node(kind = kind::RANGE_CLAUSE, layout = [kind::RANGE_KEYWORD], words = 4, built_words = 4, order = [receive_statement_group, right], edges = ([slot(receive_statement_group), token(kind::RANGE_KEYWORD)], [slot(right)]), fields = RangeClauseFields, prepare = RangeClausePrepare, view = RangeClauseNodeRecord, prepare_fn = prepare_range_clause)]
 pub struct RangeClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -12794,10 +12794,10 @@ pub struct RangeClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_receive_statement_group")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub receive_statement_group: Option<::sittir_core::SlotValue<ReceiveStatementGroupNode>>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 5, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::RIGHT, word = 3, width = 1, forms = 3, built = 3)]
     pub right: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -12865,7 +12865,7 @@ fn prepare_range_clause<N: RangeClausePrepare + ?Sized>(node: &mut N, overlay: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXPRESSION_SWITCH_STATEMENT, layout = [kind::SWITCH_KEYWORD, kind::SEMI, kind::LBRACE, kind::RBRACE], words = 10, built_words = 5, order = [initializer, value, elements], edges = ([token(kind::SWITCH_KEYWORD)], [token(kind::RBRACE)]), fields = ExpressionSwitchStatementFields, prepare = ExpressionSwitchStatementPrepare, view = ExpressionSwitchStatementNodeRecord, prepare_fn = prepare_expression_switch_statement)]
+#[node(kind = kind::EXPRESSION_SWITCH_STATEMENT, layout = [kind::SWITCH_KEYWORD, kind::SEMI, kind::LBRACE, kind::RBRACE], words = 5, built_words = 5, order = [initializer, value, elements], edges = ([token(kind::SWITCH_KEYWORD)], [token(kind::RBRACE)]), fields = ExpressionSwitchStatementFields, prepare = ExpressionSwitchStatementPrepare, view = ExpressionSwitchStatementNodeRecord, prepare_fn = prepare_expression_switch_statement)]
 pub struct ExpressionSwitchStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -12873,16 +12873,16 @@ pub struct ExpressionSwitchStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_initializer")]
-    #[slot(field = field::INITIALIZER, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::INITIALIZER, word = 2, width = 1, forms = 1, built = 2)]
     pub initializer: Option<::sittir_core::SlotValue<SimpleStatementNode>>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 5, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::VALUE, word = 3, width = 1, forms = 3, built = 3)]
     pub value: Option<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 9, width = 1, run = 3, forms = 1, built = 4, seated)]
+    #[slot(field = field::ELEMENTS, word = 4, width = 1, run = 1, forms = 1, built = 4, seated)]
     pub elements: Vec<::sittir_core::SlotValue<ExpressionSwitchStatementElementsNodeSlot>>,
     #[wire(key = "_elements_separator_space")]
-    #[space(slot = 9, side = after, site = options::SITE_EXPRESSION_SWITCH_STATEMENT_ELEMENTS_SEPARATOR_SPACE)]
+    #[space(slot = 4, side = after, site = options::SITE_EXPRESSION_SWITCH_STATEMENT_ELEMENTS_SEPARATOR_SPACE)]
     pub elements_separator_space: Option<KindId>,
 }
 
@@ -12954,7 +12954,7 @@ fn prepare_expression_switch_statement<N: ExpressionSwitchStatementPrepare + ?Si
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXPRESSION_CASE, layout = [kind::CASE_KEYWORD, kind::COLON], words = 8, built_words = 4, order = [value, statement_list], edges = ([token(kind::CASE_KEYWORD)], [slot(statement_list), token(kind::COLON)]), fields = ExpressionCaseFields, prepare = ExpressionCasePrepare, view = ExpressionCaseNodeRecord, prepare_fn = prepare_expression_case)]
+#[node(kind = kind::EXPRESSION_CASE, layout = [kind::CASE_KEYWORD, kind::COLON], words = 4, built_words = 4, order = [value, statement_list], edges = ([token(kind::CASE_KEYWORD)], [slot(statement_list), token(kind::COLON)]), fields = ExpressionCaseFields, prepare = ExpressionCasePrepare, view = ExpressionCaseNodeRecord, prepare_fn = prepare_expression_case)]
 pub struct ExpressionCaseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -12962,10 +12962,10 @@ pub struct ExpressionCaseNode {
     #[height]
     height: u16,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::VALUE, word = 2, width = 1, forms = 1, built = 2)]
     pub value: ::sittir_core::SlotValue<ExpressionListNode>,
     #[wire(key = "_statement_list")]
-    #[slot(field = field::STATEMENT_LIST, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::STATEMENT_LIST, word = 3, width = 1, forms = 1, built = 3)]
     pub statement_list: Option<::sittir_core::SlotValue<StatementListNode>>,
 }
 
@@ -13033,7 +13033,7 @@ fn prepare_expression_case<N: ExpressionCasePrepare + ?Sized>(node: &mut N, over
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DEFAULT_CASE, layout = [kind::DEFAULT_KEYWORD, kind::COLON], words = 5, built_words = 3, order = [statement_list], edges = ([token(kind::DEFAULT_KEYWORD)], [slot(statement_list), token(kind::COLON)]), fields = DefaultCaseFields, prepare = DefaultCasePrepare, view = DefaultCaseNodeRecord, prepare_fn = prepare_default_case)]
+#[node(kind = kind::DEFAULT_CASE, layout = [kind::DEFAULT_KEYWORD, kind::COLON], words = 3, built_words = 3, order = [statement_list], edges = ([token(kind::DEFAULT_KEYWORD)], [slot(statement_list), token(kind::COLON)]), fields = DefaultCaseFields, prepare = DefaultCasePrepare, view = DefaultCaseNodeRecord, prepare_fn = prepare_default_case)]
 pub struct DefaultCaseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -13041,7 +13041,7 @@ pub struct DefaultCaseNode {
     #[height]
     height: u16,
     #[wire(key = "_statement_list")]
-    #[slot(field = field::STATEMENT_LIST, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::STATEMENT_LIST, word = 2, width = 1, forms = 1, built = 2)]
     pub statement_list: Option<::sittir_core::SlotValue<StatementListNode>>,
 }
 
@@ -13108,7 +13108,7 @@ fn prepare_default_case<N: DefaultCasePrepare + ?Sized>(node: &mut N, overlay: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_SWITCH_STATEMENT, layout = [kind::SWITCH_KEYWORD, kind::SEMI, kind::COLON_EQ, kind::DOT_PUNCTUATION, kind::LPAREN, kind::TYPE_KEYWORD, kind::RPAREN, kind::LBRACE, kind::RBRACE], words = 13, built_words = 6, order = [initializer, alias, value, elements], edges = ([token(kind::SWITCH_KEYWORD)], [token(kind::RBRACE)]), fields = TypeSwitchStatementFields, prepare = TypeSwitchStatementPrepare, view = TypeSwitchStatementNodeRecord, prepare_fn = prepare_type_switch_statement)]
+#[node(kind = kind::TYPE_SWITCH_STATEMENT, layout = [kind::SWITCH_KEYWORD, kind::SEMI, kind::COLON_EQ, kind::DOT_PUNCTUATION, kind::LPAREN, kind::TYPE_KEYWORD, kind::RPAREN, kind::LBRACE, kind::RBRACE], words = 6, built_words = 6, order = [initializer, alias, value, elements], edges = ([token(kind::SWITCH_KEYWORD)], [token(kind::RBRACE)]), fields = TypeSwitchStatementFields, prepare = TypeSwitchStatementPrepare, view = TypeSwitchStatementNodeRecord, prepare_fn = prepare_type_switch_statement)]
 pub struct TypeSwitchStatementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -13116,19 +13116,19 @@ pub struct TypeSwitchStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_initializer")]
-    #[slot(field = field::INITIALIZER, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::INITIALIZER, word = 2, width = 1, forms = 1, built = 2)]
     pub initializer: Option<::sittir_core::SlotValue<SimpleStatementNode>>,
     #[wire(key = "_alias")]
-    #[slot(field = field::ALIAS, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::ALIAS, word = 3, width = 1, forms = 1, built = 3)]
     pub alias: Option<::sittir_core::SlotValue<ExpressionListNode>>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 8, width = 4, forms = 3, built = 4)]
+    #[slot(field = field::VALUE, word = 4, width = 1, forms = 3, built = 4)]
     pub value: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 12, width = 1, run = 3, forms = 1, built = 5, seated)]
+    #[slot(field = field::ELEMENTS, word = 5, width = 1, run = 1, forms = 1, built = 5, seated)]
     pub elements: Vec<::sittir_core::SlotValue<TypeSwitchStatementElementsNodeSlot>>,
     #[wire(key = "_elements_separator_space")]
-    #[space(slot = 12, side = after, site = options::SITE_TYPE_SWITCH_STATEMENT_ELEMENTS_SEPARATOR_SPACE)]
+    #[space(slot = 5, side = after, site = options::SITE_TYPE_SWITCH_STATEMENT_ELEMENTS_SEPARATOR_SPACE)]
     pub elements_separator_space: Option<KindId>,
 }
 
@@ -13201,7 +13201,7 @@ fn prepare_type_switch_statement<N: TypeSwitchStatementPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_CASE, layout = [kind::CASE_KEYWORD, kind::COLON], words = 6, built_words = 4, order = [type_, statement_list], edges = ([token(kind::CASE_KEYWORD)], [slot(statement_list), token(kind::COLON)]), fields = TypeCaseFields, prepare = TypeCasePrepare, view = TypeCaseNodeRecord, prepare_fn = prepare_type_case)]
+#[node(kind = kind::TYPE_CASE, layout = [kind::CASE_KEYWORD, kind::COLON], words = 4, built_words = 4, order = [type_, statement_list], edges = ([token(kind::CASE_KEYWORD)], [slot(statement_list), token(kind::COLON)]), fields = TypeCaseFields, prepare = TypeCasePrepare, view = TypeCaseNodeRecord, prepare_fn = prepare_type_case)]
 pub struct TypeCaseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -13209,10 +13209,10 @@ pub struct TypeCaseNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, separator = kind::COMMA, word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(field = field::TYPE, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub type_: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_statement_list")]
-    #[slot(field = field::STATEMENT_LIST, word = 3, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::STATEMENT_LIST, word = 3, width = 1, forms = 1, built = 3)]
     pub statement_list: Option<::sittir_core::SlotValue<StatementListNode>>,
     #[wire(key = "_type_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_TYPE_CASE_TYPE_SEPARATOR_SPACE_BEFORE)]
@@ -13298,7 +13298,7 @@ pub struct SelectStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(field = field::ELEMENTS, word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub elements: Vec<::sittir_core::SlotValue<SelectStatementElementsNodeSlot>>,
     #[wire(key = "_elements_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_SELECT_STATEMENT_ELEMENTS_SEPARATOR_SPACE)]
@@ -13371,7 +13371,7 @@ fn prepare_select_statement<N: SelectStatementPrepare + ?Sized>(node: &mut N, ov
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::COMMUNICATION_CASE, layout = [kind::CASE_KEYWORD, kind::COLON], words = 8, built_words = 4, order = [communication, statement_list], edges = ([token(kind::CASE_KEYWORD)], [slot(statement_list), token(kind::COLON)]), fields = CommunicationCaseFields, prepare = CommunicationCasePrepare, view = CommunicationCaseNodeRecord, prepare_fn = prepare_communication_case)]
+#[node(kind = kind::COMMUNICATION_CASE, layout = [kind::CASE_KEYWORD, kind::COLON], words = 4, built_words = 4, order = [communication, statement_list], edges = ([token(kind::CASE_KEYWORD)], [slot(statement_list), token(kind::COLON)]), fields = CommunicationCaseFields, prepare = CommunicationCasePrepare, view = CommunicationCaseNodeRecord, prepare_fn = prepare_communication_case)]
 pub struct CommunicationCaseNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -13379,10 +13379,10 @@ pub struct CommunicationCaseNode {
     #[height]
     height: u16,
     #[wire(key = "_communication")]
-    #[slot(field = field::COMMUNICATION, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::COMMUNICATION, word = 2, width = 1, forms = 1, built = 2)]
     pub communication: ::sittir_core::SlotValue<CommunicationCaseCommunicationNodeSlot>,
     #[wire(key = "_statement_list")]
-    #[slot(field = field::STATEMENT_LIST, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::STATEMENT_LIST, word = 3, width = 1, forms = 1, built = 3)]
     pub statement_list: Option<::sittir_core::SlotValue<StatementListNode>>,
 }
 
@@ -13450,7 +13450,7 @@ fn prepare_communication_case<N: CommunicationCasePrepare + ?Sized>(node: &mut N
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::PARENTHESIZED_EXPRESSION, layout = [kind::LPAREN, kind::RPAREN], words = 6, built_words = 3, order = [expression], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParenthesizedExpressionFields, prepare = ParenthesizedExpressionPrepare, view = ParenthesizedExpressionNodeRecord, prepare_fn = prepare_parenthesized_expression)]
+#[node(kind = kind::PARENTHESIZED_EXPRESSION, layout = [kind::LPAREN, kind::RPAREN], words = 3, built_words = 3, order = [expression], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParenthesizedExpressionFields, prepare = ParenthesizedExpressionPrepare, view = ParenthesizedExpressionNodeRecord, prepare_fn = prepare_parenthesized_expression)]
 pub struct ParenthesizedExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -13458,7 +13458,7 @@ pub struct ParenthesizedExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::EXPRESSION, word = 2, width = 1, forms = 3, built = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -13525,7 +13525,7 @@ fn prepare_parenthesized_expression<N: ParenthesizedExpressionPrepare + ?Sized>(
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CALL_EXPRESSION, words = 5, built_words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = CallExpressionFields, prepare = CallExpressionPrepare, view = CallExpressionNodeRecord, prepare_fn = prepare_call_expression, seat_through = content)]
+#[node(kind = kind::CALL_EXPRESSION, words = 3, built_words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = CallExpressionFields, prepare = CallExpressionPrepare, view = CallExpressionNodeRecord, prepare_fn = prepare_call_expression, seat_through = content)]
 pub struct CallExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -13533,7 +13533,7 @@ pub struct CallExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub content: ::sittir_core::SlotValue<Box<CallExpressionContentNodeSlot>>,
 }
 
@@ -13599,7 +13599,7 @@ fn prepare_call_expression<N: CallExpressionPrepare + ?Sized>(node: &mut N, over
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::VARIADIC_ARGUMENT, layout = [kind::DOT_DOT_DOT], words = 6, built_words = 3, order = [expression], edges = ([slot(expression)], [token(kind::DOT_DOT_DOT)]), fields = VariadicArgumentFields, prepare = VariadicArgumentPrepare, view = VariadicArgumentNodeRecord, prepare_fn = prepare_variadic_argument)]
+#[node(kind = kind::VARIADIC_ARGUMENT, layout = [kind::DOT_DOT_DOT], words = 3, built_words = 3, order = [expression], edges = ([slot(expression)], [token(kind::DOT_DOT_DOT)]), fields = VariadicArgumentFields, prepare = VariadicArgumentPrepare, view = VariadicArgumentNodeRecord, prepare_fn = prepare_variadic_argument)]
 pub struct VariadicArgumentNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -13607,7 +13607,7 @@ pub struct VariadicArgumentNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::EXPRESSION, word = 2, width = 1, forms = 3, built = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -13674,7 +13674,7 @@ fn prepare_variadic_argument<N: VariadicArgumentPrepare + ?Sized>(node: &mut N, 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SPECIAL_ARGUMENT_LIST, layout = [kind::LPAREN, kind::RPAREN], words = 5, built_words = 3, order = [special_argument_list_group], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = SpecialArgumentListFields, prepare = SpecialArgumentListPrepare, view = SpecialArgumentListNodeRecord, prepare_fn = prepare_special_argument_list)]
+#[node(kind = kind::SPECIAL_ARGUMENT_LIST, layout = [kind::LPAREN, kind::RPAREN], words = 3, built_words = 3, order = [special_argument_list_group], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = SpecialArgumentListFields, prepare = SpecialArgumentListPrepare, view = SpecialArgumentListNodeRecord, prepare_fn = prepare_special_argument_list)]
 pub struct SpecialArgumentListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -13682,7 +13682,7 @@ pub struct SpecialArgumentListNode {
     #[height]
     height: u16,
     #[wire(key = "_special_argument_list_group")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub special_argument_list_group: Option<::sittir_core::SlotValue<Box<SpecialArgumentListGroupNode>>>,
 }
 
@@ -13749,7 +13749,7 @@ fn prepare_special_argument_list<N: SpecialArgumentListPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ARGUMENT_LIST, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 5, built_words = 3, order = [elements], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ArgumentListFields, prepare = ArgumentListPrepare, view = ArgumentListNodeRecord, prepare_fn = prepare_argument_list)]
+#[node(kind = kind::ARGUMENT_LIST, min_depth = 2, layout = [kind::LPAREN, kind::RPAREN], words = 3, built_words = 3, order = [elements], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ArgumentListFields, prepare = ArgumentListPrepare, view = ArgumentListNodeRecord, prepare_fn = prepare_argument_list)]
 pub struct ArgumentListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -13757,7 +13757,7 @@ pub struct ArgumentListNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::ELEMENTS, word = 2, width = 1, forms = 1, built = 2)]
     pub elements: Option<::sittir_core::SlotValue<ArgumentListElementsNode>>,
 }
 
@@ -13824,7 +13824,7 @@ fn prepare_argument_list<N: ArgumentListPrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SELECTOR_EXPRESSION, layout = [kind::DOT_PUNCTUATION], words = 9, built_words = 4, order = [operand, field], edges = ([slot(operand)], [slot(field)]), fields = SelectorExpressionFields, prepare = SelectorExpressionPrepare, view = SelectorExpressionNodeRecord, prepare_fn = prepare_selector_expression)]
+#[node(kind = kind::SELECTOR_EXPRESSION, layout = [kind::DOT_PUNCTUATION], words = 4, built_words = 4, order = [operand, field], edges = ([slot(operand)], [slot(field)]), fields = SelectorExpressionFields, prepare = SelectorExpressionPrepare, view = SelectorExpressionNodeRecord, prepare_fn = prepare_selector_expression)]
 pub struct SelectorExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -13832,10 +13832,10 @@ pub struct SelectorExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_operand")]
-    #[slot(field = field::OPERAND, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::OPERAND, word = 2, width = 1, forms = 3, built = 2)]
     pub operand: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_field")]
-    #[slot(field = field::FIELD, word = 6, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::FIELD, word = 3, width = 1, forms = 1, built = 3)]
     pub field: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -13903,7 +13903,7 @@ fn prepare_selector_expression<N: SelectorExpressionPrepare + ?Sized>(node: &mut
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INDEX_EXPRESSION, layout = [kind::LBRACK, kind::RBRACK], words = 10, built_words = 4, order = [operand, index], edges = ([slot(operand)], [token(kind::RBRACK)]), fields = IndexExpressionFields, prepare = IndexExpressionPrepare, view = IndexExpressionNodeRecord, prepare_fn = prepare_index_expression)]
+#[node(kind = kind::INDEX_EXPRESSION, layout = [kind::LBRACK, kind::RBRACK], words = 4, built_words = 4, order = [operand, index], edges = ([slot(operand)], [token(kind::RBRACK)]), fields = IndexExpressionFields, prepare = IndexExpressionPrepare, view = IndexExpressionNodeRecord, prepare_fn = prepare_index_expression)]
 pub struct IndexExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -13911,10 +13911,10 @@ pub struct IndexExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_operand")]
-    #[slot(field = field::OPERAND, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::OPERAND, word = 2, width = 1, forms = 3, built = 2)]
     pub operand: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_index")]
-    #[slot(field = field::INDEX, word = 6, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::INDEX, word = 3, width = 1, forms = 3, built = 3)]
     pub index: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -13982,7 +13982,7 @@ fn prepare_index_expression<N: IndexExpressionPrepare + ?Sized>(node: &mut N, ov
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SLICE_EXPRESSION, layout = [kind::LBRACK, kind::COLON, kind::RBRACK], words = 18, built_words = 6, order = [operand, start, end, capacity], edges = ([slot(operand)], [token(kind::RBRACK)]), fields = SliceExpressionFields, prepare = SliceExpressionPrepare, view = SliceExpressionNodeRecord, prepare_fn = prepare_slice_expression)]
+#[node(kind = kind::SLICE_EXPRESSION, layout = [kind::LBRACK, kind::COLON, kind::RBRACK], words = 6, built_words = 6, order = [operand, start, end, capacity], edges = ([slot(operand)], [token(kind::RBRACK)]), fields = SliceExpressionFields, prepare = SliceExpressionPrepare, view = SliceExpressionNodeRecord, prepare_fn = prepare_slice_expression)]
 pub struct SliceExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -13990,16 +13990,16 @@ pub struct SliceExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_operand")]
-    #[slot(field = field::OPERAND, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::OPERAND, word = 2, width = 1, forms = 3, built = 2)]
     pub operand: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_start")]
-    #[slot(field = field::START, word = 6, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::START, word = 3, width = 1, forms = 3, built = 3)]
     pub start: Option<::sittir_core::SlotValue<Box<ExpressionNode>>>,
     #[wire(key = "_end")]
-    #[slot(field = field::END, word = 10, width = 4, forms = 3, built = 4)]
+    #[slot(field = field::END, word = 4, width = 1, forms = 3, built = 4)]
     pub end: Option<::sittir_core::SlotValue<Box<ExpressionNode>>>,
     #[wire(key = "_capacity")]
-    #[slot(field = field::CAPACITY, word = 14, width = 4, forms = 3, built = 5)]
+    #[slot(field = field::CAPACITY, word = 5, width = 1, forms = 3, built = 5)]
     pub capacity: Option<::sittir_core::SlotValue<Box<ExpressionNode>>>,
 }
 
@@ -14069,7 +14069,7 @@ fn prepare_slice_expression<N: SliceExpressionPrepare + ?Sized>(node: &mut N, ov
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_ASSERTION_EXPRESSION, layout = [kind::DOT_PUNCTUATION, kind::LPAREN, kind::RPAREN], words = 9, built_words = 4, order = [operand, type_], edges = ([slot(operand)], [token(kind::RPAREN)]), fields = TypeAssertionExpressionFields, prepare = TypeAssertionExpressionPrepare, view = TypeAssertionExpressionNodeRecord, prepare_fn = prepare_type_assertion_expression)]
+#[node(kind = kind::TYPE_ASSERTION_EXPRESSION, layout = [kind::DOT_PUNCTUATION, kind::LPAREN, kind::RPAREN], words = 4, built_words = 4, order = [operand, type_], edges = ([slot(operand)], [token(kind::RPAREN)]), fields = TypeAssertionExpressionFields, prepare = TypeAssertionExpressionPrepare, view = TypeAssertionExpressionNodeRecord, prepare_fn = prepare_type_assertion_expression)]
 pub struct TypeAssertionExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -14077,10 +14077,10 @@ pub struct TypeAssertionExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_operand")]
-    #[slot(field = field::OPERAND, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::OPERAND, word = 2, width = 1, forms = 3, built = 2)]
     pub operand: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 6, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::TYPE, word = 3, width = 1, forms = 1, built = 3)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -14148,7 +14148,7 @@ fn prepare_type_assertion_expression<N: TypeAssertionExpressionPrepare + ?Sized>
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_CONVERSION_EXPRESSION, layout = [kind::LPAREN, kind::RPAREN], words = 10, built_words = 5, order = [type_, operand, trailing_comma], edges = ([slot(type_)], [token(kind::RPAREN)]), fields = TypeConversionExpressionFields, prepare = TypeConversionExpressionPrepare, view = TypeConversionExpressionNodeRecord, prepare_fn = prepare_type_conversion_expression)]
+#[node(kind = kind::TYPE_CONVERSION_EXPRESSION, layout = [kind::LPAREN, kind::RPAREN], words = 5, built_words = 5, order = [type_, operand, trailing_comma], edges = ([slot(type_)], [token(kind::RPAREN)]), fields = TypeConversionExpressionFields, prepare = TypeConversionExpressionPrepare, view = TypeConversionExpressionNodeRecord, prepare_fn = prepare_type_conversion_expression)]
 pub struct TypeConversionExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -14156,13 +14156,13 @@ pub struct TypeConversionExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
     #[wire(key = "_operand")]
-    #[slot(field = field::OPERAND, word = 5, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::OPERAND, word = 3, width = 1, forms = 3, built = 3)]
     pub operand: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_trailing_comma")]
-    #[slot(field = field::TRAILING_COMMA, word = 9, width = 1, forms = 18, built = 4, defaulted)]
+    #[slot(field = field::TRAILING_COMMA, word = 4, width = 1, forms = 18, built = 4, defaulted)]
     pub trailing_comma: Option<::sittir_core::SlotValue<TypeConversionExpressionTrailingCommaNodeSlot>>,
 }
 
@@ -14232,7 +14232,7 @@ fn prepare_type_conversion_expression<N: TypeConversionExpressionPrepare + ?Size
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_INSTANTIATION_EXPRESSION, layout = [kind::LBRACK, kind::RBRACK], words = 8, built_words = 4, order = [type_, types], edges = ([slot(type_)], [token(kind::RBRACK)]), fields = TypeInstantiationExpressionFields, prepare = TypeInstantiationExpressionPrepare, view = TypeInstantiationExpressionNodeRecord, prepare_fn = prepare_type_instantiation_expression)]
+#[node(kind = kind::TYPE_INSTANTIATION_EXPRESSION, layout = [kind::LBRACK, kind::RBRACK], words = 4, built_words = 4, order = [type_, types], edges = ([slot(type_)], [token(kind::RBRACK)]), fields = TypeInstantiationExpressionFields, prepare = TypeInstantiationExpressionPrepare, view = TypeInstantiationExpressionNodeRecord, prepare_fn = prepare_type_instantiation_expression)]
 pub struct TypeInstantiationExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -14240,10 +14240,10 @@ pub struct TypeInstantiationExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
     #[wire(key = "_types")]
-    #[slot(word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(word = 3, width = 1, forms = 1, built = 3)]
     pub types: ::sittir_core::SlotValue<TypesNode>,
 }
 
@@ -14311,7 +14311,7 @@ fn prepare_type_instantiation_expression<N: TypeInstantiationExpressionPrepare +
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::COMPOSITE_LITERAL, words = 8, built_words = 4, order = [type_, body], edges = ([slot(type_)], [slot(body)]), fields = CompositeLiteralFields, prepare = CompositeLiteralPrepare, view = CompositeLiteralNodeRecord, prepare_fn = prepare_composite_literal)]
+#[node(kind = kind::COMPOSITE_LITERAL, words = 4, built_words = 4, order = [type_, body], edges = ([slot(type_)], [slot(body)]), fields = CompositeLiteralFields, prepare = CompositeLiteralPrepare, view = CompositeLiteralNodeRecord, prepare_fn = prepare_composite_literal)]
 pub struct CompositeLiteralNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -14319,10 +14319,10 @@ pub struct CompositeLiteralNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
     pub type_: ::sittir_core::SlotValue<Box<CompositeLiteralTypeNodeSlot>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::BODY, word = 3, width = 1, forms = 1, built = 3)]
     pub body: ::sittir_core::SlotValue<LiteralValueNode>,
 }
 
@@ -14390,7 +14390,7 @@ fn prepare_composite_literal<N: CompositeLiteralPrepare + ?Sized>(node: &mut N, 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LITERAL_VALUE, min_depth = 2, layout = [kind::LBRACE, kind::RBRACE], words = 5, built_words = 3, order = [elements], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = LiteralValueFields, prepare = LiteralValuePrepare, view = LiteralValueNodeRecord, prepare_fn = prepare_literal_value)]
+#[node(kind = kind::LITERAL_VALUE, min_depth = 2, layout = [kind::LBRACE, kind::RBRACE], words = 3, built_words = 3, order = [elements], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = LiteralValueFields, prepare = LiteralValuePrepare, view = LiteralValueNodeRecord, prepare_fn = prepare_literal_value)]
 pub struct LiteralValueNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -14398,7 +14398,7 @@ pub struct LiteralValueNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::ELEMENTS, word = 2, width = 1, forms = 1, built = 2)]
     pub elements: Option<::sittir_core::SlotValue<LiteralValueElementsNode>>,
 }
 
@@ -14465,7 +14465,7 @@ fn prepare_literal_value<N: LiteralValuePrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::LITERAL_ELEMENT, words = 6, built_words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = LiteralElementFields, prepare = LiteralElementPrepare, view = LiteralElementNodeRecord, prepare_fn = prepare_literal_element, seat_through = content)]
+#[node(kind = kind::LITERAL_ELEMENT, words = 3, built_words = 3, order = [content], edges = ([slot(content)], [slot(content)]), fields = LiteralElementFields, prepare = LiteralElementPrepare, view = LiteralElementNodeRecord, prepare_fn = prepare_literal_element, seat_through = content)]
 pub struct LiteralElementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -14473,7 +14473,7 @@ pub struct LiteralElementNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(word = 2, width = 1, forms = 3, built = 2)]
     pub content: ::sittir_core::SlotValue<LiteralElementContentNodeSlot>,
 }
 
@@ -14539,7 +14539,7 @@ fn prepare_literal_element<N: LiteralElementPrepare + ?Sized>(node: &mut N, over
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::KEYED_ELEMENT, layout = [kind::COLON], words = 8, built_words = 4, order = [key, value], edges = ([slot(key)], [slot(value)]), fields = KeyedElementFields, prepare = KeyedElementPrepare, view = KeyedElementNodeRecord, prepare_fn = prepare_keyed_element)]
+#[node(kind = kind::KEYED_ELEMENT, layout = [kind::COLON], words = 4, built_words = 4, order = [key, value], edges = ([slot(key)], [slot(value)]), fields = KeyedElementFields, prepare = KeyedElementPrepare, view = KeyedElementNodeRecord, prepare_fn = prepare_keyed_element)]
 pub struct KeyedElementNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -14547,10 +14547,10 @@ pub struct KeyedElementNode {
     #[height]
     height: u16,
     #[wire(key = "_key")]
-    #[slot(field = field::KEY, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::KEY, word = 2, width = 1, forms = 1, built = 2)]
     pub key: ::sittir_core::SlotValue<LiteralElementNode>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::VALUE, word = 3, width = 1, forms = 1, built = 3)]
     pub value: ::sittir_core::SlotValue<LiteralElementNode>,
 }
 
@@ -14618,7 +14618,7 @@ fn prepare_keyed_element<N: KeyedElementPrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FUNC_LITERAL, layout = [kind::FUNC_KEYWORD], words = 11, built_words = 5, order = [parameters, return_type, body], edges = ([token(kind::FUNC_KEYWORD)], [slot(body)]), fields = FuncLiteralFields, prepare = FuncLiteralPrepare, view = FuncLiteralNodeRecord, prepare_fn = prepare_func_literal)]
+#[node(kind = kind::FUNC_LITERAL, layout = [kind::FUNC_KEYWORD], words = 5, built_words = 5, order = [parameters, return_type, body], edges = ([token(kind::FUNC_KEYWORD)], [slot(body)]), fields = FuncLiteralFields, prepare = FuncLiteralPrepare, view = FuncLiteralNodeRecord, prepare_fn = prepare_func_literal)]
 pub struct FuncLiteralNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -14626,13 +14626,13 @@ pub struct FuncLiteralNode {
     #[height]
     height: u16,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::PARAMETERS, word = 2, width = 1, forms = 1, built = 2)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_return_type")]
-    #[slot(field = field::RETURN_TYPE, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::RETURN_TYPE, word = 3, width = 1, forms = 1, built = 3)]
     pub return_type: Option<::sittir_core::SlotValue<Box<FunctionDeclarationReturnTypeNodeSlot>>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 8, width = 3, forms = 1, built = 4)]
+    #[slot(field = field::BODY, word = 4, width = 1, forms = 1, built = 4)]
     pub body: ::sittir_core::SlotValue<BlockNode>,
 }
 
@@ -14701,7 +14701,7 @@ fn prepare_func_literal<N: FuncLiteralPrepare + ?Sized>(node: &mut N, overlay: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::UNARY_EXPRESSION, words = 7, built_words = 4, order = [operator, operand], edges = ([slot(operator)], [slot(operand)]), fields = UnaryExpressionFields, prepare = UnaryExpressionPrepare, view = UnaryExpressionNodeRecord, prepare_fn = prepare_unary_expression)]
+#[node(kind = kind::UNARY_EXPRESSION, words = 4, built_words = 4, order = [operator, operand], edges = ([slot(operator)], [slot(operand)]), fields = UnaryExpressionFields, prepare = UnaryExpressionPrepare, view = UnaryExpressionNodeRecord, prepare_fn = prepare_unary_expression)]
 pub struct UnaryExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -14712,7 +14712,7 @@ pub struct UnaryExpressionNode {
     #[slot(field = field::OPERATOR, word = 2, width = 1, forms = 2, built = 2)]
     pub operator: ::sittir_core::SlotValue<UnaryExpressionOperatorNodeSlot>,
     #[wire(key = "_operand")]
-    #[slot(field = field::OPERAND, word = 3, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::OPERAND, word = 3, width = 1, forms = 3, built = 3)]
     pub operand: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -14780,7 +14780,7 @@ fn prepare_unary_expression<N: UnaryExpressionPrepare + ?Sized>(node: &mut N, ov
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::BINARY_EXPRESSION, words = 11, built_words = 5, order = [left, operator, right], edges = ([slot(left)], [slot(right)]), fields = BinaryExpressionFields, prepare = BinaryExpressionPrepare, view = BinaryExpressionNodeRecord, prepare_fn = prepare_binary_expression)]
+#[node(kind = kind::BINARY_EXPRESSION, words = 5, built_words = 5, order = [left, operator, right], edges = ([slot(left)], [slot(right)]), fields = BinaryExpressionFields, prepare = BinaryExpressionPrepare, view = BinaryExpressionNodeRecord, prepare_fn = prepare_binary_expression)]
 pub struct BinaryExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -14788,13 +14788,13 @@ pub struct BinaryExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::LEFT, word = 2, width = 1, forms = 3, built = 2)]
     pub left: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_operator")]
-    #[slot(field = field::OPERATOR, word = 6, width = 1, forms = 2, built = 3)]
+    #[slot(field = field::OPERATOR, word = 3, width = 1, forms = 2, built = 3)]
     pub operator: ::sittir_core::SlotValue<BinaryExpressionOperatorNodeSlot>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 7, width = 4, forms = 3, built = 4)]
+    #[slot(field = field::RIGHT, word = 4, width = 1, forms = 3, built = 4)]
     pub right: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -14863,7 +14863,7 @@ fn prepare_binary_expression<N: BinaryExpressionPrepare + ?Sized>(node: &mut N, 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::QUALIFIED_TYPE, layout = [kind::DOT_PUNCTUATION], words = 8, built_words = 4, order = [package, name], edges = ([slot(package)], [slot(name)]), fields = QualifiedTypeFields, prepare = QualifiedTypePrepare, view = QualifiedTypeNodeRecord, prepare_fn = prepare_qualified_type)]
+#[node(kind = kind::QUALIFIED_TYPE, layout = [kind::DOT_PUNCTUATION], words = 4, built_words = 4, order = [package, name], edges = ([slot(package)], [slot(name)]), fields = QualifiedTypeFields, prepare = QualifiedTypePrepare, view = QualifiedTypeNodeRecord, prepare_fn = prepare_qualified_type)]
 pub struct QualifiedTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -14871,10 +14871,10 @@ pub struct QualifiedTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_package")]
-    #[slot(field = field::PACKAGE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::PACKAGE, word = 2, width = 1, forms = 1, built = 2)]
     pub package: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::NAME, word = 3, width = 1, forms = 1, built = 3)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -15013,7 +15013,7 @@ fn prepare_identifier<N: IdentifierPrepare + ?Sized>(node: &mut N, overlay: &mut
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::RAW_STRING_LITERAL, layout = [kind::BQUOTE], words = 5, built_words = 3, order = [raw_string_literal_content], edges = ([token(kind::BQUOTE)], [token(kind::BQUOTE)]), fields = RawStringLiteralFields, prepare = RawStringLiteralPrepare, view = RawStringLiteralNodeRecord, prepare_fn = prepare_raw_string_literal)]
+#[node(kind = kind::RAW_STRING_LITERAL, layout = [kind::BQUOTE], words = 3, built_words = 3, order = [raw_string_literal_content], edges = ([token(kind::BQUOTE)], [token(kind::BQUOTE)]), fields = RawStringLiteralFields, prepare = RawStringLiteralPrepare, view = RawStringLiteralNodeRecord, prepare_fn = prepare_raw_string_literal)]
 pub struct RawStringLiteralNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -15021,7 +15021,7 @@ pub struct RawStringLiteralNode {
     #[height]
     height: u16,
     #[wire(key = "_raw_string_literal_content")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub raw_string_literal_content: ::sittir_core::SlotValue<RawStringLiteralContentNode>,
 }
 
@@ -15096,7 +15096,7 @@ pub struct InterpretedStringLiteralNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2, width = 1, run = 3, forms = 1, built = 2)]
+    #[slot(field = field::ELEMENTS, word = 2, width = 1, run = 1, forms = 1, built = 2)]
     pub elements: Vec<::sittir_core::SlotValue<InterpretedStringLiteralElementsNodeSlot, true>>,
 }
 
@@ -18074,7 +18074,7 @@ fn prepare_comment_arm2<N: CommentArm2Prepare + ?Sized>(node: &mut N, overlay: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SOURCE_FILE_ARM1, words = 10, built_words = 4, order = [statement, terminator], edges = ([slot(statement)], [slot(terminator)]), fields = SourceFileArm1Fields, prepare = SourceFileArm1Prepare, view = SourceFileArm1NodeRecord, prepare_fn = prepare_source_file_arm1)]
+#[node(kind = kind::SOURCE_FILE_ARM1, words = 4, built_words = 4, order = [statement, terminator], edges = ([slot(statement)], [slot(terminator)]), fields = SourceFileArm1Fields, prepare = SourceFileArm1Prepare, view = SourceFileArm1NodeRecord, prepare_fn = prepare_source_file_arm1)]
 pub struct SourceFileArm1Node {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18082,10 +18082,10 @@ pub struct SourceFileArm1Node {
     #[height]
     height: u16,
     #[wire(key = "_statement")]
-    #[slot(word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(word = 2, width = 1, forms = 3, built = 2)]
     pub statement: ::sittir_core::SlotValue<StatementNode>,
     #[wire(key = "_terminator")]
-    #[slot(field = field::TERMINATOR, word = 6, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::TERMINATOR, word = 3, width = 1, forms = 3, built = 3)]
     pub terminator: ::sittir_core::SlotValue<SourceFileArm1TerminatorNodeSlot>,
 }
 
@@ -18153,7 +18153,7 @@ fn prepare_source_file_arm1<N: SourceFileArm1Prepare + ?Sized>(node: &mut N, ove
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SOURCE_FILE_ARM2, words = 9, built_words = 4, order = [top_level_declaration, terminator], edges = ([slot(top_level_declaration)], [slot(terminator)]), fields = SourceFileArm2Fields, prepare = SourceFileArm2Prepare, view = SourceFileArm2NodeRecord, prepare_fn = prepare_source_file_arm2)]
+#[node(kind = kind::SOURCE_FILE_ARM2, words = 4, built_words = 4, order = [top_level_declaration, terminator], edges = ([slot(top_level_declaration)], [slot(terminator)]), fields = SourceFileArm2Fields, prepare = SourceFileArm2Prepare, view = SourceFileArm2NodeRecord, prepare_fn = prepare_source_file_arm2)]
 pub struct SourceFileArm2Node {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18161,10 +18161,10 @@ pub struct SourceFileArm2Node {
     #[height]
     height: u16,
     #[wire(key = "_top_level_declaration")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub top_level_declaration: ::sittir_core::SlotValue<SourceFileTopLevelDeclarationNodeSlot>,
     #[wire(key = "_terminator")]
-    #[slot(field = field::TERMINATOR, word = 5, width = 4, forms = 3, built = 3)]
+    #[slot(field = field::TERMINATOR, word = 3, width = 1, forms = 3, built = 3)]
     pub terminator: ::sittir_core::SlotValue<SourceFileArm1TerminatorNodeSlot>,
 }
 
@@ -18240,7 +18240,7 @@ pub struct ImportSpecsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ImportSpecNode>>,
     #[wire(key = "_separator")]
     #[separator_kind(candidates = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL])]
@@ -18332,7 +18332,7 @@ pub struct TypeParameterDeclarationsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeParameterDeclarationNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -18422,7 +18422,7 @@ pub struct ParameterListElementsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ParameterListElementsItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -18512,7 +18512,7 @@ pub struct TypeDeclarationElementsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeDeclarationElementsItemNodeSlot>>,
     #[wire(key = "_separator")]
     #[separator_kind(candidates = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL])]
@@ -18604,7 +18604,7 @@ pub struct TypeElemsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeElemNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -18694,7 +18694,7 @@ pub struct FieldDeclarationsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<FieldDeclarationNode>>,
     #[wire(key = "_separator")]
     #[separator_kind(candidates = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL])]
@@ -18786,7 +18786,7 @@ pub struct InterfaceElemsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<InterfaceElemsItemNodeSlot>>,
     #[wire(key = "_separator")]
     #[separator_kind(candidates = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL])]
@@ -18878,7 +18878,7 @@ pub struct StatementsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 4, forms = 3, built = 2, seated)]
+    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 1, forms = 3, built = 2, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<StatementNode>>,
     #[wire(key = "_separator")]
     #[separator_kind(candidates = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL])]
@@ -18962,7 +18962,7 @@ fn prepare_statements<N: StatementsPrepare + ?Sized>(node: &mut N, overlay: &mut
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CALL_EXPRESSION_ARM1, words = 8, built_words = 4, order = [function, arguments], edges = ([slot(function)], [slot(arguments)]), fields = CallExpressionArm1Fields, prepare = CallExpressionArm1Prepare, view = CallExpressionArm1NodeRecord, prepare_fn = prepare_call_expression_arm1)]
+#[node(kind = kind::CALL_EXPRESSION_ARM1, words = 4, built_words = 4, order = [function, arguments], edges = ([slot(function)], [slot(arguments)]), fields = CallExpressionArm1Fields, prepare = CallExpressionArm1Prepare, view = CallExpressionArm1NodeRecord, prepare_fn = prepare_call_expression_arm1)]
 pub struct CallExpressionArm1Node {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18970,10 +18970,10 @@ pub struct CallExpressionArm1Node {
     #[height]
     height: u16,
     #[wire(key = "_function")]
-    #[slot(field = field::FUNCTION, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::FUNCTION, word = 2, width = 1, forms = 1, built = 2)]
     pub function: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_arguments")]
-    #[slot(field = field::ARGUMENTS, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::ARGUMENTS, word = 3, width = 1, forms = 1, built = 3)]
     pub arguments: ::sittir_core::SlotValue<Box<SpecialArgumentListNode>>,
 }
 
@@ -19041,7 +19041,7 @@ fn prepare_call_expression_arm1<N: CallExpressionArm1Prepare + ?Sized>(node: &mu
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CALL_EXPRESSION_ARM2, words = 12, built_words = 5, order = [function, type_arguments, arguments], edges = ([slot(function)], [slot(arguments)]), fields = CallExpressionArm2Fields, prepare = CallExpressionArm2Prepare, view = CallExpressionArm2NodeRecord, prepare_fn = prepare_call_expression_arm2)]
+#[node(kind = kind::CALL_EXPRESSION_ARM2, words = 5, built_words = 5, order = [function, type_arguments, arguments], edges = ([slot(function)], [slot(arguments)]), fields = CallExpressionArm2Fields, prepare = CallExpressionArm2Prepare, view = CallExpressionArm2NodeRecord, prepare_fn = prepare_call_expression_arm2)]
 pub struct CallExpressionArm2Node {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19049,13 +19049,13 @@ pub struct CallExpressionArm2Node {
     #[height]
     height: u16,
     #[wire(key = "_function")]
-    #[slot(field = field::FUNCTION, word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(field = field::FUNCTION, word = 2, width = 1, forms = 3, built = 2)]
     pub function: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_type_arguments")]
-    #[slot(field = field::TYPE_ARGUMENTS, word = 6, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::TYPE_ARGUMENTS, word = 3, width = 1, forms = 1, built = 3)]
     pub type_arguments: Option<::sittir_core::SlotValue<TypeArgumentsNode>>,
     #[wire(key = "_arguments")]
-    #[slot(field = field::ARGUMENTS, word = 9, width = 3, forms = 1, built = 4)]
+    #[slot(field = field::ARGUMENTS, word = 4, width = 1, forms = 1, built = 4)]
     pub arguments: ::sittir_core::SlotValue<ArgumentListNode>,
 }
 
@@ -19132,7 +19132,7 @@ pub struct ArgumentListElementsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, width = 1, run = 4, forms = 3, built = 2, seated)]
+    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 3, built = 2, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ArgumentListElementsItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -19222,7 +19222,7 @@ pub struct TypesNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -19312,7 +19312,7 @@ pub struct LiteralValueElementsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<LiteralValueElementsItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -19465,7 +19465,7 @@ fn prepare_import_spec_list_arm<N: ImportSpecListArmPrepare + ?Sized>(node: &mut
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IMPORT_SPEC_LIST_GROUP, words = 8, built_words = 4, order = [import_specs, import_spec_list_arm], edges = ([slot(import_specs)], [slot(import_spec_list_arm), slot(import_specs)]), fields = ImportSpecListGroupFields, prepare = ImportSpecListGroupPrepare, view = ImportSpecListGroupNodeRecord, prepare_fn = prepare_import_spec_list_group)]
+#[node(kind = kind::IMPORT_SPEC_LIST_GROUP, words = 4, built_words = 4, order = [import_specs, import_spec_list_arm], edges = ([slot(import_specs)], [slot(import_spec_list_arm), slot(import_specs)]), fields = ImportSpecListGroupFields, prepare = ImportSpecListGroupPrepare, view = ImportSpecListGroupNodeRecord, prepare_fn = prepare_import_spec_list_group)]
 pub struct ImportSpecListGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19473,10 +19473,10 @@ pub struct ImportSpecListGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_import_specs")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub import_specs: ::sittir_core::SlotValue<ImportSpecsNode>,
     #[wire(key = "_import_spec_list_arm")]
-    #[slot(word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(word = 3, width = 1, forms = 1, built = 3)]
     pub import_spec_list_arm: Option<::sittir_core::SlotValue<ImportSpecListArmNode>>,
 }
 
@@ -19552,7 +19552,7 @@ pub struct ConstDeclarationArmNode {
     #[height]
     height: u16,
     #[wire(key = "_const_spec")]
-    #[slot(separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 3, forms = 1, built = 2, seated)]
+    #[slot(separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, width = 1, run = 1, forms = 1, built = 2, seated)]
     pub const_spec: Vec<::sittir_core::SlotValue<ConstSpecNode>>,
     #[wire(key = "_separator")]
     #[separator_kind(candidates = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL])]
@@ -19636,7 +19636,7 @@ fn prepare_const_declaration_arm<N: ConstDeclarationArmPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CONST_SPEC_GROUP, layout = [kind::EQ], words = 8, built_words = 4, order = [type_, value], edges = ([slot(type_), token(kind::EQ)], [slot(value)]), fields = ConstSpecGroupFields, prepare = ConstSpecGroupPrepare, view = ConstSpecGroupNodeRecord, prepare_fn = prepare_const_spec_group)]
+#[node(kind = kind::CONST_SPEC_GROUP, layout = [kind::EQ], words = 4, built_words = 4, order = [type_, value], edges = ([slot(type_), token(kind::EQ)], [slot(value)]), fields = ConstSpecGroupFields, prepare = ConstSpecGroupPrepare, view = ConstSpecGroupNodeRecord, prepare_fn = prepare_const_spec_group)]
 pub struct ConstSpecGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19644,10 +19644,10 @@ pub struct ConstSpecGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
     pub type_: Option<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::VALUE, word = 3, width = 1, forms = 1, built = 3)]
     pub value: ::sittir_core::SlotValue<ExpressionListNode>,
 }
 
@@ -19715,7 +19715,7 @@ fn prepare_const_spec_group<N: ConstSpecGroupPrepare + ?Sized>(node: &mut N, ove
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::VAR_SPEC_ARM, layout = [kind::EQ], words = 8, built_words = 4, order = [type_, value], edges = ([slot(type_)], [slot(value), slot(type_)]), fields = VarSpecArmFields, prepare = VarSpecArmPrepare, view = VarSpecArmNodeRecord, prepare_fn = prepare_var_spec_arm)]
+#[node(kind = kind::VAR_SPEC_ARM, layout = [kind::EQ], words = 4, built_words = 4, order = [type_, value], edges = ([slot(type_)], [slot(value), slot(type_)]), fields = VarSpecArmFields, prepare = VarSpecArmPrepare, view = VarSpecArmNodeRecord, prepare_fn = prepare_var_spec_arm)]
 pub struct VarSpecArmNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19723,10 +19723,10 @@ pub struct VarSpecArmNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(field = field::VALUE, word = 3, width = 1, forms = 1, built = 3)]
     pub value: Option<::sittir_core::SlotValue<ExpressionListNode>>,
 }
 
@@ -19794,7 +19794,7 @@ fn prepare_var_spec_arm<N: VarSpecArmPrepare + ?Sized>(node: &mut N, overlay: &m
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_DECLARATION_GROUP, words = 8, built_words = 4, order = [elements, import_spec_list_arm], edges = ([slot(elements)], [slot(import_spec_list_arm), slot(elements)]), fields = TypeDeclarationGroupFields, prepare = TypeDeclarationGroupPrepare, view = TypeDeclarationGroupNodeRecord, prepare_fn = prepare_type_declaration_group)]
+#[node(kind = kind::TYPE_DECLARATION_GROUP, words = 4, built_words = 4, order = [elements, import_spec_list_arm], edges = ([slot(elements)], [slot(import_spec_list_arm), slot(elements)]), fields = TypeDeclarationGroupFields, prepare = TypeDeclarationGroupPrepare, view = TypeDeclarationGroupNodeRecord, prepare_fn = prepare_type_declaration_group)]
 pub struct TypeDeclarationGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19802,10 +19802,10 @@ pub struct TypeDeclarationGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::ELEMENTS, word = 2, width = 1, forms = 1, built = 2)]
     pub elements: ::sittir_core::SlotValue<TypeDeclarationElementsNode>,
     #[wire(key = "_import_spec_list_arm")]
-    #[slot(word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(word = 3, width = 1, forms = 1, built = 3)]
     pub import_spec_list_arm: Option<::sittir_core::SlotValue<ImportSpecListArmNode>>,
 }
 
@@ -19873,7 +19873,7 @@ fn prepare_type_declaration_group<N: TypeDeclarationGroupPrepare + ?Sized>(node:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_DECLARATION_ARM, layout = [kind::LPAREN, kind::RPAREN], words = 5, built_words = 3, order = [type_declaration_group], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = TypeDeclarationArmFields, prepare = TypeDeclarationArmPrepare, view = TypeDeclarationArmNodeRecord, prepare_fn = prepare_type_declaration_arm)]
+#[node(kind = kind::TYPE_DECLARATION_ARM, layout = [kind::LPAREN, kind::RPAREN], words = 3, built_words = 3, order = [type_declaration_group], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = TypeDeclarationArmFields, prepare = TypeDeclarationArmPrepare, view = TypeDeclarationArmNodeRecord, prepare_fn = prepare_type_declaration_arm)]
 pub struct TypeDeclarationArmNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19881,7 +19881,7 @@ pub struct TypeDeclarationArmNode {
     #[height]
     height: u16,
     #[wire(key = "_type_declaration_group")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub type_declaration_group: Option<::sittir_core::SlotValue<TypeDeclarationGroupNode>>,
 }
 
@@ -19948,7 +19948,7 @@ fn prepare_type_declaration_arm<N: TypeDeclarationArmPrepare + ?Sized>(node: &mu
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FIELD_DECLARATION_LIST_GROUP, words = 8, built_words = 4, order = [field_declarations, import_spec_list_arm], edges = ([slot(field_declarations)], [slot(import_spec_list_arm), slot(field_declarations)]), fields = FieldDeclarationListGroupFields, prepare = FieldDeclarationListGroupPrepare, view = FieldDeclarationListGroupNodeRecord, prepare_fn = prepare_field_declaration_list_group)]
+#[node(kind = kind::FIELD_DECLARATION_LIST_GROUP, words = 4, built_words = 4, order = [field_declarations, import_spec_list_arm], edges = ([slot(field_declarations)], [slot(import_spec_list_arm), slot(field_declarations)]), fields = FieldDeclarationListGroupFields, prepare = FieldDeclarationListGroupPrepare, view = FieldDeclarationListGroupNodeRecord, prepare_fn = prepare_field_declaration_list_group)]
 pub struct FieldDeclarationListGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19956,10 +19956,10 @@ pub struct FieldDeclarationListGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_field_declarations")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub field_declarations: ::sittir_core::SlotValue<FieldDeclarationsNode>,
     #[wire(key = "_import_spec_list_arm")]
-    #[slot(word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(word = 3, width = 1, forms = 1, built = 3)]
     pub import_spec_list_arm: Option<::sittir_core::SlotValue<ImportSpecListArmNode>>,
 }
 
@@ -20027,7 +20027,7 @@ fn prepare_field_declaration_list_group<N: FieldDeclarationListGroupPrepare + ?S
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::FIELD_DECLARATION_ARM, words = 5, built_words = 3, order = [type_], edges = ([slot(type_)], [slot(type_)]), fields = FieldDeclarationArmFields, prepare = FieldDeclarationArmPrepare, view = FieldDeclarationArmNodeRecord, prepare_fn = prepare_field_declaration_arm)]
+#[node(kind = kind::FIELD_DECLARATION_ARM, words = 3, built_words = 3, order = [type_], edges = ([slot(type_)], [slot(type_)]), fields = FieldDeclarationArmFields, prepare = FieldDeclarationArmPrepare, view = FieldDeclarationArmNodeRecord, prepare_fn = prepare_field_declaration_arm)]
 pub struct FieldDeclarationArmNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20035,7 +20035,7 @@ pub struct FieldDeclarationArmNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
     pub type_: ::sittir_core::SlotValue<FieldDeclarationArmTypeNodeSlot>,
 }
 
@@ -20101,7 +20101,7 @@ fn prepare_field_declaration_arm<N: FieldDeclarationArmPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTERFACE_TYPE_GROUP, words = 8, built_words = 4, order = [interface_elems, import_spec_list_arm], edges = ([slot(interface_elems)], [slot(import_spec_list_arm), slot(interface_elems)]), fields = InterfaceTypeGroupFields, prepare = InterfaceTypeGroupPrepare, view = InterfaceTypeGroupNodeRecord, prepare_fn = prepare_interface_type_group)]
+#[node(kind = kind::INTERFACE_TYPE_GROUP, words = 4, built_words = 4, order = [interface_elems, import_spec_list_arm], edges = ([slot(interface_elems)], [slot(import_spec_list_arm), slot(interface_elems)]), fields = InterfaceTypeGroupFields, prepare = InterfaceTypeGroupPrepare, view = InterfaceTypeGroupNodeRecord, prepare_fn = prepare_interface_type_group)]
 pub struct InterfaceTypeGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20109,10 +20109,10 @@ pub struct InterfaceTypeGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_interface_elems")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub interface_elems: ::sittir_core::SlotValue<InterfaceElemsNode>,
     #[wire(key = "_import_spec_list_arm")]
-    #[slot(word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(word = 3, width = 1, forms = 1, built = 3)]
     pub import_spec_list_arm: Option<::sittir_core::SlotValue<ImportSpecListArmNode>>,
 }
 
@@ -20180,7 +20180,7 @@ fn prepare_interface_type_group<N: InterfaceTypeGroupPrepare + ?Sized>(node: &mu
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::STATEMENT_LIST_GROUP, layout = [kind::SEMI, kind::NULL], words = 9, built_words = 4, order = [source_file_text, empty_labeled_statement], edges = ([slot(source_file_text)], [slot(empty_labeled_statement), slot(source_file_text)]), fields = StatementListGroupFields, prepare = StatementListGroupPrepare, view = StatementListGroupNodeRecord, prepare_fn = prepare_statement_list_group)]
+#[node(kind = kind::STATEMENT_LIST_GROUP, layout = [kind::SEMI, kind::NULL], words = 4, built_words = 4, order = [source_file_text, empty_labeled_statement], edges = ([slot(source_file_text)], [slot(empty_labeled_statement), slot(source_file_text)]), fields = StatementListGroupFields, prepare = StatementListGroupPrepare, view = StatementListGroupNodeRecord, prepare_fn = prepare_statement_list_group)]
 pub struct StatementListGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20188,10 +20188,10 @@ pub struct StatementListGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_source_file_text")]
-    #[slot(word = 2, width = 4, forms = 3, built = 2)]
+    #[slot(word = 2, width = 1, forms = 3, built = 2)]
     pub source_file_text: ::sittir_core::SlotValue<SourceFileArm1TerminatorNodeSlot>,
     #[wire(key = "_empty_labeled_statement")]
-    #[slot(word = 6, width = 3, forms = 1, built = 3)]
+    #[slot(word = 3, width = 1, forms = 1, built = 3)]
     pub empty_labeled_statement: Option<::sittir_core::SlotValue<EmptyLabeledStatementNode>>,
 }
 
@@ -20259,7 +20259,7 @@ fn prepare_statement_list_group<N: StatementListGroupPrepare + ?Sized>(node: &mu
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::STATEMENT_LIST_ARM, words = 8, built_words = 4, order = [statements, statement_list_group], edges = ([slot(statements)], [slot(statement_list_group), slot(statements)]), fields = StatementListArmFields, prepare = StatementListArmPrepare, view = StatementListArmNodeRecord, prepare_fn = prepare_statement_list_arm)]
+#[node(kind = kind::STATEMENT_LIST_ARM, words = 4, built_words = 4, order = [statements, statement_list_group], edges = ([slot(statements)], [slot(statement_list_group), slot(statements)]), fields = StatementListArmFields, prepare = StatementListArmPrepare, view = StatementListArmNodeRecord, prepare_fn = prepare_statement_list_arm)]
 pub struct StatementListArmNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20267,10 +20267,10 @@ pub struct StatementListArmNode {
     #[height]
     height: u16,
     #[wire(key = "_statements")]
-    #[slot(word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(word = 2, width = 1, forms = 1, built = 2)]
     pub statements: ::sittir_core::SlotValue<StatementsNode>,
     #[wire(key = "_statement_list_group")]
-    #[slot(word = 5, width = 3, forms = 1, built = 3)]
+    #[slot(word = 3, width = 1, forms = 1, built = 3)]
     pub statement_list_group: Option<::sittir_core::SlotValue<StatementListGroupNode>>,
 }
 
@@ -20338,7 +20338,7 @@ fn prepare_statement_list_arm<N: StatementListArmPrepare + ?Sized>(node: &mut N,
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::RECEIVE_STATEMENT_GROUP, layout = [kind::EQ, kind::COLON_EQ], words = 6, built_words = 4, order = [left, operator], edges = ([slot(left)], [slot(operator)]), fields = ReceiveStatementGroupFields, prepare = ReceiveStatementGroupPrepare, view = ReceiveStatementGroupNodeRecord, prepare_fn = prepare_receive_statement_group)]
+#[node(kind = kind::RECEIVE_STATEMENT_GROUP, layout = [kind::EQ, kind::COLON_EQ], words = 4, built_words = 4, order = [left, operator], edges = ([slot(left)], [slot(operator)]), fields = ReceiveStatementGroupFields, prepare = ReceiveStatementGroupPrepare, view = ReceiveStatementGroupNodeRecord, prepare_fn = prepare_receive_statement_group)]
 pub struct ReceiveStatementGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20346,10 +20346,10 @@ pub struct ReceiveStatementGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::LEFT, word = 2, width = 1, forms = 1, built = 2)]
     pub left: ::sittir_core::SlotValue<ExpressionListNode>,
     #[wire(key = "_operator")]
-    #[slot(word = 5, width = 1, forms = 2, built = 3)]
+    #[slot(word = 3, width = 1, forms = 2, built = 3)]
     pub operator: ::sittir_core::SlotValue<ReceiveStatementGroupOperatorNodeSlot>,
 }
 
@@ -20417,7 +20417,7 @@ fn prepare_receive_statement_group<N: ReceiveStatementGroupPrepare + ?Sized>(nod
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SPECIAL_ARGUMENT_LIST_GROUP, words = 7, built_words = 5, order = [type_, expression, trailing_comma], edges = ([slot(type_)], [slot(trailing_comma), slot(expression), slot(type_)]), fields = SpecialArgumentListGroupFields, prepare = SpecialArgumentListGroupPrepare, view = SpecialArgumentListGroupNodeRecord, prepare_fn = prepare_special_argument_list_group)]
+#[node(kind = kind::SPECIAL_ARGUMENT_LIST_GROUP, words = 5, built_words = 5, order = [type_, expression, trailing_comma], edges = ([slot(type_)], [slot(trailing_comma), slot(expression), slot(type_)]), fields = SpecialArgumentListGroupFields, prepare = SpecialArgumentListGroupPrepare, view = SpecialArgumentListGroupNodeRecord, prepare_fn = prepare_special_argument_list_group)]
 pub struct SpecialArgumentListGroupNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20425,19 +20425,19 @@ pub struct SpecialArgumentListGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, separator = kind::COMMA, word = 5, width = 1, run = 4, forms = 3, built = 3, seated)]
+    #[slot(field = field::EXPRESSION, separator = kind::COMMA, word = 3, width = 1, run = 1, forms = 3, built = 3, seated)]
     pub expression: Vec<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_trailing_comma")]
-    #[slot(field = field::TRAILING_COMMA, word = 6, width = 1, forms = 18, built = 4, defaulted)]
+    #[slot(field = field::TRAILING_COMMA, word = 4, width = 1, forms = 18, built = 4, defaulted)]
     pub trailing_comma: Option<::sittir_core::SlotValue<TypeConversionExpressionTrailingCommaNodeSlot>>,
     #[wire(key = "_expression_separator_space_before")]
-    #[space(slot = 5, side = before, site = options::SITE_SPECIAL_ARGUMENT_LIST_GROUP_EXPRESSION_SEPARATOR_SPACE_BEFORE)]
+    #[space(slot = 3, side = before, site = options::SITE_SPECIAL_ARGUMENT_LIST_GROUP_EXPRESSION_SEPARATOR_SPACE_BEFORE)]
     pub expression_separator_space_before: Option<KindId>,
     #[wire(key = "_expression_separator_space_after")]
-    #[space(slot = 5, side = after, site = options::SITE_SPECIAL_ARGUMENT_LIST_GROUP_EXPRESSION_SEPARATOR_SPACE_AFTER)]
+    #[space(slot = 3, side = after, site = options::SITE_SPECIAL_ARGUMENT_LIST_GROUP_EXPRESSION_SEPARATOR_SPACE_AFTER)]
     pub expression_separator_space_after: Option<KindId>,
 }
 
@@ -20511,7 +20511,7 @@ fn prepare_special_argument_list_group<N: SpecialArgumentListGroupPrepare + ?Siz
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CHANNEL_TYPE_BIDIRECTIONAL, layout = [kind::CHAN_KEYWORD], words = 5, built_words = 3, order = [value], edges = ([token(kind::CHAN_KEYWORD)], [slot(value)]), fields = ChannelTypeBidirectionalFields, prepare = ChannelTypeBidirectionalPrepare, view = ChannelTypeBidirectionalNodeRecord, prepare_fn = prepare_channel_type_bidirectional)]
+#[node(kind = kind::CHANNEL_TYPE_BIDIRECTIONAL, layout = [kind::CHAN_KEYWORD], words = 3, built_words = 3, order = [value], edges = ([token(kind::CHAN_KEYWORD)], [slot(value)]), fields = ChannelTypeBidirectionalFields, prepare = ChannelTypeBidirectionalPrepare, view = ChannelTypeBidirectionalNodeRecord, prepare_fn = prepare_channel_type_bidirectional)]
 pub struct ChannelTypeBidirectionalNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20519,7 +20519,7 @@ pub struct ChannelTypeBidirectionalNode {
     #[height]
     height: u16,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::VALUE, word = 2, width = 1, forms = 1, built = 2)]
     pub value: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -20586,7 +20586,7 @@ fn prepare_channel_type_bidirectional<N: ChannelTypeBidirectionalPrepare + ?Size
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CHANNEL_TYPE_SEND_ONLY, layout = [kind::CHAN_KEYWORD, kind::LT_DASH], words = 5, built_words = 3, order = [value], edges = ([token(kind::CHAN_KEYWORD)], [slot(value)]), fields = ChannelTypeSendOnlyFields, prepare = ChannelTypeSendOnlyPrepare, view = ChannelTypeSendOnlyNodeRecord, prepare_fn = prepare_channel_type_send_only)]
+#[node(kind = kind::CHANNEL_TYPE_SEND_ONLY, layout = [kind::CHAN_KEYWORD, kind::LT_DASH], words = 3, built_words = 3, order = [value], edges = ([token(kind::CHAN_KEYWORD)], [slot(value)]), fields = ChannelTypeSendOnlyFields, prepare = ChannelTypeSendOnlyPrepare, view = ChannelTypeSendOnlyNodeRecord, prepare_fn = prepare_channel_type_send_only)]
 pub struct ChannelTypeSendOnlyNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20594,7 +20594,7 @@ pub struct ChannelTypeSendOnlyNode {
     #[height]
     height: u16,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::VALUE, word = 2, width = 1, forms = 1, built = 2)]
     pub value: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -20661,7 +20661,7 @@ fn prepare_channel_type_send_only<N: ChannelTypeSendOnlyPrepare + ?Sized>(node: 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CHANNEL_TYPE_RECEIVE_ONLY, layout = [kind::LT_DASH, kind::CHAN_KEYWORD], words = 5, built_words = 3, order = [value], edges = ([token(kind::LT_DASH)], [slot(value)]), fields = ChannelTypeReceiveOnlyFields, prepare = ChannelTypeReceiveOnlyPrepare, view = ChannelTypeReceiveOnlyNodeRecord, prepare_fn = prepare_channel_type_receive_only)]
+#[node(kind = kind::CHANNEL_TYPE_RECEIVE_ONLY, layout = [kind::LT_DASH, kind::CHAN_KEYWORD], words = 3, built_words = 3, order = [value], edges = ([token(kind::LT_DASH)], [slot(value)]), fields = ChannelTypeReceiveOnlyFields, prepare = ChannelTypeReceiveOnlyPrepare, view = ChannelTypeReceiveOnlyNodeRecord, prepare_fn = prepare_channel_type_receive_only)]
 pub struct ChannelTypeReceiveOnlyNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20669,7 +20669,7 @@ pub struct ChannelTypeReceiveOnlyNode {
     #[height]
     height: u16,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::VALUE, word = 2, width = 1, forms = 1, built = 2)]
     pub value: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -20736,7 +20736,7 @@ fn prepare_channel_type_receive_only<N: ChannelTypeReceiveOnlyPrepare + ?Sized>(
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_POINTER_TYPE_FIELD_DECLARATION_ARM, layout = [kind::STAR], words = 5, built_words = 3, order = [type_], edges = ([token(kind::STAR)], [slot(type_)]), fields = PointerTypeFieldDeclarationArmFields, prepare = PointerTypeFieldDeclarationArmPrepare, view = PointerTypeFieldDeclarationArmNodeRecord, prepare_fn = prepare_pointer_type_field_declaration_arm)]
+#[node(kind = kind::_POINTER_TYPE_FIELD_DECLARATION_ARM, layout = [kind::STAR], words = 3, built_words = 3, order = [type_], edges = ([token(kind::STAR)], [slot(type_)]), fields = PointerTypeFieldDeclarationArmFields, prepare = PointerTypeFieldDeclarationArmPrepare, view = PointerTypeFieldDeclarationArmNodeRecord, prepare_fn = prepare_pointer_type_field_declaration_arm)]
 pub struct PointerTypeFieldDeclarationArmNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20744,7 +20744,7 @@ pub struct PointerTypeFieldDeclarationArmNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2, width = 3, forms = 1, built = 2)]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
     pub type_: ::sittir_core::SlotValue<PointerTypeFieldDeclarationArmTypeNodeSlot>,
 }
 

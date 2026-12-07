@@ -7,4 +7,4 @@
 // (packages/typescript/src/backend.ts) compares it against the TS-side copy to
 // detect a native binary built from older generated code.
 
-pub const RENDER_MODULE_HASH: &str = "1c8f367535fafa965ce35f9cd84c8aacc875bacbcdc9f0450ca89e8706a97537";
+pub const RENDER_MODULE_HASH: &str = "190a8dafbc10289a6437e1cc669a66e38c88e7fe87cfec2d869ba8edd0437683";

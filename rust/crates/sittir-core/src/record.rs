@@ -90,32 +90,24 @@ pub mod stored {
     pub const BLANK: u8 = 16;
 }
 
-/// The forms a parsed cell holds, as a slot's `forms` stamp spells them,
-/// with the words each takes. A cell opens with a tag word only when its slot
-/// holds more than one form (`tagged`); an absent slot is then its absent
-/// tag, else an all-zero cell, since no present form's first word is zero.
+/// The forms a parsed cell holds, as a slot's `forms` stamp spells them. A
+/// cell is one word, its low two bits naming its form
+/// (`arena::cell::parsed_tag`), but in a slot that can hold captured text,
+/// whose cell keeps its start in a second word (`parsed_width`).
 pub mod form {
-    /// A parsed node: a leaf, by its row and span,
-    /// `[kind | row << bits, start, end]`, its row never 0; or a child with
-    /// a record, `[kind, address, 0]`.
+    /// A parsed node: a leaf, which names its row, or a child with a
+    /// record, the built cell naming it.
     pub const NODE: u8 = 1;
-    /// A unit: `[kind | row << bits]`; the blank arm is 0.
+    /// A unit: the built cell of its kind, the blank arm's included, or the
+    /// row of a unit that is or holds `MISSING`.
     pub const UNIT: u8 = 2;
-    /// A captured string: `[start + 1, end]`.
+    /// A captured string: its length, then its start.
     pub const TEXT: u8 = 4;
     /// Not a form: the slot admits a choice's blank arm, which a read takes
-    /// for no child, so it never holds absent, and a tagless unit cell of 0
-    /// is that arm.
+    /// for no child, so it never holds absent.
     pub const BLANK: u8 = 16;
     /// The bits that name forms, `BLANK` left out.
     pub const ALL: u8 = NODE | UNIT | TEXT;
-
-    /// The words a `NODE` cell takes.
-    pub const NODE_WORDS: u32 = 3;
-    /// The words a `UNIT` cell takes.
-    pub const UNIT_WORDS: u32 = 1;
-    /// The words a `TEXT` cell takes.
-    pub const TEXT_WORDS: u32 = 2;
 }
 
 /// The forms a slot holds whose values are stored as `stored`.
@@ -137,26 +129,11 @@ pub const fn forms_of(stored: u8) -> u8 {
     forms
 }
 
-/// Whether a cell of `forms` opens with a tag word.
-#[must_use]
-pub const fn tagged(forms: u8) -> bool {
-    (forms & form::ALL).count_ones() > 1
-}
-
-/// The words a cell of `forms` takes.
+/// The words a cell of `forms` takes: two in a slot that can hold captured
+/// text, one in every other.
 #[must_use]
 pub const fn parsed_width(forms: u8) -> u32 {
-    let mut widest = 0;
-    if forms & form::NODE != 0 && form::NODE_WORDS > widest {
-        widest = form::NODE_WORDS;
-    }
-    if forms & form::UNIT != 0 && form::UNIT_WORDS > widest {
-        widest = form::UNIT_WORDS;
-    }
-    if forms & form::TEXT != 0 && form::TEXT_WORDS > widest {
-        widest = form::TEXT_WORDS;
-    }
-    if tagged(forms) { widest + 1 } else { widest }
+    if forms & form::TEXT != 0 { 2 } else { 1 }
 }
 
 /// What a node type's values are stored as (`stored`). The derive writes
@@ -266,21 +243,20 @@ mod tests {
     }
 
     #[test]
-    fn a_child_with_a_record_or_a_leaf_takes_a_three_word_node_cell() {
-        assert!(fits_cell::<SlotValue<Branch>>(form::NODE, 3, 0));
-        assert!(fits_cell::<Option<SlotValue<Box<Leaf>>>>(form::NODE, 3, 0));
-        assert!(!fits_cell::<SlotValue<Branch>>(form::NODE, 4, 0));
-        assert!(!fits_cell::<SlotValue<Branch>>(form::UNIT, 3, 0));
+    fn a_child_with_a_record_or_a_leaf_takes_a_one_word_node_cell() {
+        assert!(fits_cell::<SlotValue<Branch>>(form::NODE, 1, 0));
+        assert!(fits_cell::<Option<SlotValue<Box<Leaf>>>>(form::NODE, 1, 0));
+        assert!(!fits_cell::<SlotValue<Branch>>(form::NODE, 3, 0));
+        assert!(!fits_cell::<SlotValue<Branch>>(form::UNIT, 1, 0));
     }
 
-
     #[test]
-    fn a_slot_of_more_than_one_form_opens_with_a_tag() {
+    fn a_slot_of_more_than_one_form_takes_one_word_unless_it_can_hold_text() {
         let forms = forms_of(Choice::STORED);
         assert_eq!(forms, form::NODE | form::UNIT | form::BLANK);
-        assert!(tagged(forms));
-        assert!(fits_cell::<SlotValue<Choice>>(forms, 4, 0));
-        assert!(!tagged(form::UNIT | form::BLANK));
+        assert!(fits_cell::<SlotValue<Choice>>(forms, 1, 0));
+        assert!(!fits_cell::<SlotValue<Choice>>(forms, 4, 0));
+        assert_eq!(parsed_width(form::NODE | form::TEXT), 2);
     }
 
     #[test]
@@ -292,16 +268,16 @@ mod tests {
 
     #[test]
     fn a_list_takes_one_word_and_a_run_as_wide_as_its_item() {
-        assert!(fits_cell::<Vec<SlotValue<Branch>>>(form::NODE, 1, 3));
-        assert!(fits_cell::<NonEmptyVec<Option<SlotValue<Leaf>>>>(form::NODE, 1, 3));
-        assert!(!fits_cell::<Vec<SlotValue<Branch>>>(form::NODE, 1, 2));
-        assert!(!fits_cell::<Vec<SlotValue<Branch>>>(form::NODE, 2, 3));
+        assert!(fits_cell::<Vec<SlotValue<Branch>>>(form::NODE, 1, 1));
+        assert!(fits_cell::<NonEmptyVec<Option<SlotValue<Leaf>>>>(form::NODE, 1, 1));
+        assert!(!fits_cell::<Vec<SlotValue<Branch>>>(form::NODE, 1, 3));
+        assert!(!fits_cell::<Vec<SlotValue<Branch>>>(form::NODE, 2, 1));
     }
 
     #[test]
     fn a_presence_is_a_bit_never_a_cell() {
         assert!(fits_bit::<bool>());
-        assert!(!fits_cell::<bool>(form::NODE, 3, 0));
+        assert!(!fits_cell::<bool>(form::NODE, 1, 0));
         assert!(!fits_bit::<SlotValue<Branch>>());
     }
 }

@@ -218,7 +218,7 @@ function slotCell(holder: RecordPosition, word: number, width: number, forms: nu
 		return decodeBuiltCell(arena, words[start + built]!);
 	}
 	const { words, start, records } = holderWords(holder, word + width);
-	return decodeParsedCell(words.subarray(0, start + word + width), start + word, forms, records.format);
+	return decodeParsedCell(records, holder.$at, words.subarray(0, start + word + width), start + word, forms);
 }
 
 /** The list one word of a holder names: the built cell `built` of a built record, else the parsed cell at `word`. */
@@ -249,7 +249,7 @@ export function recordSlots(holder: RecordPosition, word: number, width: number,
 		return Array.from({ length: list.len }, (_, n) => mapped(itemData(holder, decodeBuiltCell(arena, items.words[items.start + n]!), word, n)));
 	}
 	const items = wordsAt(list.records, list.run, list.len * run);
-	return Array.from({ length: list.len }, (_, n) => mapped(itemData(holder, decodeParsedCell(items.words, items.start + n * run, forms, list.records.format), word, n)));
+	return Array.from({ length: list.len }, (_, n) => mapped(itemData(holder, decodeParsedCell(list.records, holder.$at, items.words, items.start + n * run, forms), word, n)));
 }
 
 /** The number of items the list slot whose parsed cell is at `word` and whose built cell is `built` of the record `holder` is at holds. */

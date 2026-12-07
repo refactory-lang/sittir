@@ -854,7 +854,7 @@ function buildMissingNode$patch(source: object, config: Partial<T.MissingNode.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MissingNode as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchList(arena, record, 3, 5, _elements);
+		patchList(arena, record, 3, 3, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.MissingNode.Bound;
 	});
@@ -945,7 +945,7 @@ function buildAnonymousNode$patch(source: object, config: T.AnonymousNode.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AnonymousNode as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchList(arena, record, 3, 6, _elements);
+		patchList(arena, record, 3, 3, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.AnonymousNode.Bound;
 	});
@@ -1040,7 +1040,7 @@ function buildFieldDefinition$patch(source: object, config: T.FieldDefinition.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FieldDefinition as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'definition', _definition));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'definition', _definition));
 		const node = arena.view(record);
 		return node as unknown as T.FieldDefinition.Bound;
 	});
@@ -1189,8 +1189,8 @@ function buildPredicate$patch(source: object, config: T.Predicate.Config): T.Pre
 		const record = arena.copy(source, TSKindId.Predicate as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'prefix', _prefix));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 5, 7, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameters', _parameters));
 		const node = arena.view(record);
 		return node as unknown as T.Predicate.Bound;
 	});
@@ -1394,7 +1394,7 @@ function buildGroupExpressionArm$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GroupExpressionArm as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.GroupExpressionArm.Bound;
 	});
@@ -1490,7 +1490,7 @@ function buildNamedNodeExpressionArm$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamedNodeExpressionArm as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.NamedNodeExpressionArm.Bound;
 	});
@@ -1691,8 +1691,8 @@ function buildNamedNodePlain$patch(source: object, config: T.NamedNodePlain.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamedNodePlain as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'namedNodeGroup', _named_node_group));
-		patchList(arena, record, 4, 9, _elements);
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'namedNodeGroup', _named_node_group));
+		patchList(arena, record, 4, 4, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.NamedNodePlain.Bound;
 	});
@@ -1833,9 +1833,9 @@ function buildNamedNodeSupertyped$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamedNodeSupertyped as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'supertype', _supertype));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'namedNodeGroup', _named_node_group));
-		patchList(arena, record, 5, 11, _elements);
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'namedNodeGroup', _named_node_group));
+		patchList(arena, record, 5, 5, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.NamedNodeSupertyped.Bound;
 	});
@@ -2382,71 +2382,71 @@ export const builtViews: BuiltViews = Object.freeze({
 	places: Object.freeze({
 		1: [[2, 2, 2, 4, 0, '_content']],
 		12: [[2, 2, 2, 4, 0, '_content']],
-		33: [[2, 2, 1, 1, 3, '_definitions']],
-		39: [[2, 2, 3, 1, 0, '_name']],
-		40: [[2, 2, 3, 1, 0, '_string_content']],
-		41: [[2, 2, 3, 1, 0, '_string_content']],
-		42: [[2, 2, 1, 1, 3, '_content']],
-		43: [[2, 2, 1, 1, 3, '_elements']],
+		33: [[2, 2, 1, 1, 1, '_definitions']],
+		39: [[2, 2, 1, 1, 0, '_name']],
+		40: [[2, 2, 1, 1, 0, '_string_content']],
+		41: [[2, 2, 1, 1, 0, '_string_content']],
+		42: [[2, 2, 1, 1, 1, '_content']],
+		43: [[2, 2, 1, 1, 1, '_elements']],
 		44: [
-			[2, 2, 1, 1, 3, '_definitions'],
-			[3, 3, 1, 1, 3, '_elements']
+			[2, 2, 1, 1, 1, '_definitions'],
+			[3, 3, 1, 1, 1, '_elements']
 		],
 		45: [
-			[2, 2, 1, 1, 3, '_grouping_group'],
-			[3, 3, 1, 1, 3, '_elements']
+			[2, 2, 1, 1, 1, '_grouping_group'],
+			[3, 3, 1, 1, 1, '_elements']
 		],
 		46: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 1, 1, 3, '_elements']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 1, '_elements']
 		],
 		47: [
-			[2, 2, 4, 3, 0, '_name'],
-			[6, 3, 1, 1, 3, '_elements']
+			[2, 2, 1, 3, 0, '_name'],
+			[3, 3, 1, 1, 1, '_elements']
 		],
 		50: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_definition']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_definition']
 		],
-		51: [[2, 2, 3, 1, 0, '_identifier']],
+		51: [[2, 2, 1, 1, 0, '_identifier']],
 		52: [
 			[2, 2, 1, 2, 0, '_prefix'],
-			[3, 3, 3, 1, 0, '_name'],
-			[6, 4, 1, 2, 0, '_type'],
-			[7, 5, 3, 1, 0, '_parameters']
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 2, 0, '_type'],
+			[5, 5, 1, 1, 0, '_parameters']
 		],
 		54: [[2, 2, 1, 2, 0, '_quantifier']],
 		56: [
-			[2, 2, 3, 1, 0, '_left'],
-			[5, 3, 3, 1, 0, '_right']
+			[2, 2, 1, 1, 0, '_left'],
+			[3, 3, 1, 1, 0, '_right']
 		],
 		57: [
-			[2, 2, 3, 1, 0, '_left'],
-			[5, 3, 3, 1, 0, '_right']
+			[2, 2, 1, 1, 0, '_left'],
+			[3, 3, 1, 1, 0, '_right']
 		],
 		58: [
-			[3, 3, 3, 1, 0, '_group_expression'],
+			[3, 3, 1, 1, 0, '_group_expression'],
 			[2, 0]
 		],
 		61: [
-			[2, 2, 4, 3, 0, '_name'],
-			[6, 3, 3, 1, 0, '_named_node_group'],
-			[9, 4, 1, 1, 3, '_elements']
+			[2, 2, 1, 3, 0, '_name'],
+			[3, 3, 1, 1, 0, '_named_node_group'],
+			[4, 4, 1, 1, 1, '_elements']
 		],
 		62: [
-			[2, 2, 3, 1, 0, '_supertype'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_named_node_group'],
-			[11, 5, 1, 1, 3, '_elements']
+			[2, 2, 1, 1, 0, '_supertype'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_named_node_group'],
+			[5, 5, 1, 1, 1, '_elements']
 		],
 		63: [
 			[2, 0],
-			[3, 3, 1, 1, 3, '_named_node_expressions']
+			[3, 3, 1, 1, 1, '_named_node_expressions']
 		],
 		64: [
 			[2, 0],
-			[3, 3, 1, 1, 3, '_named_node_expressions'],
-			[4, 4, 3, 1, 0, '_last']
+			[3, 3, 1, 1, 1, '_named_node_expressions'],
+			[4, 4, 1, 1, 0, '_last']
 		]
 	} as const),
 	leaves: Object.freeze({ 5: leafIdentifier, 6: leafImmediateIdentifier, 11: leafStringContentText })

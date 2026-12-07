@@ -1,5 +1,5 @@
 import type { AnyUntypedNode, ByteSpan, ErrorRegion, NodeLayout, NodeTrivia, NodeCoordinate, TriviaEntry, UnitSidesWire } from '@sittir/types';
-import { leafItemPastNames, type CellSite, type NodeIdFormat } from './record-cell.ts';
+import { packedSite, type CellSite, type NodeIdFormat } from './record-cell.ts';
 import { decodeIndex, isCoordinate, type TreeHandle, type TriviaSideName } from './read.ts';
 import { assertHoldsTree, carryTree, holdTreeOn, releaseTreeOn, treeOf, treeOfToken, treeTokenOf, type TreeToken } from './tree-token.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
@@ -248,18 +248,6 @@ export function refuseReleasedCoordinate(node: object, at: NodeCoordinate, arena
 	const words = (node as { readonly $words?: LeafHandle['$words'] }).$words;
 	const leafMemo = at as { [RELEASE_COUNT]?: number };
 	if (holder !== undefined && words !== undefined) arena.refuseReleasedView(holder, words, (node as Partial<RecordHandle>).$cache ?? (leafMemo[RELEASE_COUNT] === undefined ? undefined : leafMemo));
-}
-
-export function packedSite(site: CellSite | undefined, format: NodeIdFormat): number {
-	if (site === undefined) return 0;
-	const [word, item] = site;
-	if (word <= 0 || word >= 2 ** format.wordBits) throw new Error(`the site at word ${word} is past the ${2 ** format.wordBits} words a record takes in arena storage`);
-	if (item >= 2 ** format.itemBits) throw new Error(leafItemPastNames(item, format));
-	return item * 2 ** format.wordBits + word;
-}
-
-export function unpackedSite(site: number, format: NodeIdFormat): readonly [word: number, item: number] {
-	return [site % 2 ** format.wordBits, Math.floor(site / 2 ** format.wordBits)];
 }
 
 export function keyName(key: number, format: NodeIdFormat): { readonly node: number; readonly site: number } {

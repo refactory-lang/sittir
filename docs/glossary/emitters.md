@@ -14259,6 +14259,10 @@ in the cell that holds it. A field added later lands by the same split.
 
 Formats the canonical place as the derive reads it: word and bit for a presence, otherwise word and width, with a list's run stride or a bounded scalar's inline capacity. All values are stamps, and the derive only checks their fit.
 
+### `packages/codegen/src/emitters/record-layout.ts::parsedWidth`
+
+The words a parsed cell of `forms` takes: 2 when the forms hold captured text, whose cell keeps its length in the first word and its start in the second, and 1 for every other slot, whose cell is one word with its form in its low two bits. A list's run uses the same width for each item. The derive checks each stamped width against the Rust `record::parsed_width`, which gives the same answer, so a stamp that disagrees fails to compile.
+
 ### `packages/codegen/src/emitters/node-model-read.ts::module`
 
 The read side of `node-model.json5`: what a reader derives where the record leaves a fact out because another field already carries it. `bindings/input.ts` and the tools' `parseNodeModel` both read through it, so every reader fills the same omissions the same way.

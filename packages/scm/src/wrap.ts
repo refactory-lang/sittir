@@ -1490,7 +1490,7 @@ function wrapNamedNodeGroupAnchoredLast$with(node: Held, setter: string, args: r
 }
 
 function viewProgram$definitions(this: RecordHandle) {
-	return viewSlots<T.Definition>(this, 2, 1, 3, 1, 2);
+	return viewSlots<T.Definition>(this, 2, 1, 1, 1, 2);
 }
 function viewProgram(data: RecordPosition, tree: TreeHandle): T.Program.Parsed {
 	const node = {
@@ -1550,7 +1550,7 @@ function viewEscapeSequence(data: RecordPosition, tree: TreeHandle): T.EscapeSeq
 }
 
 function viewCapture$name(this: RecordHandle) {
-	return viewSlot<T.ImmediateIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.ImmediateIdentifier>(this, 2, 1, 1, 2);
 }
 function viewCapture(data: RecordPosition, tree: TreeHandle): T.Capture.Parsed {
 	const node = {
@@ -1579,17 +1579,17 @@ function viewCapture(data: RecordPosition, tree: TreeHandle): T.Capture.Parsed {
 
 function viewString$stringContent(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.StringContent | undefined>(this, 2, 3, 1, 2),
+		viewSlot<T.StringContent | undefined>(this, 2, 1, 1, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, 1, 3, 1, 2);
+				return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, 1, 1, 1, 2);
 			}
 		],
 		true
 	);
 }
 function viewString$stringContent$native(this: RecordHandle) {
-	return viewSlot<T.StringContent | undefined>(this, 2, 3, 1, 2);
+	return viewSlot<T.StringContent | undefined>(this, 2, 1, 1, 2);
 }
 function viewString(data: RecordPosition, tree: TreeHandle): T.String.Parsed {
 	const node = {
@@ -1618,17 +1618,17 @@ function viewString(data: RecordPosition, tree: TreeHandle): T.String.Parsed {
 
 function viewImmediateString$stringContent(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.StringContent | undefined>(this, 2, 3, 1, 2),
+		viewSlot<T.StringContent | undefined>(this, 2, 1, 1, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, 1, 3, 1, 2);
+				return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, 1, 1, 1, 2);
 			}
 		],
 		true
 	);
 }
 function viewImmediateString$stringContent$native(this: RecordHandle) {
-	return viewSlot<T.StringContent | undefined>(this, 2, 3, 1, 2);
+	return viewSlot<T.StringContent | undefined>(this, 2, 1, 1, 2);
 }
 function viewImmediateString(data: RecordPosition, tree: TreeHandle): T.ImmediateString.Parsed {
 	const node = {
@@ -1656,7 +1656,7 @@ function viewImmediateString(data: RecordPosition, tree: TreeHandle): T.Immediat
 }
 
 function viewStringContent$contents(this: RecordHandle) {
-	return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, 1, 3, 1, 2);
+	return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, 1, 1, 1, 2);
 }
 function viewStringContent(data: RecordPosition, tree: TreeHandle): T.StringContent.Parsed {
 	const node = {
@@ -1684,7 +1684,7 @@ function viewStringContent(data: RecordPosition, tree: TreeHandle): T.StringCont
 }
 
 function viewParameters$elements(this: RecordHandle) {
-	return viewSlots<T.Capture | T.String | T.Identifier>(this, 2, 1, 3, 1, 2);
+	return viewSlots<T.Capture | T.String | T.Identifier>(this, 2, 1, 1, 1, 2);
 }
 function viewParameters(data: RecordPosition, tree: TreeHandle): T.Parameters.Parsed {
 	const node = {
@@ -1740,10 +1740,10 @@ function viewComment(data: RecordPosition, tree: TreeHandle): T.Comment.Parsed {
 }
 
 function viewList$definitions(this: RecordHandle) {
-	return viewSlots<T.Definition>(this, 2, 1, 3, 1, 2);
+	return viewSlots<T.Definition>(this, 2, 1, 1, 1, 2);
 }
 function viewList$elements(this: RecordHandle) {
-	return viewSlots<T.ListElement>(this, 3, 1, 3, 1, 3);
+	return viewSlots<T.ListElement>(this, 3, 1, 1, 1, 3);
 }
 function viewList(data: RecordPosition, tree: TreeHandle): T.List.Parsed {
 	const node = {
@@ -1772,10 +1772,10 @@ function viewList(data: RecordPosition, tree: TreeHandle): T.List.Parsed {
 }
 
 function viewGrouping$groupingGroups(this: RecordHandle) {
-	return viewSlots<T.GroupingGroup>(this, 2, 1, 3, 1, 2);
+	return viewSlots<T.GroupingGroup>(this, 2, 1, 1, 1, 2);
 }
 function viewGrouping$elements(this: RecordHandle) {
-	return viewSlots<T.ListElement>(this, 3, 1, 3, 1, 3);
+	return viewSlots<T.ListElement>(this, 3, 1, 1, 1, 3);
 }
 function viewGrouping(data: RecordPosition, tree: TreeHandle): T.Grouping.Parsed {
 	const node = {
@@ -1804,10 +1804,10 @@ function viewGrouping(data: RecordPosition, tree: TreeHandle): T.Grouping.Parsed
 }
 
 function viewMissingNode$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.String | undefined>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | T.String | undefined>(this, 2, 1, 1, 2);
 }
 function viewMissingNode$elements(this: RecordHandle) {
-	return viewSlots<T.ListElement>(this, 5, 1, 3, 1, 3);
+	return viewSlots<T.ListElement>(this, 3, 1, 1, 1, 3);
 }
 function viewMissingNode(data: RecordPosition, tree: TreeHandle): T.MissingNode.Parsed {
 	const node = {
@@ -1836,10 +1836,10 @@ function viewMissingNode(data: RecordPosition, tree: TreeHandle): T.MissingNode.
 }
 
 function viewAnonymousNode$name(this: RecordHandle) {
-	return viewSlot<T.String | TSKindId.Underscore>(this, 2, 4, 3, 2);
+	return viewSlot<T.String | TSKindId.Underscore>(this, 2, 1, 3, 2);
 }
 function viewAnonymousNode$elements(this: RecordHandle) {
-	return viewSlots<T.ListElement>(this, 6, 1, 3, 1, 3);
+	return viewSlots<T.ListElement>(this, 3, 1, 1, 1, 3);
 }
 function viewAnonymousNode(data: RecordPosition, tree: TreeHandle): T.AnonymousNode.Parsed {
 	const node = {
@@ -1868,10 +1868,10 @@ function viewAnonymousNode(data: RecordPosition, tree: TreeHandle): T.AnonymousN
 }
 
 function viewFieldDefinition$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
 function viewFieldDefinition$definition(this: RecordHandle) {
-	return viewSlot<T.Definition>(this, 5, 3, 1, 3);
+	return viewSlot<T.Definition>(this, 3, 1, 1, 3);
 }
 function viewFieldDefinition(data: RecordPosition, tree: TreeHandle): T.FieldDefinition.Parsed {
 	const node = {
@@ -1900,7 +1900,7 @@ function viewFieldDefinition(data: RecordPosition, tree: TreeHandle): T.FieldDef
 }
 
 function viewNegatedField$identifier(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
 function viewNegatedField(data: RecordPosition, tree: TreeHandle): T.NegatedField.Parsed {
 	const node = {
@@ -1931,24 +1931,24 @@ function viewPredicate$prefix(this: RecordHandle) {
 	return childSlot(this, 2, 1, 2, 2);
 }
 function viewPredicate$name(this: RecordHandle) {
-	return viewSlot<T.ImmediateIdentifier>(this, 3, 3, 1, 3);
+	return viewSlot<T.ImmediateIdentifier>(this, 3, 1, 1, 3);
 }
 function viewPredicate$type(this: RecordHandle) {
-	return childSlot(this, 6, 1, 2, 4);
+	return childSlot(this, 4, 1, 2, 4);
 }
 function viewPredicate$parameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Parameters | undefined>(this, 7, 3, 1, 5),
+		viewSlot<T.Parameters | undefined>(this, 5, 1, 1, 5),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Capture | T.String | T.Identifier>(this, 2, 1, 3, 1, 2);
+				return viewSlots<T.Capture | T.String | T.Identifier>(this, 2, 1, 1, 1, 2);
 			}
 		],
 		true
 	);
 }
 function viewPredicate$parameters$native(this: RecordHandle) {
-	return viewSlot<T.Parameters | undefined>(this, 7, 3, 1, 5);
+	return viewSlot<T.Parameters | undefined>(this, 5, 1, 1, 5);
 }
 function viewPredicate(data: RecordPosition, tree: TreeHandle): T.Predicate.Parsed {
 	const node = {
@@ -2013,10 +2013,10 @@ function viewListElementQuantifier(data: RecordPosition, tree: TreeHandle): T.Li
 }
 
 function viewGroupExpressionArm$left(this: RecordHandle) {
-	return viewSlot<T.Definition | T.GroupExpressionArm>(this, 2, 3, 1, 2);
+	return viewSlot<T.Definition | T.GroupExpressionArm>(this, 2, 1, 1, 2);
 }
 function viewGroupExpressionArm$right(this: RecordHandle) {
-	return viewSlot<T.Definition | T.GroupExpressionArm>(this, 5, 3, 1, 3);
+	return viewSlot<T.Definition | T.GroupExpressionArm>(this, 3, 1, 1, 3);
 }
 function viewGroupExpressionArm(data: RecordPosition, tree: TreeHandle): T.GroupExpressionArm.Parsed {
 	const node = {
@@ -2045,10 +2045,10 @@ function viewGroupExpressionArm(data: RecordPosition, tree: TreeHandle): T.Group
 }
 
 function viewNamedNodeExpressionArm$left(this: RecordHandle) {
-	return viewSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 2, 3, 1, 2);
+	return viewSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 2, 1, 1, 2);
 }
 function viewNamedNodeExpressionArm$right(this: RecordHandle) {
-	return viewSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 5, 3, 1, 3);
+	return viewSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 3, 1, 1, 3);
 }
 function viewNamedNodeExpressionArm(data: RecordPosition, tree: TreeHandle): T.NamedNodeExpressionArm.Parsed {
 	const node = {
@@ -2077,7 +2077,7 @@ function viewNamedNodeExpressionArm(data: RecordPosition, tree: TreeHandle): T.N
 }
 
 function viewGroupingGroup$groupExpression(this: RecordHandle) {
-	return viewSlot<T.Definition | T.GroupExpressionArm>(this, 3, 3, 1, 3);
+	return viewSlot<T.Definition | T.GroupExpressionArm>(this, 3, 1, 1, 3);
 }
 function viewGroupingGroup$anchor(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
@@ -2109,13 +2109,13 @@ function viewGroupingGroup(data: RecordPosition, tree: TreeHandle): T.GroupingGr
 }
 
 function viewNamedNodePlain$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | TSKindId.Underscore>(this, 2, 4, 3, 2);
+	return viewSlot<T.Identifier | TSKindId.Underscore>(this, 2, 1, 3, 2);
 }
 function viewNamedNodePlain$namedNodeGroup(this: RecordHandle) {
-	return viewSlot<T.NamedNodeGroup | undefined>(this, 6, 3, 1, 3);
+	return viewSlot<T.NamedNodeGroup | undefined>(this, 3, 1, 1, 3);
 }
 function viewNamedNodePlain$elements(this: RecordHandle) {
-	return viewSlots<T.ListElement>(this, 9, 1, 3, 1, 4);
+	return viewSlots<T.ListElement>(this, 4, 1, 1, 1, 4);
 }
 function viewNamedNodePlain(data: RecordPosition, tree: TreeHandle): T.NamedNodePlain.Parsed {
 	const node = {
@@ -2145,16 +2145,16 @@ function viewNamedNodePlain(data: RecordPosition, tree: TreeHandle): T.NamedNode
 }
 
 function viewNamedNodeSupertyped$supertype(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
 function viewNamedNodeSupertyped$name(this: RecordHandle) {
-	return viewSlot<T.ImmediateIdentifier | T.ImmediateString>(this, 5, 3, 1, 3);
+	return viewSlot<T.ImmediateIdentifier | T.ImmediateString>(this, 3, 1, 1, 3);
 }
 function viewNamedNodeSupertyped$namedNodeGroup(this: RecordHandle) {
-	return viewSlot<T.NamedNodeGroup | undefined>(this, 8, 3, 1, 4);
+	return viewSlot<T.NamedNodeGroup | undefined>(this, 4, 1, 1, 4);
 }
 function viewNamedNodeSupertyped$elements(this: RecordHandle) {
-	return viewSlots<T.ListElement>(this, 11, 1, 3, 1, 5);
+	return viewSlots<T.ListElement>(this, 5, 1, 1, 1, 5);
 }
 function viewNamedNodeSupertyped(data: RecordPosition, tree: TreeHandle): T.NamedNodeSupertyped.Parsed {
 	const node = {
@@ -2194,7 +2194,7 @@ function viewNamedNodeGroupChildren$anchor(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewNamedNodeGroupChildren$namedNodeExpressions(this: RecordHandle) {
-	return viewSlots<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 3, 1, 3, 1, 3);
+	return viewSlots<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 3, 1, 1, 1, 3);
 }
 function viewNamedNodeGroupChildren(data: RecordPosition, tree: TreeHandle): T.NamedNodeGroupChildren.Parsed {
 	const node = {
@@ -2226,10 +2226,10 @@ function viewNamedNodeGroupAnchoredLast$anchor(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewNamedNodeGroupAnchoredLast$namedNodeExpressions(this: RecordHandle) {
-	return viewSlots<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 3, 1, 3, 1, 3);
+	return viewSlots<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 3, 1, 1, 1, 3);
 }
 function viewNamedNodeGroupAnchoredLast$last(this: RecordHandle) {
-	return viewSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 4, 3, 1, 4);
+	return viewSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 4, 1, 1, 4);
 }
 function viewNamedNodeGroupAnchoredLast(data: RecordPosition, tree: TreeHandle): T.NamedNodeGroupAnchoredLast.Parsed {
 	const node = {

@@ -7,9 +7,9 @@ export type CellSite = readonly [word: number, item: number];
 
 /** The record codec's constants as an addon built with the `arena` feature exports them. */
 export interface RecordCodecConstants {
-	readonly CELL_TAG_ABSENT: number;
-	readonly CELL_TAG_NODE: number;
-	readonly CELL_TAG_UNIT: number;
+	readonly CELL_TAG_BUILT: number;
+	readonly CELL_TAG_LEAF: number;
+	readonly CELL_TAG_MISSING: number;
 	readonly CELL_TAG_TEXT: number;
 	readonly CELL_FORM_NODE: number;
 	readonly CELL_FORM_UNIT: number;
@@ -70,6 +70,17 @@ export interface RecordCodecConstants {
 	readonly SIDE_REPLACED_SIDE_BITS: number;
 	readonly SIDE_REPLACED_SLOT: number;
 	readonly SIDE_REPLACED_SITE_SHIFT: number;
+	readonly SIDE_FIELD_FLANKS: number;
+	readonly SIDE_FIELD_SLOTS: number;
+	readonly SIDE_WORDS_SLOT_ENTRY: number;
+	readonly SIDE_FIELD_PARENT: number;
+	readonly SIDE_FIELD_NODE: number;
+	readonly SIDE_FIELD_DEPTH: number;
+	readonly SIDE_FIELD_RUN: number;
+	readonly NODE_KIND_MASK: number;
+	readonly NODE_ALIASED: number;
+	readonly NODE_RECORD: number;
+	readonly RUN_ROW_WORDS: number;
 	readonly SOURCE_HEAD_BYTES: number;
 	readonly SOURCE_SIDE_BYTE: number;
 	readonly NODE_ID_HOLDER_BITS: number;
@@ -122,14 +133,27 @@ export interface CellForms {
 	readonly node: number;
 	readonly unit: number;
 	readonly text: number;
-	/** Not a form: the slot admits a choice's blank arm, which a read takes for no child, so a tagless unit cell of 0 is that arm. */
+	/** Not a form: the slot admits a choice's blank arm, which a read takes for no child, so its cell never holds absent. */
 	readonly blank: number;
+}
+
+export interface SideRunFormat {
+	readonly fixed: readonly SideField[];
+	readonly slots: SideField;
+	readonly parent: number;
+	readonly node: number;
+	readonly depth: number;
+	readonly run: number;
+	readonly rowWords: number;
+	readonly kindMask: number;
+	readonly aliased: number;
+	readonly record: number;
 }
 
 /** The cell tags and address packing a record's words are read with. */
 export interface CellFormat {
-	/** The tag word a parsed cell opens with when its slot holds more than one form. */
-	readonly tag: { readonly absent: number; readonly node: number; readonly unit: number; readonly text: number };
+	/** The low two bits of a parsed cell, which name its form. */
+	readonly tag: { readonly built: number; readonly leaf: number; readonly missing: number; readonly text: number };
 	readonly forms: CellForms;
 	/** The chunk-0 offset a built blank arm's cell names: apart from word 0, an unset slot, and from every unit's kind. */
 	readonly blankUnit: number;
@@ -149,7 +173,7 @@ export interface CellFormat {
 	readonly chunkShift: number;
 	/** The side record's `at`, its first field: a parsed node's coordinate kind and its byte span. */
 	readonly sideAt: SideField;
-	/** The fields a side record holds before a list's delimiters setting, in its order, `at` first. */
+	/** The fields a side record holds before a list's delimiters setting, in its order. */
 	readonly sideBeforeDelimiter: readonly SideField[];
 	readonly sideDelimiter: number;
 	/** The side record's `sides`: the parsed node a built one stands for, by its tree, rows and byte span. */
@@ -162,6 +186,7 @@ export interface CellFormat {
 	readonly sideSeparatorKind: number;
 	readonly sideRows: SideRowFields;
 	readonly sideCodes: SideCodes;
+	readonly sideRun: SideRunFormat;
 	readonly nodeId: NodeIdFormat;
 }
 
@@ -208,9 +233,9 @@ export interface RecordListCell {
 }
 
 const CODEC_KEYS = [
-	'CELL_TAG_ABSENT',
-	'CELL_TAG_NODE',
-	'CELL_TAG_UNIT',
+	'CELL_TAG_BUILT',
+	'CELL_TAG_LEAF',
+	'CELL_TAG_MISSING',
 	'CELL_TAG_TEXT',
 	'CELL_FORM_NODE',
 	'CELL_FORM_UNIT',
@@ -271,6 +296,17 @@ const CODEC_KEYS = [
 	'SIDE_REPLACED_SIDE_BITS',
 	'SIDE_REPLACED_SLOT',
 	'SIDE_REPLACED_SITE_SHIFT',
+	'SIDE_FIELD_FLANKS',
+	'SIDE_FIELD_SLOTS',
+	'SIDE_WORDS_SLOT_ENTRY',
+	'SIDE_FIELD_PARENT',
+	'SIDE_FIELD_NODE',
+	'SIDE_FIELD_DEPTH',
+	'SIDE_FIELD_RUN',
+	'NODE_KIND_MASK',
+	'NODE_ALIASED',
+	'NODE_RECORD',
+	'RUN_ROW_WORDS',
 	'SOURCE_HEAD_BYTES',
 	'SOURCE_SIDE_BYTE',
 	'NODE_ID_HOLDER_BITS',
@@ -288,8 +324,16 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 	const exported = native as Partial<Record<(typeof CODEC_KEYS)[number], unknown>>;
 	if (!CODEC_KEYS.every((key) => typeof exported[key] === 'number')) return undefined;
 	const codec = exported as RecordCodecConstants;
+	const sideBeforeDelimiter = [
+		{ bit: codec.SIDE_FIELD_REPLACED, words: 1 },
+		{ bit: codec.SIDE_FIELD_AT, words: codec.SIDE_WORDS_AT },
+		{ bit: codec.SIDE_FIELD_EDGES, words: codec.SIDE_WORDS_EDGES },
+		{ bit: codec.SIDE_FIELD_SPAN, words: codec.SIDE_WORDS_SPAN },
+		{ bit: codec.SIDE_FIELD_SIDES, words: codec.SIDE_WORDS_SIDES },
+		{ bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE }
+	];
 	return {
-		tag: { absent: codec.CELL_TAG_ABSENT, node: codec.CELL_TAG_NODE, unit: codec.CELL_TAG_UNIT, text: codec.CELL_TAG_TEXT },
+		tag: { built: codec.CELL_TAG_BUILT, leaf: codec.CELL_TAG_LEAF, missing: codec.CELL_TAG_MISSING, text: codec.CELL_TAG_TEXT },
 		forms: { node: codec.CELL_FORM_NODE, unit: codec.CELL_FORM_UNIT, text: codec.CELL_FORM_TEXT, blank: codec.CELL_FORM_BLANK },
 		blankUnit: codec.CELL_BLANK_UNIT,
 		kindBits: codec.KIND_BITS,
@@ -310,13 +354,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		held: { record: codec.HELD_RECORD, run: codec.HELD_RUN, side: codec.HELD_SIDE, text: codec.HELD_TEXT, replaced: codec.HELD_REPLACED, dropped: codec.HELD_DROPPED },
 		chunkShift: codec.ARENA_CHUNK_SHIFT,
 		sideAt: { bit: codec.SIDE_FIELD_AT, words: codec.SIDE_WORDS_AT },
-		sideBeforeDelimiter: [
-			{ bit: codec.SIDE_FIELD_AT, words: codec.SIDE_WORDS_AT },
-			{ bit: codec.SIDE_FIELD_EDGES, words: codec.SIDE_WORDS_EDGES },
-			{ bit: codec.SIDE_FIELD_SPAN, words: codec.SIDE_WORDS_SPAN },
-			{ bit: codec.SIDE_FIELD_SIDES, words: codec.SIDE_WORDS_SIDES },
-			{ bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE }
-		],
+		sideBeforeDelimiter,
 		sideDelimiter: codec.SIDE_FIELD_DELIMITER,
 		sideSides: { bit: codec.SIDE_FIELD_SIDES, words: codec.SIDE_WORDS_SIDES },
 		sideSource: { bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE },
@@ -332,6 +370,18 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		sideSeparatorKind: codec.SIDE_FIELD_SEPARATOR_KIND,
 		sideRows: { next: codec.SIDE_FIELD_NEXT, leading: codec.SIDE_FIELD_LEADING, trailing: codec.SIDE_FIELD_TRAILING, inner: codec.SIDE_FIELD_INNER, sites: codec.SIDE_FIELD_SITES, siteWords: codec.SIDE_WORDS_SITE, siteSideBits: codec.SIDE_SITE_SIDE_BITS },
 		sideCodes: { leading: codec.SIDE_LEADING, trailing: codec.SIDE_TRAILING, inner: codec.SIDE_INNER },
+		sideRun: {
+			fixed: [...sideBeforeDelimiter, { bit: codec.SIDE_FIELD_DELIMITER, words: 1 }, { bit: codec.SIDE_FIELD_SEPARATOR_KIND, words: 1 }, { bit: codec.SIDE_FIELD_FLANKS, words: 1 }],
+			slots: { bit: codec.SIDE_FIELD_SLOTS, words: codec.SIDE_WORDS_SLOT_ENTRY },
+			parent: codec.SIDE_FIELD_PARENT,
+			node: codec.SIDE_FIELD_NODE,
+			depth: codec.SIDE_FIELD_DEPTH,
+			run: codec.SIDE_FIELD_RUN,
+			rowWords: codec.RUN_ROW_WORDS,
+			kindMask: codec.NODE_KIND_MASK,
+			aliased: codec.NODE_ALIASED,
+			record: codec.NODE_RECORD
+		},
 		nodeId: { holderBits: codec.NODE_ID_HOLDER_BITS, itemBits: codec.NODE_ID_ITEM_BITS, wordBits: codec.NODE_ID_WORD_BITS }
 	};
 }
@@ -381,77 +431,146 @@ export function addressOf(chunk: number, word: number, format: CellFormat): numb
 	return ((chunk << format.chunkShift) | word) >>> 0;
 }
 
-/** Whether a parsed cell of `forms` opens with a tag word: its slot holds more than one form, the blank flag left out. */
-export function isTagged(forms: number, format: CellFormat): boolean {
-	const named = forms & ~format.forms.blank;
-	return (named & (named - 1)) !== 0;
+export function builtUnitCell(address: number, format: CellFormat): Extract<RecordCell, { readonly form: 'unit' }> {
+	const kind = wordOf(address, format);
+	return { form: 'unit', kind: kind === format.blankUnit ? BLANK_KIND_ID : kind, row: undefined };
 }
 
-function taggedForm(tag: number, at: number, format: CellFormat): number {
-	const { tag: tags, forms } = format;
-	switch (tag) {
-		case tags.node:
-			return forms.node;
-		case tags.unit:
-			return forms.unit;
-		case tags.text:
-			return forms.text;
-		default:
-			throw new Error(`word ${at} holds cell tag ${tag}, which no record writer writes`);
+function oneWord(words: ArrayLike<number>, at: number, forms: number, format: CellFormat): void {
+	if ((forms & format.forms.text) === 0) return;
+	const second = cellWord(words, at, 1);
+	if (second !== 0) throw new Error(`word ${at + 1} holds ${second} after a one-word cell`);
+}
+
+function cellWord(words: ArrayLike<number>, at: number, n: number): number {
+	const value = words[at + n];
+	if (value === undefined) throw new Error(`a cell at word ${at} ends at word ${at + n}`);
+	return value;
+}
+
+function heldForm(form: number, forms: number, at: number): void {
+	if ((forms & form) === 0) throw new Error(`word ${at} holds a cell of form ${form}, which its slot of forms ${forms} does not hold`);
+}
+
+function cellRowOf(word: number, at: number): number {
+	const row = word >>> 2;
+	if (row === 0) throw new Error(`word ${at} names row 0, which no cell names`);
+	return row;
+}
+
+export function cellRow(records: RecordWords, holder: number, row: number): SideRow {
+	const { format } = records;
+	const run = format.sideRun;
+	const outside = (): Error => new Error(`a cell names row ${row}, which no row of its holder's run starts`);
+	const side = sideUnderRows(records, records.words(holder, 2)[wordOf(holder, format) + 1]!);
+	if (side === 0) throw outside();
+	const start = wordOf(side, format);
+	const word = (n: number): number => {
+		const value = records.words(side, n + 1)[start + n];
+		if (value === undefined) throw outside();
+		return value;
+	};
+	const mask = word(0);
+	let offset = 1;
+	for (const field of run.fixed) {
+		if (field.bit === format.sideAt.bit && row === 1) {
+			if ((mask & field.bit) === 0) throw outside();
+			return { kind: word(offset), span: { start: word(offset + 1), end: word(offset + 2) } };
+		}
+		if ((mask & field.bit) !== 0) offset += field.words;
 	}
-}
-
-function packed(word: number, at: number, format: CellFormat): { readonly kind: number; readonly row: number } {
-	const kind = kindField(word, format.kindBits);
-	const row = word >>> format.kindBits;
-	if (kind === 0 || kind === ERROR_KIND_ID || row === 0) throw new Error(`word ${at} packs kind ${kind} and row ${row}, which no parsed cell holds`);
-	return { kind, row };
-}
-
-function parsedRecord(first: number, address: number, end: number, at: number, format: CellFormat): RecordCell {
-	const kind = kindField(first, format.kindBits);
-	if (kind === BLANK_KIND_ID || kind === ERROR_KIND_ID || address === 0 || end !== 0) throw new Error(`word ${at} names record ${address} of kind ${kind}, which no parsed cell holds`);
-	return { form: 'child', kind, at: address, changed: { leading: false, trailing: false } };
+	if ((mask & run.slots.bit) !== 0) offset += 1 + word(offset) * run.slots.words;
+	if ((mask & run.parent) !== 0) offset += 1;
+	if ((mask & run.node) !== 0) offset += (word(offset) & run.aliased) !== 0 && (word(offset) & run.record) === 0 ? 2 : 1;
+	if ((mask & run.depth) !== 0) offset += 1;
+	if ((mask & run.run) === 0 || row < 2 || row - 2 + run.rowWords > word(offset)) throw outside();
+	const entry = offset + 1 + row - 2;
+	const facts = word(entry);
+	if ((facts & run.record) !== 0) throw outside();
+	const kind = (facts & run.aliased) !== 0 ? word(entry + run.rowWords) : facts & run.kindMask;
+	const span = { start: word(entry + 1), end: word(entry + 2) };
+	if (span.start > span.end) throw new Error(`a cell names row ${row}, which spans ${span.start} to ${span.end}, ending before it starts`);
+	return { kind, span };
 }
 
 /**
- * The parsed cell of a slot of `forms` whose words start at `at` in `words`, as the native hydration writes it.
+ * The parsed cell of a slot of `forms` whose words start at `at` in `words`, of the parsed record at `holder` in `records`, as the native hydration writes it: a child's kind from its record's header, a leaf's kind and span and a `MISSING` unit's kind from the row it names (`cellRow`).
  *
- * @throws When the cell holds a tag or a form its slot does not, a kind or row no parsed cell holds, or runs past `words`.
+ * @throws When the cell holds a form its slot does not, a row its holder's run does not start, a word no parsed writer writes, or runs past `words`.
  */
-export function decodeParsedCell(words: ArrayLike<number>, at: number, forms: number, format: CellFormat): RecordCell {
-	const first = words[at];
-	if (first === undefined) throw new Error(`no cell at word ${at}`);
-	const tagged = isTagged(forms, format);
-	if (tagged && first === format.tag.absent) return { form: 'absent' };
-	const form = tagged ? taggedForm(first, at, format) : forms & ~format.forms.blank;
-	if ((forms & form) === 0) throw new Error(`word ${at} holds a cell of form ${form}, which its slot of forms ${forms} does not hold`);
-	const start = tagged ? at + 1 : at;
-	const word = (n: number): number => {
-		const value = words[start + n];
-		if (value === undefined) throw new Error(`a cell at word ${at} ends at word ${start + n}`);
-		return value;
-	};
-	if (form === format.forms.unit && (forms & format.forms.blank) !== 0 && word(0) === 0) return { form: 'unit', kind: BLANK_KIND_ID, row: undefined };
-	if (!tagged && first === 0) return { form: 'absent' };
-	switch (form) {
-		case format.forms.node: {
-			if (word(0) >>> format.kindBits === 0) return parsedRecord(word(0), word(1), word(2), at, format);
-			const { kind, row } = packed(word(0), at, format);
-			return { form: 'parsedLeaf', kind, span: { start: word(1), end: word(2) }, row };
+export function decodeParsedCell(records: RecordWords, holder: number, words: ArrayLike<number>, at: number, forms: number): RecordCell {
+	const { format } = records;
+	const first = cellWord(words, at, 0);
+	switch (first & 3) {
+		case format.tag.leaf: {
+			heldForm(format.forms.node, forms, at);
+			oneWord(words, at, forms, format);
+			const row = cellRowOf(first, at);
+			return { form: 'parsedLeaf', ...cellRow(records, holder, row), row };
 		}
-		case format.forms.unit: {
-			if (word(0) >>> format.kindBits !== 0) return { form: 'unit', ...packed(word(0), at, format) };
-			const kind = kindField(word(0), format.kindBits);
-			if (kind === BLANK_KIND_ID || kind === ERROR_KIND_ID) throw new Error(`word ${at} holds unit kind ${kind}, which no parsed cell holds`);
-			return { form: 'unit', kind, row: undefined };
+		case format.tag.missing: {
+			heldForm(format.forms.unit, forms, at);
+			oneWord(words, at, forms, format);
+			const row = cellRowOf(first, at);
+			return { form: 'unit', kind: cellRow(records, holder, row).kind, row };
 		}
-		case format.forms.text: {
-			return { form: 'parsedText', span: { start: word(0) - 1, end: word(1) } };
+		case format.tag.text: {
+			heldForm(format.forms.text, forms, at);
+			const start = cellWord(words, at, 1);
+			const end = start + (first >>> 2);
+			if (end > 0xffffffff) throw new Error(`word ${at} holds a captured string past the end of a source`);
+			return { form: 'parsedText', span: { start, end } };
 		}
-		default:
-			throw new Error(`a slot of forms ${forms} names no form a parsed cell holds`);
+		default: {
+			oneWord(words, at, forms, format);
+			if (first === 0) {
+				if ((forms & format.forms.blank) !== 0) throw new Error(`word ${at} holds absent in a slot that admits a blank arm`);
+				return { form: 'absent' };
+			}
+			const address = first >>> 2;
+			if (chunkOf(address, format) === 0) {
+				const unit = builtUnitCell(address, format);
+				heldForm(unit.kind === BLANK_KIND_ID ? format.forms.blank : format.forms.unit, forms, at);
+				return unit;
+			}
+			heldForm(format.forms.node, forms, at);
+			const kind = headerKind(records.words(address, 1)[wordOf(address, format)]!, format);
+			if (kind === BLANK_KIND_ID || kind === ERROR_KIND_ID) throw new Error(`word ${at} names record ${address} of kind ${kind}, which no parsed cell holds`);
+			return { form: 'child', kind, at: address, changed: { leading: false, trailing: false } };
+		}
 	}
+}
+
+export function packedSite(site: CellSite | undefined, format: NodeIdFormat): number {
+	if (site === undefined) return 0;
+	const [word, item] = site;
+	const wordMask = (1 << format.wordBits) - 1;
+	if (word === 0 || (word & wordMask) !== word) throw new Error(`a site names word ${word}, where a record in arena storage holds a cell only at a whole word from 1 to ${wordMask}`);
+	if ((item & ((1 << format.itemBits) - 1)) !== item) throw new Error(Number.isInteger(item) && item > 0 ? leafItemPastNames(item, format) : `a site names item ${item}, which is no whole number`);
+	return (item << format.wordBits) | word;
+}
+
+export function unpackedSite(site: number, format: NodeIdFormat): readonly [word: number, item: number] {
+	return [site & ((1 << format.wordBits) - 1), site >>> format.wordBits];
+}
+
+export function decodeLinkedLeaf(records: RecordWords, at: number, kind: number, changed: { readonly leading: boolean; readonly trailing: boolean }): RecordCell {
+	const { format } = records;
+	const start = wordOf(at, format);
+	const link = records.words(at, format.linkWords);
+	const holder = link[start + 1]!;
+	if (holder === 0) throw new Error(`the link record at ${at} names no holder`);
+	const packed = link[start + 2]!;
+	if (packed !== 0) {
+		const { holderBits, itemBits, wordBits } = format.nodeId;
+		if (holder >>> holderBits !== 0) throw new Error(`the link record at ${at} names ${holder}, a holder past what a node's id holds`);
+		if ((packed & ((1 << wordBits) - 1)) === 0) throw new Error(`the link record at ${at} names a site at word 0, its holder's header`);
+		if (packed >>> (wordBits + itemBits) !== 0) throw new Error(`the link record at ${at} names item ${packed >>> wordBits}, an item past what a node's id holds`);
+	}
+	const site = packed === 0 ? undefined : unpackedSite(packed, format.nodeId);
+	const span = { start: link[start + 3]!, end: link[start + 4]! };
+	if (span.start > span.end) throw new Error(`the link record at ${at} spans ${span.start} to ${span.end}, ending before it starts`);
+	return { form: 'linkedLeaf', kind, at, holder, site, span, changed };
 }
 
 /**

@@ -47,10 +47,10 @@ fn cells_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, at: Address
     for cell in shape.cells {
         let held = &words[cell.word as usize..(cell.word + cell.width) as usize];
         match cell.run {
-            None => cells.push(Cell::decode_parsed(held, *cell, G::KIND_BITS).expect("a cell")),
+            None => cells.push(Cell::decode_parsed(held, *cell, at, arena, G::KIND_BITS).expect("a cell")),
             Some(width) if held[0] != 0 => {
                 for item in ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items") {
-                    cells.push(Cell::decode_parsed(item, *cell, G::KIND_BITS).expect("an item"));
+                    cells.push(Cell::decode_parsed(item, *cell, at, arena, G::KIND_BITS).expect("an item"));
                 }
             }
             Some(_) => {}
@@ -473,8 +473,8 @@ fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: Node
             let cell = *shape.cells.iter().find(|cell| cell.word == site.word).expect("the unit's cell");
             let held = &words[cell.word as usize..(cell.word + cell.width) as usize];
             let value = match cell.run {
-                None => Cell::decode_parsed(held, cell, G::KIND_BITS),
-                Some(width) => Cell::decode_parsed(ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items").nth(site.item.0 as usize).expect("the unit's item"), cell, G::KIND_BITS),
+                None => Cell::decode_parsed(held, cell, site.holder, arena, G::KIND_BITS),
+                Some(width) => Cell::decode_parsed(ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items").nth(site.item.0 as usize).expect("the unit's item"), cell, site.holder, arena, G::KIND_BITS),
             };
             (value.expect("a cell").kind().expect("a unit's kind"), None)
         }

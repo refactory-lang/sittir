@@ -6,7 +6,7 @@
 export const RECORD_HEADER_WORDS = 2;
 
 export const records = {
-	ProgramNode: { words: 3, builtWords: 3, toplevel_statements: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
+	ProgramNode: { words: 3, builtWords: 3, toplevel_statements: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	HexIntegerLiteralNode: { words: 2, builtWords: 2 },
 	OctalIntegerLiteralNode: {
 		words: 10,
@@ -24,8 +24,8 @@ export const records = {
 		suffix: { word: 6, width: 2, forms: 4, built: 4 },
 		verbatim: { word: 8, width: 2, forms: 4, built: 5 }
 	},
-	DecimalFloatingPointLiteralNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
-	HexFloatingPointLiteralNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
+	DecimalFloatingPointLiteralNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
+	HexFloatingPointLiteralNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
 	CharacterLiteralNode: {
 		words: 6,
 		builtWords: 4,
@@ -34,8 +34,8 @@ export const records = {
 	},
 	StringFragmentNode: { words: 2, builtWords: 2 },
 	MultilineStringFragmentNode: { words: 2, builtWords: 2 },
-	StringInterpolationNode: { words: 6, builtWords: 3, expression: { word: 2, width: 4, forms: 3, built: 2 } },
-	MultilineStringLiteralArm1Node: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
+	StringInterpolationNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, forms: 3, built: 2 } },
+	MultilineStringLiteralArm1Node: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
 	EscapeSequenceTextNode: {
 		words: 6,
 		builtWords: 4,
@@ -43,526 +43,526 @@ export const records = {
 		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
 	},
 	CastExpressionNode: {
-		words: 10,
+		words: 5,
 		builtWords: 5,
-		type_: { word: 2, width: 1, run: 4, forms: 3, built: 2 },
-		value: { word: 3, width: 4, forms: 3, built: 3 },
-		cast_expression_arm: { word: 7, width: 3, forms: 1, built: 4 }
+		type_: { word: 2, width: 1, run: 1, forms: 3, built: 2 },
+		value: { word: 3, width: 1, forms: 3, built: 3 },
+		cast_expression_arm: { word: 4, width: 1, forms: 1, built: 4 }
 	},
 	AssignmentExpressionNode: {
-		words: 10,
+		words: 5,
 		builtWords: 5,
-		left: { word: 2, width: 3, forms: 1, built: 2 },
-		operator: { word: 5, width: 1, forms: 2, built: 3 },
-		right: { word: 6, width: 4, forms: 3, built: 4 }
+		left: { word: 2, width: 1, forms: 1, built: 2 },
+		operator: { word: 3, width: 1, forms: 2, built: 3 },
+		right: { word: 4, width: 1, forms: 3, built: 4 }
 	},
 	BinaryExpressionNode: {
-		words: 11,
+		words: 5,
 		builtWords: 5,
-		left: { word: 2, width: 4, forms: 3, built: 2 },
-		operator: { word: 6, width: 1, forms: 2, built: 3 },
-		right: { word: 7, width: 4, forms: 3, built: 4 }
+		left: { word: 2, width: 1, forms: 3, built: 2 },
+		operator: { word: 3, width: 1, forms: 2, built: 3 },
+		right: { word: 4, width: 1, forms: 3, built: 4 }
 	},
 	InstanceofExpressionNode: {
-		words: 10,
+		words: 4,
 		builtWords: 4,
-		left: { word: 2, width: 4, forms: 3, built: 2 },
-		right: { word: 6, width: 4, forms: 3, built: 3 }
+		left: { word: 2, width: 1, forms: 3, built: 2 },
+		right: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	LambdaExpressionNode: {
-		words: 9,
+		words: 4,
 		builtWords: 4,
-		parameters: { word: 2, width: 3, forms: 1, built: 2 },
-		body: { word: 5, width: 4, forms: 3, built: 3 }
+		parameters: { word: 2, width: 1, forms: 1, built: 2 },
+		body: { word: 3, width: 1, forms: 3, built: 3 }
 	},
-	InferredParametersNode: { words: 3, builtWords: 3, element: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
+	InferredParametersNode: { words: 3, builtWords: 3, element: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	TernaryExpressionNode: {
-		words: 14,
+		words: 5,
 		builtWords: 5,
-		condition: { word: 2, width: 4, forms: 3, built: 2 },
-		consequence: { word: 6, width: 4, forms: 3, built: 3 },
-		alternative: { word: 10, width: 4, forms: 3, built: 4 }
+		condition: { word: 2, width: 1, forms: 3, built: 2 },
+		consequence: { word: 3, width: 1, forms: 3, built: 3 },
+		alternative: { word: 4, width: 1, forms: 3, built: 4 }
 	},
 	UnaryExpressionNode: {
-		words: 7,
+		words: 4,
 		builtWords: 4,
 		operator: { word: 2, width: 1, forms: 2, built: 2 },
-		operand: { word: 3, width: 4, forms: 3, built: 3 }
+		operand: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ArrayCreationExpressionNode: {
-		words: 10,
+		words: 5,
 		builtWords: 5,
-		annotations: { word: 2, width: 1, run: 3, forms: 1, built: 2 },
-		type_: { word: 3, width: 4, forms: 3, built: 3 },
-		content: { word: 7, width: 3, forms: 1, built: 4 }
+		annotations: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		type_: { word: 3, width: 1, forms: 3, built: 3 },
+		content: { word: 4, width: 1, forms: 1, built: 4 }
 	},
 	DimensionsExprNode: {
-		words: 7,
+		words: 4,
 		builtWords: 4,
-		annotations: { word: 2, width: 1, run: 3, forms: 1, built: 2 },
-		expression: { word: 3, width: 4, forms: 3, built: 3 }
+		annotations: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		expression: { word: 3, width: 1, forms: 3, built: 3 }
 	},
-	ParenthesizedExpressionNode: { words: 6, builtWords: 3, expression: { word: 2, width: 4, forms: 3, built: 2 } },
-	ClassLiteralNode: { words: 6, builtWords: 3, content: { word: 2, width: 4, forms: 3, built: 2 } },
-	ObjectCreationExpressionNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
+	ParenthesizedExpressionNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, forms: 3, built: 2 } },
+	ClassLiteralNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
+	ObjectCreationExpressionNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
 	UnqualifiedObjectCreationExpressionNode: {
-		words: 16,
+		words: 7,
 		builtWords: 7,
-		annotations: { word: 2, width: 1, run: 3, forms: 1, built: 2 },
-		type_arguments: { word: 3, width: 3, forms: 1, built: 3 },
-		type_: { word: 6, width: 4, forms: 3, built: 4 },
-		arguments: { word: 10, width: 3, forms: 1, built: 5 },
-		class_body: { word: 13, width: 3, forms: 1, built: 6 }
+		annotations: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		type_arguments: { word: 3, width: 1, forms: 1, built: 3 },
+		type_: { word: 4, width: 1, forms: 3, built: 4 },
+		arguments: { word: 5, width: 1, forms: 1, built: 5 },
+		class_body: { word: 6, width: 1, forms: 1, built: 6 }
 	},
 	FieldAccessNode: {
-		words: 9,
+		words: 4,
 		builtWords: 4,
-		object: { word: 2, width: 4, forms: 3, built: 2 },
-		property: { word: 6, width: 3, forms: 1, built: 3 }
+		object: { word: 2, width: 1, forms: 3, built: 2 },
+		property: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	TemplateExpressionNode: {
-		words: 9,
+		words: 4,
 		builtWords: 4,
-		template_processor: { word: 2, width: 4, forms: 3, built: 2 },
-		template_argument: { word: 6, width: 3, forms: 1, built: 3 }
+		template_processor: { word: 2, width: 1, forms: 3, built: 2 },
+		template_argument: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	ArrayAccessNode: {
-		words: 10,
+		words: 4,
 		builtWords: 4,
-		array: { word: 2, width: 4, forms: 3, built: 2 },
-		index: { word: 6, width: 4, forms: 3, built: 3 }
+		array: { word: 2, width: 1, forms: 3, built: 2 },
+		index: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	MethodInvocationNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 3, forms: 1, built: 2 },
-		arguments: { word: 5, width: 3, forms: 1, built: 3 }
+		content: { word: 2, width: 1, forms: 1, built: 2 },
+		arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	ArgumentListNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
+	ArgumentListNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	MethodReferenceNode: {
-		words: 13,
+		words: 5,
 		builtWords: 5,
-		content: { word: 2, width: 4, forms: 3, built: 2 },
-		type_arguments: { word: 6, width: 3, forms: 1, built: 3 },
-		name: { word: 9, width: 4, forms: 3, built: 4 }
+		content: { word: 2, width: 1, forms: 3, built: 2 },
+		type_arguments: { word: 3, width: 1, forms: 1, built: 3 },
+		name: { word: 4, width: 1, forms: 3, built: 4 }
 	},
-	TypeArgumentsNode: { words: 3, builtWords: 3, element: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
+	TypeArgumentsNode: { words: 3, builtWords: 3, element: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	WildcardNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		annotations: { word: 2, width: 1, run: 3, forms: 1, built: 2 },
-		wildcard_bounds: { word: 3, width: 3, forms: 1, built: 3 }
+		annotations: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		wildcard_bounds: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	WildcardBoundsNode: { words: 6, builtWords: 3, content: { word: 2, width: 4, forms: 3, built: 2 } },
-	DimensionsNode: { words: 3, builtWords: 3, annotations: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
+	WildcardBoundsNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
+	DimensionsNode: { words: 3, builtWords: 3, annotations: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	SwitchExpressionNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		condition: { word: 2, width: 3, forms: 1, built: 2 },
-		body: { word: 5, width: 3, forms: 1, built: 3 }
+		condition: { word: 2, width: 1, forms: 1, built: 2 },
+		body: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	SwitchBlockNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
+	SwitchBlockNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	SwitchBlockStatementGroupNode: {
 		words: 4,
 		builtWords: 4,
-		switch_label: { word: 2, width: 1, run: 3, forms: 1, built: 2 },
-		statements: { word: 3, width: 1, run: 4, forms: 3, built: 3 }
+		switch_label: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		statements: { word: 3, width: 1, run: 1, forms: 3, built: 3 }
 	},
 	SwitchRuleNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		switch_label: { word: 2, width: 3, forms: 1, built: 2 },
-		content: { word: 5, width: 3, forms: 1, built: 3 }
+		switch_label: { word: 2, width: 1, forms: 1, built: 2 },
+		content: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	SwitchLabelNode: { words: 6, builtWords: 3, switch_label_arm: { word: 2, width: 4, forms: 3, built: 2 } },
-	PatternNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
+	SwitchLabelNode: { words: 3, builtWords: 3, switch_label_arm: { word: 2, width: 1, forms: 3, built: 2 } },
+	PatternNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
 	TypePatternNode: {
-		words: 10,
+		words: 5,
 		builtWords: 5,
 		final_: { word: 2, bit: 0 },
-		type_: { word: 3, width: 4, forms: 3, built: 3 },
-		name: { word: 7, width: 3, forms: 1, built: 4 }
+		type_: { word: 3, width: 1, forms: 3, built: 3 },
+		name: { word: 4, width: 1, forms: 1, built: 4 }
 	},
 	RecordPatternNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 3, forms: 1, built: 2 },
-		record_pattern_body: { word: 5, width: 3, forms: 1, built: 3 }
+		content: { word: 2, width: 1, forms: 1, built: 2 },
+		record_pattern_body: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	RecordPatternBodyNode: { words: 3, builtWords: 3, element: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
-	RecordPatternComponentNode: { words: 6, builtWords: 3, content: { word: 2, width: 4, forms: 3, built: 2 } },
-	GuardNode: { words: 6, builtWords: 3, expression: { word: 2, width: 4, forms: 3, built: 2 } },
-	BlockNode: { words: 3, builtWords: 3, statements: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
-	ExpressionStatementNode: { words: 6, builtWords: 3, expression: { word: 2, width: 4, forms: 3, built: 2 } },
+	RecordPatternBodyNode: { words: 3, builtWords: 3, element: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
+	RecordPatternComponentNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
+	GuardNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, forms: 3, built: 2 } },
+	BlockNode: { words: 3, builtWords: 3, statements: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
+	ExpressionStatementNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, forms: 3, built: 2 } },
 	LabeledStatementNode: {
-		words: 9,
+		words: 4,
 		builtWords: 4,
-		identifier: { word: 2, width: 3, forms: 1, built: 2 },
-		statement: { word: 5, width: 4, forms: 3, built: 3 }
+		identifier: { word: 2, width: 1, forms: 1, built: 2 },
+		statement: { word: 3, width: 1, forms: 3, built: 3 }
 	},
-	AssertStatementNode: { words: 6, builtWords: 3, content: { word: 2, width: 4, forms: 3, built: 2 } },
+	AssertStatementNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
 	DoStatementNode: {
-		words: 9,
+		words: 4,
 		builtWords: 4,
-		body: { word: 2, width: 4, forms: 3, built: 2 },
-		condition: { word: 6, width: 3, forms: 1, built: 3 }
+		body: { word: 2, width: 1, forms: 3, built: 2 },
+		condition: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	BreakStatementNode: { words: 5, builtWords: 3, label: { word: 2, width: 3, forms: 1, built: 2 } },
-	ContinueStatementNode: { words: 5, builtWords: 3, label: { word: 2, width: 3, forms: 1, built: 2 } },
-	ReturnStatementNode: { words: 6, builtWords: 3, expression: { word: 2, width: 4, forms: 3, built: 2 } },
-	YieldStatementNode: { words: 6, builtWords: 3, expression: { word: 2, width: 4, forms: 3, built: 2 } },
+	BreakStatementNode: { words: 3, builtWords: 3, label: { word: 2, width: 1, forms: 1, built: 2 } },
+	ContinueStatementNode: { words: 3, builtWords: 3, label: { word: 2, width: 1, forms: 1, built: 2 } },
+	ReturnStatementNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, forms: 3, built: 2 } },
+	YieldStatementNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, forms: 3, built: 2 } },
 	SynchronizedStatementNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		parenthesized_expression: { word: 2, width: 3, forms: 1, built: 2 },
-		body: { word: 5, width: 3, forms: 1, built: 3 }
+		parenthesized_expression: { word: 2, width: 1, forms: 1, built: 2 },
+		body: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	ThrowStatementNode: { words: 6, builtWords: 3, expression: { word: 2, width: 4, forms: 3, built: 2 } },
+	ThrowStatementNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, forms: 3, built: 2 } },
 	CatchClauseNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		catch_formal_parameter: { word: 2, width: 3, forms: 1, built: 2 },
-		body: { word: 5, width: 3, forms: 1, built: 3 }
+		catch_formal_parameter: { word: 2, width: 1, forms: 1, built: 2 },
+		body: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	CatchFormalParameterNode: {
-		words: 15,
+		words: 6,
 		builtWords: 6,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		catch_type: { word: 5, width: 3, forms: 1, built: 3 },
-		name: { word: 8, width: 4, forms: 3, built: 4 },
-		dimensions: { word: 12, width: 3, forms: 1, built: 5 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		catch_type: { word: 3, width: 1, forms: 1, built: 3 },
+		name: { word: 4, width: 1, forms: 3, built: 4 },
+		dimensions: { word: 5, width: 1, forms: 1, built: 5 }
 	},
-	CatchTypeNode: { words: 3, builtWords: 3, unannotated_type: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
-	FinallyClauseNode: { words: 5, builtWords: 3, block: { word: 2, width: 3, forms: 1, built: 2 } },
+	CatchTypeNode: { words: 3, builtWords: 3, unannotated_type: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
+	FinallyClauseNode: { words: 3, builtWords: 3, block: { word: 2, width: 1, forms: 1, built: 2 } },
 	TryWithResourcesStatementNode: {
-		words: 12,
+		words: 6,
 		builtWords: 6,
-		resources: { word: 2, width: 3, forms: 1, built: 2 },
-		body: { word: 5, width: 3, forms: 1, built: 3 },
-		catch_clause: { word: 8, width: 1, run: 3, forms: 1, built: 4 },
-		finally_clause: { word: 9, width: 3, forms: 1, built: 5 }
+		resources: { word: 2, width: 1, forms: 1, built: 2 },
+		body: { word: 3, width: 1, forms: 1, built: 3 },
+		catch_clause: { word: 4, width: 1, run: 1, forms: 1, built: 4 },
+		finally_clause: { word: 5, width: 1, forms: 1, built: 5 }
 	},
-	ResourceSpecificationNode: { words: 5, builtWords: 3, resources: { word: 2, width: 3, forms: 1, built: 2 } },
-	ResourceNode: { words: 5, builtWords: 3, content: { word: 2, width: 3, forms: 1, built: 2 } },
+	ResourceSpecificationNode: { words: 3, builtWords: 3, resources: { word: 2, width: 1, forms: 1, built: 2 } },
+	ResourceNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
 	IfStatementNode: {
-		words: 13,
+		words: 5,
 		builtWords: 5,
-		condition: { word: 2, width: 3, forms: 1, built: 2 },
-		consequence: { word: 5, width: 4, forms: 3, built: 3 },
-		alternative: { word: 9, width: 4, forms: 3, built: 4 }
+		condition: { word: 2, width: 1, forms: 1, built: 2 },
+		consequence: { word: 3, width: 1, forms: 3, built: 3 },
+		alternative: { word: 4, width: 1, forms: 3, built: 4 }
 	},
 	WhileStatementNode: {
-		words: 9,
+		words: 4,
 		builtWords: 4,
-		condition: { word: 2, width: 3, forms: 1, built: 2 },
-		body: { word: 5, width: 4, forms: 3, built: 3 }
+		condition: { word: 2, width: 1, forms: 1, built: 2 },
+		body: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ForStatementNode: {
-		words: 14,
+		words: 6,
 		builtWords: 6,
-		content: { word: 2, width: 3, forms: 1, built: 2 },
-		condition: { word: 5, width: 4, forms: 3, built: 3 },
-		update: { word: 9, width: 1, run: 4, forms: 3, built: 4 },
-		body: { word: 10, width: 4, forms: 3, built: 5 }
+		content: { word: 2, width: 1, forms: 1, built: 2 },
+		condition: { word: 3, width: 1, forms: 3, built: 3 },
+		update: { word: 4, width: 1, run: 1, forms: 3, built: 4 },
+		body: { word: 5, width: 1, forms: 3, built: 5 }
 	},
 	EnhancedForStatementNode: {
-		words: 24,
-		builtWords: 8,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		type_: { word: 5, width: 4, forms: 3, built: 3 },
-		name: { word: 9, width: 4, forms: 3, built: 4 },
-		dimensions: { word: 13, width: 3, forms: 1, built: 5 },
-		value: { word: 16, width: 4, forms: 3, built: 6 },
-		body: { word: 20, width: 4, forms: 3, built: 7 }
-	},
-	MarkerAnnotationNode: { words: 5, builtWords: 3, name: { word: 2, width: 3, forms: 1, built: 2 } },
-	AnnotationNode: {
 		words: 8,
-		builtWords: 4,
-		name: { word: 2, width: 3, forms: 1, built: 2 },
-		arguments: { word: 5, width: 3, forms: 1, built: 3 }
+		builtWords: 8,
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		type_: { word: 3, width: 1, forms: 3, built: 3 },
+		name: { word: 4, width: 1, forms: 3, built: 4 },
+		dimensions: { word: 5, width: 1, forms: 1, built: 5 },
+		value: { word: 6, width: 1, forms: 3, built: 6 },
+		body: { word: 7, width: 1, forms: 3, built: 7 }
 	},
-	AnnotationArgumentListNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
-	ElementValuePairNode: {
-		words: 9,
+	MarkerAnnotationNode: { words: 3, builtWords: 3, name: { word: 2, width: 1, forms: 1, built: 2 } },
+	AnnotationNode: {
+		words: 4,
 		builtWords: 4,
-		key: { word: 2, width: 3, forms: 1, built: 2 },
-		value: { word: 5, width: 4, forms: 3, built: 3 }
+		name: { word: 2, width: 1, forms: 1, built: 2 },
+		arguments: { word: 3, width: 1, forms: 1, built: 3 }
+	},
+	AnnotationArgumentListNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
+	ElementValuePairNode: {
+		words: 4,
+		builtWords: 4,
+		key: { word: 2, width: 1, forms: 1, built: 2 },
+		value: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ElementValueArrayInitializerNode: {
-		words: 5,
+		words: 3,
 		builtWords: 3,
-		element_values: { word: 2, width: 3, forms: 1, built: 2 }
+		element_values: { word: 2, width: 1, forms: 1, built: 2 }
 	},
 	ModuleDeclarationNode: {
-		words: 10,
-		builtWords: 6,
-		annotations: { word: 3, width: 1, run: 3, forms: 1, built: 3 },
-		reflective: { word: 2, bit: 0 },
-		name: { word: 4, width: 3, forms: 1, built: 4 },
-		body: { word: 7, width: 3, forms: 1, built: 5 }
-	},
-	ModuleBodyNode: { words: 3, builtWords: 3, module_directives: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
-	RequiresModuleDirectiveNode: {
 		words: 6,
+		builtWords: 6,
+		annotations: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
+		reflective: { word: 2, bit: 0 },
+		name: { word: 4, width: 1, forms: 1, built: 4 },
+		body: { word: 5, width: 1, forms: 1, built: 5 }
+	},
+	ModuleBodyNode: { words: 3, builtWords: 3, module_directives: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
+	RequiresModuleDirectiveNode: {
+		words: 4,
 		builtWords: 4,
 		modifiers: { word: 2, width: 1, run: 1, forms: 2, built: 2 },
-		module: { word: 3, width: 3, forms: 1, built: 3 }
+		module: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	ExportsModuleDirectiveNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		package: { word: 2, width: 3, forms: 1, built: 2 },
-		modules: { word: 5, width: 1, run: 3, forms: 1, built: 3 }
+		package: { word: 2, width: 1, forms: 1, built: 2 },
+		modules: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
 	},
 	OpensModuleDirectiveNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		package: { word: 2, width: 3, forms: 1, built: 2 },
-		modules: { word: 5, width: 1, run: 3, forms: 1, built: 3 }
+		package: { word: 2, width: 1, forms: 1, built: 2 },
+		modules: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
 	},
-	UsesModuleDirectiveNode: { words: 5, builtWords: 3, type_: { word: 2, width: 3, forms: 1, built: 2 } },
+	UsesModuleDirectiveNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 1, built: 2 } },
 	ProvidesModuleDirectiveNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		provided: { word: 2, width: 3, forms: 1, built: 2 },
-		provider: { word: 5, width: 1, run: 3, forms: 1, built: 3 }
+		provided: { word: 2, width: 1, forms: 1, built: 2 },
+		provider: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
 	},
 	PackageDeclarationNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		annotations: { word: 2, width: 1, run: 3, forms: 1, built: 2 },
-		name: { word: 3, width: 3, forms: 1, built: 3 }
+		annotations: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		name: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	ImportDeclarationNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
 		static_: { word: 2, bit: 0 },
-		argument: { word: 3, width: 3, forms: 1, built: 3 }
+		argument: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	AsteriskNode: { words: 5, builtWords: 3, path: { word: 2, width: 3, forms: 1, built: 2 } },
+	AsteriskNode: { words: 3, builtWords: 3, path: { word: 2, width: 1, forms: 1, built: 2 } },
 	EnumDeclarationNode: {
-		words: 14,
+		words: 6,
 		builtWords: 6,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		name: { word: 5, width: 3, forms: 1, built: 3 },
-		interfaces: { word: 8, width: 3, forms: 1, built: 4 },
-		body: { word: 11, width: 3, forms: 1, built: 5 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		name: { word: 3, width: 1, forms: 1, built: 3 },
+		interfaces: { word: 4, width: 1, forms: 1, built: 4 },
+		body: { word: 5, width: 1, forms: 1, built: 5 }
 	},
 	EnumBodyNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		enum_constants: { word: 2, width: 3, forms: 1, built: 2 },
-		enum_body_declarations: { word: 5, width: 3, forms: 1, built: 3 }
+		enum_constants: { word: 2, width: 1, forms: 1, built: 2 },
+		enum_body_declarations: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	EnumBodyDeclarationsNode: {
 		words: 3,
 		builtWords: 3,
-		class_body_declarations: { word: 2, width: 1, run: 4, forms: 3, built: 2 }
+		class_body_declarations: { word: 2, width: 1, run: 1, forms: 3, built: 2 }
 	},
 	EnumConstantNode: {
-		words: 14,
+		words: 6,
 		builtWords: 6,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		name: { word: 5, width: 3, forms: 1, built: 3 },
-		arguments: { word: 8, width: 3, forms: 1, built: 4 },
-		body: { word: 11, width: 3, forms: 1, built: 5 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		name: { word: 3, width: 1, forms: 1, built: 3 },
+		arguments: { word: 4, width: 1, forms: 1, built: 4 },
+		body: { word: 5, width: 1, forms: 1, built: 5 }
 	},
 	ClassDeclarationNode: {
-		words: 23,
-		builtWords: 9,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		name: { word: 5, width: 3, forms: 1, built: 3 },
-		type_parameters: { word: 8, width: 3, forms: 1, built: 4 },
-		extends: { word: 11, width: 3, forms: 1, built: 5 },
-		implements: { word: 14, width: 3, forms: 1, built: 6 },
-		permits: { word: 17, width: 3, forms: 1, built: 7 },
-		body: { word: 20, width: 3, forms: 1, built: 8 }
-	},
-	ModifiersNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
-	TypeParametersNode: { words: 3, builtWords: 3, type_parameter: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
-	TypeParameterNode: {
 		words: 9,
-		builtWords: 5,
-		annotations: { word: 2, width: 1, run: 3, forms: 1, built: 2 },
-		identifier: { word: 3, width: 3, forms: 1, built: 3 },
-		bounds: { word: 6, width: 3, forms: 1, built: 4 }
+		builtWords: 9,
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		name: { word: 3, width: 1, forms: 1, built: 3 },
+		type_parameters: { word: 4, width: 1, forms: 1, built: 4 },
+		extends: { word: 5, width: 1, forms: 1, built: 5 },
+		implements: { word: 6, width: 1, forms: 1, built: 6 },
+		permits: { word: 7, width: 1, forms: 1, built: 7 },
+		body: { word: 8, width: 1, forms: 1, built: 8 }
 	},
-	TypeBoundNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
-	SuperclassNode: { words: 6, builtWords: 3, type_: { word: 2, width: 4, forms: 3, built: 2 } },
-	SuperInterfacesNode: { words: 5, builtWords: 3, type_list: { word: 2, width: 3, forms: 1, built: 2 } },
-	TypeListNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
-	PermitsNode: { words: 5, builtWords: 3, type_list: { word: 2, width: 3, forms: 1, built: 2 } },
+	ModifiersNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
+	TypeParametersNode: { words: 3, builtWords: 3, type_parameter: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
+	TypeParameterNode: {
+		words: 5,
+		builtWords: 5,
+		annotations: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		identifier: { word: 3, width: 1, forms: 1, built: 3 },
+		bounds: { word: 4, width: 1, forms: 1, built: 4 }
+	},
+	TypeBoundNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
+	SuperclassNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
+	SuperInterfacesNode: { words: 3, builtWords: 3, type_list: { word: 2, width: 1, forms: 1, built: 2 } },
+	TypeListNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
+	PermitsNode: { words: 3, builtWords: 3, type_list: { word: 2, width: 1, forms: 1, built: 2 } },
 	ClassBodyNode: {
 		words: 3,
 		builtWords: 3,
-		class_body_declarations: { word: 2, width: 1, run: 4, forms: 3, built: 2 }
+		class_body_declarations: { word: 2, width: 1, run: 1, forms: 3, built: 2 }
 	},
-	StaticInitializerNode: { words: 5, builtWords: 3, block: { word: 2, width: 3, forms: 1, built: 2 } },
+	StaticInitializerNode: { words: 3, builtWords: 3, block: { word: 2, width: 1, forms: 1, built: 2 } },
 	ConstructorDeclarationNode: {
-		words: 20,
+		words: 8,
 		builtWords: 8,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		type_parameters: { word: 5, width: 3, forms: 1, built: 3 },
-		name: { word: 8, width: 3, forms: 1, built: 4 },
-		parameters: { word: 11, width: 3, forms: 1, built: 5 },
-		throws: { word: 14, width: 3, forms: 1, built: 6 },
-		body: { word: 17, width: 3, forms: 1, built: 7 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		type_parameters: { word: 3, width: 1, forms: 1, built: 3 },
+		name: { word: 4, width: 1, forms: 1, built: 4 },
+		parameters: { word: 5, width: 1, forms: 1, built: 5 },
+		throws: { word: 6, width: 1, forms: 1, built: 6 },
+		body: { word: 7, width: 1, forms: 1, built: 7 }
 	},
 	ConstructorBodyNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		explicit_constructor_invocation: { word: 2, width: 3, forms: 1, built: 2 },
-		statements: { word: 5, width: 1, run: 4, forms: 3, built: 3 }
+		explicit_constructor_invocation: { word: 2, width: 1, forms: 1, built: 2 },
+		statements: { word: 3, width: 1, run: 1, forms: 3, built: 3 }
 	},
 	ExplicitConstructorInvocationNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 3, forms: 1, built: 2 },
-		arguments: { word: 5, width: 3, forms: 1, built: 3 }
+		content: { word: 2, width: 1, forms: 1, built: 2 },
+		arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	ScopedIdentifierNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		scope: { word: 2, width: 3, forms: 1, built: 2 },
-		name: { word: 5, width: 3, forms: 1, built: 3 }
+		scope: { word: 2, width: 1, forms: 1, built: 2 },
+		name: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	FieldDeclarationNode: {
-		words: 10,
+		words: 5,
 		builtWords: 5,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		type_: { word: 5, width: 4, forms: 3, built: 3 },
-		declarator: { word: 9, width: 1, run: 3, forms: 1, built: 4 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		type_: { word: 3, width: 1, forms: 3, built: 3 },
+		declarator: { word: 4, width: 1, run: 1, forms: 1, built: 4 }
 	},
 	RecordDeclarationNode: {
-		words: 20,
+		words: 8,
 		builtWords: 8,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		name: { word: 5, width: 3, forms: 1, built: 3 },
-		type_parameters: { word: 8, width: 3, forms: 1, built: 4 },
-		parameters: { word: 11, width: 3, forms: 1, built: 5 },
-		implements: { word: 14, width: 3, forms: 1, built: 6 },
-		body: { word: 17, width: 3, forms: 1, built: 7 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		name: { word: 3, width: 1, forms: 1, built: 3 },
+		type_parameters: { word: 4, width: 1, forms: 1, built: 4 },
+		parameters: { word: 5, width: 1, forms: 1, built: 5 },
+		implements: { word: 6, width: 1, forms: 1, built: 6 },
+		body: { word: 7, width: 1, forms: 1, built: 7 }
 	},
 	AnnotationTypeDeclarationNode: {
-		words: 11,
+		words: 5,
 		builtWords: 5,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		name: { word: 5, width: 3, forms: 1, built: 3 },
-		body: { word: 8, width: 3, forms: 1, built: 4 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		name: { word: 3, width: 1, forms: 1, built: 3 },
+		body: { word: 4, width: 1, forms: 1, built: 4 }
 	},
-	AnnotationTypeBodyNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
+	AnnotationTypeBodyNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	AnnotationTypeElementDeclarationNode: {
-		words: 19,
+		words: 7,
 		builtWords: 7,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		type_: { word: 5, width: 4, forms: 3, built: 3 },
-		name: { word: 9, width: 3, forms: 1, built: 4 },
-		dimensions: { word: 12, width: 3, forms: 1, built: 5 },
-		value: { word: 15, width: 4, forms: 3, built: 6 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		type_: { word: 3, width: 1, forms: 3, built: 3 },
+		name: { word: 4, width: 1, forms: 1, built: 4 },
+		dimensions: { word: 5, width: 1, forms: 1, built: 5 },
+		value: { word: 6, width: 1, forms: 3, built: 6 }
 	},
 	InterfaceDeclarationNode: {
-		words: 20,
+		words: 8,
 		builtWords: 8,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		name: { word: 5, width: 3, forms: 1, built: 3 },
-		type_parameters: { word: 8, width: 3, forms: 1, built: 4 },
-		extends_interfaces: { word: 11, width: 3, forms: 1, built: 5 },
-		permits: { word: 14, width: 3, forms: 1, built: 6 },
-		body: { word: 17, width: 3, forms: 1, built: 7 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		name: { word: 3, width: 1, forms: 1, built: 3 },
+		type_parameters: { word: 4, width: 1, forms: 1, built: 4 },
+		extends_interfaces: { word: 5, width: 1, forms: 1, built: 5 },
+		permits: { word: 6, width: 1, forms: 1, built: 6 },
+		body: { word: 7, width: 1, forms: 1, built: 7 }
 	},
-	ExtendsInterfacesNode: { words: 5, builtWords: 3, type_list: { word: 2, width: 3, forms: 1, built: 2 } },
-	InterfaceBodyNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
+	ExtendsInterfacesNode: { words: 3, builtWords: 3, type_list: { word: 2, width: 1, forms: 1, built: 2 } },
+	InterfaceBodyNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	ConstantDeclarationNode: {
-		words: 10,
+		words: 5,
 		builtWords: 5,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		type_: { word: 5, width: 4, forms: 3, built: 3 },
-		declarator: { word: 9, width: 1, run: 3, forms: 1, built: 4 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		type_: { word: 3, width: 1, forms: 3, built: 3 },
+		declarator: { word: 4, width: 1, run: 1, forms: 1, built: 4 }
 	},
 	VariableDeclaratorNode: {
-		words: 13,
+		words: 5,
 		builtWords: 5,
-		name: { word: 2, width: 4, forms: 3, built: 2 },
-		dimensions: { word: 6, width: 3, forms: 1, built: 3 },
-		value: { word: 9, width: 4, forms: 3, built: 4 }
+		name: { word: 2, width: 1, forms: 3, built: 2 },
+		dimensions: { word: 3, width: 1, forms: 1, built: 3 },
+		value: { word: 4, width: 1, forms: 3, built: 4 }
 	},
-	ArrayInitializerNode: { words: 5, builtWords: 3, variable_initializers: { word: 2, width: 3, forms: 1, built: 2 } },
+	ArrayInitializerNode: { words: 3, builtWords: 3, variable_initializers: { word: 2, width: 1, forms: 1, built: 2 } },
 	AnnotatedTypeNode: {
-		words: 7,
+		words: 4,
 		builtWords: 4,
-		annotations: { word: 2, width: 1, run: 3, forms: 1, built: 2 },
-		unannotated_type: { word: 3, width: 4, forms: 3, built: 3 }
+		annotations: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		unannotated_type: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ScopedTypeIdentifierNode: {
-		words: 9,
+		words: 5,
 		builtWords: 5,
-		qualifier: { word: 2, width: 3, forms: 1, built: 2 },
-		annotations: { word: 5, width: 1, run: 3, forms: 1, built: 3 },
-		name: { word: 6, width: 3, forms: 1, built: 4 }
+		qualifier: { word: 2, width: 1, forms: 1, built: 2 },
+		annotations: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
+		name: { word: 4, width: 1, forms: 1, built: 4 }
 	},
 	GenericTypeNode: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 3, forms: 1, built: 2 },
-		type_arguments: { word: 5, width: 3, forms: 1, built: 3 }
+		content: { word: 2, width: 1, forms: 1, built: 2 },
+		type_arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	ArrayTypeNode: {
-		words: 9,
+		words: 4,
 		builtWords: 4,
-		element: { word: 2, width: 4, forms: 3, built: 2 },
-		dimensions: { word: 6, width: 3, forms: 1, built: 3 }
+		element: { word: 2, width: 1, forms: 3, built: 2 },
+		dimensions: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	FormalParameterNode: {
-		words: 16,
+		words: 6,
 		builtWords: 6,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		type_: { word: 5, width: 4, forms: 3, built: 3 },
-		name: { word: 9, width: 4, forms: 3, built: 4 },
-		dimensions: { word: 13, width: 3, forms: 1, built: 5 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		type_: { word: 3, width: 1, forms: 3, built: 3 },
+		name: { word: 4, width: 1, forms: 3, built: 4 },
+		dimensions: { word: 5, width: 1, forms: 1, built: 5 }
 	},
 	ReceiverParameterNode: {
-		words: 8,
+		words: 5,
 		builtWords: 5,
-		annotations: { word: 2, width: 1, run: 3, forms: 1, built: 2 },
-		unannotated_type: { word: 3, width: 4, forms: 3, built: 3 },
-		identifier: { word: 7, width: 1, run: 3, forms: 1, built: 4 }
+		annotations: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		unannotated_type: { word: 3, width: 1, forms: 3, built: 3 },
+		identifier: { word: 4, width: 1, run: 1, forms: 1, built: 4 }
 	},
 	SpreadParameterNode: {
-		words: 13,
+		words: 6,
 		builtWords: 6,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		unannotated_type: { word: 5, width: 4, forms: 3, built: 3 },
-		annotations: { word: 9, width: 1, run: 3, forms: 1, built: 4 },
-		variable_declarator: { word: 10, width: 3, forms: 1, built: 5 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		unannotated_type: { word: 3, width: 1, forms: 3, built: 3 },
+		annotations: { word: 4, width: 1, run: 1, forms: 1, built: 4 },
+		variable_declarator: { word: 5, width: 1, forms: 1, built: 5 }
 	},
-	ThrowsNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
+	ThrowsNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	LocalVariableDeclarationNode: {
-		words: 10,
+		words: 5,
 		builtWords: 5,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		type_: { word: 5, width: 4, forms: 3, built: 3 },
-		declarator: { word: 9, width: 1, run: 3, forms: 1, built: 4 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		type_: { word: 3, width: 1, forms: 3, built: 3 },
+		declarator: { word: 4, width: 1, run: 1, forms: 1, built: 4 }
 	},
 	MethodDeclarationNode: {
-		words: 28,
+		words: 11,
 		builtWords: 11,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		type_parameters: { word: 5, width: 3, forms: 1, built: 3 },
-		annotations: { word: 8, width: 1, run: 3, forms: 1, built: 4 },
-		return_type: { word: 9, width: 4, forms: 3, built: 5 },
-		name: { word: 13, width: 3, forms: 1, built: 6 },
-		parameters: { word: 16, width: 3, forms: 1, built: 7 },
-		dimensions: { word: 19, width: 3, forms: 1, built: 8 },
-		throws: { word: 22, width: 3, forms: 1, built: 9 },
-		body: { word: 25, width: 3, forms: 1, built: 10 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		type_parameters: { word: 3, width: 1, forms: 1, built: 3 },
+		annotations: { word: 4, width: 1, run: 1, forms: 1, built: 4 },
+		return_type: { word: 5, width: 1, forms: 3, built: 5 },
+		name: { word: 6, width: 1, forms: 1, built: 6 },
+		parameters: { word: 7, width: 1, forms: 1, built: 7 },
+		dimensions: { word: 8, width: 1, forms: 1, built: 8 },
+		throws: { word: 9, width: 1, forms: 1, built: 9 },
+		body: { word: 10, width: 1, forms: 1, built: 10 }
 	},
 	CompactConstructorDeclarationNode: {
-		words: 11,
+		words: 5,
 		builtWords: 5,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		name: { word: 5, width: 3, forms: 1, built: 3 },
-		body: { word: 8, width: 3, forms: 1, built: 4 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		name: { word: 3, width: 1, forms: 1, built: 3 },
+		body: { word: 4, width: 1, forms: 1, built: 4 }
 	},
 	IdentifierNode: { words: 2, builtWords: 2 },
 	LineCommentNode: {
@@ -652,126 +652,126 @@ export const records = {
 	ArrayCreationExpressionArm1Node: {
 		words: 3,
 		builtWords: 3,
-		dimensions: { word: 2, width: 1, run: 3, forms: 1, built: 2 }
+		dimensions: { word: 2, width: 1, run: 1, forms: 1, built: 2 }
 	},
 	ArrayCreationExpressionArm2Node: {
-		words: 8,
+		words: 4,
 		builtWords: 4,
-		dimensions: { word: 2, width: 3, forms: 1, built: 2 },
-		value: { word: 5, width: 3, forms: 1, built: 3 }
+		dimensions: { word: 2, width: 1, forms: 1, built: 2 },
+		value: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	ResourcesNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
-	ElementValuesNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
-	EnumConstantsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
+	ResourcesNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
+	ElementValuesNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
+	EnumConstantsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	ExplicitConstructorInvocationArm1Node: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		type_arguments: { word: 2, width: 3, forms: 1, built: 2 },
-		constructor: { word: 5, width: 1, forms: 2, built: 3 }
+		type_arguments: { word: 2, width: 1, forms: 1, built: 2 },
+		constructor: { word: 3, width: 1, forms: 2, built: 3 }
 	},
 	ExplicitConstructorInvocationArm2Node: {
-		words: 9,
+		words: 4,
 		builtWords: 4,
-		object: { word: 2, width: 4, forms: 3, built: 2 },
-		type_arguments: { word: 6, width: 3, forms: 1, built: 3 }
+		object: { word: 2, width: 1, forms: 3, built: 2 },
+		type_arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	VariableInitializersNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
+	VariableInitializersNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	CastExpressionArmNode: {
-		words: 10,
+		words: 4,
 		builtWords: 4,
-		type_: { word: 2, width: 4, forms: 3, built: 2 },
-		value: { word: 6, width: 4, forms: 3, built: 3 }
+		type_: { word: 2, width: 1, forms: 3, built: 2 },
+		value: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ObjectCreationExpressionArmNode: {
-		words: 20,
+		words: 8,
 		builtWords: 8,
-		primary_expression: { word: 2, width: 4, forms: 3, built: 2 },
-		annotations: { word: 6, width: 1, run: 3, forms: 1, built: 3 },
-		type_arguments: { word: 7, width: 3, forms: 1, built: 4 },
-		type_: { word: 10, width: 4, forms: 3, built: 5 },
-		arguments: { word: 14, width: 3, forms: 1, built: 6 },
-		class_body: { word: 17, width: 3, forms: 1, built: 7 }
+		primary_expression: { word: 2, width: 1, forms: 3, built: 2 },
+		annotations: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
+		type_arguments: { word: 4, width: 1, forms: 1, built: 4 },
+		type_: { word: 5, width: 1, forms: 3, built: 5 },
+		arguments: { word: 6, width: 1, forms: 1, built: 6 },
+		class_body: { word: 7, width: 1, forms: 1, built: 7 }
 	},
 	MethodInvocationArmNode: {
-		words: 12,
+		words: 5,
 		builtWords: 5,
-		object: { word: 2, width: 4, forms: 3, built: 2 },
-		type_arguments: { word: 6, width: 3, forms: 1, built: 3 },
-		property: { word: 9, width: 3, forms: 1, built: 4 }
+		object: { word: 2, width: 1, forms: 3, built: 2 },
+		type_arguments: { word: 3, width: 1, forms: 1, built: 3 },
+		property: { word: 4, width: 1, forms: 1, built: 4 }
 	},
-	WildcardBoundsArmNode: { words: 6, builtWords: 3, type_: { word: 2, width: 4, forms: 3, built: 2 } },
+	WildcardBoundsArmNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
 	SwitchLabelArmNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 1, run: 4, forms: 3, built: 2 },
-		guard: { word: 3, width: 3, forms: 1, built: 3 }
+		content: { word: 2, width: 1, run: 1, forms: 3, built: 2 },
+		guard: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	RecordPatternComponentArmNode: {
-		words: 9,
+		words: 4,
 		builtWords: 4,
-		unannotated_type: { word: 2, width: 4, forms: 3, built: 2 },
-		identifier: { word: 6, width: 3, forms: 1, built: 3 }
+		unannotated_type: { word: 2, width: 1, forms: 3, built: 2 },
+		identifier: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	AssertStatementArmNode: {
-		words: 10,
+		words: 4,
 		builtWords: 4,
-		condition: { word: 2, width: 4, forms: 3, built: 2 },
-		message: { word: 6, width: 4, forms: 3, built: 3 }
+		condition: { word: 2, width: 1, forms: 3, built: 2 },
+		message: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ResourceArmNode: {
-		words: 20,
+		words: 7,
 		builtWords: 7,
-		modifiers: { word: 2, width: 3, forms: 1, built: 2 },
-		type_: { word: 5, width: 4, forms: 3, built: 3 },
-		name: { word: 9, width: 4, forms: 3, built: 4 },
-		dimensions: { word: 13, width: 3, forms: 1, built: 5 },
-		value: { word: 16, width: 4, forms: 3, built: 6 }
+		modifiers: { word: 2, width: 1, forms: 1, built: 2 },
+		type_: { word: 3, width: 1, forms: 3, built: 3 },
+		name: { word: 4, width: 1, forms: 3, built: 4 },
+		dimensions: { word: 5, width: 1, forms: 1, built: 5 },
+		value: { word: 6, width: 1, forms: 3, built: 6 }
 	},
-	ForStatementArmNode: { words: 3, builtWords: 3, init: { word: 2, width: 1, run: 4, forms: 3, built: 2 } },
-	QualifiedSuperNode: { words: 5, builtWords: 3, object: { word: 2, width: 3, forms: 1, built: 2 } },
-	QualifiedThisNode: { words: 5, builtWords: 3, object: { word: 2, width: 3, forms: 1, built: 2 } },
+	ForStatementArmNode: { words: 3, builtWords: 3, init: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
+	QualifiedSuperNode: { words: 3, builtWords: 3, object: { word: 2, width: 1, forms: 1, built: 2 } },
+	QualifiedThisNode: { words: 3, builtWords: 3, object: { word: 2, width: 1, forms: 1, built: 2 } },
 	TextBlockWhiteSpaceNode: { words: 2, builtWords: 2 },
 	FormalParametersReceiverNode: {
-		words: 5,
+		words: 3,
 		builtWords: 3,
-		receiver_parameter: { word: 2, width: 3, forms: 1, built: 2 }
+		receiver_parameter: { word: 2, width: 1, forms: 1, built: 2 }
 	},
 	FormalParametersListNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		receiver_parameter: { word: 2, width: 3, forms: 1, built: 2 },
-		element: { word: 5, width: 1, run: 3, forms: 1, built: 3 }
+		receiver_parameter: { word: 2, width: 1, forms: 1, built: 2 },
+		element: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
 	},
-	StringLiteralLineNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 3, forms: 1, built: 2 } },
+	StringLiteralLineNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	StringLiteralTextBlockNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		white_space: { word: 2, width: 3, forms: 1, built: 2 },
-		elements: { word: 5, width: 1, run: 3, forms: 1, built: 3 }
+		white_space: { word: 2, width: 1, forms: 1, built: 2 },
+		elements: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
 	},
 	TryStatementCatchesNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		body: { word: 2, width: 3, forms: 1, built: 2 },
-		catch_clause: { word: 5, width: 1, run: 3, forms: 1, built: 3 }
+		body: { word: 2, width: 1, forms: 1, built: 2 },
+		catch_clause: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
 	},
 	TryStatementFinallyNode: {
-		words: 9,
+		words: 5,
 		builtWords: 5,
-		body: { word: 2, width: 3, forms: 1, built: 2 },
-		catch_clause: { word: 5, width: 1, run: 3, forms: 1, built: 3 },
-		finally_clause: { word: 6, width: 3, forms: 1, built: 4 }
+		body: { word: 2, width: 1, forms: 1, built: 2 },
+		catch_clause: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
+		finally_clause: { word: 4, width: 1, forms: 1, built: 4 }
 	},
 	UpdateExpressionPostfixNode: {
-		words: 7,
+		words: 4,
 		builtWords: 4,
-		expression: { word: 2, width: 4, forms: 3, built: 2 },
-		operator: { word: 6, width: 1, forms: 2, built: 3 }
+		expression: { word: 2, width: 1, forms: 3, built: 2 },
+		operator: { word: 3, width: 1, forms: 2, built: 3 }
 	},
 	UpdateExpressionPrefixNode: {
-		words: 7,
+		words: 4,
 		builtWords: 4,
 		operator: { word: 2, width: 1, forms: 2, built: 2 },
-		expression: { word: 3, width: 4, forms: 3, built: 3 }
+		expression: { word: 3, width: 1, forms: 3, built: 3 }
 	}
 } as const;
