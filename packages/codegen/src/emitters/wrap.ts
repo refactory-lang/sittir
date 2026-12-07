@@ -16,7 +16,6 @@ import {
 	finalSeatOf,
 	slotListTypeOf,
 	isRequired,
-	resolveFieldStorageInfo,
 	classifyWrapEmission,
 	isSlotBearingCompound,
 	canonicalSeparatedListField,
@@ -37,6 +36,7 @@ import { collectKindEntries, errorKindEntry, findKindEntry, type KindEnumEntry }
 import type { CodegenEmitter } from './emitter.ts';
 import { recordPlacesOf, recordVerbatimPlaceOf } from './record-construction.ts';
 import type { RecordPlace } from './record-layout.ts';
+import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 
 export function listKindIds(nodeMap: NodeMap): number[] {
 	return [...nodeMap.nodes.values()].flatMap((node) => (storageNodeOf(node) instanceof AssembledList && node.kindId !== undefined ? [node.kindId] : [])).sort((a, b) => a - b);

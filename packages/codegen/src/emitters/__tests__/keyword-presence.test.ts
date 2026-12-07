@@ -2,15 +2,16 @@ import { withGeneratedIdTablesNode } from '../../__tests__/helpers/node-map-fixt
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { PATTERN, STRING } from '../../types/rule-types.ts'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
+
+import type { NodeMap } from '../../compiler/types.ts';
+import type { AssembledNonterminal, NodeOrTerminal } from '../../compiler/model/node-map.ts';
+import { AssembledKeyword, AssembledPattern, AssembledEnum } from '../../compiler/model/node-map.ts';
 import {
 	keywordPresenceKind,
 	keywordPresenceValue,
 	keywordPresenceValues,
 	keywordPresenceIsNonEmptyRepeat
-} from '../shared.ts';
-import type { NodeMap } from '../../compiler/types.ts';
-import type { AssembledNonterminal, NodeOrTerminal } from '../../compiler/model/node-map.ts';
-import { AssembledKeyword, AssembledPattern, AssembledEnum } from '../../compiler/model/node-map.ts';
+} from '../../compiler/model/field-storage.ts';
 
 // ---------------------------------------------------------------------------
 // Test helpers (mirrors resolve-effective-literal.test.ts)

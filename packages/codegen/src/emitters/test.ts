@@ -25,16 +25,11 @@ import {
 	type KindEnumEntry
 } from './kind-discriminant.ts';
 import {
-	isValidIdent,
 	resolveDirectFactorySlot,
 	testConstructsWithChildren,
 	isRequired,
 	isMultiple,
-	slotKindNames,
-	keywordPresenceKind,
 	kindEnumTextIdPairs,
-	resolveFieldStorageInfo,
-	isTextEnum,
 	soleSlotFacts,
 	type SoleSlotFacts,
 	escForSource
@@ -46,6 +41,9 @@ import { exclusiveArmsOf, valueStorageExpr, kindEnumTextExpr } from './factories
 import { classifyFactoryEmission, leadingOptionsOf, registeredSlots } from './shared.ts';
 import { seatsConfigChild, subFactoriesOf, type SubFactory } from './surface/sub-factories.ts';
 import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
+import { isValidIdent } from '../util/identifier-shape.ts';
+import { slotKindNames } from '../compiler/model/slot-kinds.ts';
+import { keywordPresenceKind, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
 
 export interface EmitTestsConfig {
 	grammar: string;

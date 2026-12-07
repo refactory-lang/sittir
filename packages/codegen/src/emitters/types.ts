@@ -69,13 +69,10 @@ import {
 	isMultiple,
 	slotListTypeOf,
 	finalSeatOf,
-	slotKindNames,
 	slotLiteralValues,
 	referencedKinds,
 	fieldTypeComponents,
-	isValidIdent,
 	isSlotBearingCompound,
-	resolveFieldStorageInfo,
 	emitsBuildArgsAlias,
 	emitsPlainBuiltAlias,
 	isWrapChildrenKind,
@@ -124,6 +121,9 @@ import { layoutKindAliasesOf, hintEmitterOf, type AddressTables, type HintEmitte
 import type { SitePreference } from '../compiler/model/site-preferences.ts';
 import { displayNameOf, displayedKinds, ownsItsDisplay } from '../compiler/model/display-name.ts';
 import { continuationTriviaKinds, emptyForms } from '../compiler/model/trivia.ts';
+import { slotKindNames } from '../compiler/model/slot-kinds.ts';
+import { isValidIdent } from '../util/identifier-shape.ts';
+import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 
 type StructuralNode = SlotBearingCompound | AssembledAlias<SlotBearingCompound>;
 
@@ -157,7 +157,6 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	const { grammar, nodeMap } = config;
 	const { generatedIdTables } = config;
 	const { structNodes, leafKinds, supertypes, tokenTexts, leafValueMap } = collectNodesByCategory(nodeMap);
-
 
 	const nodeKinds = structNodes.map((n) => n.kind);
 	const allKinds = [...nodeKinds, ...leafKinds];

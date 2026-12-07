@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { generatedRootsFor } from './generated-manifest.ts';
 import { REPO_ROOT, type GrammarName } from '../grammars.ts';
-import { compareOrdinal } from '../emitters/shared.ts';
+import { compareOrdinal } from '../util/ordinal.ts';
 
 const EMITTER_ORDER = [
 	'factory',

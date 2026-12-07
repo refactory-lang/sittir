@@ -27,9 +27,10 @@ import {
 import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../kind-discriminant.ts';
 import { lowerCamelCase } from '../../compiler/model/casing.ts';
 import { supertypeMemberName } from '../../dsl/arm-names.ts';
-import { classifyFactoryEmission, classifyFromEmission, isAuthoredSupertype, isValidIdent, ownTextLeaf } from '../shared.ts';
+import { classifyFactoryEmission, classifyFromEmission, isAuthoredSupertype, ownTextLeaf } from '../shared.ts';
 import { stampReservedWordsets } from '../../compiler/model/reserved-wordsets.ts';
 import { subFactoriesOf, variantArmsOf, type SubFactory, type SubFactoryDiagnostic } from './sub-factories.ts';
+import { isValidIdent } from '../../util/identifier-shape.ts';
 
 type KindEntries = ReturnType<typeof collectKindEntries>;
 

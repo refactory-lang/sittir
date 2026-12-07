@@ -24,11 +24,11 @@ import {
 	isTextLeaf,
 	classifyFactoryEmission,
 	classifyFactoryShape,
-	resolveDirectFactorySlot,
-	valueStorageOf
+	resolveDirectFactorySlot
 } from '../shared.ts';
 import { lowerCamelCase } from '../../compiler/model/casing.ts';
 import type { KindEnumEntry } from '../kind-discriminant.ts';
+import { valueStorageOf } from '../../compiler/model/field-storage.ts';
 
 export interface ValueArm {
 	readonly via: 'value';

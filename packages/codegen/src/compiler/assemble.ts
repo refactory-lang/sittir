@@ -2,7 +2,7 @@ import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diag
 import type { VariantChild } from './variant-structural.ts';
 import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf } from './model/node-map.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
-import { computeFieldStorageInfo, compareOrdinal } from '../emitters/shared.ts';
+
 import {
 	CHOICE,
 	FIELD,
@@ -83,6 +83,8 @@ import type { ParseKindCollisionDiagnostic } from '../types/parsekind-collisions
 import { DiagnosticSink } from '../types/diagnostics.ts';
 import { stampSupertypeClosures } from './supertype-closure.ts';
 import { BaseCtx, type BaseCtxInit } from './ctx.ts';
+import { computeFieldStorageInfo } from './model/field-storage.ts';
+import { compareOrdinal } from '../util/ordinal.ts';
 
 export class AssembleCtx extends BaseCtx<'simplify'> {
 	readonly kindEntries: readonly GeneratedKindEntry[];
@@ -1176,7 +1178,6 @@ function referencesKind(rule: RenderRule): boolean {
 			return false;
 	}
 }
-
 
 function peelSeparatedListCore(rule: SimplifiedRule): SimplifiedRule {
 	let r: SimplifiedRule = rule;

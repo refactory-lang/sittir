@@ -66,12 +66,7 @@ import {
 	isRequired,
 	isMultiple,
 	isNonEmpty,
-	slotKindNames,
 	slotLiteralValues,
-	isValidIdent,
-	valueStorageOf,
-	resolveFieldStorageInfo,
-	isTextEnum,
 	classifyFactoryShape,
 	factoryTakesSpreadChildren,
 	isSlotBearingCompound,
@@ -97,7 +92,6 @@ import {
 	transparentWrapperContentSlot,
 	isAuthoredCompound,
 	enumMemberDiscriminant,
-	expandAndDedupeContentTypes,
 	registeredSlots,
 	optionKeysOf,
 	withEmptyOverload,
@@ -143,6 +137,9 @@ import { configKeysOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, pre
 import { chainReadsAsList, chainWrapExpr, wrapperChainFor, wrapperChainOfSlot, type WrapperChain } from './surface/wrapper-chain.ts';
 import { splicedEnvelopeOf } from './surface/spliced-envelopes.ts';
 import type { CodegenEmitter } from './emitter.ts';
+import { slotKindNames, expandAndDedupeContentTypes } from '../compiler/model/slot-kinds.ts';
+import { isValidIdent } from '../util/identifier-shape.ts';
+import { valueStorageOf, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
 
 export type Backend = 'objects' | 'records';
 
@@ -425,7 +422,6 @@ function slotNodeKindIds(f: AssembledNonterminal, nodeMap: NodeMap): number[] | 
 function bareTextLabel(f: AssembledNonterminal, typeName: string): string {
 	return `${typeName}.${f.propertyName}`;
 }
-
 
 function keywordTextRejection(
 	f: AssembledNonterminal,
@@ -747,7 +743,6 @@ function keywordArmTextEntries(
 function textMapExpr(entries: readonly KindEnumTextEntry[]): string {
 	return `[${entries.map(({ text, discriminant }) => `[${JSON.stringify(text)}, ${discriminant}] as const`).join(', ')}]`;
 }
-
 
 function slotStorageFromValueExpr(
 	f: AssembledNonterminal,
@@ -1395,7 +1390,6 @@ interface FactoryParam {
 	readonly generic?: RefusingParams;
 }
 
-
 interface FactorySurfaceFields {
 	readonly spreadFacts: ReturnType<typeof soleSlotFacts> | null;
 	readonly singleField: AssembledNonterminal | undefined;
@@ -1514,7 +1508,6 @@ function declarationOf(declared: RefusingParams): RefusingParams {
 function ledByOptions(optionsType: string, declared: RefusingParams): RefusingParams {
 	return { ...declared, params: withLeadingOptions(optionsType, declared.params), optionsParam: true };
 }
-
 
 function coercedChildElementType(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
 	const elementType = childElementType({ children: [slot] }, nodeMap, kindEntries);

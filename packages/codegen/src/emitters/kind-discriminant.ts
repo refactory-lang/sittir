@@ -3,10 +3,10 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import { collectGeneratedKindEntries, findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, modelKindOfEntry } from '../dsl/symbol-table.ts';
 import { kindIdText } from '../compiler/model/node-map.ts';
-import { compareOrdinal } from './shared.ts';
+
 import { kindTypeName } from '../compiler/model/casing.ts';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/common/error-kind';
-
+import { compareOrdinal } from '../util/ordinal.ts';
 
 export interface KindEnumEntry extends GeneratedKindEntry {
 	readonly member: string;

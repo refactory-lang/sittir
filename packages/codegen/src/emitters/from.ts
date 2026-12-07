@@ -30,7 +30,6 @@ import {
 	finalSeatOf,
 	DELIMITER_IMPORT,
 	classifyFactoryShape,
-	expandAndDedupeContentTypes,
 	withEmptyOverload,
 	declaredOverload,
 	refuseUndeclared,
@@ -39,11 +38,8 @@ import {
 	functionTypeOf,
 	isRequired,
 	isMultiple,
-	slotKindNames,
 	slotLiteralValues,
-	keywordPresenceKind,
 	resolveSingleFieldFactorySlot,
-	resolveFieldStorageInfo,
 	bareValueSlot,
 	holdsOwnKind,
 	lexedContentSlot,
@@ -110,6 +106,8 @@ import {
 } from '../compiler/model/node-map.ts';
 import type { NodeOrTerminal } from '../compiler/model/node-map.ts';
 import type { CodegenEmitter } from './emitter.ts';
+import { expandAndDedupeContentTypes, slotKindNames } from '../compiler/model/slot-kinds.ts';
+import { keywordPresenceKind, resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 
 export interface EmitFromConfig {
 	grammar: string;

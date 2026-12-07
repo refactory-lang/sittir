@@ -34,9 +34,10 @@ import type { NodeMap } from './compiler/types.ts';
 import { formatEmitDiff } from './scripts/emit-diff.ts';
 import { clearNapiTypedefs } from './scripts/napi-typedefs.ts';
 import { WORKSPACE_CHECK, runWorkspaceCheck } from './scripts/workspace-check.ts';
-import { compareOrdinal } from './emitters/shared.ts';
+
 import { PORTABLE_TYPED_FILE, PORTABLE_TYPED_TSCONFIG, portableTsconfigText, type PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
 import { tsrsDiagnostics } from './typecheck.ts';
+import { compareOrdinal } from './util/ordinal.ts';
 export interface CodegenOptions {
 	grammar: string;
 	outputDir: string;

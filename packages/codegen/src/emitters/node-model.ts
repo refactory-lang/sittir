@@ -25,7 +25,7 @@ import {
 } from '../compiler/model/node-map.ts';
 import { buildFactoryMap } from './factory-map.ts';
 import { printRecordLines } from '../util/record-lines.ts';
-import { resolveFieldStorageInfo, compareOrdinal } from './shared.ts';
+
 import { anchoredLeafRegexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { collectKindEntries } from './kind-discriminant.ts';
 import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
@@ -36,6 +36,8 @@ import { chainReadsAsList, wrapperChainOfSlot } from './surface/wrapper-chain.ts
 import type { ModelSlot } from '../bindings/facts.ts';
 import type { FactoryShape, FactorySlotMeta } from './factory-map.ts';
 import type { PolymorphVariantMap } from '../polymorph-variant.ts';
+import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
+import { compareOrdinal } from '../util/ordinal.ts';
 
 export interface EmitNodeModelConfig {
 	grammar: string;

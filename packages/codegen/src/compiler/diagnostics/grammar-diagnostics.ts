@@ -36,13 +36,14 @@ import { rootRuleName } from '../../util/reachable-rules.ts';
 import type { Rule } from '../../types/rule.ts';
 import { lineTerminated, triviaKinds } from '../model/trivia.ts';
 import { indentChars, indentProblemOf } from '../model/layout-kinds.ts';
-import { unresolvedEnumTextsOf } from '../../emitters/shared.ts';
+
 import { displayedKinds } from '../model/display-name.ts';
 import { readOptionsBlock } from '../../dsl/wire/options-block.ts';
 import type { NodeMap } from '../types.ts';
 import { ENRICH_SHAPES } from '../../dsl/enrich-shapes.ts';
 import { SITE_EDITS_KEY } from '../../dsl/wire/wire.ts';
 import { externalsReadAs } from '../../dsl/wire/render-as-visibility.ts';
+import { unresolvedEnumTextsOf } from '../model/field-storage.ts';
 
 export type { GrammarDiagnostic };
 
