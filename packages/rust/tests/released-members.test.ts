@@ -190,6 +190,16 @@ describe('every public member of a view, arena storage, once its record is relea
 		expect([String(kept.$render()), String(keptBuilt.$render())]).toEqual(['fn b() { y; }\n', 'fn k() {}']);
 	});
 
+	it('refuses the text of a parsed leaf read before its release', async () => {
+		using rs = (await createEngine(rust, { nodeStorage: 'arena' })) as unknown as Node;
+		const root = rs.parse(SOURCE);
+		const leaf = parsedShapes(root)['parsed leaf'];
+		expect([leaf.$text(), leaf.$text()]).toEqual(['a', 'a']);
+		root[Symbol.dispose]();
+		await nextTurn();
+		expect(() => leaf.$text()).toThrow(RELEASED);
+	});
+
 	it('refuses on every parsed view shape once its address holds another record', async () => {
 		using rs = (await createEngine(rust, { nodeStorage: 'arena' })) as unknown as Node;
 		const root = rs.parse(SOURCE);
