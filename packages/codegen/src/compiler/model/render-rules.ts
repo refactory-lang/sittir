@@ -845,7 +845,6 @@ function withTokenSeams(rule: RenderRule, kind: string, config: RenderRulesConfi
 				if (rightToken !== undefined) {
 					const seam = seamChoice(kind, { at: 'seam', token: rightToken, side: 'before' }, resolver, seams, undefined, isKeywordSeam(rightEdge ?? right, config));
 					members.push({ ...(seam as object), inAbsentBranch: true } as unknown as RenderRule);
-					changed = true;
 				}
 			} else if (multiplicity !== undefined)
 				throw emitShapeFailure({
