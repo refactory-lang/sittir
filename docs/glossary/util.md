@@ -266,3 +266,27 @@ Writes `text` to `path`, creating its directory. The text goes to a scratch file
 ### `packages/codegen/src/util/string-literal.ts::rustStringLiteral`
 
 A string as a Rust string literal: quoted, with backslash, double quote and control characters escaped. A control character with no short escape becomes a `\u{...}` escape.
+
+### `packages/codegen/src/util/record-lines.ts::module`
+
+The one text format of the committed generated records (`node-model.json5`, `resolutions.json`, the validation report): one record per line, so a diff shows whole changed records.
+
+### `packages/codegen/src/util/record-lines.ts::printRecordLines`
+
+Prints a JSON value one record per line, ending in a newline. Each array element is a record. The top-level object, and any object holding an array, is a section: one key per line, in the writer's key order, with each value printed by the same rules. Any other object is a map: one entry per line, sorted by key. A record or map entry prints compactly on its line. The writer orders array elements; the printer sorts only map keys. `JSON.parse` reads back the value printed.
+
+### `packages/codegen/src/util/record-lines.ts::printBlock`
+
+One value at a nesting depth, by `printRecordLines`' rules: an array as its records, a section key by key, a map entry by entry, and anything else compactly.
+
+### `packages/codegen/src/util/record-lines.ts::printLines`
+
+Lines between an opening and a closing bracket, each indented one tab past the depth and joined by commas. With no lines, the brackets print together.
+
+### `packages/codegen/src/util/record-lines.ts::isObject`
+
+Whether a JSON value is an object (a section or a map), as opposed to a scalar or `null`.
+
+### `packages/codegen/src/util/record-lines.ts::Json`
+
+A JSON value as the printer walks it.

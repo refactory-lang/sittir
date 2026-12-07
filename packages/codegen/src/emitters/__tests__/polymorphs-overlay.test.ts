@@ -1,6 +1,6 @@
 import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { execFileSync } from 'node:child_process';
-import { stampIrSurface } from '../../compiler/model/ir-surface.ts';
+import { stampIrSurface } from '../surface/ir-surface.ts';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';

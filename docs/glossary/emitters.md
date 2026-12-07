@@ -14437,30 +14437,6 @@ The kinds a slot holds: the distinct names (`valueNameOf`) of its node-reference
 
 A slot's factory metadata read back from the slot itself: its model name (`slotPropertyName` of the written name and value multiplicities, which the record omits), its `required`, `multiple` and `nonEmpty` flags, which equal the factory map's for every kind with a factory shape, and `registered` and `optionDefault` where the slot carries them. A reader builds it only for kinds with a `factoryShape` (`buildNodeModel` throws on a kind with factory slots and no shape).
 
-### `packages/codegen/src/emitters/record-lines.ts::module`
-
-The one text format of the committed generated records (`node-model.json5`, `resolutions.json`, the validation report): one record per line, so a diff shows whole changed records.
-
-### `packages/codegen/src/emitters/record-lines.ts::printRecordLines`
-
-Prints a JSON value one record per line, ending in a newline. Each array element is a record. The top-level object, and any object holding an array, is a section: one key per line, in the writer's key order, with each value printed by the same rules. Any other object is a map: one entry per line, sorted by key. A record or map entry prints compactly on its line. The writer orders array elements; the printer sorts only map keys. `JSON.parse` reads back the value printed.
-
-### `packages/codegen/src/emitters/record-lines.ts::printBlock`
-
-One value at a nesting depth, by `printRecordLines`' rules: an array as its records, a section key by key, a map entry by entry, and anything else compactly.
-
-### `packages/codegen/src/emitters/record-lines.ts::printLines`
-
-Lines between an opening and a closing bracket, each indented one tab past the depth and joined by commas. With no lines, the brackets print together.
-
-### `packages/codegen/src/emitters/record-lines.ts::isObject`
-
-Whether a JSON value is an object (a section or a map), as opposed to a scalar or `null`.
-
-### `packages/codegen/src/emitters/record-lines.ts::Json`
-
-A JSON value as the printer walks it.
-
 ### `packages/codegen/src/emitters/membership.ts::membershipKindsOf`
 
 The kinds a value of any of `names` can read as, each once: a supertype's transitive parse kinds (`expandToConcreteParseKinds`), with each enum kind among them replaced by its members (`memberKindsOf`). The enum kind's own id is left out: a read stores the member id and never the enum's, a query walk yields such a node as that member id rather than as a coordinate, and a coordinate's `$type` is the shared stamp, so no value a guard or `ofType` meets has the enum's kind. It is the one membership derivation: the `is` guards' rows in `_members` (so `isMember`, `membersOf` and a query's `ofType` read the same sets), the same rows as types in `KindMembers` (which the guards and a query view's `ofType` narrow through), and the portable flag tables' kinds (`emitPortable`'s `typesOf`, `slotFlagsOf`'s `kindsOf`) all come from it.
@@ -15764,7 +15740,3 @@ Given only by the builder that owns the kind's members: the kind's accessor, gro
 ### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::accessors`
 
 The names of the kind's accessors; the literal writes each as the kind's shared function of that name.
-
-### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableEmitInput::textChoices`
-
-The fixed texts each enum slot of a token's interior admits, keyed by the holder's kind id and the slot's key. A text value bound for a direct builder at such a seat is narrowed to them and any other text is refused, because that builder's parameter is the union of those texts rather than `string`.

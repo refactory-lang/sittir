@@ -1,6 +1,6 @@
 import { PATTERN } from '../../types/rule-types.ts'; // @rule-type-consts
 import { ERROR_KIND_NAME } from '@sittir/common/error-kind';
-import { stampIrSurface } from '../model/ir-surface.ts';
+import { stampIrSurface } from '../../emitters/surface/ir-surface.ts';
 import { ERROR_KIND_ROW } from '../../dsl/symbol-table.ts';
 import { describe, expect, it } from 'vitest';
 

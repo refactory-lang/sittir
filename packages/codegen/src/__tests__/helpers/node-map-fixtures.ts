@@ -7,7 +7,7 @@ import { CHOICE, FIELD, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../ty
 import { LAYOUT_SUPERTYPE } from '../../dsl/primitives/spacing.ts';
 import { TIGHT_MEMBER } from '../../dsl/whitespace.ts';
 import type { SupertypeRule } from '../../types/rule.ts';
-import { stampIrSurface } from '../../compiler/model/ir-surface.ts';
+import { stampIrSurface } from '../../emitters/surface/ir-surface.ts';
 import {
 	AssembledBranch,
 	AssembledEnum,

@@ -1,5 +1,5 @@
-import type { NodeMap } from '../types.ts';
-import { storageNodeOf, AssembledEnvelope, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
+import type { NodeMap } from '../../compiler/types.ts';
+import { storageNodeOf, AssembledEnvelope, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
 
 export function stampSplicedEnvelopes(nodeMap: NodeMap): void {
 	for (const node of nodeMap.nodes.values()) {

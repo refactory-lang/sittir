@@ -1,6 +1,6 @@
 import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
-import type { NodeMap } from '../types.ts';
-import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
+import type { NodeMap } from '../../compiler/types.ts';
+import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import { stampSplicedEnvelopes } from './spliced-envelopes.ts';
 import { findOwnKindEntry, type GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import {
@@ -23,12 +23,12 @@ import {
 	storageKindOfRef,
 	type AssembledNode,
 	type TextValueStorage
-} from './node-map.ts';
-import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../../emitters/kind-discriminant.ts';
-import { lowerCamelCase } from './casing.ts';
+} from '../../compiler/model/node-map.ts';
+import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../kind-discriminant.ts';
+import { lowerCamelCase } from '../../compiler/model/casing.ts';
 import { supertypeMemberName } from '../../dsl/arm-names.ts';
-import { classifyFactoryEmission, classifyFromEmission, isAuthoredSupertype, isValidIdent, ownTextLeaf } from '../../emitters/shared.ts';
-import { stampReservedWordsets } from './reserved-wordsets.ts';
+import { classifyFactoryEmission, classifyFromEmission, isAuthoredSupertype, isValidIdent, ownTextLeaf } from '../shared.ts';
+import { stampReservedWordsets } from '../../compiler/model/reserved-wordsets.ts';
 import { subFactoriesOf, variantArmsOf, type SubFactory, type SubFactoryDiagnostic } from './sub-factories.ts';
 
 type KindEntries = ReturnType<typeof collectKindEntries>;

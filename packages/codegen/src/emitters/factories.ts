@@ -139,9 +139,9 @@ import {
 import { buildSeparatedListContentSlot } from './wrap.ts';
 import { BuiltViewTable, leafLiteralLines, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines } from './record-construction.ts';
 import { membershipKindsOf } from './membership.ts';
-import { configKeysOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from '../compiler/model/sub-factories.ts';
-import { chainReadsAsList, chainWrapExpr, wrapperChainFor, wrapperChainOfSlot, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
-import { splicedEnvelopeOf } from '../compiler/model/spliced-envelopes.ts';
+import { configKeysOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from './surface/sub-factories.ts';
+import { chainReadsAsList, chainWrapExpr, wrapperChainFor, wrapperChainOfSlot, type WrapperChain } from './surface/wrapper-chain.ts';
+import { splicedEnvelopeOf } from './surface/spliced-envelopes.ts';
 import type { CodegenEmitter } from './emitter.ts';
 
 export type Backend = 'objects' | 'records';

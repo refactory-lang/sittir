@@ -94,7 +94,7 @@ import {
 	spelledReadType,
 	parenthesizeUnion
 } from './shared.ts';
-import { wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
+import { wrapperChainFor, type WrapperChain } from './surface/wrapper-chain.ts';
 import {
 	armClearsOfNode,
 	coOptionalBranchOfNode,

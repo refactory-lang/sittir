@@ -3,7 +3,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import { compileAnchoredPattern, samplePattern } from '../types/runtime-shapes.ts';
 import { SEQ, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
 import { patternDfa, shortestAccepted } from '../compiler/model/pattern-automaton.ts';
-import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
+import { wrapperChainOfSlot } from './surface/wrapper-chain.ts';
 import { isDelimiterToken, isFixedTextLeaf, isPatternValue, storageNodeOf } from '../compiler/model/node-map.ts';
 import { isBuilderTextLeaf } from '../compiler/model/node-map.ts';
 import type { AssembledNode, AssembledNonterminal } from '../compiler/model/node-map.ts';
@@ -44,7 +44,7 @@ import { refersTo, writesText, type Body } from './render-body.ts';
 import { builtFromText } from './built-from-text.ts';
 import { exclusiveArmsOf, valueStorageExpr, kindEnumTextExpr } from './factories.ts';
 import { classifyFactoryEmission, leadingOptionsOf, registeredSlots } from './shared.ts';
-import { seatsConfigChild, subFactoriesOf, type SubFactory } from '../compiler/model/sub-factories.ts';
+import { seatsConfigChild, subFactoriesOf, type SubFactory } from './surface/sub-factories.ts';
 import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
 
 export interface EmitTestsConfig {

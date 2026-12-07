@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { printRecordLines } from '../../../emitters/record-lines.ts';
+import { printRecordLines } from '../../../util/record-lines.ts';
 import { compareOrdinal } from '../../../emitters/shared.ts';
 import type { ParserRecord } from '../../../transpile/compile-parser.ts';
 

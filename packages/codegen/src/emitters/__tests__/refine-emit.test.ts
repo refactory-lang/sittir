@@ -12,7 +12,7 @@
  */
 
 import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
-import { stampIrSurface } from '../../compiler/model/ir-surface.ts';
+import { stampIrSurface } from '../surface/ir-surface.ts';
 import { describe, it, expect } from 'vitest';
 import type { Rule } from '../../types/rule.ts';
 import type { LinkedGrammar, RawGrammar, RefineForm } from '../../compiler/types.ts';

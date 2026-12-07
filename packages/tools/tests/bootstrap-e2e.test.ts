@@ -13,7 +13,7 @@ import { loadPackageIdTables } from '../../codegen/src/compiler/generated-metada
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { evaluatePackage } from '../../codegen/src/dsl/evaluate-package.ts';
 import { GrammarDiagnosticError } from '../../codegen/src/compiler/diagnostics/grammar-diagnostics.ts';
-import { generate } from '../../codegen/src/compiler/generate.ts';
+import { generate } from '../../codegen/src/generate.ts';
 import type { GeneratedIdTables } from '../../codegen/src/dsl/symbol-table.ts';
 import type { GrammarDiagnostic } from '../../codegen/src/types/diagnostics.ts';
 import { grammarPackageFiles, type GrammarTemplateVars } from '../src/bootstrap/templates.ts';

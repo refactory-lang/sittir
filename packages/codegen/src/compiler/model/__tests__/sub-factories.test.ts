@@ -12,7 +12,7 @@ import {
 	tupleSeatOf,
 	type NodeArm,
 	type SubFactory
-} from '../sub-factories.ts';
+} from '../../../emitters/surface/sub-factories.ts';
 
 function nodeArmOf(entries: readonly SubFactory[], name: string): NodeArm {
 	const entry = entries.find((e) => e.name === name);

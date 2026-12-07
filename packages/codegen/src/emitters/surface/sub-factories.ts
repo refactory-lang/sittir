@@ -1,6 +1,6 @@
 import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
 import type { PortableMountCall } from '@sittir/types';
-import type { NodeMap } from '../types.ts';
+import type { NodeMap } from '../../compiler/types.ts';
 import { EmitHaltedError, type GrammarDiagnostic } from '../../types/diagnostics.ts';
 import {
 	storageNodeOf,
@@ -17,7 +17,7 @@ import {
 	type NodeOrTerminal,
 	type TextValueStorage,
 	isTextStorage
-} from './node-map.ts';
+} from '../../compiler/model/node-map.ts';
 import {
 	forwardedTargetKind,
 	isSlotBearingCompound,
@@ -26,9 +26,9 @@ import {
 	classifyFactoryShape,
 	resolveDirectFactorySlot,
 	valueStorageOf
-} from '../../emitters/shared.ts';
-import { lowerCamelCase } from './casing.ts';
-import type { KindEnumEntry } from '../../emitters/kind-discriminant.ts';
+} from '../shared.ts';
+import { lowerCamelCase } from '../../compiler/model/casing.ts';
+import type { KindEnumEntry } from '../kind-discriminant.ts';
 
 export interface ValueArm {
 	readonly via: 'value';

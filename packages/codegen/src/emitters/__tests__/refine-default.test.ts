@@ -3,7 +3,7 @@ import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL, REPEAT } from '../../types
 import type { RawGrammar, RefineForm } from '../../compiler/types.ts';
 import { assemblePredicted, linkPredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { DiagnosticSink } from '../../types/diagnostics.ts';
-import { stampIrSurface } from '../../compiler/model/ir-surface.ts';
+import { stampIrSurface } from '../surface/ir-surface.ts';
 import { emitTypes } from '../types.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import { emitFrom } from '../../__tests__/helpers/emit-from.ts';

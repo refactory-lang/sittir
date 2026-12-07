@@ -20,7 +20,7 @@ function record(code: string, ownerKind: string, canProceed: boolean): GrammarDi
 }
 
 beforeAll(async () => {
-	await import('../generate.ts');
+	await import('../../generate.ts');
 });
 
 describe('assertGatePasses', () => {
@@ -94,14 +94,14 @@ describe('generate() rejects a grammar the gate rejects, on its own', () => {
 
 	it('throws GrammarDiagnosticError before reaching emission', async () => {
 		evaluated.current = unexpectable as unknown as RawGrammar;
-		const { generate } = await import('../generate.ts');
+		const { generate } = await import('../../generate.ts');
 		const { GrammarDiagnosticError } = await import('../diagnostics/grammar-diagnostics.ts');
 		await expect(generate({ grammar: 'rust', outputDir: 'unused' })).rejects.toThrow(GrammarDiagnosticError);
 	}, FULL_PIPELINE_TIMEOUT);
 
 	it('does not raise it for a code the caller allows', async () => {
 		evaluated.current = unexpectable as unknown as RawGrammar;
-		const { generate } = await import('../generate.ts');
+		const { generate } = await import('../../generate.ts');
 		const { GrammarDiagnosticError } = await import('../diagnostics/grammar-diagnostics.ts');
 		const outcome = await generate({
 			grammar: 'rust',

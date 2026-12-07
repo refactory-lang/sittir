@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compileGrammar } from '../../compile.ts';
 import { grammarPackage } from '../../../grammars.ts';
-import { subFactoriesOf } from '../sub-factories.ts';
+import { subFactoriesOf } from '../../../emitters/surface/sub-factories.ts';
 import type { NodeMap } from '../../types.ts';
 
 const COMPILE_TIMEOUT = 120_000;

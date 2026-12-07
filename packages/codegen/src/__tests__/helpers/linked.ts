@@ -1,7 +1,7 @@
 import { link, type LinkOptions } from '../../compiler/link.ts';
 import { normalizeGrammar } from '../../compiler/normalize.ts';
 import { assemble, AssembleCtx, type AssembledNodeMap } from '../../compiler/assemble.ts';
-import { stampIrSurface } from '../../compiler/model/ir-surface.ts';
+import { stampIrSurface } from '../../emitters/surface/ir-surface.ts';
 import { collectGrammarDiagnosticsForGrammar } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import { predictedIdTablesOf, predictedKindsOf, type GeneratedIdEntry, type GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { buildRuleCatalog } from '../../compiler/rule-catalog.ts';

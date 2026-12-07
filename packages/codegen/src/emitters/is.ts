@@ -6,8 +6,8 @@ import { AbstractAssembledCompound, AssembledEnum, isFixedTextLeaf, isPatternLea
 import { isAuthoredSupertype, isDeclaredSupertype } from './shared.ts';
 import { membershipKindsOf } from './membership.ts';
 import { collectKindEntries, findKindEntry, kindDiscriminantExpr, type KindEnumEntry } from './kind-discriminant.ts';
-import { wrapperChainFor, wrapperChainsOf } from '../compiler/model/wrapper-chain.ts';
-import { flattenedVariantParents, formRoutesOf, seatedFormKinds, type FlattenedVariantRoute, type FormRoute } from '../compiler/model/ir-surface.ts';
+import { wrapperChainFor, wrapperChainsOf } from './surface/wrapper-chain.ts';
+import { flattenedVariantParents, formRoutesOf, seatedFormKinds, type FlattenedVariantRoute, type FormRoute } from './surface/ir-surface.ts';
 
 export interface EmitIsConfig {
 	grammar: string;

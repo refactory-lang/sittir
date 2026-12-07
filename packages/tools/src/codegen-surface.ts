@@ -60,7 +60,7 @@ const MODULES = {
 	treeSitterCli: '../../codegen/src/transpile/tree-sitter-cli.ts',
 	indexSnapshot: '../../codegen/src/scripts/index-snapshot.ts',
 	variantStructural: '../../codegen/src/compiler/variant-structural.ts',
-	generate: '../../codegen/src/compiler/generate.ts',
+	generate: '../../codegen/src/generate.ts',
 	generatedMetadata: '../../codegen/src/compiler/generated-metadata.ts',
 	symbolTable: '../../codegen/src/dsl/symbol-table.ts',
 	spacing: '../../codegen/src/dsl/primitives/spacing.ts',
@@ -79,13 +79,13 @@ const MODULES = {
 	sourceParser: '../../codegen/src/transpile/source-parser.ts',
 	evaluateForDerivation: '../../codegen/src/transpile/evaluate-for-derivation.ts',
 	nodeModelRead: '../../codegen/src/emitters/node-model-read.ts',
-	recordLines: '../../codegen/src/emitters/record-lines.ts',
+	recordLines: '../../codegen/src/util/record-lines.ts',
 	wrap: '../../codegen/src/emitters/wrap.ts',
 	contentHash: '../../codegen/src/util/content-hash.ts',
 	writeFileAtomic: '../../codegen/src/util/write-file-atomic.ts',
 	vocabularyPaths: '../../codegen/src/bindings/vocabulary-paths.ts',
 	runtimeShapes: '../../codegen/src/types/runtime-shapes.ts',
-	wrapperChain: '../../codegen/src/compiler/model/wrapper-chain.ts'
+	wrapperChain: '../../codegen/src/emitters/surface/wrapper-chain.ts'
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -119,7 +119,7 @@ export interface CodegenSurface {
 	treeSitterCli: typeof import('../../codegen/src/transpile/tree-sitter-cli.ts');
 	indexSnapshot: typeof import('../../codegen/src/scripts/index-snapshot.ts');
 	variantStructural: typeof import('../../codegen/src/compiler/variant-structural.ts');
-	generate: typeof import('../../codegen/src/compiler/generate.ts');
+	generate: typeof import('../../codegen/src/generate.ts');
 	generatedMetadata: typeof import('../../codegen/src/compiler/generated-metadata.ts');
 	symbolTable: typeof import('../../codegen/src/dsl/symbol-table.ts');
 	spacing: typeof import('../../codegen/src/dsl/primitives/spacing.ts');
@@ -135,12 +135,12 @@ export interface CodegenSurface {
 	sitePreferences: typeof import('../../codegen/src/compiler/model/site-preferences.ts');
 	bind: typeof import('../../codegen/src/dsl/bind.ts');
 	runtimeShapes: typeof import('../../codegen/src/types/runtime-shapes.ts');
-	wrapperChain: typeof import('../../codegen/src/compiler/model/wrapper-chain.ts');
+	wrapperChain: typeof import('../../codegen/src/emitters/surface/wrapper-chain.ts');
 	nodeModel: typeof import('../../codegen/src/emitters/node-model.ts');
 	sourceParser: typeof import('../../codegen/src/transpile/source-parser.ts');
 	evaluateForDerivation: typeof import('../../codegen/src/transpile/evaluate-for-derivation.ts');
 	nodeModelRead: typeof import('../../codegen/src/emitters/node-model-read.ts');
-	recordLines: typeof import('../../codegen/src/emitters/record-lines.ts');
+	recordLines: typeof import('../../codegen/src/util/record-lines.ts');
 	wrap: typeof import('../../codegen/src/emitters/wrap.ts');
 	contentHash: typeof import('../../codegen/src/util/content-hash.ts');
 	writeFileAtomic: typeof import('../../codegen/src/util/write-file-atomic.ts');

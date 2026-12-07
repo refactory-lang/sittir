@@ -5,7 +5,7 @@ import type { AuthoredCompound, FullForm } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtFromText } from './built-from-text.ts';
 import { hasOptionalElements, isBuilderTextLeaf } from '../compiler/model/node-map.ts';
-import { configKeysOf } from '../compiler/model/sub-factories.ts';
+import { configKeysOf } from './surface/sub-factories.ts';
 import { bareInteriorText, bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal, numericLeafFacts, numericLeafShape, numericSlotShape, type NumberShape } from './interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import {
@@ -25,7 +25,7 @@ import type {
 type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 import { siblingLeads, type TriviaSibling } from '../compiler/model/trivia.ts';
-import { endsAChain, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
+import { endsAChain, wrapperChainOfSlot } from './surface/wrapper-chain.ts';
 import {
 	finalSeatOf,
 	DELIMITER_IMPORT,

@@ -2,7 +2,7 @@ import { evaluatePackage, readsGrammarBindings, type PackageEvaluationOptions } 
 import { loadPackageIdTables } from './generated-metadata.ts';
 import { assertPackageBindingsFresh } from '../bindings/module.ts';
 import type { GrammarPackage } from '../grammars.ts';
-import { stampIrSurface } from './model/ir-surface.ts';
+import { stampIrSurface } from '../emitters/surface/ir-surface.ts';
 import { hydrateSlotRefs, type AssembledNodeMap } from './assemble.ts';
 import { conflictRecords } from './diagnostics/conflicts.ts';
 import { dynamicPrecedenceRecords } from './diagnostics/dynamic-precedence.ts';

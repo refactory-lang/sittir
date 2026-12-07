@@ -59,7 +59,7 @@ import {
 	type AssembledNonterminal,
 	type NodeRef
 } from '../../../compiler/model/node-map.ts';
-import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
+import { wrapperChainFor } from '../../surface/wrapper-chain.ts';
 import { buildFactoryMap } from '../../factory-map.ts';
 import { includesNonEmpty, patternDfa, type PatternDfa } from '../../../compiler/model/pattern-automaton.ts';
 import { slotResolverKinds, transparentEnvelopeTextLeaves } from '../../from.ts';

@@ -6,7 +6,7 @@ import { OXFMT_EFFECTIVE_CONFIG } from './oxfmt-config.ts';
 
 import { validateRenderableFromNodeMap, formatRenderableReport } from './validate/renderable.ts';
 
-import { generate } from './compiler/generate.ts';
+import { generate } from './generate.ts';
 import { JOIN_SEAMS_FILE } from './compiler/model/join-seams/file.ts';
 import { compileGrammar, type Compilation } from './compiler/compile.ts';
 import {

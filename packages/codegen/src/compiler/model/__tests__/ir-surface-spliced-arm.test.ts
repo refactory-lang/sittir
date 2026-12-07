@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
-import { seatedFormKinds } from '../ir-surface.ts';
+import { seatedFormKinds } from '../../../emitters/surface/ir-surface.ts';
 import { buildNodeMap } from '../../../__tests__/helpers/synth-node-map.ts';
 
 const spliced = () =>

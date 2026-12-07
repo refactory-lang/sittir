@@ -44,10 +44,10 @@ import {
 	type FlattenSeat,
 	type FlattenedSeat,
 	type SubFactory
-} from '../../compiler/model/sub-factories.ts';
+} from '../surface/sub-factories.ts';
 import { localRef, memberAt, moduleRef, routesType, tableRef, withMembers, type BuilderSurface, type Member, type Ref } from './module.ts';
 import type { RefinedEntry } from './refines.ts';
-import { armRoutesOf, bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm, type AliasWire, type FlattenedVariantParent } from '../../compiler/model/ir-surface.ts';
+import { armRoutesOf, bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm, type AliasWire, type FlattenedVariantParent } from '../surface/ir-surface.ts';
 
 interface FlavorRefs<R = Ref> {
 	readonly strict: R;

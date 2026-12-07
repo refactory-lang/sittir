@@ -31,7 +31,7 @@ import {
 	spelledReadImports
 } from './shared.ts';
 import { formDefinedProperties } from './refine-emit.ts';
-import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
+import { chainReadsAsList, wrapperChainFor } from './surface/wrapper-chain.ts';
 import { armCrossingClears, builtTypeSurfaceOf, chainItemsAt, anyShapes, coOptionalBranchOfNode, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, objectMembersOf, seatPlanOf, separatedListSurface, splicedEnvelopeAdmission, splicedEnvelopeType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
 import { collectKindEntries, errorKindEntry, findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
 import type { CodegenEmitter } from './emitter.ts';

@@ -1,5 +1,5 @@
 import type { AutomaticVariants } from '../dsl/automatic-variants.ts';
-import type { IrSurface } from './model/ir-surface.ts';
+import type { IrSurface } from '../emitters/surface/ir-surface.ts';
 import type { WhitespaceCollision } from '../dsl/whitespace.ts';
 import type { AuthoredExternalAlias, ExternalAliasSite, RenderAsAliasProblem } from '../dsl/wire/render-as-visibility.ts';
 import type { PrecedenceEntry, RuleListEntry } from '../dsl/rule-patterns.ts';
