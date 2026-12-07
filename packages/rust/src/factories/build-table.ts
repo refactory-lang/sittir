@@ -1041,23 +1041,6 @@ export interface Ir<Table extends AnyTable> {
 		readonly negative: Table['buildNegativeLiteral'];
 	};
 	readonly patternNoTopAlt: { readonly range: Routes<Table>['rangePattern'] };
-	readonly patternWithoutRange: {
-		readonly identifier: typeof F.buildIdentifier;
-		readonly scopedIdentifier: Table['buildScopedIdentifier'];
-		readonly generic: Table['buildGenericPattern'];
-		readonly tuple: Table['buildTuplePattern'];
-		readonly tupleStruct: Routes<Table>['tupleStructPattern'];
-		readonly struct: Routes<Table>['structPattern'];
-		readonly ref: Table['buildRefPattern'];
-		readonly slice: Table['buildSlicePattern'];
-		readonly captured: Table['buildCapturedPattern'];
-		readonly reference: Table['buildReferencePattern'];
-		readonly remainingField: typeof F.buildRemainingFieldPattern;
-		readonly mut: Table['buildMutPattern'];
-		readonly constBlock: Table['buildConstBlock'];
-		readonly macroInvocation: Table['buildMacroInvocation'];
-		readonly wildcard: typeof F.buildWildcardPattern;
-	};
 	readonly layout: {
 		readonly tight: typeof F.buildTight;
 		readonly space: typeof F.buildSpace;
@@ -2051,23 +2034,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			negative: $at('buildNegativeLiteral')
 		} as const),
 		patternNoTopAlt: Object.freeze({ range: rangePattern } as const),
-		patternWithoutRange: Object.freeze({
-			identifier: F.buildIdentifier,
-			scopedIdentifier: $at('buildScopedIdentifier'),
-			generic: $at('buildGenericPattern'),
-			tuple: $at('buildTuplePattern'),
-			tupleStruct: tupleStructPattern,
-			struct: structPattern,
-			ref: $at('buildRefPattern'),
-			slice: $at('buildSlicePattern'),
-			captured: $at('buildCapturedPattern'),
-			reference: $at('buildReferencePattern'),
-			remainingField: F.buildRemainingFieldPattern,
-			mut: $at('buildMutPattern'),
-			constBlock: $at('buildConstBlock'),
-			macroInvocation: $at('buildMacroInvocation'),
-			wildcard: F.buildWildcardPattern
-		} as const),
 		layout: Object.freeze({
 			tight: F.buildTight,
 			space: F.buildSpace,

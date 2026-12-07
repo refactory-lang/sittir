@@ -1675,7 +1675,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between primary_expression, _parameter_name_set_accessor_signature on '(' resolved by AddConflict (default)",
+    "message": "conflict between primary_expression, _parameter_name_set_accessor_signature on '(' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -1685,13 +1685,14 @@
           "_parameter_name_set_accessor_signature"
         ]
       },
-      "step": "default",
+      "step": "upstream-declared",
       "sourceChains": [
         [
           "primary_expression"
         ],
         [
-          "_parameter_name_set_accessor_signature"
+          "_parameter_name_set_accessor_signature",
+          "_parameter_name"
         ]
       ],
       "conflict": {

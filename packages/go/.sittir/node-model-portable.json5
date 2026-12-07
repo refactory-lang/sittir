@@ -10,6 +10,13 @@
           "within": [],
           "pins": [],
           "test": []
+        },
+        {
+          "vocab": "type.pointer",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
         }
       ],
       "slots": [

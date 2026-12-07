@@ -580,8 +580,11 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 		{ protectedNames: ctx.protectedNames }
 	);
 	const provenanceHere = withoutDeadSources(provenanceOf(ctx.effects, rules), rules, reachable);
-	const projections = ctx.inherited === undefined ? undefined : withoutDeadSources(appendProvenance(ctx.inherited.projections, provenanceHere), rules, reachable);
-	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), copyBaseOf((projections ?? provenanceHere).splitFrom));
+	const projections: Provenance =
+		ctx.inherited === undefined
+			? { splitFrom: provenanceHere.splitFrom, bindingEffects: [] }
+			: withoutDeadSources(appendProvenance(ctx.inherited.projections, provenanceHere), rules, reachable);
+	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), copyBaseOf(projections.splitFrom));
 	const dead = deadEnrichMints(view.grammar, getEnrichMints(ctx.base), reachable);
 	const blank = nativeRuleFn<() => Rule<'evaluate'>>('blank');
 	const erased = blankedEmptyChoices(rules, dead);

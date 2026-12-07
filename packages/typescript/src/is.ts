@@ -1658,24 +1658,6 @@ export interface IsGuards {
 			};
 		};
 	};
-	caseClauseStatement<T extends { readonly $type: number } | number>(
-		v: T
-	): v is NarrowTo<T, KindMembers[TSKindId.CaseClauseStatement]>;
-	declarationWithoutUsing<T extends { readonly $type: number } | number>(
-		v: T
-	): v is NarrowTo<T, KindMembers[TSKindId.DeclarationWithoutUsing]>;
-	singleStatement<T extends { readonly $type: number } | number>(
-		v: T
-	): v is NarrowTo<T, KindMembers[TSKindId.SingleStatement]>;
-	ifConsequence<T extends { readonly $type: number } | number>(
-		v: T
-	): v is NarrowTo<T, KindMembers[TSKindId.IfConsequence]>;
-	singleStatementDeclaration<T extends { readonly $type: number } | number>(
-		v: T
-	): v is NarrowTo<T, KindMembers[TSKindId.SingleStatementDeclaration]>;
-	statementWithoutDeclaration<T extends { readonly $type: number } | number>(
-		v: T
-	): v is NarrowTo<T, KindMembers[TSKindId.StatementWithoutDeclaration]>;
 	layout<T extends { readonly $type: number } | number>(
 		v: T
 	): v is NarrowTo<
@@ -2681,12 +2663,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		forDeclaration: _supertype_forDeclaration_guard,
 		numberBigint: _supertype_numberBigint_guard,
 		exportStatementDefault: _supertype_exportStatementDefault_guard,
-		caseClauseStatement: _mg(458),
-		declarationWithoutUsing: _mg(459),
-		singleStatement: _mg(460),
-		ifConsequence: _mg(461),
-		singleStatementDeclaration: _mg(462),
-		statementWithoutDeclaration: _mg(463),
 		layout: _sg(_supertype_layout_ids),
 		import: _kind_Import_guard,
 		emptyStatement: _kind_EmptyStatement_guard,

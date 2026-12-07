@@ -66,7 +66,7 @@ The effect table's input: the layer's effects, and the rules as the layer's edit
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::Provenance`
 
-The projections of a layer's effects, under the names the evaluated grammar exposes them by. `splitFrom` maps each copy a path or `copy()` made to its source, `leadFrom` each copy a lead made, and `renamedFrom` each rename's target to its source. `bindingEffects` lists the alias and segment effects in log order, then one entry per lead. `splitFrom` and `bindingEffects` are always present; `leadFrom` only when a lead made a copy, and `renamedFrom` only when a rename exists. Only a layer that inherits a record projects, appending to the projections it inherits.
+The projections of a layer's effects, under the names the evaluated grammar exposes them by. `splitFrom` maps each copy a path or `copy()` made to its source, `leadFrom` each copy a lead made, and `renamedFrom` each rename's target to its source. `bindingEffects` lists the alias and segment effects in log order, then one entry per lead. `splitFrom` and `bindingEffects` are always present; `leadFrom` only when a lead made a copy, and `renamedFrom` only when a rename exists. A layer that inherits a record appends its own projections to the ones it inherits. The first layer, which inherits none, projects the `splitFrom` of its own copies and no binding effects.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::KIND_KEYS`
 

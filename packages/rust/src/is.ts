@@ -1576,9 +1576,6 @@ export interface IsGuards {
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.CharLiteralEscapedHex };
 	};
-	patternWithoutRange<T extends { readonly $type: number } | number>(
-		v: T
-	): v is NarrowTo<T, KindMembers[TSKindId.PatternWithoutRange]>;
 	layout<T extends { readonly $type: number } | number>(
 		v: T
 	): v is NarrowTo<
@@ -2565,7 +2562,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		comment: _supertype_comment_guard,
 		patternNoTopAlt: _mg(360),
 		charLiteralEscaped: _supertype_charLiteralEscaped_guard,
-		patternWithoutRange: _mg(434),
 		layout: _sg(_supertype_layout_ids),
 		emptyStatement: _kind_EmptyStatement_guard,
 		tokenRepetitionPatternText: _kind_TokenRepetitionPatternText_guard,

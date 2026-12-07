@@ -672,6 +672,15 @@ describe('unverifiedRuleNames counts a vocabulary helper only when every rule re
 		expect(unverifiedRuleNames(raw(causes, references, ['root']))).toEqual(['helper']);
 	});
 
+	it('reads a named copy that is its own rules: entry as itself on the way up, not as the rule it copies', () => {
+		const causes = { verified, _named_copy: { kind: 'vocabulary' }, helper: { kind: 'vocabulary' } };
+		const references = [
+			{ from: 'verified', to: '_named_copy' },
+			{ from: '_named_copy', to: 'helper' }
+		];
+		expect(unverifiedRuleNames(raw(causes, references, ['source'], { _named_copy: 'source' }))).toEqual([]);
+	});
+
 	it('does not count a helper reached only through helpers that verified rules reach', () => {
 		const causes = { verified, outer: { kind: 'vocabulary' }, inner: { kind: 'vocabulary' } };
 		const references = [
