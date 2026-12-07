@@ -3030,7 +3030,7 @@ The statements JavaScript alone holds among the vocabulary's languages: the `for
 
 ### `packages/types/src/vocabulary/features/multiway-branch/clause.ts::Clause::Case::Label::Default`
 
-The `default` label of a switch case. `default:` is a `clause.case.switch` like `case 1:`, its `labels` holding this label, so one case shape serves both; the other labels a case holds are the expressions, types or patterns themselves, unwrapped. It holds no slot. Typescript reads it from the `default` token its layer aliases to `default_case_label` in `switch_default`'s `labels` field.
+The `default` label of a switch case. `default:` is a `clause.case.switch` like `case 1:`, its `labels` holding this label, so one case shape serves both; the other labels a case holds are the expressions, types or patterns themselves, unwrapped. It holds no slot and is a text path (listed in `TextPaths`), so a read states it as its text: `default:` reads `labels: ['default']`. Typescript reads it from the `default` token its layer aliases to `default_case_label` in `switch_default`'s `labels` field.
 
 ### `packages/types/src/vocabulary/features/resource-management/resource-statements/element.ts::Element::Resource`
 

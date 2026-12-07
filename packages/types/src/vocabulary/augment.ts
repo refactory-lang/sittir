@@ -331,7 +331,8 @@ declare module './clause.ts' {
 				| V.Clause.Case.Match<G>
 				| V.Clause.Case.Select<G>
 				| V.Clause.Case.Switch<G>
-				| V.Clause.Case.Switch.Rule<G>;
+				| V.Clause.Case.Switch.Rule<G>
+				| Text<G, 'clause.case.label.default'>;
 		}
 		interface Catch<G extends GrammarMap, K extends gate.Under<'clause.catch'> = 'clause.catch'> extends exceptions
 			.Clause.Catch<G, K> {}
@@ -589,6 +590,7 @@ declare module './clause.ts' {
 			| V.Clause.Module.Uses<G>
 			| V.Clause.Where<G>
 			| V.Clause.Where.Predicate<G>
+			| Text<G, 'clause.case.label.default'>
 			| Text<G, 'clause.import.wildcard'>;
 	}
 }
