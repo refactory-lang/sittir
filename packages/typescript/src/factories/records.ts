@@ -1826,8 +1826,8 @@ function withStatementBlock(node: object, setter: string, args: readonly unknown
 	throw new Error(`statement_block has no $with.${setter}`);
 }
 
-export function buildElseClause<V extends Admit<T.Statement>>(value: V & RefuseUndeclared<V>): T.ElseClause.Bound;
-export function buildElseClause(value: Admit<T.Statement>): T.ElseClause.Bound {
+export function buildElseClause<V extends Admit<T.SingleStatement>>(value: V & RefuseUndeclared<V>): T.ElseClause.Bound;
+export function buildElseClause(value: Admit<T.SingleStatement>): T.ElseClause.Bound {
 	const _body = kindIdStorage<NonNullable<T.ElseClause['_body']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'else_clause', { body: _body });
@@ -1841,7 +1841,7 @@ export function buildElseClause(value: Admit<T.Statement>): T.ElseClause.Bound {
 	});
 }
 
-function buildElseClause$patch(source: object, value: Admit<T.Statement>): T.ElseClause.Bound {
+function buildElseClause$patch(source: object, value: Admit<T.SingleStatement>): T.ElseClause.Bound {
 	const _body = kindIdStorage<NonNullable<T.ElseClause['_body']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'else_clause', { body: _body });
@@ -1858,7 +1858,7 @@ function withElseClause(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'body':
-			return applySetter(args, (value: Admit<NonNullable<T.Statement>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.SingleStatement>>) =>
 				rebuilt(node, handle, () => buildElseClause$patch(node, value))
 			);
 	}
@@ -1878,7 +1878,7 @@ export function buildIfStatement<
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.IfStatement, [config]);
 	const _condition = config.condition;
-	const _consequence = kindIdStorage<NonNullable<T.IfStatement['_consequence']>>(config.consequence);
+	const _consequence = config.consequence;
 	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -1902,7 +1902,7 @@ export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bo
 function buildIfStatement$patch(source: object, config: T.IfStatement.Config): T.IfStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.IfStatement, [config]);
 	const _condition = config.condition;
-	const _consequence = kindIdStorage<NonNullable<T.IfStatement['_consequence']>>(config.consequence);
+	const _consequence = config.consequence;
 	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -1953,7 +1953,7 @@ function buildIfStatement$set(
 		}
 		case 'consequence': {
 			const config = input;
-			const _consequence = kindIdStorage<NonNullable<T.IfStatement['_consequence']>>(config.consequence);
+			const _consequence = config.consequence;
 			return setSlot(
 				source,
 				TSKindId.IfStatement as const,
@@ -1985,7 +1985,7 @@ function withIfStatement(node: object, setter: string, args: readonly unknown[])
 				rebuilt(node, handle, () => buildIfStatement$set(node, 'condition', { condition: value }))
 			);
 		case 'consequence':
-			return applySetter(args, (value: Admit<NonNullable<T.IfStatement.Config>['consequence']>) =>
+			return applySetter(args, (value: Admit<T.IfConsequence>) =>
 				rebuilt(node, handle, () => buildIfStatement$set(node, 'consequence', { consequence: value }))
 			);
 		case 'alternative':
@@ -34170,22 +34170,22 @@ export const builtViews: BuiltViews = Object.freeze({
 		453: withFormalParametersSetAccessorSignature,
 		454: withFormalParametersElementsSetAccessorSignature,
 		455: withSetterParameter,
-		460: withMethodDefinitionPlain,
-		461: withMethodDefinitionGetter,
-		462: withMethodDefinitionSetter,
-		463: withMethodSignaturePlain,
-		464: withMethodSignatureGetter,
-		465: withMethodSignatureSetter,
-		466: withAbstractMethodSignaturePlain,
-		467: withAbstractMethodSignatureGetter,
-		468: withAbstractMethodSignatureSetter,
-		469: withPublicFieldDefinitionPlain,
-		470: withPublicFieldDefinitionAccessor,
-		475: withConstructorDeclaration,
-		479: withReceiverParameterDeclaration,
-		481: withFormalParametersElementsReceiver,
-		482: withFormalParametersElementsReceiverGroup,
-		509: withInterfaceBody
+		464: withMethodDefinitionPlain,
+		465: withMethodDefinitionGetter,
+		466: withMethodDefinitionSetter,
+		467: withMethodSignaturePlain,
+		468: withMethodSignatureGetter,
+		469: withMethodSignatureSetter,
+		470: withAbstractMethodSignaturePlain,
+		471: withAbstractMethodSignatureGetter,
+		472: withAbstractMethodSignatureSetter,
+		473: withPublicFieldDefinitionPlain,
+		474: withPublicFieldDefinitionAccessor,
+		479: withConstructorDeclaration,
+		483: withReceiverParameterDeclaration,
+		485: withFormalParametersElementsReceiver,
+		486: withFormalParametersElementsReceiverGroup,
+		513: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
@@ -34409,22 +34409,22 @@ export const builtViews: BuiltViews = Object.freeze({
 		453: 3,
 		454: 4,
 		455: 7,
-		460: 9,
-		461: 7,
-		462: 7,
-		463: 8,
-		464: 6,
-		465: 6,
-		466: 8,
-		467: 6,
+		464: 9,
+		465: 7,
+		466: 7,
+		467: 8,
 		468: 6,
-		469: 9,
+		469: 6,
 		470: 8,
-		475: 5,
-		479: 7,
-		481: 4,
-		482: 3,
-		509: 5
+		471: 6,
+		472: 6,
+		473: 9,
+		474: 8,
+		479: 5,
+		483: 7,
+		485: 4,
+		486: 3,
+		513: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
@@ -34648,10 +34648,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		453: 2,
 		454: 2,
 		455: 3,
-		460: 3,
-		461: 3,
-		462: 3,
-		463: 3,
 		464: 3,
 		465: 3,
 		466: 3,
@@ -34659,11 +34655,15 @@ export const builtViews: BuiltViews = Object.freeze({
 		468: 3,
 		469: 3,
 		470: 3,
-		475: 2,
-		479: 3,
-		481: 2,
-		482: 2,
-		509: 2
+		471: 3,
+		472: 3,
+		473: 3,
+		474: 3,
+		479: 2,
+		483: 3,
+		485: 2,
+		486: 2,
+		513: 2
 	}),
 	places: Object.freeze({
 		2: [[2, 2, 2, 4, 0, '_content']],
@@ -34756,7 +34756,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		211: [[2, 2, 1, 3, 0, '_body']],
 		212: [
 			[2, 2, 1, 1, 0, '_condition'],
-			[3, 3, 1, 3, 0, '_consequence'],
+			[3, 3, 1, 1, 0, '_consequence'],
 			[4, 4, 1, 1, 0, '_alternative']
 		],
 		213: [
@@ -35411,7 +35411,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 3, 0, '_pattern'],
 			[6, 6, 1, 1, 0, '_type']
 		],
-		460: [
+		464: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35425,7 +35425,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_return_type'],
 			[8, 8, 1, 1, 0, '_body']
 		],
-		461: [
+		465: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35433,7 +35433,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		462: [
+		466: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35441,7 +35441,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_parameters'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		463: [
+		467: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35454,21 +35454,21 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		464: [
+		468: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		465: [
+		469: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_parameters']
 		],
-		466: [
+		470: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35478,19 +35478,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		467: [
+		471: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		468: [
+		472: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_parameters']
 		],
-		469: [
+		473: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[2, 0],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
@@ -35503,7 +35503,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_type'],
 			[8, 8, 1, 3, 0, '_value']
 		],
-		470: [
+		474: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35513,12 +35513,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_type'],
 			[7, 7, 1, 3, 0, '_value']
 		],
-		475: [
+		479: [
 			[2, 2, 1, 2, 0, '_accessibility_modifier'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		479: [
+		483: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35526,12 +35526,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 3, 0, '_value']
 		],
-		481: [
+		485: [
 			[2, 2, 1, 1, 0, '_receiver'],
 			[3, 3, 1, 1, 0, '_formal_parameters_elements_receiver_group']
 		],
-		482: [[2, 2, 1, 1, 0, '_elements']],
-		509: [
+		486: [[2, 2, 1, 1, 0, '_elements']],
+		513: [
 			[2, 2, 1, 2, 0, '_opening'],
 			[3, 3, 1, 1, 0, '_members'],
 			[4, 4, 1, 2, 0, '_closing']

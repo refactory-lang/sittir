@@ -1122,7 +1122,7 @@
           "name": "body",
           "content": {
             "type": "SYMBOL",
-            "name": "statement"
+            "name": "_single_statement"
           },
           "metadata": {
             "fieldSource": "override"
@@ -1153,7 +1153,7 @@
             "name": "consequence",
             "content": {
               "type": "SYMBOL",
-              "name": "statement"
+              "name": "_if_consequence"
             }
           },
           {
@@ -1321,7 +1321,7 @@
           "name": "body",
           "content": {
             "type": "SYMBOL",
-            "name": "statement"
+            "name": "_single_statement"
           }
         }
       ]
@@ -1361,7 +1361,7 @@
           "name": "body",
           "content": {
             "type": "SYMBOL",
-            "name": "statement"
+            "name": "_single_statement"
           }
         }
       ]
@@ -1468,7 +1468,7 @@
           "name": "body",
           "content": {
             "type": "SYMBOL",
-            "name": "statement"
+            "name": "_single_statement"
           }
         }
       ]
@@ -1488,7 +1488,7 @@
             "name": "body",
             "content": {
               "type": "SYMBOL",
-              "name": "statement"
+              "name": "_single_statement"
             }
           },
           {
@@ -1597,7 +1597,7 @@
           "name": "body",
           "content": {
             "type": "SYMBOL",
-            "name": "statement"
+            "name": "_single_statement"
           }
         }
       ]
@@ -2030,7 +2030,7 @@
             "name": "body",
             "content": {
               "type": "SYMBOL",
-              "name": "statement"
+              "name": "_statement_without_declaration"
             }
           }
         ]
@@ -17539,6 +17539,503 @@
         }
       ]
     },
+    "_single_statement": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "debugger_statement",
+          "annotations": {
+            "variant": "debugger",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression_statement",
+          "annotations": {
+            "variant": "expression",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_single_statement_declaration",
+          "annotations": {
+            "variant": "single_declaration",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "statement_block",
+          "annotations": {
+            "variant": "block",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "if_statement",
+          "annotations": {
+            "variant": "if",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "switch_statement",
+          "annotations": {
+            "variant": "switch",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "for_statement",
+          "annotations": {
+            "variant": "for",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "for_in_statement",
+          "annotations": {
+            "variant": "for_in",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "while_statement",
+          "annotations": {
+            "variant": "while",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "do_statement",
+          "annotations": {
+            "variant": "do",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "try_statement",
+          "annotations": {
+            "variant": "try",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "with_statement",
+          "annotations": {
+            "variant": "with",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "break_statement",
+          "annotations": {
+            "variant": "break",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "continue_statement",
+          "annotations": {
+            "variant": "continue",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "return_statement",
+          "annotations": {
+            "variant": "return",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "throw_statement",
+          "annotations": {
+            "variant": "throw",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "empty_statement",
+          "annotations": {
+            "variant": "empty",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "labeled_statement",
+          "annotations": {
+            "variant": "labeled",
+            "variantOf": "statement"
+          }
+        }
+      ]
+    },
+    "_if_consequence": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "debugger_statement",
+          "annotations": {
+            "variant": "debugger",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression_statement",
+          "annotations": {
+            "variant": "expression",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_single_statement_declaration",
+          "annotations": {
+            "variant": "single_declaration",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "statement_block",
+          "annotations": {
+            "variant": "block",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "if_statement",
+          "annotations": {
+            "variant": "if",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "switch_statement",
+          "annotations": {
+            "variant": "switch",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "for_statement",
+          "annotations": {
+            "variant": "for",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "for_in_statement",
+          "annotations": {
+            "variant": "for_in",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "while_statement",
+          "annotations": {
+            "variant": "while",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "do_statement",
+          "annotations": {
+            "variant": "do",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "try_statement",
+          "annotations": {
+            "variant": "try",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "with_statement",
+          "annotations": {
+            "variant": "with",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "break_statement",
+          "annotations": {
+            "variant": "break",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "continue_statement",
+          "annotations": {
+            "variant": "continue",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "return_statement",
+          "annotations": {
+            "variant": "return",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "throw_statement",
+          "annotations": {
+            "variant": "throw",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "labeled_statement",
+          "annotations": {
+            "variant": "labeled",
+            "variantOf": "statement"
+          }
+        }
+      ]
+    },
+    "_single_statement_declaration": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "function_declaration",
+              "annotations": {
+                "variant": "function",
+                "variantOf": "declaration"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "generator_function_declaration",
+              "annotations": {
+                "variant": "generator_function",
+                "variantOf": "declaration"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "class_declaration",
+              "annotations": {
+                "variant": "class",
+                "variantOf": "declaration"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "variable_declaration",
+              "annotations": {
+                "variant": "variable",
+                "variantOf": "declaration"
+              }
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "function_signature",
+          "annotations": {
+            "variant": "function_signature",
+            "variantOf": "declaration"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "abstract_class_declaration",
+          "annotations": {
+            "variant": "abstract_class",
+            "variantOf": "declaration"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "enum_declaration",
+          "annotations": {
+            "variant": "enum",
+            "variantOf": "declaration"
+          }
+        }
+      ]
+    },
+    "_statement_without_declaration": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "debugger_statement",
+          "annotations": {
+            "variant": "debugger",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression_statement",
+          "annotations": {
+            "variant": "expression",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "statement_block",
+          "annotations": {
+            "variant": "block",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "if_statement",
+          "annotations": {
+            "variant": "if",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "switch_statement",
+          "annotations": {
+            "variant": "switch",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "for_statement",
+          "annotations": {
+            "variant": "for",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "for_in_statement",
+          "annotations": {
+            "variant": "for_in",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "while_statement",
+          "annotations": {
+            "variant": "while",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "do_statement",
+          "annotations": {
+            "variant": "do",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "try_statement",
+          "annotations": {
+            "variant": "try",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "with_statement",
+          "annotations": {
+            "variant": "with",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "break_statement",
+          "annotations": {
+            "variant": "break",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "continue_statement",
+          "annotations": {
+            "variant": "continue",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "return_statement",
+          "annotations": {
+            "variant": "return",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "throw_statement",
+          "annotations": {
+            "variant": "throw",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "empty_statement",
+          "annotations": {
+            "variant": "empty",
+            "variantOf": "statement"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "labeled_statement",
+          "annotations": {
+            "variant": "labeled",
+            "variantOf": "statement"
+          }
+        }
+      ]
+    },
     "_kw_accessor_kind_star": {
       "type": "STRING",
       "value": "*"
@@ -21471,6 +21968,10 @@
     "export_statement_default",
     "_case_clause_statement",
     "_declaration_without_using",
+    "_single_statement",
+    "_if_consequence",
+    "_single_statement_declaration",
+    "_statement_without_declaration",
     "_method_definition_class_body_member_method"
   ],
   "reserved": {

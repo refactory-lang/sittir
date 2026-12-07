@@ -81,7 +81,7 @@ export const records = {
 		words: 5,
 		builtWords: 5,
 		condition: { word: 2, width: 1, forms: 1, built: 2 },
-		consequence: { word: 3, width: 1, forms: 3, built: 3 },
+		consequence: { word: 3, width: 1, forms: 1, built: 3 },
 		alternative: { word: 4, width: 1, forms: 1, built: 4 }
 	},
 	SwitchStatementNode: {

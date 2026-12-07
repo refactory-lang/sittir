@@ -19662,7 +19662,7 @@ function viewStatementBlock(data: RecordPosition, tree: TreeHandle): T.Statement
 }
 
 function viewElseClause$body(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 2, 1, 3, 2);
+	return viewSlot<T.SingleStatement>(this, 2, 1, 3, 2);
 }
 function viewElseClause(data: RecordPosition, tree: TreeHandle): T.ElseClause.Parsed {
 	const node = {
@@ -19693,14 +19693,14 @@ function viewIfStatement$condition(this: RecordHandle) {
 	return viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2);
 }
 function viewIfStatement$consequence(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 3, 1, 3, 3);
+	return viewSlot<T.IfConsequence>(this, 3, 1, 1, 3);
 }
 function viewIfStatement$alternative(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ElseClause | undefined>(this, 4, 1, 1, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Statement>(this, 2, 1, 3, 2);
+				return viewSlot<T.SingleStatement>(this, 2, 1, 3, 2);
 			}
 		],
 		false
@@ -19794,7 +19794,7 @@ function viewForStatement$increment(this: RecordHandle) {
 	return viewSlot<T.Expression | T.SequenceExpression | undefined>(this, 4, 1, 3, 4);
 }
 function viewForStatement$body(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 5, 1, 3, 5);
+	return viewSlot<T.SingleStatement>(this, 5, 1, 3, 5);
 }
 function viewForStatement(data: RecordPosition, tree: TreeHandle): T.ForStatement.Parsed {
 	const node = {
@@ -19843,7 +19843,7 @@ function viewForInStatement$iterable(this: RecordHandle) {
 	return viewSlot<T.Expression | T.SequenceExpression>(this, 5, 1, 3, 5);
 }
 function viewForInStatement$body(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 6, 1, 3, 6);
+	return viewSlot<T.SingleStatement>(this, 6, 1, 3, 6);
 }
 function viewForInStatement(data: RecordPosition, tree: TreeHandle): T.ForInStatement.Parsed {
 	const node = {
@@ -19885,7 +19885,7 @@ function viewWhileStatement$condition(this: RecordHandle) {
 	return viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2);
 }
 function viewWhileStatement$body(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 3, 1, 3, 3);
+	return viewSlot<T.SingleStatement>(this, 3, 1, 3, 3);
 }
 function viewWhileStatement(data: RecordPosition, tree: TreeHandle): T.WhileStatement.Parsed {
 	const node = {
@@ -19914,7 +19914,7 @@ function viewWhileStatement(data: RecordPosition, tree: TreeHandle): T.WhileStat
 }
 
 function viewDoStatement$body(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 2, 1, 3, 2);
+	return viewSlot<T.SingleStatement>(this, 2, 1, 3, 2);
 }
 function viewDoStatement$condition(this: RecordHandle) {
 	return viewSlot<T.ParenthesizedExpression>(this, 3, 1, 1, 3);
@@ -20000,7 +20000,7 @@ function viewWithStatement$object(this: RecordHandle) {
 	return viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2);
 }
 function viewWithStatement$body(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 3, 1, 3, 3);
+	return viewSlot<T.SingleStatement>(this, 3, 1, 3, 3);
 }
 function viewWithStatement(data: RecordPosition, tree: TreeHandle): T.WithStatement.Parsed {
 	const node = {
@@ -20188,7 +20188,7 @@ function viewLabeledStatement$label(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
 function viewLabeledStatement$body(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 3, 1, 3, 3);
+	return viewSlot<T.StatementWithoutDeclaration>(this, 3, 1, 3, 3);
 }
 function viewLabeledStatement(data: RecordPosition, tree: TreeHandle): T.LabeledStatement.Parsed {
 	const node = {

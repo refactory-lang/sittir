@@ -339,6 +339,81 @@ export interface KindMembers {
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.ImportAlias
 		| TSKindId.AmbientDeclaration;
+	[TSKindId.SingleStatement]:
+		| TSKindId.DebuggerStatement
+		| TSKindId.ExpressionStatement
+		| TSKindId.FunctionDeclaration
+		| TSKindId.GeneratorFunctionDeclaration
+		| TSKindId.ClassDeclaration
+		| TSKindId.VariableDeclaration
+		| TSKindId.FunctionSignature
+		| TSKindId.AbstractClassDeclaration
+		| TSKindId.EnumDeclaration
+		| TSKindId.StatementBlock
+		| TSKindId.IfStatement
+		| TSKindId.SwitchStatement
+		| TSKindId.ForStatement
+		| TSKindId.ForInStatement
+		| TSKindId.WhileStatement
+		| TSKindId.DoStatement
+		| TSKindId.TryStatement
+		| TSKindId.WithStatement
+		| TSKindId.BreakStatement
+		| TSKindId.ContinueStatement
+		| TSKindId.ReturnStatement
+		| TSKindId.ThrowStatement
+		| TSKindId.EmptyStatement
+		| TSKindId.LabeledStatement;
+	[TSKindId.IfConsequence]:
+		| TSKindId.DebuggerStatement
+		| TSKindId.ExpressionStatement
+		| TSKindId.FunctionDeclaration
+		| TSKindId.GeneratorFunctionDeclaration
+		| TSKindId.ClassDeclaration
+		| TSKindId.VariableDeclaration
+		| TSKindId.FunctionSignature
+		| TSKindId.AbstractClassDeclaration
+		| TSKindId.EnumDeclaration
+		| TSKindId.StatementBlock
+		| TSKindId.IfStatement
+		| TSKindId.SwitchStatement
+		| TSKindId.ForStatement
+		| TSKindId.ForInStatement
+		| TSKindId.WhileStatement
+		| TSKindId.DoStatement
+		| TSKindId.TryStatement
+		| TSKindId.WithStatement
+		| TSKindId.BreakStatement
+		| TSKindId.ContinueStatement
+		| TSKindId.ReturnStatement
+		| TSKindId.ThrowStatement
+		| TSKindId.LabeledStatement;
+	[TSKindId.SingleStatementDeclaration]:
+		| TSKindId.FunctionDeclaration
+		| TSKindId.GeneratorFunctionDeclaration
+		| TSKindId.ClassDeclaration
+		| TSKindId.VariableDeclaration
+		| TSKindId.FunctionSignature
+		| TSKindId.AbstractClassDeclaration
+		| TSKindId.EnumDeclaration;
+	[TSKindId.StatementWithoutDeclaration]:
+		| TSKindId.DebuggerStatement
+		| TSKindId.ExpressionStatement
+		| TSKindId.StatementBlock
+		| TSKindId.IfStatement
+		| TSKindId.SwitchStatement
+		| TSKindId.ForStatement
+		| TSKindId.ForInStatement
+		| TSKindId.WhileStatement
+		| TSKindId.DoStatement
+		| TSKindId.TryStatement
+		| TSKindId.WithStatement
+		| TSKindId.BreakStatement
+		| TSKindId.ContinueStatement
+		| TSKindId.ReturnStatement
+		| TSKindId.ThrowStatement
+		| TSKindId.EmptyStatement
+		| TSKindId.LabeledStatement;
 	[TSKindId.MethodDefinitionClassBodyMemberMethod]:
 		| TSKindId.MethodDefinitionPlain
 		| TSKindId.ConstructorDeclaration
@@ -1589,6 +1664,18 @@ export interface IsGuards {
 	declarationWithoutUsing<T extends { readonly $type: number } | number>(
 		v: T
 	): v is NarrowTo<T, KindMembers[TSKindId.DeclarationWithoutUsing]>;
+	singleStatement<T extends { readonly $type: number } | number>(
+		v: T
+	): v is NarrowTo<T, KindMembers[TSKindId.SingleStatement]>;
+	ifConsequence<T extends { readonly $type: number } | number>(
+		v: T
+	): v is NarrowTo<T, KindMembers[TSKindId.IfConsequence]>;
+	singleStatementDeclaration<T extends { readonly $type: number } | number>(
+		v: T
+	): v is NarrowTo<T, KindMembers[TSKindId.SingleStatementDeclaration]>;
+	statementWithoutDeclaration<T extends { readonly $type: number } | number>(
+		v: T
+	): v is NarrowTo<T, KindMembers[TSKindId.StatementWithoutDeclaration]>;
 	layout<T extends { readonly $type: number } | number>(
 		v: T
 	): v is NarrowTo<
@@ -1700,16 +1787,16 @@ const _supertype_comment_ids = new Set<number>([137, 138]);
 const _supertype_number_ids = new Set<number>([139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150]);
 const _supertype_metaProperty_ids = new Set<number>([443, 444]);
 const _supertype_pattern_ids = new Set<number>([260, 291]);
-const _supertype_methodDefinition_ids = new Set<number>([460, 461, 462]);
-const _supertype_publicFieldDefinition_ids = new Set<number>([469, 470]);
-const _supertype_methodSignature_ids = new Set<number>([463, 464, 465]);
-const _supertype_abstractMethodSignature_ids = new Set<number>([466, 467, 468]);
+const _supertype_methodDefinition_ids = new Set<number>([464, 465, 466]);
+const _supertype_publicFieldDefinition_ids = new Set<number>([473, 474]);
+const _supertype_methodSignature_ids = new Set<number>([467, 468, 469]);
+const _supertype_abstractMethodSignature_ids = new Set<number>([470, 471, 472]);
 const _supertype_type_ids = new Set<number>([
-	243, 511, 365, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 318, 350, 368, 377, 378, 364, 357, 358, 363, 361, 359,
+	243, 515, 365, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 318, 350, 368, 377, 378, 364, 357, 358, 363, 361, 359,
 	349, 347, 381, 380, 68, 382, 379, 344, 348, 334, 335
 ]);
 const _supertype_primaryType_ids = new Set<number>([
-	243, 511, 365, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 318, 350, 368, 377, 378, 364, 357, 358, 363, 361, 359,
+	243, 515, 365, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 318, 350, 368, 377, 378, 364, 357, 358, 363, 361, 359,
 	349, 347, 381, 380, 68
 ]);
 const _supertype_indexSignature_ids = new Set<number>([412, 413]);
@@ -1726,8 +1813,18 @@ const _supertype_caseClauseStatement_ids = new Set<number>([
 const _supertype_declarationWithoutUsing_ids = new Set<number>([
 	248, 250, 245, 207, 206, 302, 313, 314, 315, 324, 321, 319, 317, 312
 ]);
+const _supertype_singleStatement_ids = new Set<number>([
+	223, 205, 248, 250, 245, 206, 302, 313, 321, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 224, 225, 226, 227
+]);
+const _supertype_ifConsequence_ids = new Set<number>([
+	223, 205, 248, 250, 245, 206, 302, 313, 321, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 224, 225, 227
+]);
+const _supertype_singleStatementDeclaration_ids = new Set<number>([248, 250, 245, 206, 302, 313, 321]);
+const _supertype_statementWithoutDeclaration_ids = new Set<number>([
+	223, 205, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 224, 225, 226, 227
+]);
 const _supertype_layout_ids = new Set<number>([181, 182, 183, 184, 185, 186, 187, 188]);
-const _supertype_methodDefinitionClassBodyMemberMethod_ids = new Set<number>([460, 475, 461, 462]);
+const _supertype_methodDefinitionClassBodyMemberMethod_ids = new Set<number>([464, 479, 465, 466]);
 
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ExportStatement, _supertype_exportStatement_ids],
@@ -1760,6 +1857,10 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ExportStatementDefault, _supertype_exportStatementDefault_ids],
 	[TSKindId.CaseClauseStatement, _supertype_caseClauseStatement_ids],
 	[TSKindId.DeclarationWithoutUsing, _supertype_declarationWithoutUsing_ids],
+	[TSKindId.SingleStatement, _supertype_singleStatement_ids],
+	[TSKindId.IfConsequence, _supertype_ifConsequence_ids],
+	[TSKindId.SingleStatementDeclaration, _supertype_singleStatementDeclaration_ids],
+	[TSKindId.StatementWithoutDeclaration, _supertype_statementWithoutDeclaration_ids],
 	[TSKindId.MethodDefinitionClassBodyMemberMethod, _supertype_methodDefinitionClassBodyMemberMethod_ids],
 	[TSKindId.AccessibilityModifier, new Set<number>([33, 34, 35])],
 	[TSKindId.PredefinedType, new Set<number>([39, 40, 41, 42, 43, 124, 78, 125, 126, 45])]
@@ -2582,6 +2683,10 @@ export function guardsWith(test: KindTest): IsGuards {
 		exportStatementDefault: _supertype_exportStatementDefault_guard,
 		caseClauseStatement: _mg(458),
 		declarationWithoutUsing: _mg(459),
+		singleStatement: _mg(460),
+		ifConsequence: _mg(461),
+		singleStatementDeclaration: _mg(462),
+		statementWithoutDeclaration: _mg(463),
 		layout: _sg(_supertype_layout_ids),
 		import: _kind_Import_guard,
 		emptyStatement: _kind_EmptyStatement_guard,

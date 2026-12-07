@@ -34663,19 +34663,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.labeled': {
 			readonly body:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
-				| V.Read<TypeScriptMap, 'declaration.function'>
-				| V.Read<TypeScriptMap, 'declaration.function.signature'>
-				| V.Read<TypeScriptMap, 'declaration.module'>
-				| V.Read<TypeScriptMap, 'declaration.module.external'>
-				| V.Read<TypeScriptMap, 'declaration.type.class'>
-				| V.Read<TypeScriptMap, 'declaration.type.enum'>
-				| V.Read<TypeScriptMap, 'declaration.type.interface'>
-				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -34777,13 +34764,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
 				| V.Text<TypeScriptMap, 'statement.empty'>
-				| V.Read<TypeScriptMap, 'statement.export'>
-				| V.Read<TypeScriptMap, 'statement.export.all'>
-				| V.Read<TypeScriptMap, 'statement.export.default'>
 				| V.Read<TypeScriptMap, 'statement.if'>
-				| V.Read<TypeScriptMap, 'statement.import'>
-				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -34811,7 +34792,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.CallExpressionCall.Parsed
 				| T.CallExpressionMember.Parsed
 				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
 				| T.ForInStatement.Parsed
 				| T.ForStatement.Parsed
 				| T.InstantiationExpression.Parsed
@@ -36571,18 +36551,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.scope': {
 			readonly body:
-				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
-				| V.Read<TypeScriptMap, 'declaration.module'>
-				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
-				| V.Read<TypeScriptMap, 'declaration.type.interface'>
-				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
-				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
 				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -36685,13 +36657,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.continue'>
 				| V.Read<TypeScriptMap, 'statement.debugger'>
 				| V.Text<TypeScriptMap, 'statement.empty'>
-				| V.Read<TypeScriptMap, 'statement.export'>
-				| V.Read<TypeScriptMap, 'statement.export.all'>
-				| V.Read<TypeScriptMap, 'statement.export.default'>
 				| V.Read<TypeScriptMap, 'statement.if'>
-				| V.Read<TypeScriptMap, 'statement.import'>
-				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -36719,7 +36685,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.CallExpressionCall.Parsed
 				| T.CallExpressionMember.Parsed
 				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
 				| T.ForInStatement.Parsed
 				| T.ForStatement.Parsed
 				| T.InstantiationExpression.Parsed
@@ -63863,18 +63828,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.labeled': {
 			readonly body: {
-				readonly 'declaration.ambient': 'ambient';
-				readonly 'declaration.function.signature': 'signature';
-				readonly 'declaration.module': 'module';
-				readonly 'declaration.module.external': 'external';
-				readonly 'declaration.type.class': 'type.class';
-				readonly 'declaration.type.enum': 'enum';
-				readonly 'declaration.type.interface': 'interface';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.variable': 'variable';
-				readonly 'declaration.variable.constant': 'constant';
-				readonly 'declaration.variable.reassignable': 'reassignable';
-				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
 				readonly 'expression.assignment.compound.and': 'compound.and';
@@ -63926,9 +63879,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.cast.assertion.angle_bracket': 'angle_bracket';
 				readonly 'expression.cast.non_null': 'non_null';
 				readonly 'expression.cast.satisfies': 'satisfies';
+				readonly 'expression.class': 'class';
 				readonly 'expression.collection.list': 'list';
 				readonly 'expression.collection.object': 'object';
 				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.function': 'function';
 				readonly 'expression.instantiation': 'instantiation';
 				readonly 'expression.lambda': 'lambda';
 				readonly 'expression.meta': 'meta';
@@ -63940,7 +63895,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -63971,13 +63926,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.debugger': 'debugger';
 				readonly 'statement.empty': 'empty';
-				readonly 'statement.export': 'export';
-				readonly 'statement.export.all': 'all';
-				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
-				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -65247,17 +65196,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'statement.scope': {
 			readonly body: {
-				readonly 'declaration.ambient': 'ambient';
 				readonly 'declaration.function.signature': 'signature';
-				readonly 'declaration.module': 'module';
-				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
-				readonly 'declaration.type.interface': 'interface';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.variable': 'variable';
-				readonly 'declaration.variable.constant': 'constant';
-				readonly 'declaration.variable.reassignable': 'reassignable';
 				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -65324,7 +65265,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -65355,13 +65296,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.debugger': 'debugger';
 				readonly 'statement.empty': 'empty';
-				readonly 'statement.export': 'export';
-				readonly 'statement.export.all': 'all';
-				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
-				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';

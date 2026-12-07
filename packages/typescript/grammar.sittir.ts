@@ -121,6 +121,38 @@ const SWITCH_DEFAULT_WITNESSES = [
 	{ text: "switch (x) { default: import y from 'z'; }\n", form: ['default', ':', { symbol: 'import_statement' }], kind: 'switch_default', production: MODULE_ITEM_IN_CASE }
 ] as const;
 const moduleItems = () => [match('export_statement'), match('import_statement')];
+const SINGLE_STATEMENT_BODY = 'ECMAScript IfStatement and IterationStatement: the body is a Statement, never a lexical or `using` declaration, an import or an export; TypeScript also allows no type alias, interface, namespace, ambient or import-alias declaration there (tsc TS1156, TS1235, TS1184, TS1232)';
+const WITH_BODY = 'ECMAScript WithStatement: the body is a Statement, as an if or loop body is; tsc refuses every `with` (TS1101 in strict code, TS2410)';
+const LABELLED_ITEM = 'ECMAScript LabelledItem: a label takes a Statement, or outside strict code a function declaration; TypeScript takes no declaration after a label, `var` and functions included (tsc TS1344)';
+const EMPTY_IF_BODY = 'TypeScript IfStatement: the consequence is never the empty statement, which ECMA-262 accepts there (tsc TS1313)';
+const ifBody = (text: string, declared: string, production = SINGLE_STATEMENT_BODY) => ({ text, form: ['if', { symbol: 'parenthesized_expression' }, { symbol: declared }], kind: 'if_statement', production });
+const labelled = (text: string, declared: string) => ({ text, form: [{ symbol: 'identifier' }, ':', { symbol: declared }], kind: 'labeled_statement', production: LABELLED_ITEM });
+const IF_BODY_WITNESSES = [
+	ifBody('if (x) const y = 1;\n', 'lexical_declaration'),
+	ifBody('if (x) using d = f();\n', 'using_declaration'),
+	ifBody('if (x) type T = number;\n', 'type_alias_declaration'),
+	ifBody('if (x) interface I {}\n', 'interface_declaration'),
+	ifBody('if (x) namespace N {}\n', 'internal_module'),
+	ifBody('if (x) module M {}\n', 'module'),
+	ifBody('if (x) declare const y: number;\n', 'ambient_declaration'),
+	ifBody('if (x) import A = B;\n', 'import_alias'),
+	ifBody('if (x) export const y = 1;\n', 'export_statement'),
+	ifBody("if (x) import y from 'z';\n", 'import_statement'),
+	ifBody('if (x);\n', 'empty_statement', EMPTY_IF_BODY),
+	{ text: 'if (x); else {}\n', form: ['if', { symbol: 'parenthesized_expression' }, { symbol: 'empty_statement' }, { symbol: 'else_clause' }], kind: 'if_statement', production: EMPTY_IF_BODY }
+] as const;
+const ELSE_BODY_WITNESSES = [{ text: 'if (x) {} else const y = 1;\n', form: ['else', { symbol: 'lexical_declaration' }], kind: 'else_clause', production: SINGLE_STATEMENT_BODY }] as const;
+const FOR_BODY_WITNESSES = [{ text: 'for (;;) const y = 1;\n', form: ['for', '(', { symbol: 'empty_statement' }, { symbol: 'empty_statement' }, ')', { symbol: 'lexical_declaration' }], kind: 'for_statement', production: SINGLE_STATEMENT_BODY }] as const;
+const FOR_IN_BODY_WITNESSES = [{ text: 'for (const k of [1]) const y = 1;\n', form: ['for', { symbol: '_for_header' }, { symbol: 'lexical_declaration' }], kind: 'for_in_statement', production: SINGLE_STATEMENT_BODY }] as const;
+const WHILE_BODY_WITNESSES = [{ text: 'while (x) const y = 1;\n', form: ['while', { symbol: 'parenthesized_expression' }, { symbol: 'lexical_declaration' }], kind: 'while_statement', production: SINGLE_STATEMENT_BODY }] as const;
+const DO_BODY_WITNESSES = [{ text: 'do const y = 1; while (x);\n', form: ['do', { symbol: 'lexical_declaration' }, 'while', { symbol: 'parenthesized_expression' }], kind: 'do_statement', production: SINGLE_STATEMENT_BODY }] as const;
+const WITH_BODY_WITNESSES = [{ text: 'with (o) const y = 1;\n', form: ['with', { symbol: 'parenthesized_expression' }, { symbol: 'lexical_declaration' }], kind: 'with_statement', production: WITH_BODY }] as const;
+const LABELLED_WITNESSES = [
+	labelled('L: using d = f();\n', 'using_declaration'),
+	labelled('L: var y = 1;\n', 'variable_declaration')
+] as const;
+const singleStatement = ($: Readonly<Record<string, SymbolRule<string>>>, name: string, ...refused: ReturnType<typeof match>[]) =>
+	edit(copy('statement', { name }), { 4: $._single_statement_declaration, '.': narrow.except(...moduleItems(), ...refused) });
 const FOR_INITIALIZER_SEMICOLON = 'ECMAScript ForStatement: the two semicolons of a for header are never inserted automatically, so a declaration initializer is followed by the loop\'s own `;`';
 const FOR_INITIALIZER_WITNESSES = [
 	{ text: 'for (let i = 0\ni < 3;) {}\n', form: ['for', '(', { symbol: 'lexical_declaration' }, { symbol: '_expressions' }, ';', ')', { symbol: 'statement' }], kind: 'for_statement', production: FOR_INITIALIZER_SEMICOLON },
@@ -687,7 +719,6 @@ export default grammar(enrich(base), wire({
 		meta_property: { 0: variant('new_target'), 1: variant('import_meta') },
 
 		namespace_import: { 2: field('name') },
-		else_clause: { 1: field('body') },
 		jsx_element: { 1: field('children') },
 		class: { '4/0': field('heritage') },
 		abstract_class_declaration: { '5/0': field('heritage') },
@@ -754,13 +785,28 @@ export default grammar(enrich(base), wire({
 		assignment_expression: reauthored('accepts-invalid-syntax', USING_ASSIGNMENT_WITNESSES, ($) =>
 			prec.right('assign', seq(field('left', choice($.parenthesized_expression, alias($._lhs_expression, $.lhs_expression))), '=', field('right', $.expression)))
 		),
-		for_statement: reauthored('accepts-invalid-syntax', FOR_INITIALIZER_WITNESSES, ($, original) =>
-			edit(original, { '2/0': seq(field('initializer', $._for_initializer), ';') })
+		for_statement: reauthored('accepts-invalid-syntax', [...FOR_INITIALIZER_WITNESSES, ...FOR_BODY_WITNESSES], ($, original) =>
+			edit(original, { '2/0': seq(field('initializer', $._for_initializer), ';'), '6/body:': $._single_statement })
 		),
 		switch_case: reauthored('accepts-invalid-syntax', SWITCH_CASE_WITNESSES, ($, original) => edit(original, { '3/body:/0': $._case_clause_statement })),
 		switch_default: reauthored('accepts-invalid-syntax', SWITCH_DEFAULT_WITNESSES, ($, original) => edit(original, { '2/body:/0': $._case_clause_statement })),
 		_case_clause_statement: vocabulary(($) => edit(copy('statement', { name: '_case_clause_statement' }), { 4: $._declaration_without_using, '.': narrow.except(...moduleItems()) })),
 		_declaration_without_using: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_using' }), { '.': narrow.except(match('using_declaration')) })),
+		if_statement: reauthored('accepts-invalid-syntax', IF_BODY_WITNESSES, ($, original) => edit(original, { '2/consequence:': $._if_consequence })),
+		else_clause: reauthored('accepts-invalid-syntax', ELSE_BODY_WITNESSES, ($, original) => edit(original, { 1: field('body', $._single_statement) })),
+		for_in_statement: reauthored('accepts-invalid-syntax', FOR_IN_BODY_WITNESSES, ($, original) => edit(original, { '3/body:': $._single_statement })),
+		while_statement: reauthored('accepts-invalid-syntax', WHILE_BODY_WITNESSES, ($, original) => edit(original, { '2/body:': $._single_statement })),
+		do_statement: reauthored('accepts-invalid-syntax', DO_BODY_WITNESSES, ($, original) => edit(original, { '1/body:': $._single_statement })),
+		with_statement: reauthored('accepts-invalid-syntax', WITH_BODY_WITNESSES, ($, original) => edit(original, { '2/body:': $._single_statement })),
+		labeled_statement: reauthored('accepts-invalid-syntax', LABELLED_WITNESSES, ($, original) => edit(original, { '2/body:': $._statement_without_declaration })),
+		_single_statement: vocabulary(($) => singleStatement($, '_single_statement')),
+		_if_consequence: vocabulary(($) => singleStatement($, '_if_consequence', match('empty_statement'))),
+		_single_statement_declaration: vocabulary(() =>
+			edit(copy('declaration', { name: '_single_statement_declaration' }), {
+				'.': narrow.except(match('lexical_declaration'), match('using_declaration'), match('type_alias_declaration'), match('interface_declaration'), match('module'), match('internal_module'), match('ambient_declaration'), match('import_alias'))
+			})
+		),
+		_statement_without_declaration: vocabulary(() => edit(copy('statement', { name: '_statement_without_declaration' }), { '.': narrow.except(match('declaration'), ...moduleItems()) })),
 		_for_initializer: vocabulary(($) => {
 			const declarators = () => seq(field('declarators', $.variable_declarator), repeat(seq(',', field('declarators', $.variable_declarator))));
 			return choice(

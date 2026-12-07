@@ -1525,8 +1525,8 @@ export function objectStatementBlock$with$terminator(this: WithMembers, ...args:
 	return callSetter(this, 'terminator', args);
 }
 
-export function buildElseClause<V extends Admit<T.Statement>>(value: V & RefuseUndeclared<V>): T.ElseClause.Bound;
-export function buildElseClause(value: Admit<T.Statement>): T.ElseClause.Bound {
+export function buildElseClause<V extends Admit<T.SingleStatement>>(value: V & RefuseUndeclared<V>): T.ElseClause.Bound;
+export function buildElseClause(value: Admit<T.SingleStatement>): T.ElseClause.Bound {
 	const _body = kindIdStorage<NonNullable<T.ElseClause['_body']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'else_clause', { body: _body });
@@ -1556,7 +1556,7 @@ function buildElseClause$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'body':
-			return applySetter(args, (value: Admit<NonNullable<T.Statement>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.SingleStatement>>) =>
 				rebuilt(node, handle, () => buildElseClause(value))
 			);
 	}
@@ -1582,7 +1582,7 @@ export function buildIfStatement<
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.IfStatement, [config]);
 	const _condition = config.condition;
-	const _consequence = kindIdStorage<NonNullable<T.IfStatement['_consequence']>>(config.consequence);
+	const _consequence = config.consequence;
 	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -1632,7 +1632,7 @@ function buildIfStatement$with(node: Held, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildIfStatement({ ...config, condition: value }))
 			);
 		case 'consequence':
-			return applySetter(args, (value: Admit<NonNullable<T.IfStatement.Config>['consequence']>) =>
+			return applySetter(args, (value: Admit<T.IfConsequence>) =>
 				rebuilt(node, handle, () => buildIfStatement({ ...config, consequence: value }))
 			);
 		case 'alternative':

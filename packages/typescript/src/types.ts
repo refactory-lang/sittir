@@ -505,7 +505,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[258, 'member_expression'],
 	[259, 'subscript_expression'],
 	[260, '_lhs_expression'],
-	[510, '_lhs_expression'],
+	[514, '_lhs_expression'],
 	[261, 'assignment_expression'],
 	[262, '_augmented_assignment_lhs'],
 	[263, 'augmented_assignment_expression'],
@@ -705,57 +705,61 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[457, '_pattern_0_set_accessor_signature'],
 	[458, '_case_clause_statement'],
 	[459, '_declaration_without_using'],
-	[460, 'method_definition_plain'],
-	[461, 'method_definition_getter'],
-	[462, 'method_definition_setter'],
-	[463, 'method_signature_plain'],
-	[464, 'method_signature_getter'],
-	[465, 'method_signature_setter'],
-	[466, 'abstract_method_signature_plain'],
-	[467, 'abstract_method_signature_getter'],
-	[468, 'abstract_method_signature_setter'],
-	[469, 'public_field_definition_plain'],
-	[470, 'public_field_definition_accessor'],
-	[471, '_for_header_arm1_for_declaration'],
-	[472, '_for_header_arm2_for_declaration'],
-	[473, '_for_header_arm3_for_declaration'],
-	[474, '_for_binding_name'],
-	[475, 'constructor_declaration'],
-	[476, '_call_signature_class_body_member_method'],
-	[477, '_method_definition_class_body_member_method'],
-	[478, '_parameter_name_receiver'],
-	[479, 'receiver_parameter_declaration'],
-	[480, '_parameter_name_formal_parameter'],
-	[481, 'formal_parameters_elements_receiver'],
-	[482, 'formal_parameters_elements_receiver_group'],
-	[483, 'program_repeat1'],
-	[484, 'variable_declaration_repeat1'],
-	[485, 'switch_body_repeat1'],
-	[486, 'switch_case_repeat1'],
-	[487, 'object_repeat1'],
-	[488, 'object_pattern_repeat1'],
-	[489, 'array_repeat1'],
-	[490, 'array_pattern_repeat1'],
-	[491, 'class_repeat1'],
-	[492, 'sequence_expression_repeat1'],
-	[493, 'template_string_repeat1'],
-	[494, 'class_body_repeat1'],
-	[495, 'extends_clause_repeat1'],
-	[496, 'implements_clause_repeat1'],
-	[497, 'extends_type_clause_repeat1'],
-	[498, 'template_literal_type_repeat1'],
-	[499, 'export_specifiers_repeat1'],
-	[500, 'import_specifiers_repeat1'],
-	[501, 'formal_parameters_elements_repeat1'],
-	[502, 'enum_body_elements_repeat1'],
-	[503, 'types_repeat1'],
-	[504, 'type_parameters_elements_repeat1'],
-	[505, 'tuple_type_members_repeat1'],
-	[506, 'object_type_content_repeat1'],
-	[507, 'string_double_repeat1'],
-	[508, 'string_single_repeat1'],
-	[509, 'interface_body'],
-	[511, 'this_type'],
+	[460, '_single_statement'],
+	[461, '_if_consequence'],
+	[462, '_single_statement_declaration'],
+	[463, '_statement_without_declaration'],
+	[464, 'method_definition_plain'],
+	[465, 'method_definition_getter'],
+	[466, 'method_definition_setter'],
+	[467, 'method_signature_plain'],
+	[468, 'method_signature_getter'],
+	[469, 'method_signature_setter'],
+	[470, 'abstract_method_signature_plain'],
+	[471, 'abstract_method_signature_getter'],
+	[472, 'abstract_method_signature_setter'],
+	[473, 'public_field_definition_plain'],
+	[474, 'public_field_definition_accessor'],
+	[475, '_for_header_arm1_for_declaration'],
+	[476, '_for_header_arm2_for_declaration'],
+	[477, '_for_header_arm3_for_declaration'],
+	[478, '_for_binding_name'],
+	[479, 'constructor_declaration'],
+	[480, '_call_signature_class_body_member_method'],
+	[481, '_method_definition_class_body_member_method'],
+	[482, '_parameter_name_receiver'],
+	[483, 'receiver_parameter_declaration'],
+	[484, '_parameter_name_formal_parameter'],
+	[485, 'formal_parameters_elements_receiver'],
+	[486, 'formal_parameters_elements_receiver_group'],
+	[487, 'program_repeat1'],
+	[488, 'variable_declaration_repeat1'],
+	[489, 'switch_body_repeat1'],
+	[490, 'switch_case_repeat1'],
+	[491, 'object_repeat1'],
+	[492, 'object_pattern_repeat1'],
+	[493, 'array_repeat1'],
+	[494, 'array_pattern_repeat1'],
+	[495, 'class_repeat1'],
+	[496, 'sequence_expression_repeat1'],
+	[497, 'template_string_repeat1'],
+	[498, 'class_body_repeat1'],
+	[499, 'extends_clause_repeat1'],
+	[500, 'implements_clause_repeat1'],
+	[501, 'extends_type_clause_repeat1'],
+	[502, 'template_literal_type_repeat1'],
+	[503, 'export_specifiers_repeat1'],
+	[504, 'import_specifiers_repeat1'],
+	[505, 'formal_parameters_elements_repeat1'],
+	[506, 'enum_body_elements_repeat1'],
+	[507, 'types_repeat1'],
+	[508, 'type_parameters_elements_repeat1'],
+	[509, 'tuple_type_members_repeat1'],
+	[510, 'object_type_content_repeat1'],
+	[511, 'string_double_repeat1'],
+	[512, 'string_single_repeat1'],
+	[513, 'interface_body'],
+	[515, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -1021,7 +1025,7 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[258, 'member_expression'],
 	[259, 'subscript_expression'],
 	[260, '_lhs_expression'],
-	[510, 'lhs_expression'],
+	[514, 'lhs_expression'],
 	[261, 'assignment_expression'],
 	[262, '_augmented_assignment_lhs'],
 	[263, 'augmented_assignment_expression'],
@@ -1221,57 +1225,61 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[457, '_pattern_0_set_accessor_signature'],
 	[458, '_case_clause_statement'],
 	[459, '_declaration_without_using'],
-	[460, 'method_definition_plain'],
-	[461, 'method_definition_getter'],
-	[462, 'method_definition_setter'],
-	[463, 'method_signature_plain'],
-	[464, 'method_signature_getter'],
-	[465, 'method_signature_setter'],
-	[466, 'abstract_method_signature_plain'],
-	[467, 'abstract_method_signature_getter'],
-	[468, 'abstract_method_signature_setter'],
-	[469, 'public_field_definition_plain'],
-	[470, 'public_field_definition_accessor'],
-	[471, '_for_header_arm1_for_declaration'],
-	[472, '_for_header_arm2_for_declaration'],
-	[473, '_for_header_arm3_for_declaration'],
-	[474, '_for_binding_name'],
-	[475, 'constructor_declaration'],
-	[476, '_call_signature_class_body_member_method'],
-	[477, '_method_definition_class_body_member_method'],
-	[478, '_parameter_name_receiver'],
-	[479, 'receiver_parameter_declaration'],
-	[480, '_parameter_name_formal_parameter'],
-	[481, 'formal_parameters_elements_receiver'],
-	[482, 'formal_parameters_elements_receiver_group'],
-	[483, 'program_repeat1'],
-	[484, 'variable_declaration_repeat1'],
-	[485, 'switch_body_repeat1'],
-	[486, 'switch_case_repeat1'],
-	[487, 'object_repeat1'],
-	[488, 'object_pattern_repeat1'],
-	[489, 'array_repeat1'],
-	[490, 'array_pattern_repeat1'],
-	[491, 'class_repeat1'],
-	[492, 'sequence_expression_repeat1'],
-	[493, 'template_string_repeat1'],
-	[494, 'class_body_repeat1'],
-	[495, 'extends_clause_repeat1'],
-	[496, 'implements_clause_repeat1'],
-	[497, 'extends_type_clause_repeat1'],
-	[498, 'template_literal_type_repeat1'],
-	[499, 'export_specifiers_repeat1'],
-	[500, 'import_specifiers_repeat1'],
-	[501, 'formal_parameters_elements_repeat1'],
-	[502, 'enum_body_elements_repeat1'],
-	[503, 'types_repeat1'],
-	[504, 'type_parameters_elements_repeat1'],
-	[505, 'tuple_type_members_repeat1'],
-	[506, 'object_type_content_repeat1'],
-	[507, 'string_double_repeat1'],
-	[508, 'string_single_repeat1'],
-	[509, 'interface_body'],
-	[511, 'this_type'],
+	[460, '_single_statement'],
+	[461, '_if_consequence'],
+	[462, '_single_statement_declaration'],
+	[463, '_statement_without_declaration'],
+	[464, 'method_definition_plain'],
+	[465, 'method_definition_getter'],
+	[466, 'method_definition_setter'],
+	[467, 'method_signature_plain'],
+	[468, 'method_signature_getter'],
+	[469, 'method_signature_setter'],
+	[470, 'abstract_method_signature_plain'],
+	[471, 'abstract_method_signature_getter'],
+	[472, 'abstract_method_signature_setter'],
+	[473, 'public_field_definition_plain'],
+	[474, 'public_field_definition_accessor'],
+	[475, '_for_header_arm1_for_declaration'],
+	[476, '_for_header_arm2_for_declaration'],
+	[477, '_for_header_arm3_for_declaration'],
+	[478, '_for_binding_name'],
+	[479, 'constructor_declaration'],
+	[480, '_call_signature_class_body_member_method'],
+	[481, '_method_definition_class_body_member_method'],
+	[482, '_parameter_name_receiver'],
+	[483, 'receiver_parameter_declaration'],
+	[484, '_parameter_name_formal_parameter'],
+	[485, 'formal_parameters_elements_receiver'],
+	[486, 'formal_parameters_elements_receiver_group'],
+	[487, 'program_repeat1'],
+	[488, 'variable_declaration_repeat1'],
+	[489, 'switch_body_repeat1'],
+	[490, 'switch_case_repeat1'],
+	[491, 'object_repeat1'],
+	[492, 'object_pattern_repeat1'],
+	[493, 'array_repeat1'],
+	[494, 'array_pattern_repeat1'],
+	[495, 'class_repeat1'],
+	[496, 'sequence_expression_repeat1'],
+	[497, 'template_string_repeat1'],
+	[498, 'class_body_repeat1'],
+	[499, 'extends_clause_repeat1'],
+	[500, 'implements_clause_repeat1'],
+	[501, 'extends_type_clause_repeat1'],
+	[502, 'template_literal_type_repeat1'],
+	[503, 'export_specifiers_repeat1'],
+	[504, 'import_specifiers_repeat1'],
+	[505, 'formal_parameters_elements_repeat1'],
+	[506, 'enum_body_elements_repeat1'],
+	[507, 'types_repeat1'],
+	[508, 'type_parameters_elements_repeat1'],
+	[509, 'tuple_type_members_repeat1'],
+	[510, 'object_type_content_repeat1'],
+	[511, 'string_double_repeat1'],
+	[512, 'string_single_repeat1'],
+	[513, 'interface_body'],
+	[515, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -2202,6 +2210,14 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.CaseClauseStatement;
 		case '_declaration_without_using':
 			return TSKindId.DeclarationWithoutUsing;
+		case '_single_statement':
+			return TSKindId.SingleStatement;
+		case '_if_consequence':
+			return TSKindId.IfConsequence;
+		case '_single_statement_declaration':
+			return TSKindId.SingleStatementDeclaration;
+		case '_statement_without_declaration':
+			return TSKindId.StatementWithoutDeclaration;
 		case 'method_definition_plain':
 			return TSKindId.MethodDefinitionPlain;
 		case 'method_definition_getter':
@@ -2934,6 +2950,77 @@ export enum DeclarationWithoutUsingKind {
 	AmbientDeclaration = 'ambient_declaration'
 }
 
+export enum SingleStatementKind {
+	DebuggerStatement = 'debugger_statement',
+	ExpressionStatement = 'expression_statement',
+	SingleStatementDeclaration = '_single_statement_declaration',
+	StatementBlock = 'statement_block',
+	IfStatement = 'if_statement',
+	SwitchStatement = 'switch_statement',
+	ForStatement = 'for_statement',
+	ForInStatement = 'for_in_statement',
+	WhileStatement = 'while_statement',
+	DoStatement = 'do_statement',
+	TryStatement = 'try_statement',
+	WithStatement = 'with_statement',
+	BreakStatement = 'break_statement',
+	ContinueStatement = 'continue_statement',
+	ReturnStatement = 'return_statement',
+	ThrowStatement = 'throw_statement',
+	EmptyStatement = 'empty_statement',
+	LabeledStatement = 'labeled_statement'
+}
+
+export enum IfConsequenceKind {
+	DebuggerStatement = 'debugger_statement',
+	ExpressionStatement = 'expression_statement',
+	SingleStatementDeclaration = '_single_statement_declaration',
+	StatementBlock = 'statement_block',
+	IfStatement = 'if_statement',
+	SwitchStatement = 'switch_statement',
+	ForStatement = 'for_statement',
+	ForInStatement = 'for_in_statement',
+	WhileStatement = 'while_statement',
+	DoStatement = 'do_statement',
+	TryStatement = 'try_statement',
+	WithStatement = 'with_statement',
+	BreakStatement = 'break_statement',
+	ContinueStatement = 'continue_statement',
+	ReturnStatement = 'return_statement',
+	ThrowStatement = 'throw_statement',
+	LabeledStatement = 'labeled_statement'
+}
+
+export enum SingleStatementDeclarationKind {
+	FunctionDeclaration = 'function_declaration',
+	GeneratorFunctionDeclaration = 'generator_function_declaration',
+	ClassDeclaration = 'class_declaration',
+	VariableDeclaration = 'variable_declaration',
+	FunctionSignature = 'function_signature',
+	AbstractClassDeclaration = 'abstract_class_declaration',
+	EnumDeclaration = 'enum_declaration'
+}
+
+export enum StatementWithoutDeclarationKind {
+	DebuggerStatement = 'debugger_statement',
+	ExpressionStatement = 'expression_statement',
+	StatementBlock = 'statement_block',
+	IfStatement = 'if_statement',
+	SwitchStatement = 'switch_statement',
+	ForStatement = 'for_statement',
+	ForInStatement = 'for_in_statement',
+	WhileStatement = 'while_statement',
+	DoStatement = 'do_statement',
+	TryStatement = 'try_statement',
+	WithStatement = 'with_statement',
+	BreakStatement = 'break_statement',
+	ContinueStatement = 'continue_statement',
+	ReturnStatement = 'return_statement',
+	ThrowStatement = 'throw_statement',
+	EmptyStatement = 'empty_statement',
+	LabeledStatement = 'labeled_statement'
+}
+
 export enum ForBindingNameKind {
 	Identifier = 'identifier',
 	ObjectPattern = 'object_pattern',
@@ -3288,23 +3375,23 @@ export interface StatementBlock {
 
 export interface ElseClause {
 	readonly $type: TSKindId.ElseClause;
-	readonly _body: Statement;
+	readonly _body: SingleStatement;
 	readonly __slotNames__?: {
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
-		readonly body: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly body: KindEnum<';', TSKindId.Semi> | SingleStatement;
 	};
 	readonly __slotHints__?: {
-		readonly body: SlotHint<NonNullable<T.Statement>>;
+		readonly body: SlotHint<NonNullable<T.SingleStatement>>;
 	};
-	readonly body: () => Statement;
+	readonly body: () => SingleStatement;
 }
 
 export interface IfStatement {
 	readonly $type: TSKindId.IfStatement;
 	readonly _condition: ParenthesizedExpression;
-	readonly _consequence: Statement;
+	readonly _consequence: IfConsequence;
 	readonly _alternative?: ElseClause;
 	readonly __slotNames__?: {
 		readonly _condition: 'condition';
@@ -3312,23 +3399,22 @@ export interface IfStatement {
 		readonly _alternative: 'alternative';
 	};
 	readonly __inputHints__?: {
-		readonly consequence: KindEnum<';', TSKindId.Semi> | Statement;
-		readonly alternative?: Statement | undefined;
+		readonly alternative?: SingleStatement | undefined;
 	};
 	readonly __wrapperHints__?: {
 		readonly alternative: ElseClause;
 	};
 	readonly __looseHints__?: {
-		readonly alternative?: readonly Statement[];
+		readonly alternative?: readonly SingleStatement[];
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<T.ParenthesizedExpression>;
-		readonly consequence: SlotHint<NonNullable<T.IfStatement.Config>['consequence']>;
+		readonly consequence: SlotHint<T.IfConsequence>;
 		readonly alternative: SlotHint<NonNullable<T.IfStatement.Config>['alternative'], true>;
 	};
 	readonly condition: () => ParenthesizedExpression;
-	readonly consequence: () => Statement;
-	readonly alternative: () => Statement | undefined;
+	readonly consequence: () => IfConsequence;
+	readonly alternative: () => SingleStatement | undefined;
 }
 
 export interface SwitchStatement {
@@ -3361,7 +3447,7 @@ export interface ForStatement {
 	readonly _initializer: ForInitializer | Expression | SequenceExpression | TSKindId.EmptyStatement;
 	readonly _condition: Expression | SequenceExpression | TSKindId.EmptyStatement;
 	readonly _increment?: Expression | SequenceExpression;
-	readonly _body: Statement;
+	readonly _body: SingleStatement;
 	readonly __slotNames__?: {
 		readonly _initializer: 'initializer';
 		readonly _condition: 'condition';
@@ -3410,7 +3496,7 @@ export interface ForStatement {
 			  >
 			| Expression
 			| SequenceExpression;
-		readonly body: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly body: KindEnum<';', TSKindId.Semi> | SingleStatement;
 	};
 	readonly __slotHints__?: {
 		readonly initializer: SlotHint<NonNullable<T.ForStatement.Config>['initializer']>;
@@ -3421,7 +3507,7 @@ export interface ForStatement {
 	readonly initializer: () => ForInitializer | Expression | SequenceExpression | TSKindId.EmptyStatement;
 	readonly condition: () => Expression | SequenceExpression | TSKindId.EmptyStatement;
 	readonly increment: () => Expression | SequenceExpression | undefined;
-	readonly body: () => Statement;
+	readonly body: () => SingleStatement;
 }
 
 export interface ForInStatement {
@@ -3430,7 +3516,7 @@ export interface ForInStatement {
 	readonly _target: LhsExpression | ParenthesizedExpression | ForDeclaration;
 	readonly _operator: TSKindId.InKeyword | TSKindId.OfKeyword;
 	readonly _iterable: Expression | SequenceExpression;
-	readonly _body: Statement;
+	readonly _body: SingleStatement;
 	readonly __slotNames__?: {
 		readonly _async: 'async';
 		readonly _target: 'target';
@@ -3453,7 +3539,7 @@ export interface ForInStatement {
 			  >
 			| Expression
 			| SequenceExpression;
-		readonly body: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly body: KindEnum<';', TSKindId.Semi> | SingleStatement;
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.ForInStatement.Config>['async'], true>;
@@ -3466,31 +3552,31 @@ export interface ForInStatement {
 	readonly target: () => LhsExpression | ParenthesizedExpression | ForDeclaration;
 	readonly operator: () => TSKindId.InKeyword | TSKindId.OfKeyword;
 	readonly iterable: () => Expression | SequenceExpression;
-	readonly body: () => Statement;
+	readonly body: () => SingleStatement;
 }
 
 export interface WhileStatement {
 	readonly $type: TSKindId.WhileStatement;
 	readonly _condition: ParenthesizedExpression;
-	readonly _body: Statement;
+	readonly _body: SingleStatement;
 	readonly __slotNames__?: {
 		readonly _condition: 'condition';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
-		readonly body: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly body: KindEnum<';', TSKindId.Semi> | SingleStatement;
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<T.ParenthesizedExpression>;
 		readonly body: SlotHint<NonNullable<T.WhileStatement.Config>['body']>;
 	};
 	readonly condition: () => ParenthesizedExpression;
-	readonly body: () => Statement;
+	readonly body: () => SingleStatement;
 }
 
 export interface DoStatement {
 	readonly $type: TSKindId.DoStatement;
-	readonly _body: Statement;
+	readonly _body: SingleStatement;
 	readonly _condition: ParenthesizedExpression;
 	readonly _terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | 0;
 	readonly __slotNames__?: {
@@ -3499,7 +3585,7 @@ export interface DoStatement {
 		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
-		readonly body: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly body: KindEnum<';', TSKindId.Semi> | SingleStatement;
 		readonly terminator?: KindEnum<'\n' | ';', TSKindId.AutomaticSemicolon | TSKindId.Semi>;
 	};
 	readonly __slotHints__?: {
@@ -3507,7 +3593,7 @@ export interface DoStatement {
 		readonly condition: SlotHint<T.ParenthesizedExpression>;
 		readonly terminator: SlotHint<NonNullable<T.DoStatement.Options>['terminator'], true>;
 	};
-	readonly body: () => Statement;
+	readonly body: () => SingleStatement;
 	readonly condition: () => ParenthesizedExpression;
 	readonly terminator: () => NonNullable<T.DoStatement.Options>['terminator'] | undefined;
 }
@@ -3545,20 +3631,20 @@ export interface TryStatement {
 export interface WithStatement {
 	readonly $type: TSKindId.WithStatement;
 	readonly _object: ParenthesizedExpression;
-	readonly _body: Statement;
+	readonly _body: SingleStatement;
 	readonly __slotNames__?: {
 		readonly _object: 'object';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
-		readonly body: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly body: KindEnum<';', TSKindId.Semi> | SingleStatement;
 	};
 	readonly __slotHints__?: {
 		readonly object: SlotHint<T.ParenthesizedExpression>;
 		readonly body: SlotHint<NonNullable<T.WithStatement.Config>['body']>;
 	};
 	readonly object: () => ParenthesizedExpression;
-	readonly body: () => Statement;
+	readonly body: () => SingleStatement;
 }
 
 export interface BreakStatement {
@@ -3679,20 +3765,20 @@ export interface ThrowStatement {
 export interface LabeledStatement {
 	readonly $type: TSKindId.LabeledStatement;
 	readonly _label: Identifier;
-	readonly _body: Statement;
+	readonly _body: StatementWithoutDeclaration;
 	readonly __slotNames__?: {
 		readonly _label: 'label';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
-		readonly body: KindEnum<';', TSKindId.Semi> | Statement;
+		readonly body: KindEnum<';', TSKindId.Semi> | StatementWithoutDeclaration;
 	};
 	readonly __slotHints__?: {
 		readonly label: SlotHint<T.Identifier>;
 		readonly body: SlotHint<NonNullable<T.LabeledStatement.Config>['body']>;
 	};
 	readonly label: () => Identifier;
-	readonly body: () => Statement;
+	readonly body: () => StatementWithoutDeclaration;
 }
 
 export interface SwitchBody {
@@ -11476,6 +11562,73 @@ export type DeclarationWithoutUsing =
 	| ImportAlias
 	| AmbientDeclaration;
 
+export type SingleStatement =
+	| DebuggerStatement
+	| ExpressionStatement
+	| SingleStatementDeclaration
+	| StatementBlock
+	| IfStatement
+	| SwitchStatement
+	| ForStatement
+	| ForInStatement
+	| WhileStatement
+	| DoStatement
+	| TryStatement
+	| WithStatement
+	| BreakStatement
+	| ContinueStatement
+	| ReturnStatement
+	| ThrowStatement
+	| EmptyStatement
+	| LabeledStatement;
+
+export type IfConsequence =
+	| DebuggerStatement
+	| ExpressionStatement
+	| SingleStatementDeclaration
+	| StatementBlock
+	| IfStatement
+	| SwitchStatement
+	| ForStatement
+	| ForInStatement
+	| WhileStatement
+	| DoStatement
+	| TryStatement
+	| WithStatement
+	| BreakStatement
+	| ContinueStatement
+	| ReturnStatement
+	| ThrowStatement
+	| LabeledStatement;
+
+export type SingleStatementDeclaration =
+	| FunctionDeclaration
+	| GeneratorFunctionDeclaration
+	| ClassDeclaration
+	| VariableDeclaration
+	| FunctionSignature
+	| AbstractClassDeclaration
+	| EnumDeclaration;
+
+export type StatementWithoutDeclaration =
+	| DebuggerStatement
+	| ExpressionStatement
+	| StatementBlock
+	| IfStatement
+	| SwitchStatement
+	| ForStatement
+	| ForInStatement
+	| WhileStatement
+	| DoStatement
+	| TryStatement
+	| WithStatement
+	| BreakStatement
+	| ContinueStatement
+	| ReturnStatement
+	| ThrowStatement
+	| EmptyStatement
+	| LabeledStatement;
+
 export type Layout = Tight | Space | Tab | Newline | Blankline | DoubleBlankline | Indent | Dedent;
 
 export type MethodDefinitionClassBodyMemberMethod =
@@ -11668,6 +11821,30 @@ export namespace DeclarationWithoutUsing {
 	export type Kind = '_declaration_without_using';
 	export type Bound = SupertypeSurface<DeclarationWithoutUsing, BoundByKindId>;
 	export type Parsed = SupertypeSurface<DeclarationWithoutUsing, ParsedByKindId>;
+}
+
+export namespace SingleStatement {
+	export type Kind = '_single_statement';
+	export type Bound = SupertypeSurface<SingleStatement, BoundByKindId>;
+	export type Parsed = SupertypeSurface<SingleStatement, ParsedByKindId>;
+}
+
+export namespace IfConsequence {
+	export type Kind = '_if_consequence';
+	export type Bound = SupertypeSurface<IfConsequence, BoundByKindId>;
+	export type Parsed = SupertypeSurface<IfConsequence, ParsedByKindId>;
+}
+
+export namespace SingleStatementDeclaration {
+	export type Kind = '_single_statement_declaration';
+	export type Bound = SupertypeSurface<SingleStatementDeclaration, BoundByKindId>;
+	export type Parsed = SupertypeSurface<SingleStatementDeclaration, ParsedByKindId>;
+}
+
+export namespace StatementWithoutDeclaration {
+	export type Kind = '_statement_without_declaration';
+	export type Bound = SupertypeSurface<StatementWithoutDeclaration, BoundByKindId>;
+	export type Parsed = SupertypeSurface<StatementWithoutDeclaration, ParsedByKindId>;
 }
 
 export namespace Layout {
@@ -19989,7 +20166,7 @@ export namespace ElseClause {
 	}
 	export type Loose = LooseFor<TSKindId.ElseClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ElseClause>;
-	export type BuildArgs = [value: Admit<T.Statement>];
+	export type BuildArgs = [value: Admit<T.SingleStatement>];
 	export type LooseArgs = [value: T.ElseClause.Loose];
 	export type Kind = TSKindId.ElseClause;
 }

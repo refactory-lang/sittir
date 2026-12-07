@@ -2409,6 +2409,71 @@ export interface Ir<Table extends AnyTable> {
 		readonly importAlias: Table['buildImportAlias'];
 		readonly ambient: Routes<Table>['ambientDeclaration'];
 	};
+	readonly singleStatement: {
+		readonly debugger: Table['buildDebuggerStatement'];
+		readonly expression: Table['buildExpressionStatement'];
+		readonly block: Table['buildStatementBlock'];
+		readonly if: Table['buildIfStatement'];
+		readonly switch: Table['buildSwitchStatement'];
+		readonly for: Table['buildForStatement'];
+		readonly forIn: Table['buildForInStatement'];
+		readonly while: Table['buildWhileStatement'];
+		readonly do: Table['buildDoStatement'];
+		readonly try: Table['buildTryStatement'];
+		readonly with: Table['buildWithStatement'];
+		readonly break: Table['buildBreakStatement'];
+		readonly continue: Table['buildContinueStatement'];
+		readonly return: Table['buildReturnStatement'];
+		readonly throw: Table['buildThrowStatement'];
+		readonly empty: typeof F.buildEmptyStatement;
+		readonly labeled: Table['buildLabeledStatement'];
+	};
+	readonly ifConsequence: {
+		readonly debugger: Table['buildDebuggerStatement'];
+		readonly expression: Table['buildExpressionStatement'];
+		readonly statementBlock: Table['buildStatementBlock'];
+		readonly statement: Table['buildIfStatement'];
+		readonly switch: Table['buildSwitchStatement'];
+		readonly for: Table['buildForStatement'];
+		readonly forIn: Table['buildForInStatement'];
+		readonly while: Table['buildWhileStatement'];
+		readonly do: Table['buildDoStatement'];
+		readonly try: Table['buildTryStatement'];
+		readonly with: Table['buildWithStatement'];
+		readonly break: Table['buildBreakStatement'];
+		readonly continue: Table['buildContinueStatement'];
+		readonly return: Table['buildReturnStatement'];
+		readonly throw: Table['buildThrowStatement'];
+		readonly labeled: Table['buildLabeledStatement'];
+	};
+	readonly singleStatementDeclaration: {
+		readonly function: Table['buildFunctionDeclaration'];
+		readonly generatorFunction: Table['buildGeneratorFunctionDeclaration'];
+		readonly class: Table['buildClassDeclaration'];
+		readonly variable: Table['buildVariableDeclaration'];
+		readonly functionSignature: Table['buildFunctionSignature'];
+		readonly abstractClass: Table['buildAbstractClassDeclaration'];
+		readonly enum: Table['buildEnumDeclaration'];
+	};
+	readonly statementWithoutDeclaration: {
+		readonly debugger: Table['buildDebuggerStatement'];
+		readonly expression: Table['buildExpressionStatement'];
+		readonly block: Table['buildStatementBlock'];
+		readonly if: Table['buildIfStatement'];
+		readonly switch: Table['buildSwitchStatement'];
+		readonly for: Table['buildForStatement'];
+		readonly forIn: Table['buildForInStatement'];
+		readonly while: Table['buildWhileStatement'];
+		readonly do: Table['buildDoStatement'];
+		readonly try: Table['buildTryStatement'];
+		readonly with: Table['buildWithStatement'];
+		readonly break: Table['buildBreakStatement'];
+		readonly continue: Table['buildContinueStatement'];
+		readonly return: Table['buildReturnStatement'];
+		readonly throw: Table['buildThrowStatement'];
+		readonly empty: typeof F.buildEmptyStatement;
+		readonly labeled: Table['buildLabeledStatement'];
+	};
 	readonly layout: {
 		readonly tight: typeof F.buildTight;
 		readonly space: typeof F.buildSpace;
@@ -4168,6 +4233,71 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			interface: $at('buildInterfaceDeclaration'),
 			importAlias: $at('buildImportAlias'),
 			ambient: ambientDeclaration
+		} as const),
+		singleStatement: Object.freeze({
+			debugger: $at('buildDebuggerStatement'),
+			expression: $at('buildExpressionStatement'),
+			block: $at('buildStatementBlock'),
+			if: $at('buildIfStatement'),
+			switch: $at('buildSwitchStatement'),
+			for: $at('buildForStatement'),
+			forIn: $at('buildForInStatement'),
+			while: $at('buildWhileStatement'),
+			do: $at('buildDoStatement'),
+			try: $at('buildTryStatement'),
+			with: $at('buildWithStatement'),
+			break: $at('buildBreakStatement'),
+			continue: $at('buildContinueStatement'),
+			return: $at('buildReturnStatement'),
+			throw: $at('buildThrowStatement'),
+			empty: F.buildEmptyStatement,
+			labeled: $at('buildLabeledStatement')
+		} as const),
+		ifConsequence: Object.freeze({
+			debugger: $at('buildDebuggerStatement'),
+			expression: $at('buildExpressionStatement'),
+			statementBlock: $at('buildStatementBlock'),
+			statement: $at('buildIfStatement'),
+			switch: $at('buildSwitchStatement'),
+			for: $at('buildForStatement'),
+			forIn: $at('buildForInStatement'),
+			while: $at('buildWhileStatement'),
+			do: $at('buildDoStatement'),
+			try: $at('buildTryStatement'),
+			with: $at('buildWithStatement'),
+			break: $at('buildBreakStatement'),
+			continue: $at('buildContinueStatement'),
+			return: $at('buildReturnStatement'),
+			throw: $at('buildThrowStatement'),
+			labeled: $at('buildLabeledStatement')
+		} as const),
+		singleStatementDeclaration: Object.freeze({
+			function: $at('buildFunctionDeclaration'),
+			generatorFunction: $at('buildGeneratorFunctionDeclaration'),
+			class: $at('buildClassDeclaration'),
+			variable: $at('buildVariableDeclaration'),
+			functionSignature: $at('buildFunctionSignature'),
+			abstractClass: $at('buildAbstractClassDeclaration'),
+			enum: $at('buildEnumDeclaration')
+		} as const),
+		statementWithoutDeclaration: Object.freeze({
+			debugger: $at('buildDebuggerStatement'),
+			expression: $at('buildExpressionStatement'),
+			block: $at('buildStatementBlock'),
+			if: $at('buildIfStatement'),
+			switch: $at('buildSwitchStatement'),
+			for: $at('buildForStatement'),
+			forIn: $at('buildForInStatement'),
+			while: $at('buildWhileStatement'),
+			do: $at('buildDoStatement'),
+			try: $at('buildTryStatement'),
+			with: $at('buildWithStatement'),
+			break: $at('buildBreakStatement'),
+			continue: $at('buildContinueStatement'),
+			return: $at('buildReturnStatement'),
+			throw: $at('buildThrowStatement'),
+			empty: F.buildEmptyStatement,
+			labeled: $at('buildLabeledStatement')
 		} as const),
 		layout: Object.freeze({
 			tight: F.buildTight,

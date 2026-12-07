@@ -416,7 +416,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.ifStatement({
 				condition: { $type: TSKindId.ParenthesizedExpressionTyped, expression: TSKindId.Undefined as never } as never,
-				consequence: TSKindId.EmptyStatement as never
+				consequence: { $type: TSKindId.DebuggerStatement, terminator: TSKindId.AutomaticSemicolon } as never
 			});
 			expect(node.$type).toBe(TSKindId.IfStatement);
 			expectBuiltNode(node);
@@ -424,7 +424,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.ifStatement({
 				condition: { $type: TSKindId.ParenthesizedExpressionTyped, expression: TSKindId.Undefined as never } as never,
-				consequence: TSKindId.EmptyStatement as never
+				consequence: { $type: TSKindId.DebuggerStatement, terminator: TSKindId.AutomaticSemicolon } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

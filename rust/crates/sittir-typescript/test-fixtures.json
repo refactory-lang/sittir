@@ -34,7 +34,7 @@
                 {
                   "$type": 411,
                   "_member": {
-                    "$type": 469,
+                    "$type": 473,
                     "_abstract": false,
                     "_declare": false,
                     "_decorator": [],
@@ -255,7 +255,7 @@
                 {
                   "$type": 319,
                   "_body": {
-                    "$type": 509,
+                    "$type": 513,
                     "_closing": 6,
                     "_members": {
                       "$type": 402,
@@ -288,7 +288,7 @@
                 {
                   "$type": 319,
                   "_body": {
-                    "$type": 509,
+                    "$type": 513,
                     "_closing": 6,
                     "_members": {
                       "$type": 402,
@@ -381,7 +381,7 @@
                   },
                   "$type": 411,
                   "_member": {
-                    "$type": 463,
+                    "$type": 467,
                     "_async": false,
                     "_generator": false,
                     "_name": {
@@ -424,7 +424,7 @@
                 {
                   "$type": 411,
                   "_member": {
-                    "$type": 469,
+                    "$type": 473,
                     "_abstract": false,
                     "_declare": false,
                     "_decorator": [],
@@ -445,7 +445,7 @@
                 {
                   "$type": 411,
                   "_member": {
-                    "$type": 463,
+                    "$type": 467,
                     "_async": false,
                     "_generator": false,
                     "_name": {
@@ -729,7 +729,7 @@
             {
               "$type": 411,
               "_member": {
-                "$type": 469,
+                "$type": 473,
                 "_abstract": false,
                 "_declare": false,
                 "_decorator": [],
@@ -994,7 +994,7 @@
             {
               "$type": 319,
               "_body": {
-                "$type": 509,
+                "$type": 513,
                 "_closing": 6,
                 "_members": {
                   "$type": 402,
@@ -1027,7 +1027,7 @@
             {
               "$type": 319,
               "_body": {
-                "$type": 509,
+                "$type": 513,
                 "_closing": 6,
                 "_members": {
                   "$type": 402,
@@ -1131,7 +1131,7 @@
               },
               "$type": 411,
               "_member": {
-                "$type": 463,
+                "$type": 467,
                 "_async": false,
                 "_generator": false,
                 "_name": {
@@ -1174,7 +1174,7 @@
             {
               "$type": 411,
               "_member": {
-                "$type": 469,
+                "$type": 473,
                 "_abstract": false,
                 "_declare": false,
                 "_decorator": [],
@@ -1195,7 +1195,7 @@
             {
               "$type": 411,
               "_member": {
-                "$type": 463,
+                "$type": 467,
                 "_async": false,
                 "_generator": false,
                 "_name": {
@@ -1510,7 +1510,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [],
@@ -1573,7 +1573,7 @@
             },
             "$type": 411,
             "_member": {
-              "$type": 463,
+              "$type": 467,
               "_async": false,
               "_generator": false,
               "_name": {
@@ -1616,7 +1616,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [],
@@ -1637,7 +1637,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 463,
+              "$type": 467,
               "_async": false,
               "_generator": false,
               "_name": {
@@ -1691,7 +1691,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [],
@@ -1745,7 +1745,7 @@
           },
           "$type": 411,
           "_member": {
-            "$type": 463,
+            "$type": 467,
             "_async": false,
             "_generator": false,
             "_name": {
@@ -1788,7 +1788,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [],
@@ -1809,7 +1809,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 463,
+            "$type": 467,
             "_async": false,
             "_generator": false,
             "_name": {
@@ -1853,7 +1853,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [],
@@ -1895,7 +1895,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 463,
+        "$type": 467,
         "_async": false,
         "_generator": false,
         "_name": {
@@ -1956,7 +1956,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [],
@@ -1995,7 +1995,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 463,
+        "$type": 467,
         "_async": false,
         "_generator": false,
         "_name": {
@@ -2035,7 +2035,7 @@
     "expectedOutput": "constructor: Function",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [],
@@ -2073,7 +2073,7 @@
     "expectedOutput": "greeting: string",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [],
@@ -3399,7 +3399,7 @@
           {
             "$type": 319,
             "_body": {
-              "$type": 509,
+              "$type": 513,
               "_closing": 6,
               "_members": {
                 "$type": 402,
@@ -3432,7 +3432,7 @@
           {
             "$type": 319,
             "_body": {
-              "$type": 509,
+              "$type": 513,
               "_closing": 6,
               "_members": {
                 "$type": 402,
@@ -3588,7 +3588,7 @@
         {
           "$type": 319,
           "_body": {
-            "$type": 509,
+            "$type": 513,
             "_closing": 6,
             "_members": {
               "$type": 402,
@@ -3621,7 +3621,7 @@
         {
           "$type": 319,
           "_body": {
-            "$type": 509,
+            "$type": 513,
             "_closing": 6,
             "_members": {
               "$type": 402,
@@ -4120,7 +4120,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_members": {
           "$type": 402,
@@ -4171,7 +4171,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_members": {
           "$type": 402,
@@ -4250,7 +4250,7 @@
     "expectedOutput": "{\n  verbose?: boolean;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_members": {
         "$type": 402,
@@ -4294,7 +4294,7 @@
     "expectedOutput": "{\n  modal: boolean;\n  title?: string;\n  color?: string;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_members": {
         "$type": 402,
@@ -4608,7 +4608,7 @@
     "expectedOutput": "constructor(greeting: string)",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_async": false,
       "_generator": false,
       "_name": {
@@ -4665,7 +4665,7 @@
     "expectedOutput": "showGreeting(): void",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_async": false,
       "_generator": false,
       "_name": {
@@ -6037,7 +6037,7 @@
           "_content": {
             "$type": 319,
             "_body": {
-              "$type": 509,
+              "$type": 513,
               "_closing": 6,
               "_members": {
                 "$_layout": {
@@ -6052,7 +6052,7 @@
                 "_delimiter": 2,
                 "_item": [
                   {
-                    "$type": 463,
+                    "$type": 467,
                     "_async": false,
                     "_generator": false,
                     "_name": {
@@ -6072,7 +6072,7 @@
                     "_static": false
                   },
                   {
-                    "$type": 463,
+                    "$type": 467,
                     "_async": false,
                     "_generator": false,
                     "_name": {
@@ -6114,7 +6114,7 @@
                 {
                   "$type": 410,
                   "_method_signature": {
-                    "$type": 463,
+                    "$type": 467,
                     "_async": false,
                     "_generator": false,
                     "_name": {
@@ -6138,7 +6138,7 @@
                 {
                   "$type": 410,
                   "_method_signature": {
-                    "$type": 463,
+                    "$type": 467,
                     "_async": false,
                     "_generator": false,
                     "_name": {
@@ -6197,7 +6197,7 @@
       "_content": {
         "$type": 319,
         "_body": {
-          "$type": 509,
+          "$type": 513,
           "_closing": 6,
           "_members": {
             "$_layout": {
@@ -6212,7 +6212,7 @@
             "_delimiter": 2,
             "_item": [
               {
-                "$type": 463,
+                "$type": 467,
                 "_async": false,
                 "_generator": false,
                 "_name": {
@@ -6232,7 +6232,7 @@
                 "_static": false
               },
               {
-                "$type": 463,
+                "$type": 467,
                 "_async": false,
                 "_generator": false,
                 "_name": {
@@ -6292,7 +6292,7 @@
             {
               "$type": 410,
               "_method_signature": {
-                "$type": 463,
+                "$type": 467,
                 "_async": false,
                 "_generator": false,
                 "_name": {
@@ -6316,7 +6316,7 @@
             {
               "$type": 410,
               "_method_signature": {
-                "$type": 463,
+                "$type": 467,
                 "_async": false,
                 "_generator": false,
                 "_name": {
@@ -6371,7 +6371,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_members": {
           "$_layout": {
@@ -6386,7 +6386,7 @@
           "_delimiter": 2,
           "_item": [
             {
-              "$type": 463,
+              "$type": 467,
               "_async": false,
               "_generator": false,
               "_name": {
@@ -6406,7 +6406,7 @@
               "_static": false
             },
             {
-              "$type": 463,
+              "$type": 467,
               "_async": false,
               "_generator": false,
               "_name": {
@@ -6456,7 +6456,7 @@
     "expectedOutput": "{\n  bar(): number,\n  baz(): IBaz,\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_members": {
         "$_layout": {
@@ -6471,7 +6471,7 @@
         "_delimiter": 2,
         "_item": [
           {
-            "$type": 463,
+            "$type": 467,
             "_async": false,
             "_generator": false,
             "_name": {
@@ -6491,7 +6491,7 @@
             "_static": false
           },
           {
-            "$type": 463,
+            "$type": 467,
             "_async": false,
             "_generator": false,
             "_name": {
@@ -6548,7 +6548,7 @@
       "_delimiter": 2,
       "_item": [
         {
-          "$type": 463,
+          "$type": 467,
           "_async": false,
           "_generator": false,
           "_name": {
@@ -6568,7 +6568,7 @@
           "_static": false
         },
         {
-          "$type": 463,
+          "$type": 467,
           "_async": false,
           "_generator": false,
           "_name": {
@@ -6611,7 +6611,7 @@
     "expectedOutput": "bar(): number",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_async": false,
       "_generator": false,
       "_name": {
@@ -6649,7 +6649,7 @@
     "expectedOutput": "baz(): IBaz",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_async": false,
       "_generator": false,
       "_name": {
@@ -6690,7 +6690,7 @@
     "expectedOutput": "bar(): number",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_async": false,
       "_generator": false,
       "_name": {
@@ -6728,7 +6728,7 @@
     "expectedOutput": "baz(): Baz",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_async": false,
       "_generator": false,
       "_name": {
@@ -6954,7 +6954,7 @@
           {
             "$type": 410,
             "_method_signature": {
-              "$type": 463,
+              "$type": 467,
               "_async": false,
               "_generator": false,
               "_name": {
@@ -6978,7 +6978,7 @@
           {
             "$type": 410,
             "_method_signature": {
-              "$type": 463,
+              "$type": 467,
               "_async": false,
               "_generator": false,
               "_name": {
@@ -7035,7 +7035,7 @@
         {
           "$type": 410,
           "_method_signature": {
-            "$type": 463,
+            "$type": 467,
             "_async": false,
             "_generator": false,
             "_name": {
@@ -7059,7 +7059,7 @@
         {
           "$type": 410,
           "_method_signature": {
-            "$type": 463,
+            "$type": 467,
             "_async": false,
             "_generator": false,
             "_name": {
@@ -7106,7 +7106,7 @@
     "input": {
       "$type": 410,
       "_method_signature": {
-        "$type": 463,
+        "$type": 467,
         "_async": false,
         "_generator": false,
         "_name": {
@@ -7148,7 +7148,7 @@
     "input": {
       "$type": 410,
       "_method_signature": {
-        "$type": 463,
+        "$type": 467,
         "_async": false,
         "_generator": false,
         "_name": {
@@ -8984,7 +8984,7 @@
                 {
                   "$type": 411,
                   "_member": {
-                    "$type": 469,
+                    "$type": 473,
                     "_abstract": false,
                     "_declare": false,
                     "_decorator": [],
@@ -9048,7 +9048,7 @@
             {
               "$type": 411,
               "_member": {
-                "$type": 469,
+                "$type": 473,
                 "_abstract": false,
                 "_declare": false,
                 "_decorator": [],
@@ -9108,7 +9108,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [],
@@ -9165,7 +9165,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [],
@@ -9212,7 +9212,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [],
@@ -9255,7 +9255,7 @@
     "expectedOutput": "static findConfiguration: typeof findConfiguration",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [],
@@ -10141,7 +10141,7 @@
           "_content": {
             "$type": 319,
             "_body": {
-              "$type": 509,
+              "$type": 513,
               "_closing": 6,
               "_members": {
                 "$type": 402,
@@ -10203,7 +10203,7 @@
                 {
                   "$type": 411,
                   "_member": {
-                    "$type": 469,
+                    "$type": 473,
                     "_abstract": false,
                     "_accessibility_modifier": 33,
                     "_declare": false,
@@ -10262,7 +10262,7 @@
       "_content": {
         "$type": 319,
         "_body": {
-          "$type": 509,
+          "$type": 513,
           "_closing": 6,
           "_members": {
             "$type": 402,
@@ -10342,7 +10342,7 @@
             {
               "$type": 411,
               "_member": {
-                "$type": 469,
+                "$type": 473,
                 "_abstract": false,
                 "_accessibility_modifier": 33,
                 "_declare": false,
@@ -10397,7 +10397,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_members": {
           "$type": 402,
@@ -10466,7 +10466,7 @@
     "expectedOutput": "{\n  public readonly users: ReadonlyArray<User>\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_members": {
         "$type": 402,
@@ -10787,7 +10787,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_accessibility_modifier": 33,
               "_declare": false,
@@ -10843,7 +10843,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_accessibility_modifier": 33,
             "_declare": false,
@@ -10889,7 +10889,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_accessibility_modifier": 33,
         "_declare": false,
@@ -10931,7 +10931,7 @@
     "expectedOutput": "public readonly id = CloningRepositoryID++",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_accessibility_modifier": 33,
       "_declare": false,
@@ -13884,7 +13884,7 @@
           "_content": {
             "$type": 319,
             "_body": {
-              "$type": 509,
+              "$type": 513,
               "_closing": 6,
               "_members": {
                 "$type": 402,
@@ -14047,7 +14047,7 @@
       "_content": {
         "$type": 319,
         "_body": {
-          "$type": 509,
+          "$type": 513,
           "_closing": 6,
           "_members": {
             "$type": 402,
@@ -14345,7 +14345,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_members": {
           "$type": 402,
@@ -14500,7 +14500,7 @@
     "expectedOutput": "{\n  export function OrderedMap<K, V>(iter: Iterable.Keyed<K, V>): OrderedMap<K, V>;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_members": {
         "$type": 402,
@@ -16995,7 +16995,7 @@
                   "_content": {
                     "$type": 319,
                     "_body": {
-                      "$type": 509,
+                      "$type": 513,
                       "_closing": 6,
                       "_opening": 5
                     },
@@ -17047,7 +17047,7 @@
               "_content": {
                 "$type": 319,
                 "_body": {
-                  "$type": 509,
+                  "$type": 513,
                   "_closing": 6,
                   "_opening": 5
                 },
@@ -17095,7 +17095,7 @@
             "_content": {
               "$type": 319,
               "_body": {
-                "$type": 509,
+                "$type": 513,
                 "_closing": 6,
                 "_opening": 5
               },
@@ -17140,7 +17140,7 @@
           "_content": {
             "$type": 319,
             "_body": {
-              "$type": 509,
+              "$type": 513,
               "_closing": 6,
               "_opening": 5
             },
@@ -17177,7 +17177,7 @@
       "_content": {
         "$type": 319,
         "_body": {
-          "$type": 509,
+          "$type": 513,
           "_closing": 6,
           "_opening": 5
         },
@@ -17209,7 +17209,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_opening": 5
       },
@@ -17237,7 +17237,7 @@
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_opening": 5
     },
@@ -17531,7 +17531,7 @@
                 "$type": 409,
                 "_decorator": [],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_accessibility_modifier": 34,
                   "_async": false,
                   "_body": {
@@ -17558,7 +17558,7 @@
                 "$type": 409,
                 "_decorator": [],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_async": false,
                   "_body": {
                     "$type": 210,
@@ -17591,7 +17591,7 @@
                 "$type": 409,
                 "_decorator": [],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_accessibility_modifier": 34,
                   "_async": false,
                   "_body": {
@@ -17671,7 +17671,7 @@
             "$type": 409,
             "_decorator": [],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_accessibility_modifier": 34,
               "_async": false,
               "_body": {
@@ -17698,7 +17698,7 @@
             "$type": 409,
             "_decorator": [],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_async": false,
               "_body": {
                 "$type": 210,
@@ -17731,7 +17731,7 @@
             "$type": 409,
             "_decorator": [],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_accessibility_modifier": 34,
               "_async": false,
               "_body": {
@@ -17807,7 +17807,7 @@
           "$type": 409,
           "_decorator": [],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_accessibility_modifier": 34,
             "_async": false,
             "_body": {
@@ -17834,7 +17834,7 @@
           "$type": 409,
           "_decorator": [],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_async": false,
             "_body": {
               "$type": 210,
@@ -17867,7 +17867,7 @@
           "$type": 409,
           "_decorator": [],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_accessibility_modifier": 34,
             "_async": false,
             "_body": {
@@ -17933,7 +17933,7 @@
       "$type": 409,
       "_decorator": [],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_accessibility_modifier": 34,
         "_async": false,
         "_body": {
@@ -17978,7 +17978,7 @@
       "$type": 409,
       "_decorator": [],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_async": false,
         "_body": {
           "$type": 210,
@@ -18029,7 +18029,7 @@
       "$type": 409,
       "_decorator": [],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_accessibility_modifier": 34,
         "_async": false,
         "_body": {
@@ -18090,7 +18090,7 @@
     "expectedOutput": "private async() {}",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_accessibility_modifier": 34,
       "_async": false,
       "_body": {
@@ -18130,7 +18130,7 @@
     "expectedOutput": "get(): Result {}",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_async": false,
       "_body": {
         "$type": 210,
@@ -18176,7 +18176,7 @@
     "expectedOutput": "private set(plugin) {}",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_accessibility_modifier": 34,
       "_async": false,
       "_body": {
@@ -18522,7 +18522,7 @@
                 },
                 "$type": 411,
                 "_member": {
-                  "$type": 463,
+                  "$type": 467,
                   "_accessibility_modifier": 33,
                   "_async": true,
                   "_generator": false,
@@ -18748,7 +18748,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 463,
+                  "$type": 467,
                   "_accessibility_modifier": 33,
                   "_async": true,
                   "_generator": false,
@@ -18786,7 +18786,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 463,
+                  "$type": 467,
                   "_accessibility_modifier": 34,
                   "_async": false,
                   "_generator": false,
@@ -18807,7 +18807,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 463,
+                  "$type": 467,
                   "_accessibility_modifier": 34,
                   "_async": true,
                   "_generator": false,
@@ -18876,7 +18876,7 @@
             },
             "$type": 411,
             "_member": {
-              "$type": 463,
+              "$type": 467,
               "_accessibility_modifier": 33,
               "_async": true,
               "_generator": false,
@@ -19102,7 +19102,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 463,
+              "$type": 467,
               "_accessibility_modifier": 33,
               "_async": true,
               "_generator": false,
@@ -19140,7 +19140,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 463,
+              "$type": 467,
               "_accessibility_modifier": 34,
               "_async": false,
               "_generator": false,
@@ -19161,7 +19161,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 463,
+              "$type": 467,
               "_accessibility_modifier": 34,
               "_async": true,
               "_generator": false,
@@ -19226,7 +19226,7 @@
           },
           "$type": 411,
           "_member": {
-            "$type": 463,
+            "$type": 467,
             "_accessibility_modifier": 33,
             "_async": true,
             "_generator": false,
@@ -19452,7 +19452,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 463,
+            "$type": 467,
             "_accessibility_modifier": 33,
             "_async": true,
             "_generator": false,
@@ -19490,7 +19490,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 463,
+            "$type": 467,
             "_accessibility_modifier": 34,
             "_async": false,
             "_generator": false,
@@ -19511,7 +19511,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 463,
+            "$type": 467,
             "_accessibility_modifier": 34,
             "_async": true,
             "_generator": false,
@@ -19559,7 +19559,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 463,
+        "$type": 467,
         "_accessibility_modifier": 33,
         "_async": true,
         "_generator": false,
@@ -19803,7 +19803,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 463,
+        "$type": 467,
         "_accessibility_modifier": 33,
         "_async": true,
         "_generator": false,
@@ -19859,7 +19859,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 463,
+        "$type": 467,
         "_accessibility_modifier": 34,
         "_async": false,
         "_generator": false,
@@ -19898,7 +19898,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 463,
+        "$type": 467,
         "_accessibility_modifier": 34,
         "_async": true,
         "_generator": false,
@@ -19942,7 +19942,7 @@
     "expectedOutput": "public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_accessibility_modifier": 33,
       "_async": true,
       "_generator": false,
@@ -20182,7 +20182,7 @@
     "expectedOutput": "public readonly async bar?<T>()",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_accessibility_modifier": 33,
       "_async": true,
       "_generator": false,
@@ -20234,7 +20234,7 @@
     "expectedOutput": "private static bar()",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_accessibility_modifier": 34,
       "_async": false,
       "_generator": false,
@@ -20269,7 +20269,7 @@
     "expectedOutput": "private static async bar(): T",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_accessibility_modifier": 34,
       "_async": true,
       "_generator": false,
@@ -22290,7 +22290,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 469,
+                  "$type": 473,
                   "_abstract": false,
                   "_declare": false,
                   "_decorator": [],
@@ -22311,7 +22311,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 469,
+                  "$type": 473,
                   "_abstract": false,
                   "_accessibility_modifier": 33,
                   "_declare": false,
@@ -22342,7 +22342,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 469,
+                  "$type": 473,
                   "_abstract": false,
                   "_accessibility_modifier": 33,
                   "_declare": false,
@@ -22382,7 +22382,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 469,
+                  "$type": 473,
                   "_abstract": false,
                   "_declare": false,
                   "_decorator": [],
@@ -22421,7 +22421,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 469,
+                  "$type": 473,
                   "_abstract": false,
                   "_declare": false,
                   "_decorator": [],
@@ -22494,7 +22494,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [],
@@ -22515,7 +22515,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_accessibility_modifier": 33,
               "_declare": false,
@@ -22546,7 +22546,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_accessibility_modifier": 33,
               "_declare": false,
@@ -22586,7 +22586,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [],
@@ -22625,7 +22625,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [],
@@ -22694,7 +22694,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [],
@@ -22715,7 +22715,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_accessibility_modifier": 33,
             "_declare": false,
@@ -22746,7 +22746,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_accessibility_modifier": 33,
             "_declare": false,
@@ -22786,7 +22786,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [],
@@ -22825,7 +22825,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [],
@@ -22884,7 +22884,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [],
@@ -22923,7 +22923,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_accessibility_modifier": 33,
         "_declare": false,
@@ -22972,7 +22972,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_accessibility_modifier": 33,
         "_declare": false,
@@ -23030,7 +23030,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [],
@@ -23087,7 +23087,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [],
@@ -23142,7 +23142,7 @@
     "expectedOutput": "static 2: string",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [],
@@ -23177,7 +23177,7 @@
     "expectedOutput": "public static 2: string = 'string'",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_accessibility_modifier": 33,
       "_declare": false,
@@ -23222,7 +23222,7 @@
     "expectedOutput": "public static readonly 'hello'?: int = 'string'",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_accessibility_modifier": 33,
       "_declare": false,
@@ -23276,7 +23276,7 @@
     "expectedOutput": "static readonly 'hello'?: int = 'string'",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [],
@@ -23329,7 +23329,7 @@
     "expectedOutput": "readonly 'hello'?: int = 'string'",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [],
@@ -23730,7 +23730,7 @@
                   }
                 ],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_async": false,
                   "_body": {
                     "$type": 210,
@@ -23818,7 +23818,7 @@
               }
             ],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_async": false,
               "_body": {
                 "$type": 210,
@@ -23902,7 +23902,7 @@
             }
           ],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_async": false,
             "_body": {
               "$type": 210,
@@ -23976,7 +23976,7 @@
         }
       ],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_async": false,
         "_body": {
           "$type": 210,
@@ -24185,7 +24185,7 @@
     "expectedOutput": "method() {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_async": false,
       "_body": {
         "$type": 210,
@@ -24279,7 +24279,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 469,
+                  "$type": 473,
                   "_abstract": false,
                   "_declare": false,
                   "_decorator": [
@@ -24308,7 +24308,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 469,
+                  "$type": 473,
                   "_abstract": false,
                   "_accessibility_modifier": 33,
                   "_declare": false,
@@ -24366,7 +24366,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 469,
+                  "$type": 473,
                   "_abstract": false,
                   "_declare": false,
                   "_decorator": [
@@ -24422,7 +24422,7 @@
                   }
                 ],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_async": false,
                   "_body": {
                     "$type": 210,
@@ -24552,7 +24552,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [
@@ -24581,7 +24581,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_accessibility_modifier": 33,
               "_declare": false,
@@ -24639,7 +24639,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [
@@ -24695,7 +24695,7 @@
               }
             ],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_async": false,
               "_body": {
                 "$type": 210,
@@ -25040,7 +25040,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [
@@ -25069,7 +25069,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_accessibility_modifier": 33,
             "_declare": false,
@@ -25127,7 +25127,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [
@@ -25183,7 +25183,7 @@
             }
           ],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_async": false,
             "_body": {
               "$type": 210,
@@ -25284,7 +25284,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [
@@ -25331,7 +25331,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_accessibility_modifier": 33,
         "_declare": false,
@@ -25407,7 +25407,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [
@@ -25470,7 +25470,7 @@
     "expectedOutput": "@foo\nstatic 2: string",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [
@@ -25513,7 +25513,7 @@
     "expectedOutput": "@bar.buzz(grue)\npublic static 2: string = 'string'",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_accessibility_modifier": 33,
       "_declare": false,
@@ -25585,7 +25585,7 @@
     "expectedOutput": "@readonly\nreadonly 'hello'?: int = 'string'",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [
@@ -25948,7 +25948,7 @@
         }
       ],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_async": false,
         "_body": {
           "$type": 210,
@@ -26045,7 +26045,7 @@
     "expectedOutput": "fooBar(@required param: any, @optional param2?: any) {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_async": false,
       "_body": {
         "$type": 210,
@@ -26461,7 +26461,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 469,
+                  "$type": 473,
                   "_abstract": false,
                   "_declare": false,
                   "_decorator": [],
@@ -26483,7 +26483,7 @@
                 "$type": 409,
                 "_decorator": [],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_async": false,
                   "_body": {
                     "$type": 210,
@@ -26537,7 +26537,7 @@
                 "$type": 409,
                 "_decorator": [],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_async": false,
                   "_body": {
                     "$type": 210,
@@ -26591,7 +26591,7 @@
                 "$type": 409,
                 "_decorator": [],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_async": false,
                   "_body": {
                     "$type": 210,
@@ -26713,7 +26713,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [],
@@ -26735,7 +26735,7 @@
             "$type": 409,
             "_decorator": [],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_async": false,
               "_body": {
                 "$type": 210,
@@ -26789,7 +26789,7 @@
             "$type": 409,
             "_decorator": [],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_async": false,
               "_body": {
                 "$type": 210,
@@ -26843,7 +26843,7 @@
             "$type": 409,
             "_decorator": [],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_async": false,
               "_body": {
                 "$type": 210,
@@ -27178,7 +27178,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [],
@@ -27200,7 +27200,7 @@
           "$type": 409,
           "_decorator": [],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_async": false,
             "_body": {
               "$type": 210,
@@ -27254,7 +27254,7 @@
           "$type": 409,
           "_decorator": [],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_async": false,
             "_body": {
               "$type": 210,
@@ -27308,7 +27308,7 @@
           "$type": 409,
           "_decorator": [],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_async": false,
             "_body": {
               "$type": 210,
@@ -27381,7 +27381,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [],
@@ -27418,7 +27418,7 @@
     "expectedOutput": "bar = 5",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [],
@@ -27456,7 +27456,7 @@
       "$type": 409,
       "_decorator": [],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_async": false,
         "_body": {
           "$type": 210,
@@ -27528,7 +27528,7 @@
       "$type": 409,
       "_decorator": [],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_async": false,
         "_body": {
           "$type": 210,
@@ -27600,7 +27600,7 @@
       "$type": 409,
       "_decorator": [],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_async": false,
         "_body": {
           "$type": 210,
@@ -27669,7 +27669,7 @@
     "expectedOutput": "static one(a) {\n  return a;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_async": false,
       "_body": {
         "$type": 210,
@@ -27736,7 +27736,7 @@
     "expectedOutput": "two(b) {\n  return b;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_async": false,
       "_body": {
         "$type": 210,
@@ -27803,7 +27803,7 @@
     "expectedOutput": "three(c) {\n  return c;\n}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_async": false,
       "_body": {
         "$type": 210,
@@ -29365,7 +29365,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 469,
+                  "$type": 473,
                   "_abstract": true,
                   "_declare": false,
                   "_decorator": [],
@@ -29386,7 +29386,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 469,
+                  "$type": 473,
                   "_abstract": false,
                   "_declare": false,
                   "_decorator": [],
@@ -29408,7 +29408,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 466,
+                  "$type": 470,
                   "_generator": false,
                   "_name": {
                     "$text": "makeSound",
@@ -29429,7 +29429,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 467,
+                  "$type": 471,
                   "_name": {
                     "$text": "readonlyProp",
                     "$type": 1
@@ -29445,7 +29445,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 466,
+                  "$type": 470,
                   "_accessibility_modifier": 35,
                   "_generator": false,
                   "_name": {
@@ -29468,7 +29468,7 @@
                 "$type": 409,
                 "_decorator": [],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_async": false,
                   "_body": {
                     "$type": 210,
@@ -29614,7 +29614,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": true,
               "_declare": false,
               "_decorator": [],
@@ -29635,7 +29635,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [],
@@ -29657,7 +29657,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 466,
+              "$type": 470,
               "_generator": false,
               "_name": {
                 "$text": "makeSound",
@@ -29678,7 +29678,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 467,
+              "$type": 471,
               "_name": {
                 "$text": "readonlyProp",
                 "$type": 1
@@ -29694,7 +29694,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 466,
+              "$type": 470,
               "_accessibility_modifier": 35,
               "_generator": false,
               "_name": {
@@ -29717,7 +29717,7 @@
             "$type": 409,
             "_decorator": [],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_async": false,
               "_body": {
                 "$type": 210,
@@ -29869,7 +29869,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": true,
             "_declare": false,
             "_decorator": [],
@@ -29890,7 +29890,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [],
@@ -29912,7 +29912,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 466,
+            "$type": 470,
             "_generator": false,
             "_name": {
               "$text": "makeSound",
@@ -29933,7 +29933,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 467,
+            "$type": 471,
             "_name": {
               "$text": "readonlyProp",
               "$type": 1
@@ -29949,7 +29949,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 466,
+            "$type": 470,
             "_accessibility_modifier": 35,
             "_generator": false,
             "_name": {
@@ -29972,7 +29972,7 @@
           "$type": 409,
           "_decorator": [],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_async": false,
             "_body": {
               "$type": 210,
@@ -30077,7 +30077,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": true,
         "_declare": false,
         "_decorator": [],
@@ -30116,7 +30116,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [],
@@ -30156,7 +30156,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 466,
+        "$type": 470,
         "_generator": false,
         "_name": {
           "$text": "makeSound",
@@ -30195,7 +30195,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 467,
+        "$type": 471,
         "_name": {
           "$text": "readonlyProp",
           "$type": 1
@@ -30229,7 +30229,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 466,
+        "$type": 470,
         "_accessibility_modifier": 35,
         "_generator": false,
         "_name": {
@@ -30267,7 +30267,7 @@
     "expectedOutput": "abstract readonly prop: string",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": true,
       "_declare": false,
       "_decorator": [],
@@ -30302,7 +30302,7 @@
     "expectedOutput": "requiredProp!: string",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [],
@@ -30470,7 +30470,7 @@
     "expectedOutput": "abstract makeSound(): void",
     "grammar": "typescript",
     "input": {
-      "$type": 466,
+      "$type": 470,
       "_generator": false,
       "_name": {
         "$text": "makeSound",
@@ -30505,7 +30505,7 @@
     "expectedOutput": "protected abstract readonlyProp?(): string",
     "grammar": "typescript",
     "input": {
-      "$type": 466,
+      "$type": 470,
       "_accessibility_modifier": 35,
       "_generator": false,
       "_name": {
@@ -30604,7 +30604,7 @@
     "expectedOutput": "abstract get readonlyProp(): string",
     "grammar": "typescript",
     "input": {
-      "$type": 467,
+      "$type": 471,
       "_name": {
         "$text": "readonlyProp",
         "$type": 1
@@ -30637,7 +30637,7 @@
       "$type": 409,
       "_decorator": [],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_async": false,
         "_body": {
           "$type": 210,
@@ -30716,7 +30716,7 @@
     "expectedOutput": "move(): void {\n    console.log(\"roaming the earth...\");\n}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_async": false,
       "_body": {
         "$type": 210,
@@ -31089,7 +31089,7 @@
                   }
                 ],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_async": false,
                   "_body": {
                     "$type": 210,
@@ -31164,7 +31164,7 @@
               }
             ],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_async": false,
               "_body": {
                 "$type": 210,
@@ -31235,7 +31235,7 @@
             }
           ],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_async": false,
             "_body": {
               "$type": 210,
@@ -31296,7 +31296,7 @@
         }
       ],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_async": false,
         "_body": {
           "$type": 210,
@@ -31424,7 +31424,7 @@
     "expectedOutput": "method2() {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_async": false,
       "_body": {
         "$type": 210,
@@ -32269,7 +32269,7 @@
             "_content": {
               "$type": 319,
               "_body": {
-                "$type": 509,
+                "$type": 513,
                 "_closing": 6,
                 "_opening": 5
               },
@@ -32286,7 +32286,7 @@
           "_content": {
             "$type": 319,
             "_body": {
-              "$type": 509,
+              "$type": 513,
               "_closing": 6,
               "_opening": 5
             },
@@ -32434,7 +32434,7 @@
         "_content": {
           "$type": 319,
           "_body": {
-            "$type": 509,
+            "$type": 513,
             "_closing": 6,
             "_opening": 5
           },
@@ -32469,7 +32469,7 @@
       "_content": {
         "$type": 319,
         "_body": {
-          "$type": 509,
+          "$type": 513,
           "_closing": 6,
           "_opening": 5
         },
@@ -32570,7 +32570,7 @@
       "_content": {
         "$type": 319,
         "_body": {
-          "$type": 509,
+          "$type": 513,
           "_closing": 6,
           "_opening": 5
         },
@@ -32759,7 +32759,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_opening": 5
       },
@@ -32789,7 +32789,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_opening": 5
       },
@@ -32817,7 +32817,7 @@
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_opening": 5
     },
@@ -32840,7 +32840,7 @@
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_opening": 5
     },
@@ -36888,7 +36888,7 @@
                 "$type": 409,
                 "_decorator": [],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_accessibility_modifier": 33,
                   "_async": false,
                   "_body": {
@@ -36949,7 +36949,7 @@
             "$type": 409,
             "_decorator": [],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_accessibility_modifier": 33,
               "_async": false,
               "_body": {
@@ -37006,7 +37006,7 @@
           "$type": 409,
           "_decorator": [],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_accessibility_modifier": 33,
             "_async": false,
             "_body": {
@@ -37053,7 +37053,7 @@
       "$type": 409,
       "_decorator": [],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_accessibility_modifier": 33,
         "_async": false,
         "_body": {
@@ -37095,7 +37095,7 @@
     "expectedOutput": "public bar() {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_accessibility_modifier": 33,
       "_async": false,
       "_body": {
@@ -37197,7 +37197,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 466,
+                  "$type": 470,
                   "_generator": false,
                   "_name": {
                     "$text": "baz",
@@ -37232,7 +37232,7 @@
                 "$type": 409,
                 "_decorator": [],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_async": false,
                   "_body": {
                     "$type": 210,
@@ -37309,7 +37309,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 466,
+              "$type": 470,
               "_generator": false,
               "_name": {
                 "$text": "baz",
@@ -37359,7 +37359,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 466,
+            "$type": 470,
             "_generator": false,
             "_name": {
               "$text": "baz",
@@ -37404,7 +37404,7 @@
           "$type": 409,
           "_decorator": [],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_async": false,
             "_body": {
               "$type": 210,
@@ -37449,7 +37449,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 466,
+        "$type": 470,
         "_generator": false,
         "_name": {
           "$text": "baz",
@@ -37486,7 +37486,7 @@
     "expectedOutput": "abstract baz(): void",
     "grammar": "typescript",
     "input": {
-      "$type": 466,
+      "$type": 470,
       "_generator": false,
       "_name": {
         "$text": "baz",
@@ -37593,7 +37593,7 @@
             "$type": 409,
             "_decorator": [],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_async": false,
               "_body": {
                 "$type": 210,
@@ -37788,7 +37788,7 @@
       "$type": 409,
       "_decorator": [],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_async": false,
         "_body": {
           "$type": 210,
@@ -37829,7 +37829,7 @@
     "expectedOutput": "override baz() {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_async": false,
       "_body": {
         "$type": 210,
@@ -45706,9 +45706,9 @@
           "_parameters": {
             "$type": 288,
             "_elements": {
-              "$type": 481,
+              "$type": 485,
               "_receiver": {
-                "$type": 479,
+                "$type": 483,
                 "_decorator": [],
                 "_override": false,
                 "_readonly": false,
@@ -46215,9 +46215,9 @@
       "_parameters": {
         "$type": 288,
         "_elements": {
-          "$type": 481,
+          "$type": 485,
           "_receiver": {
-            "$type": 479,
+            "$type": 483,
             "_decorator": [],
             "_override": false,
             "_readonly": false,
@@ -46643,9 +46643,9 @@
     "input": {
       "$type": 288,
       "_elements": {
-        "$type": 481,
+        "$type": 485,
         "_receiver": {
-          "$type": 479,
+          "$type": 483,
           "_decorator": [],
           "_override": false,
           "_readonly": false,
@@ -48769,9 +48769,9 @@
     "expectedOutput": "this: T[]",
     "grammar": "typescript",
     "input": {
-      "$type": 481,
+      "$type": 485,
       "_receiver": {
-        "$type": 479,
+        "$type": 483,
         "_decorator": [],
         "_override": false,
         "_readonly": false,
@@ -48806,7 +48806,7 @@
     "expectedOutput": "this: T[]",
     "grammar": "typescript",
     "input": {
-      "$type": 479,
+      "$type": 483,
       "_decorator": [],
       "_override": false,
       "_readonly": false,
@@ -52467,7 +52467,7 @@
                 "$type": 409,
                 "_decorator": [],
                 "_method_definition": {
-                  "$type": 475,
+                  "$type": 479,
                   "_body": {
                     "$type": 210,
                     "_statements": [
@@ -52541,7 +52541,7 @@
                 "$type": 409,
                 "_decorator": [],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_accessibility_modifier": 33,
                   "_async": false,
                   "_body": {
@@ -52667,7 +52667,7 @@
             "$type": 409,
             "_decorator": [],
             "_method_definition": {
-              "$type": 475,
+              "$type": 479,
               "_body": {
                 "$type": 210,
                 "_statements": [
@@ -52741,7 +52741,7 @@
             "$type": 409,
             "_decorator": [],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_accessibility_modifier": 33,
               "_async": false,
               "_body": {
@@ -52987,7 +52987,7 @@
           "$type": 409,
           "_decorator": [],
           "_method_definition": {
-            "$type": 475,
+            "$type": 479,
             "_body": {
               "$type": 210,
               "_statements": [
@@ -53061,7 +53061,7 @@
           "$type": 409,
           "_decorator": [],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_accessibility_modifier": 33,
             "_async": false,
             "_body": {
@@ -53155,7 +53155,7 @@
       "$type": 409,
       "_decorator": [],
       "_method_definition": {
-        "$type": 475,
+        "$type": 479,
         "_body": {
           "$type": 210,
           "_statements": [
@@ -53247,7 +53247,7 @@
       "$type": 409,
       "_decorator": [],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_accessibility_modifier": 33,
         "_async": false,
         "_body": {
@@ -53336,7 +53336,7 @@
     "expectedOutput": "constructor(x: number, y: number) {\n    super(x);\n}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 475,
+      "$type": 479,
       "_body": {
         "$type": 210,
         "_statements": [
@@ -53987,7 +53987,7 @@
     "expectedOutput": "public toString() {\n    return super.toString() + \" y=\" + this.y;\n}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_accessibility_modifier": 33,
       "_async": false,
       "_body": {
@@ -62100,9 +62100,9 @@
                   "_parameters": {
                     "$type": 288,
                     "_elements": {
-                      "$type": 481,
+                      "$type": 485,
                       "_formal_parameters_elements_receiver_group": {
-                        "$type": 482,
+                        "$type": 486,
                         "_elements": {
                           "$type": 386,
                           "_delimiter": 0,
@@ -62128,7 +62128,7 @@
                         }
                       },
                       "_receiver": {
-                        "$type": 479,
+                        "$type": 483,
                         "_decorator": [],
                         "_override": false,
                         "_readonly": false,
@@ -62251,9 +62251,9 @@
               "_parameters": {
                 "$type": 288,
                 "_elements": {
-                  "$type": 481,
+                  "$type": 485,
                   "_formal_parameters_elements_receiver_group": {
-                    "$type": 482,
+                    "$type": 486,
                     "_elements": {
                       "$type": 386,
                       "_delimiter": 0,
@@ -62279,7 +62279,7 @@
                     }
                   },
                   "_receiver": {
-                    "$type": 479,
+                    "$type": 483,
                     "_decorator": [],
                     "_override": false,
                     "_readonly": false,
@@ -62390,9 +62390,9 @@
           "_parameters": {
             "$type": 288,
             "_elements": {
-              "$type": 481,
+              "$type": 485,
               "_formal_parameters_elements_receiver_group": {
-                "$type": 482,
+                "$type": 486,
                 "_elements": {
                   "$type": 386,
                   "_delimiter": 0,
@@ -62418,7 +62418,7 @@
                 }
               },
               "_receiver": {
-                "$type": 479,
+                "$type": 483,
                 "_decorator": [],
                 "_override": false,
                 "_readonly": false,
@@ -62534,9 +62534,9 @@
         "_parameters": {
           "$type": 288,
           "_elements": {
-            "$type": 481,
+            "$type": 485,
             "_formal_parameters_elements_receiver_group": {
-              "$type": 482,
+              "$type": 486,
               "_elements": {
                 "$type": 386,
                 "_delimiter": 0,
@@ -62562,7 +62562,7 @@
               }
             },
             "_receiver": {
-              "$type": 479,
+              "$type": 483,
               "_decorator": [],
               "_override": false,
               "_readonly": false,
@@ -62697,9 +62697,9 @@
       "_parameters": {
         "$type": 288,
         "_elements": {
-          "$type": 481,
+          "$type": 485,
           "_formal_parameters_elements_receiver_group": {
-            "$type": 482,
+            "$type": 486,
             "_elements": {
               "$type": 386,
               "_delimiter": 0,
@@ -62725,7 +62725,7 @@
             }
           },
           "_receiver": {
-            "$type": 479,
+            "$type": 483,
             "_decorator": [],
             "_override": false,
             "_readonly": false,
@@ -62806,9 +62806,9 @@
     "input": {
       "$type": 288,
       "_elements": {
-        "$type": 481,
+        "$type": 485,
         "_formal_parameters_elements_receiver_group": {
-          "$type": 482,
+          "$type": 486,
           "_elements": {
             "$type": 386,
             "_delimiter": 0,
@@ -62834,7 +62834,7 @@
           }
         },
         "_receiver": {
-          "$type": 479,
+          "$type": 483,
           "_decorator": [],
           "_override": false,
           "_readonly": false,
@@ -63034,9 +63034,9 @@
     "expectedOutput": "this: Readable, size?: number",
     "grammar": "typescript",
     "input": {
-      "$type": 481,
+      "$type": 485,
       "_formal_parameters_elements_receiver_group": {
-        "$type": 482,
+        "$type": 486,
         "_elements": {
           "$type": 386,
           "_delimiter": 0,
@@ -63062,7 +63062,7 @@
         }
       },
       "_receiver": {
-        "$type": 479,
+        "$type": 483,
         "_decorator": [],
         "_override": false,
         "_readonly": false,
@@ -63094,7 +63094,7 @@
     "expectedOutput": "this: Readable",
     "grammar": "typescript",
     "input": {
-      "$type": 479,
+      "$type": 483,
       "_decorator": [],
       "_override": false,
       "_readonly": false,
@@ -63125,7 +63125,7 @@
     "expectedOutput": ", size?: number",
     "grammar": "typescript",
     "input": {
-      "$type": 482,
+      "$type": 486,
       "_elements": {
         "$type": 386,
         "_delimiter": 0,
@@ -71198,7 +71198,7 @@
           "_content": {
             "$type": 319,
             "_body": {
-              "$type": 509,
+              "$type": 513,
               "_closing": 6,
               "_opening": 5
             },
@@ -71269,7 +71269,7 @@
       "_content": {
         "$type": 319,
         "_body": {
-          "$type": 509,
+          "$type": 513,
           "_closing": 6,
           "_opening": 5
         },
@@ -71355,7 +71355,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_opening": 5
       },
@@ -71383,7 +71383,7 @@
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_opening": 5
     },
@@ -74424,7 +74424,7 @@
           },
           "$type": 319,
           "_body": {
-            "$type": 509,
+            "$type": 513,
             "_closing": 6,
             "_members": {
               "$type": 402,
@@ -74464,7 +74464,7 @@
           },
           "$type": 319,
           "_body": {
-            "$type": 509,
+            "$type": 513,
             "_closing": 6,
             "_members": {
               "$type": 402,
@@ -74513,7 +74513,7 @@
           },
           "$type": 319,
           "_body": {
-            "$type": 509,
+            "$type": 513,
             "_closing": 6,
             "_members": {
               "$type": 402,
@@ -74568,7 +74568,7 @@
           },
           "$type": 319,
           "_body": {
-            "$type": 509,
+            "$type": 513,
             "_closing": 6,
             "_members": {
               "$type": 402,
@@ -74662,7 +74662,7 @@
           },
           "$type": 319,
           "_body": {
-            "$type": 509,
+            "$type": 513,
             "_closing": 6,
             "_members": {
               "$_layout": {
@@ -74696,7 +74696,7 @@
                   }
                 },
                 {
-                  "$type": 463,
+                  "$type": 467,
                   "_async": false,
                   "_generator": false,
                   "_name": {
@@ -74772,14 +74772,14 @@
         {
           "$type": 319,
           "_body": {
-            "$type": 509,
+            "$type": 513,
             "_closing": 6,
             "_members": {
               "$type": 402,
               "_delimiter": 2,
               "_item": [
                 {
-                  "$type": 463,
+                  "$type": 467,
                   "_accessibility_modifier": 33,
                   "_async": false,
                   "_generator": false,
@@ -74867,7 +74867,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_members": {
           "$type": 402,
@@ -74918,7 +74918,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_members": {
           "$type": 402,
@@ -74978,7 +74978,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_members": {
           "$type": 402,
@@ -75044,7 +75044,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_members": {
           "$type": 402,
@@ -75149,14 +75149,14 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_members": {
           "$type": 402,
           "_delimiter": 2,
           "_item": [
             {
-              "$type": 463,
+              "$type": 467,
               "_accessibility_modifier": 33,
               "_async": false,
               "_generator": false,
@@ -75240,7 +75240,7 @@
     "expectedOutput": "{\n  a: string;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_members": {
         "$type": 402,
@@ -75284,7 +75284,7 @@
     "expectedOutput": "{\n  b: string;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_members": {
         "$type": 402,
@@ -75328,7 +75328,7 @@
     "expectedOutput": "{\n  name: string;\n  favoriteColor?: string;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_members": {
         "$type": 402,
@@ -75387,7 +75387,7 @@
     "expectedOutput": "{\n  x: T;\n  y: U;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_members": {
         "$type": 402,
@@ -75452,14 +75452,14 @@
     "expectedOutput": "{\n  public toEnum(): Int;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_members": {
         "$type": 402,
         "_delimiter": 2,
         "_item": [
           {
-            "$type": 463,
+            "$type": 467,
             "_accessibility_modifier": 33,
             "_async": false,
             "_generator": false,
@@ -75701,7 +75701,7 @@
       "_delimiter": 2,
       "_item": [
         {
-          "$type": 463,
+          "$type": 467,
           "_accessibility_modifier": 33,
           "_async": false,
           "_generator": false,
@@ -76527,7 +76527,7 @@
     "expectedOutput": "get(key: Key): Promise<T>",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_async": false,
       "_generator": false,
       "_name": {
@@ -76610,7 +76610,7 @@
     "expectedOutput": "public toEnum(): Int",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_accessibility_modifier": 33,
       "_async": false,
       "_generator": false,
@@ -80190,14 +80190,14 @@
           },
           "$type": 319,
           "_body": {
-            "$type": 509,
+            "$type": 513,
             "_closing": 6,
             "_members": {
               "$type": 402,
               "_delimiter": 2,
               "_item": [
                 {
-                  "$type": 463,
+                  "$type": 467,
                   "_async": false,
                   "_generator": false,
                   "_name": {
@@ -80376,14 +80376,14 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_members": {
           "$type": 402,
           "_delimiter": 2,
           "_item": [
             {
-              "$type": 463,
+              "$type": 467,
               "_async": false,
               "_generator": false,
               "_name": {
@@ -80465,14 +80465,14 @@
     "expectedOutput": "{\n  x(): Promise<Array<Foo>>;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_members": {
         "$type": 402,
         "_delimiter": 2,
         "_item": [
           {
-            "$type": 463,
+            "$type": 467,
             "_async": false,
             "_generator": false,
             "_name": {
@@ -80553,7 +80553,7 @@
       "_delimiter": 2,
       "_item": [
         {
-          "$type": 463,
+          "$type": 467,
           "_async": false,
           "_generator": false,
           "_name": {
@@ -80628,7 +80628,7 @@
     "expectedOutput": "x(): Promise<Array<Foo>>",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_async": false,
       "_generator": false,
       "_name": {
@@ -85994,7 +85994,7 @@
                 "$type": 409,
                 "_decorator": [],
                 "_method_definition": {
-                  "$type": 460,
+                  "$type": 464,
                   "_async": false,
                   "_body": {
                     "$type": 210,
@@ -86882,7 +86882,7 @@
             "$type": 409,
             "_decorator": [],
             "_method_definition": {
-              "$type": 460,
+              "$type": 464,
               "_async": false,
               "_body": {
                 "$type": 210,
@@ -87059,7 +87059,7 @@
           "$type": 409,
           "_decorator": [],
           "_method_definition": {
-            "$type": 460,
+            "$type": 464,
             "_async": false,
             "_body": {
               "$type": 210,
@@ -87116,7 +87116,7 @@
       "$type": 409,
       "_decorator": [],
       "_method_definition": {
-        "$type": 460,
+        "$type": 464,
         "_async": false,
         "_body": {
           "$type": 210,
@@ -87168,7 +87168,7 @@
     "expectedOutput": "test(): this is T {}\n",
     "grammar": "typescript",
     "input": {
-      "$type": 460,
+      "$type": 464,
       "_async": false,
       "_body": {
         "$type": 210,
@@ -106148,7 +106148,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 469,
+                  "$type": 473,
                   "_abstract": false,
                   "_declare": false,
                   "_decorator": [],
@@ -106248,7 +106248,7 @@
               {
                 "$type": 411,
                 "_member": {
-                  "$type": 469,
+                  "$type": 473,
                   "_abstract": false,
                   "_declare": false,
                   "_decorator": [],
@@ -106338,7 +106338,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [],
@@ -106438,7 +106438,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [],
@@ -106524,7 +106524,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [],
@@ -106624,7 +106624,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [],
@@ -106700,7 +106700,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [],
@@ -106818,7 +106818,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [],
@@ -106890,7 +106890,7 @@
     "expectedOutput": "colors: [{\n  color: \"green\",\n  code: \"#E5F8F2\"\n}]",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [],
@@ -107004,7 +107004,7 @@
     "expectedOutput": "color: (typeof this.colors)[number] = this.colors[0]",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [],
@@ -108083,7 +108083,7 @@
                 "_delimiter": 2,
                 "_item": [
                   {
-                    "$type": 463,
+                    "$type": 467,
                     "_async": false,
                     "_generator": false,
                     "_name": {
@@ -108166,7 +108166,7 @@
             "_delimiter": 2,
             "_item": [
               {
-                "$type": 463,
+                "$type": 467,
                 "_async": false,
                 "_generator": false,
                 "_name": {
@@ -108240,7 +108240,7 @@
           "_delimiter": 2,
           "_item": [
             {
-              "$type": 463,
+              "$type": 467,
               "_async": false,
               "_generator": false,
               "_name": {
@@ -108424,7 +108424,7 @@
         "_delimiter": 2,
         "_item": [
           {
-            "$type": 463,
+            "$type": 467,
             "_async": false,
             "_generator": false,
             "_name": {
@@ -108466,7 +108466,7 @@
       "_delimiter": 2,
       "_item": [
         {
-          "$type": 463,
+          "$type": 467,
           "_async": false,
           "_generator": false,
           "_name": {
@@ -108502,7 +108502,7 @@
     "expectedOutput": "bar()",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_async": false,
       "_generator": false,
       "_name": {
@@ -110043,7 +110043,7 @@
                 {
                   "$type": 411,
                   "_member": {
-                    "$type": 469,
+                    "$type": 473,
                     "_abstract": false,
                     "_declare": false,
                     "_decorator": [],
@@ -110264,7 +110264,7 @@
                 {
                   "$type": 319,
                   "_body": {
-                    "$type": 509,
+                    "$type": 513,
                     "_closing": 6,
                     "_members": {
                       "$type": 402,
@@ -110297,7 +110297,7 @@
                 {
                   "$type": 319,
                   "_body": {
-                    "$type": 509,
+                    "$type": 513,
                     "_closing": 6,
                     "_members": {
                       "$type": 402,
@@ -110390,7 +110390,7 @@
                   },
                   "$type": 411,
                   "_member": {
-                    "$type": 463,
+                    "$type": 467,
                     "_async": false,
                     "_generator": false,
                     "_name": {
@@ -110433,7 +110433,7 @@
                 {
                   "$type": 411,
                   "_member": {
-                    "$type": 469,
+                    "$type": 473,
                     "_abstract": false,
                     "_declare": false,
                     "_decorator": [],
@@ -110454,7 +110454,7 @@
                 {
                   "$type": 411,
                   "_member": {
-                    "$type": 463,
+                    "$type": 467,
                     "_async": false,
                     "_generator": false,
                     "_name": {
@@ -110783,7 +110783,7 @@
             {
               "$type": 411,
               "_member": {
-                "$type": 469,
+                "$type": 473,
                 "_abstract": false,
                 "_declare": false,
                 "_decorator": [],
@@ -111048,7 +111048,7 @@
             {
               "$type": 319,
               "_body": {
-                "$type": 509,
+                "$type": 513,
                 "_closing": 6,
                 "_members": {
                   "$type": 402,
@@ -111081,7 +111081,7 @@
             {
               "$type": 319,
               "_body": {
-                "$type": 509,
+                "$type": 513,
                 "_closing": 6,
                 "_members": {
                   "$type": 402,
@@ -111185,7 +111185,7 @@
               },
               "$type": 411,
               "_member": {
-                "$type": 463,
+                "$type": 467,
                 "_async": false,
                 "_generator": false,
                 "_name": {
@@ -111228,7 +111228,7 @@
             {
               "$type": 411,
               "_member": {
-                "$type": 469,
+                "$type": 473,
                 "_abstract": false,
                 "_declare": false,
                 "_decorator": [],
@@ -111249,7 +111249,7 @@
             {
               "$type": 411,
               "_member": {
-                "$type": 463,
+                "$type": 467,
                 "_async": false,
                 "_generator": false,
                 "_name": {
@@ -111609,7 +111609,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [],
@@ -111672,7 +111672,7 @@
             },
             "$type": 411,
             "_member": {
-              "$type": 463,
+              "$type": 467,
               "_async": false,
               "_generator": false,
               "_name": {
@@ -111715,7 +111715,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 469,
+              "$type": 473,
               "_abstract": false,
               "_declare": false,
               "_decorator": [],
@@ -111736,7 +111736,7 @@
           {
             "$type": 411,
             "_member": {
-              "$type": 463,
+              "$type": 467,
               "_async": false,
               "_generator": false,
               "_name": {
@@ -111790,7 +111790,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [],
@@ -111844,7 +111844,7 @@
           },
           "$type": 411,
           "_member": {
-            "$type": 463,
+            "$type": 467,
             "_async": false,
             "_generator": false,
             "_name": {
@@ -111887,7 +111887,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 469,
+            "$type": 473,
             "_abstract": false,
             "_declare": false,
             "_decorator": [],
@@ -111908,7 +111908,7 @@
         {
           "$type": 411,
           "_member": {
-            "$type": 463,
+            "$type": 467,
             "_async": false,
             "_generator": false,
             "_name": {
@@ -111952,7 +111952,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [],
@@ -111994,7 +111994,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 463,
+        "$type": 467,
         "_async": false,
         "_generator": false,
         "_name": {
@@ -112055,7 +112055,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 469,
+        "$type": 473,
         "_abstract": false,
         "_declare": false,
         "_decorator": [],
@@ -112094,7 +112094,7 @@
     "input": {
       "$type": 411,
       "_member": {
-        "$type": 463,
+        "$type": 467,
         "_async": false,
         "_generator": false,
         "_name": {
@@ -112134,7 +112134,7 @@
     "expectedOutput": "constructor: Function",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [],
@@ -112172,7 +112172,7 @@
     "expectedOutput": "greeting: string",
     "grammar": "typescript",
     "input": {
-      "$type": 469,
+      "$type": 473,
       "_abstract": false,
       "_declare": false,
       "_decorator": [],
@@ -113527,7 +113527,7 @@
           {
             "$type": 319,
             "_body": {
-              "$type": 509,
+              "$type": 513,
               "_closing": 6,
               "_members": {
                 "$type": 402,
@@ -113560,7 +113560,7 @@
           {
             "$type": 319,
             "_body": {
-              "$type": 509,
+              "$type": 513,
               "_closing": 6,
               "_members": {
                 "$type": 402,
@@ -113716,7 +113716,7 @@
         {
           "$type": 319,
           "_body": {
-            "$type": 509,
+            "$type": 513,
             "_closing": 6,
             "_members": {
               "$type": 402,
@@ -113749,7 +113749,7 @@
         {
           "$type": 319,
           "_body": {
-            "$type": 509,
+            "$type": 513,
             "_closing": 6,
             "_members": {
               "$type": 402,
@@ -114316,7 +114316,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_members": {
           "$type": 402,
@@ -114367,7 +114367,7 @@
     "input": {
       "$type": 319,
       "_body": {
-        "$type": 509,
+        "$type": 513,
         "_closing": 6,
         "_members": {
           "$type": 402,
@@ -114446,7 +114446,7 @@
     "expectedOutput": "{\n  verbose?: boolean;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_members": {
         "$type": 402,
@@ -114490,7 +114490,7 @@
     "expectedOutput": "{\n  modal: boolean;\n  title?: string;\n  color?: string;\n}",
     "grammar": "typescript",
     "input": {
-      "$type": 509,
+      "$type": 513,
       "_closing": 6,
       "_members": {
         "$type": 402,
@@ -114804,7 +114804,7 @@
     "expectedOutput": "constructor(greeting: string)",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_async": false,
       "_generator": false,
       "_name": {
@@ -114861,7 +114861,7 @@
     "expectedOutput": "showGreeting(): void",
     "grammar": "typescript",
     "input": {
-      "$type": 463,
+      "$type": 467,
       "_async": false,
       "_generator": false,
       "_name": {
