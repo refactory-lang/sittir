@@ -12,7 +12,7 @@
 
 **Status:**
 - Drafted 2026-12-07 by sittir-design, and amended the same day for the user's rulings on provenance, bindings, one bag and naming.
-- Phase 1 (Tasks 1–6) is with sittir-implement, which rebases it over the rule-library branch. Task 4 was rewritten because naming stays on the model; Tasks 1–3, 5 and 6 stand.
+- Phase 1 (Tasks 1–6) is done on its own PR against master, with no dependency on the rule-library branch. Task 4 was rewritten because naming stays on the model; Tasks 1–3, 5 and 6 stood. Phase 2 waits for the rule-library merge, and rebases over it.
 - Phase 2 is Tasks 7–8.
 - Phase 3 is Task 9: a measurement whose result goes to the user. Its code tasks are written from that ruling.
 - Phase 4 is Tasks 10–11.
@@ -41,7 +41,7 @@
 
 ## Rebase onto the rule-library branch
 
-Sittir-implement starts on master and rebases over the rule-library branch when it lands. The branch edits these Phase 1 files (merge base aa46866db, branch head 14a5ff0bf):
+Phase 1 was built on master and went to its own PR; the rule-library branch merges over it, or it over the branch, whichever lands second. The branch edits these Phase 1 files (merge base aa46866db, branch head 14a5ff0bf):
 
 | file | the branch's change | Phase 1 task |
 |---|---|---|
@@ -73,7 +73,7 @@ Sittir-implement starts on master and rebases over the rule-library branch when 
 **Interfaces:**
 - Produces: the check `pnpm --dir packages/codegen exec tsrs -p tsconfig.compiler.json`. Tasks 2–6 shrink its errors, and Task 6 puts it in codegen's `type-check` script.
 
-- [ ] **Step 1: Write the project**
+- [x] **Step 1: Write the project**
 
 ```json
 {
@@ -98,12 +98,12 @@ Sittir-implement starts on master and rebases over the rule-library branch when 
 
 `noEmit` comes from the root tsconfig. `*.tsbuildinfo` is gitignored. `common` and `types` are listed because the root `paths` resolve `@sittir/common` and `@sittir/types` to their sources. The pinned-reader files and `bootstrap/pinned.ts` load built grammar packages and already have their own project (`tsconfig.pinned-types.json`).
 
-- [ ] **Step 2: Run it, and see it fail**
+- [x] **Step 2: Run it, and see it fail**
 
 Run: `pnpm --dir packages/codegen exec tsrs -p tsconfig.compiler.json`
 Expected: exit 2, only TS6307 errors (32 at 95a63aef1). Every one names a file under `src/emitters/`. The first importers are `bindings/read.ts`, `compiler/assemble.ts`, `compiler/diagnostics/grammar-diagnostics.ts`, `compiler/model/join-seams/file.ts` and `compiler/model/render-rules.ts`. tsrs reports each unlisted file once, so the other census edges (spec §5's table) show as those are cut.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add packages/codegen/tsconfig.compiler.json
@@ -123,18 +123,18 @@ git commit -m "build(codegen): the compiler as its own TS project, which lists n
 **Interfaces:**
 - Produces: the paths later tasks name.
 
-- [ ] **Step 1: Move each file with `git mv`, and update only import paths** (the lsp-refactor skill's `move-file` updates importers)
-- [ ] **Step 2: Check that nothing but paths changed**
+- [x] **Step 1: Move each file with `git mv`, and update only import paths** (the lsp-refactor skill's `move-file` updates importers)
+- [x] **Step 2: Check that nothing but paths changed**
 
 Run: `git diff -M --stat HEAD` and `git diff -M -U0 HEAD -- packages/codegen/src packages/tools/src`
 Expected: every moved file shows as a rename. Every hunk of the second command changes an `import` line, a tsconfig exclude path or a `codegen-surface.ts` module path, and nothing else.
 
-- [ ] **Step 3: Type-check and run the suite**
+- [x] **Step 3: Type-check and run the suite**
 
 Run: `pnpm type-check && pnpm exec vitest run packages/codegen packages/tools`
 Expected: type-check exit 0; the suite has the same failures as the base (compare first failure lines).
 
-- [ ] **Step 4: Commit, renames only**
+- [x] **Step 4: Commit, renames only**
 
 ```bash
 git commit -m "refactor(codegen): move the surface modules to emitters/surface and the generate step to src"
@@ -153,7 +153,7 @@ git commit -m "refactor(codegen): move the surface modules to emitters/surface a
 - Produces: `buildSupertypeNodeSet(nodeMap: NodeMap): Map<string, ReadonlySet<string>>`, keyed by the supertype's **kind**. The slot classification's supertype tag carries `supertypeKind: string` in place of `supertypeName`. `findSupertypeKindByTypeName` goes, and an emitter that prints the name reads the supertype node's `typeName`.
 - `KindEnumEntry` (`emitters/kind-discriminant.ts`) is a kind-id table row. `reserved-wordsets.ts` takes the fields it reads from `GeneratedKindEntry` (`dsl/symbol-table.ts`) instead.
 
-- [ ] **Step 1: Write the failing test** `packages/codegen/src/compiler/model/__tests__/slot-kinds.test.ts`
+- [x] **Step 1: Write the failing test** `packages/codegen/src/compiler/model/__tests__/slot-kinds.test.ts`
 
 ```ts
 it('keys a supertype set by kind', async () => {
@@ -164,23 +164,23 @@ it('keys a supertype set by kind', async () => {
 });
 ```
 
-- [ ] **Step 2: Run it, and see it fail**
+- [x] **Step 2: Run it, and see it fail**
 
 Run: `pnpm exec vitest run packages/codegen/src/compiler/model/__tests__/slot-kinds.test.ts`
 Expected: FAIL. The module doesn't exist yet.
 
-- [ ] **Step 3: Move the helpers and key supertype lookups by kind.** `scc.ts` drops its `kindOfTypeName` map, and `slotElementKinds` looks the supertype up by kind.
-- [ ] **Step 4: Run the test, the compiler project and the suite**
+- [x] **Step 3: Move the helpers and key supertype lookups by kind.** `scc.ts` drops its `kindOfTypeName` map, and `slotElementKinds` looks the supertype up by kind.
+- [x] **Step 4: Run the test, the compiler project and the suite**
 
 Run: `pnpm exec vitest run packages/codegen/src/compiler/model/__tests__/slot-kinds.test.ts && pnpm --dir packages/codegen exec tsrs -p tsconfig.compiler.json; pnpm exec vitest run packages/codegen packages/tools`
 Expected: the test passes. The project shows no TS6307 from `assemble.ts`, `token-interior.ts`, `scc.ts`, `accessor-classes.ts`, `reserved-wordsets.ts`, `render-rules.ts`, `join-seams/file.ts` or `transpile/conflict-resolutions-file.ts`. The suite has the base's failures only.
 
-- [ ] **Step 5: Regen and compare**
+- [x] **Step 5: Regen and compare**
 
 Run: `pnpm run regen:all --force && git status --short -- packages/*/src packages/*/.sittir rust/crates`
 Expected: empty.
 
-- [ ] **Step 6: Commit** (glossary entries moved with their declarations)
+- [x] **Step 6: Commit** (glossary entries moved with their declarations)
 
 ```bash
 git commit -m "refactor(codegen): the helpers the compiler calls move out of emitters; supertype sets keyed by kind"
@@ -218,7 +218,7 @@ Naming stays on the model (spec §1). What moves is what's computed from DSL-pro
   function deriveSurface(compilation: Compilation): void; // compile.ts's Compilation; a second call on the same map throws
   ```
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `surface.test.ts`:
 ```ts
@@ -253,25 +253,25 @@ declare const nodeMap: NodeMap;
 nodeMap.irSurface;
 ```
 
-- [ ] **Step 2: Run them, and see them fail**
+- [x] **Step 2: Run them, and see them fail**
 
 Run: `pnpm exec vitest run packages/codegen/src/emitters/surface/__tests__/surface.test.ts; pnpm --dir packages/codegen exec tsrs --noEmit`
 Expected: FAIL. `deriveSurface` doesn't exist, and tsrs reports TS2578 (unused `@ts-expect-error`) on `node.builderPath` and `nodeMap.irSurface`.
 
-- [ ] **Step 3: Move the derivation, give nodes and the map their bags, and delete the fields.** tsrs lists every reader of the deleted fields.
+- [x] **Step 3: Move the derivation, give nodes and the map their bags, and delete the fields.** tsrs lists every reader of the deleted fields.
   - tsrs can't list the readers of the cleared key, because `irKey` stays. Spec §4's table is that list, taken from a census at 0ee8b04a3. Before editing, rerun `search` with `regex=true` for `\.irKey\b` over `packages/codegen/src` and `packages/tools/src`. A reader that runs after compile and isn't in the table is a stop for review.
   - `tupleSeatOf` runs both inside the derivation, before the point where the key used to be cleared, and from emitters, after it. Probe it first: for every node of the stable grammars, compare its result with the keys intact and with unexported keys cleared. If the results are equal, it reads `node.irKey` everywhere. If they differ, stop for review.
-- [ ] **Step 4: Run the tests and the suite**
+- [x] **Step 4: Run the tests and the suite**
 
 Run: `pnpm exec vitest run packages/codegen/src/emitters/surface && pnpm --dir packages/codegen exec tsrs --noEmit && pnpm exec vitest run packages/codegen packages/tools`
 Expected: the new tests pass and tsrs is clean. The suite has the base's failures, plus any test that read builder paths or `irSurface` on the node map. Each of those reads them through `surfaceOf` or `irSurfaceOf` after `deriveSurface`, and then passes.
 
-- [ ] **Step 5: Regen, compare, validate**
+- [x] **Step 5: Regen, compare, validate**
 
 Run: `pnpm run regen:all --force && git status --short -- packages/*/src packages/*/.sittir rust/crates && pnpm run validate:native && pnpm run validate:history`
 Expected: the status is empty, and `validate history` shows no row change against the base run. A generated diff here means some reader saw a different key than before. It is a stop for review, not a revert.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git commit -m "refactor(codegen): the ir surface, builder paths and exportedness move to emitters/surface, behind node and map bags"
@@ -286,15 +286,15 @@ git commit -m "refactor(codegen): the ir surface, builder paths and exportedness
 **Interfaces:**
 - Produces: `renderAsEntryRecords(nodeMap: NodeMap, linked: LinkedGrammar, raw: RawGrammar): GrammarDiagnostic[]` in `emitters/surface/diagnostics.ts`.
 
-- [ ] **Step 1: Write the failing test.** For a fixture grammar with one textless leaf that lacks a render-as entry, the written records list equals the base commit's, record by record.
-- [ ] **Step 2: Run it, and see it fail** (the function doesn't exist)
-- [ ] **Step 3: Move the check.** Blocking is decided the same way: the records join `grammarDiagnostics` before `blockedRecords` is evaluated for emission.
-- [ ] **Step 4: Run the test, the compiler project and the regen**
+- [x] **Step 1: Write the failing test.** For a fixture grammar with one textless leaf that lacks a render-as entry, the written records list equals the base commit's, record by record.
+- [x] **Step 2: Run it, and see it fail** (the function doesn't exist)
+- [x] **Step 3: Move the check.** Blocking is decided the same way: the records join `grammarDiagnostics` before `blockedRecords` is evaluated for emission.
+- [x] **Step 4: Run the test, the compiler project and the regen**
 
 Run: `pnpm exec vitest run packages/codegen/src/__tests__/render-as-entry-order.test.ts && pnpm --dir packages/codegen exec tsrs -p tsconfig.compiler.json; pnpm run regen:all --force && git status --short -- packages/*/.sittir`
 Expected: the test passes. The compiler project has no TS6307 from `grammar-diagnostics.ts`, and the status is empty.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git commit -m "refactor(codegen): the render-as-entry check runs after the surface is derived"
@@ -306,7 +306,7 @@ git commit -m "refactor(codegen): the render-as-entry check runs after the surfa
 - Modify: `packages/codegen/package.json`: `"type-check": "tsrs --noEmit && tsrs -p tsconfig.compiler.json"`
 - Test: `packages/codegen/src/__tests__/compiler-project.test.ts`
 
-- [ ] **Step 1: Write the test**
+- [x] **Step 1: Write the test**
 
 ```ts
 it('the compiler project lists no emitter and runs in type-check', () => {
@@ -317,23 +317,23 @@ it('the compiler project lists no emitter and runs in type-check', () => {
 });
 ```
 
-- [ ] **Step 2: Run the compiler project**
+- [x] **Step 2: Run the compiler project**
 
 Run: `pnpm --dir packages/codegen exec tsrs -p tsconfig.compiler.json`
 Expected: exit 0. Any TS6307 left is a census edge this plan missed. Cut it the way Task 3 or Task 4 cut its class, then rerun.
 
-- [ ] **Step 3: Prove the wall.** Add `import { surfaceOf } from '../emitters/surface/surface.ts';` to `compiler/link.ts` and rerun. Expected: TS6307 naming `emitters/surface/surface.ts`. Remove the line.
-- [ ] **Step 4: Wire it in, then run the phase gates**
+- [x] **Step 3: Prove the wall.** Add `import { surfaceOf } from '../emitters/surface/surface.ts';` to `compiler/link.ts` and rerun. Expected: TS6307 naming `emitters/surface/surface.ts`. Remove the line.
+- [x] **Step 4: Wire it in, then run the phase gates**
 
 Run: `pnpm exec vitest run packages/codegen/src/__tests__/compiler-project.test.ts && pnpm type-check && pnpm lint && pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys && pnpm exec vitest run packages/codegen packages/tools`
 Expected: all pass. The glossary-keys count is not above its ceiling, and the suite has the base's failures only.
 
-- [ ] **Step 5: Final regen and validate**
+- [x] **Step 5: Final regen and validate**
 
 Run: `pnpm run regen:all --force && git status --short -- packages/*/src packages/*/.sittir rust/crates && pnpm run validate:native && pnpm run validate:history`
 Expected: the status is empty, and there is no row change.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git commit -m "build(codegen): type-check runs the compiler project, so a compiler import of an emitter fails"
