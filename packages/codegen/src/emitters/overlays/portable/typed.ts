@@ -362,7 +362,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 	}
 	const readOf = (kind: string, route: SlotRoute, sure: Guaranteed, closed: ReadonlySet<string>, refined: (path: readonly SlotStep[]) => readonly string[]): RouteRead | { readonly reason: string } | null => {
 		const spelled = spelledMemberText(model, route);
-		if (spelled !== undefined) return { body: q(spelled), list: false, optional: false, present: [] };
+		if (spelled !== undefined) return route.list === true ? { body: `listed(${q(spelled)})`, list: true, optional: false, present: [] } : { body: q(spelled), list: false, optional: false, present: [] };
 		if (route.path === undefined) return { reason: route.route === 'presence' ? 'a presence route that is not a flag' : `no path for its ${route.route} route` };
 		const chain = chainOf(kind, route.path, sure, route.list === false);
 		if (chain === null) return null;

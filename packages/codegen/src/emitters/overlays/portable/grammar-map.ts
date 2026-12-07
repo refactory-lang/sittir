@@ -144,7 +144,7 @@ export function mapFormsOf(
 		if ('absent' in test) return { required: test.required, absent: test.absent };
 		if ('kinds' in test) return narrowed(path, test.slot, test.kinds);
 		if ('literal' in test) return { slot: ['$value', String(test.literal)] };
-		if ('spelled' in test) return { required: [test.spelled], slot: [test.spelled, q(test.value)] };
+		if ('spelled' in test) return { required: [test.spelled], slot: [test.spelled, test.list === true ? `readonly [${q(test.value)}]` : q(test.value)] };
 		return undefined;
 	};
 	const keys = (names: ReadonlySet<string>): string => (names.size === 0 ? 'never' : [...names].sort().map(q).join(' | '));

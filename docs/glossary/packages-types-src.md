@@ -1566,7 +1566,11 @@ Marks a flag whose presence makes the node's source text part of its value. Pyth
 
 ### `packages/types/src/portable-build.ts::PortablePickTest::spelled`
 
-The arm applies when this member holds its `value`, the one word the arm's kind spells in its own form. A read of the kind states the member with that text, and a build of it writes nothing for it: java's qualified super `A.super` is an `expression.member` whose `property` is `'super'`.
+The arm applies when this member holds its `value`, the one word the arm's kind spells in its own form. A read of the kind states the member with that text, as a one-item list where the test is stamped `list`, and a build of it writes nothing for it: java's qualified super `A.super` is an `expression.member` whose `property` is `'super'`, and typescript's `default:` a `clause.case.switch` whose `labels` are `['default']`.
+
+### `packages/types/src/portable-build.ts::PortablePickTest::list`
+
+In a `spelled` test, that the path declares the member a list: the arm's word is then stated as a one-item list (`spelledValueOf`), so typescript's `default:` is `labels: ['default']`, and the arm's form types the member `readonly ['default']`. Codegen stamps it from the spelled route's declared arity.
 
 ### `packages/types/src/vocabulary/features/range-expressions/expression.ts::Legacy`
 

@@ -667,7 +667,8 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							spelled: 'labels',
-							value: 'default'
+							value: 'default',
+							list: true
 						}
 					]
 				},

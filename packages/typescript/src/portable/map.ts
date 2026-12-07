@@ -527,7 +527,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
-			readonly $forms: V.Form<never, never, { readonly labels: 'default' }> | V.Form<'labels'>;
+			readonly $forms: V.Form<never, never, { readonly labels: readonly ['default'] }> | V.Form<'labels'>;
 		};
 		readonly 'clause.catch': {
 			readonly name:

@@ -4,7 +4,7 @@ import { integerValue } from '../number.ts';
 import { isErrorNode } from '../utils.ts';
 import { spelledMember } from '../spelled.ts';
 import { hasKind, type FlagHolder, type HoldingFact, type PortableClassifier } from './classify.ts';
-import { containerSlots, isNumberSlots, leafSeatOf, readableFlags, setsOn, textBuilt, tokenText } from './facts.ts';
+import { containerSlots, isNumberSlots, leafSeatOf, readableFlags, setsOn, spelledValueOf, textBuilt, tokenText } from './facts.ts';
 import { slotItems } from '../query-holds.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import { slotReader } from '../record-view.ts';
@@ -407,7 +407,7 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 		for (const route of readArms.flatMap(readRoutesOf)) if ((route.list ?? route.multiple) && !keptApart.has(route.name) && !(route.name in structure)) structure[route.name] = [];
 		for (const test of readArms.flatMap((arm) => arm.when)) {
 			if ('empty' in test) for (const name of test.empty) if (!(name in structure)) structure[name] = [];
-			if ('spelled' in test) structure[test.spelled] = test.value;
+			if ('spelled' in test) structure[test.spelled] = spelledValueOf(test);
 		}
 		closerContent(node, readArms, structure);
 		for (const flag of flags) {

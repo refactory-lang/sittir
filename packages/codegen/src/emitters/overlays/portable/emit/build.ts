@@ -446,7 +446,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if ('flag' in test) return test.set ? flagged(value, test.flag) : t.unaryExpression({ operator: '!', argument: flagged(value, test.flag) });
 		if ('text' in test) return statesText(path, structure) ? binary(statedValue(path, value, '$value', structure), '===', str(test.text)) : fail(`${path} picks its arms by a text its input does not state`);
 		if ('literal' in test) return call(id(uses('literalValueIs')), dot(value, '$value'), typeof test.literal === 'number' ? num(test.literal) : test.literal ? t.true : t.false);
-		if ('spelled' in test) return binary(statedValue(path, value, test.spelled, structure), '===', str(test.value));
+		if ('spelled' in test) return call(id(uses('spelledValueIs')), statedValue(path, value, test.spelled, structure), str(test.value), test.list === true ? t.true : t.false);
 		if ('variant' in test) return spelledBy(path, arm, value, structure);
 		if (!statesName(path, test.slot)) return undefined;
 		const given = dot(value, test.slot);
@@ -1552,8 +1552,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.as({ name: 'ir', alias: 'b' }))), source: str(input.imports.builders) }).$trivia.leading(header),
 						typeImport(['BuildInput', 'PathInput', 'TailInput', 'Text', 'Unmapped'].filter((name) => live.has(name)), input.imports.vocabulary),
 						typeImport([input.map], input.imports.map),
-						...(['decimalSpelling', 'literalValueIs', 'noFormBuildsError'].some((name) => live.has(name))
-							? [valueImport(['decimalSpelling', 'literalValueIs', 'noFormBuildsError'].filter((name) => live.has(name)), input.imports.utils)]
+						...(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'spelledValueIs'].some((name) => live.has(name))
+							? [valueImport(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'spelledValueIs'].filter((name) => live.has(name)), input.imports.utils)]
 							: []),
 						...(live.has('isNode')
 							? [

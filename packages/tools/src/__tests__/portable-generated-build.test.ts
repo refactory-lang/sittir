@@ -607,6 +607,16 @@ describe('an else whose statements are one if', () => {
 	});
 });
 
+describe('a spelled member of a list slot', () => {
+	it('typescript: default reads as the one-item list its labels slot holds and builds back in both builds', async () => {
+		const clause = await readAt('typescript', 'switch (x) { default: h(); }\n', 'clause.case.switch');
+		expect(clause).toMatchObject({ labels: ['default'] });
+		const [interpreted, generated] = await bothBuilds('typescript', clause);
+		expect(interpreted).toBe(generated);
+		expect(interpreted.replace(/\s+/g, ' ').trim()).toBe('default: h();');
+	});
+});
+
 describe('the generated portable build, through a builder that takes options', () => {
 	it.each([
 		['typescript', 'break;\n', 'statement.break', 'break;'],

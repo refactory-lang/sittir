@@ -2,7 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text } from '@sittir/types/vocabulary';
 import type { RustMap } from './map.js';
-import { literalValueIs, noFormBuildsError } from '@sittir/common/portable/utils';
+import { literalValueIs, noFormBuildsError, spelledValueIs } from '@sittir/common/portable/utils';
 import type { RustNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is RustNode => isAnyNode(value);
@@ -61827,7 +61827,7 @@ const expression_lambda$370_parameters = (value: expression_lambda$370_parameter
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
-			if (value.name === 'self')
+			if (spelledValueIs(value.name, 'self', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
 				);
@@ -61862,7 +61862,7 @@ const expression_lambda$370_parameters$item = (value: expression_lambda$370_para
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
-			if (value.name === 'self')
+			if (spelledValueIs(value.name, 'self', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
 				);
@@ -64526,7 +64526,7 @@ const expression_lambda$371_parameters = (value: expression_lambda$371_parameter
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
-			if (value.name === 'self')
+			if (spelledValueIs(value.name, 'self', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
 				);
@@ -64561,7 +64561,7 @@ const expression_lambda$371_parameters$item = (value: expression_lambda$371_para
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
-			if (value.name === 'self')
+			if (spelledValueIs(value.name, 'self', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
 				);

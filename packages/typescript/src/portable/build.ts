@@ -2,7 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { TypeScriptMap } from './map.js';
-import { decimalSpelling, noFormBuildsError } from '@sittir/common/portable/utils';
+import { decimalSpelling, noFormBuildsError, spelledValueIs } from '@sittir/common/portable/utils';
 import type { TypescriptNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is TypescriptNode => isAnyNode(value);
@@ -5427,7 +5427,7 @@ const declaration_member_constructor$473_parameters$item = (
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -5436,7 +5436,7 @@ const declaration_member_constructor$473_parameters$item = (
 			return declaration_parameter$327(value);
 		case 'private':
 		case 'declaration.parameter.private':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -5445,7 +5445,7 @@ const declaration_member_constructor$473_parameters$item = (
 			return declaration_parameter_private$327(value);
 		case 'protected':
 		case 'declaration.parameter.protected':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -5454,7 +5454,7 @@ const declaration_member_constructor$473_parameters$item = (
 			return declaration_parameter_protected$327(value);
 		case 'public':
 		case 'declaration.parameter.public':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -6445,7 +6445,7 @@ const declaration_member_constructor_private$473_parameters$item = (
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -6454,7 +6454,7 @@ const declaration_member_constructor_private$473_parameters$item = (
 			return declaration_parameter$327(value);
 		case 'private':
 		case 'declaration.parameter.private':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -6463,7 +6463,7 @@ const declaration_member_constructor_private$473_parameters$item = (
 			return declaration_parameter_private$327(value);
 		case 'protected':
 		case 'declaration.parameter.protected':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -6472,7 +6472,7 @@ const declaration_member_constructor_private$473_parameters$item = (
 			return declaration_parameter_protected$327(value);
 		case 'public':
 		case 'declaration.parameter.public':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -7463,7 +7463,7 @@ const declaration_member_constructor_protected$473_parameters$item = (
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -7472,7 +7472,7 @@ const declaration_member_constructor_protected$473_parameters$item = (
 			return declaration_parameter$327(value);
 		case 'private':
 		case 'declaration.parameter.private':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -7481,7 +7481,7 @@ const declaration_member_constructor_protected$473_parameters$item = (
 			return declaration_parameter_private$327(value);
 		case 'protected':
 		case 'declaration.parameter.protected':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -7490,7 +7490,7 @@ const declaration_member_constructor_protected$473_parameters$item = (
 			return declaration_parameter_protected$327(value);
 		case 'public':
 		case 'declaration.parameter.public':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -8481,7 +8481,7 @@ const declaration_member_constructor_public$473_parameters$item = (
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -8490,7 +8490,7 @@ const declaration_member_constructor_public$473_parameters$item = (
 			return declaration_parameter$327(value);
 		case 'private':
 		case 'declaration.parameter.private':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -8499,7 +8499,7 @@ const declaration_member_constructor_public$473_parameters$item = (
 			return declaration_parameter_private$327(value);
 		case 'protected':
 		case 'declaration.parameter.protected':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -8508,7 +8508,7 @@ const declaration_member_constructor_public$473_parameters$item = (
 			return declaration_parameter_protected$327(value);
 		case 'public':
 		case 'declaration.parameter.public':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -11448,7 +11448,7 @@ const declaration_member_signature_construct$375_parameters$item = (
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -11457,7 +11457,7 @@ const declaration_member_signature_construct$375_parameters$item = (
 			return declaration_parameter$327(value);
 		case 'private':
 		case 'declaration.parameter.private':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.private\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -11466,7 +11466,7 @@ const declaration_member_signature_construct$375_parameters$item = (
 			return declaration_parameter_private$327(value);
 		case 'protected':
 		case 'declaration.parameter.protected':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.protected\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -11475,7 +11475,7 @@ const declaration_member_signature_construct$375_parameters$item = (
 			return declaration_parameter_protected$327(value);
 		case 'public':
 		case 'declaration.parameter.public':
-			if (value.name === 'this')
+			if (spelledValueIs(value.name, 'this', false))
 				throw new Error(
 					'portable build: declaration.parameter.public\'s name "this" builds only in its holder\'s receiver slot'
 				);
@@ -118649,7 +118649,7 @@ const statement_switch$213_cases$item = (value: statement_switch$213_cases$item$
 		if (seated(value, [229, 230])) return value;
 		return unseated('statement.switch.cases', value);
 	}
-	if (value.labels === 'default') return clause_case_switch$230(value);
+	if (spelledValueIs(value.labels, 'default', true)) return clause_case_switch$230(value);
 	return clause_case_switch$229(value);
 };
 type statement_switch$213_value$Item =
@@ -130422,7 +130422,7 @@ const clause_case_label_default = (input: PathInput<TypeScriptMap, 'clause.case.
 	return clause_case_label_default$407(input);
 };
 const clause_case_switch = (input: PathInput<TypeScriptMap, 'clause.case.switch'>) => {
-	if (input.labels === 'default') return clause_case_switch$230(input);
+	if (spelledValueIs(input.labels, 'default', true)) return clause_case_switch$230(input);
 	return clause_case_switch$229(input);
 };
 const clause_default = (input: PathInput<TypeScriptMap, 'clause.default'>) => {

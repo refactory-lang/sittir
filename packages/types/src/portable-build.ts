@@ -202,7 +202,7 @@ export type PortablePickTest =
 	| { readonly slot: string; readonly kinds: readonly number[] }
 	| { readonly text: string }
 	| { readonly literal: boolean | number }
-	| { readonly spelled: string; readonly value: string }
+	| { readonly spelled: string; readonly value: string; readonly list?: true }
 	| { readonly variant: string; readonly value: number; readonly default?: true };
 
 /** The slot a config builder takes each part of a number's decimal spelling through: its digits before and after the point, its exponent's digits, the exponent marker and the exponent's sign. */

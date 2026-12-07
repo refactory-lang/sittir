@@ -1,4 +1,4 @@
-import type { PortableBuildArm, PortableBuildTable, PortableCondition, PortableContainer, PortableSlotRoute, PortableSlotStep, PortableReadEntry, PortableSeat } from '@sittir/types';
+import type { PortableBuildArm, PortableBuildTable, PortableCondition, PortableContainer, PortablePickTest, PortableSlotRoute, PortableSlotStep, PortableReadEntry, PortableSeat } from '@sittir/types';
 import { conditionHolds, type PlanItems } from '../query-holds.ts';
 import { vocabularyNamespaces } from './vocabulary-paths.ts';
 
@@ -6,6 +6,10 @@ const namespaces: ReadonlySet<string> = new Set(vocabularyNamespaces);
 
 export const literalValueIs = (value: unknown, literal: boolean | number): boolean =>
 	value === literal || (typeof value === 'bigint' && typeof literal === 'number' && Number.isInteger(literal) && value === BigInt(literal));
+
+export const spelledValueOf = ({ value, list }: Extract<PortablePickTest, { readonly spelled: string }>): string | readonly [string] => (list === true ? [value] : value);
+
+export const spelledValueIs = (stated: unknown, value: string, list: boolean): boolean => (list ? Array.isArray(stated) && stated.length === 1 && stated[0] === value : stated === value);
 
 const kindLength = (facts: readonly string[]): number => {
 	let end = 1;

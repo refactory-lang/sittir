@@ -1095,7 +1095,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		});
 		const spelledMembers = entryRoutes(entry).flatMap((route) => {
 			const text = spelledMemberText(model, route);
-			return text === undefined ? [] : [{ spelled: route.name, value: text }];
+			return text === undefined ? [] : [{ spelled: route.name, value: text, ...(route.list === true ? { list: true as const } : {}) }];
 		});
 		const tested = new Set<string>();
 		const spelledPaths = entry.claim.predicates.flatMap((predicate) => {
