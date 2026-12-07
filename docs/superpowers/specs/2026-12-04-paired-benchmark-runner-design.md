@@ -193,7 +193,8 @@ Raw samples and receipts are kept as files beside the summary.
 | `paired-refs/probes/run-probe.py` | its worker, `native-calls.mjs`, is the runner's `--calls` diagnostic: native calls by phase and collections by kind, in three edit modes, after the pairs |
 | `paired-refs/probes/run-waiting.py` | retired from CI; its worker is kept as a record with the engine dylib migration's probes, since the live-tree table it measured against is gone |
 | `paired-refs/probes/phase_trees.py` | goes with the last of the phase scripts it serves; its lookup of a tree's unstripped addon moves into the runner's profiling diagnostics |
-| `paired-refs/reference/run.py`, `summarize.py`, `profile.py`, `fetch-corpora.py` | the oxc reference harness; ported last, on the shared statistics module |
+| `paired-refs/reference/summarize.py` | `reference-summary.ts` in the tools package, on the shared statistics module, which the reference workflow runs once it has built the packages |
+| `paired-refs/reference/run.py`, `profile.py`, `fetch-corpora.py` | the oxc reference harness's runs, ported beside the phase scripts' diagnostic modes; `profile.py`'s folding of sampled stacks by phase is theirs |
 
 One statistics module serves the paired summary, the reference summary and `bench-storage`.
 

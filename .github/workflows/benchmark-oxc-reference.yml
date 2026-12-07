@@ -90,7 +90,10 @@ jobs:
           node scripts/ci/arena-benchmark-report.mjs verify "$RUNNER_TEMP/oxc-reference/before-feature.json" "$RUNNER_TEMP/oxc-reference/after-feature.json"
       - name: Summarize this copy
         shell: bash
-        run: python3 scripts/ci/paired-refs/reference/summarize.py "$RUNNER_TEMP/oxc-reference/summary.md" "$RUNNER_TEMP/oxc-reference"
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build:packages
+          node packages/tools/dist/profile/reference-summary.js "$RUNNER_TEMP/oxc-reference/summary.md" "$RUNNER_TEMP/oxc-reference"
       - name: Upload samples, manifests and fingerprints (not the corpus sources)
         if: always()
         uses: actions/upload-artifact@v4
@@ -109,6 +112,15 @@ jobs:
     runs-on: ${{ inputs.runner }}
     steps:
       - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.12.0'
+          cache: pnpm
+      - name: Build the harness
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build:packages
       - uses: actions/download-artifact@v4
         with:
           pattern: oxc-reference-${{ github.run_id }}-${{ github.run_attempt }}-copy-*
@@ -119,7 +131,7 @@ jobs:
           copies=()
           for d in "$RUNNER_TEMP"/copies/*/; do [[ -f $d/runs/complete.json ]] && copies+=("$d"); done
           mkdir -p "$RUNNER_TEMP/summary"
-          python3 scripts/ci/paired-refs/reference/summarize.py "$RUNNER_TEMP/summary/summary.md" "${copies[@]}"
+          node packages/tools/dist/profile/reference-summary.js "$RUNNER_TEMP/summary/summary.md" "${copies[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
