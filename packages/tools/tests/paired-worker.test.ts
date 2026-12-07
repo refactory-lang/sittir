@@ -1,9 +1,10 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { runCapped, workerCommand } from '../src/profile/paired-launch.ts';
 import type { WorkerRequest, WorkerResult } from '../src/profile/paired-worker.ts';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -87,6 +88,14 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		const held = run({ kind: 'held-unread', grammar: 'regex', storage: 'object', warmupMs: 0, count: 1 });
 		expect(held.rows['held-unread.heapPlusExternalBytes']).toHaveLength(1);
 		expect(held.rows['held-unread.rssBytes']).toHaveLength(1);
+	});
+
+	it("writes a CPU profile when launched under node's profiler", async () => {
+		const at = mkdtempSync(join(tmpdir(), 'paired-profile-'));
+		const request = { kind: 'corpus', grammar: 'regex', storage: 'object', gc: false, warmupMs: 0, count: 1, tree: ROOT, out: join(at, 'result.json') };
+		const ran = await runCapped(workerCommand(process.execPath, ['--expose-gc', WORKER, JSON.stringify(request)], { cpus: null, rssCap: 2 ** 32, cpuProfile: at }), { cwd: ROOT, env: { ...process.env, NODE_ENV: 'production' } }, 2 ** 32);
+		expect(ran.code).toBe(0);
+		expect(readdirSync(at).filter((name) => name.endsWith('.cpuprofile'))).toHaveLength(1);
 	});
 
 	it('times the built side in its own kind', () => {

@@ -41,6 +41,7 @@ export interface PairedOptions {
 	readonly holdPeers?: boolean;
 	readonly cpus?: string;
 	readonly diagnose?: boolean;
+	readonly cpuProfile?: readonly string[];
 	readonly seed?: number;
 }
 
@@ -128,6 +129,7 @@ export interface PairedSummary {
 	readonly mismatches: IdentityVerdict['mismatches'];
 	readonly diagnostics: readonly Diagnostic[];
 	readonly peaks: readonly { readonly kind: WorkerKind; readonly grammar: string; readonly version: string; readonly bytes: number }[];
+	readonly profiles: readonly { readonly version: string; readonly kind: WorkerKind; readonly grammar: string; readonly at: string }[];
 	readonly moved: readonly string[];
 }
 
@@ -214,6 +216,8 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const unmeasured = options.kinds?.length || named !== undefined ? kinds.find((kind) => !grammarsOf(kind, grammars).length) : undefined;
 	if (unmeasured !== undefined) throw new Error(`${unmeasured} measures ${KINDS[unmeasured].grammar} alone, which --grammars leaves out`);
 	if (!planned.length) throw new Error('nothing to measure');
+	const unmeasuredProfile = options.cpuProfile?.find((grammar) => !grammars.includes(grammar));
+	if (unmeasuredProfile !== undefined) throw new Error(`--cpu-profile ${unmeasuredProfile} names a grammar the run does not measure`);
 	const host = seams.host ?? thisHost;
 	const launch: Launch = { cpus: pinnedCpus(options.cpus, host), rssCap: host.memory / 2 };
 	const profile = options.profile ?? (await builtProfile(base.tree, grammars[0]!));
@@ -358,6 +362,8 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		});
 	};
 	const diagnostics: Diagnostic[] = [];
+	const profiles: PairedSummary['profiles'][number][] = [];
+	const measuredVersions = options.aa === undefined ? versions : [base];
 	const diagnose = async (version: Version, kind: WorkerKind, grammar: string, count: number): Promise<Diagnostic> => {
 		const at = join(out, 'results', `diagnose-${kind}-${grammar}-${version.name}`);
 		const entry = { version: version.name, kind, grammar, count, cpus: launch.cpus };
@@ -430,9 +436,17 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		const calibratedOn = (version: Version): Version => (bases.includes(version) ? version : comparisons.find((comparison) => comparison.other === version)!.base);
 		if (options.diagnose)
 			for (const { kind, grammar } of planned)
-				for (const version of options.aa === undefined ? versions : [base]) {
+				for (const version of measuredVersions) {
 					diagnostics.push(await diagnose(version, kind, grammar, countOf(calibratedOn(version), kind, grammar)));
 					writeFileSync(join(out, 'diagnostics.json'), JSON.stringify(diagnostics, null, 2) + '\n');
+				}
+		for (const profiled of options.cpuProfile ?? [])
+			for (const { kind, grammar } of planned.filter((entry) => entry.grammar === profiled))
+				for (const version of measuredVersions) {
+					const at = join(out, 'profiles', `${kind}-${grammar}-${version.name}`);
+					mkdirSync(at, { recursive: true });
+					await launched(version.name, requestOf(version, kind, grammar, countOf(calibratedOn(version), kind, grammar), join(at, 'result.json')), { ...launch, cpuProfile: at });
+					profiles.push({ version: version.name, kind, grammar, at });
 				}
 	} catch (error) {
 		process.stderr.write(`paired-refs: ${error instanceof Error ? error.message : String(error)}\n`);
@@ -469,6 +483,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		mismatches,
 		diagnostics,
 		peaks: [...peaks.values()].map(({ bytes, ...at }) => ({ ...at, bytes: median(bytes) })),
+		profiles,
 		moved
 	};
 	writeFileSync(join(out, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
@@ -536,6 +551,11 @@ export function summaryMarkdown(summary: PairedSummary): string {
 	if (summary.contaminated.length) {
 		lines.push('## Contaminated', '');
 		for (const c of summary.contaminated) lines.push(`- ${c.kind} ${c.grammar} against ${c.versus}: ${c.reasons.join('; ')}`);
+		lines.push('');
+	}
+	if (summary.profiles.length) {
+		lines.push('## CPU profiles', '', 'One more run of each worker under the CPU profiler, apart from the timed pairs.', '', '| grammar | kind | version | profiles in |', '|---|---|---|---|');
+		for (const p of summary.profiles) lines.push(`| ${p.grammar} | ${p.kind} | ${p.version} | ${p.at} |`);
 		lines.push('');
 	}
 	if (summary.diagnostics.length) {

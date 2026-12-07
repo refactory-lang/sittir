@@ -17,12 +17,13 @@ export const pairedRefs: CommandModule = {
 			.option('--hold-peers', "On macOS, keep other sessions' work on the efficiency cores for the whole run")
 			.option('--cpus <list>', 'On Linux, pin every worker to these CPUs with taskset (the isolated cores when the kernel has some and none is named)')
 			.option('--diagnose', 'After the timed pairs, run each worker once more for instructions retired and context switches (perf stat on Linux; context switches alone elsewhere)')
+			.option('--cpu-profile <grammars...>', "After the timed pairs, run each worker kind on these grammars once more for every version under node's CPU profiler, the profiles under profiles/ in the output")
 			.option('--seed <n>', 'The bootstrap seed', '1')
 			.requiredOption('--output <dir>', 'Where receipts, raw samples and the summary are written')
 			.action(
 				async (
 					versions: string[],
-					opts: { versus?: string[]; grammars?: string[]; kinds?: string[]; rows?: string[]; gc?: boolean; identity?: string; aa?: string; profile?: string; holdPeers?: boolean; cpus?: string; diagnose?: boolean; seed: string; output: string }
+					opts: { versus?: string[]; grammars?: string[]; kinds?: string[]; rows?: string[]; gc?: boolean; identity?: string; aa?: string; profile?: string; holdPeers?: boolean; cpus?: string; diagnose?: boolean; cpuProfile?: string[]; seed: string; output: string }
 				) => {
 					const { pairedRefs: run } = await import('@sittir/tools');
 					process.exitCode = await run({
@@ -38,6 +39,7 @@ export const pairedRefs: CommandModule = {
 						holdPeers: opts.holdPeers,
 						cpus: opts.cpus,
 						diagnose: opts.diagnose,
+						cpuProfile: opts.cpuProfile,
 						seed: Number(opts.seed),
 						output: opts.output
 					});

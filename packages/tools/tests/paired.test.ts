@@ -352,6 +352,31 @@ describe('the paired run', () => {
 		expect(h.summary().diagnostics[0]).toMatchObject({ instructions: null, contextSwitches: null, unsupported: ['perf is not installed'] });
 	});
 
+	it('profiles each kind once more on the named grammars for every version, apart from the timed rows', async () => {
+		const plain = harness({ time: () => 100 });
+		await run(options(plain.out, { grammars: ['regex', 'rust'] }), plain.seams);
+		const h = harness({ time: () => 100 });
+		expect(await run(options(h.out, { grammars: ['regex', 'rust'], cpuProfile: ['rust'] }), h.seams)).toBe(0);
+		const profiled = h.launches.flatMap((launch, at) => (launch.cpuProfile === undefined ? [] : [[h.requests[at]!.tree, h.requests[at]!.grammar, launch.cpuProfile]]));
+		expect(profiled).toEqual([
+			['/t/master', 'rust', join(h.out, 'profiles', 'corpus-rust-master')],
+			['/t/feature', 'rust', join(h.out, 'profiles', 'corpus-rust-feature')]
+		]);
+		expect(h.requests).toHaveLength(plain.requests.length + 2);
+		expect(h.receipts()).toHaveLength(plain.receipts().length);
+		expect(h.summary().rows).toEqual(plain.summary().rows);
+		expect(h.summary().profiles).toEqual([
+			{ version: 'master', kind: 'corpus', grammar: 'rust', at: join(h.out, 'profiles', 'corpus-rust-master') },
+			{ version: 'feature', kind: 'corpus', grammar: 'rust', at: join(h.out, 'profiles', 'corpus-rust-feature') }
+		]);
+		expect(readFileSync(join(h.out, 'summary.md'), 'utf8')).toContain('## CPU profiles');
+	});
+
+	it('refuses to profile a grammar the run does not measure', async () => {
+		const h = harness({ time: () => 100 });
+		await expect(run(options(h.out, { cpuProfile: ['python'] }), h.seams)).rejects.toThrow('--cpu-profile python names a grammar the run does not measure');
+	});
+
 	it('counts context switches from the worker on macOS, instructions unsupported', async () => {
 		const h = harness({ time: () => 100 });
 		expect(await run(options(h.out, { diagnose: true }), h.seams)).toBe(0);
