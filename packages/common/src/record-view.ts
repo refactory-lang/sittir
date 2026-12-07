@@ -156,18 +156,22 @@ export function rowTrivia(node: RecordPosition, wrap: (data: object, tree: TreeH
 	return (rowOf(node, wrap).$trivia as Members)[side]!(...items);
 }
 
-/** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which the arena answers each time it is asked, and its coordinate, which names it by its holder and site. */
+/** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which it takes from the arena when asked, and its coordinate, which names it by its holder and site. */
 export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined, words: ChunkWords, checked: number | undefined): ReadOutput {
 	const at = site === undefined ? { $node: holder, $span: span, $type: parsedRow(arena.tree, holder).stamped, [RELEASE_COUNT]: checked ?? -1 } : { $node: holder, $site: site, $span: span, $type: kind, [RELEASE_COUNT]: checked ?? -1 };
-	let source: SourceText | undefined;
+	let kept: SourceText | string | undefined;
 	const text = (): string => {
 		const count = arena.releaseCount;
 		if (at[RELEASE_COUNT] !== count) {
 			arena.refuseReleasedRead(holder, words);
 			at[RELEASE_COUNT] = count;
 		}
-		source ??= arena.sourceText(arena.sourceOf(holder, words), holder);
-		return arena.spanText(source, holder, span);
+		if (typeof kept === 'string') return kept;
+		if (kept === undefined) {
+			kept = arena.sourceText(arena.sourceOf(holder, words), holder);
+			return arena.spanText(kept, holder, span);
+		}
+		return (kept = (' ' + arena.spanText(kept, holder, span)).slice(1));
 	};
 	const leaf = asReadOutput({ $type: kind, $text: text, $_layout: { at: at as unknown as NodeCoordinate }, $words: words });
 	holdParsedTree(leaf, arena.token);
