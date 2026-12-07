@@ -29,6 +29,7 @@ import { median } from './storage-common.ts';
 
 export interface PairedOptions {
 	readonly versions: readonly string[];
+	readonly versus?: readonly string[];
 	readonly grammars?: readonly string[];
 	readonly kinds?: readonly string[];
 	readonly rows?: readonly string[];
@@ -57,6 +58,7 @@ export interface PairedSeams {
 
 export interface Receipt {
 	readonly version: string;
+	readonly versus: string | null;
 	readonly kind: WorkerKind;
 	readonly grammar: string;
 	readonly pair: number;
@@ -92,6 +94,7 @@ export interface RowSummary {
 }
 
 export interface ControlSummary {
+	readonly version: string;
 	readonly kind: WorkerKind;
 	readonly grammar: string;
 	readonly row: string;
@@ -155,6 +158,37 @@ const ratioOf = ({ base, other }: RowValues): number | null => (base > 0 && othe
 
 const medianOrNull = (values: readonly number[]): number | null => (values.length ? median(values) : null);
 
+interface Comparison {
+	readonly name: string;
+	readonly other: Version;
+	readonly base: Version;
+}
+
+function comparisonsOf(versions: readonly Version[], named: readonly string[] | undefined): Comparison[] {
+	const byName = new Map(versions.map((version) => [version.name, version]));
+	const specs = named?.length ? named : versions.slice(1).map((version) => `${version.name}/${versions[0]!.name}`);
+	const comparisons = specs.map((spec, at): Comparison => {
+		const parts = spec.split('/');
+		if (parts.length !== 2 || parts[0] === parts[1]) throw new Error(`--versus takes <other>/<base>, two measured versions, not ${spec}`);
+		const [other, base] = parts.map((name) => byName.get(name));
+		if (other === undefined || base === undefined) throw new Error(`--versus ${spec} names a version not measured`);
+		if (specs.indexOf(spec) !== at) throw new Error(`--versus names ${spec} twice`);
+		return { name: spec, other, base };
+	});
+	const unused = comparisons.length ? versions.find((version) => !comparisons.some(({ other, base }) => other === version || base === version)) : undefined;
+	if (unused !== undefined) throw new Error(`${unused.name} is in no --versus comparison`);
+	return comparisons;
+}
+
+interface Slot {
+	readonly kind: WorkerKind;
+	readonly grammar: string;
+	readonly count: number | null;
+	readonly pair: number;
+	readonly aa: boolean;
+	readonly versus: string | null;
+}
+
 const worded = (kind: WorkerKind, decision: Decision): RowDecision =>
 	KINDS[kind].unit === 'ms' ? decision : decision === 'slower' ? 'larger' : decision === 'faster' ? 'smaller' : decision;
 
@@ -167,8 +201,10 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const base = versions[0]!;
 	const identity = options.identity ?? base.name;
 	if (!(options.aa === undefined ? names.has(identity) : identity === base.name)) throw new Error(`--identity ${identity} names no measured version`);
-	const others = options.aa === undefined ? versions.slice(1) : [];
-	if (options.aa === undefined && !others.length) throw new Error('an A/B run needs a second version; an A/A run takes --aa <pairs>');
+	if (options.aa !== undefined && options.versus?.length) throw new Error('an A/A run (--aa) takes no --versus');
+	const comparisons = options.aa === undefined ? comparisonsOf(versions, options.versus) : [];
+	if (options.aa === undefined && !comparisons.length) throw new Error('an A/B run needs a second version; an A/A run takes --aa <pairs>');
+	const bases = options.aa === undefined ? [...new Set(comparisons.map((comparison) => comparison.base))] : [base];
 	const grammars = options.grammars?.length ? [...options.grammars] : [...stableGrammars()];
 	const named = options.rows?.length ? options.rows : undefined;
 	if (named !== undefined && options.kinds?.length) throw new Error('take --rows or --kinds, not both');
@@ -184,6 +220,11 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const seed = options.seed ?? 1;
 	const out = options.output;
 	mkdirSync(join(out, 'results'), { recursive: true });
+	const resultOf = (label: string, at: Slot, order: 0 | 1): string => {
+		const group = join(out, 'results', at.versus === null ? (at.pair < 0 ? 'calibration' : 'aa') : at.versus.replace('/', '-vs-'));
+		mkdirSync(group, { recursive: true });
+		return join(group, `${at.kind}-${at.grammar}-${label}-${at.pair}-${order}.json`);
+	};
 	await (seams.gate ?? ((v, g, p) => gateVersions(v, g, p)))(versions, grammars, profile);
 	const trees = distinctTrees(versions);
 	for (const version of trees) (seams.fingerprint ?? fingerprint)(version.tree, join(out, `before-${version.name}.json`));
@@ -212,16 +253,17 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		spawn(request, using).catch((error: unknown) => {
 			throw new Error(`the ${request.kind} worker of ${label} on ${request.grammar}: ${error instanceof Error ? error.message : String(error)}`);
 		});
-	const work = async (version: Version, label: string, kind: WorkerKind, grammar: string, count: number | null, pair: number, aa: boolean, order: 0 | 1) => {
+	const work = async (version: Version, label: string, at: Slot, order: 0 | 1) => {
+		const { kind, grammar, count, pair, aa, versus } = at;
 		const before = last ?? (await conditions());
-		const result = join(out, 'results', `${kind}-${grammar}-${label}-${pair}-${order}.json`);
+		const result = resultOf(label, at, order);
 		const start = new Date().toISOString();
 		const measured = await launched(label, requestOf(version, kind, grammar, count, result), launch);
 		const end = new Date().toISOString();
 		const after = await conditions();
 		last = after;
 		const reasons = [...new Set([...contamination(before), ...contamination(after)])];
-		receipts.push({ version: label, kind, grammar, pair, aa, order, count: measured.count, start, end, before, after, contaminated: reasons, cpus: launch.cpus, peakRssBytes: measured.peakRssBytes, result });
+		receipts.push({ version: label, versus, kind, grammar, pair, aa, order, count: measured.count, start, end, before, after, contaminated: reasons, cpus: launch.cpus, peakRssBytes: measured.peakRssBytes, result });
 		const peak = `${kind} ${grammar} ${version.name}`;
 		peaks.set(peak, { kind, grammar, version: version.name, bytes: [...(peaks.get(peak)?.bytes ?? []), measured.peakRssBytes] });
 		writeFileSync(join(out, 'receipts.json'), JSON.stringify(receipts, null, 2) + '\n');
@@ -230,12 +272,13 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		return { measured, reasons };
 	};
 
-	const pairOf = async (other: Version, label: string, kind: WorkerKind, grammar: string, count: number, pair: number, aa: boolean) => {
-		const order: 0 | 1 = (pair % 2) as 0 | 1;
-		const first = order === 0 ? await work(base, aa ? `${base.name}-a` : base.name, kind, grammar, count, pair, aa, 0) : undefined;
-		const second = await work(other, label, kind, grammar, count, pair, aa, order === 0 ? 1 : 0);
-		const baseRun = first ?? (await work(base, aa ? `${base.name}-a` : base.name, kind, grammar, count, pair, aa, 1));
-		return { values: valuesOf(baseRun.measured, second.measured, (row) => keep(kind, row)), reasons: [...new Set([...baseRun.reasons, ...second.reasons])] };
+	const pairOf = async (against: Version, other: Version, at: Slot) => {
+		const order: 0 | 1 = (at.pair % 2) as 0 | 1;
+		const [baseLabel, otherLabel] = at.aa ? [`${against.name}-a`, `${against.name}-b`] : [against.name, other.name];
+		const first = order === 0 ? await work(against, baseLabel, at, 0) : undefined;
+		const second = await work(other, otherLabel, at, order === 0 ? 1 : 0);
+		const baseRun = first ?? (await work(against, baseLabel, at, 1));
+		return { values: valuesOf(baseRun.measured, second.measured, (row) => keep(at.kind, row)), reasons: [...new Set([...baseRun.reasons, ...second.reasons])] };
 	};
 
 	const rows: RowSummary[] = [];
@@ -244,19 +287,19 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const historyPath = seams.history ?? noiseHistoryPath(out);
 	const earlier = readNoiseHistory(historyPath);
 	const measuredNoise: NoiseEntry[] = [];
-	const controlRatios = new Map<string, { kind: WorkerKind; grammar: string; row: string; ratios: number[]; contaminatedRatios: number[] }>();
-	const addControl = (kind: WorkerKind, grammar: string, values: Map<string, RowValues>, dirty: boolean) => {
+	const controlRatios = new Map<string, { version: string; kind: WorkerKind; grammar: string; row: string; ratios: number[]; contaminatedRatios: number[] }>();
+	const addControl = (version: Version, kind: WorkerKind, grammar: string, values: Map<string, RowValues>, dirty: boolean) => {
 		for (const [row, pairValues] of values) {
 			const ratio = ratioOf(pairValues);
 			if (ratio === null) continue;
-			const key = `${kind} ${grammar} ${row}`;
-			const entry = controlRatios.get(key) ?? { kind, grammar, row, ratios: [], contaminatedRatios: [] };
+			const key = `${version.name} ${kind} ${grammar} ${row}`;
+			const entry = controlRatios.get(key) ?? { version: version.name, kind, grammar, row, ratios: [], contaminatedRatios: [] };
 			(dirty ? entry.contaminatedRatios : entry.ratios).push(ratio);
 			if (!dirty) measuredNoise.push({ at: new Date().toISOString(), cpu: machine?.cpuModel ?? 'unknown', grammar, row, ratio });
 			controlRatios.set(key, entry);
 		}
 	};
-	const series = async (kind: WorkerKind, grammar: string, other: Version, count: number): Promise<RowSummary[]> => {
+	const series = async (kind: WorkerKind, grammar: string, comparison: Comparison, count: number): Promise<RowSummary[]> => {
 		const clean = new Map<string, { base: number[]; other: number[]; ratios: number[] }>();
 		const seenRows = new Set<string>();
 		const unrated = new Set<string>();
@@ -270,7 +313,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		let reasonsSeen: string[] = [];
 		let pair = 0;
 		while (pairs < target) {
-			const { values, reasons } = await pairOf(other, other.name, kind, grammar, count, pair++, false);
+			const { values, reasons } = await pairOf(comparison.base, comparison.other, { kind, grammar, count, pair: pair++, aa: false, versus: comparison.name });
 			for (const row of values.keys()) seenRows.add(row);
 			if (reasons.length) {
 				reasonsSeen = [...new Set([...reasonsSeen, ...reasons])];
@@ -292,7 +335,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			for (const [row, { ratios }] of rated) if (!decided.has(row) && decidePairs(ratios, deltaOf(row)) !== 'inconclusive') decided.set(row, decidePairs(ratios, deltaOf(row)));
 			target += rated.some(([row]) => !decided.has(row)) ? morePairs(pairs, 'inconclusive') : 0;
 		}
-		if (dirty > 1) contaminated.push({ kind, grammar, versus: other.name, reasons: reasonsSeen });
+		if (dirty > 1) contaminated.push({ kind, grammar, versus: comparison.name, reasons: reasonsSeen });
 		return [...seenRows].map((row) => {
 			const entry = clean.get(row) ?? { base: [], other: [], ratios: [] };
 			const rated = !unrated.has(row) && entry.ratios.length > 0;
@@ -301,7 +344,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 				kind,
 				grammar,
 				row,
-				versus: other.name,
+				versus: comparison.name,
 				unit: KINDS[kind].unit,
 				base: medianOrNull(entry.base),
 				other: medianOrNull(entry.other),
@@ -340,46 +383,55 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			.map(([name]) => `perf counted no ${name}`);
 		return { ...entry, over: 'process', ...counters, unsupported, result: request.out };
 	};
-	const aaLabel = `${base.name}-b`;
 	let hold: ReturnType<typeof holdPeerWork> extends Promise<infer H> ? H | undefined : never;
 	try {
 		if (options.holdPeers && process.platform === 'darwin') hold = await holdPeerWork({ exclusive: true });
 		const counts = new Map<string, number>();
 		const reported = new Set<string>();
-		for (const { kind, grammar } of planned)
-			if (KINDS[kind].calibrated) {
-				const { measured } = await work(base, base.name, kind, grammar, null, -1, false, 0);
-				counts.set(`${kind} ${grammar}`, measured.count);
-				for (const row of Object.keys(measured.rows)) reported.add(rowName(kind, row));
-			}
+		for (const calibrated of bases)
+			for (const { kind, grammar } of planned)
+				if (KINDS[kind].calibrated) {
+					const { measured } = await work(calibrated, calibrated.name, { kind, grammar, count: null, pair: -1, aa: false, versus: null }, 0);
+					counts.set(`${calibrated.name} ${kind} ${grammar}`, measured.count);
+					for (const row of Object.keys(measured.rows)) reported.add(rowName(kind, row));
+				}
 		const unknown = named?.filter((row) => !reported.has(row)) ?? [];
 		if (unknown.length) throw new Error(`--rows names no corpus, built or construction row: ${unknown.join(', ')}`);
-		const countOf = (kind: WorkerKind, grammar: string) => counts.get(`${kind} ${grammar}`) ?? 1;
+		const countOf = (version: Version, kind: WorkerKind, grammar: string) => counts.get(`${version.name} ${kind} ${grammar}`) ?? 1;
 
 		if (options.aa !== undefined) {
 			for (const { kind, grammar } of planned)
 				for (let pair = 0; pair < options.aa; pair++) {
-					const { values, reasons } = await pairOf(base, aaLabel, kind, grammar, countOf(kind, grammar), pair, true);
-					addControl(kind, grammar, values, reasons.length > 0);
+					const { values, reasons } = await pairOf(base, base, { kind, grammar, count: countOf(base, kind, grammar), pair, aa: true, versus: null });
+					addControl(base, kind, grammar, values, reasons.length > 0);
 				}
 		} else {
 			let controlPair = 0;
-			const controlRun = async () => {
+			const controlRun = async (comparison: Comparison) => {
 				for (const { kind, grammar } of planned.filter((entry, at) => planned.findIndex((other) => other.kind === entry.kind) === at)) {
-					const { values, reasons } = await pairOf(base, aaLabel, kind, grammar, countOf(kind, grammar), controlPair, true);
-					addControl(kind, grammar, values, reasons.length > 0);
+					const { values, reasons } = await pairOf(comparison.base, comparison.base, {
+						kind,
+						grammar,
+						count: countOf(comparison.base, kind, grammar),
+						pair: controlPair,
+						aa: true,
+						versus: comparison.name
+					});
+					addControl(comparison.base, kind, grammar, values, reasons.length > 0);
 				}
 				controlPair++;
 			};
-			await controlRun();
-			for (const { kind, grammar } of planned)
-				for (const other of others) rows.push(...(await series(kind, grammar, other, countOf(kind, grammar))));
-			await controlRun();
+			for (const comparison of comparisons) {
+				await controlRun(comparison);
+				for (const { kind, grammar } of planned) rows.push(...(await series(kind, grammar, comparison, countOf(comparison.base, kind, grammar))));
+				await controlRun(comparison);
+			}
 		}
+		const calibratedOn = (version: Version): Version => (bases.includes(version) ? version : comparisons.find((comparison) => comparison.other === version)!.base);
 		if (options.diagnose)
 			for (const { kind, grammar } of planned)
-				for (const version of [base, ...others]) {
-					diagnostics.push(await diagnose(version, kind, grammar, countOf(kind, grammar)));
+				for (const version of options.aa === undefined ? versions : [base]) {
+					diagnostics.push(await diagnose(version, kind, grammar, countOf(calibratedOn(version), kind, grammar)));
 					writeFileSync(join(out, 'diagnostics.json'), JSON.stringify(diagnostics, null, 2) + '\n');
 				}
 	} catch (error) {
@@ -401,7 +453,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			moved.push(version.name);
 		}
 	}
-	if (!moved.includes(base.name)) appendNoiseHistory(historyPath, measuredNoise);
+	if (!bases.some((version) => moved.includes(version.name))) appendNoiseHistory(historyPath, measuredNoise);
 	const { mismatches, ...verdict } = judgeIdentity(versions, identity, runs);
 	const summary: PairedSummary = {
 		cpu: machine?.cpuModel ?? 'unknown',
@@ -464,10 +516,10 @@ export function summaryMarkdown(summary: PairedSummary): string {
 		lines.push('');
 	}
 	if (summary.control.length) {
-		lines.push('## A/A control', '', '| grammar | row | clean pairs | contaminated pairs | noise floor |', '|---|---|---|---|---|');
+		lines.push('## A/A control', '', '| version | grammar | row | clean pairs | contaminated pairs | noise floor |', '|---|---|---|---|---|---|');
 		for (const c of summary.control)
 			lines.push(
-				`| ${c.grammar} | ${c.row} | ${c.ratios.map(percent).join(' ') || '–'} | ${c.contaminatedRatios.map(percent).join(' ') || '–'} | ${c.floor === null ? '–' : `${(c.floor * 100).toFixed(2)}%`} |`
+				`| ${c.version} | ${c.grammar} | ${c.row} | ${c.ratios.map(percent).join(' ') || '–'} | ${c.contaminatedRatios.map(percent).join(' ') || '–'} | ${c.floor === null ? '–' : `${(c.floor * 100).toFixed(2)}%`} |`
 			);
 		lines.push('');
 	}

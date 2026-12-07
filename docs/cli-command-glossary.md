@@ -685,14 +685,15 @@ pnpm exec tsx packages/cli/src/cli.ts tool override-census [options]
 
 ### `tool paired-refs`
 
-Time built trees in interleaved A/B process pairs under a fixed sampling policy, the first version as base
+Time built trees in interleaved A/B process pairs under a fixed sampling policy, each version against the first unless --versus names the comparisons
 
 **Arguments**
 
-- `versions…` (required) — name=<tree>[@object|@arena], each a built tree, or `reference` for the master reference; the first is the base
+- `versions…` (required) — name=<tree>[@object|@arena], each a built tree, or `reference` for the master reference; the first is the base unless --versus names the comparisons
 
 **Options**
 
+- `--versus <comparisons...>` — Comparisons as <other>/<base>, every version in one (each version against the first unless named); each is calibrated on its base and runs its own pairs, with an A/A pair of its base at each end
 - `--grammars <grammars...>` — Defaults to all stable grammars
 - `--kinds <kinds...>` — Worker kinds: corpus, built, construction, list, memory, held-read, held-unread, held-dropped (the timed ones unless named; construction, list and memory measure rust alone)
 - `--rows <rows...>` — Only these rows, and only the workers that time them: corpus and built rows by name, construction steps as construction:<step>; the corpus worker skips the renders and edits none of them times, the construction worker the long list; takes no --kinds, and adds the forced-collection work when it names matchedPipelineMs

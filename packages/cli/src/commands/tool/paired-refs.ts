@@ -2,10 +2,11 @@ import { type CommandModule, defineCommand } from '../../framework/command-modul
 
 export const pairedRefs: CommandModule = {
 	name: 'paired-refs',
-	describe: 'Time built trees in interleaved A/B process pairs under a fixed sampling policy, the first version as base',
+	describe: 'Time built trees in interleaved A/B process pairs under a fixed sampling policy, each version against the first unless --versus names the comparisons',
 	register: (program) => {
 		defineCommand(program, pairedRefs)
-			.argument('<versions...>', 'name=<tree>[@object|@arena], each a built tree, or `reference` for the master reference; the first is the base')
+			.argument('<versions...>', 'name=<tree>[@object|@arena], each a built tree, or `reference` for the master reference; the first is the base unless --versus names the comparisons')
+			.option('--versus <comparisons...>', 'Comparisons as <other>/<base>, every version in one (each version against the first unless named); each is calibrated on its base and runs its own pairs, with an A/A pair of its base at each end')
 			.option('--grammars <grammars...>', 'Defaults to all stable grammars')
 			.option('--kinds <kinds...>', 'Worker kinds: corpus, built, construction, list, memory, held-read, held-unread, held-dropped (the timed ones unless named; construction, list and memory measure rust alone)')
 			.option('--rows <rows...>', 'Only these rows, and only the workers that time them: corpus and built rows by name, construction steps as construction:<step>; the corpus worker skips the renders and edits none of them times, the construction worker the long list; takes no --kinds, and adds the forced-collection work when it names matchedPipelineMs')
@@ -21,11 +22,12 @@ export const pairedRefs: CommandModule = {
 			.action(
 				async (
 					versions: string[],
-					opts: { grammars?: string[]; kinds?: string[]; rows?: string[]; gc?: boolean; identity?: string; aa?: string; profile?: string; holdPeers?: boolean; cpus?: string; diagnose?: boolean; seed: string; output: string }
+					opts: { versus?: string[]; grammars?: string[]; kinds?: string[]; rows?: string[]; gc?: boolean; identity?: string; aa?: string; profile?: string; holdPeers?: boolean; cpus?: string; diagnose?: boolean; seed: string; output: string }
 				) => {
 					const { pairedRefs: run } = await import('@sittir/tools');
 					process.exitCode = await run({
 						versions,
+						versus: opts.versus,
 						grammars: opts.grammars,
 						kinds: opts.kinds,
 						rows: opts.rows,

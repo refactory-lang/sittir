@@ -17,6 +17,7 @@ interface Script {
 	readonly busy?: (call: number) => boolean;
 	readonly rows?: (request: WorkerRequest) => readonly string[];
 	readonly peak?: (request: WorkerRequest) => number;
+	readonly count?: (request: WorkerRequest) => number;
 }
 
 const MiB = 2 ** 20;
@@ -42,7 +43,7 @@ function harness(script: Script) {
 			if (script.fail?.(call)) throw new Error(`worker ${call} exited 1`);
 			const ms = script.time(request, call);
 			return {
-				count: request.count ?? 4,
+				count: request.count ?? script.count?.(request) ?? 4,
 				rows: Object.fromEntries((script.rows?.(request) ?? [`${request.kind}.parseMs`]).map((row) => [row, [ms, ms, ms]])),
 				cpu: { userMicros: 1, systemMicros: 1 },
 				contextSwitches: { voluntary: 2, involuntary: 3 },
@@ -139,6 +140,64 @@ describe('a paired run filtered to rows', () => {
 	it('takes rows or worker kinds, not both', async () => {
 		const h = harness({ time: () => 100, rows: byKind });
 		await expect(run({ ...filtered(h.out, ['textRereadMs']), kinds: ['corpus'] }, h.seams)).rejects.toThrow('--rows or --kinds');
+	});
+});
+
+describe("a paired run's comparisons", () => {
+	const three = ['master=/t/master', 'feature=/t/feature', 'candidate=/t/candidate'];
+	const sequence = (receipts: readonly Receipt[]) =>
+		receipts
+			.filter((r) => r.pair >= 0)
+			.map((r) => `${r.versus} ${r.aa ? 'A/A' : 'A/B'}`)
+			.filter((step, at, steps) => step !== steps[at - 1]);
+
+	it('compares every version with the first by default, an A/A pair of the base at each end of each comparison', async () => {
+		const h = harness({ time: () => 100 });
+		expect(await run(options(h.out, { versions: three }), h.seams)).toBe(0);
+		expect(sequence(h.receipts())).toEqual(['feature/master A/A', 'feature/master A/B', 'feature/master A/A', 'candidate/master A/A', 'candidate/master A/B', 'candidate/master A/A']);
+		expect([...new Set(h.summary().rows.map((r) => r.versus))]).toEqual(['feature/master', 'candidate/master']);
+		expect(h.summary().control.map((c) => [c.version, c.ratios.length])).toEqual([['master', 4]]);
+		expect(h.receipts().filter((r) => r.pair < 0).map((r) => [r.version, r.versus])).toEqual([['master', null]]);
+		expect(new Set(h.receipts().map((r) => r.result)).size).toBe(h.receipts().length);
+	});
+
+	it('takes its comparisons from --versus, calibrating and controlling each on its own base', async () => {
+		const h = harness({ time: () => 100, count: (request) => (isFeature(request) ? 6 : 4) });
+		expect(await run(options(h.out, { versions: three, versus: ['candidate/feature', 'feature/master'] }), h.seams)).toBe(0);
+		expect(h.receipts().filter((r) => r.pair < 0).map((r) => r.version)).toEqual(['feature', 'master']);
+		const counts = (versus: string) => [...new Set(h.receipts().filter((r) => r.versus === versus).map((r) => r.count))];
+		expect(counts('candidate/feature')).toEqual([6]);
+		expect(counts('feature/master')).toEqual([4]);
+		expect(sequence(h.receipts())).toEqual(['candidate/feature A/A', 'candidate/feature A/B', 'candidate/feature A/A', 'feature/master A/A', 'feature/master A/B', 'feature/master A/A']);
+		expect(h.summary().control.map((c) => [c.version, c.ratios.length])).toEqual([
+			['feature', 2],
+			['master', 2]
+		]);
+		expect([...new Set(h.summary().rows.map((r) => r.versus))]).toEqual(['candidate/feature', 'feature/master']);
+	});
+
+	it('refuses a comparison of no measured version, of a version with itself, a version in none, and comparisons in an A/A run', async () => {
+		const h = harness({ time: () => 100 });
+		const refused = (extra: object) => run(options(h.out, { versions: three, ...extra }), h.seams);
+		await expect(refused({ versus: ['candidate/nobody', 'feature/master'] })).rejects.toThrow('--versus candidate/nobody names a version not measured');
+		await expect(refused({ versus: ['feature'] })).rejects.toThrow('--versus takes <other>/<base>');
+		await expect(refused({ versus: ['feature/feature', 'candidate/master'] })).rejects.toThrow('--versus takes <other>/<base>');
+		await expect(refused({ versus: ['feature/master', 'feature/master', 'candidate/master'] })).rejects.toThrow('names feature/master twice');
+		await expect(refused({ versus: ['feature/master'] })).rejects.toThrow('candidate is in no --versus comparison');
+		await expect(refused({ versions: ['master=/t/master'], aa: 2, versus: ['master/master'] })).rejects.toThrow('--aa');
+		expect(h.requests).toHaveLength(0);
+	});
+
+	it('appends no A/A ratio to the history when the tree of any base moved', async () => {
+		const h = harness({ time: () => 100 });
+		const seams: PairedSeams = {
+			...h.seams,
+			sameFingerprint: (before) => {
+				if (before.endsWith('before-feature.json')) throw new Error('moved');
+			}
+		};
+		expect(await run(options(h.out, { versions: three, versus: ['candidate/feature', 'feature/master'] }), seams)).toBe(1);
+		expect(readNoiseHistory(h.seams.history!)).toEqual([]);
 	});
 });
 
