@@ -1,4 +1,4 @@
-// Usage: ARENA=<true|false> ARENA_ONLY=<true|false> IDENTITY=<tree> ROWS='<row> ...' BUILT_PROFILE='<grammar> ...' node paired-args.mjs <refs.json> <trees-dir>
+// Usage: ARENA=<true|false> ARENA_ONLY=<true|false> IDENTITY=<tree> ROWS='<row> ...' BUILT_PROFILE='<grammar> ...' CALLS='<grammar> ...' node paired-args.mjs <refs.json> <trees-dir>
 // Prints the arguments of `sittir tool paired-refs` for a paired-refs run, one
 // per line: every tree refs.json names (resolve-refs.sh: the merge base unless
 // its code equals master's, master, feature and the candidates) as a version
@@ -7,11 +7,12 @@
 // the paired-refs summary reports (--versus); the identity tree, base meaning
 // master when master stands for the merge base, read in object storage when
 // that is measured; the cargo profile; the rows, or with none every row and
-// the forced-collection work (--gc); and the grammars profiled (--cpu-profile).
+// the forced-collection work (--gc); the grammars profiled (--cpu-profile);
+// and the grammars whose native calls are counted (--calls).
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-export function pairedArgs({ refs, trees, arena, arenaOnly, identity, rows, profiled }) {
+export function pairedArgs({ refs, trees, arena, arenaOnly, identity, rows, profiled, called }) {
 	if (arenaOnly && !arena) throw new Error('arena-only measures arena storage alone, so it needs arena');
 	const base = refs.baseCodeEqualsMaster ? 'master' : 'base';
 	const candidates = Object.keys(refs.candidates);
@@ -46,7 +47,8 @@ export function pairedArgs({ refs, trees, arena, arenaOnly, identity, rows, prof
 		'--profile',
 		refs.profile,
 		...(rows.length ? ['--rows', ...rows] : ['--gc']),
-		...(profiled.length ? ['--cpu-profile', ...profiled] : [])
+		...(profiled.length ? ['--cpu-profile', ...profiled] : []),
+		...(called.length ? ['--calls', ...called] : [])
 	];
 }
 
@@ -60,7 +62,8 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
 		arenaOnly: process.env.ARENA_ONLY === 'true',
 		identity: process.env.IDENTITY || 'base',
 		rows: words('ROWS'),
-		profiled: words('BUILT_PROFILE')
+		profiled: words('BUILT_PROFILE'),
+		called: words('CALLS')
 	});
 	process.stdout.write(args.join('\n') + '\n');
 }

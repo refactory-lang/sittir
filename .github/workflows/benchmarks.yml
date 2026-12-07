@@ -1,5 +1,5 @@
 name: Arena benchmarks
-run-name: Arena benchmarks (${{ inputs.benchmark == 'oxc-reference' && format('oxc-reference {0}', inputs.feature-ref) || (inputs.benchmark == 'paired-refs' || inputs.benchmark == 'probe' || inputs.benchmark == 'profile' || inputs.benchmark == 'parse-profile' || inputs.benchmark == 'phase-profile' || inputs.benchmark == 'phase-time' || inputs.benchmark == 'phase-flat' || inputs.benchmark == 'alloc-count') && format('{0} {1} vs {2}{3}', inputs.benchmark == 'phase-profile' && format('{0}-phase-profile', inputs.phase) || inputs.benchmark == 'phase-time' && format('{0}-phase-time', inputs.phase) || inputs.benchmark == 'phase-flat' && format('{0}-phase-flat', inputs.phase) || inputs.benchmark == 'alloc-count' && format('{0}-allocs', inputs.phase) || inputs.benchmark, inputs.feature-ref, inputs.master-ref, inputs.candidates && format(' + {0}', inputs.candidates) || '') || format('{0}, paired node backends', inputs.benchmark) }})
+run-name: Arena benchmarks (${{ inputs.benchmark == 'oxc-reference' && format('oxc-reference {0}', inputs.feature-ref) || (inputs.benchmark == 'paired-refs' || inputs.benchmark == 'profile' || inputs.benchmark == 'parse-profile' || inputs.benchmark == 'phase-profile' || inputs.benchmark == 'phase-time' || inputs.benchmark == 'phase-flat' || inputs.benchmark == 'alloc-count') && format('{0} {1} vs {2}{3}', inputs.benchmark == 'phase-profile' && format('{0}-phase-profile', inputs.phase) || inputs.benchmark == 'phase-time' && format('{0}-phase-time', inputs.phase) || inputs.benchmark == 'phase-flat' && format('{0}-phase-flat', inputs.phase) || inputs.benchmark == 'alloc-count' && format('{0}-allocs', inputs.phase) || inputs.benchmark, inputs.feature-ref, inputs.master-ref, inputs.candidates && format(' + {0}', inputs.candidates) || '') || format('{0}, paired node backends', inputs.benchmark) }})
 
 on:
   workflow_dispatch:
@@ -8,30 +8,30 @@ on:
         description: Benchmark to run
         type: choice
         default: all
-        options: [all, corpus, paired-refs, paired-aa, probe, profile, parse-profile, phase-profile, phase-time, phase-flat, alloc-count, oxc-reference]
+        options: [all, corpus, paired-refs, paired-aa, profile, parse-profile, phase-profile, phase-time, phase-flat, alloc-count, oxc-reference]
       baseline:
         description: all and corpus. A commit to measure beside this one in the same rounds. Empty takes the merge-base with master; none measures this one alone.
         type: string
         default: ''
       feature-ref:
-        description: paired-refs and probe, the feature branch or commit; oxc-reference, the one tree measured against oxfmt and oxlint.
+        description: paired-refs and the profiles, the feature branch or commit; oxc-reference, the one tree measured against oxfmt and oxlint.
         type: string
         default: feat/records
       master-ref:
-        description: paired-refs and probe, the master branch or commit, the merge base being the third tree; paired-aa, the one tree timed against itself.
+        description: paired-refs and the profiles, the master branch or commit, the merge base being the third tree; paired-aa, the one tree timed against itself.
         type: string
         default: master
       profile:
-        description: paired-refs, paired-aa, probe and oxc-reference. The cargo profile every addon is built with.
+        description: paired-refs, paired-aa, the profiles and oxc-reference. The cargo profile every addon is built with.
         type: choice
         default: release
         options: [release, gate]
       arena:
-        description: paired-refs and probe. Also measure the feature tree in arena storage.
+        description: paired-refs and the profiles. Also measure the feature tree in arena storage.
         type: boolean
         default: true
       grammars:
-        description: probe, profile, parse-profile, phase-profile and alloc-count. The grammars to probe, space-separated.
+        description: profile, parse-profile, phase-profile and alloc-count. The grammars to probe, space-separated.
         type: string
         default: python regex typescript
       phase:
@@ -49,11 +49,11 @@ on:
         type: string
         default: '50'
       candidates:
-        description: paired-refs and probe. More trees beside feature, space-separated name=ref, each also read in arena storage when arena is on.
+        description: paired-refs and the profiles. More trees beside feature, space-separated name=ref, each also read in arena storage when arena is on.
         type: string
         default: ''
       build-path:
-        description: paired-refs and probe. A commit whose change to the build driver every tree's addons are built with. A tree it applies to is patched, any other tree is built as it is, and every tree's stamps must agree. Empty builds each tree with its own.
+        description: paired-refs and the profiles. A commit whose change to the build driver every tree's addons are built with. A tree it applies to is patched, any other tree is built as it is, and every tree's stamps must agree. Empty builds each tree with its own.
         type: string
         default: ''
       rustflags:
@@ -66,6 +66,10 @@ on:
         default: base
       built-profile:
         description: paired-refs. Grammars, space-separated, on which every worker the run times runs once more for every version under the CPU profiler, after the timed pairs (the built-text worker alone when the rows name only built rows); the profiles join the artifact under run/profiles/. Empty profiles none.
+        type: string
+        default: ''
+      calls:
+        description: paired-refs. Grammars, space-separated, on which the corpus batch runs once more for every version in each edit mode (joint, split, noedit) with every native call timed and the garbage collections counted by kind, after the timed pairs; the table joins the summary. Empty counts none.
         type: string
         default: ''
       rows:
@@ -174,6 +178,7 @@ jobs:
       identity: ${{ inputs.identity }}
       built-profile: ${{ inputs.built-profile }}
       rows: ${{ inputs.rows }}
+      calls: ${{ inputs.calls }}
       arena-only: ${{ inputs.arena-only }}
   paired-aa:
     permissions:
@@ -196,11 +201,11 @@ jobs:
   probe:
     permissions:
       contents: write
-    if: inputs.benchmark == 'probe' || inputs.benchmark == 'profile' || inputs.benchmark == 'parse-profile' || inputs.benchmark == 'phase-profile' || inputs.benchmark == 'phase-time' || inputs.benchmark == 'phase-flat' || inputs.benchmark == 'alloc-count'
+    if: inputs.benchmark == 'profile' || inputs.benchmark == 'parse-profile' || inputs.benchmark == 'phase-profile' || inputs.benchmark == 'phase-time' || inputs.benchmark == 'phase-flat' || inputs.benchmark == 'alloc-count'
     uses: ./.github/workflows/benchmark-probe.yml
     with:
       runner: ${{ inputs.runner }}
-      script: ${{ inputs.benchmark == 'profile' && 'run-profile.py' || inputs.benchmark == 'parse-profile' && 'run-parse-profile.py' || (inputs.benchmark == 'phase-profile' || inputs.benchmark == 'alloc-count') && 'run-phase-profile.py' || inputs.benchmark == 'phase-time' && 'run-phase-time.py' || inputs.benchmark == 'phase-flat' && 'run-phase-flat.py' || 'run-probe.py' }}
+      script: ${{ inputs.benchmark == 'profile' && 'run-profile.py' || inputs.benchmark == 'parse-profile' && 'run-parse-profile.py' || (inputs.benchmark == 'phase-profile' || inputs.benchmark == 'alloc-count') && 'run-phase-profile.py' || inputs.benchmark == 'phase-time' && 'run-phase-time.py' || 'run-phase-flat.py' }}
       native-profiler: ${{ inputs.benchmark == 'alloc-count' || inputs.benchmark == 'phase-profile' && inputs.phase != 'edit' }}
       phase: ${{ inputs.phase }}
       measure: ${{ inputs.benchmark == 'alloc-count' && 'allocs' || 'samples' }}

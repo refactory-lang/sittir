@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import type { CallsResult } from '../src/profile/paired-calls.ts';
 import { runCapped, workerCommand } from '../src/profile/paired-launch.ts';
 import type { WorkerRequest, WorkerResult } from '../src/profile/paired-worker.ts';
 
@@ -96,6 +97,24 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		const ran = await runCapped(workerCommand(process.execPath, ['--expose-gc', WORKER, JSON.stringify(request)], { cpus: null, rssCap: 2 ** 32, cpuProfile: at }), { cwd: ROOT, env: { ...process.env, NODE_ENV: 'production' } }, 2 ** 32);
 		expect(ran.code).toBe(0);
 		expect(readdirSync(at).filter((name) => name.endsWith('.cpuprofile'))).toHaveLength(1);
+	});
+
+	it('counts native calls by phase, and garbage collections by kind, in each edit mode', () => {
+		const calls = (mode: 'joint' | 'split' | 'noedit') => {
+			const out = join(mkdtempSync(join(tmpdir(), 'paired-calls-')), 'calls.json');
+			const request = { tree: ROOT, grammar: 'regex', storage: 'arena', mode, warmupMs: 50, windowMs: 200, out };
+			execFileSync(process.execPath, ['--expose-gc', join(ROOT, 'packages/tools/dist/profile/paired-calls.js'), JSON.stringify(request)], {
+				env: { ...process.env, NODE_ENV: 'production' },
+				stdio: ['ignore', 'ignore', 'inherit']
+			});
+			return JSON.parse(readFileSync(out, 'utf8')) as CallsResult;
+		};
+		const joint = calls('joint');
+		expect(Object.keys(joint.usPerTree).sort()).toEqual(['edit', 'parse', 'release', 'render']);
+		expect(joint.batches).toBeGreaterThanOrEqual(50);
+		expect(Object.keys(joint.calls).some((call) => call.startsWith('parse '))).toBe(true);
+		expect(Object.keys(calls('split').usPerTree).sort()).toEqual(['parse', 'read', 'release', 'render', 'set']);
+		expect(Object.keys(calls('noedit').usPerTree).sort()).toEqual(['parse', 'render']);
 	});
 
 	it('times the built side in its own kind', () => {

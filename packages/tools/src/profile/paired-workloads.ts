@@ -33,8 +33,16 @@ interface Disposable {
 	[Symbol.dispose]?(): void;
 }
 
+type Setter = (...values: unknown[]) => Disposable;
+
+interface EditableNode extends Disposable {
+	readonly $with?: Readonly<Record<string, Setter>>;
+	readonly [member: string]: unknown;
+}
+
 export interface Engine {
-	parse(source: string, options?: object): Disposable;
+	parse(source: string, options?: object): EditableNode;
+	render(node: object): { toString(): string } & Disposable;
 	dispose(): void;
 	readonly diagnostics: { readonly buildProfile?: string };
 }
@@ -64,6 +72,9 @@ interface BatchModule {
 	hash(value: unknown): string;
 	nonAsciiSources(grammar: string, sources: readonly string[]): string[];
 	corpusPhasesOf(rows: readonly string[]): CorpusPhases;
+	editPhase(roots: readonly EditableNode[]): Disposable[];
+	editableMembers(node: EditableNode): [key: string, setter: Setter, read: (this: EditableNode) => unknown][];
+	setMember(node: EditableNode, setter: Setter, value: unknown): Disposable;
 	workersOf(rows: readonly string[]): { readonly corpus: boolean; readonly built: boolean };
 }
 
@@ -120,7 +131,7 @@ const CONSTRUCTION_STEPS = ['buildMs', 'renderMs', 'editMs', 'releaseMs', 'pipel
 
 export const scriptModule = async <T>(path: string): Promise<T> => (await import(pathToFileURL(harnessScript(path)).href)) as T;
 
-const batchModule = (): Promise<BatchModule> => scriptModule<BatchModule>('scripts/ci/paired-refs/corpus-batch.mjs');
+export const batchModule = (): Promise<BatchModule> => scriptModule<BatchModule>('scripts/ci/paired-refs/corpus-batch.mjs');
 
 export async function kindsOfRows(rows: readonly string[]): Promise<WorkerKind[]> {
 	const timed = rows.filter((row) => !row.startsWith(CONSTRUCTION_ROW));
@@ -128,7 +139,7 @@ export async function kindsOfRows(rows: readonly string[]): Promise<WorkerKind[]
 	return (['corpus', 'built', 'construction'] as const).filter((kind) => (kind === 'construction' ? timed.length < rows.length : workers[kind]));
 }
 
-const corpusEntries = (grammar: string): { name: string; source: string }[] =>
+export const corpusEntries = (grammar: string): { name: string; source: string }[] =>
 	JSON.parse(readFileSync(harnessScript(`scripts/ci/paired-refs/corpus-${grammar}.json`), 'utf8')) as { name: string; source: string }[];
 
 const memoryValues = (delta: Readonly<Record<string, number>>) => ({

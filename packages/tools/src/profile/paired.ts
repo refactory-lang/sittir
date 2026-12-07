@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { stableGrammars } from '@sittir/codegen/grammars';
 import { measureBuilt } from '../built.ts';
 import { holdPeers as holdPeerWork } from './hold-peers.ts';
+import { CALLS_MODES, CALLS_WARMUP_MS, CALLS_WINDOW_MS, callsTable, type CallsRequest, type CallsResult, type CallsRun } from './paired-calls.ts';
 import { contamination, readConditions, type Conditions } from './paired-conditions.ts';
 import {
 	builtProfile,
@@ -55,11 +56,13 @@ export interface PairedOptions {
 	readonly cpus?: string;
 	readonly diagnose?: boolean;
 	readonly cpuProfile?: readonly string[];
+	readonly calls?: readonly string[];
 	readonly seed?: number;
 }
 
 export interface PairedSeams {
 	readonly spawnWorker?: (request: WorkerRequest, launch: Launch) => Promise<WorkerResult>;
+	readonly spawnCalls?: (request: CallsRequest, launch: Launch) => Promise<CallsResult>;
 	readonly host?: Host;
 	readonly history?: string;
 	readonly readConditions?: () => Promise<Conditions>;
@@ -146,19 +149,26 @@ export interface PairedSummary {
 	readonly diagnostics: readonly Diagnostic[];
 	readonly peaks: readonly { readonly kind: WorkerKind; readonly grammar: string; readonly version: string; readonly bytes: number }[];
 	readonly profiles: readonly { readonly version: string; readonly kind: WorkerKind; readonly grammar: string; readonly at: string }[];
+	readonly calls: readonly CallsRun[];
 	readonly moved: readonly string[];
 }
 
 const WORKER = fileURLToPath(new URL('./paired-worker.js', import.meta.url));
 
+const CALLS_WORKER = fileURLToPath(new URL('./paired-calls.js', import.meta.url));
+
 const MiB = 2 ** 20;
 
-async function spawnWorker(request: WorkerRequest, launch: Launch): Promise<WorkerResult> {
-	const ran = await runCapped(workerCommand(process.execPath, ['--expose-gc', WORKER, JSON.stringify(request)], launch), { cwd: request.tree, env: { ...process.env, NODE_ENV: 'production' } }, launch.rssCap);
+async function runWorker<T>(script: string, request: { readonly tree: string; readonly out: string }, launch: Launch): Promise<T> {
+	const ran = await runCapped(workerCommand(process.execPath, ['--expose-gc', script, JSON.stringify(request)], launch), { cwd: request.tree, env: { ...process.env, NODE_ENV: 'production' } }, launch.rssCap);
 	if (ran.killedAt !== null) throw new Error(`its resident set reached ${Math.round(ran.killedAt / MiB)} MiB, past the cap of ${Math.round(launch.rssCap / MiB)} MiB, half the machine's memory; killed`);
 	if (ran.code !== 0) throw new Error(`it exited ${ran.code ?? ran.signal}: ${ran.stderr.trim()}`);
-	return JSON.parse(readFileSync(request.out, 'utf8')) as WorkerResult;
+	return JSON.parse(readFileSync(request.out, 'utf8')) as T;
 }
+
+const spawnWorker = (request: WorkerRequest, launch: Launch): Promise<WorkerResult> => runWorker(WORKER, request, launch);
+
+const spawnCalls = (request: CallsRequest, launch: Launch): Promise<CallsResult> => runWorker(CALLS_WORKER, request, launch);
 
 interface RowValues {
 	readonly base: number;
@@ -232,8 +242,13 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const unmeasured = options.kinds?.length || named !== undefined ? kinds.find((kind) => !grammarsOf(kind, grammars).length) : undefined;
 	if (unmeasured !== undefined) throw new Error(`${unmeasured} measures ${KINDS[unmeasured].grammar} alone, which --grammars leaves out`);
 	if (!planned.length) throw new Error('nothing to measure');
-	const unmeasuredProfile = options.cpuProfile?.find((grammar) => !grammars.includes(grammar));
-	if (unmeasuredProfile !== undefined) throw new Error(`--cpu-profile ${unmeasuredProfile} names a grammar the run does not measure`);
+	for (const [flag, named] of [
+		['--cpu-profile', options.cpuProfile],
+		['--calls', options.calls]
+	] as const) {
+		const unmeasured = named?.find((grammar) => !grammars.includes(grammar));
+		if (unmeasured !== undefined) throw new Error(`${flag} ${unmeasured} names a grammar the run does not measure`);
+	}
 	const host = seams.host ?? thisHost;
 	const launch: Launch = { cpus: pinnedCpus(options.cpus, host), rssCap: host.memory / 2 };
 	const profile = options.profile ?? (await builtProfile(base.tree, grammars[0]!));
@@ -269,10 +284,11 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		...(named !== undefined && { rows: named })
 	});
 
-	const launched = (label: string, request: WorkerRequest, using: Launch): Promise<WorkerResult> =>
-		spawn(request, using).catch((error: unknown) => {
-			throw new Error(`the ${request.kind} worker of ${label} on ${request.grammar}: ${error instanceof Error ? error.message : String(error)}`);
+	const nameFailure = <T>(worker: string, ran: Promise<T>): Promise<T> =>
+		ran.catch((error: unknown) => {
+			throw new Error(`${worker}: ${error instanceof Error ? error.message : String(error)}`);
 		});
+	const launched = (label: string, request: WorkerRequest, using: Launch): Promise<WorkerResult> => nameFailure(`the ${request.kind} worker of ${label} on ${request.grammar}`, spawn(request, using));
 	const work = async (version: Version, label: string, at: Slot, order: 0 | 1) => {
 		const { kind, grammar, count, pair, aa, versus } = at;
 		const before = last ?? (await conditions());
@@ -390,6 +406,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	};
 	const diagnostics: Diagnostic[] = [];
 	const profiles: PairedSummary['profiles'][number][] = [];
+	const callsRuns: CallsRun[] = [];
 	const measuredVersions = options.aa === undefined ? versions : [base];
 	const diagnose = async (version: Version, kind: WorkerKind, grammar: string, count: number): Promise<Diagnostic> => {
 		const at = join(out, 'results', `diagnose-${kind}-${grammar}-${version.name}`);
@@ -475,6 +492,14 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 					await launched(version.name, requestOf(version, kind, grammar, countOf(calibratedOn(version), kind, grammar), join(at, 'result.json')), { ...launch, cpuProfile: at });
 					profiles.push({ version: version.name, kind, grammar, at });
 				}
+		if (options.calls?.length) mkdirSync(join(out, 'calls'), { recursive: true });
+		for (const grammar of options.calls ?? [])
+			for (const version of measuredVersions)
+				for (const mode of CALLS_MODES) {
+					const request: CallsRequest = { tree: version.tree, grammar, storage: version.storage, mode, warmupMs: CALLS_WARMUP_MS, windowMs: CALLS_WINDOW_MS, out: join(out, 'calls', `${grammar}-${version.name}-${mode}.json`) };
+					const result = await nameFailure(`the ${mode} calls worker of ${version.name} on ${grammar}`, (seams.spawnCalls ?? spawnCalls)(request, launch));
+					callsRuns.push({ version: version.name, grammar, mode, result });
+				}
 	} catch (error) {
 		process.stderr.write(`paired-refs: ${error instanceof Error ? error.message : String(error)}\n`);
 		return 2;
@@ -514,6 +539,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		diagnostics,
 		peaks: [...peaks.values()].map(({ bytes, ...at }) => ({ ...at, bytes: median(bytes) })),
 		profiles,
+		calls: callsRuns,
 		moved
 	};
 	writeFileSync(join(out, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
@@ -624,6 +650,14 @@ export function summaryMarkdown(summary: PairedSummary): string {
 		for (const p of summary.profiles) lines.push(`| ${p.grammar} | ${p.kind} | ${p.version} | ${p.at} |`);
 		lines.push('');
 	}
+	if (summary.calls.length)
+		lines.push(
+			'## Native calls',
+			'',
+			"One more run of each version per edit mode, apart from the timed pairs, with every native export wrapped and timed: joint reads each member just before its setter, split reads every member and then sets them, noedit makes no edit. A wrapped call is slower than a bare one.",
+			'',
+			...callsTable(summary.calls, [...new Set(summary.calls.map((run) => run.version))])
+		);
 	if (summary.diagnostics.length) {
 		lines.push('## Diagnostic runs', '', 'One more run of each worker, apart from the timed pairs.', '', '| grammar | kind | version | instructions | context switches | counted over | unsupported |', '|---|---|---|---|---|---|---|');
 		for (const d of summary.diagnostics)

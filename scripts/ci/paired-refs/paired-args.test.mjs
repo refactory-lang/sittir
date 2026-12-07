@@ -3,7 +3,7 @@ import test from 'node:test';
 import { pairedArgs } from './paired-args.mjs';
 
 const refs = (extra = {}) => ({ profile: 'release', baseCodeEqualsMaster: false, candidates: {}, ...extra });
-const run = (extra = {}) => ({ refs: refs(), trees: '/t', arena: true, arenaOnly: false, identity: 'base', rows: [], profiled: [], ...extra });
+const run = (extra = {}) => ({ refs: refs(), trees: '/t', arena: true, arenaOnly: false, identity: 'base', rows: [], profiled: [], called: [], ...extra });
 const after = (args, flag) => {
 	const at = args.indexOf(flag);
 	if (at < 0) return undefined;
@@ -66,6 +66,11 @@ test('decides only named rows, with no forced collection unless they ask for it,
 	assert.deepEqual(after(args, '--rows'), ['queryMs', 'construction:buildMs']);
 	assert.equal(after(args, '--gc'), undefined);
 	assert.deepEqual(after(args, '--cpu-profile'), ['rust']);
+	assert.equal(after(args, '--calls'), undefined);
+});
+
+test('counts native calls on named grammars', () => {
+	assert.deepEqual(after(pairedArgs(run({ called: ['regex', 'python'] })), '--calls'), ['regex', 'python']);
 });
 
 test('refuses an identity that names no tree', () => {

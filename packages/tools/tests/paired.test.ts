@@ -6,6 +6,7 @@ import type { Conditions } from '../src/profile/paired-conditions.ts';
 import { run, type PairedSeams, type PairedSummary, type Receipt } from '../src/profile/paired.ts';
 import { appendNoiseHistory, readNoiseHistory } from '../src/profile/paired-history.ts';
 import type { BuildPath, TreeFingerprint } from '../src/profile/paired-gate.ts';
+import type { CallsRequest, CallsResult } from '../src/profile/paired-calls.ts';
 import type { Launch } from '../src/profile/paired-launch.ts';
 import type { WorkerRequest, WorkerResult } from '../src/profile/paired-worker.ts';
 
@@ -416,6 +417,55 @@ describe('the paired run', () => {
 			{ version: 'feature', kind: 'corpus', grammar: 'rust', at: join(h.out, 'profiles', 'corpus-rust-feature') }
 		]);
 		expect(readFileSync(join(h.out, 'summary.md'), 'utf8')).toContain('## CPU profiles');
+	});
+
+	it('counts native calls on the named grammars in every edit mode for every version, apart from the timed rows', async () => {
+		const plain = harness({ time: () => 100 });
+		await run(options(plain.out), plain.seams);
+		const h = harness({ time: () => 100 });
+		const asked: CallsRequest[] = [];
+		const counted = (request: CallsRequest): CallsResult => ({
+			trees: 100,
+			batches: 50,
+			usPerTree: request.mode === 'split' ? { parse: 10, render: 5, read: 3, set: 4, release: 1 } : request.mode === 'noedit' ? { parse: 9, render: 4 } : { parse: request.tree === '/t/feature' ? 12 : 10, render: 5, edit: 6, release: 1 },
+			calls: { 'parse engine.parse': { perTree: 1, usPerTree: request.tree === '/t/feature' ? 8 : 7 } },
+			gc: { minor: { perBatch: 2, usPerTree: 0.5 } },
+			cpuModel: 'test cpu',
+			sink: 1
+		});
+		const seams: PairedSeams = { ...h.seams, spawnCalls: async (request) => (asked.push(request), counted(request)) };
+		expect(await run(options(h.out, { calls: ['regex'] }), seams)).toBe(0);
+		expect(asked.map((request) => `${request.tree} ${request.grammar} ${request.mode}`)).toEqual([
+			'/t/master regex joint',
+			'/t/master regex split',
+			'/t/master regex noedit',
+			'/t/feature regex joint',
+			'/t/feature regex split',
+			'/t/feature regex noedit'
+		]);
+		expect(h.receipts()).toHaveLength(plain.receipts().length);
+		expect(h.summary().rows).toEqual(plain.summary().rows);
+		expect(h.summary().calls.map((entry) => [entry.version, entry.mode])).toEqual([
+			['master', 'joint'],
+			['master', 'split'],
+			['master', 'noedit'],
+			['feature', 'joint'],
+			['feature', 'split'],
+			['feature', 'noedit']
+		]);
+		const markdown = readFileSync(join(h.out, 'summary.md'), 'utf8');
+		expect(markdown).toContain('## Native calls');
+		expect(markdown).toContain('| µs per tree | master | feature | feature − master |');
+		expect(markdown).toContain('| **parse** | 10.00 | 12.00 | +2.00 |');
+		expect(markdown).toContain('| **read** | 3.00 | 3.00 | +0.00 |');
+		expect(markdown).toContain('| **parse without edits** | 9.00 | 9.00 | +0.00 |');
+		expect(markdown).toContain('| call parse engine.parse (calls/tree 1.00) | 7.00 | 8.00 | +1.00 |');
+		expect(markdown).toContain('| gc minor (per batch 2.00) | 0.50 | 0.50 | +0.00 |');
+	});
+
+	it('refuses to count native calls on a grammar the run does not measure', async () => {
+		const h = harness({ time: () => 100 });
+		await expect(run(options(h.out, { calls: ['python'] }), h.seams)).rejects.toThrow('--calls python names a grammar the run does not measure');
 	});
 
 	it('refuses to profile a grammar the run does not measure', async () => {

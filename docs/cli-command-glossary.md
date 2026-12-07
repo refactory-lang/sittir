@@ -705,6 +705,7 @@ Time built trees in interleaved A/B process pairs under a fixed sampling policy,
 - `--cpus <list>` — On Linux, pin every worker to these CPUs with taskset (the isolated cores when the kernel has some and none is named)
 - `--diagnose` — After the timed pairs, run each worker once more for instructions retired and context switches (perf stat on Linux; context switches alone elsewhere)
 - `--cpu-profile <grammars...>` — After the timed pairs, run each worker kind on these grammars once more for every version under node's CPU profiler, the profiles under profiles/ in the output
+- `--calls <grammars...>` — After the timed pairs, run the corpus batch on these grammars once more for every version in each edit mode (joint, split, noedit), every native export wrapped and timed, and the garbage collections counted by kind
 - `--seed <n>` — The bootstrap seed (default: `1`)
 - `--output <dir>` — Where receipts, raw samples and the summary are written
 

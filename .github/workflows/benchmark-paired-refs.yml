@@ -51,6 +51,11 @@ on:
         type: string
         required: false
         default: ''
+      calls:
+        description: Grammars, space-separated, on which the corpus batch runs once more for every version in each edit mode with every native call timed, after the timed pairs (paired-refs --calls); empty counts none
+        type: string
+        required: false
+        default: ''
       rows:
         description: The rows to time and summarize, space-separated, corpus and built-text rows by name and construction steps as construction:<step> (paired-refs --rows); only the workers those rows need run. Empty times every row, the forced-collection work among them
         type: string
@@ -206,6 +211,7 @@ jobs:
           IDENTITY: ${{ inputs.identity }}
           ROWS: ${{ inputs.rows }}
           BUILT_PROFILE: ${{ inputs.built-profile }}
+          CALLS: ${{ inputs.calls }}
         run: |
           node scripts/ci/paired-refs/paired-args.mjs "$RUNNER_TEMP/paired-refs/refs.json" "$RUNNER_TEMP/trees" > "$RUNNER_TEMP/paired-refs/args.txt"
           mapfile -t args < "$RUNNER_TEMP/paired-refs/args.txt"
