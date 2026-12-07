@@ -152,3 +152,35 @@ table(
 	['grammar corpus', ...LAYOUTS.map((layout) => `${layout}: kinds / records`)],
 	lines.map((t) => [label(t), ...LAYOUTS.map((layout) => `${n(t.textref.kind_layouts[layout] ?? 0)} / ${n(t.textref.record_layouts[layout] ?? 0)}`)])
 );
+
+const VALUE_BITS = 30;
+const KIND_INDEX_BITS = { leaf: 4, text: 0 };
+const fits = (t, form, lengthBits) => {
+	const offsetBits = VALUE_BITS - KIND_INDEX_BITS[form] - lengthBits;
+	let all = 0;
+	let fit = 0;
+	for (const [key, count] of Object.entries(t.textref.span_bits ?? {})) {
+		const [f, length, offset] = key.split('\t');
+		if (f !== form) continue;
+		all += count;
+		if (Number(length) <= lengthBits && Number(offset) <= offsetBits) fit += count;
+	}
+	return { all, fit };
+};
+for (const form of ['leaf', 'text']) {
+	const splits = [6, 8, 10, 12];
+	table(
+		`One-word ${form} cells: ${VALUE_BITS} value bits, ${KIND_INDEX_BITS[form]} for a slot-relative kind index, the rest a length and an offset from the holder's start`,
+		['grammar corpus', 'cells', ...splits.map((length) => `length ${length} / offset ${VALUE_BITS - KIND_INDEX_BITS[form] - length} bits`), 'best split'],
+		lines.map((t) => {
+			const shares = splits.map((length) => fits(t, form, length));
+			let best = { length: 0, fit: -1 };
+			for (let length = 1; length < VALUE_BITS - KIND_INDEX_BITS[form]; length++) {
+				const { fit } = fits(t, form, length);
+				if (fit > best.fit) best = { length, fit };
+			}
+			const all = shares[0].all;
+			return [label(t), n(all), ...shares.map(({ fit }) => pct(fit, all)), `${best.length} / ${VALUE_BITS - KIND_INDEX_BITS[form] - best.length}: ${pct(best.fit, all)}`];
+		})
+	);
+}

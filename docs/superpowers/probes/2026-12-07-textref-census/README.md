@@ -11,6 +11,7 @@ The probe is the read census of `docs/superpowers/probes/2026-11-17-read-coordin
 - each leaf cell's and captured-text cell's span length, bucketed, and the largest byte offset a span ends at;
 - each row's facts beyond its kind and span (`NodeFacts` and `inner`), by the row's role (slot content, trivia, or unnamed: inside a row a cell names);
 - each leaf cell's kind by its slot (holder kind id and slot key), by kind id, since several rules can show one name (python's `dotted_name` and `member_type` both show as `qualified_identifier`);
+- each leaf and captured-text span by the bits its length and its offset from its holder's start take;
 - each kind's parsed layout against its built one (`RecordShape::words` and `built_words`, each `CellShape::word` and `built`), by kind and by record read;
 - the words each read's word chunks hold, written or not;
 - the reads whose side records name more than one source chunk.
@@ -128,6 +129,19 @@ Named among its slot's admitted leaf kinds, every leaf's kind fits in 4 bits:
 | paired python | 32.9% | – | – | – | 67.1% |
 | paired rust | 41.1% | 19.3% | – | 7.2% | 32.4% |
 | paired regex | 15.5% | 16.8% | 10.9% | 56.8% | – |
+
+### What one cell could hold
+
+A parsed cell has 30 value bits under its 2-bit tag. The census counts each span by the bits its length takes and the bits its start takes counted from its holder's start (`span_bits`), so any packing can be costed. For a leaf, 4 bits name its kind among its slot's admitted leaf kinds, leaving 26 for its length and offset; a captured text has no kind, leaving 30:
+
+| corpus | leaf cells | not fitting 11-bit length, 15-bit offset | not fitting 10 / 16 | largest length, offset (bits) | captured texts | not fitting 14 / 16 | largest length, offset (bits) |
+|---|---|---|---|---|---|---|---|
+| matter.js | 573,641 | 0 | 4 | 11, 14 | 77,365 | 0 | 14, 6 |
+| next.js | 1,015,578 | 55 | 326 | 16, 16 | 71,449 | 0 | 12, 3 |
+| matter.js halved | 42,685 | 0 | 2 | 11, 12 | 6,236 | 0 | 13, 6 |
+| each paired corpus | 220 to 1,287 | 0 | 0 | at most 7, 7 | 7 to 606 | 0 | at most 7, 5 |
+
+So a one-word cell holding a slot-relative kind index, a length and an offset from its holder's start would hold all but 55 of 1.6 million leaves, which would need an overflow form, and every captured text. Two facts it relies on are not stored today: the slot's admitted leaf kinds in an order the cell can index (the generated slot contract holds them, not the arena), and the holder's start, which today is in its side record's `at`.
 
 ### Parsed and built layouts
 
