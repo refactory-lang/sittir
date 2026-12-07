@@ -2,7 +2,7 @@ import type { PortableCondition, PortableFact, PortableStep, QueryPlan, QuerySub
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD, type CaptureSite, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
 import { Delimiter } from '@sittir/common/delimiter';
-import { aliasContentSlot, comparesOwnText, heldSteps, listItems, slotAnchor, type ChildTest, type HeldStep, type ReadEntry } from '../../../bindings/routes.ts';
+import { aliasContentSlot, comparesOwnText, heldSteps, heldStepsDown, listItems, slotAnchor, type ChildTest, type HeldStep, type ReadEntry } from '../../../bindings/routes.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { storageNodeOf } from '../../../compiler/model/node-map.ts';
 import { nodeSlotNumbers } from '../../render-module.ts';
@@ -49,18 +49,17 @@ interface Steps {
 }
 
 function stepsOf(entry: ReadEntry, site: CaptureSite, model: SlotModel, subjectOf: SlotSubjectOf): Steps | string {
-	let holder = site.up === 0 ? entry.kind : entry.claim.within[site.up - 1];
+	const down = heldStepsDown(model, site.up === 0 ? entry.kind : entry.claim.within[site.up - 1], site.down);
+	if (typeof down === 'string') return down;
 	const steps: PortableStep[] = [];
-	for (const selector of site.down) {
-		if (holder === undefined || holder === WILDCARD) return 'its capture sits under a wildcard';
-		const held = heldSteps(model, holder, selector);
-		const subjects = held?.map((step) => subjectOf(step.holder, step.slot.name));
-		if (held === undefined || subjects === undefined || subjects.some((subject) => subject === undefined)) return `no slot of ${holder} holds ${JSON.stringify(selector)}`;
+	for (const [at, held] of down.held.entries()) {
+		const selector = site.down[at]!;
+		const subjects = held.map((step) => subjectOf(step.holder, step.slot.name));
+		if (subjects.some((subject) => subject === undefined)) return `no slot of ${held[0]!.holder} holds ${JSON.stringify(selector)}`;
 		const anchor = slotAnchor(model, held.at(-1)!.holder, selector);
 		steps.push(...subjects.map((subject, i) => (anchor === null || i < subjects.length - 1 ? subject! : { ...subject!, anchor })));
-		holder = selector.kind ?? undefined;
 	}
-	return { steps, kind: holder };
+	return { steps, kind: down.kind };
 }
 
 function heldSubjects(held: readonly HeldStep[], subjectOf: SlotSubjectOf): SlotSubject[] | undefined {

@@ -1209,7 +1209,7 @@ The kind and, when it is a supertype, every kind the model stamps as its owned v
 
 ### `packages/codegen/src/bindings/routes.ts::unenteredForms`
 
-Every form left with no read entry for a claim of its supertype, as a line naming the form, the supertype and the claim's path. `resolveRoutes` enters every supertype claim on every form, so in the routes it gives the list is empty; the inventory derivation reports any line (`Derivation.unenteredForms`) and fails the run, since such a form reads by no path when no claim of its own holds, and every other check passes it.
+Every form left with no read entry for a claim of its supertype, as a line naming the form, the supertype and the claim's path. It looks only at the forms a claim reaches (those `readsByKind` reads it on). `resolveRoutes` enters every supertype claim on each of them, so in the routes it gives the list is empty; the inventory derivation reports any line (`Derivation.unenteredForms`) and fails the run, since such a form reads by no path when no claim of its own holds, and every other check passes it.
 
 ### `packages/codegen/src/bindings/routes.ts::readKinds`
 
@@ -1846,7 +1846,7 @@ Whether the read has already been decided.
 
 ### `packages/codegen/src/bindings/routes.ts::readsByKind`
 
-The reads grouped by kind.
+The reads grouped by kind. A claim reaches its claimed kind and those of the kind's forms (`formsOf`) that hold every child test the claim makes on them, as `heldStepsDown` walks it, or that are clones deciding the claim by their own kind (`decidedOn`, which marks the read `decided`; a decided read tests no children). So a copy that cannot hold a claim's child test reads by the claim's other paths, not by that one. When no parsed form is left, the claim reaches every form, and the portable read test refuses it.
 
 ### `packages/codegen/src/bindings/routes.ts::shownSlots`
 
@@ -2305,6 +2305,14 @@ The kinds a route leaves to its siblings: a `slot` or `nested` route's `except`,
 ### `packages/codegen/src/bindings/routes.ts::capturesAny`
 
 Whether a `nested` route takes whatever its slot holds: it captures no named kind (a capture by field or position) or the wildcard `_`. Such a route is the one `excludingSiblings` narrows, and the one `oneBuildPerSlot` makes read only beside a route that holds a list.
+
+### `packages/codegen/src/bindings/routes.ts::heldStepsDown`
+
+The walk down a capture site's selectors from `holder`: for each selector the steps `heldSteps` finds in the current holder, then on to the kind the selector names. It answers whether a kind holds what a claim's site selects, for both the portable read test (`emitters/overlays/portable/read-tests.ts::stepsOf`, which numbers the steps) and the forms a claim reaches (`claimFormsOf`), so the two never disagree. It refuses with the reason the read test reports: the walk reaching no kind or the wildcard ("its capture sits under a wildcard"), or a selector no slot of the holder takes ("no slot of X holds …"). `heldSteps` picks a slot by its field first, so a form whose slot keeps another field name does not hold a selector by field, whatever kinds that slot admits.
+
+### `packages/codegen/src/bindings/routes.ts::HeldDown`
+
+What `heldStepsDown` gives for a site it holds: `held`, one list of held steps per selector (two steps where the holder is an envelope), and `kind`, the kind the last selector names, absent when it names none.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::DeclaredAlias`
 

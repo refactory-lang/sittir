@@ -152,7 +152,7 @@ The slots, by their numbers, from a read entry's holder down to a predicate's ca
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::stepsOf`
 
-The steps from the kind a capture site starts at (the claimed kind, or an enclosing one `up` levels out) down its selectors, each anchored as `routes.ts::slotAnchor` reads its selector in its holder. A step under a wildcard, or one no slot of its holder takes, gives the reason the predicate cannot compile instead.
+The steps from the kind a capture site starts at (the claimed kind, or an enclosing one `up` levels out) down its selectors, each anchored as `routes.ts::slotAnchor` reads its selector in its holder. The walk is `routes.ts::heldStepsDown`, the one the bindings use to pick the forms a claim reaches; this adds only the slot numbers. A step under a wildcard, one no slot of its holder takes, or one whose slot has no number gives the reason the predicate cannot compile instead.
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::aliasContent`
 

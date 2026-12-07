@@ -412,6 +412,27 @@ describe('resolveRoutes', () => {
 		expect(formsOf(model, 'constructor_declaration')).toEqual(['constructor_declaration']);
 	});
 
+	describe("a copy of the claimed kind that cannot hold the claim's child test", () => {
+		const claims = ['(param name: (_) @n) @declaration.parameter', '(param name: (this)) @declaration.parameter.receiver'].join('\n');
+		const routesWith = async (copySlots: readonly ModelSlot[]) => {
+			const input = await grammar(claims);
+			const extra = [node('param', [slot('name', ['this', 'identifier'])]), node('setter_param', copySlots, { splitFrom: 'param' }), node('this')];
+			return resolveRoutes({ ...input, model: new Map([...input.model, ...extra.map((n) => [n.kind, n] as const)]) });
+		};
+		const vocabsOf = (routes: Awaited<ReturnType<typeof routesWith>>, kind: string) => [...new Set(routes.readEntries.get(kind)?.map((e) => e.vocab))];
+
+		it('reads by the unpinned path only, while the claimed kind reads by both', async () => {
+			const routes = await routesWith([slot('pattern', ['this', 'identifier'])]);
+			expect(vocabsOf(routes, 'param').sort()).toEqual(['declaration.parameter', 'declaration.parameter.receiver']);
+			expect(vocabsOf(routes, 'setter_param')).toEqual(['declaration.parameter']);
+		});
+
+		it('reads by both paths when it holds the child test', async () => {
+			const routes = await routesWith([slot('name', ['this', 'identifier'])]);
+			expect(vocabsOf(routes, 'setter_param').sort()).toEqual(['declaration.parameter', 'declaration.parameter.receiver']);
+		});
+	});
+
 	it('leaves a wildcard claim off a kind that already claims the same path itself', async () => {
 		const routes = resolveRoutes(await grammar(['(parameter) @declaration.parameter', '(params (_) @declaration.parameter)'].join('\n')));
 		expect(routes.readEntries.get('parameter')?.map((e) => e.claim.kind)).toEqual(['parameter']);
