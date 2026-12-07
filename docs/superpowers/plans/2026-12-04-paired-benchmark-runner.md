@@ -400,3 +400,23 @@ The executor's rulings:
 - Each script in the spec's § Leaving Python table gets its stated fate. The three unread probe runners are read first, and their fate goes to brainstorm before porting.
 - The oxc reference summary uses `paired-statistics.ts`, and its Python is deleted.
 - `bench-storage`'s and `bench`'s workloads become rows of `paired-refs`. Their commands either remain as named row sets or are removed. That's an API question about the CLI surface, so it goes to the user.
+
+**Ledger (Task 11).** The rulings brainstorm relayed (2026-12-07):
+
+- `native-calls.mjs` becomes the runner diagnostic `--calls`: three edit modes and collections by kind, after the pairs, with a summary table; `run-probe.py` is deleted.
+- `waiting-trees` is retired from CI and kept as a record with the engine dylib migration's probes, its README naming its last run; `run-waiting.py` and the `waiting` input are deleted.
+- `phase_trees.py`: the lookup of a tree's unstripped addon moves to TypeScript in the runner's profiling diagnostics, its tree names go, and the file is deleted with the last phase script.
+- The oxc reference summary moves onto `paired-statistics.ts`.
+- The `bench` and `bench-storage` commands go to the user.
+
+Done:
+
+- `--calls` (1518b5d25); `waiting-trees` retired (6d742999c); the spec's Leaving Python rows (335b1092c).
+- `run-phase-time.py` is a row selection of `paired-refs` (18819e6ec).
+- `run-profile.py` is two runner diagnostics: `--cpu-profile`, and `--trajectory`, each calibrated worker once more for `TRAJECTORY_BATCHES` batches with the memory, the native trees still live and the collections by kind read after each (4c71b6f5f). `trajectory.mjs` and `corpus-worker.mjs` are deleted.
+- `run-parse-profile.py`: `--cpu-profile` profiles the timed window alone through the inspector, as its probe did, and the launch loses `--cpu-prof` (803523d37). Its medians are the rows `parseMs renderMs`.
+
+The executor's rulings:
+
+- Ruling: the trajectory runs in the paired worker itself, not a batch of its own. Its readings then describe the workload the pairs time, released as the pairs release it; the old trajectory never released its roots, so in arena storage it measured its own leak. The timed pairs pay one optional call per batch. Cost if wrong: a trajectory of a batch the pairs don't time needs a workload of its own.
+- Ruling: a CPU profile covers the timed window, or an uncalibrated kind's one measurement, and not the samples after the window. Cost if wrong: a profile of the long list or the matched window needs a run of its own.
