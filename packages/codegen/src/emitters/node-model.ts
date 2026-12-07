@@ -1,6 +1,6 @@
 import type { AssembledAlias, AssembledEnum, AuthoredCompound, FullForm, StorageNode } from '../compiler/model/node-map.ts';
 import { storageNodeOf } from '../compiler/model/node-map.ts';
-import { spelledTriviaTable, type SpelledTriviaTable } from '../compiler/model/trivia.ts';
+
 import { seatOf, type Seat } from './surface/sub-factories.ts';
 import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
 import { parsesUnderOwnName, reservedWordset, type GeneratedIdTables, type KindEntryLike } from '../dsl/symbol-table.ts';
@@ -38,6 +38,9 @@ import type { FactoryShape, FactorySlotMeta } from './factory-map.ts';
 import type { PolymorphVariantMap } from '../polymorph-variant.ts';
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
+import { spelledTriviaTable } from './surface/trivia.ts';
+import type { SpelledTriviaTable } from './surface/trivia.ts';
+import { exportedIrKeyOf, surfaceOf } from './surface/surface.ts';
 
 export interface EmitNodeModelConfig {
 	grammar: string;
@@ -151,7 +154,7 @@ interface SerializedAlias {
 	modelType: 'alias';
 	aliasStorage: string;
 	typeName: string;
-	irKey: string;
+	irKey?: string;
 	builderPath?: readonly string[];
 	builderPathAlternates?: readonly (readonly string[])[];
 	seated?: true;
@@ -271,15 +274,15 @@ function enumMembersOf(node: AssembledEnum): { kind: string; text: string }[] {
 
 type FactorySlots = Readonly<Record<string, FactorySlotMeta>> | undefined;
 
-function serializeAlias(node: AssembledAlias<StorageNode>, storage: StorageNode): SerializedAlias {
+function serializeAlias(node: AssembledAlias<StorageNode>, storage: StorageNode, nodeMap: NodeMap): SerializedAlias {
 	return {
 		kind: node.kind,
 		modelType: 'alias',
 		aliasStorage: storage.kind,
 		typeName: node.typeName,
-		irKey: node.irKey,
-		...(node.builderPath === undefined ? {} : { builderPath: node.builderPath }),
-		...(node.builderPathAlternates === undefined ? {} : { builderPathAlternates: node.builderPathAlternates }),
+		irKey: exportedIrKeyOf(node, nodeMap),
+		...(surfaceOf(node).builderPath === undefined ? {} : { builderPath: surfaceOf(node).builderPath }),
+		...(surfaceOf(node).builderPathAlternates === undefined ? {} : { builderPathAlternates: surfaceOf(node).builderPathAlternates }),
 		...(node.seated ? { seated: true as const } : {}),
 		...(node.renamedFrom === undefined ? {} : { renamedFrom: node.renamedFrom }),
 		...(node.splitFrom === undefined ? {} : { splitFrom: node.splitFrom }),
@@ -288,15 +291,15 @@ function serializeAlias(node: AssembledAlias<StorageNode>, storage: StorageNode)
 }
 
 function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWires, factorySlots: FactorySlots, layoutKinds: ReadonlySet<string>): SerializedNode {
-	if (node.modelType === 'alias') return serializeAlias(node as AssembledAlias<StorageNode>, node.storageNode);
+	if (node.modelType === 'alias') return serializeAlias(node as AssembledAlias<StorageNode>, node.storageNode, nodeMap);
 	const nodeStorage = storageNodeOf(node);
 	const base: SerializedNodeBase = {
 		kind: node.kind,
 		modelType: node.modelType,
 		typeName: node.typeName,
-		irKey: node.irKey,
-		...(node.builderPath === undefined ? {} : { builderPath: node.builderPath }),
-		...(node.builderPathAlternates === undefined ? {} : { builderPathAlternates: node.builderPathAlternates }),
+		irKey: exportedIrKeyOf(node, nodeMap),
+		...(surfaceOf(node).builderPath === undefined ? {} : { builderPath: surfaceOf(node).builderPath }),
+		...(surfaceOf(node).builderPathAlternates === undefined ? {} : { builderPathAlternates: surfaceOf(node).builderPathAlternates }),
 		...(node.seated ? { seated: true } : {}),
 		...(nodeStorage instanceof AssembledPunctuation && nodeStorage.unbuildable ? { unbuildable: true } : {}),
 		...(nodeStorage.unit ? { unit: true } : {}),

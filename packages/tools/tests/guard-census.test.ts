@@ -7,6 +7,7 @@ import { generate } from '../../codegen/src/generate.ts';
 import { AssembledEnum } from '../../codegen/src/compiler/model/node-map.ts';
 import { armIsForm, armRoutesOf, buildsHost, flattenedVariantParents, formRoutesOf, seatedFormKinds, type FormRoute } from '../../codegen/src/emitters/surface/ir-surface.ts';
 import { findOwnKindEntry } from '../../codegen/src/dsl/symbol-table.ts';
+import { irSurfaceOf, surfaceOf } from '../../codegen/src/emitters/surface/surface.ts';
 import { collectKindEntries } from '../../codegen/src/emitters/kind-discriminant.ts';
 import { isDeclaredSupertype } from '../../codegen/src/emitters/shared.ts';
 
@@ -67,7 +68,10 @@ async function censusOf(grammar: string): Promise<Census> {
 	const readSide = [...nodeMap.nodes.values()].filter(
 		(n: any) => !n.hidden && n.modelType !== 'supertype' && findOwnKindEntry(entries, n.kind) !== undefined
 	) as any[];
-	const selfPath = (n: any): string[] => (n.builderPath !== undefined && !seated.has(n.kind) ? n.builderPath : [n.typeKey]);
+	const selfPath = (n: any): string[] => {
+		const path = surfaceOf(n).builderPath;
+		return path !== undefined && !seated.has(n.kind) ? [...path] : [n.typeKey];
+	};
 	const ownId = (n: any): number => findOwnKindEntry(entries, n.kind)!.id;
 
 	const noSelf: string[] = [];
@@ -93,12 +97,13 @@ async function censusOf(grammar: string): Promise<Census> {
 
 	const tokenGuards: string[] = [];
 	const armKindEntries = armRoutesOf(nodeMap).kindEntries;
-	for (const set of nodeMap.irSurface.armRoutes.byKind.values()) {
+	for (const set of irSurfaceOf(nodeMap).armRoutes.byKind.values()) {
 		const host = set.node;
-		if (host.builderPath === undefined) continue;
+		const hostPath = surfaceOf(host).builderPath;
+		if (hostPath === undefined) continue;
 		for (const sub of set.subs as any[]) {
 			if (sub.arm.via !== 'value' || sub.depth !== 0 || sub.arm.variantOf !== host.kind || armIsForm(host, sub, armKindEntries)) continue;
-			const path = [...host.builderPath, sub.name];
+			const path = [...hostPath, sub.name];
 			if (get(is, path) !== undefined) tokenGuards.push(path.join('.'));
 		}
 	}
@@ -136,7 +141,7 @@ async function censusOf(grammar: string): Promise<Census> {
 	const starts = new Map<string, string>();
 	for (const p of flat) starts.set(p.key, p.node.kind);
 	for (const kind of forms.keys()) {
-		const bp = nodeMap.nodes.get(kind).builderPath as string[] | undefined;
+		const bp = surfaceOf(nodeMap.nodes.get(kind)).builderPath as string[] | undefined;
 		if (bp !== undefined) starts.set(bp.join('.'), kind);
 	}
 	const closure = new Set<string>();

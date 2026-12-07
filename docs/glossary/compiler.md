@@ -1687,10 +1687,6 @@ The base evaluated with no wire config, before and after enrich (`EvaluationStag
 from its base (`dsl/layer.ts::departsFromBase`). The first layer that departs records the stage bases, and evaluate
 evaluates them (`evaluate.ts::evaluatedStages`).
 
-### `packages/codegen/src/compiler/types.ts::NodeMap::irSurface`
-
-What the model decided about `ir` (`IrSurface`), stamped once by `stampIrSurface` after slot refs are hydrated and read by every emitter through `irSurfaceOf`.
-
 ### `packages/codegen/src/compiler/types.ts::EvaluationStages`
 
 `{ raw, enriched }`, each a `StageEvaluation`: the outcome of `evaluatedStages`.
@@ -2991,15 +2987,6 @@ The first normalization pass: every `EOF` becomes blank, and a `SEQ` drops every
 
 ```text
 /** Construct opaque facts from a plain record — the single write seam. */
-```
-
-### `packages/codegen/src/compiler/opaque-facts.ts::readFacts`
-
-```text
-/**
- * Read opaque facts back as a typed record. VALIDATOR / DIAGNOSTICS ONLY —
- * never call from compiler logic or an emitter's branching path.
- */
 ```
 
 ### `packages/codegen/src/compiler/upstream-file-types.ts::NO_FILE_TYPES`

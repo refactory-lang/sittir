@@ -12,6 +12,7 @@ import {
 	keywordPresenceValues,
 	keywordPresenceIsNonEmptyRepeat
 } from '../../compiler/model/field-storage.ts';
+import { opaqueFacts } from '../../compiler/opaque-facts.ts';
 
 // ---------------------------------------------------------------------------
 // Test helpers (mirrors resolve-effective-literal.test.ts)
@@ -26,6 +27,7 @@ function makeNodeMap(nodes: [string, any][]): NodeMap {
 		nodeByKindId: new Map(),
 		slotByRuleId: new Map(),
 		signatures: { signatures: new Map() },
+		metadata: opaqueFacts({})
 	};
 }
 

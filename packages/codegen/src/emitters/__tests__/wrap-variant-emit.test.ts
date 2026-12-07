@@ -25,8 +25,8 @@ function makeHiddenGroupNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 	return makeNodeMapWith(nodes);
 }
 
-function makeNoFactoryHiddenGroupNodeMap() {
-	const nodeMap = withGeneratedIdTables((kindEntries) => makeHiddenGroupNodeMap(kindEntries)).nodeMap;
+function makeNoFactoryHiddenGroupNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
+	const nodeMap = makeHiddenGroupNodeMap(kindEntries);
 	const helper = nodeMap.nodes.get('_assignment_eq');
 	if (!helper || !(storageNodeOf(helper) instanceof AbstractAssembledCompound) || !helper.seated)
 		throw new Error('Missing hidden helper group');

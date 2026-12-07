@@ -33,9 +33,11 @@ import type { EmittedTemplates } from './emitters/templates.ts';
 import type { DroppedTokens } from './compiler/diagnostics/grammar-diagnostics.ts';
 import type { GeneratedIdTables } from './dsl/symbol-table.ts';
 import type { SlotGroupingDiagnostic } from './compiler/diagnostics/slot-grouping.ts';
-import { defaultTriviaForm, triviaKinds } from './compiler/model/trivia.ts';
+import { triviaKinds } from './compiler/model/trivia.ts';
 import { JOIN_SEAMS_FILE, printJoinSeams, readJoinSeams, settleJoinSeams } from './compiler/model/join-seams/file.ts';
 import { deriveJoinSeams, joinFactsOf, joinSeamInputOf, joinStampOf } from './compiler/model/join-seams/index.ts';
+import { defaultTriviaForm } from './emitters/surface/trivia.ts';
+import { deriveSurface, surfaceDerived } from './emitters/surface/surface.ts';
 
 export interface GeneratedFiles {
 	types: string;
@@ -111,6 +113,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const inlineKinds = new Set(raw.inline);
 
 		assertCompilation(compilation);
+		if (!surfaceDerived(nodeMap)) deriveSurface(compilation);
 
 		const compilerWarnings = compilation.diagnostics
 			.all()

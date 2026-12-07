@@ -1,7 +1,7 @@
 import { link, type LinkOptions } from '../../compiler/link.ts';
 import { normalizeGrammar } from '../../compiler/normalize.ts';
 import { assemble, AssembleCtx, type AssembledNodeMap } from '../../compiler/assemble.ts';
-import { stampIrSurface } from '../../emitters/surface/ir-surface.ts';
+import { deriveSurface } from '../../emitters/surface/surface.ts';
 import { collectGrammarDiagnosticsForGrammar } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import { predictedIdTablesOf, predictedKindsOf, type GeneratedIdEntry, type GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { buildRuleCatalog } from '../../compiler/rule-catalog.ts';
@@ -28,14 +28,21 @@ export function linkPredicted(
 	return link(raw, { ...options, generatedIdTables: options.generatedIdTables ?? rawIdTablesOf(raw) });
 }
 
-export function assemblePredicted(
+export function assembleUnsurfaced(
 	raw: RawGrammar,
 	generatedIdTables?: GeneratedIdTables
 ): NodeMapWithIdTables & { readonly nodeMap: AssembledNodeMap } {
 	const normalized = normalizeGrammar(linkPredicted(raw, { generatedIdTables }));
-	const nodeMap = assemble(AssembleCtx.from(normalized));
-	stampIrSurface(nodeMap, normalized.generatedIdTables);
-	return { nodeMap, generatedIdTables: normalized.generatedIdTables };
+	return { nodeMap: assemble(AssembleCtx.from(normalized)), generatedIdTables: normalized.generatedIdTables };
+}
+
+export function assemblePredicted(
+	raw: RawGrammar,
+	generatedIdTables?: GeneratedIdTables
+): NodeMapWithIdTables & { readonly nodeMap: AssembledNodeMap } {
+	const assembled = assembleUnsurfaced(raw, generatedIdTables);
+	deriveSurface(assembled);
+	return assembled;
 }
 
 export function diagnosePredicted(raw: RawGrammar): ReturnType<typeof collectGrammarDiagnosticsForGrammar> {

@@ -1179,8 +1179,7 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 	readonly hidden: boolean;
 	irKey?: string;
 	typeKey?: string;
-	builderPath?: readonly string[];
-	builderPathAlternates?: readonly (readonly string[])[];
+	readonly metadata: OpaqueFacts = opaqueFacts({});
 	abstract readonly modelType: ModelType;
 
 	get kindId(): number | undefined {
@@ -1359,7 +1358,6 @@ export class AssembledNonterminal {
 	contentLeaf?: string;
 	effectiveWordsets?: readonly string[];
 	reservedWords?: readonly string[];
-	splicedEnvelope?: string;
 
 	get storageName(): string {
 		return projectSlotNaming(this).storageName;
@@ -2833,8 +2831,7 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	irKey: string;
 	readonly annotations: RuleAnnotations | undefined;
 	typeKey: string | undefined = undefined;
-	builderPath: readonly string[] | undefined = undefined;
-	builderPathAlternates: readonly (readonly string[])[] | undefined = undefined;
+	readonly metadata: OpaqueFacts = opaqueFacts({});
 	userFacing: boolean = true;
 	factoryInline: boolean = false;
 	triviaInterior: boolean = false;

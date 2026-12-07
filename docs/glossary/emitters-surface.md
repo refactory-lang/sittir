@@ -568,18 +568,6 @@ A group whose name is a flat key throws, as does a flattened parent whose key is
 
 The flat node-factory members come from the same keyed nodes the bundle module and the overlay wires consume (`irKeyedNodes`), so `ir`, the bundles and the wires' key map can never disagree on which kinds are surfaced or under what key. Keyword and leaf members are the flat leaves (`hasFlatEntry`): leaves have no coercers, so no bundle entry exists for them.
 
-### `packages/codegen/src/emitters/surface/ir-surface.ts::IrSurface`
-
-What the model decided about `ir`: the keyed kinds (bundled and own-text), the flattened variant parents, the arm routes, the form routes and the plan.
-
-### `packages/codegen/src/emitters/surface/ir-surface.ts::stampIrSurface`
-
-Derives the `ir` surface once and stores it on the node map (`NodeMap.irSurface`). The derivations read hydrated slot values (the sub-factory walk's merge and seat shapes do), so the stamp follows `hydrateSlotRefs`. Each derivation takes the previous ones' results rather than reading the stamp, which does not exist yet. Once the plan is known, a node the plan does not export (`exportedNodesOf`) loses its `irKey`, so the key names exactly the `ir` member that exists, and every node gets its builder paths (`resolveBuilderPaths`).
-
-### `packages/codegen/src/emitters/surface/ir-surface.ts::exportedNodesOf`
-
-The nodes the plan exports under a key of their own: the supertype groups, the flattened variant parents, and the bundle, keyword, own-text and pattern members.
-
 ### `packages/codegen/src/emitters/surface/ir-surface.ts::OwnerRoute`
 
 One step of a builder path: the node that builds a child and the name the child takes under it.
@@ -596,17 +584,9 @@ Collects `OwnerRoutes`. A flattened parent declares each of its variant routes. 
 
 The kinds with exactly one candidate route, each with that route.
 
-### `packages/codegen/src/emitters/surface/ir-surface.ts::resolveBuilderPaths`
-
-Stamps every node's `builderPath` and `builderPathAlternates` from its `OwnerRoutes`. The builder path is the node's own `irKey`, else its first declared route that resolves, else its contained route, else, when it is seated, its one supertype group; each route is composed through its owner's builder path. Every path is the node's own `irKey` followed by each route in `all` composed through each of its owner's paths, and the alternates are those paths other than the builder path, each spelled once. Paths are computed once per kind, so a route back into a kind being resolved has no answer: it throws, naming the cycle, rather than cutting the route and caching a result that depends on which kind was resolved first.
-
 ### `packages/codegen/src/emitters/surface/ir-surface.ts::isNamespaceArm`
 
 Whether a direct arm is a namespace with no call of its own: its child is a variant-bearing supertype with no default variant. Such an arm is emitted as an object holding only its nested arms, the shape the flattened-parent const of a defaultless supertype has, so the arm is never a call through a `.strict` that does not exist. It is never an owner route.
-
-### `packages/codegen/src/emitters/surface/ir-surface.ts::irSurfaceOf`
-
-The stamped `ir` surface; a node map that was never stamped throws rather than deriving one on the spot, so every emitter reads the one surface the compilation decided.
 
 ### `packages/codegen/src/emitters/surface/ir-surface.ts::FormRoute`
 
@@ -688,10 +668,6 @@ A seat of a node: a slot a sub-factory fills.
 
 Where a seat's value comes from.
 
-### `packages/codegen/src/emitters/surface/spliced-envelopes.ts::stampSplicedEnvelopes`
-
-Stamps each nonterminal a spliced envelope applies to with its envelope, across the whole node map.
-
 ### `packages/codegen/src/emitters/surface/spliced-envelopes.ts::splicedEnvelopeOf`
 
 The spliced envelope of a nonterminal slot, or undefined when the slot has none.
@@ -755,3 +731,100 @@ Whether `slot` is the last slot of some chain: a slot the hoisted surface reads 
 ### `packages/codegen/src/emitters/surface/wrapper-chain.ts::isListHop`
 
 Whether hop `hop` of a chain is a list or holds one: its wrapper is a list node or the wrapper's slot is multiple. The one per-hop list fact: `chainWrapExpr` spreads items at such a hop, `hoistedCardinality` makes the hoisted slot multiple, and `chainReadsAsList` reads the slot as a list.
+
+
+### `packages/codegen/src/emitters/surface/surface.ts::SurfaceFacts`
+
+What the surface holds of a node.
+
+`builderPath`: the path from `ir` to the builder for this kind (`ir.lineComment.docOuter` is `['lineComment', 'docOuter']`), undefined when no builder exists. `deriveSurface` writes it once the plan is known (`resolveBuilderPaths`); consumers read it through `surfaceOf` rather than resolving a path from names.
+
+`builderPathAlternates`: every other `ir` path that builds this kind, present only when there is one: each owner route composed through each of the owner's own paths, and every supertype group the kind is a member of. A kind two owners declare (python `parenthesized_import_list`, under `futureImportStatement` and `importFromStatement`) lists both, and through each of them the `simpleStatement` group path to that owner. Paths under `strict`, `coerce` and the `synonym` role map are not routes.
+### `packages/codegen/src/emitters/surface/surface.ts::surfaceOf`
+
+The surface facts of a node. A node whose surface was not derived throws rather than reading as having no builder.
+
+### `packages/codegen/src/emitters/surface/surface.ts::exportedIrKeyOf`
+
+The node's `irKey` when the `ir` plan exports the node, undefined otherwise. The key stays on the model, naming the kind whether or not an `ir` member exists; the surface decides which of them do.
+
+### `packages/codegen/src/emitters/surface/surface.ts::deriveSurface`
+
+Derives the surface once, after compile: the `ir` surface goes on the node map's bag and each node's builder paths on its own. A second call on the same node map throws.
+
+### `packages/codegen/src/emitters/surface/surface.ts::readFacts`
+
+```text
+/**
+ * Read opaque facts back as a typed record. VALIDATOR / DIAGNOSTICS ONLY —
+ * never call from compiler logic or an emitter's branching path.
+ */
+```
+
+### `packages/codegen/src/emitters/surface/surface.ts::IrSurface`
+
+What the model decided about `ir`: the keyed kinds (bundled and own-text), the flattened variant parents, the arm routes, the form routes, the plan, the kinds the plan exports and the spliced envelopes each slot takes.
+
+### `packages/codegen/src/emitters/surface/surface.ts::irSurfaceOf`
+
+The derived `ir` surface; a node map whose surface was not derived throws rather than deriving one on the spot, so every emitter reads the one surface the compilation decided.
+
+### `packages/codegen/src/emitters/surface/ir-surface.ts::deriveIrSurface`
+
+Derives the `ir` surface from a compiled node map. The derivations read hydrated slot values (the sub-factory walk's merge and seat shapes do), and each takes the previous ones' results. The kinds the plan exports (`exportedKindsOf`) and the spliced envelopes follow from the plan.
+
+### `packages/codegen/src/emitters/surface/ir-surface.ts::exportedKindsOf`
+
+The kinds the plan exports under a key of their own: the supertype groups, the flattened variant parents, and the bundle, keyword, own-text and pattern members.
+
+### `packages/codegen/src/emitters/surface/ir-surface.ts::resolveBuilderPaths`
+
+Resolves every node's builder path and alternates from its `OwnerRoutes`. The builder path is the node's own exported `irKey`, else its first declared route that resolves, else its contained route, else, when it is seated, its one supertype group; each route is composed through its owner's builder path. Every path is the node's own exported `irKey` followed by each route in `all` composed through each of its owner's paths, and the alternates are those paths other than the builder path, each spelled once. Paths are computed once per kind, so a route back into a kind being resolved has no answer: it throws, naming the cycle, rather than cutting the route and caching a result that depends on which kind was resolved first.
+
+### `packages/codegen/src/emitters/surface/spliced-envelopes.ts::splicedEnvelopesOf`
+
+The nonterminal slots a spliced envelope applies to, each with its envelope kind, across the whole node map. An envelope counts only when the plan exports it.
+
+### `packages/codegen/src/emitters/surface/trivia.ts::COMMENT_IR_KEY`
+
+The `ir` key a loose trivia string is built through: every grammar's `comment`.
+
+### `packages/codegen/src/emitters/surface/trivia.ts::TriviaSibling`
+
+A non-default arm of a polymorph with a full form: `lead`, the start-anchored regex of how its text can begin, `texts`, the same alternatives as literal texts when every one of them is a literal, and `builder`, the `ir` key that builds it (named in the refusal). A sibling with a pattern among its alternatives has no `texts`: it, and every sibling after it, is refused at runtime only, never at type level.
+
+### `packages/codegen/src/emitters/surface/trivia.ts::LeadAlternative`
+
+One way a kind's text can begin: a literal text or a pattern source. `siblingLeads` derives both the runtime regex and the typed `texts` from one list of these, so the two refusals read one fact. A pattern counts as literal only through a kind's `fixedLiteralText`; a pattern terminal never does.
+
+### `packages/codegen/src/emitters/surface/trivia.ts::TriviaForm`
+
+The kind a loose trivia string builds, the literal delimiters its full spelling carries (`open`, `close`; empty when the arm has none on that side), the coercer that builds it (the kind's `fromFunctionName`, which `ir.comment`'s coerce flavor also calls), and the sibling arms whose start a loose interior must not have.
+
+### `packages/codegen/src/emitters/surface/trivia.ts::defaultTriviaForm`
+
+The loose trivia form: the `comment` kind itself, or, when it is a supertype, its `arm.default` subtype; `open` and `close` are that kind's `fullForm` delimiters. Rust `line_comment` (`//`), python `comment` (`#`), typescript `comment_line` (`//`); none has a close. Undefined for a grammar with no `comment`; a default arm with no full form, or with a spelled delimiter, throws. There is no ranking across trivia kinds: a block or html comment is built only through its strict builder.
+
+When the default comment kind is a polymorph, every other arm is a sibling (`siblingLeads`). A loose interior that starts the way a sibling can is refused, because its rendered text would read back as that sibling, or at best be ambiguous with it. The check needs no lexer precedence: whether a sibling could start there is enough. Rust `line_comment` refuses `/…` (doc_outer), `!…` (doc_inner) and `//…` (extra_slashes); python `comment` and typescript `comment_line` have no siblings.
+
+### `packages/codegen/src/emitters/surface/trivia.ts::spelledTriviaTable`
+
+The comment kinds a trivia position can tell apart from text spelled in full, or the reason the grammar has no such table; `undefined` when the grammar has no `ir.comment`. A trivia position holds every comment kind, so text given to it does not say which kind it is. Where each kind opens with fixed text and no opening begins another's (`spelledFormsClash`), the opening picks the kind, and that is the only thing about the text that is inspected. The forms are the kinds of the `ir.comment` supertype that have a full form, each with every fixed text it may open and close with, ordered longest opening first, which is the order the run time matches in.
+
+A grammar whose `ir.comment` is one kind has nothing to choose between and gets a reason, not a table: its text goes to that kind's coercer as before. A kind with no full form takes no text and is left out.
+
+The table does not replace the default: text that matches no form is the default comment kind's content (`defaultTriviaForm`), so `' x'` is a line comment in every grammar that has one. What happens inside the picked kind is that kind's own surface. A polymorph parent picked by `//` still refuses text that reads as one of its other arms.
+
+The node model carries the table (`spelledTrivia`), where `sittir tool spelled-trivia` reads it.
+
+### `packages/codegen/src/emitters/surface/trivia.ts::spelledFormsClash`
+
+The sentence naming two kinds a trivia position cannot tell apart by how they open, or `undefined` when every pair is told apart. Two openings clash when one begins the other, which includes being equal, or when either is empty: a kind that opens with nothing (one whose only fixed text is a suffix) is opened by any text. Every spelling of a kind is checked against every spelling of each other kind.
+
+### `packages/codegen/src/emitters/surface/trivia.ts::siblingLeads`
+
+The non-default arms of a polymorph, each with its leading regex (the `leadSources` alternatives, compiled by `leadingRegex`) and its builder; none for a kind that is not a polymorph. A full-form coercer refuses an interior that starts the way one of them can. An arm with no `ir` key throws. The regex escapes the literals and groups the patterns; `texts` is set only when every alternative is a literal.
+
+### `packages/codegen/src/emitters/surface/trivia.ts::leadSources`
+
+The alternatives a kind's text can begin with (`LeadAlternative`): each literal, each pattern, and each symbol resolved through the node map. A kind that can begin empty throws, since any text could read as it, and so does one the node map cannot read.

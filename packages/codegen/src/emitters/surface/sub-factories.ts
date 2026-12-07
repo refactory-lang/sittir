@@ -29,6 +29,7 @@ import {
 import { lowerCamelCase } from '../../compiler/model/casing.ts';
 import type { KindEnumEntry } from '../kind-discriminant.ts';
 import { valueStorageOf } from '../../compiler/model/field-storage.ts';
+import { exportedIrKeyOf } from './surface.ts';
 
 export interface ValueArm {
 	readonly via: 'value';
@@ -449,7 +450,7 @@ export function tupleSeatOf(node: AssembledNode, nodeMap: NodeMap): readonly Fla
 		const group = nodeMap.nodes.get(storageKindOfRef(value.node));
 		if (group === undefined || !group.seated) continue;
 		if (group.rawFactoryName === undefined) continue;
-		if (parentShape === 'forwarded' && group.irKey !== undefined) continue;
+		if (parentShape === 'forwarded' && exportedIrKeyOf(group, nodeMap) !== undefined) continue;
 		const shape = classifyFactoryShape(group, nodeMap);
 		if (shape !== 'spread' && shape !== 'elements' && !(shape === 'forwarded' && forwardsToSpreadTarget(group, nodeMap, true))) continue;
 		seats.push({ slot, group });

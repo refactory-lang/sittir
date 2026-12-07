@@ -34,6 +34,7 @@ import {
 import type { KindParserMetadata, ReservedWordsets } from '../compiler/types.ts';
 import { grammarRootNames } from '../util/reachable-rules.ts';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/common/error-kind';
+import { compareOrdinal } from '../util/ordinal.ts';
 
 export interface ParserSymbolTable {
 	readonly symbols: ReadonlyMap<string, CEnumEntry>;
@@ -543,6 +544,10 @@ function unionFoldsOf(
 		for (const raw of raws) if (named(raw) && byId.get(raw)!.parser?.keyword !== true) unions.set(raw, shown);
 	}
 	return unions;
+}
+
+export function orderKindEntries<T extends { readonly id: number; readonly kind: string }>(entries: T[]): T[] {
+	return entries.sort((a, b) => a.id - b.id || compareOrdinal(a.kind, b.kind));
 }
 
 export function collectGeneratedKindEntries(tables: Omit<GeneratedIdTables, 'parser'>): readonly GeneratedKindEntry[] {

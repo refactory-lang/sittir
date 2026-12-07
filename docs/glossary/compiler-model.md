@@ -1881,14 +1881,6 @@ The public-symbol kind id link stamped on a list's separator string, or `undefin
 
 The kind's key in the engine's kind-type map (`TypeKeyOf`, `engine.types`), stamped by `resolveIrKeys` for every node. It is the key `irKey` resolved to before the plan narrowed `irKey` to exported builders, so a kind with a parser id keeps its type key whether or not `ir` builds it.
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::builderPath`
-
-The path from `ir` to the builder for this kind (`ir.lineComment.docOuter` is `['lineComment', 'docOuter']`), undefined when no builder exists. `stampIrSurface` stamps it once the plan is known (`resolveBuilderPaths`); consumers read it rather than resolving a path from names.
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::builderPathAlternates`
-
-Every other `ir` path that builds this kind, present only when there is one: each owner route composed through each of the owner's own paths, and every supertype group the kind is a member of. A kind two owners declare (python `parenthesized_import_list`, under `futureImportStatement` and `importFromStatement`) lists both, and through each of them the `simpleStatement` group path to that owner. Paths under `strict`, `coerce` and the `synonym` role map are not routes.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::rule`
 
 ```text
@@ -4572,50 +4564,6 @@ The outermost kinds that hold `lineBreakTerminated` (`outermostEnds`). They reac
 
 The kinds a predicate holds for that are not reached through the end edge (`lineEnds`) of another kind it holds for: the outermost of each chain, so a line end is held once, after the enclosing kind. `lineTerminatedKinds` and `lineBreakTerminatedKinds` both select through it.
 
-### `packages/codegen/src/compiler/model/trivia.ts::COMMENT_IR_KEY`
-
-The `ir` key a loose trivia string is built through: every grammar's `comment`.
-
-### `packages/codegen/src/compiler/model/trivia.ts::TriviaForm`
-
-The kind a loose trivia string builds, the literal delimiters its full spelling carries (`open`, `close`; empty when the arm has none on that side), the coercer that builds it (the kind's `fromFunctionName`, which `ir.comment`'s coerce flavor also calls), and the sibling arms whose start a loose interior must not have.
-
-### `packages/codegen/src/compiler/model/trivia.ts::TriviaSibling`
-
-A non-default arm of a polymorph with a full form: `lead`, the start-anchored regex of how its text can begin, `texts`, the same alternatives as literal texts when every one of them is a literal, and `builder`, the `ir` key that builds it (named in the refusal). A sibling with a pattern among its alternatives has no `texts`: it, and every sibling after it, is refused at runtime only, never at type level.
-
-### `packages/codegen/src/compiler/model/trivia.ts::LeadAlternative`
-
-One way a kind's text can begin: a literal text or a pattern source. `siblingLeads` derives both the runtime regex and the typed `texts` from one list of these, so the two refusals read one fact. A pattern counts as literal only through a kind's `fixedLiteralText`; a pattern terminal never does.
-
-### `packages/codegen/src/compiler/model/trivia.ts::spelledTriviaTable`
-
-The comment kinds a trivia position can tell apart from text spelled in full, or the reason the grammar has no such table; `undefined` when the grammar has no `ir.comment`. A trivia position holds every comment kind, so text given to it does not say which kind it is. Where each kind opens with fixed text and no opening begins another's (`spelledFormsClash`), the opening picks the kind, and that is the only thing about the text that is inspected. The forms are the kinds of the `ir.comment` supertype that have a full form, each with every fixed text it may open and close with, ordered longest opening first, which is the order the run time matches in.
-
-A grammar whose `ir.comment` is one kind has nothing to choose between and gets a reason, not a table: its text goes to that kind's coercer as before. A kind with no full form takes no text and is left out.
-
-The table does not replace the default: text that matches no form is the default comment kind's content (`defaultTriviaForm`), so `' x'` is a line comment in every grammar that has one. What happens inside the picked kind is that kind's own surface. A polymorph parent picked by `//` still refuses text that reads as one of its other arms.
-
-The node model carries the table (`spelledTrivia`), where `sittir tool spelled-trivia` reads it.
-
-### `packages/codegen/src/compiler/model/trivia.ts::spelledFormsClash`
-
-The sentence naming two kinds a trivia position cannot tell apart by how they open, or `undefined` when every pair is told apart. Two openings clash when one begins the other, which includes being equal, or when either is empty: a kind that opens with nothing (one whose only fixed text is a suffix) is opened by any text. Every spelling of a kind is checked against every spelling of each other kind.
-
-### `packages/codegen/src/compiler/model/trivia.ts::defaultTriviaForm`
-
-The loose trivia form: the `comment` kind itself, or, when it is a supertype, its `arm.default` subtype; `open` and `close` are that kind's `fullForm` delimiters. Rust `line_comment` (`//`), python `comment` (`#`), typescript `comment_line` (`//`); none has a close. Undefined for a grammar with no `comment`; a default arm with no full form, or with a spelled delimiter, throws. There is no ranking across trivia kinds: a block or html comment is built only through its strict builder.
-
-When the default comment kind is a polymorph, every other arm is a sibling (`siblingLeads`). A loose interior that starts the way a sibling can is refused, because its rendered text would read back as that sibling, or at best be ambiguous with it. The check needs no lexer precedence: whether a sibling could start there is enough. Rust `line_comment` refuses `/…` (doc_outer), `!…` (doc_inner) and `//…` (extra_slashes); python `comment` and typescript `comment_line` have no siblings.
-
-### `packages/codegen/src/compiler/model/trivia.ts::siblingLeads`
-
-The non-default arms of a polymorph, each with its leading regex (the `leadSources` alternatives, compiled by `leadingRegex`) and its builder; none for a kind that is not a polymorph. A full-form coercer refuses an interior that starts the way one of them can. An arm with no `ir` key throws. The regex escapes the literals and groups the patterns; `texts` is set only when every alternative is a literal.
-
-### `packages/codegen/src/compiler/model/trivia.ts::leadSources`
-
-The alternatives a kind's text can begin with (`LeadAlternative`): each literal, each pattern, and each symbol resolved through the node map. A kind that can begin empty throws, since any text could read as it, and so does one the node map cannot read.
-
 ### `packages/codegen/src/compiler/model/trivia.ts::emptyForms`
 
 The kinds a builder can make with nothing in them, keyed by kind: every compound with a factory and an inner side (`innerKinds`). Having an inner gap already means the kind realizes empty, so no emitter checks emptiness again. Each gets an `Empty<TypeName>` form, and it throws when another kind already names that type. The result is cached per node map because five emitters read it.
@@ -5317,10 +5265,6 @@ The configuration of the site preferences.
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::unit`
 
 Whether the node is a unit, read from its classification.
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::splicedEnvelope`
-
-The envelope kind name a spliced slot admits, when it has one.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::optionDefaultSubtype`
 

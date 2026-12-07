@@ -1,6 +1,7 @@
 import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import type { VariantChild } from './variant-structural.ts';
 import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf } from './model/node-map.ts';
+import { opaqueFacts } from './opaque-facts.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
 
 import {
@@ -358,6 +359,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 
 	const assembled: AssembledNodeMap = {
 		name: normalized.name,
+		metadata: opaqueFacts({}),
 		root: normalized.root,
 		nodes,
 		nodeByRuleId,

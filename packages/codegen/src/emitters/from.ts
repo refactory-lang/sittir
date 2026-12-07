@@ -24,7 +24,7 @@ import type {
 
 type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
-import { siblingLeads, type TriviaSibling } from '../compiler/model/trivia.ts';
+
 import { endsAChain, wrapperChainOfSlot } from './surface/wrapper-chain.ts';
 import {
 	finalSeatOf,
@@ -108,6 +108,8 @@ import type { NodeOrTerminal } from '../compiler/model/node-map.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { expandAndDedupeContentTypes, slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { keywordPresenceKind, resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
+import { siblingLeads } from './surface/trivia.ts';
+import type { TriviaSibling } from './surface/trivia.ts';
 
 export interface EmitFromConfig {
 	grammar: string;

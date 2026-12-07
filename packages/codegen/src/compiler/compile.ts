@@ -2,7 +2,7 @@ import { evaluatePackage, readsGrammarBindings, type PackageEvaluationOptions } 
 import { loadPackageIdTables } from './generated-metadata.ts';
 import { assertPackageBindingsFresh } from '../bindings/module.ts';
 import type { GrammarPackage } from '../grammars.ts';
-import { stampIrSurface } from '../emitters/surface/ir-surface.ts';
+import { stampReservedWordsets } from './model/reserved-wordsets.ts';
 import { hydrateSlotRefs, type AssembledNodeMap } from './assemble.ts';
 import { conflictRecords } from './diagnostics/conflicts.ts';
 import { dynamicPrecedenceRecords } from './diagnostics/dynamic-precedence.ts';
@@ -11,7 +11,7 @@ import { blockedRecords, CompilePhaseFailed, expectationsInEitherSpelling, colle
 import type { SlotGroupingDiagnostic } from './diagnostics/slot-grouping.ts';
 import { DiagnosticSink, EmitHaltedError, type GrammarDiagnostic } from '../types/diagnostics.ts';
 import type { RawGrammar, LinkedGrammar, NormalizedGrammar } from './types.ts';
-import { predictedIdTablesOf, type GeneratedIdTables } from '../dsl/symbol-table.ts';
+import { collectGeneratedKindEntries, orderKindEntries, predictedIdTablesOf, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { diagnoseEvaluationStages, type StageDiagnoses } from './stage.ts';
 import { authoredRuleNames, diagnoseRuleCauses } from './diagnostics/rule-causes.ts';
 import { diagnosePatchSites, labelPatchSites } from './diagnostics/patch-sites.ts';
@@ -61,7 +61,7 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 		reportedAbsentNames: nodeMap.droppedKinds,
 		grammar
 	});
-	stampIrSurface(nodeMap, linked.generatedIdTables);
+	stampReservedWordsets(nodeMap, orderKindEntries([...collectGeneratedKindEntries(linked.generatedIdTables)]));
 	if (!bound) nodeMap.unbound = true;
 
 	return {

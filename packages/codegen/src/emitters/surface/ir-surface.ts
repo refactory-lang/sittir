@@ -1,8 +1,9 @@
 import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
-import { stampSplicedEnvelopes } from './spliced-envelopes.ts';
-import { findOwnKindEntry, type GeneratedIdTables } from '../../dsl/symbol-table.ts';
+import { splicedEnvelopesOf } from './spliced-envelopes.ts';
+import { irSurfaceOf, surfaceOf, type IrSurface, type SurfaceFacts } from './surface.ts';
+import { findOwnKindEntry } from '../../dsl/symbol-table.ts';
 import {
 	storageNodeOf,
 	AbstractAssembledCompound,
@@ -28,7 +29,6 @@ import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../kind
 import { lowerCamelCase } from '../../compiler/model/casing.ts';
 import { supertypeMemberName } from '../../dsl/arm-names.ts';
 import { classifyFactoryEmission, classifyFromEmission, isAuthoredSupertype, ownTextLeaf } from '../shared.ts';
-import { stampReservedWordsets } from '../../compiler/model/reserved-wordsets.ts';
 import { subFactoriesOf, variantArmsOf, type SubFactory, type SubFactoryDiagnostic } from './sub-factories.ts';
 import { isValidIdent } from '../../util/identifier-shape.ts';
 
@@ -313,7 +313,10 @@ export function seatedFormKinds(nodeMap: NodeMap): ReadonlySet<string> {
 	const flattenedByKind = new Map(surface.flattened.map((parent) => [parent.node.kind, parent]));
 	const flattenedByKey = new Map(surface.flattened.map((parent) => [parent.key, parent]));
 	const roots = new Map<string, AssembledNode>();
-	for (const node of nodeMap.nodes.values()) if (node.builderPath?.length === 1) roots.set(node.builderPath[0]!, node);
+	for (const node of nodeMap.nodes.values()) {
+		const path = surfaceOf(node).builderPath;
+		if (path?.length === 1) roots.set(path[0]!, node);
+	}
 	const hopOf = (host: AssembledNode, name: string): { readonly child: AssembledNode; readonly seated: boolean } | undefined => {
 		const variant = flattenedByKind.get(host.kind)?.variants.find((route) => route.name === name);
 		if (variant !== undefined) return { child: variant.nestedParentKey === undefined ? variant.child : flattenedByKey.get(variant.nestedParentKey)!.node, seated: false };
@@ -323,7 +326,7 @@ export function seatedFormKinds(nodeMap: NodeMap): ReadonlySet<string> {
 	};
 	const seated = new Set<string>();
 	for (const node of nodeMap.nodes.values()) {
-		const path = node.builderPath;
+		const path = surfaceOf(node).builderPath;
 		if (path === undefined || path.length < 2) continue;
 		let host = roots.get(path[0]!);
 		let throughSeat = false;
@@ -556,36 +559,31 @@ function deriveIrPlan(
 	};
 }
 
-export interface IrSurface {
-	readonly bundles: readonly IrKeyedNode[];
-	readonly ownText: readonly IrKeyedNode[];
-	readonly flattened: readonly FlattenedVariantParent[];
-	readonly armRoutes: ArmRoutes;
-	readonly formRoutes: ReadonlyMap<string, readonly FormRoute[]>;
-	readonly plan: IrPlan;
-}
-
-export function stampIrSurface(nodeMap: NodeMap, generatedIdTables: GeneratedIdTables): void {
-	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
-	stampReservedWordsets(nodeMap, kindEntries);
+export function deriveIrSurface(nodeMap: NodeMap, kindEntries: KindEntries): IrSurface {
 	const keyed = irKeyedNodes(nodeMap, kindEntries);
 	const bundles = keyed.filter((entry) => !hasOneSurface(entry.node));
 	const ownText = keyed.filter((entry) => hasOneSurface(entry.node));
 	const flattened = deriveFlattenedVariantParents(nodeMap, kindEntries, bundles);
 	const armRoutes = deriveArmRoutes(nodeMap, kindEntries, bundles, flattened);
 	const plan = deriveIrPlan(nodeMap, kindEntries, bundles, ownText, flattened);
-	nodeMap.irSurface = { bundles, ownText, flattened, armRoutes, formRoutes: deriveFormRoutes(armRoutes, nodeMap), plan };
-	const exported = exportedNodesOf(plan);
-	for (const node of nodeMap.nodes.values()) if (!exported.has(node)) node.irKey = undefined;
-	resolveBuilderPaths(nodeMap.name, nodeMap.nodes.values(), ownerRoutesOf(nodeMap, flattened, armRoutes, plan));
-	stampSplicedEnvelopes(nodeMap);
+	const exported = exportedKindsOf(plan);
+	return {
+		bundles,
+		ownText,
+		flattened,
+		armRoutes,
+		formRoutes: deriveFormRoutes(armRoutes, nodeMap),
+		plan,
+		exported,
+		splicedEnvelopes: splicedEnvelopesOf(nodeMap, exported)
+	};
 }
 
-function exportedNodesOf(plan: IrPlan): ReadonlySet<AssembledNode> {
-	return new Set<AssembledNode>([
-		...plan.groups.map((group) => group.node),
-		...plan.variantParents.map((parent) => parent.node),
-		...[plan.bundles, plan.keywords, plan.ownText, plan.patterns].flatMap((members) => members.map((member) => member.node))
+function exportedKindsOf(plan: IrPlan): ReadonlySet<string> {
+	return new Set<string>([
+		...plan.groups.map((group) => group.node.kind),
+		...plan.variantParents.map((parent) => parent.node.kind),
+		...[plan.bundles, plan.keywords, plan.ownText, plan.patterns].flatMap((members) => members.map((member) => member.node.kind))
 	]);
 }
 
@@ -599,7 +597,7 @@ export interface OwnerRoutes {
 	readonly contained: ReadonlyMap<string, OwnerRoute>;
 	readonly grouped: ReadonlyMap<string, OwnerRoute>;
 }
-function ownerRoutesOf(nodeMap: NodeMap, flattened: readonly FlattenedVariantParent[], armRoutes: ArmRoutes, plan: IrPlan): OwnerRoutes {
+export function ownerRoutesOf(nodeMap: NodeMap, flattened: readonly FlattenedVariantParent[], armRoutes: ArmRoutes, plan: IrPlan): OwnerRoutes {
 	const containers = containersOf(nodeMap);
 	const all = new Map<string, OwnerRoute[]>();
 	const declared = new Map<string, OwnerRoute[]>();
@@ -647,7 +645,13 @@ function isSoleContainer(containers: ReadonlyMap<string, ReadonlySet<string>>, p
 	return set?.size === 1 && set.has(parent);
 }
 
-export function resolveBuilderPaths(grammar: string, nodes: Iterable<AssembledNode>, owners: OwnerRoutes): void {
+export function resolveBuilderPaths(
+	grammar: string,
+	nodes: Iterable<AssembledNode>,
+	owners: OwnerRoutes,
+	exported: ReadonlySet<string>
+): ReadonlyMap<string, SurfaceFacts> {
+	const keyOf = (node: AssembledNode): string | undefined => (exported.has(node.kind) ? node.irKey : undefined);
 	const resolved = new Map<string, readonly (readonly string[])[]>();
 	const pathsOf = (node: AssembledNode, visiting: readonly string[]): readonly (readonly string[])[] => {
 		const known = resolved.get(node.kind);
@@ -655,7 +659,8 @@ export function resolveBuilderPaths(grammar: string, nodes: Iterable<AssembledNo
 		if (visiting.includes(node.kind)) {
 			throw emitShapeFailure({ code: 'owner-route-cycle', message: `ir surface: '${grammar}' has a cycle of owner routes (${[...visiting.slice(visiting.indexOf(node.kind)), node.kind].join(' → ')})` });
 		}
-		const own = node.irKey === undefined ? [] : [[node.irKey]];
+		const ownKey = keyOf(node);
+		const own = ownKey === undefined ? [] : [[ownKey]];
 		const routed = (owners.all.get(node.kind) ?? []).flatMap((route) => pathsOf(route.parent, [...visiting, node.kind]).map((path) => [...path, route.name]));
 		const paths = [...own, ...routed];
 		resolved.set(node.kind, paths);
@@ -671,13 +676,14 @@ export function resolveBuilderPaths(grammar: string, nodes: Iterable<AssembledNo
 		if (primaries.has(node.kind)) return primaries.get(node.kind);
 		const declared = (owners.declared.get(node.kind) ?? []).map(through).find((path) => path !== undefined);
 		const primary =
-			(node.irKey === undefined ? undefined : [node.irKey]) ??
+			(keyOf(node) === undefined ? undefined : [keyOf(node)!]) ??
 			declared ??
 			through(owners.contained.get(node.kind)) ??
 			(node.seated ? through(owners.grouped.get(node.kind)) : undefined);
 		primaries.set(node.kind, primary);
 		return primary;
 	};
+	const facts = new Map<string, SurfaceFacts>();
 	for (const node of nodes) {
 		const all = pathsOf(node, []);
 		const path = primaryOf(node);
@@ -688,13 +694,7 @@ export function resolveBuilderPaths(grammar: string, nodes: Iterable<AssembledNo
 			spelled.add(key);
 			return true;
 		});
-		node.builderPath = path;
-		node.builderPathAlternates = alternates.length > 0 ? alternates : undefined;
+		facts.set(node.kind, { builderPath: path, builderPathAlternates: alternates.length > 0 ? alternates : undefined });
 	}
-}
-
-export function irSurfaceOf(nodeMap: NodeMap): IrSurface {
-	const surface = nodeMap.irSurface;
-	if (surface === undefined) throw new Error(`ir surface: '${nodeMap.name}' was not stamped (compileGrammar stamps it once slot refs are hydrated)`);
-	return surface;
+	return facts;
 }

@@ -1,6 +1,6 @@
 import { PORTABLE_SURFACE_FILE, PORTABLE_TABLE_FILE, grammarNodeTypeName, grammarTypePrefix, languageApiName, moduleSpecifier } from '../grammars.ts';
-import { spelledTriviaTable } from '../compiler/model/trivia.ts';
 import type { NodeMap } from '../compiler/types.ts';
+import { spelledTriviaTable } from './surface/trivia.ts';
 import { ownTextLeaf } from './shared.ts';
 import { BUILDER_TABLES, irModuleOf } from './overlays/module.ts';
 

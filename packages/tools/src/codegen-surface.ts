@@ -47,6 +47,7 @@ const MODULES = {
 	compile: '../../codegen/src/compiler/compile.ts',
 	patchSites: '../../codegen/src/compiler/diagnostics/patch-sites.ts',
 	opaqueFacts: '../../codegen/src/compiler/opaque-facts.ts',
+	surface: '../../codegen/src/emitters/surface/surface.ts',
 	nodeTypesLoader: '../../codegen/src/validate/node-types-loader.ts',
 	nativeBinaryFreshness: '../../codegen/src/scripts/native-binary-freshness.ts',
 	renderModulePaths: '../../codegen/src/emitters/render-module-paths.ts',
@@ -106,6 +107,7 @@ export interface CodegenSurface {
 	compile: typeof import('../../codegen/src/compiler/compile.ts');
 	patchSites: typeof import('../../codegen/src/compiler/diagnostics/patch-sites.ts');
 	opaqueFacts: typeof import('../../codegen/src/compiler/opaque-facts.ts');
+	surface: typeof import('../../codegen/src/emitters/surface/surface.ts');
 	nodeTypesLoader: typeof import('../../codegen/src/validate/node-types-loader.ts');
 	nativeBinaryFreshness: typeof import('../../codegen/src/scripts/native-binary-freshness.ts');
 	renderModulePaths: typeof import('../../codegen/src/emitters/render-module-paths.ts');
@@ -226,8 +228,8 @@ export type DelimiterFacetRole = import('../../codegen/src/compiler/model/node-m
 export type SerializedNodeModel = import('../../codegen/src/emitters/node-model.ts').SerializedNodeModel;
 export type RawNodeEntry = import('../../codegen/src/validate/node-types-loader.ts').RawNodeEntry;
 export type OpaqueFacts = import('../../codegen/src/compiler/opaque-facts.ts').OpaqueFacts;
-export type SpelledTriviaForm = import('../../codegen/src/compiler/model/trivia.ts').SpelledTriviaForm;
-export type SpelledTriviaTable = import('../../codegen/src/compiler/model/trivia.ts').SpelledTriviaTable;
+export type SpelledTriviaForm = import('../../codegen/src/emitters/surface/trivia.ts').SpelledTriviaForm;
+export type SpelledTriviaTable = import('../../codegen/src/emitters/surface/trivia.ts').SpelledTriviaTable;
 export type LlvmTool = import('../../codegen/src/scripts/native-binary-freshness.ts').LlvmTool;
 
 // ---------------------------------------------------------------------------
@@ -256,12 +258,14 @@ export async function compileNodeMap(grammar: string, options: { readonly unboun
 	return (await compileGrammarOf(grammar, options)).nodeMap;
 }
 
-/** Compile one grammar, unbound when asked, with the id tables its evaluation reads. */
+/** Compile one grammar, unbound when asked, with the id tables its evaluation reads, and derive its surface. */
 export async function compileGrammarOf(grammar: string, options: { readonly unbound?: boolean } = {}): Promise<Compilation> {
-	return invoke('compile', 'compileGrammar', {
+	const compilation = await invoke('compile', 'compileGrammar', {
 		package: await invoke('grammars', 'grammarPackage', grammar),
 		evaluation: { unbound: options.unbound }
 	});
+	await invoke('surface', 'deriveSurface', compilation);
+	return compilation;
 }
 
 export const { storageNodeOf } = await load('modelNodeMap');
