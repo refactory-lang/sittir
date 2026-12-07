@@ -132,16 +132,21 @@ Named among its slot's admitted leaf kinds, every leaf's kind fits in 4 bits:
 
 ### What one cell could hold
 
-A parsed cell has 30 value bits under its 2-bit tag. The census counts each span by the bits its length takes and the bits its start takes counted from its holder's start (`span_bits`), so any packing can be costed. For a leaf, 4 bits name its kind among its slot's admitted leaf kinds, leaving 26 for its length and offset; a captured text has no kind, leaving 30:
+A parsed cell has 30 value bits under its 2-bit tag. The census counts each span by the bits its length takes and the bits its start takes counted from its holder's start (`span_bits`), so any packing can be costed. Two packings for a leaf: its span alone, 30 bits for its length and offset; or its span with a 4-bit index naming its kind among its slot's admitted leaf kinds, 26 bits left. A captured text has no kind:
 
-| corpus | leaf cells | not fitting 11-bit length, 15-bit offset | not fitting 10 / 16 | largest length, offset (bits) | captured texts | not fitting 14 / 16 | largest length, offset (bits) |
+| corpus | leaf cells | span alone: not fitting 14-bit length, 16-bit offset | with a kind index: not fitting 11 / 15 | largest length, offset (bits) | captured texts | not fitting 14 / 16 | largest length, offset (bits) |
 |---|---|---|---|---|---|---|---|
-| matter.js | 573,641 | 0 | 4 | 11, 14 | 77,365 | 0 | 14, 6 |
-| next.js | 1,015,578 | 55 | 326 | 16, 16 | 71,449 | 0 | 12, 3 |
-| matter.js halved | 42,685 | 0 | 2 | 11, 12 | 6,236 | 0 | 13, 6 |
+| matter.js | 573,641 | 0 | 0 | 11, 14 | 77,365 | 0 | 14, 6 |
+| next.js | 1,015,578 | 4 | 55 | 16, 16 | 71,449 | 0 | 12, 3 |
+| matter.js halved | 42,685 | 0 | 0 | 11, 12 | 6,236 | 0 | 13, 6 |
 | each paired corpus | 220 to 1,287 | 0 | 0 | at most 7, 7 | 7 to 606 | 0 | at most 7, 5 |
 
-So a one-word cell holding a slot-relative kind index, a length and an offset from its holder's start would hold all but 55 of 1.6 million leaves, which would need an overflow form, and every captured text. Two facts it relies on are not stored today: the slot's admitted leaf kinds in an order the cell can index (the generated slot contract holds them, not the arena), and the holder's start, which today is in its side record's `at`.
+So a one-word cell holds a leaf's span, counted from its holder's start, for all but 4 of 1.6 million leaves, and every captured text; the rest would need an overflow form. The span is not what decides the design: the kind is.
+
+- A kind index in the cell departs from the user's ruling of 2026-12-02: a leaf cell carries no kind, parsed or built, and the row holds the decided kind. It would also need a built leaf's cell to say whether it holds the same index or leaves the kind to its text entry, as the ruling's symmetry asks.
+- Without it, a span-only cell gives the kind only where its slot admits one leaf kind (12% of leaves on matter.js, 19% on next.js); every other leaf's kind needs an entry that holds it.
+
+Either way two facts are not stored today: the holder's start, now in its side record's `at`, and, for a kind index or a slot that decides its kind, the slot's admitted leaf kinds in an order a cell can index (the generated slot contract holds them, not the arena).
 
 ### Parsed and built layouts
 

@@ -154,9 +154,8 @@ table(
 );
 
 const VALUE_BITS = 30;
-const KIND_INDEX_BITS = { leaf: 4, text: 0 };
-const fits = (t, form, lengthBits) => {
-	const offsetBits = VALUE_BITS - KIND_INDEX_BITS[form] - lengthBits;
+const fits = (t, form, kindBits, lengthBits) => {
+	const offsetBits = VALUE_BITS - kindBits - lengthBits;
 	let all = 0;
 	let fit = 0;
 	for (const [key, count] of Object.entries(t.textref.span_bits ?? {})) {
@@ -167,20 +166,24 @@ const fits = (t, form, lengthBits) => {
 	}
 	return { all, fit };
 };
-for (const form of ['leaf', 'text']) {
-	const splits = [6, 8, 10, 12];
+for (const [form, kindBits, title] of [
+	['leaf', 4, 'One-word leaf cells with a 4-bit slot-relative kind index'],
+	['leaf', 0, 'One-word leaf cells holding the span alone'],
+	['text', 0, 'One-word captured-text cells']
+]) {
+	const splits = [8, 10, 12, 14].filter((length) => length < VALUE_BITS - kindBits);
 	table(
-		`One-word ${form} cells: ${VALUE_BITS} value bits, ${KIND_INDEX_BITS[form]} for a slot-relative kind index, the rest a length and an offset from the holder's start`,
-		['grammar corpus', 'cells', ...splits.map((length) => `length ${length} / offset ${VALUE_BITS - KIND_INDEX_BITS[form] - length} bits`), 'best split'],
+		`${title}: of ${VALUE_BITS} value bits, ${kindBits} for a kind, the rest a length and an offset from the holder's start`,
+		['grammar corpus', 'cells', ...splits.map((length) => `length ${length} / offset ${VALUE_BITS - kindBits - length} bits`), 'best split'],
 		lines.map((t) => {
-			const shares = splits.map((length) => fits(t, form, length));
+			const shares = splits.map((length) => fits(t, form, kindBits, length));
 			let best = { length: 0, fit: -1 };
-			for (let length = 1; length < VALUE_BITS - KIND_INDEX_BITS[form]; length++) {
-				const { fit } = fits(t, form, length);
+			for (let length = 1; length < VALUE_BITS - kindBits; length++) {
+				const { fit } = fits(t, form, kindBits, length);
 				if (fit > best.fit) best = { length, fit };
 			}
 			const all = shares[0].all;
-			return [label(t), n(all), ...shares.map(({ fit }) => pct(fit, all)), `${best.length} / ${VALUE_BITS - KIND_INDEX_BITS[form] - best.length}: ${pct(best.fit, all)}`];
+			return [label(t), n(all), ...shares.map(({ fit }) => `${pct(fit, all)} (${n(all - fit)} not)`), `${best.length} / ${VALUE_BITS - kindBits - best.length}: ${n(all - best.fit)} not`];
 		})
 	);
 }
