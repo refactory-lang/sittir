@@ -1,5 +1,6 @@
 import type { NodeMap } from './types.ts';
 import {
+	storageNodeOf,
 	kindsOf,
 	isMultiple,
 	AssembledSupertype,
@@ -58,7 +59,7 @@ function buildSingularAdjacency(nodeMap: NodeMap): Map<string, Set<string>> {
 
 	const kindOfTypeName = new Map<string, string>();
 	for (const [kind, node] of nodeMap.nodes) {
-		if (node instanceof AssembledSupertype) {
+		if (storageNodeOf(node) instanceof AssembledSupertype) {
 			kindOfTypeName.set(node.typeName, kind);
 		}
 	}
@@ -66,8 +67,9 @@ function buildSingularAdjacency(nodeMap: NodeMap): Map<string, Set<string>> {
 	for (const [kind, node] of nodeMap.nodes) {
 		if (!adjacency.has(kind)) adjacency.set(kind, new Set());
 
-		if (node instanceof AssembledSupertype) {
-			const supertype = node as AssembledSupertype;
+		const nodeStorage = storageNodeOf(node);
+		if (nodeStorage instanceof AssembledSupertype) {
+			const supertype = nodeStorage;
 			for (const subKind of supertype.subtypeNames) {
 				addEdge(kind, subKind);
 			}
@@ -99,7 +101,7 @@ function buildSingularAdjacency(nodeMap: NodeMap): Map<string, Set<string>> {
 }
 
 function structuralSingularSlots(node: AssembledNode): readonly AssembledNonterminal[] {
-	return node.slots.filter((slot) => !isMultiple(slot));
+	return storageNodeOf(node).slots.filter((slot) => !isMultiple(slot));
 }
 
 function tarjanSCC(adjacency: ReadonlyMap<string, ReadonlySet<string>>): {

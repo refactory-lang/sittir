@@ -94,6 +94,10 @@ Stamps each external's declared structural-whitespace role (`externalRoles`) on 
  * @param ctx - The Assemble phase context; `ctx.grammar` (`Grammar<'simplify'>`
  *   = {@link SimplifiedGrammar}) is the input container — folded in per §2
  *   (formerly a separate `normalized` positional param).
+ *
+ * Each alias over a visible kind is built in the main loop; the kind-id table
+ * is filled right after the anonymous nodes are collected, and every alias's
+ * storage node is read once, so a missing storage fails here.
  */
 ```
 
@@ -6697,6 +6701,8 @@ It applies only the lifts `validateGroupsConfig` keeps and returns the issues of
 
 Why one refine form cannot apply to a kind, or `undefined` when every path resolves to a choice and every selection names one of its branches (`resolveRefinePath`, `validateSelection`). The first failing path or selection (`ConfigError`) is the issue. Link records it as `refine-config-invalid` and keeps the kind's other forms, so an inconsistent declaration drops only itself.
 
+A form's field segments (`'<field>:'`) name the field as the declaring layer wrote it. A later layer's field rename doesn't follow into them: a bindings capture on a field renames that field, but the layer's records follow only kind renames (`RECORD_RENAMES`). So a form on a field a bindings capture renames is refused at one of two checks. Keyed by the old name, this check refuses it, because the composed grammar holds the field under its new name. Keyed by the new name, the declaring layer refuses it, because that layer has no field by that name. A form belongs on a field no bindings capture renames. Where a capture must rename the field, the form's distinction is read through the capture instead.
+
 ### `packages/codegen/src/compiler/link.ts::resolveRefinePath`
 
 ```text
@@ -7727,7 +7733,7 @@ A rule whose body becomes all text (`isAllTextShape`) once each spliceable refer
 
 Stamps each rule's `hidden` (`isSurfaceHiddenKind`) and each reference's `inline` (`dsl/rule-patterns.ts::inlinesAtReference`) from the parser catalog, asked through `catalogSymbolSource`. The word matcher is an argument: `link` pins it once, compiled from the spliced rules, before this stamp runs. A named ALIAS keeps its wrapped SYMBOL un-inlined, since the alias confers a node that must materialize.
 
-A named alias whose display is the grammar's word rule and whose content is a literal the link-pinned `wordMatcher` accepts and the catalog has a keyword row for is a relaxation site (`alias('print', $.identifier)`). The displays that count as word displays come from `dsl/rule-transforms.ts::wordDisplaysOf`, the recognizer enrich also uses. Its reference becomes the word symbol itself (or, for a word display, the word under that display), and the literal joins the grammar's `relaxedLiterals`, which link, normalize and the node map carry through unchanged. A choice that held such sites keeps one arm per distinct display (the word symbol itself counts as its own display), the one carrying the word's own variant label when several repeat, and a rule left as nothing but the word (python's `keyword_identifier`) is dissolved into it, so no slot lists a keyword kind the grammar relaxes. The enriched grammar, `grammar.json` and the parser are untouched: the aliases stay in place upstream, and only link's model drops the keyword arms.
+A named alias whose display is the grammar's word rule and whose content is a literal the link-pinned `wordMatcher` accepts and the catalog has a keyword row for is a relaxation site (`alias('print', $.identifier)`). Its reference becomes the word symbol carrying the literal in `relaxedKeywords`; a literal the grammar fixes as a name joins `fixedNameLiterals` instead. A choice that held such sites keeps one word arm, the one carrying the word's own variant label when several repeat, with the union of their relaxed keywords, and a rule left as nothing but the word (python's `keyword_identifier`) is dissolved into it, so no slot lists a keyword kind the grammar relaxes. Every reference to the word then carries the reserved wordsets in effect where it stands (`reservedWordsets`): the enclosing rule's `reserved(...)` wrapper, else `global`. The enriched grammar, `grammar.json` and the parser are untouched.
 
 ### `packages/codegen/src/compiler/collect-slots.ts::SlotDeriveCtx`
 
@@ -7817,7 +7823,7 @@ One node's canonical form at the compile boundary, applied bottom-up by `canonic
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::aliasEnvelopeStorages`
 
-The storage each alias envelope holds, keyed by the envelope.
+Maps each alias over a visible kind to its one storage. An alias over a supertype is left out and stays an `AssembledSupertypeEnvelope`; an alias with several storages is the `alias-envelope-storage-count` diagnostic.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::AliasStorage`
 
@@ -7834,14 +7840,6 @@ The literal the envelope stores, when its content is one.
 ### `packages/codegen/src/compiler/alias-envelopes.ts::AliasStorage::name`
 
 The name the envelope stores its content under.
-
-### `packages/codegen/src/compiler/alias-envelopes.ts::copyAliasEnvelopeBodies`
-
-Copies the bodies of alias envelopes into the grammar so each envelope has its own.
-
-### `packages/codegen/src/compiler/alias-envelopes.ts::linkAliasStorages`
-
-Links each alias envelope to its storage, so the envelope reads and writes through it.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::withAliasEnvelopeEntries`
 
@@ -7908,6 +7906,10 @@ Resolves a rule's references at link, recursively. SEQ, CHOICE, OPTIONAL, REPEAT
 ### `packages/codegen/src/compiler/link.ts::stampStaticRenderAs`
 
 Stamps the grammar's render-as literals and blanks into the rule map. It takes the `RenderAsStamps` table, which `LinkCtx` derives once from the render-as bodies (`literals` and `blanks`), and the kind entries. A symbol is a literal stamp when its name is a literal key, or when its string body matches a literal and its name ends with that key; this covers the names an evaluate-time rename gives a field's hidden rule. Each rule is rewritten through `rewriteRuleForStamp`: a stamped SYMBOL, or a FIELD around one, becomes the literal; a blank stamp becomes an empty CHOICE, and a choice member that is blank collapses to an OPTIONAL. Blank rules are dropped from the map. When the table has no literals and no blanks, the input is returned unchanged.
+
+### `packages/codegen/src/compiler/link.ts::isAliasRow`
+
+The one test between an alias row and a stamped union member: only an alias row carries a `parseName`. A stamped member has a `parseId` (the public symbol it is folded onto) and no `parseName`. A reader that treats `parseId` as a storage id asks this: a member's storage is its own `id`, an alias row's is `parseId ?? id`. The ALIAS-rule site of the literal canonicalization is not such a reader, since an alias node's `kindId` is the alias's own shown id and its storage is the content symbol's.
 
 ### `packages/codegen/src/compiler/rule-catalog.ts::reownedRuleId`
 

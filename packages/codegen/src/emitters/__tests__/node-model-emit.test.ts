@@ -47,7 +47,7 @@ describe('node-model emitter', () => {
 			{ ...nodeMap, displayUnions: new Map([['string_content', family]]) },
 			generatedIdTables
 		);
-		const shownAs = Object.fromEntries(model.nodes.map((node) => [node.kind, node.shownAs]));
+		const shownAs = Object.fromEntries(model.nodes.map((node) => [node.kind, 'shownAs' in node ? node.shownAs : undefined]));
 		expect(shownAs).toEqual({
 			string_content: undefined,
 			_string_chars: ['string_content'],

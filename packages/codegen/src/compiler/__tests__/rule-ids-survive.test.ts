@@ -4,6 +4,7 @@ import { absorbAlignedIds, absorbDroppedIds } from '../../dsl/rule-attrs.ts';
 import { attributeBuilder } from '../../dsl/builders.ts';
 import { compileGrammar } from '../compile.ts';
 import { flatten } from '../flatten.ts';
+import { storageNodeOf } from '../model/node-map.ts';
 import { grammarPackage } from '../../grammars.ts';
 import type { AnyRule, Rule, RuleId } from '../../types/rule.ts';
 
@@ -109,7 +110,7 @@ describe('rust rule ids survive normalize', () => {
 		const { nodeMap } = await compileGrammar({ package: grammarPackage('rust') });
 		const ids = idsWithin(nodeMap.normalizedRules);
 		for (const node of nodeMap.nodes.values())
-			for (const slot of node.slots ?? []) for (const id of slot.sourceRuleIds ?? []) ids.add(id);
+			for (const slot of storageNodeOf(node).slots ?? []) for (const id of slot.sourceRuleIds ?? []) ids.add(id);
 		reached = ids;
 	}, FULL_PIPELINE_TIMEOUT);
 

@@ -27,6 +27,11 @@ async function eventually(check: () => boolean): Promise<void> {
 	while (!check()) await pause(50);
 }
 
+async function settled(expected: readonly (readonly [number, boolean])[]): Promise<void> {
+	const deadline = Date.now() + 20000;
+	while (Date.now() < deadline && !expected.every(([pid, background]) => throttled(pid) === background)) await pause(20);
+}
+
 function pidLines(stream: Readable): (label: string, count?: number) => Promise<number[]> {
 	const lines: string[] = [];
 	let next = () => {};
@@ -382,10 +387,13 @@ it.runIf(darwin)('keeps what two holds took held until the last of them releases
 	const second = await within(holderProcess(root, state), 3000);
 	expect(second).toBeDefined();
 	if (second === undefined) return;
+	await settled([[plain!, true], [deliberate!, true]]);
 	expect([throttled(plain!), throttled(deliberate!)]).toEqual([true, true]);
 	await stop(first);
+	await settled([[plain!, true], [deliberate!, true]]);
 	expect([throttled(plain!), throttled(deliberate!)]).toEqual([true, true]);
 	await stop(second);
+	await settled([[plain!, false], [deliberate!, true]]);
 	expect([throttled(plain!), throttled(deliberate!)]).toEqual([false, true]);
 });
 
@@ -550,10 +558,13 @@ it.runIf(darwin)('neither holds nor gives back a process already in the backgrou
 	const { root, work } = await fakeSession(dir);
 	const [plain, deliberate] = work;
 	demote(deliberate!);
+	await settled([[plain!, false], [deliberate!, true]]);
 	expect([throttled(plain!), throttled(deliberate!)]).toEqual([false, true]);
 	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: root, state: join(dir, 'hold.json'), intervalMs: 200 });
+	await settled([[plain!, true], [deliberate!, true]]);
 	expect([throttled(plain!), throttled(deliberate!)]).toEqual([true, true]);
 	expect(hold.release().held).toBe(1);
+	await settled([[plain!, false], [deliberate!, true]]);
 	expect([throttled(plain!), throttled(deliberate!)]).toEqual([false, true]);
 });
 
@@ -564,11 +575,14 @@ it.runIf(darwin)('leaves a process already in the background class there when a 
 	const [shell] = work;
 	const [deliberate] = await read('inner');
 	demote(deliberate!);
+	await settled([[shell!, false], [deliberate!, true]]);
 	expect([throttled(shell!), throttled(deliberate!)]).toEqual([false, true]);
 	const holder = await holderProcess(root, state);
+	await settled([[shell!, true]]);
 	expect(throttled(shell!)).toBe(true);
 	holder.kill('SIGKILL');
 	await eventually(() => !existsSync(state));
+	await settled([[shell!, false], [deliberate!, true]]);
 	expect([throttled(shell!), throttled(deliberate!)]).toEqual([false, true]);
 });
 
@@ -579,6 +593,7 @@ it.runIf(darwin)('gives back what a held process started and left behind before 
 	const { root, work, ended: sessionEnded, read } = await fakeSession(dir, [`bash -c 'read _ < ${go}; sleep 60 & taskpolicy -b -p $!; echo "left $!"; exit'`]);
 	const [shell] = work;
 	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: root, state: join(dir, 'hold.json'), intervalMs: 60_000 });
+	await settled([[shell!, true]]);
 	expect(throttled(shell!)).toBe(true);
 	execFileSync('taskpolicy', ['-B', '-p', String(shell)]);
 	const ended = sessionEnded();
@@ -590,8 +605,10 @@ it.runIf(darwin)('gives back what a held process started and left behind before 
 		} catch {}
 	});
 	await ended;
+	await settled([[left!, true]]);
 	expect(processTable().find((row) => row.pid === left)).toMatchObject({ ppid: 1, group: root, background: true });
 	hold.release();
+	await settled([[left!, false]]);
 	expect(throttled(left!)).toBe(false);
 });
 
@@ -639,6 +656,7 @@ it.runIf(darwin)('leaves a session that is not named like the hold’s sessions 
 	const [shell] = work;
 	const foreign = await holdPeers({ within: root, state: join(dir, 'foreign.json'), intervalMs: 60_000 });
 	const hold = await holdPeers({ sessionName: FAKE_SESSION, within: root, state: join(dir, 'hold.json'), intervalMs: 60_000 });
+	await settled([[shell!, true]]);
 	expect(throttled(shell!)).toBe(true);
 	execFileSync('taskpolicy', ['-B', '-p', String(shell)]);
 	const ended = sessionEnded();
@@ -651,8 +669,10 @@ it.runIf(darwin)('leaves a session that is not named like the hold’s sessions 
 	});
 	await ended;
 	expect(foreign.release().held).toBe(0);
+	await settled([[left!, true]]);
 	expect(throttled(left!)).toBe(true);
 	hold.release();
+	await settled([[left!, false]]);
 	expect(throttled(left!)).toBe(false);
 });
 

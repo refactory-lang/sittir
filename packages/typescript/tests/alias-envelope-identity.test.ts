@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { writeUnitSides } from '@sittir/common/utils';
-import { structureOf } from '../../../examples/helpers.ts';
 import typescript from '../src/index.ts';
 
 const ts = await createEngine(typescript, { nodeStorage: 'object' });
@@ -19,19 +18,14 @@ function keysOf(source: string): readonly Node[] {
 		.map((pair) => pair.key());
 }
 
-describe('an alias envelope is seated by the kind the parser shows', () => {
-	it('reads a keyword-spelled property name as an identifier inside the property_identifier envelope', () => {
-		const [key] = keysOf("x = { type: 'css' };\n");
-		expect(key!.$type).toBe(ts.kinds.PropertyIdentifier);
-		const content = key!._content as { $type: number; $text: string };
-		expect(content.$type).toBe(ts.kinds.Identifier);
-		expect(content.$text).toBe('type');
-	});
-
-	it('keeps an identifier-spelled property name as a property_identifier around the identifier', () => {
-		const [key] = keysOf('x = { a: 1 };\n');
-		expect(key!.$type).toBe(ts.kinds.PropertyIdentifier);
-		expect((key!._content as Node).$type).toBe(ts.kinds.Identifier);
+describe('a property name is the identifier at its slot', () => {
+	it.each([
+		["x = { type: 'css' };\n", 'type'],
+		['x = { a: 1 };\n', 'a']
+	])('reads the key of %j as an identifier, keyword-spelled or not', (source, word) => {
+		const [key] = keysOf(source) as readonly (Node & { readonly $text: () => string })[];
+		expect(key!.$type).toBe(ts.kinds.Identifier);
+		expect(key!.$text()).toBe(word);
 	});
 
 	it('renders both back to their source', () => {
@@ -40,45 +34,25 @@ describe('an alias envelope is seated by the kind the parser shows', () => {
 	});
 });
 
-describe("a trivia write on a content that shares its envelope's parser node", () => {
-	it.each(['leading', 'trailing'] as const)('%s: the envelope unfolds and the written comment renders', (side) => {
-		const root = ts.parse('type T = A;\nlet b = 1;\n');
-		const declaration = root.statements()[0];
-		if (declaration === undefined || !ts.is.typeAliasDeclaration(declaration)) throw new Error('expected a type alias');
-		const envelope = declaration.value();
-		if (!ts.is.typeIdentifier(envelope)) throw new Error('expected a type identifier');
-		const content = envelope.content();
-		expect(content).not.toBe(envelope);
-		content.$trivia[side]('// c');
-		const out = root.$render();
-		expect(out).toContain('// c\n');
-		expect(out.endsWith('let b = 1;\n')).toBe(true);
-		expect(ts.parse(out).$errors).toEqual([]);
-		const comments = (entries: readonly unknown[]) => entries.filter((entry) => typeof entry !== 'number');
-		expect(comments(envelope.$trivia[side]())).toHaveLength(1);
-		expect(content.$trivia[side]()).toEqual([]);
-		expect(out.split('// c').length - 1).toBe(1);
-		expect(JSON.stringify(structureOf(root.$snapshot!())).match(/"(?:leading|trailing)":\[\{/g)).toHaveLength(1);
-	});
-});
-
 describe.each(['object', 'arena'] as const)('an alias envelope and its own content (%s storage)', (nodeStorage) => {
 	it('are not $equals, and each is one object along its own route and $equals along another', async () => {
 		const engine = await createEngine(typescript, { nodeStorage });
 		try {
-			const root = engine.parse('type T = A;\n');
+			const root = engine.parse('a = 1;\n');
 			const declaration = root.statements()[0];
-			if (declaration === undefined || !engine.is.typeAliasDeclaration(declaration)) throw new Error('expected a type alias');
-			const envelope = declaration.value();
-			if (!engine.is.typeIdentifier(envelope)) throw new Error('expected a type identifier');
+			if (declaration === undefined || !engine.is.expressionStatement(declaration)) throw new Error('expected an expression statement');
+			const assignment = declaration.expression();
+			if (typeof assignment === 'number' || !engine.is.assignmentExpression(assignment)) throw new Error('expected an assignment');
+			const envelope = assignment.left();
+			if (!engine.is.lhsExpression(envelope)) throw new Error('expected an assignment target');
 			const content = envelope.content();
 			expect(envelope.$equals(content)).toBe(false);
-			expect(content.$equals(envelope)).toBe(false);
-			expect(declaration.value()).toBe(envelope);
+			expect((content as unknown as { $equals(other: unknown): boolean }).$equals(envelope)).toBe(false);
+			expect(assignment.left()).toBe(envelope);
 			expect(envelope.content()).toBe(content);
-			const queried = [...root.$query().$descendants.ofType(engine.kinds.TypeIdentifier)];
+			const queried = [...root.$query().$descendants.ofType(engine.kinds.LhsExpression)];
 			expect(queried.filter((node) => node.$equals(envelope))).toHaveLength(1);
-			expect(queried.some((node) => node.$equals(content))).toBe(false);
+			expect(queried.some((node) => node.$equals(content as never))).toBe(false);
 		} finally {
 			engine.dispose();
 		}

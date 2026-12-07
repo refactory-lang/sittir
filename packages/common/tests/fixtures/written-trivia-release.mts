@@ -7,6 +7,7 @@
 import { createEngine } from '../../src/index.ts';
 import { getActiveBackend } from '../../../rust/src/backend.ts';
 import rust from '../../../rust/src/index.ts';
+import { functionItemOf } from './function-item.mts';
 
 const status = getActiveBackend();
 if (status.name !== 'native') throw new Error(`native backend unavailable: ${status.reason}`);
@@ -21,15 +22,15 @@ async function settle(): Promise<void> {
 	}
 }
 
-type Statement = { $trivia: { leading(...items: unknown[]): unknown } };
 const report: Record<string, unknown> = {};
 for (const nodeStorage of ['arena', 'object'] as const) {
 	const engine = await createEngine(rust, { nodeStorage });
 	const base = native.liveTreeCount();
 	const recipient = engine.parse('fn r() {}\n');
 	(() => {
-		const donor = (engine.parse('// c\nfn d() {}\n').statements()[0] as unknown as Statement).$trivia.leading() as unknown[];
-		(recipient.statements()[0] as unknown as Statement).$trivia.leading(donor[0]);
+		const [comment] = functionItemOf(engine.parse('// c\nfn d() {}\n')).$trivia.leading();
+		if (comment === undefined) throw new Error('expected a leading comment');
+		functionItemOf(recipient).$trivia.leading(comment);
 	})();
 	const before = recipient.$render();
 	await settle();

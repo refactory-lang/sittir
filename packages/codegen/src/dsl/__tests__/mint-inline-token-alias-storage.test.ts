@@ -12,7 +12,7 @@ const seq = (...members: R[]) => ({ type: 'SEQ', members }) as R;
 const immediate = (content: R) => ({ type: 'IMMEDIATE_TOKEN', content }) as R;
 const token = (content: R) => ({ type: 'TOKEN', content }) as R;
 const prec = (value: number, content: R) => ({ type: 'PREC', value, content }) as R;
-const mint = (rules: Record<string, R>) => mintInlineLiteralAliasStorage(rules, { word: undefined });
+const mint = (rules: Record<string, R>) => mintInlineLiteralAliasStorage(rules);
 
 const body = immediate(prec(1, P('[^"\\n\\\\]+')));
 

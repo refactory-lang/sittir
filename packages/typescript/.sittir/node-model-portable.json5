@@ -5443,7 +5443,7 @@
       "container": {
         "slot": "type",
         "kinds": [
-          "type_identifier",
+          "identifier",
           "nested_type_identifier",
           "generic_type"
         ],
@@ -8254,9 +8254,35 @@
               "multiple": false,
               "storage": "verbatim",
               "kinds": [
-                "statement_identifier"
+                "identifier"
               ],
-              "terminals": []
+              "terminals": [],
+              "contextualKeywords": {
+                "identifier": [
+                  "declare",
+                  "namespace",
+                  "type",
+                  "public",
+                  "private",
+                  "protected",
+                  "override",
+                  "readonly",
+                  "module",
+                  "any",
+                  "number",
+                  "boolean",
+                  "string",
+                  "symbol",
+                  "object",
+                  "get",
+                  "set",
+                  "async",
+                  "await",
+                  "static",
+                  "let",
+                  "constructor"
+                ]
+              }
             },
             "list": false
           }
@@ -10869,7 +10895,7 @@
           "pair",
           "spread_element",
           "method_definition",
-          "shorthand_property_identifier"
+          "identifier"
         ],
         "terminals": [],
         "list": true
@@ -10961,7 +10987,7 @@
           "pair_pattern",
           "rest_pattern",
           "object_assignment_pattern",
-          "shorthand_property_identifier_pattern"
+          "identifier"
         ],
         "terminals": [],
         "list": true
@@ -11584,27 +11610,6 @@
           ]
         }
       ]
-    },
-    "property_identifier": {
-      "vocab": "identifier",
-      "read": [
-        {
-          "vocab": "identifier",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [],
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "identifier"
-        ],
-        "terminals": [],
-        "list": false
-      }
     },
     "property_signature": {
       "vocab": "declaration.member.field.signature",
@@ -13206,48 +13211,6 @@
         }
       ]
     },
-    "shorthand_property_identifier": {
-      "vocab": "identifier",
-      "read": [
-        {
-          "vocab": "identifier",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [],
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "identifier"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
-    "shorthand_property_identifier_pattern": {
-      "vocab": "identifier",
-      "read": [
-        {
-          "vocab": "identifier",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [],
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "identifier"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
     "spread_element": {
       "vocab": "element.spread",
       "read": [
@@ -13305,27 +13268,6 @@
           ]
         }
       ]
-    },
-    "statement_identifier": {
-      "vocab": "identifier.label",
-      "read": [
-        {
-          "vocab": "identifier.label",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [],
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "identifier"
-        ],
-        "terminals": [],
-        "list": false
-      }
     },
     "string_double": {
       "vocab": "literal.string",
@@ -14102,27 +14044,6 @@
           ]
         }
       ]
-    },
-    "type_identifier": {
-      "vocab": "identifier",
-      "read": [
-        {
-          "vocab": "identifier",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [],
-      "container": {
-        "slot": "content",
-        "kinds": [
-          "identifier"
-        ],
-        "terminals": [],
-        "list": false
-      }
     },
     "type_parameter": {
       "vocab": "declaration.type_parameter",
@@ -15437,14 +15358,14 @@
       {
         "depth": 1,
         "paths": 13,
-        "kinds": 8,
+        "kinds": 4,
         "refinements": 0
       },
       {
         "depth": 2,
-        "paths": 102,
-        "kinds": 136,
-        "refinements": 4
+        "paths": 101,
+        "kinds": 135,
+        "refinements": 3
       },
       {
         "depth": 3,

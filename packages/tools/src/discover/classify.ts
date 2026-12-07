@@ -22,7 +22,7 @@
  *   --all        show ALL assembled kinds (can be large)
  */
 
-import { buildNodeMap } from '../codegen-surface.ts';
+import { buildNodeMap, storageNodeOf } from '../codegen-surface.ts';
 import type { AssembledNodeMap as NodeMap, AssembledNode } from '../codegen-surface.ts';
 
 // ---------------------------------------------------------------------------
@@ -56,7 +56,7 @@ function printNode(kind: string, node: AssembledNode): void {
 	// token/keyword/pattern/enum nodes carry rule-adjacent data differently.
 	// `node.rule` is now the real `Rule` type (via codegen-surface), so `.type`
 	// is directly accessible — no cast needed.
-	const ruleObj = node['rule'];
+	const ruleObj = storageNodeOf(node)['rule'];
 	const ruleType =
 		ruleObj !== undefined && typeof ruleObj === 'object' && ruleObj !== null ? (ruleObj.type ?? '-') : '-';
 

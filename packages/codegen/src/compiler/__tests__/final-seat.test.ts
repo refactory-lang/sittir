@@ -4,7 +4,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { compoundStructureRow } from '../../emitters/factories.ts';
 import { collectKindEntries, type KindEnumEntry } from '../../emitters/kind-discriminant.ts';
 import { finalSeatOf, slotListTypeOf } from '../../emitters/shared.ts';
-import { isNodeRef, storageKindOfRef, type AssembledNonterminal } from '../model/node-map.ts';
+import { isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNonterminal } from '../model/node-map.ts';
 import type { NodeMap } from '../types.ts';
 
 const upstream = {
@@ -25,7 +25,7 @@ const kindsOf = (slot: AssembledNonterminal): string => slot.values.flatMap((v) 
 describe('a list slot whose last position takes a kind of its own', () => {
 	let nodeMap: NodeMap;
 	let kindEntries: readonly KindEnumEntry[];
-	const slotOf = (kind: string, name: string): AssembledNonterminal => nodeMap.nodes.get(kind)!.slots.find((slot) => slot.name === name)!;
+	const slotOf = (kind: string, name: string): AssembledNonterminal => storageNodeOf(nodeMap.nodes.get(kind)!).slots.find((slot) => slot.name === name)!;
 
 	beforeAll(async () => {
 		const assembled = assemblePredicted(await evaluateTempGrammar(upstream, ''));

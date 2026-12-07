@@ -6,7 +6,7 @@ import { CASES, LIST_WARMUP_BATCHES, ROUNDS, constructionCases, gcBySample, pars
 const [root, phase, out, nodeStorage = 'object'] = process.argv.slice(2);
 const rust = (await import(root + '/packages/rust/dist/index.js')).default;
 const engine = await rust.createEngine({ nodeStorage });
-const cases = constructionCases(engine, nodeStorage);
+const cases = constructionCases(engine);
 const { warmup, timed } = cases;
 const parsedListEdit = parsedList(engine, cases);
 let sink = 0;

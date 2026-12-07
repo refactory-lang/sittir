@@ -1562,13 +1562,8 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "identifier"
-                },
-                "named": true,
-                "value": "statement_identifier"
+                "type": "SYMBOL",
+                "name": "identifier"
               },
               {
                 "type": "BLANK"
@@ -1603,13 +1598,8 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "identifier"
-                },
-                "named": true,
-                "value": "statement_identifier"
+                "type": "SYMBOL",
+                "name": "identifier"
               },
               {
                 "type": "BLANK"
@@ -1737,13 +1727,8 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "identifier"
-                  },
-                  "named": true,
-                  "value": "statement_identifier"
+                  "type": "SYMBOL",
+                  "name": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1752,7 +1737,7 @@
                     "value": "declare"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1761,7 +1746,7 @@
                     "value": "namespace"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1770,7 +1755,7 @@
                     "value": "type"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1779,7 +1764,7 @@
                     "value": "public"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1788,7 +1773,7 @@
                     "value": "private"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1797,7 +1782,7 @@
                     "value": "protected"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1806,7 +1791,7 @@
                     "value": "override"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1815,7 +1800,7 @@
                     "value": "readonly"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1824,7 +1809,7 @@
                     "value": "module"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1833,7 +1818,7 @@
                     "value": "any"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1842,7 +1827,7 @@
                     "value": "number"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1851,7 +1836,7 @@
                     "value": "boolean"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1860,7 +1845,7 @@
                     "value": "string"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1869,7 +1854,7 @@
                     "value": "symbol"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1878,7 +1863,7 @@
                     "value": "export"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1887,7 +1872,7 @@
                     "value": "object"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1896,7 +1881,7 @@
                     "value": "new"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1905,7 +1890,7 @@
                     "value": "readonly"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1914,7 +1899,7 @@
                     "value": "get"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1923,7 +1908,7 @@
                     "value": "set"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1932,7 +1917,7 @@
                     "value": "async"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1941,7 +1926,7 @@
                     "value": "await"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1950,7 +1935,7 @@
                     "value": "static"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1959,7 +1944,7 @@
                     "value": "export"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1968,7 +1953,7 @@
                     "value": "let"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 },
                 {
                   "type": "ALIAS",
@@ -1977,7 +1962,7 @@
                     "value": "constructor"
                   },
                   "named": true,
-                  "value": "statement_identifier"
+                  "value": "identifier"
                 }
               ]
             }
@@ -2800,264 +2785,236 @@
                       "type": "CHOICE",
                       "members": [
                         {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "pair"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "spread_element"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "method_definition"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
+                          "type": "RESERVED",
+                          "content": {
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "SYMBOL",
+                                "name": "pair"
+                              },
+                              {
+                                "type": "SYMBOL",
+                                "name": "spread_element"
+                              },
+                              {
+                                "type": "SYMBOL",
+                                "name": "method_definition"
+                              },
+                              {
                                 "type": "SYMBOL",
                                 "name": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "declare"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "declare"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "namespace"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "namespace"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "type"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "type"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "public"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "public"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "private"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "private"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "protected"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "protected"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "override"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "override"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "readonly"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "readonly"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "module"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "module"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "any"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "any"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "number"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "number"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "boolean"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "boolean"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "string"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "string"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "symbol"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "symbol"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "export"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "object"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "object"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "readonly"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "new"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "get"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "readonly"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "set"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "get"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "async"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "set"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "await"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "async"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "static"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "await"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "let"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "static"
-                              },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "export"
-                              },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "let"
-                              },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "constructor"
-                              },
-                              "named": true,
-                              "value": "shorthand_property_identifier"
-                            }
-                          ]
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "constructor"
+                                },
+                                "named": true,
+                                "value": "identifier"
+                              }
+                            ]
+                          },
+                          "context_name": "global"
                         },
                         {
                           "type": "BLANK"
@@ -3077,264 +3034,236 @@
                             "type": "CHOICE",
                             "members": [
                               {
-                                "type": "CHOICE",
-                                "members": [
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "pair"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "spread_element"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "method_definition"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
+                                "type": "RESERVED",
+                                "content": {
+                                  "type": "CHOICE",
+                                  "members": [
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "pair"
+                                    },
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "spread_element"
+                                    },
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "method_definition"
+                                    },
+                                    {
                                       "type": "SYMBOL",
                                       "name": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "declare"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "declare"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "namespace"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "namespace"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "type"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "type"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "public"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "public"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "private"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "private"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "protected"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "protected"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "override"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "override"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "readonly"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "readonly"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "module"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "module"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "any"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "any"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "number"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "number"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "boolean"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "boolean"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "string"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "string"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "symbol"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "symbol"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "export"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "object"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "object"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "readonly"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "new"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "get"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "readonly"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "set"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "get"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "async"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "set"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "await"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "async"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "static"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "await"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "let"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "static"
-                                    },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "export"
-                                    },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "let"
-                                    },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "constructor"
-                                    },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier"
-                                  }
-                                ]
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "constructor"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
+                                    }
+                                  ]
+                                },
+                                "context_name": "global"
                               },
                               {
                                 "type": "BLANK"
@@ -3385,264 +3314,236 @@
                       "type": "CHOICE",
                       "members": [
                         {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "pair_pattern"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "rest_pattern"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "object_assignment_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
+                          "type": "RESERVED",
+                          "content": {
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "SYMBOL",
+                                "name": "pair_pattern"
+                              },
+                              {
+                                "type": "SYMBOL",
+                                "name": "rest_pattern"
+                              },
+                              {
+                                "type": "SYMBOL",
+                                "name": "object_assignment_pattern"
+                              },
+                              {
                                 "type": "SYMBOL",
                                 "name": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "declare"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "declare"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "namespace"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "namespace"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "type"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "type"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "public"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "public"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "private"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "private"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "protected"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "protected"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "override"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "override"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "readonly"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "readonly"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "module"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "module"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "any"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "any"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "number"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "number"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "boolean"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "boolean"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "string"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "string"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "symbol"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "symbol"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "export"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "object"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "object"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "readonly"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "new"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "get"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "readonly"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "set"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "get"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "async"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "set"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "await"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "async"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "static"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "await"
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "let"
+                                },
+                                "named": true,
+                                "value": "identifier"
                               },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "static"
-                              },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "export"
-                              },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "let"
-                              },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "STRING",
-                                "value": "constructor"
-                              },
-                              "named": true,
-                              "value": "shorthand_property_identifier_pattern"
-                            }
-                          ]
+                              {
+                                "type": "ALIAS",
+                                "content": {
+                                  "type": "STRING",
+                                  "value": "constructor"
+                                },
+                                "named": true,
+                                "value": "identifier"
+                              }
+                            ]
+                          },
+                          "context_name": "global"
                         },
                         {
                           "type": "BLANK"
@@ -3662,264 +3563,236 @@
                             "type": "CHOICE",
                             "members": [
                               {
-                                "type": "CHOICE",
-                                "members": [
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "pair_pattern"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "rest_pattern"
-                                  },
-                                  {
-                                    "type": "SYMBOL",
-                                    "name": "object_assignment_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
+                                "type": "RESERVED",
+                                "content": {
+                                  "type": "CHOICE",
+                                  "members": [
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "pair_pattern"
+                                    },
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "rest_pattern"
+                                    },
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "object_assignment_pattern"
+                                    },
+                                    {
                                       "type": "SYMBOL",
                                       "name": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "declare"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "declare"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "namespace"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "namespace"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "type"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "type"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "public"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "public"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "private"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "private"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "protected"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "protected"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "override"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "override"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "readonly"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "readonly"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "module"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "module"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "any"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "any"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "number"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "number"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "boolean"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "boolean"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "string"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "string"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "symbol"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "symbol"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "export"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "object"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "object"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "readonly"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "new"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "get"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "readonly"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "set"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "get"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "async"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "set"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "await"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "async"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "static"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "await"
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "let"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
                                     },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "static"
-                                    },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "export"
-                                    },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "let"
-                                    },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  },
-                                  {
-                                    "type": "ALIAS",
-                                    "content": {
-                                      "type": "STRING",
-                                      "value": "constructor"
-                                    },
-                                    "named": true,
-                                    "value": "shorthand_property_identifier_pattern"
-                                  }
-                                ]
+                                    {
+                                      "type": "ALIAS",
+                                      "content": {
+                                        "type": "STRING",
+                                        "value": "constructor"
+                                      },
+                                      "named": true,
+                                      "value": "identifier"
+                                    }
+                                  ]
+                                },
+                                "context_name": "global"
                               },
                               {
                                 "type": "BLANK"
@@ -3979,256 +3852,228 @@
           "type": "FIELD",
           "name": "left",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "declare"
+            "type": "RESERVED",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "declare"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "namespace"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "namespace"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "type"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "type"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "public"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "public"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "private"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "private"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "protected"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "protected"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "override"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "override"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "readonly"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "readonly"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "module"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "module"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "any"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "any"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "number"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "number"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "boolean"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "boolean"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "string"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "string"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "symbol"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "symbol"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "export"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "object"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "object"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "readonly"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "new"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "get"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "readonly"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "set"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "get"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "async"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "set"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "await"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "async"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "static"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "await"
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "let"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "static"
-                },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "export"
-                },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "let"
-                },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
+                {
                   "type": "SYMBOL",
                   "name": "identifier"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_destructuring_pattern"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "constructor"
+                {
+                  "type": "SYMBOL",
+                  "name": "_destructuring_pattern"
                 },
-                "named": true,
-                "value": "shorthand_property_identifier_pattern"
-              }
-            ]
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "constructor"
+                  },
+                  "named": true,
+                  "value": "identifier"
+                }
+              ]
+            },
+            "context_name": "global"
           }
         },
         {
@@ -4642,13 +4487,8 @@
             "type": "FIELD",
             "name": "name",
             "content": {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              "named": true,
-              "value": "property_identifier"
+              "type": "SYMBOL",
+              "name": "identifier"
             },
             "metadata": {
               "fieldSource": "override"
@@ -4785,12 +4625,12 @@
             "type": "SYMBOL",
             "name": "identifier",
             "annotations": {
-              "variant": "property_identifier",
+              "variant": "identifier",
               "variantOf": "_jsx_attribute_name"
             }
           },
           "named": true,
-          "value": "property_identifier"
+          "value": "identifier"
         },
         {
           "type": "SYMBOL",
@@ -5700,13 +5540,8 @@
                     "type": "CHOICE",
                     "members": [
                       {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "SYMBOL",
-                          "name": "identifier"
-                        },
-                        "named": true,
-                        "value": "property_identifier"
+                        "type": "SYMBOL",
+                        "name": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5715,7 +5550,7 @@
                           "value": "break"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5724,7 +5559,7 @@
                           "value": "case"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5733,7 +5568,7 @@
                           "value": "catch"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5742,7 +5577,7 @@
                           "value": "class"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5751,7 +5586,7 @@
                           "value": "const"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5760,7 +5595,7 @@
                           "value": "continue"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5769,7 +5604,7 @@
                           "value": "debugger"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5778,7 +5613,7 @@
                           "value": "default"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5787,7 +5622,7 @@
                           "value": "delete"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5796,7 +5631,7 @@
                           "value": "do"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5805,7 +5640,7 @@
                           "value": "else"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5814,7 +5649,7 @@
                           "value": "export"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5823,7 +5658,7 @@
                           "value": "extends"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5832,7 +5667,7 @@
                           "value": "false"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5841,7 +5676,7 @@
                           "value": "finally"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5850,7 +5685,7 @@
                           "value": "for"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5859,7 +5694,7 @@
                           "value": "function"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5868,7 +5703,7 @@
                           "value": "if"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5877,7 +5712,7 @@
                           "value": "import"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5886,7 +5721,7 @@
                           "value": "in"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5895,7 +5730,7 @@
                           "value": "instanceof"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5904,7 +5739,7 @@
                           "value": "new"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5913,7 +5748,7 @@
                           "value": "null"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5922,7 +5757,7 @@
                           "value": "return"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5931,7 +5766,7 @@
                           "value": "super"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5940,7 +5775,7 @@
                           "value": "switch"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5949,7 +5784,7 @@
                           "value": "this"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5958,7 +5793,7 @@
                           "value": "throw"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5967,7 +5802,7 @@
                           "value": "true"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5976,7 +5811,7 @@
                           "value": "try"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5985,7 +5820,7 @@
                           "value": "typeof"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -5994,7 +5829,7 @@
                           "value": "var"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -6003,7 +5838,7 @@
                           "value": "void"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -6012,7 +5847,7 @@
                           "value": "while"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -6021,7 +5856,7 @@
                           "value": "with"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -6030,7 +5865,7 @@
                           "value": "get"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -6039,7 +5874,7 @@
                           "value": "set"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -6048,7 +5883,7 @@
                           "value": "async"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -6057,7 +5892,7 @@
                           "value": "await"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -6066,7 +5901,7 @@
                           "value": "static"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       },
                       {
                         "type": "ALIAS",
@@ -6075,7 +5910,7 @@
                           "value": "let"
                         },
                         "named": true,
-                        "value": "property_identifier"
+                        "value": "identifier"
                       }
                     ]
                   },
@@ -7816,13 +7651,8 @@
             "type": "FIELD",
             "name": "property",
             "content": {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              "named": true,
-              "value": "property_identifier"
+              "type": "SYMBOL",
+              "name": "identifier"
             },
             "metadata": {
               "fieldSource": "override"
@@ -8212,17 +8042,12 @@
         "type": "CHOICE",
         "members": [
           {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "identifier",
-              "annotations": {
-                "variant": "property_identifier",
-                "variantOf": "_property_name"
-              }
-            },
-            "named": true,
-            "value": "property_identifier"
+            "type": "SYMBOL",
+            "name": "identifier",
+            "annotations": {
+              "variant": "identifier",
+              "variantOf": "_property_name"
+            }
           },
           {
             "type": "ALIAS",
@@ -8231,7 +8056,7 @@
               "value": "declare"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8240,7 +8065,7 @@
               "value": "namespace"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8249,7 +8074,7 @@
               "value": "type"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8258,7 +8083,7 @@
               "value": "public"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8267,7 +8092,7 @@
               "value": "private"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8276,7 +8101,7 @@
               "value": "protected"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8285,7 +8110,7 @@
               "value": "override"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8294,7 +8119,7 @@
               "value": "readonly"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8303,7 +8128,7 @@
               "value": "module"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8312,7 +8137,7 @@
               "value": "any"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8321,7 +8146,7 @@
               "value": "number"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8330,7 +8155,7 @@
               "value": "boolean"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8339,7 +8164,7 @@
               "value": "string"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8348,7 +8173,7 @@
               "value": "symbol"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8357,7 +8182,7 @@
               "value": "export"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8366,7 +8191,7 @@
               "value": "object"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8375,7 +8200,7 @@
               "value": "new"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8384,7 +8209,7 @@
               "value": "readonly"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8393,7 +8218,7 @@
               "value": "get"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8402,7 +8227,7 @@
               "value": "set"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8411,7 +8236,7 @@
               "value": "async"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8420,7 +8245,7 @@
               "value": "await"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8429,7 +8254,7 @@
               "value": "static"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8438,7 +8263,7 @@
               "value": "export"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "ALIAS",
@@ -8447,7 +8272,7 @@
               "value": "let"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           },
           {
             "type": "SYMBOL",
@@ -8488,7 +8313,7 @@
               "value": "constructor"
             },
             "named": true,
-            "value": "property_identifier"
+            "value": "identifier"
           }
         ]
       },
@@ -10053,13 +9878,8 @@
                 "name": "private_property_identifier"
               },
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "identifier"
-                },
-                "named": true,
-                "value": "property_identifier"
+                "type": "SYMBOL",
+                "name": "identifier"
               }
             ]
           }
@@ -10957,13 +10777,8 @@
                 "name": "private_property_identifier"
               },
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "identifier"
-                },
-                "named": true,
-                "value": "property_identifier"
+                "type": "SYMBOL",
+                "name": "identifier"
               }
             ]
           }
@@ -12222,13 +12037,8 @@
       }
     },
     "_type_identifier": {
-      "type": "ALIAS",
-      "content": {
-        "type": "SYMBOL",
-        "name": "identifier"
-      },
-      "named": true,
-      "value": "type_identifier"
+      "type": "SYMBOL",
+      "name": "identifier"
     },
     "_kw_await": {
       "type": "STRING",
@@ -13073,13 +12883,8 @@
             "type": "FIELD",
             "name": "name",
             "content": {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              "named": true,
-              "value": "property_identifier"
+              "type": "SYMBOL",
+              "name": "identifier"
             },
             "metadata": {
               "fieldSource": "override"
@@ -19330,7 +19135,7 @@
                 "value": "constructor"
               },
               "named": true,
-              "value": "property_identifier"
+              "value": "identifier"
             }
           },
           {
@@ -19846,11 +19651,6 @@
     [
       "object",
       "object_type"
-    ],
-    [
-      "object_assignment_pattern",
-      "_lhs_expression",
-      "export_statement_equals_export"
     ],
     [
       "object_assignment_pattern",

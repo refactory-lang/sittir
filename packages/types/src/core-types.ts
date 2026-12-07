@@ -67,6 +67,8 @@ export interface ByteSpan {
  *
  * Metadata keys are `$`-prefixed so they never collide with a field name
  * (Python's `type_alias_statement` has a field literally named `type`).
+ * Keys prefixed `$_` are the engine's: read them, never write them. Writing
+ * one is outside the contract, as forging `$type` is.
  * Holding this shape does not make an object a node: a node holds a source
  * stamp or a tree token, which no literal can carry.
  */
@@ -85,7 +87,9 @@ export interface AnyUntypedNode {
 	$text?: string | (() => string);
 	/**
 	 * A node's layout as the native node carries it: where a read node came
-	 * from (`at`), and the trivia it owns, whether read or written.
+	 * from (`at`), and the trivia it owns, whether read or written. The
+	 * engine's: read it, never write it. A node's trivia is written through
+	 * `$trivia`.
 	 */
 	$_layout?: NodeLayout;
 
@@ -122,7 +126,7 @@ export interface NodeCoordinate {
 	readonly $type: number;
 }
 
-/** A node's layout (`$_layout`): its own coordinate when a read gave it (`at`), and its trivia. */
+/** A node's layout (`$_layout`): its own coordinate when a read gave it (`at`), and its trivia. The engine's: read it, never write it or any field of it. */
 export interface NodeLayout {
 	readonly at?: NodeCoordinate;
 	readonly trivia?: NodeTrivia;

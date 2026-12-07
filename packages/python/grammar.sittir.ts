@@ -126,6 +126,15 @@ const TYPE_ALIAS_WITNESSES = [
 	}
 ] as const;
 
+const ASYNC_AWAIT_PRODUCTION = "CPython keywords: 'async' and 'await' are reserved, so neither is a NAME";
+
+const ASYNC_AWAIT_WITNESSES = [
+	{ text: 'f(async=1)\n', form: ['async', '=', { symbol: 'expression' }], kind: 'keyword_argument', production: ASYNC_AWAIT_PRODUCTION },
+	{ text: 'f(await=1)\n', form: ['await', '=', { symbol: 'expression' }], kind: 'keyword_argument', production: ASYNC_AWAIT_PRODUCTION },
+	{ text: 'async = 4\n', form: ['async', '=', { symbol: '_right_hand_side' }], kind: 'assignment', production: ASYNC_AWAIT_PRODUCTION },
+	{ text: 'await = 5\n', form: ['await', '=', { symbol: '_right_hand_side' }], kind: 'assignment', production: ASYNC_AWAIT_PRODUCTION }
+] as const;
+
 const LEGACY_OCTAL_WITNESSES = [
 	{ text: 'x = 0377\n', form: ['0377'], kind: 'integer', meaning: 'Octal 255: Python 2 reads an integer with a leading zero as octal, where upstream lexes it as decimal 377.' },
 	{ text: 'x = 0377L\n', form: ['0377', 'L'], kind: 'integer', meaning: 'A long octal 255 in Python 2, where upstream lexes it as a long decimal 377.' }
@@ -531,6 +540,9 @@ export default grammar(enrich(base), wire({
 			const [hex, octal, binary, decimal] = original.content.members;
 			return token(choice(hex, octal, binary, seq('0', LEGACY_OCTAL_DIGITS, optional(/[Ll]/)), decimal));
 		}),
+		keyword_identifier: reauthored('accepts-invalid-syntax', ASYNC_AWAIT_WITNESSES, ($) =>
+			choice(prec(-3, choice(alias('print', $.identifier), alias('exec', $.identifier))), alias('type', $.identifier), alias('match', $.identifier))
+		),
 		_match_block: reauthored('accepts-invalid-syntax', MATCH_BLOCK_WITNESSES, ($, original) => original.members[0]),
 		_right_hand_side: reauthored('accepts-invalid-syntax', RIGHT_HAND_SIDE_WITNESSES, ($) => choice($.expression, $.expression_list, $.pattern_list, $.yield)),
 		assignment: reauthored('accepts-invalid-syntax', ASSIGNMENT_WITNESSES, ($, original) =>

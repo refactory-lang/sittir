@@ -98,11 +98,10 @@ impl BuiltImage {
     }
 
     /// The link record of the node `name` names, a node a read left with
-    /// no record of its own: its holder, then the word and item of its
-    /// site, both 0 for its holder's own node.
+    /// no record of its own: its holder, then its packed site there, 0 for
+    /// its holder's own node, and its byte span.
     pub(crate) fn link(&mut self, kind: KindId, name: crate::types::NodeId, span: Span) -> Address {
-        let [word, item] = name.site().unwrap_or([0, 0]);
-        let words: [u32; LINK_WORDS as usize] = [self.header(kind, flag::LINK), 0, name.address(), word, item, 0, span.start, span.end];
+        let words: [u32; LINK_WORDS as usize] = [self.header(kind, flag::LINK), name.address(), name.packed_site(), span.start, span.end];
         self.words(&words)
     }
 

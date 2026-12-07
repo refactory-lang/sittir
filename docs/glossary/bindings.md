@@ -488,7 +488,9 @@ The field a request leaves on its owner.
 
 ```text
 The grammar bindings from a grammar's facts, against its grammar evaluated
-without them. Claims: a kind is named by its first plain top-level
+without them. A placed claim on the grammar's word is refused with
+`placed-claim-on-word`, naming the claim, since a word in a role slot stays
+the word and the slot names its role. Claims: a kind is named by its first plain top-level
 claim, the first in file order as in `resolveRoutes`: that claim renames the
 kind to its path's bound name. A further kind named by the same path aliases to
 it only when nothing about its shape tells it from the path's first kind
@@ -577,6 +579,10 @@ The choices where a relaxed literal's display joins: for each rule, each choice 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::admitsDisplay`
 
 Whether a rule can produce a node shown as `display`: a symbol of that name, a named alias to it over content that admits the word, or a choice with an arm that does. It reads through precedence, through an optional in either form (`optionalContentOf`), since an optional produces what its content does, and through hidden rules, each entered once.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::relaxedFamilyOf`
+
+The family of a literal split: the contextual keywords of the slot the claim names its kind by, read from the model (`ModelSlot::contextualKeywords`). A new contextual keyword has to stay a name wherever the whole family already is one, which is what `relaxSitesOf` looks for. A globally reserved word is not in the family: where one is admitted as a name (a property key), it never becomes a name elsewhere, so it says nothing about where the new keyword must stay one.
 
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 
@@ -1144,10 +1150,6 @@ The order read entries are tried in: a claim both placed (made below enclosing k
 ### `packages/codegen/src/bindings/routes.ts::testCount`
 
 The tests a read entry's claim states: its field literals, held tokens, child facts, predicates and placement steps. Among entries of one `specificity`, more tests go first, so a read classifies to the deepest kind: a claim whose tests include another's (a refinement that adds a child test, as `declaration.member.property.getter.public` adds the accessibility modifier to `declaration.member.property.getter`) has strictly more of them, and the count never puts it after the claim it refines. The count is a total order, where including is only partial: a comparator that asked "includes?" and otherwise fell back to file order would not be transitive. Inclusion never crosses classes, since an including claim keeps the other's placement and predicates. The count reads the claim's own facts, not the entry's derived pins and child tests, because a derived test the model guarantees drops out and would break the strict count. Two claims no node matches together (a single comparison against a chain, a method in a class body against one under a decorator) may swap by the count; neither order changes a read.
-
-### `packages/codegen/src/bindings/routes.ts::isLeafAlias`
-
-Whether a model node is an alias envelope over leaf text: `modelType` `alias`, with every slot holding only `pattern` kinds. Rust's `field_identifier` and typescript's `property_identifier`, for example, are sittir envelopes whose one `content` slot holds `identifier`. The parser sees them as leaves, and their text is their own value, so such a kind supplies no members (`slotsOf` gives it no slot routes) and needs no `@dropped`. A bindings query couldn't reach the slot anyway. An alias envelope over a structured kind (typescript's `interface_body` over `object_type`) keeps its slot routes.
 
 ### `packages/codegen/src/bindings/routes.ts::guaranteedBy`
 
@@ -1980,6 +1982,22 @@ The separator token of the node's list, when the list has one.
 
 The trailing delimiter of the node's list: `mandatory`, `optional`, or `none`.
 
+### `packages/codegen/src/bindings/input.ts::NodeModelRecord::reservedWordsets`
+
+The serialized model's reserved wordsets (`SerializedNodeModel::reservedWordsets`); the bindings read the global one.
+
+### `packages/codegen/src/bindings/input.ts::NodeModelAlias`
+
+An alias entry of node-model.json5: its identity and the kind of its storage, with no shape of its own.
+
+### `packages/codegen/src/bindings/input.ts::NodeModelEntry`
+
+An entry of node-model.json5 as written: a node with its shape, or an alias.
+
+### `packages/codegen/src/bindings/input.ts::resolvedModelNodes`
+
+The node model's entries with each alias answered by its storage's shape under the alias's identity; builder paths, seating and provenance are the alias's own, never inherited. Throws on an alias whose storage has no entry. A reader of node-model.json5 that reads shapes asks it.
+
 ### `packages/codegen/src/bindings/routes.ts::ContainerUnwrap::slot`
 
 The slot a container unwraps through.
@@ -2167,6 +2185,10 @@ Whether the capture is tested by the container's read.
 ### `packages/codegen/src/bindings/facts.ts::ModelSlot::chain`
 
 The wrapper chain the hoist reads the slot through, stamped from `wrapperChainOfSlot` when the node model is written: the wrappers' stored kinds (`storage`), each wrapper's one slot (`slots`), and `list` when the hoist reads the slot as a list (`chainReadsAsList`). Absent when the hoist does not hoist the slot. A capture through a list container reads this stamp to take the hoist's route (`slotNamedThroughContainer`), so the bindings and the hoisted surface agree on which slots read through which wrappers.
+
+### `packages/codegen/src/bindings/facts.ts::ModelSlot::contextualKeywords`
+
+Per word kind the slot refers to, the keywords it relaxes that the grammar's global wordset does not reserve. `slotModelOf` takes both from the node model: the relaxed keywords on the slot's word references and the global wordset's words.
 
 ### `packages/codegen/src/bindings/routes.ts::readEntriesLookup`
 

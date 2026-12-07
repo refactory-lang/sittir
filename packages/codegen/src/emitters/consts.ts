@@ -1,5 +1,5 @@
 import type { NodeMap } from '../compiler/types.ts';
-import type { AssembledNonterminal } from '../compiler/model/node-map.ts';
+import { storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { keywordPresenceKind, keywordPresenceValues, keywordPresenceIsNonEmptyRepeat, compareOrdinal } from './shared.ts';
 import { collectInteriors } from './interior.ts';
 import { innerKinds } from '../compiler/model/trivia.ts';
@@ -83,7 +83,7 @@ function collectBitflagBindings(nodeMap: NodeMap): BitflagBinding[] {
 		nonEmptyRepeat: boolean;
 	}[] = [];
 	for (const [kind, node] of nodeMap.nodes) {
-		for (const f of node.slots) {
+		for (const f of storageNodeOf(node).slots) {
 			if (keywordPresenceKind(f, nodeMap) !== 'bitflag') continue;
 			const values = keywordPresenceValues(f, nodeMap);
 			if (values.length < 2) continue;
@@ -124,7 +124,7 @@ export function resolveBitflagConstName(
 	if (keywordPresenceKind(field, nodeMap) !== 'bitflag') return undefined;
 	const bareCounts = new Map<string, number>();
 	for (const [k, n] of nodeMap.nodes) {
-		for (const f of n.slots) {
+		for (const f of storageNodeOf(n).slots) {
 			if (keywordPresenceKind(f, nodeMap) !== 'bitflag') continue;
 			const bare = bitflagBareConstName(f.propertyName);
 			bareCounts.set(bare, (bareCounts.get(bare) ?? 0) + 1);

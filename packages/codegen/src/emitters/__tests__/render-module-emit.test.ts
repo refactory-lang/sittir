@@ -28,11 +28,11 @@ import { listViewOwners, wrappedItemLists } from '../factories.ts';
 import { isTextLeaf, slotKindNames } from '../shared.ts';
 import {
 	AbstractAssembledCompound,
-	AssembledAlias,
 	AssembledLexedPattern,
 	AssembledList,
 	AssembledPattern,
 	AssembledSupertype,
+	storageNodeOf,
 	type AssembledNode,
 	type AssembledNonterminal
 } from '../../compiler/model/node-map.ts';
@@ -286,7 +286,7 @@ describe('Phase 1 — single-concrete-kind field slots (rust grammar)', () => {
 
 	it('a fixed-text kind decodes its numeric kind id into its unit, which writes the kind text', async () => {
 		const src = await getTypescriptNodeRs();
-		expect(src).toContain('#[node(choice, stamp = stamp)]\npub enum PlusNode {\n    #[kind(kind::PLUS)]\n    Plus,\n}');
+		expect(src).toContain('#[node(choice, stamp = kind::decided_kind)]\npub enum PlusNode {\n    #[kind(kind::PLUS)]\n    Plus,\n}');
 		expect(src).toMatch(
 			/fn render_plus\(w: &mut dyn ::sittir_core::render::RenderSink\) -> ::sittir_core::render::RenderResult \{\n    NodeLayout::render\(None, Some\(::sittir_core::types::KindId\(\d+\)\), ::sittir_core::layout::TriviaRole::Token, w, \|w\| w\.text\("\+"\)\)/
 		);
@@ -638,9 +638,9 @@ describe('node read facts', () => {
 	const ownId = (n: AssembledNode): number => findKindEntry(model.kindEntries, n.kind)!.id;
 	const args = (struct: string): string => {
 		const n = node(struct);
-		return nodeArgs(n, ownId(n), ctx, n.slots);
+		return nodeArgs(n, ownId(n), ctx, storageNodeOf(n).slots);
 	};
-	const slot = (struct: string, storageName: string) => node(struct).slots.find((s) => s.storageName === storageName)!;
+	const slot = (struct: string, storageName: string) => storageNodeOf(node(struct)).slots.find((s) => s.storageName === storageName)!;
 	const shape = (s: AssembledNonterminal) => nodeSlotShapeOf(s, model.nodeMap);
 
 	it('lists the tokens a kind writes itself as its layout', () => {
@@ -649,7 +649,7 @@ describe('node read facts', () => {
 
 	it('reads a layout token from its stamp and refuses one with none', () => {
 		const n = node('UseBoundsNode');
-		expect(() => nodeArgs(n, ownId(n), ctx, n.slots)).not.toThrow();
+		expect(() => nodeArgs(n, ownId(n), ctx, storageNodeOf(n).slots)).not.toThrow();
 		const unstamped = { kind: 'use_bounds', renderRule: { type: 'STRING', value: '<' } };
 		expect(() => layoutTokenIds(unstamped as unknown as AbstractAssembledCompound, ctx, [])).toThrow(
 			/'use_bounds' layout token "<" has no stamped kind id/
@@ -675,7 +675,7 @@ describe('node read facts', () => {
 	it('refuses a list whose items or wrapper slots can be a list kind, which would read itself at one depth without end', () => {
 		const list = node('ArgumentsElementsNode');
 		const cyclic = { ...ctx, wrappedLists: new Map([[list.kind, node('ArgumentsNode')]]) };
-		expect(() => nodeArgs(list, ownId(list), cyclic, list.slots)).toThrow(
+		expect(() => nodeArgs(list, ownId(list), cyclic, storageNodeOf(list).slots)).toThrow(
 			/the list arguments_elements reads its items at its own depth, and arguments\.elements can be the list arguments_elements,/
 		);
 	});
@@ -683,15 +683,15 @@ describe('node read facts', () => {
 	it('refuses a list whose items reach a list kind through an envelope and a supertype', () => {
 		const list = node('FieldInitializerListElementsNode');
 		const [item] = slotKindNames(listItemSlot(list)!);
-		const envelope = node('TypeIdentifierNode');
-		const [content] = envelope.slots.flatMap((s) => slotKindNames(s));
+		const envelope = node('ClosureParameterNode');
+		const [content] = storageNodeOf(envelope).slots.flatMap((s) => slotKindNames(s));
 		const supertype = [...model.nodeMap.nodes.values()].find(
-			(n): n is AssembledSupertype => n instanceof AssembledSupertype
+			(n): n is AssembledSupertype => storageNodeOf(n) instanceof AssembledSupertype
 		)!;
 		const [member] = supertype.subtypeNames;
 		const nodes = new Map([...model.nodeMap.nodes, [item!, envelope], [content!, supertype], [member!, list]]);
 		const through = { ...ctx, nodeMap: { ...ctx.nodeMap, nodes } };
-		expect(() => nodeArgs(list, ownId(list), through, list.slots)).toThrow(
+		expect(() => nodeArgs(list, ownId(list), through, storageNodeOf(list).slots)).toThrow(
 			`the list ${list.kind} reads its items at its own depth, and ${list.kind}.${listItemSlot(list)!.propertyName} can be the list ${member} through the envelope ${item}, which would read its own items there too, without end`
 		);
 	});
@@ -700,31 +700,31 @@ describe('node read facts', () => {
 		const cyclicList = node('ArgumentsElementsNode');
 		const other = node('FieldInitializerListElementsNode');
 		const [item] = slotKindNames(listItemSlot(other)!);
-		const envelope = node('TypeIdentifierNode');
-		const [content] = envelope.slots.flatMap((s) => slotKindNames(s));
-		const supertype = [...model.nodeMap.nodes.values()].find((n): n is AssembledSupertype => n instanceof AssembledSupertype)!;
+		const envelope = node('ClosureParameterNode');
+		const [content] = storageNodeOf(envelope).slots.flatMap((s) => slotKindNames(s));
+		const supertype = [...model.nodeMap.nodes.values()].find((n): n is AssembledSupertype => storageNodeOf(n) instanceof AssembledSupertype)!;
 		const [member] = supertype.subtypeNames;
 		const nodes = new Map([...model.nodeMap.nodes, [item!, envelope], [content!, supertype], [member!, cyclicList]]);
 		const reaching = { ...ctx, nodeMap: { ...ctx.nodeMap, nodes }, wrappedLists: new Map([[cyclicList.kind, node('ArgumentsNode')]]) };
-		expect(() => nodeArgs(other, ownId(other), reaching, other.slots)).not.toThrow();
-		expect(() => nodeArgs(cyclicList, ownId(cyclicList), reaching, cyclicList.slots)).toThrow(/the list arguments_elements reads its items at its own depth/);
+		expect(() => nodeArgs(other, ownId(other), reaching, storageNodeOf(other).slots)).not.toThrow();
+		expect(() => nodeArgs(cyclicList, ownId(cyclicList), reaching, storageNodeOf(cyclicList).slots)).toThrow(/the list arguments_elements reads its items at its own depth/);
 	});
 
 	it('reports a cycle that runs through another list, naming the way back', () => {
 		const first = node('ArgumentsElementsNode');
 		const second = node('FieldInitializerListElementsNode');
 		const [secondItem] = slotKindNames(listItemSlot(second)!);
-		const envelope = node('TypeIdentifierNode');
-		const [content] = envelope.slots.flatMap((s) => slotKindNames(s));
-		const supertype = [...model.nodeMap.nodes.values()].find((n): n is AssembledSupertype => n instanceof AssembledSupertype)!;
+		const envelope = node('ClosureParameterNode');
+		const [content] = storageNodeOf(envelope).slots.flatMap((s) => slotKindNames(s));
+		const supertype = [...model.nodeMap.nodes.values()].find((n): n is AssembledSupertype => storageNodeOf(n) instanceof AssembledSupertype)!;
 		const [member] = supertype.subtypeNames;
 		const wrapper = node('ArgumentsNode');
-		const [wrapperSlotKind] = slotKindNames(wrapper.slots[0]!);
+		const [wrapperSlotKind] = slotKindNames(storageNodeOf(wrapper).slots[0]!);
 		const nodes = new Map([...model.nodeMap.nodes, [secondItem!, envelope], [content!, supertype], [member!, first], [wrapperSlotKind!, second]]);
 		const ring = { ...ctx, nodeMap: { ...ctx.nodeMap, nodes }, wrappedLists: new Map([[first.kind, wrapper]]) };
 		let message = '';
 		try {
-			nodeArgs(first, ownId(first), ring, first.slots);
+			nodeArgs(first, ownId(first), ring, storageNodeOf(first).slots);
 		} catch (error) {
 			message = String((error as Error).message);
 		}
@@ -733,17 +733,19 @@ describe('node read facts', () => {
 
 	it('stamps an envelope whose storage is a list kind, and counts it as a level in the list cycle check', () => {
 		const list = node('FieldInitializerListElementsNode');
+		const listStorage = storageNodeOf(list);
 		const [item] = slotKindNames(listItemSlot(list)!);
-		const envelope = node('TypeIdentifierNode');
-		const [content] = envelope.slots.flatMap((s) => slotKindNames(s));
+		const envelope = node('ClosureParameterNode');
+		const envelopeStorage = storageNodeOf(envelope);
+		const [content] = envelopeStorage.slots.flatMap((s) => slotKindNames(s));
 		const nodes = new Map([...model.nodeMap.nodes, [item!, envelope], [content!, list]]);
 		const over = { ...ctx, nodeMap: { ...ctx.nodeMap, nodes } };
-		expect(nodeArgs(envelope, ownId(envelope), over, envelope.slots)).toMatch(/, display, content = content, content_list$/);
-		expect(nodeArgs(envelope, ownId(envelope), ctx, envelope.slots)).not.toMatch(/content_list/);
-		expect(() => nodeArgs(list, ownId(list), over, list.slots)).not.toThrow();
-		expect(nodeArgs(list, ownId(list), over, list.slots)).toMatch(/, shown_as = \[kind::_TYPE_IDENTIFIER, kind::_FIELD_IDENTIFIER, kind::_SHORTHAND_FIELD_IDENTIFIER\]/);
-		expect(nodeArgs(list, ownId(list), ctx, list.slots)).not.toMatch(/shown_as/);
-		if (!(envelope instanceof AssembledAlias)) throw new Error('the envelope is an alias');
+		expect(nodeArgs(envelope, ownId(envelope), over, envelopeStorage.slots)).toMatch(/, display, content = content, content_list$/);
+		expect(nodeArgs(envelope, ownId(envelope), ctx, envelopeStorage.slots)).not.toMatch(/content_list/);
+		expect(() => nodeArgs(list, ownId(list), over, listStorage.slots)).not.toThrow();
+		expect(nodeArgs(list, ownId(list), over, listStorage.slots)).toMatch(/, shown_as = \[kind::_CLOSURE_PARAMETER\]/);
+		expect(nodeArgs(list, ownId(list), ctx, listStorage.slots)).not.toMatch(/shown_as/);
+		if (envelope.modelType !== 'supertypeEnvelope') throw new Error('the envelope is an alias');
 		expect(envelopeListOf(envelope, over.nodeMap)).toBe(list);
 		expect(envelopeListOf(envelope, ctx.nodeMap)).toBeUndefined();
 	});
@@ -751,24 +753,26 @@ describe('node read facts', () => {
 	it('refuses an envelope that holds more than one list, since its record is one list\'s', () => {
 		const first = node('FieldInitializerListElementsNode');
 		const second = node('ArgumentsElementsNode');
-		const envelope = node('TypeIdentifierNode');
-		const [content] = envelope.slots.flatMap((s) => slotKindNames(s));
-		const supertype = [...model.nodeMap.nodes.values()].find((n): n is AssembledSupertype => n instanceof AssembledSupertype && n.subtypeNames.length > 1)!;
+		const envelope = node('ClosureParameterNode');
+		const envelopeStorage = storageNodeOf(envelope);
+		const [content] = envelopeStorage.slots.flatMap((s) => slotKindNames(s));
+		const supertype = [...model.nodeMap.nodes.values()].find((n): n is AssembledSupertype => { const storage = storageNodeOf(n); return storage instanceof AssembledSupertype && storage.subtypeNames.length > 1; })!;
 		const [firstMember, secondMember] = supertype.subtypeNames;
 		const nodes = new Map([...model.nodeMap.nodes, [content!, supertype], [firstMember!, first], [secondMember!, second]]);
 		const several = { ...ctx, nodeMap: { ...ctx.nodeMap, nodes } };
-		expect(() => nodeArgs(envelope, ownId(envelope), several, envelope.slots)).toThrow(`envelope-holds-several-lists: the envelope ${envelope.kind} holds the lists`);
+		expect(() => nodeArgs(envelope, ownId(envelope), several, envelopeStorage.slots)).toThrow(`envelope-holds-several-lists: the envelope ${envelope.kind} holds the lists`);
 	});
 
 	it('refuses an envelope whose contents are a list and a kind that is not one', () => {
 		const list = node('FieldInitializerListElementsNode');
-		const envelope = node('TypeIdentifierNode');
-		const [content] = envelope.slots.flatMap((s) => slotKindNames(s));
-		const supertype = [...model.nodeMap.nodes.values()].find((n): n is AssembledSupertype => n instanceof AssembledSupertype && n.subtypeNames.length > 1)!;
+		const envelope = node('ClosureParameterNode');
+		const envelopeStorage = storageNodeOf(envelope);
+		const [content] = envelopeStorage.slots.flatMap((s) => slotKindNames(s));
+		const supertype = [...model.nodeMap.nodes.values()].find((n): n is AssembledSupertype => { const storage = storageNodeOf(n); return storage instanceof AssembledSupertype && storage.subtypeNames.length > 1; })!;
 		const [listMember] = supertype.subtypeNames;
 		const nodes = new Map([...model.nodeMap.nodes, [content!, supertype], [listMember!, list]]);
 		const mixed = { ...ctx, nodeMap: { ...ctx.nodeMap, nodes } };
-		expect(() => nodeArgs(envelope, ownId(envelope), mixed, envelope.slots)).toThrow(
+		expect(() => nodeArgs(envelope, ownId(envelope), mixed, envelopeStorage.slots)).toThrow(
 			`envelope-mixes-list-content: the envelope ${envelope.kind} holds the list ${list.kind} beside`
 		);
 	});
@@ -777,7 +781,7 @@ describe('node read facts', () => {
 		expect(args('IntegerLiteralDecimalNode')).toBe(
 			'kind = kind::INTEGER_LITERAL_DECIMAL, interior = "^(?<content>(?:[0-9][0-9_]*))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$"'
 		);
-		expect(args('TypeIdentifierNode')).toBe('kind = kind::_TYPE_IDENTIFIER, display, content = content');
+		expect(args('ClosureParameterNode')).toBe('kind = kind::_CLOSURE_PARAMETER, display, content = content');
 	});
 
 	it('reads an own-text leaf’s slot by the affixes it is spelled with, checking it first when an external scanner lexes it', () => {
@@ -796,15 +800,16 @@ describe('node read facts', () => {
 		expect(() => nodeArgs(widened, ownId(leaf), ctx, (widened as AbstractAssembledCompound).slots)).toThrow('own-text-interior-not-affixed');
 	});
 
-	it('refuses an envelope whose content is a unit, or a compound sharing its row', () => {
-		const envelope = node('TypeIdentifierNode');
-		const [content] = envelope.slots.flatMap((s) => slotKindNames(s));
+	it('refuses an envelope whose content is a visible kind, unit or compound', () => {
+		const envelope = node('ClosureParameterNode');
+		const envelopeStorage = storageNodeOf(envelope);
+		const [content] = envelopeStorage.slots.flatMap((s) => slotKindNames(s));
 		const holding = (held: AssembledNode): ReadFactsCtx => ({ ...ctx, nodeMap: { ...ctx.nodeMap, nodes: new Map([...ctx.nodeMap.nodes, [content!, held]]) } });
-		expect(() => nodeArgs(envelope, ownId(envelope), holding(model.nodeMap.nodes.get('mutable_specifier')!), envelope.slots)).toThrow(
-			`envelope-holds-unit: the envelope ${envelope.kind} holds the unit ${content}`
+		expect(() => nodeArgs(envelope, ownId(envelope), holding(model.nodeMap.nodes.get('mutable_specifier')!), envelopeStorage.slots)).toThrow(
+			`envelope-holds-visible-kind: the envelope ${envelope.kind} holds the visible kind ${content}`
 		);
-		expect(() => nodeArgs(envelope, ownId(envelope), holding(node('ParametersNode')), envelope.slots)).toThrow(
-			`envelope-shares-row-with-nonleaf: the envelope ${envelope.kind} shares its row with ${content}, which is not a text leaf`
+		expect(() => nodeArgs(envelope, ownId(envelope), holding(node('ParametersNode')), envelopeStorage.slots)).toThrow(
+			`envelope-holds-visible-kind: the envelope ${envelope.kind} holds the visible kind ${content}`
 		);
 	});
 
@@ -822,7 +827,7 @@ describe('node read facts', () => {
 			const holds = holdsText.get(rustNodeStructName(n));
 			if (holds === undefined) continue;
 			structs++;
-			const reads = /^kind = [\w:]+, text\b/.test(nodeArgs(n, ownId(n), ctx, n.slots));
+			const reads = /^kind = [\w:]+, text\b/.test(nodeArgs(n, ownId(n), ctx, storageNodeOf(n).slots));
 			expect(reads, n.kind).toBe(holds);
 		}
 		expect(structs).toBeGreaterThan(0);
@@ -875,7 +880,7 @@ describe('node read facts for an aliased presence keyword', () => {
 	const presenceArgs = (struct: string, storageName: string): string => {
 		const owner = [...model.nodeMap.nodes.values()].find((n) => rustNodeStructName(n) === struct);
 		if (owner === undefined) throw new Error(`no kind emits ${struct}`);
-		const s = owner.slots.find((each) => each.storageName === storageName)!;
+		const s = storageNodeOf(owner).slots.find((each) => each.storageName === storageName)!;
 		return slotArgs(s, owner, nodeSlotShapeOf(s, model.nodeMap), ctx);
 	};
 
@@ -893,16 +898,16 @@ describe('node attributes', () => {
 		const src = await getRustTemplatesRs();
 		expect(src).toContain('use super::{field_ids as field, kind_ids as kind};');
 		expect(src).toMatch(
-			/#\[derive\(Debug, Clone, PartialEq, ::sittir_core::Node\)\]\n#\[node\(kind = kind::FUNCTION_ITEM, displays = \[kind::_METHOD_DECLARATION\], layout = \[kind::FN_KEYWORD, kind::DASH_GT\], words = 27, built_words = 10, order = \[visibility_modifier, function_modifiers, name, type_parameters, parameters, return_type, where_clause, body\], edges = \(\[slot\(visibility_modifier\), slot\(function_modifiers\), token\(kind::FN_KEYWORD\)\], \[slot\(body\)\]\), fields = FunctionItemFields, prepare = FunctionItemPrepare, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item\)\]\npub struct FunctionItemNode \{\n    #\[wire\(key = "\$type"\)\]\n    pub kind: KindId,/
+			/#\[derive\(Debug, Clone, PartialEq, ::sittir_core::Node\)\]\n#\[node\(kind = kind::FUNCTION_ITEM, displays = \[kind::_METHOD_DECLARATION\], layout = \[kind::FN_KEYWORD, kind::DASH_GT\], words = 10, built_words = 10, order = \[visibility_modifier, function_modifiers, name, type_parameters, parameters, return_type, where_clause, body\], edges = \(\[slot\(visibility_modifier\), slot\(function_modifiers\), token\(kind::FN_KEYWORD\)\], \[slot\(body\)\]\), fields = FunctionItemFields, prepare = FunctionItemPrepare, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item\)\]\npub struct FunctionItemNode \{\n    #\[wire\(key = "\$type"\)\]\n    pub kind: KindId,/
 		);
-		expect(extractStructBody(src, 'FunctionItemNode')).toMatch(/    #\[slot\(field = field::NAME, word = 8, width = 3, forms = 1, built = 4\)\]\n    pub name: /);
+		expect(extractStructBody(src, 'FunctionItemNode')).toMatch(/    #\[slot\(field = field::NAME, word = 4, width = 1, forms = 1, built = 4\)\]\n    pub name: /);
 		expect(extractStructBody(src, 'ParametersElementsNode')).toMatch(/    #\[flank\(trailing = 0\)\]\n    pub delimiter: Option<::sittir_core::types::Delimiter>,/);
 	});
 
 	it("gives a choice's variants the ids today's decode claims for them", async () => {
 		const src = await getRustTemplatesRs();
 		const typeEnum = src.slice(src.indexOf('pub enum TypeNode {'));
-		expect(src).toMatch(/#\[node\(choice, stamp = stamp, view = TypeNodeRecord\)\]\npub enum TypeNode \{/);
+		expect(src).toMatch(/#\[node\(choice, stamp = kind::decided_kind, view = TypeNodeRecord\)\]\npub enum TypeNode \{/);
 		expect(typeEnum).toMatch(/    #\[kind\(kind::NEVER_TYPE[^\]]*\)\]\n    #\[node\(edged\)\]\n    NeverType\(::sittir_core::options::Edges\),/);
 		expect(typeEnum).toMatch(/    #\[kind\(kind::_PRIMITIVE_TYPE[^\]]*kind::U8_KEYWORD[^\]]*\)\]\n    PrimitiveType\(PrimitiveTypeEnum\),/);
 		expect(src).toMatch(/#\[node\(kind = kind::_PRIMITIVE_TYPE, spelled\)\]\npub enum PrimitiveTypeEnum \{\n    #\[kind\(kind::U8_KEYWORD\)\]\n    U8,/);
@@ -910,7 +915,7 @@ describe('node attributes', () => {
 
 	it('shares a choice that differs from another only by its own name and its view\'s', async () => {
 		const src = await getRustTemplatesRs();
-		expect(src).toContain('#[node(choice, stamp = stamp, view = IfExpressionConditionNodeSlotRecord)]\npub enum IfExpressionConditionNodeSlot {');
+		expect(src).toContain('#[node(choice, stamp = kind::decided_kind, view = IfExpressionConditionNodeSlotRecord)]\npub enum IfExpressionConditionNodeSlot {');
 		expect(extractStructBody(src, 'WhileExpressionNode')).toMatch(/pub condition: ::sittir_core::SlotValue<(Box<)?IfExpressionConditionNodeSlot>?>,/);
 		expect(src).not.toContain('pub enum WhileExpressionConditionNodeSlot');
 	});
@@ -925,7 +930,10 @@ describe('node attributes', () => {
 		const src = await getTypescriptNodeRs();
 		const model = await modelFor('typescript');
 		const blankOptions = [...model.nodeMap.nodes.values()]
-			.flatMap((n) => (n instanceof AbstractAssembledCompound ? n.slots : []))
+			.flatMap((n) => {
+				const nodeStorage = storageNodeOf(n);
+				return nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.slots : [];
+			})
 			.filter(hasBlankArm);
 		const blankChoices = [...src.matchAll(/pub enum (\w+) \{[^}]*\n    #\[node\(blank\)\]\n    Blank,/g)].map((m) => m[1]!);
 		const heldByBlankChoices = [...src.matchAll(/pub \w+: Option<::sittir_core::SlotValue<(\w+)>>,/g)].filter((m) => blankChoices.includes(m[1]!));
@@ -966,7 +974,10 @@ describe('every string a kind writes is stamped', () => {
 		it(`${grammar}: no compound's render rule holds an unstamped string`, async () => {
 			const { nodeMap } = await modelFor(grammar);
 			const compounds: AbstractAssembledCompound[] = [];
-			for (const node of nodeMap.nodes.values()) if (node instanceof AbstractAssembledCompound && !(node instanceof AssembledLexedPattern)) compounds.push(node);
+			for (const node of nodeMap.nodes.values()) {
+				const nodeStorage = storageNodeOf(node);
+				if (nodeStorage instanceof AbstractAssembledCompound && !(nodeStorage instanceof AssembledLexedPattern)) compounds.push(nodeStorage);
+			}
 			const unstamped = compounds.flatMap((node) => [...unstampedStrings(node.renderRule)].filter((text) => !RENDER_ONLY.has(text)).map((text) => `${node.kind} ${JSON.stringify(text)}`));
 			expect(unstamped).toEqual([]);
 		}, 120_000);
@@ -982,7 +993,7 @@ describe('the wire codec facts', () => {
 		expect(src).toContain('use ::sittir_core::VerbatimNode;');
 		const item = extractStructBody(src, 'FunctionItemNode');
 		expect(item).toMatch(/    #\[wire\(key = "\$_layout"\)\]\n    #\[layout\]\n    pub layout: Option<Box<NodeLayout>>,/);
-		expect(item).toMatch(/    #\[wire\(key = "_name"\)\]\n    #\[slot\(field = field::NAME, word = 8, width = 3, forms = 1, built = 4\)\]\n    pub name: /);
+		expect(item).toMatch(/    #\[wire\(key = "_name"\)\]\n    #\[slot\(field = field::NAME, word = 4, width = 1, forms = 1, built = 4\)\]\n    pub name: /);
 		expect(extractStructBody(src, 'IdentifierNode')).toMatch(/    #\[wire\(key = "\$text"\)\]\n    #\[text\]\n    pub text: String,/);
 	});
 
@@ -999,14 +1010,13 @@ describe('the wire codec facts', () => {
 		const src = await getTypescriptNodeRs();
 		const member = src.slice(src.indexOf('pub enum MemberExpressionPropertyNodeSlot {'));
 		const slot = member.slice(0, member.indexOf('\n}\n'));
-		expect(slot).toMatch(/    #\[kind\(kind::_PROPERTY_IDENTIFIER, display\)\]\n    PropertyIdentifier\(/);
+		expect(slot).toMatch(/    #\[kind\(kind::IDENTIFIER(?:, folded\(kind::\w+_KEYWORD\))+\)\]\n    Identifier\(/);
 		expect(slot).not.toMatch(/decodes\(/);
-		expect(slot).not.toMatch(/_KEYWORD\)\]/);
 	});
 
 	it('derives the codec alone for trivia', async () => {
 		const src = await getRustTemplatesRs();
-		expect(src).toMatch(/#\[derive\(Debug, Clone, PartialEq, ::sittir_core::Node\)\]\n#\[node\(choice, stamp = stamp, codec_only\)\]\npub enum TriviaNode \{/);
+		expect(src).toMatch(/#\[derive\(Debug, Clone, PartialEq, ::sittir_core::Node\)\]\n#\[node\(choice, stamp = kind::decided_kind, codec_only\)\]\npub enum TriviaNode \{/);
 		expect(src).toMatch(/    #\[node\(text\)\]\n    #\[kind\([^\n]*\)\]\n    Text\(::sittir_core::trivia::TriviaText\),/);
 		expect(src).toMatch(/    #\[node\(verbatim\)\]\n    Verbatim\(VerbatimNode\),\n    #\[node\(text\)\]/);
 	});
@@ -1014,7 +1024,7 @@ describe('the wire codec facts', () => {
 
 describe('the envelope pin gate is wired to the real pipeline', () => {
 	it('hands each grammar its pin table, so the gate cannot be dropped without a test failing', () => {
-		expect(grammarRenderInputs('typescript', { joins: NO_JOINS }).envelopePins).toBe(ENVELOPE_PINS.typescript);
+		expect(grammarRenderInputs('typescript', { joins: NO_JOINS }).envelopePins).toEqual(ENVELOPE_PINS.typescript ?? {});
 		expect(grammarRenderInputs('rust', { joins: NO_JOINS }).envelopePins).toEqual({});
 	});
 

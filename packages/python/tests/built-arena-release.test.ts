@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import python from '../src/index.ts';
-import { leafSitesOf } from '../../common/src/built-ref.ts';
+import type { Engine } from '@sittir/types';
+import python, { type PythonAPI } from '../src/index.ts';
 
 async function engineWithMemory() {
 	const engine = await python.createEngine();
@@ -12,81 +12,40 @@ async function engineWithMemory() {
 	return { engine, memory };
 }
 
-it('a leaf releases the comment written to its side while it is unplaced, once', async () => {
-	const { engine, memory } = await engineWithMemory();
-	const leaf = engine.build.identifier('x');
-	leaf.$trivia.trailing(engine.build.comment('# c'));
-	const copy = { ...leaf };
-	expect(memory().live).toBe(1);
-	engine.release(leaf);
-	expect(memory().live).toBe(0);
-	engine.release(copy);
-	expect(memory().live).toBe(0);
-	expect(() => engine.build.expressionStatement(copy)).toThrow('was released');
-});
+function keyword(engine: Engine<PythonAPI>) {
+	const holder = engine.build.keywordArgument({ name: engine.build.identifier('x'), value: engine.build.identifier('y') });
+	return { holder, leaf: holder.name() };
+}
 
-it('a placed leaf hands the comment on its side to its holder, which frees it', async () => {
+it('a comment written through a placed leaf is its holder\'s, which frees it', async () => {
 	const { engine, memory } = await engineWithMemory();
-	const leaf = engine.build.identifier('x');
+	const { holder, leaf } = keyword(engine);
 	leaf.$trivia.trailing(engine.build.comment('# c'));
-	const statement = engine.build.expressionStatement(leaf);
-	engine.release(leaf);
 	expect(memory().live).toBeGreaterThan(0);
-	engine.release(statement);
+	engine.release(holder);
 	expect(memory().live).toBe(0);
 });
 
-it('a reused leaf writes its new sides only to holders that are still live', async () => {
+it('a leaf literal placed again after its first holder is released takes sides through its new holder only', async () => {
 	using engine = await python.createEngine();
-	const leaf = engine.build.identifier('x');
-	const old = engine.build.expressionStatement(leaf);
+	const name = engine.build.identifier('x');
+	const old = engine.build.keywordArgument({ name, value: engine.build.identifier('y') });
 	engine.release(old);
-	const current = engine.build.expressionStatement(leaf);
-	leaf.$trivia.trailing(engine.build.comment('# c'));
+	const current = engine.build.keywordArgument({ name, value: engine.build.identifier('y') });
+	current.name().$trivia.trailing(engine.build.comment('# c'));
 	engine.release(current);
-	engine.release(leaf);
-	expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
-});
-
-it('a new placement prunes a leaf site whose earlier chunk was freed', async () => {
-	using engine = await python.createEngine();
-	const leaf = engine.build.identifier('x');
-	const old = engine.build.expressionStatement(leaf);
-	const words: unknown = Reflect.get(old, '$words');
-	if (!(words instanceof Uint32Array)) throw new Error('expected record words');
-	const fillers = Array.from({ length: 3000 }, (_, n) => engine.build.expressionStatement(engine.build.identifier(`x${n}`)));
-	for (const node of fillers) engine.release(node);
-	engine.release(old);
-	engine.diagnostics.arenaMemory?.();
-	expect(words.length).toBe(0);
-	const current = engine.build.expressionStatement(leaf);
-	expect(leafSitesOf(leaf)).toHaveLength(3);
-	leaf.$trivia.trailing(engine.build.comment('# c'));
-	engine.release(current);
-	engine.release(leaf);
-	expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
-});
-
-it('a leaf with no live site parks its newly written comment until placed or released', async () => {
-	using engine = await python.createEngine();
-	const leaf = engine.build.identifier('x');
-	const holder = engine.build.expressionStatement(leaf);
-	engine.release(holder);
-	leaf.$trivia.trailing(engine.build.comment('# c'));
-	engine.release(leaf);
 	expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
 });
 
 it.each([
 	['trailing', 'leading'],
 	['leading', 'trailing']
-] as const)('a refused %s-to-%s leaf side update keeps the new comment releasable', async (oldSide, newSide) => {
+] as const)('a refused %s-to-%s side update through a leaf whose holder was released keeps the new comment releasable', async (oldSide, newSide) => {
 	using engine = await python.createEngine({ nodeStorage: 'arena' });
 	for (let n = 0; n < 128; n++) {
-		const leaf = engine.build.identifier('x');
+		const { holder, leaf } = keyword(engine);
 		const old = engine.build.comment('# old');
 		leaf.$trivia[oldSide](old);
-		const holder = engine.build.expressionStatement(leaf);
 		engine.release(holder);
 		expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
 		const fresh = engine.build.comment('# fresh');
@@ -94,7 +53,6 @@ it.each([
 		expect(engine.render(fresh).toString()).toContain('fresh');
 		engine.release(fresh);
 		engine.release(old);
-		engine.release(leaf);
 		expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
 	}
 });

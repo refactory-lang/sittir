@@ -7,6 +7,7 @@ import { loadGeneratedIdTables } from '../../generated-metadata.ts';
 import { anchoredLeafRegex } from '../leaf-pattern.ts';
 import { acceptsSomeEndingWith, acceptsSomeStartingWith, admitsInside, armsThrough, CharSet, dfaAccepts, endsWithLineBreak, includesNonEmpty, leadingChars, lineBreaksOf, opensLineEnd, patternDfa, patternsMeet, requiresNonSpace, shortestAccepted, type PatternDfa } from '../pattern-automaton.ts';
 import { lineTerminated, lineTerminatedKinds, triviaKinds } from '../trivia.ts';
+import { storageNodeOf } from '../node-map.ts';
 
 type NodeMap = Awaited<ReturnType<typeof compileGrammar>>['nodeMap'];
 
@@ -38,7 +39,7 @@ function patternsIn(root: unknown, found: Set<string>): void {
 async function grammarPatterns(grammar: string): Promise<Set<string>> {
 	const found = new Set<string>();
 	patternsIn(JSON.parse(readFileSync(join(sittirDirOf(grammarPackage(grammar)), 'src', 'grammar.json'), 'utf8')).rules, found);
-	for (const node of (await nodeMapOf(grammar)).nodes.values()) patternsIn(node.diagnosticRule, found);
+	for (const node of (await nodeMapOf(grammar)).nodes.values()) patternsIn(storageNodeOf(node).diagnosticRule, found);
 	return found;
 }
 

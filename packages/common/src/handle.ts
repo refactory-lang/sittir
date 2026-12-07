@@ -1,6 +1,7 @@
 import type { NodeCoordinate } from '@sittir/types';
 import type { BuiltText } from './built-arena.ts';
 import type { EngineHandle } from './engine-scope.ts';
+import type { LeafLiteral } from './leaf-literal.ts';
 import type { ChunkWords, TreeHandle } from './read.ts';
 
 export interface RecordPosition {
@@ -11,8 +12,8 @@ export interface RecordPosition {
 }
 
 export interface RecordHandle extends RecordPosition {
-	readonly $words: ChunkWords | undefined;
-	$cache: Record<number, unknown> | undefined;
+	readonly $words: ChunkWords;
+	$cache: { [slot: number]: unknown; [RELEASE_COUNT]?: number } | undefined;
 }
 
 export type LeafSite = number | readonly number[];
@@ -22,9 +23,13 @@ export interface LeafHandle {
 	readonly $tree: TreeHandle;
 	readonly $entry: BuiltText;
 	readonly $site: LeafSite | undefined;
+	readonly $words: ChunkWords | undefined;
+	[RELEASE_COUNT]: number;
 }
 
-export type LeafMaker = (tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined) => object;
+export const RELEASE_COUNT: unique symbol = Symbol('sittir.releaseCount');
+
+export type LeafMaker = (tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number) => object;
 
 export const RECEIVER: unique symbol = Symbol('receiver');
 
@@ -42,12 +47,20 @@ export const HANDLE: unique symbol = Symbol('handle');
 export const INPUT: unique symbol = Symbol('input');
 export const OPTIONS: unique symbol = Symbol('options');
 export const READ_TREE: unique symbol = Symbol('read tree');
+export const WITH: unique symbol = Symbol('with');
 
 export interface Held {
 	readonly [HANDLE]: EngineHandle | undefined;
 	readonly [INPUT]?: unknown;
 	readonly [OPTIONS]?: unknown;
 	readonly [READ_TREE]?: TreeHandle;
+}
+
+export type WithMembers = Received<Held & { readonly [WITH]: (node: Held, setter: string, args: readonly unknown[]) => unknown }>;
+
+export function callSetter(members: WithMembers, setter: string, args: readonly unknown[]): unknown {
+	const node = receiverOf(members, `$with.${setter}`);
+	return node[WITH](node, setter, args);
 }
 
 export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$words', '$cache', '$entry', '$site']);
@@ -68,6 +81,12 @@ export function isRecordPosition(value: unknown): value is RecordPosition {
 
 export function isLeafHandle(value: unknown): value is LeafHandle {
 	return typeof value === 'object' && value !== null && (value as { readonly $entry?: unknown }).$entry !== undefined && (value as { readonly $tree?: unknown }).$tree !== undefined;
+}
+
+export const LEAF_TEXT: unique symbol = Symbol('sittir.leafText');
+
+export function isLeafLiteral(value: unknown): value is LeafLiteral {
+	return typeof value === 'object' && value !== null && LEAF_TEXT in value;
 }
 
 export function isParsedPosition(value: unknown): value is RecordPosition {

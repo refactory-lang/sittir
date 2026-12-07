@@ -1,6 +1,6 @@
 import type { NodeMap } from '../compiler/types.ts';
-import type { AssembledNode, AssembledNonterminal } from '../compiler/model/node-map.ts';
-import { AssembledSupertype, concreteKindsOf, kindsOf } from '../compiler/model/node-map.ts';
+import type { AssembledNode, AssembledNonterminal, StorageNode, AssembledAlias } from '../compiler/model/node-map.ts';
+import { AssembledSupertype, concreteKindsOf, kindsOf, storageNodeOf } from '../compiler/model/node-map.ts';
 
 export type SlotClass =
 	| { readonly tag: 'concrete'; readonly kind: string; readonly typeName: string }
@@ -43,15 +43,16 @@ export function buildSupertypeNodeSet(nodeMap: NodeMap): Map<string, ReadonlySet
 		seen.add(kind);
 		const members = new Set<string>([kind]);
 		const node = nodeMap.nodes.get(kind);
-		if (!(node instanceof AssembledSupertype)) return members;
-		for (const subtype of node.subtypeNames) {
+		const nodeStorage = node === undefined ? undefined : storageNodeOf(node);
+		if (!(nodeStorage instanceof AssembledSupertype)) return members;
+		for (const subtype of nodeStorage.subtypeNames) {
 			members.add(subtype);
 			for (const nested of expandSupertypeKinds(subtype, seen)) members.add(nested);
 		}
 		return members;
 	};
 	for (const [, node] of nodeMap.nodes) {
-		if (!(node instanceof AssembledSupertype)) continue;
+		if (!(storageNodeOf(node) instanceof AssembledSupertype)) continue;
 		result.set(node.typeName, expandSupertypeKinds(node.kind));
 	}
 	return result;
@@ -143,9 +144,11 @@ export function rustFieldIdent(id: string): string {
 
 export const RESERVED_SUPERTYPE_ENUM_NAMES = new Set(['LiteralNode']);
 
-export function isReservedSupertypeNodeNode(node: AssembledNode): node is AssembledSupertype {
+export function isReservedSupertypeNodeNode(node: StorageNode): node is AssembledSupertype;
+export function isReservedSupertypeNodeNode(node: AssembledNode): node is AssembledSupertype | AssembledAlias<AssembledSupertype>;
+export function isReservedSupertypeNodeNode(node: AssembledNode): boolean {
 	return (
-		node instanceof AssembledSupertype && RESERVED_SUPERTYPE_ENUM_NAMES.has(`${rustTypeIdent(node.typeName)}Node`)
+		storageNodeOf(node) instanceof AssembledSupertype && RESERVED_SUPERTYPE_ENUM_NAMES.has(`${rustTypeIdent(node.typeName)}Node`)
 	);
 }
 
@@ -155,7 +158,7 @@ export function classifySlotForEmit(kinds: readonly string[], nodeMap: NodeMap):
 	if (cls.tag === 'concrete') {
 		const node = nodeMap.nodes.get(cls.kind);
 		if (node === undefined) return { tag: 'heterogeneous' };
-		if (node instanceof AssembledSupertype) {
+		if (storageNodeOf(node) instanceof AssembledSupertype) {
 			const enumName = `${rustTypeIdent(node.typeName)}Node`;
 			if (RESERVED_SUPERTYPE_ENUM_NAMES.has(enumName)) return { tag: 'heterogeneous' };
 			return { tag: 'supertype', supertypeName: node.typeName };
@@ -175,7 +178,7 @@ export function findSupertypeKindByTypeName(supertypeName: string, nodeMap: Node
 	if (map === undefined) {
 		map = new Map<string, string>();
 		for (const [kind, node] of nodeMap.nodes) {
-			if (node instanceof AssembledSupertype) {
+			if (storageNodeOf(node) instanceof AssembledSupertype) {
 				map.set(node.typeName, kind);
 			}
 		}
@@ -210,7 +213,7 @@ export function supertypeNodeKinds(
 		if (subNode === undefined) continue;
 		if (isReservedSupertypeNodeNode(subNode)) {
 			state.suppressed.add(subKind);
-			supertypeNodeKinds(subNode, nodeMap, seen, state);
+			supertypeNodeKinds(storageNodeOf(subNode) as AssembledSupertype, nodeMap, seen, state);
 			continue;
 		}
 		if (!state.kinds.includes(subKind)) state.kinds.push(subKind);
@@ -224,7 +227,8 @@ export function slotElementKinds(slot: AssembledNonterminal, nodeMap: NodeMap): 
 	if (cls.tag === 'supertype') {
 		const kind = findSupertypeKindByTypeName(cls.supertypeName, nodeMap);
 		const node = kind === undefined ? undefined : nodeMap.nodes.get(kind);
-		return node instanceof AssembledSupertype ? [...supertypeNodeKinds(node, nodeMap).kinds] : [];
+		const nodeStorage = node === undefined ? undefined : storageNodeOf(node);
+		return nodeStorage instanceof AssembledSupertype ? [...supertypeNodeKinds(nodeStorage, nodeMap).kinds] : [];
 	}
 	if (cls.tag === 'concrete') return [cls.kind];
 	if (cls.tag !== 'heterogeneous') return [];

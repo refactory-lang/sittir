@@ -13,6 +13,7 @@ const blockOf = (engine: Engine): Block => (engine.parse(source).statements()[0]
 const rebuilt = (block: Block): Block => block.$with.statements(...block.statements());
 const rendered = (engine: Engine, node: unknown): string => engine.render(node as never).toString();
 const dispose = (node: unknown): void => (node as Disposable)[Symbol.dispose]();
+const named = (engine: Engine) => engine.build.functionItem({ name: engine.build.identifier('x'), parameters: engine.build.parameters(), body: engine.build.block() });
 
 describe('a commit scope under record construction', () => {
 	it('releases what was built or edited inside it when it closes, but what it keeps', () => {
@@ -91,11 +92,11 @@ describe('a commit scope under record construction', () => {
 		expect(live(records)).toBe(before);
 	});
 
-	it('releases the records a built leaf parks on its sides when the leaf was made inside it', () => {
+	it('releases the comment written through a leaf a holder made inside it holds', () => {
 		const before = live(records);
 		{
 			using _scope = records.scope();
-			records.build.identifier('x').$trivia.trailing(records.build.blockComment('/* c */'));
+			named(records).name().$trivia.trailing(records.build.blockComment('/* c */'));
 		}
 		expect(live(records)).toBe(before);
 	});
@@ -228,23 +229,17 @@ describe('a commit scope under record construction', () => {
 		expect(live(records)).toBe(before);
 	});
 
-	it.each([
-		['kept before a parent took it in', 'keep', '/* c */ x'],
-		['kept after a parent took it in', 'place', '/* c */ x'],
-		['given a side after a parent took it in', 'write', '/* d */ x']
-	] as const)('keeps the sides of a built leaf %s, so the leaf renders them after the parent goes', (_case, order, text) => {
+	it('keeps the sides written through a leaf a holder it keeps holds', () => {
 		const before = live(records);
-		let leaf: object;
+		let holder: object;
 		{
 			using scope = records.scope();
-			leaf = records.build.identifier('x').$trivia.leading(records.build.blockComment('/* c */'));
-			if (order !== 'place') scope.keep(leaf);
-			records.build.expressionStatement(leaf as never);
-			if (order === 'place') scope.keep(leaf);
-			if (order === 'write') (leaf as { readonly $trivia: { leading(...items: unknown[]): unknown } }).$trivia.leading(records.build.blockComment('/* d */'));
+			const fn = named(records);
+			fn.name().$trivia.leading(records.build.blockComment('/* c */'));
+			holder = scope.keep(fn);
 		}
-		expect(rendered(records, leaf)).toBe(text);
-		dispose(leaf);
+		expect(rendered(records, holder)).toBe('fn /* c */ x() {}');
+		dispose(holder);
 		expect(live(records)).toBe(before);
 	});
 

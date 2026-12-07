@@ -40,6 +40,21 @@ on:
         type: string
         required: false
         default: ''
+      rows:
+        description: The rows to time and summarize, space-separated, corpus and built-text rows by name and construction rows as construction:<row>; only the workers those rows need run (run.py ROWS, summarize.py --rows). Empty times every row
+        type: string
+        required: false
+        default: ''
+      rounds:
+        description: Rounds of the corpus, built-text, construction and long-list workers (run.py ROUNDS); the retained-memory and held-tree workers run three, or fewer when this is fewer
+        type: string
+        required: false
+        default: '5'
+      arena-only:
+        description: Measure every tree in arena storage alone, with no object-storage version; needs arena
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -73,8 +88,8 @@ jobs:
         env:
           FLAGS: ${{ inputs.rustflags }}
         run: echo "RUSTFLAGS=$FLAGS" >> "$GITHUB_ENV"
-      - name: Test the build path placement
-        run: node --test scripts/ci/paired-refs/build-path.test.mjs
+      - name: Test the build path placement and the worker memory cap
+        run: node --test scripts/ci/paired-refs/build-path.test.mjs scripts/ci/paired-refs/rss-cap.test.mjs scripts/ci/paired-refs/resolve-refs.test.mjs
       - name: Resolve the commits
         shell: bash
         env:
@@ -84,42 +99,55 @@ jobs:
           ARENA: ${{ inputs.arena }}
           CANDIDATES: ${{ inputs.candidates }}
           BUILD_PATH: ${{ inputs.build-path }}
+        # The merge base is measured only when its code differs from master's;
+        # otherwise master stands for it, and the summary says so.
         run: |
           mkdir -p "$RUNNER_TEMP/trees"
           scripts/ci/paired-refs/resolve-refs.sh "$RUNNER_TEMP/paired-refs"
-      - name: Build the merge base, master, feature and the candidates side by side
+          refs="$RUNNER_TEMP/paired-refs/refs.json"
+          refTrees=$(jq -r '[if .baseCodeEqualsMaster then empty else "base" end, "master", "feature"] | join(" ")' "$refs")
+          echo "REF_TREES=$refTrees" >> "$GITHUB_ENV"
+          echo "TREES=$refTrees $(jq -r '.candidates | keys_unsorted | join(" ")' "$refs")" >> "$GITHUB_ENV"
+      - name: Build the measured trees side by side
         shell: bash
         env:
           BUILD_STORE: 'true'
           BUILD_STORE_WRITE: 'true'
           GH_TOKEN: ${{ github.token }}
-        run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" base master feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json")
+        run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" $TREES
       - name: Hold every tree to one build path
         shell: bash
-        run: node scripts/ci/paired-refs/build-path.mjs check "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" base master feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json")
+        run: node scripts/ci/paired-refs/build-path.mjs check "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" $TREES
       - name: Fingerprint the built trees
         shell: bash
         run: |
-          for tree in base master feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json"); do
+          for tree in $TREES; do
             (cd "$RUNNER_TEMP/trees/$tree" && node "$GITHUB_WORKSPACE/scripts/ci/arena-benchmark-report.mjs" capture "$RUNNER_TEMP/paired-refs/before-$tree.json")
           done
       - name: Measure every version in alternating fresh processes
         shell: bash
         env:
           ARENA: ${{ inputs.arena }}
+          ARENA_ONLY: ${{ inputs.arena-only }}
           BUILT_PROFILE: ${{ inputs.built-profile }}
+          ROWS: ${{ inputs.rows }}
+          ROUNDS: ${{ inputs.rounds }}
         run: |
-          versions=(base="$RUNNER_TEMP/trees/base" master="$RUNNER_TEMP/trees/master" feature="$RUNNER_TEMP/trees/feature")
-          if [[ $ARENA == true ]]; then versions+=(base-arena="$RUNNER_TEMP/trees/base@arena" master-arena="$RUNNER_TEMP/trees/master@arena" feature-arena="$RUNNER_TEMP/trees/feature@arena"); fi
+          if [[ $ARENA_ONLY == true && $ARENA != true ]]; then echo '::error::arena-only measures arena storage alone, so it needs arena'; exit 1; fi
+          versions=()
+          object() { [[ $ARENA_ONLY == true ]] || versions+=("$1=$RUNNER_TEMP/trees/$1"); }
+          arena() { [[ $ARENA != true ]] || versions+=("$1-arena=$RUNNER_TEMP/trees/$1@arena"); }
+          for tree in $REF_TREES; do object "$tree"; done
+          for tree in $REF_TREES; do arena "$tree"; done
           for tree in $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json"); do
-            versions+=("$tree=$RUNNER_TEMP/trees/$tree")
-            if [[ $ARENA == true ]]; then versions+=("$tree-arena=$RUNNER_TEMP/trees/$tree@arena"); fi
+            object "$tree"
+            arena "$tree"
           done
           python3 scripts/ci/paired-refs/run.py "$RUNNER_TEMP/paired-refs/runs" "${versions[@]}" 2>&1 | tee "$RUNNER_TEMP/paired-refs/run.log"
       - name: Check the trees did not change during measurement
         shell: bash
         run: |
-          for tree in base master feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json"); do
+          for tree in $TREES; do
             (cd "$RUNNER_TEMP/trees/$tree" && node "$GITHUB_WORKSPACE/scripts/ci/arena-benchmark-report.mjs" capture "$RUNNER_TEMP/paired-refs/after-$tree.json")
             node scripts/ci/arena-benchmark-report.mjs verify "$RUNNER_TEMP/paired-refs/before-$tree.json" "$RUNNER_TEMP/paired-refs/after-$tree.json"
           done
@@ -127,7 +155,8 @@ jobs:
         shell: bash
         env:
           IDENTITY: ${{ inputs.identity }}
-        run: python3 scripts/ci/paired-refs/summarize.py "$RUNNER_TEMP/paired-refs" docs/reviews/2026-10-29-paired-backends/benchmarks/object-benchmark-summary.json --identity "$IDENTITY"
+          ROWS: ${{ inputs.rows }}
+        run: python3 scripts/ci/paired-refs/summarize.py "$RUNNER_TEMP/paired-refs" docs/reviews/2026-10-29-paired-backends/benchmarks/object-benchmark-summary.json --identity "$IDENTITY" --rows "$ROWS"
       - name: Upload raw samples, fingerprints and summary
         if: always()
         uses: actions/upload-artifact@v4

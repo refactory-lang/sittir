@@ -82,7 +82,7 @@ interface ConstructionModule {
 	readonly LIST_WARMUP_BATCHES: number;
 	caseName(shape: Case): string;
 	sha(text: string): string;
-	constructionCases(engine: Engine, storage: NodeStorage): ConstructionCases;
+	constructionCases(engine: Engine): ConstructionCases;
 	parsedList(engine: Engine, cases: ConstructionCases): () => ListSample;
 	retainedPopulation(cases: ConstructionCases): {
 		sample: { retainedFunctionRoots: number; delta: Readonly<Record<string, number>> };
@@ -199,7 +199,7 @@ function listSample(list: ListSample, prefix: string, name: string): Sample {
 
 async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<Workload> {
 	const construction = await scriptModule<ConstructionModule>('scripts/ci/paired-refs/construction-cases.mjs');
-	const cases = construction.constructionCases(engine, request.storage);
+	const cases = construction.constructionCases(engine);
 	const warmup = (batch: number): void => void cases.warmup(batch);
 	if (request.kind === 'memory')
 		return {

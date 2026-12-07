@@ -11,10 +11,16 @@ import { createEngine } from '@sittir/common';
 
 const engine = await createEngine(typescript);
 
-// @ts-expect-error a kind with no inner gap has no inner position
-engine.build.identifier('a').$trivia.inner();
+const placed = engine.build.awaitExpression(engine.build.identifier('a')).expression();
+if (engine.is.identifier(placed)) {
+	// @ts-expect-error a kind with no inner gap has no inner position
+	placed.$trivia.inner();
 
-engine.build.identifier('a').$trivia.leading();
+	placed.$trivia.leading();
+}
+
+// @ts-expect-error a leaf builder's result holds no trivia until a builder places it
+void engine.build.identifier('a').$trivia;
 
 declare const parsedArgs: T.Arguments.Parsed;
 // @ts-expect-error an edited node is never typed as an empty form, so it has no inner position

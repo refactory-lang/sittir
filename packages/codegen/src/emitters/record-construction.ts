@@ -1,4 +1,5 @@
-import type { AssembledList, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
+import { storageNodeOf } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AssembledList, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtWithLines, receivedMembers, triviaSides, type HeldRead, type SetterEntry, type TriviaPositions, type TriviaSide } from './node-members.ts';
 import { rustFieldIdent } from './node-common.ts';
@@ -22,27 +23,27 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 	'patchListOptions',
 	'handleOf',
 	'leafText',
+	'RELEASE_COUNT',
 	'leafLeading',
 	'leafTrailing',
 	'leafInner',
-	'LEAF_SITES',
 	'handleRender',
 	'handleToString',
 	'handleEngine',
 	'handleDispose'
 ] as const;
 
-export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'LeafSite', 'RecordHandle', 'TreeHandle'] as const;
+export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'ChunkWords', 'LeafSite', 'RecordHandle', 'TreeHandle'] as const;
 
 export function recordPlacesOf(
-	node: AuthoredCompound | AssembledList,
+	node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>,
 	nodeMap: NodeMap
 ): ReadonlyMap<string, RecordPlace> | undefined {
 	const layout = nodeRecordLayout(node, nodeMap);
 	if (layout === undefined) return undefined;
 	const fields = new Map(layout.places.map((place) => [place.field, place]));
 	const places = new Map<string, RecordPlace>();
-	for (const slot of node.slots) {
+	for (const slot of storageNodeOf(node).slots) {
 		const place = fields.get(rustFieldIdent(slot.storageName));
 		if (place === undefined) return undefined;
 		places.set(slot.storageKey, place);
@@ -50,12 +51,12 @@ export function recordPlacesOf(
 	return places;
 }
 
-export function recordVerbatimPlaceOf(node: AuthoredCompound | AssembledList, nodeMap: NodeMap): RecordPlace | undefined {
+export function recordVerbatimPlaceOf(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, nodeMap: NodeMap): RecordPlace | undefined {
 	return nodeRecordLayout(node, nodeMap)?.places.find((place) => place.field === VERBATIM_FIELD);
 }
 
 export interface RecordConstruction {
-	readonly node: AuthoredCompound | AssembledList;
+	readonly node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>;
 	readonly kind: string;
 	readonly slots: readonly AssembledNonterminal[];
 	readonly listOptions?: { readonly delimiter: boolean; readonly separator: boolean };
@@ -82,8 +83,8 @@ interface PlacedSlot {
 
 function slotStore({ place, local }: PlacedSlot): string {
 	if ('bit' in place) return `  if (${local}) storeFlag(record.data, record.base + ${place.word}, ${2 ** place.bit});`;
-	if (place.run !== undefined) return `  storeList(arena, record, ${place.built}, ${place.word}, ${local});`;
-	return `  storeCell(arena, record, ${place.built}, ${place.word}, ${local});`;
+	if (place.run !== undefined) return `  storeList(arena, record, ${place.built}, ${local});`;
+	return `  storeCell(arena, record, ${place.built}, ${local});`;
 }
 
 function slotPatch({ place, local, accessor }: PlacedSlot): string {
@@ -158,20 +159,22 @@ export function recordRefusalLines(node: { readonly kind: string }): string[] {
 	return [`  throw new Error(${JSON.stringify(`${node.kind} has no record view, so a record engine cannot build it yet`)});`];
 }
 
-export function leafAdoptLines(maker: string, textExpr: string, result: string): string[] {
-	return [`  return engineArenaOf(handle).leaf(${maker}, ${textExpr}) as unknown as ${result};`];
+export function leafLiteralLines(typeExpr: string, textExpr: string, view: string, result: string): string[] {
+	return [`  return leafLiteral(${typeExpr}, ${textExpr}, ${view}) as unknown as ${result};`];
 }
 
 const LEAF_TRIVIA: Readonly<Record<TriviaSide, string>> = { leading: 'leafLeading', trailing: 'leafTrailing', inner: 'leafInner' };
 
 function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions | undefined): string[] {
 	return [
-		`function ${name}(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {`,
+		`function ${name}(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number): object {`,
 		'  const node = {',
 		`    $type: ${typeExpr},`,
 		'    $tree: tree,',
 		'    $entry: entry,',
 		'    $site: site,',
+		'    $words: words,',
+		'    [RELEASE_COUNT]: releaseCount,',
 		'    $_layout: undefined,',
 		'    $text: leafText,',
 		'    $render: handleRender,',
@@ -180,7 +183,6 @@ function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions 
 		'    $equals: nodeEquals,',
 		...(trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
 		'    $engine: handleEngine,',
-		'    [LEAF_SITES]: null,',
 		'    [Symbol.dispose]: handleDispose',
 		'  };',
 		...(trivia === undefined ? [] : [receivedMembers('$trivia', triviaSides(trivia).map((side) => `${side}: ${LEAF_TRIVIA[side]}`))]),

@@ -44,6 +44,14 @@ describe('predicted id tables agree with the parser tree-sitter generated', () =
 		expect(rowFieldDrift(parser, predicted)).toEqual([]);
 	}, 120_000);
 
+	it.each(['rust', 'typescript', 'python', 'scm', 'regex'])('%s: predicted folds are the parser symbol map folds', async (grammar) => {
+		const pkg = grammarPackage(grammar);
+		const parser = await loadPackageIdTables(pkg);
+		const predicted = predictedIdTablesOf(await evaluatePackage(pkg));
+		const sorted = (folds: GeneratedIdTables['folds']) => [...folds].map(([shown, raws]) => [shown, [...raws].sort((a, b) => a - b)]).sort(([a], [b]) => (a as number) - (b as number));
+		expect(sorted(predicted.folds)).toEqual(sorted(parser.folds));
+	}, 120_000);
+
 	it.each(['rust', 'typescript', 'python'])('%s: a predicted row carries no lexical rank, which only the parser knows', async (grammar) => {
 		const predicted = predictedIdTablesOf(await evaluatePackage(grammarPackage(grammar)));
 		expect(collectGeneratedKindEntries(predicted).filter((entry) => entry.lexicalRank !== undefined).map((entry) => entry.kind)).toEqual([]);

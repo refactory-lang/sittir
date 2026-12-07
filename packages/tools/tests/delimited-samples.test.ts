@@ -4,7 +4,7 @@ import { spanOf } from '@sittir/common/utils';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { grammarPackage } from '@sittir/codegen/grammars';
-import { AbstractAssembledCompound, AssembledPattern, AssembledSupertype } from '../../codegen/src/compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledPattern, AssembledSupertype, storageNodeOf } from '../../codegen/src/compiler/model/node-map.ts';
 import { patternDfa, shortestAccepted } from '../../codegen/src/compiler/model/pattern-automaton.ts';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';
 
@@ -20,7 +20,8 @@ describe.each(['rust', 'typescript'])('%s: every delimited kind, written with it
 		const { REPARSE_HOSTS } = await requireGrammarModule(grammar, 'reparse-hosts.ts');
 		const supertypes = new Map<string, string[]>();
 		for (const node of nodeMap.nodes.values()) {
-			if (node instanceof AssembledSupertype) for (const sub of node.subtypeNames) supertypes.set(sub, [...(supertypes.get(sub) ?? []), node.kind]);
+			const nodeStorage = storageNodeOf(node);
+			if (nodeStorage instanceof AssembledSupertype) for (const sub of nodeStorage.subtypeNames) supertypes.set(sub, [...(supertypes.get(sub) ?? []), node.kind]);
 		}
 		const sampleOf = (end: { text?: string; slot?: string }, rule: unknown): string => {
 			if (end.text !== undefined) return end.text;
@@ -29,9 +30,12 @@ describe.each(['rust', 'typescript'])('%s: every delimited kind, written with it
 		};
 		let checked = 0;
 		for (const [kind, node] of nodeMap.nodes) {
-			if (!(node instanceof AbstractAssembledCompound) || node.delimited === undefined) continue;
-			const members = (node.renderRule as { members: unknown[] }).members;
-			const text = `${sampleOf(node.delimited.open, members[0])}test${sampleOf(node.delimited.close, members.at(-1))}`;
+			const nodeStorage = storageNodeOf(node);
+			if (!(nodeStorage instanceof AbstractAssembledCompound)) continue;
+			const delimited = nodeStorage.delimited;
+			if (delimited === undefined) continue;
+			const members = (nodeStorage.renderRule as { members: unknown[] }).members;
+			const text = `${sampleOf(delimited.open, members[0])}test${sampleOf(delimited.close, members.at(-1))}`;
 			const template = hostTemplateFor(kind, REPARSE_HOSTS, supertypes, { root: nodeMap.root }) ?? '$r';
 			const hosted = applyHost(template, text);
 			const root = engine.parse(hosted.text);

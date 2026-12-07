@@ -20,6 +20,7 @@ import { collectPolymorphWires, seatedRowsOf } from '../overlays/polymorphs.ts';
 import { emitTables } from '../../__tests__/helpers/emit-tables.ts';
 import { listRestParamType } from '../shared.ts';
 import { collectKindEntries } from '../kind-discriminant.ts';
+import { storageNodeOf } from '../../compiler/model/node-map.ts';
 
 // ---------------------------------------------------------------------------
 // Synthetic grammar covering the sub-factory shapes exercised here:
@@ -257,7 +258,7 @@ describe('a single hoisted group flattens onto its parent', () => {
 				annotations: { hoisted: true }
 			}
 		});
-		const seatKey = nodeMap.nodes.get('clause')!.slots.find((s) => s.values.length === 1)!.propertyName;
+		const seatKey = storageNodeOf(nodeMap.nodes.get('clause')!).slots.find((s) => s.values.length === 1)!.propertyName;
 		const { wiring, combinators, strict } = emitTables(nodeMap);
 		expect(combinators).toContain(`export const clause$flatten$${seatKey} =`);
 		expect(strict).toContain(

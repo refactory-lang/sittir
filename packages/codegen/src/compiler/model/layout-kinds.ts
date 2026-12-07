@@ -1,6 +1,7 @@
 import type { NodeMap } from '../types.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import {
+	storageNodeOf,
 	AbstractAssembledCompound,
 	AssembledLeaf,
 	AssembledPattern,
@@ -16,16 +17,17 @@ import { lineEndingsOf } from './line-endings.ts';
 import { INDENT_MEMBERS, NEWLINE_MEMBER, SPACE_MEMBER, TIGHT_MEMBER, canonicalText } from '../../dsl/whitespace.ts';
 
 export function declaresWhitespace(nodeMap: Pick<NodeMap, 'nodes'>): boolean {
-	return nodeMap.nodes.get(LAYOUT_SUPERTYPE) instanceof AssembledSupertype;
+	return storageNodeOf(nodeMap.nodes.get(LAYOUT_SUPERTYPE)) instanceof AssembledSupertype;
 }
 
 export function layoutSymbolsOf(nodeMap: Pick<NodeMap, 'nodes'>): ReadonlyMap<string, string> {
 	const node = nodeMap.nodes.get(LAYOUT_SUPERTYPE);
-	if (!(node instanceof AssembledSupertype)) {
+	const nodeStorage = storageNodeOf(node);
+	if (!(nodeStorage instanceof AssembledSupertype)) {
 		throw emitShapeFailure({ code: 'layout-supertype-incomplete', message: `grammar: no '${LAYOUT_SUPERTYPE}' supertype lists the layout kinds` });
 	}
-	const parseNames = node.subtypeParseNames ?? {};
-	return new Map(node.subtypeNames.map((name) => [parseNames[name] ?? displayNameOf(name, nodeMap), name]));
+	const parseNames = nodeStorage.subtypeParseNames ?? {};
+	return new Map(nodeStorage.subtypeNames.map((name) => [parseNames[name] ?? displayNameOf(name, nodeMap), name]));
 }
 
 export function layoutKindsOf(nodeMap: NodeMap): readonly string[] {
@@ -39,7 +41,10 @@ export interface DepthMembers {
 
 export function depthMembersOf(nodeMap: Pick<NodeMap, 'nodes'>): DepthMembers {
 	const find = (role: 'indent' | 'dedent', text: string): string | undefined =>
-		[...nodeMap.nodes].find(([, node]) => node.externalRole === role || (isFixedTextLeaf(node) && node.text === text))?.[0];
+		[...nodeMap.nodes].find(([, node]) => {
+		const nodeStorage = storageNodeOf(node);
+		return node.externalRole === role || (isFixedTextLeaf(nodeStorage) && nodeStorage.text === text);
+	})?.[0];
 	const indent = find('indent', INDENT_TEXT);
 	const dedent = find('dedent', DEDENT_TEXT);
 	return { ...(indent === undefined ? {} : { indent }), ...(dedent === undefined ? {} : { dedent }) };
@@ -63,7 +68,8 @@ export function lineBreakingKinds(nodeMap: NodeMap): LineBreakingKinds {
 	const symbols = layoutSymbolsOf(nodeMap);
 	const textOf = (arm: string): string | undefined => {
 		const node = nodeMap.nodes.get(symbols.get(arm)!);
-		return node !== undefined && isFixedTextLeaf(node) ? node.text : undefined;
+		const nodeStorage = storageNodeOf(node);
+		return nodeStorage !== undefined && isFixedTextLeaf(nodeStorage) ? nodeStorage.text : undefined;
 	};
 	const arms = whitespaceKindsOf(nodeMap).filter((arm) => textOf(arm)?.includes('\n') === true);
 	const defaultArm = arms.find((arm) => symbols.get(arm) === NEWLINE_MEMBER);
@@ -102,7 +108,8 @@ export function indentChars(nodeMap: NodeMap): readonly string[] {
 	const admitted = new Set(layoutSymbolsOf(nodeMap).values());
 	return INDENT_MEMBERS.flatMap((member) => {
 		const node = admitted.has(member) ? nodeMap.nodes.get(member) : undefined;
-		return node !== undefined && isFixedTextLeaf(node) ? [node.text] : [];
+		const nodeStorage = storageNodeOf(node);
+		return nodeStorage !== undefined && isFixedTextLeaf(nodeStorage) ? [nodeStorage.text] : [];
 	});
 }
 
@@ -170,7 +177,8 @@ export function leafEdgesOf(node: AssembledLeaf, nodeMap: NodeMap): LeafEdges | 
 		? [...layoutSymbolsOf(nodeMap).values()].flatMap((symbol) => {
 				const bit = LAYOUT_KIND_BITS[symbol];
 				const member = nodeMap.nodes.get(symbol);
-				return bit !== undefined && member !== undefined && isFixedTextLeaf(member) ? [{ bit, text: member.text }] : [];
+				const memberStorage = storageNodeOf(member);
+				return bit !== undefined && memberStorage !== undefined && isFixedTextLeaf(memberStorage) ? [{ bit, text: memberStorage.text }] : [];
 			})
 		: [];
 	const gaps = declared.some(({ text }) => text === '') ? declared : [{ bit: LAYOUT_KIND_BITS[TIGHT_MEMBER]!, text: '' }, ...declared];
@@ -211,14 +219,16 @@ export function terminatorOnlyKinds(nodeMap: Pick<NodeMap, 'nodes'>): ReadonlySe
 	if (cached !== undefined) return cached;
 	const kinds = new Set<string>();
 	for (const node of nodeMap.nodes.values()) {
-		if (!(node instanceof AbstractAssembledCompound)) continue;
-		for (const slot of node.slots) {
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AbstractAssembledCompound)) continue;
+		for (const slot of nodeStorage.slots) {
 			if (!slot.values.some((value) => value.multiplicity === 'array')) continue;
 			const items = new Set(slot.values.flatMap((value) => (isNodeRef(value) ? itemKindsOf(nodeMap, storageKindOfRef(value.node), new Set()) : [])));
 			for (const item of items) {
 				const leaf = nodeMap.nodes.get(item);
-				if (leaf === undefined || !isFixedTextLeaf(leaf)) continue;
-				if ([...items].some((other) => other !== item && ownEndTextsOf(nodeMap, other).has(leaf.text))) kinds.add(item);
+				const leafStorage = storageNodeOf(leaf);
+				if (leafStorage === undefined || !isFixedTextLeaf(leafStorage)) continue;
+				if ([...items].some((other) => other !== item && ownEndTextsOf(nodeMap, other).has(leafStorage.text))) kinds.add(item);
 			}
 		}
 	}
@@ -230,18 +240,20 @@ function itemKindsOf(nodeMap: Pick<NodeMap, 'nodes'>, kind: string, seen: Set<st
 	if (seen.has(kind)) return [];
 	seen.add(kind);
 	const node = nodeMap.nodes.get(kind);
-	if (node instanceof AssembledSupertype) return node.subtypeNames.flatMap((subtype) => itemKindsOf(nodeMap, subtype, seen));
+	const nodeStorage = storageNodeOf(node);
+	if (nodeStorage instanceof AssembledSupertype) return nodeStorage.subtypeNames.flatMap((subtype) => itemKindsOf(nodeMap, subtype, seen));
 	return node === undefined ? [] : [kind];
 }
 
 function ownEndTextsOf(nodeMap: Pick<NodeMap, 'nodes'>, kind: string): ReadonlySet<string> {
 	const texts = new Set<string>();
-	for (const end of nodeMap.nodes.get(kind)?.endTerminals ?? []) {
+	for (const end of storageNodeOf(nodeMap.nodes.get(kind))?.endTerminals ?? []) {
 		if (end === 'empty' || 'pattern' in end) continue;
 		if ('literal' in end) texts.add(end.literal);
 		else {
 			const leaf = nodeMap.nodes.get(end.symbol);
-			if (leaf !== undefined && isFixedTextLeaf(leaf)) texts.add(leaf.text);
+			const leafStorage = storageNodeOf(leaf);
+			if (leafStorage !== undefined && isFixedTextLeaf(leafStorage)) texts.add(leafStorage.text);
 		}
 	}
 	return texts;

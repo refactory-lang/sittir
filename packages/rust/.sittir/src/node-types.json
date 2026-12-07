@@ -430,6 +430,10 @@
         "named": true
       },
       {
+        "type": "identifier",
+        "named": true
+      },
+      {
         "type": "macro_invocation",
         "named": true
       },
@@ -463,10 +467,6 @@
       },
       {
         "type": "tuple_type",
-        "named": true
-      },
-      {
-        "type": "type_identifier",
         "named": true
       },
       {
@@ -872,6 +872,10 @@
             "named": true
           },
           {
+            "type": "identifier",
+            "named": true
+          },
+          {
             "type": "qualified_identifier",
             "named": true
           },
@@ -881,10 +885,6 @@
           },
           {
             "type": "tuple_type",
-            "named": true
-          },
-          {
-            "type": "type_identifier",
             "named": true
           }
         ]
@@ -1085,7 +1085,7 @@
         "required": true,
         "types": [
           {
-            "type": "type_identifier",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -2567,15 +2567,15 @@
             "named": true
           },
           {
+            "type": "identifier",
+            "named": true
+          },
+          {
             "type": "qualified_identifier",
             "named": true
           },
           {
             "type": "tuple_type",
-            "named": true
-          },
-          {
-            "type": "type_identifier",
             "named": true
           }
         ]
@@ -2626,7 +2626,7 @@
         "required": true,
         "types": [
           {
-            "type": "type_identifier",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -2987,7 +2987,7 @@
         "required": true,
         "types": [
           {
-            "type": "field_identifier",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -3065,7 +3065,7 @@
         "required": true,
         "types": [
           {
-            "type": "field_identifier",
+            "type": "identifier",
             "named": true
           },
           {
@@ -3095,7 +3095,7 @@
         "required": true,
         "types": [
           {
-            "type": "field_identifier",
+            "type": "identifier",
             "named": true
           },
           {
@@ -3185,7 +3185,7 @@
         "required": true,
         "types": [
           {
-            "type": "field_identifier",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -3231,7 +3231,7 @@
         "required": true,
         "types": [
           {
-            "type": "shorthand_field_identifier",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -3653,11 +3653,11 @@
         "required": true,
         "types": [
           {
-            "type": "qualified_identifier",
+            "type": "identifier",
             "named": true
           },
           {
-            "type": "type_identifier",
+            "type": "qualified_identifier",
             "named": true
           }
         ]
@@ -3769,10 +3769,6 @@
           {
             "type": "qualified_identifier",
             "named": true
-          },
-          {
-            "type": "type_identifier",
-            "named": true
           }
         ]
       },
@@ -3797,11 +3793,11 @@
         "required": true,
         "types": [
           {
-            "type": "qualified_identifier",
+            "type": "identifier",
             "named": true
           },
           {
-            "type": "type_identifier",
+            "type": "qualified_identifier",
             "named": true
           }
         ]
@@ -3971,11 +3967,11 @@
             "named": true
           },
           {
-            "type": "qualified_identifier",
+            "type": "identifier",
             "named": true
           },
           {
-            "type": "type_identifier",
+            "type": "qualified_identifier",
             "named": true
           }
         ]
@@ -3995,11 +3991,11 @@
             "named": true
           },
           {
-            "type": "qualified_identifier",
+            "type": "identifier",
             "named": true
           },
           {
-            "type": "type_identifier",
+            "type": "qualified_identifier",
             "named": true
           }
         ]
@@ -5380,10 +5376,6 @@
           {
             "type": "super",
             "named": true
-          },
-          {
-            "type": "type_identifier",
-            "named": true
           }
         ]
       },
@@ -6373,11 +6365,11 @@
             "named": true
           },
           {
-            "type": "qualified_identifier",
+            "type": "identifier",
             "named": true
           },
           {
-            "type": "type_identifier",
+            "type": "qualified_identifier",
             "named": true
           }
         ]
@@ -6403,7 +6395,7 @@
         "required": true,
         "types": [
           {
-            "type": "type_identifier",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -6459,7 +6451,7 @@
         "required": true,
         "types": [
           {
-            "type": "type_identifier",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -6505,7 +6497,7 @@
         "required": true,
         "types": [
           {
-            "type": "type_identifier",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -6551,11 +6543,11 @@
         "required": true,
         "types": [
           {
-            "type": "qualified_identifier",
+            "type": "identifier",
             "named": true
           },
           {
-            "type": "type_identifier",
+            "type": "qualified_identifier",
             "named": true
           }
         ]
@@ -7058,7 +7050,7 @@
         "required": true,
         "types": [
           {
-            "type": "type_identifier",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -7335,7 +7327,7 @@
         "required": true,
         "types": [
           {
-            "type": "type_identifier",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -7397,7 +7389,7 @@
         "required": true,
         "types": [
           {
-            "type": "type_identifier",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -7483,7 +7475,7 @@
         "required": true,
         "types": [
           {
-            "type": "type_identifier",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -7591,7 +7583,7 @@
         "required": true,
         "types": [
           {
-            "type": "type_identifier",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -7725,11 +7717,11 @@
         "required": true,
         "types": [
           {
-            "type": "lifetime",
+            "type": "identifier",
             "named": true
           },
           {
-            "type": "type_identifier",
+            "type": "lifetime",
             "named": true
           }
         ]
@@ -8098,6 +8090,10 @@
             "named": true
           },
           {
+            "type": "identifier",
+            "named": true
+          },
+          {
             "type": "lifetime",
             "named": true
           },
@@ -8119,10 +8115,6 @@
           },
           {
             "type": "tuple_type",
-            "named": true
-          },
-          {
-            "type": "type_identifier",
             "named": true
           }
         ]
@@ -8543,10 +8535,6 @@
     "named": false
   },
   {
-    "type": "field_identifier",
-    "named": true
-  },
-  {
     "type": "float_literal",
     "named": true
   },
@@ -8739,10 +8727,6 @@
     "named": true
   },
   {
-    "type": "shorthand_field_identifier",
-    "named": true
-  },
-  {
     "type": "static",
     "named": false
   },
@@ -8797,10 +8781,6 @@
   {
     "type": "type",
     "named": false
-  },
-  {
-    "type": "type_identifier",
-    "named": true
   },
   {
     "type": "u128",

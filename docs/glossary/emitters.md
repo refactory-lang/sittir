@@ -1850,10 +1850,6 @@ keeps its whole-text pattern row, and a visible external scanner token authors i
 factory-bearing pattern leaf has one; a leaf with a factory and no pattern is an emitter error, never a last resort.
 ```
 
-### `packages/codegen/src/emitters/shared.ts::aliasPatternLeaf`
-
-The pattern leaf an AssembledAlias wraps when its single slot holds exactly one kind and that kind is a pattern leaf with a raw factory. `buildLeafRegistryEntries` gives such an alias a registry row with the leaf's anchored pattern and a factory that builds the leaf and then the alias, so a bare string resolves to the alias in the leaf pass exactly as it would to the leaf.
-
 ### `packages/codegen/src/emitters/from.ts::bareSlotKinds`
 
 The concrete kinds a kind's bare-value slot admits (supertypes expanded; a list's transparent content kinds), or undefined when the kind takes no bare value.
@@ -2291,6 +2287,22 @@ Every kind with a parser id that a kind id alone renders as text (`compiler/mode
  */
 ```
 
+### `packages/codegen/src/emitters/kind-id-rust.ts::decidedKindOf`
+
+The kind a node with a grammar id and a display id stamps, as codegen's one fact for it: the display id where the grammar claims the node by it (`displayClaimedIds`), or where the node is a token the display id folds (`shownFolds`), and the grammar id everywhere else. A folded token is one the native node of the display kind already claims by its grammar id, so a row holds the kind the read stamps. The `decided_kind` match in each grammar's `kind_ids.rs` prints these arm sets, and the boundary arms are keyed by `of`.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKindCtx`
+
+What `decidedKindOf` reads besides the node map: the grammar's kind entries and the parser's fold table.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKinds`
+
+The arm sets of `decided_kind` and the function they encode: `claimed` display ids, the `folded` tokens by display, and `of`.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKinds::of`
+
+The kind a node with `grammar` and `display` ids stamps.
+
 ### `packages/codegen/src/emitters/kind-id-rust.ts::emitKindIdRust`
 
 ```text
@@ -2338,19 +2350,9 @@ Every kind with a parser id that a kind id alone renders as text (`compiler/mode
 
 `SURFACE_KINDS` also carries the depth pair's kind ids (`indent`, `dedent`, 0 for none, from `depthMembersOf`) so the trivia table reads every surface fact from the one constant.
 
+`SURFACE_KINDS.inner` lists the kinds a row holds that have an inner side: those whose template renders one (`innerRegions`), and each kind shown as one of them whose row keeps its own id (`decidedKindOf`). A parsed row names its decided kind, so a reader that tests that id and the row's stamp finds nothing for a union member unless the member is listed itself.
+
 Also emits `RELAXED_KEYWORDS`, the token ids of the keywords the grammar relaxes into its word rule (`relaxedKeywordIds`, from the node map's `relaxedLiterals`), and `relaxes(grammar, display)`, true for a node displayed as the word rule whose grammar id is one of them. The generated engine grammar returns it from `EngineGrammar::relaxes`, and `ReadCtx::stamped_kind` stamps such a node as the word rule.
-
-### `packages/codegen/src/emitters/kind-id-rust.ts::relaxedKeywordIds`
-
-The catalog ids of the tokens of a node map's `relaxedLiterals`: the keywords the grammar aliases to its word rule. Resolves each literal through `findKindEntryForLiteral`, preserving the canonical anonymous-token, literal-rule, then terminal precedence independently of catalog row order. Shared by the reader's relaxed-keyword table and identifier native node folding.
-
-### `packages/codegen/src/emitters/kind-id-rust.ts::relaxedDisplayIds`
-
-The display ids that stand for the word rule because the grammar aliases the word rule to them (`property_identifier`, `statement_identifier`), each with the ids of the keyword tokens aliased to it. A display with no catalog row or no token row is left out.
-
-### `packages/codegen/src/emitters/kind-id-rust.ts::relaxationTable`
-
-The one relaxation fact the generated reader, the identifier native node's folded tokens and the node model all read: the word rule's own display with its relaxed tokens, and each word-alias display with its tokens. The generated `relaxes` predicate and `relaxesOf` in the validators are the same test over this table.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::KindConstant`
 
@@ -3168,10 +3170,14 @@ an id are one pair, not a failure.
 ### `packages/codegen/src/emitters/render-module.ts::renderAnyNode`
 
 `AnyNode`: one payload variant per node that is not a fixed literal, one
-unit variant per fixed-literal kind (`collectFixedLiterals`), and `Verbatim`.
-Each kind id is claimed once: node claims first, then each literal's own id
-(`FixedLiteral.ownId`), and an id that alias-collapsed kinds share goes to its
-first claimant. Each claim prints as the variant's `#[kind]` line
+unit variant per fixed-literal kind and per fixed-text alias
+(`anyNodeUnitsOf`), and `Verbatim`.
+Each kind id is claimed once: node claims first, then each unit's claims, and
+an id that alias-collapsed kinds share goes to its first claimant. A fixed-text
+alias claims its own id, which its storage's variant then leaves out: a unit
+variant stores no id and the codec writes its first claim, so one variant
+claiming both would give a node read on its own (by its index) the storage's
+kind id. Each claim prints as the variant's `#[kind]` line
 (`variantKindLines`), which is what the derive's codec decodes from.
 
 `Verbatim` carries `#[node(error)]`, not `#[node(verbatim)]`: an
@@ -10463,7 +10469,7 @@ Throws when one of the node's accessors or options has the name of a `ReadonlyAr
 
 ### `packages/codegen/src/emitters/factories.ts::emitTextFactory`
 
-`typeParams` is written between the builder's name and its parameter list; the word builder passes `<const W extends string>` for its reserved-word check (`buildLeafReConsts`).
+`typeParams` is written between the builder's name and its parameter list; the word builder passes `<const W extends string>` for its reserved-word check (`buildLeafReConsts`). The builder stamps its kind's view maker (`objectLeafViewOf`) in either storage, and the objects module declares that maker beside the kind's object builder.
 
 #### body
 
@@ -11313,15 +11319,7 @@ Emits a kind's record view, when it has one (`recordStorageOf`), through the sam
 
 ### `packages/codegen/src/emitters/wrap.ts::SlotAccessorConfig`
 
-What `slotAccessorBody` needs to know about a slot beyond its model: the element type its accessor returns, whether the slot is required (an optional singular slot's accessor admits `undefined`), and its storage info (`resolveFieldStorageInfo`), which says whether the stored value is a node or a scalar.
-
-
-### `packages/codegen/src/emitters/wrap.ts::slotAccessorBody`
-
-The body of one slot accessor. A scalar slot (one whose storage holds no node, `storesNodes`: a flag, a set of flags, a kind id) returns its storage as it is; a node slot hydrates through `hydrateSlots` (`many`) or `hydrateSlot`, typed by the slot's element type.
-
-A record view's accessor reads the slot's cell at its place instead (`WrapStorage`): a presence bit through `recordFlag`, another scalar slot through `recordSlot` or `recordSlots`, and a node slot through `viewSlots` or `viewSlot`.
-
+What `slotReadExpr` needs to know about a slot beyond its model: the element type its accessor returns, whether the slot is required (an optional singular slot's accessor admits `undefined`), and its storage info (`resolveFieldStorageInfo`), which says whether the stored value is a node or a scalar.
 
 
 ### `packages/codegen/src/emitters/wrap.ts::SlotModel`
@@ -13927,15 +13925,15 @@ One `$with` setter of a node literal: its name, its parameter list and the rebui
 
 ### `packages/codegen/src/emitters/node-members.ts::StoredAccessor`
 
-One slot reader of a node literal: its name, the storage key it reads, and, for a built node's slot whose storage holds nodes, whether it hydrates one value or a list (`hydrates`). The factory emitter sets `hydrates` (`storedAccessor`); the wraps never do, since their accessors are written by `slotAccessorBody`.
+One slot reader of a node literal: its name, the storage key it reads, and, for a built node's slot whose storage holds nodes, whether it hydrates one value or a list (`hydrates`). The factory emitter builds them (`storedAccessor`) for the builder that owns the kind's members, which writes them as the kind's shared accessors (`accessorMemberLines`); a wrap names those accessors and builds none.
 
 ### `packages/codegen/src/emitters/node-members.ts::accessorRead`
 
-The expression a slot reader returns: the storage key as it is, or `hydrateStoredSlot(node, key)` / `hydrateStoredSlots(node, key)` when the reader hydrates, so a coordinate a built node stores comes back as the node every route returns, written back into the slot.
+The expression a kind's shared accessor returns: the node's own field for a slot that stores no nodes, or `objectSlot(this, key)` / `objectSlots(this, key)` when the accessor hydrates, so a parsed node's coordinate or a built node's stored value comes back as the node every route returns, written back into the slot. A spelled slot reads its spelled form, and a hoisted one reads through `hoistRead` over the hops it is given.
 
 ### `packages/codegen/src/emitters/factories.ts::storedAccessor`
 
-A builder's reader for one slot: it hydrates when the slot's storage holds nodes (`storesNodes` over `resolveFieldStorageInfo`, the classification `slotAccessorBody` reads), a list when the slot is multiple; a scalar slot reads its storage as it is. Every builder literal's readers come from it: field-carrying factories, form factories and a list's content.
+A builder's reader for one slot: it hydrates when the slot's storage holds nodes (`storesNodes` over `resolveFieldStorageInfo`), a list when the slot is multiple; a scalar slot reads the node's own field. Every builder literal's readers come from it: field-carrying factories, form factories and a list's content.
 
 ### `packages/codegen/src/emitters/node-members.ts::triviaInnerImports`
 
@@ -13951,19 +13949,19 @@ The setters of a node as its literal writes them, after its seats. A list slot's
 
 ### `packages/codegen/src/emitters/node-members.ts::ownerViewParts`
 
-The lines that make a list owner read as an array: before the literal, the owner's view of its list; as members, `length`, the items under `LIST_ITEMS`, the shared array methods, the iterator, `isConcatSpreadable`, `unscopables` and the list's options (a wrapped owner's `separator` is defined after the literal by `defineListSeparator`, naming its list accessor); after the literal, the index positions. Built and wrapped owners hold no items until first use (`LIST_READ`), read them through the owner's own list accessor (so `at`, an index and iteration return what the accessors return, hydrated), and take the shared index getters; only the view before the literal differs. A wrapped owner and a record view (`view`, whose storage is its list cell's value, `recordSlot`) hand `ownerView` their own `hydrate`, so a list stored as a stub or a record is read wrapped; a raw factory has already resolved its list through `hydrateStored`, and refuses a list that is still a read stub (`refuseParsedStub`) before the literal.
+The lines that make a list owner read as an array: before the literal, the owner's view of its list; as members, `length`, the items under `LIST_ITEMS`, the shared array methods, the iterator, `isConcatSpreadable`, `unscopables` and the list's options (its `separator` names the kind's shared member, `ownerSeparatorLines`); after the literal, the index positions. Built and wrapped owners hold no items until first use (`LIST_READ`), read them through the owner's own list accessor (so `at`, an index and iteration return what the accessors return, hydrated), and take the shared index getters; only the view before the literal differs. A wrapped owner and a record view (`view`, whose storage is its list cell's value, `recordSlot`) hand `ownerView` their own `hydrate`, so a list stored as a stub or a record is read wrapped; a raw factory has already resolved its list through `hydrateStored`, and refuses a list that is still a read stub (`refuseParsedStub`) before the literal.
 
 ### `packages/codegen/src/emitters/node-members.ts::listSelfViewParts`
 
-The same lines for a separated list node that is the list itself. Its length comes from what it stores (`ListStored`): the elements under its storage key for a built or wrapped list, or the length its list cell holds for a record view. Its options come from its environment (`selfListOption`) and are hoisted before the literal in a wrap. A wrapped list's `separator` and a record view's are not members of its literal: `defineListSeparator` defines it after the literal as a shared getter, because the tree's answer measures the list on first use. A built list keeps the value its builder was given or the kind's declared default. Built lists, wrapped lists and record views all read their items the same way, on first use and through the list's own items accessor (`ownerElements(node, reader)`), so `at`, an index and iteration return what the accessor returns. A built list's accessor hydrates a stored coordinate (`hydrateStoredSlots`), a wrapped list's reads its storage (`hydrateSlots`), and a view's reads its list cell (`viewSlots`).
+The same lines for a separated list node that is the list itself. Its length comes from what it stores (`ListStored`): the elements under its storage key for a built or wrapped list, or the length its list cell holds for a record view. Its options come from its environment (`selfListOption`) and are hoisted before the literal in a wrap. Its `separator` names the kind's shared member (`selfSeparatorLines`). A built list fills its index slots as it is built, from what its items accessor returns (`holdBuiltItems` by its storage key); wrapped lists and record views fill theirs on first use, through that accessor (`ownerElements(node, reader)`). So `at`, an index and iteration return what the accessor returns. A built list's accessor hydrates a stored coordinate (`hydrateStoredSlots`), a wrapped list's reads its storage (`hydrateSlots`), and a view's reads its list cell (`viewSlots`).
 
 ### `packages/codegen/src/emitters/node-members.ts::ListStored`
 
-Where a self list's length is counted from (`listSelfViewParts`): the expression for the elements it stores, which `storedElements` counts, or, for a record view, an expression for the length its list cell holds (`recordLength`).
+Where a self list's length is counted from (`listSelfViewParts`): for a built list its storage key (`key`), the name of both the factory's local holding its elements and the node's member, which `storedElements` counts and `holdBuiltItems` hydrates; for a wrapped list the expression for the elements it stores; or, for a record view, an expression for the length its list cell holds (`recordLength`).
 
 ### `packages/codegen/src/emitters/node-members.ts::selfListOption`
 
-A self list's option `key` as its environment reads it: a factory's local `_key`, a wrap's read data under its storage key, or a record view's side record. A record holds only a list's delimiters setting (`recordDelimiter`), so a view's option other than `delimiter` is refused at codegen. Its `separator` is the tree's answer, which `defineListSeparator` defines after the literal, so no environment but the factory's reads it here.
+A self list's option `key` as its environment reads it: a factory's local `_key`, a wrap's read data under its storage key, or a record view's side record. A record holds only a list's delimiters setting (`recordDelimiter`), so a view's option other than `delimiter` is refused at codegen. Its `separator` is not read here: the literal names the kind's shared separator member.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::kindConstName`
 
@@ -14127,11 +14125,7 @@ What the node printers share while they state the read facts: the facts' context
 
 Builds the `ReadPrint` of one emit: the names are the kind and field constants, and the list owners are the kinds whose read reaches their items.
 
-The fold table it reads is the parser's own plus `foldsWithRelaxed`: the relaxed keyword tokens fold into the word rule's native node, so a slot that holds the word rule admits a relaxed keyword node by its grammar id and reads it as the word.
-
-### `packages/codegen/src/emitters/render-module.ts::foldsWithRelaxed`
-
-The parser's fold table with the relaxed keyword tokens added under the word rule's kind id, which `foldedTokens` then lists on the word's node.
+The fold table it reads is `shownFolds`, the parser's own plus the relaxed keyword tokens: the relaxed keyword tokens fold into the word rule's native node, so a slot that holds the word rule admits a relaxed keyword node by its grammar id and reads it as the word.
 
 ### `packages/codegen/src/emitters/render-module.ts::admit`
 
@@ -14145,7 +14139,7 @@ pin check and printed in `decodes(…)`, ids the derive's codec decodes as the
 variant and its reader ignores. A variant the decode gives no id gets no line
 and is never read.
 
-### `packages/codegen/src/emitters/node-projection.ts::foldedTokens`
+### `packages/codegen/src/emitters/kind-id-rust.ts::foldedTokens`
 
 The raw string-literal symbols the parser folds into a kind's public symbol (`ts_symbol_map`), from the stamped fold table, restricted to kind rows that carry their literal text: a token the grammar writes twice gets a second raw symbol the parser reports under the first one's id, and the typed reader admits it as that kind. A folded raw symbol with no literal text is a lexical symbol of its own and is not admitted.
 
@@ -14415,6 +14409,10 @@ in the cell that holds it. A field added later lands by the same split.
 
 Formats the canonical place as the derive reads it: word and bit for a presence, otherwise word and width, with a list's run stride or a bounded scalar's inline capacity. All values are stamps, and the derive only checks their fit.
 
+### `packages/codegen/src/emitters/record-layout.ts::parsedWidth`
+
+The words a parsed cell of `forms` takes: 2 when the forms hold captured text, whose cell keeps its length in the first word and its start in the second, and 1 for every other slot, whose cell is one word with its form in its low two bits. A list's run uses the same width for each item. The derive checks each stamped width against the Rust `record::parsed_width`, which gives the same answer, so a stamp that disagrees fails to compile.
+
 ### `packages/codegen/src/emitters/node-model-read.ts::module`
 
 The read side of `node-model.json5`: what a reader derives where the record leaves a fact out because another field already carries it. `bindings/input.ts` and the tools' `parseNodeModel` both read through it, so every reader fills the same omissions the same way.
@@ -14507,9 +14505,9 @@ The tail of a kind the record backend cannot build yet, because it has no record
 
 The place a verbatim record field occupies in a compound or list, or undefined when it has none.
 
-### `packages/codegen/src/emitters/record-construction.ts::leafAdoptLines`
+### `packages/codegen/src/emitters/record-construction.ts::leafLiteralLines`
 
-A text leaf's record tail: the leaf stays the object node its builder made, and the engine's arena gives it a header-only record and its interned text (`Arena::adoptLeaf`), which a parent's cell names.
+A text leaf's record tail: the builder returns the leaf's literal (`leafLiteral`), stamped with `view`, its kind's object-storage view maker as objects.ts exports it (`objectLeafViewOf`), so an object node it is placed in reads it as its kind's view. The arena interns its text when a holder's cell takes it.
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordParts`
 
@@ -14585,6 +14583,10 @@ The options the node-model emitter takes.
 
 The node model as the emitter serializes it.
 
+### `packages/codegen/src/emitters/node-model.ts::SerializedNodeModel::reservedWordsets`
+
+Each of the grammar's reserved wordsets as its literal words, read once through `reservedWordset`. Word references in the model name their wordsets; this is where a reader of the serialized model finds the words.
+
 ### `packages/codegen/src/emitters/render-module.ts::RenderModuleBundle`
 
 The bundle the render-module emitter produces.
@@ -14620,6 +14622,16 @@ A kind's native node slots in number order, the list `nodeSlotNumbers` numbers (
 ### `packages/codegen/src/emitters/render-module.ts::StructSlot`
 
 A slot of a kind's native node struct: the model slot, the node that owns it (the kind itself, or the hidden helper its slot comes from), and whether the struct holds it optional although its model slot may be required, as it does a helper's slot.
+
+### `packages/codegen/src/emitters/render-module.ts::anyNodeUnitsOf`
+
+`AnyNode`'s unit variants: one per fixed-literal kind, then one per fixed-text
+alias, named by the alias and claiming its kind id alone. An alias variant
+renders and prepares as its storage's literal does (`FixedAlias.storageKind`),
+and answers `kind_in` with its own id. Every other enum names a fixed-text
+alias's node through its storage's literal (`fixedLiteralOf`); a supertype's
+conversion into `AnyNode` takes the unit that claims every id its variant
+claims.
 
 ### `packages/codegen/src/emitters/shared.ts::EnumArm`
 
@@ -14669,10 +14681,6 @@ The facts of a node with one sole slot.
 
 A literal carrying a tag that names its kind.
 
-### `packages/codegen/src/emitters/shared.ts::UnreservedWordFactory`
-
-The factory for a word that is not reserved.
-
 ### `packages/codegen/src/emitters/factory-map.ts::FactorySlotMeta::separator`
 
 The separator a factory slot takes.
@@ -14705,9 +14713,17 @@ One entry of the kind discriminant enum.
 
 The options the Rust kind-id emitter takes.
 
-### `packages/codegen/src/emitters/kind-id-rust.ts::RelaxationTable`
+### `packages/codegen/src/emitters/kind-id-rust.ts::relaxedWordTokenIds`
 
-The table of relaxations the Rust kind ids apply.
+The catalog ids of the tokens of `relaxedWordTexts`: the keyword tokens `decided_kind` reads as the word. A text with no catalog row is left out.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::shownFolds`
+
+The parser's fold table with the relaxed keyword tokens added under the word rule's kind id: what each shown kind admits by grammar id. The native node's `folded` list and `decided_kind` both read it.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::TokenFolds`
+
+A fold table: the raw symbol ids each shown kind id takes.
 
 ### `packages/codegen/src/emitters/node-model-read.ts::WrittenSlot::separator`
 
@@ -15685,6 +15701,18 @@ For each slot of a kind that is a required choice of arms, the names of the slot
 
 What `leadingOptionsSplit` needs to read a spread kind's sole keyed config: the kind, and the list key whose presence marks the config as keyed. A lone plain object (not a node) holding that key, with no leading options bag, has its option keys read by name: they become the call's options, and the config stays the one rest argument. Without it the split reads only a leading options bag.
 
+### `packages/codegen/src/emitters/factories.ts::leafLiteralTypeOf`
+
+The type a text leaf's builder returns: `LeafLiteral` of the kind's id, read from its bound type, so the builder's result names the kind and holds no read members.
+
+### `packages/codegen/src/emitters/factories.ts::objectMembersOf`
+
+The name prefix of a kind's shared object member functions (`object<TypeName>`): one fact for the objects module that writes them and the wrap module that names them (under `O.`).
+
+### `packages/codegen/src/emitters/factories.ts::objectLeafViewOf`
+
+The name of a text leaf kind's object-storage view maker (`LeafView`): `object<Type>$view`, among the kind's shared members (`objectMembersOf`). objects.ts declares and exports it; the object builder names it and the records builder names it through its import of objects.ts (`O.`), so both storages stamp the one function.
+
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 
 What a hoisted slot's `$with` setter takes from the emitter: the storage key, the wrapper slot it sets through, whether the holder slot is optional, the list spec, the wrap expression, the kind the value may already be, and the placed setter bodies for a whole wrapper and for a list.
@@ -15696,6 +15724,46 @@ A hoisted read over a built holder: the hop expressions and whether the read is 
 ### `packages/codegen/src/emitters/node-members.ts::withHoists`
 
 Each setter entry of a node that reads a hoisted slot, given its hoist: `$with` on that slot sets through the existing wrapper chain instead of replacing the stored slot.
+
+### `packages/codegen/src/emitters/node-members.ts::groupSeatMembers`
+
+The literal lines of a kind's group seat keys. Each names the kind's seat reader for that key (`groupSeatMemberLines`), or is `undefined` when the seat's stored group is absent, by the environment's own absence test (`absentOf`: a builder's local, a wrap's read data).
+
+### `packages/codegen/src/emitters/node-members.ts::separatorMember`
+
+A list literal's `separator` line: the name of the kind's shared separator member (`ownerSeparatorLines`, `selfSeparatorLines`).
+
+### `packages/codegen/src/emitters/node-members.ts::ownerSeparatorLines`
+
+A list owner's `separator` member, written once per kind. A built owner answers the option its list's view holds (`listOption` over `ownerView` of its stored list) or the kind's declared default; a parsed owner answers what its list accessor's node answers.
+
+### `packages/codegen/src/emitters/node-members.ts::selfSeparatorLines`
+
+A separated list's `separator` member, written once per kind. A built list answers the separator it was given (`_separator`) or the kind's declared default; a parsed list answers what its tree spells (`listSeparatorOf`).
+
+### `packages/codegen/src/emitters/node-members.ts::accessorMemberLines`
+
+A kind's accessor functions, written once in the objects module by the builder that owns the kind's members and named by every object node of the kind, parsed or built. Each reads `this`. A slot whose storage holds nodes reads through `objectSlot` or `objectSlots`, which test the node's `[READ_TREE]` on each call: a parsed node hydrates the slot through its tree, a built node its stored value. A spelled slot reads its spelled form over that read. A hoisted slot reads through `hoistRead`, its hops held in a module constant (`<name>$hops`) so no call builds them. A slot that stores no nodes reads the node's own field.
+
+### `packages/codegen/src/emitters/node-members.ts::groupSeatMemberLines`
+
+A kind's group seat readers, one function per seat key, written by the builder that owns the kind's members: the seat's group as its stored slot reads it (`objectSlot`), then the key's field of that group (`groupField`).
+
+### `packages/codegen/src/emitters/node-members.ts::OBJECT_MEMBER_RECEIVER`
+
+The `this` type of a kind's shared member functions: a held node whose fields the function reads by key.
+
+### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::members`
+
+The name prefix of the kind's shared member functions, as the module writing the literal reaches them (`objectMembersOf`, under `O.` in a wrap).
+
+### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::memberLines`
+
+Given only by the builder that owns the kind's members: the kind's accessor, group seat and separator functions it writes, to which the kind's setter functions are added. A form, a text leaf or a wrap names the members and gives none.
+
+### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::accessors`
+
+The names of the kind's accessors; the literal writes each as the kind's shared function of that name.
 
 ### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableEmitInput::textChoices`
 

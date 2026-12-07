@@ -1,11 +1,11 @@
 import type { AnyUntypedNode, ByteSpan, ErrorRegion, NodeLayout, NodeTrivia, NodeCoordinate, TriviaEntry, UnitSidesWire } from '@sittir/types';
-import { leafItemPastNames, type CellSite, type NodeIdFormat } from './record-cell.ts';
+import { packedSite, type CellSite, type NodeIdFormat } from './record-cell.ts';
 import { decodeIndex, isCoordinate, type TreeHandle, type TriviaSideName } from './read.ts';
 import { assertHoldsTree, carryTree, holdTreeOn, releaseTreeOn, treeOf, treeOfToken, treeTokenOf, type TreeToken } from './tree-token.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { arenaRefOf, siteOf, type ArenaRef } from './built-ref.ts';
+import { arenaRefOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
-import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, type LeafHandle } from './handle.ts';
+import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, RELEASE_COUNT, type LeafHandle, type RecordHandle } from './handle.ts';
 import { hydrateOn, hydrateStored } from './engine-scope.ts';
 import { storedSlotValues } from './record-view.ts';
 import { readStored } from './spelled.ts';
@@ -236,19 +236,18 @@ export function sourceHandleOf(node: object): number | undefined {
 /** The descendant index a read node or a coordinate names itself by, in its tree. */
 export function indexOf(node: object): number | undefined {
 	const at = coordinateOf(node);
-	return at === undefined ? undefined : coordinateIndex(at, treeOf(node)?.arena?.format.nodeId);
+	if (at === undefined) return undefined;
+	const arena = treeOf(node)?.arena;
+	refuseReleasedCoordinate(node, at, arena);
+	return coordinateIndex(at, arena?.format.nodeId);
 }
 
-export function packedSite(site: CellSite | undefined, format: NodeIdFormat): number {
-	if (site === undefined) return 0;
-	const [word, item] = site;
-	if (word <= 0 || word >= 2 ** format.wordBits) throw new Error(`the site at word ${word} is past the ${2 ** format.wordBits} words a record takes in arena storage`);
-	if (item >= 2 ** format.itemBits) throw new Error(leafItemPastNames(item, format));
-	return item * 2 ** format.wordBits + word;
-}
-
-export function unpackedSite(site: number, format: NodeIdFormat): readonly [word: number, item: number] {
-	return [site % 2 ** format.wordBits, Math.floor(site / 2 ** format.wordBits)];
+export function refuseReleasedCoordinate(node: object, at: NodeCoordinate, arena: Arena | undefined = treeOf(node)?.arena): void {
+	if (arena === undefined) return;
+	const holder = (at as { readonly $node?: number }).$node;
+	const words = (node as { readonly $words?: LeafHandle['$words'] }).$words;
+	const leafMemo = at as { [RELEASE_COUNT]?: number };
+	if (holder !== undefined && words !== undefined) arena.refuseReleasedView(holder, words, (node as Partial<RecordHandle>).$cache ?? (leafMemo[RELEASE_COUNT] === undefined ? undefined : leafMemo));
 }
 
 export function keyName(key: number, format: NodeIdFormat): { readonly node: number; readonly site: number } {
@@ -349,20 +348,6 @@ export function placeOf(node: object): SourceIdentity | undefined {
 	const at = coordinateOf(node);
 	if (token === undefined || at === undefined) return undefined;
 	return { token, index: coordinateIndex(at, treeOf(node)?.arena?.format.nodeId), treeHandle: at.$treeHandle, end: at.$end, span: at.$span, kind: at.$type };
-}
-
-/**
- * The display id of the alias envelope whose content `node` is, read from the same parser node:
- * its source identity carries the envelope's display id, which the reader stamps only there.
- * `undefined` for any other node. The envelope holds that parser node's sides.
- */
-export function envelopeKindOf(node: object): number | undefined {
-	return envelopeKindAt(node, placeOf(node));
-}
-
-function envelopeKindAt(node: object, place: SourceIdentity | undefined): number | undefined {
-	const stamp = place?.kind ?? coordinateOf(node)?.$type;
-	return stamp !== undefined && stamp !== (node as { readonly $type?: unknown }).$type ? stamp : undefined;
 }
 
 /** Make `to` keep the source identity `from` has: the node an edit rebuilt from it. */
@@ -580,14 +565,11 @@ export function sideEntries(node: object, side: TriviaSideName, built?: ArenaRef
 	const site = sitedLeaf(node);
 	if (site !== undefined) return { entries: (siteSide(site, side) ?? []) as TriviaEntry[], tree: undefined };
 	const at = tableAt(node, built ?? arenaRefOf(node));
-	const place = at === undefined ? undefined : placeOf(node);
-	if (at !== undefined && envelopeKindAt(node, place) !== undefined) return NO_SIDE;
 	const written = at?.tree.triviaSide(at.index, side);
 	if (written !== undefined) return { entries: written as TriviaEntry[], tree: treeOf(node) };
 	const stored = triviaOf(node)?.[side];
 	if (stored !== undefined) return { entries: stored, tree: undefined };
-	const own = at === undefined ? placeOf(node) : place;
-	const source = envelopeKindAt(node, own) === undefined ? own : undefined;
+	const source = placeOf(node);
 	const tree = source === undefined ? undefined : sourceTree(source);
 	const table = source === undefined ? undefined : tableOf(tree, source.index);
 	return table === undefined ? NO_SIDE : { entries: (table.tree.triviaSide(table.index, side) ?? []) as TriviaEntry[], tree };
@@ -598,8 +580,11 @@ export function sitedLeaf(node: object): (LeafHandle & { readonly $site: NonNull
 }
 
 function siteSide(leaf: LeafHandle & { readonly $site: NonNullable<LeafHandle['$site']> }, side: TriviaSideName): readonly unknown[] | undefined {
+	const arena = leaf.$tree.arena;
+	if (arena === undefined) return undefined;
+	refuseReleasedLeaf(leaf, arena);
 	const [holder, word, item] = siteOf(leaf.$site);
-	return leaf.$tree.arena?.leafSide(holder!, word!, item!, side);
+	return arena.leafSide(holder!, word!, item!, side);
 }
 
 function sidesWhere(read: (side: TriviaSideName) => readonly unknown[] | undefined): NodeTrivia | undefined {
@@ -633,8 +618,7 @@ export function writtenSides(node: object, resolved?: ArenaRef): NodeTrivia | un
  *
  * The wrap surface carries accessor methods and `$with`; only data crosses
  * to napi. This copies the storage (`_`-keys) through and drops everything
- * callable. The render root's edges change (`rootEdges`), on the node that
- * holds its sides (`rootBearer`). A parsed node of
+ * callable. The render root's edges change (`rootEdges`). A parsed node of
  * a live tree crosses as its coordinate alone,
  * which the render slices from the source the engine still holds and frames
  * with the sides its tree's trivia table gives it; one whose range holds a
@@ -643,20 +627,19 @@ export function writtenSides(node: object, resolved?: ArenaRef): NodeTrivia | un
  * for the sides it does not hold.
  */
 export function toNodeData(node: AnyUntypedNode, view: KindView, owner?: object): AnyUntypedNode {
-	return toNodeValue(node, view, rootEdges(node), true, rootBearer(node, view), true, owner) as AnyUntypedNode;
+	return toNodeValue(node, view, rootEdges(node), true, owner) as AnyUntypedNode;
 }
 
 /**
  * `toNodeData` for data that will leave the tree it was read from: no
  * node crosses as its coordinate, so every node crosses as the slots its
  * reader gives, with its sides as data (`sidesOf`), the same in either
- * storage, and nothing in the result names the tree. An alias envelope and
- * its content are one parser node, whose sides the envelope holds.
+ * storage, and nothing in the result names the tree.
  *
  * @throws when a coordinate it holds names a tree that is no longer live.
  */
 export function toDetachedNodeData(node: AnyUntypedNode, view: KindView): AnyUntypedNode {
-	return toNodeValue(node, view, rootEdges(node), false, rootBearer(node, view)) as AnyUntypedNode;
+	return toNodeValue(node, view, rootEdges(node), false) as AnyUntypedNode;
 }
 
 /** How the crossing tells kinds apart: a kind a rebuild constructs around an existing node. */
@@ -685,34 +668,6 @@ export function rootEdges(node: object): ChangedEdges {
 	if (source === undefined) return BOTH_EDGES;
 	const arena = sourceTree(source)?.arena;
 	return (arena === undefined ? source.index === 0 : arena.isRoot(source.index)) ? NO_EDGES : BOTH_EDGES;
-}
-
-/**
- * The node that takes a render root's edges: the root, unless it is an alias
- * envelope whose content is the same parser node (the content's coordinate
- * carries the envelope's display id, which the reader stamps only there), in
- * which case the content, whose coordinate names that node to the render,
- * takes the edges.
- */
-function rootBearer(node: AnyUntypedNode, view: KindView): Record<string, unknown> | undefined {
-	if (!isRecord(node)) return undefined;
-	const evidence = evidenceOf(node, view);
-	return evidence !== node && isAliasContent(node, evidence) ? evidence : node;
-}
-
-/** Whether `child` is the content of the alias envelope `holder`, the same parser node: its coordinate carries the envelope's display id. */
-function isAliasContent(holder: Record<string, unknown>, child: unknown): child is Record<string, unknown> {
-	return isRecord(child) && envelopeKindOf(child) === holder.$type;
-}
-
-/** The stored content that shares an envelope's parser row, regardless of its slot's name. */
-export function aliasContentOf(holder: object): Record<string, unknown> | undefined {
-	const data = holder as Record<string, unknown>;
-	for (const key of Object.keys(data)) {
-		const child = data[key];
-		if (isStorageKey(key) && isAliasContent(data, child)) return child;
-	}
-	return undefined;
 }
 
 function isPresent(value: unknown): boolean {
@@ -801,7 +756,6 @@ interface NodeValueTask {
 	readonly value: unknown;
 	readonly changed: ChangedEdges;
 	readonly bearer: Record<string, unknown> | undefined;
-	readonly sided: boolean;
 	readonly holder: Record<string, unknown> | unknown[];
 	readonly key: string | number;
 	readonly slot: string | undefined;
@@ -815,9 +769,9 @@ interface NodeValueWalk {
 	readonly path: Set<object>;
 }
 
-function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold: boolean, bearer?: Record<string, unknown>, sided = true, owner?: object): unknown {
+function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold: boolean, owner?: object): unknown {
 	const root: Record<string, unknown> = {};
-	const walk: NodeValueWalk = { view, fold, owner, work: [{ value, changed, bearer, sided, holder: root, key: 'value', slot: undefined }], path: new Set() };
+	const walk: NodeValueWalk = { view, fold, owner, work: [{ value, changed, bearer: undefined, holder: root, key: 'value', slot: undefined }], path: new Set() };
 	while (walk.work.length > 0) {
 		const task = walk.work.pop()!;
 		if (typeof task === 'function') task();
@@ -828,12 +782,12 @@ function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold
 
 function nodeValueStep(task: NodeValueTask, walk: NodeValueWalk): unknown {
 	const { view, fold, owner, work, path } = walk;
-	const { value, changed, bearer, sided, slot } = task;
+	const { value, changed, bearer, slot } = task;
 	if (Array.isArray(value)) {
 		enterPath(path, value);
 		work.push(() => path.delete(value));
 		const out = value.map(() => undefined) as unknown[];
-		const items: NodeValueTask[] = value.map((entry, index) => ({ value: entry, changed: NO_EDGES, bearer: isRecord(entry) ? evidenceOf(entry, view) : undefined, sided: true, holder: out, key: index, slot }));
+		const items: NodeValueTask[] = value.map((entry, index) => ({ value: entry, changed: NO_EDGES, bearer: isRecord(entry) ? evidenceOf(entry, view) : undefined, holder: out, key: index, slot }));
 		for (let at = items.length - 1; at >= 0; at -= 1) work.push(items[at]!);
 		return out;
 	}
@@ -866,17 +820,17 @@ function nodeValueStep(task: NodeValueTask, walk: NodeValueWalk): unknown {
 	for (const [key, raw] of fold ? Object.keys(value).filter(isStorageKey).map((key): [string, unknown] => [key, value[key]]) : readStored(() => storedSlotValues(value))) {
 		if (typeof raw === 'function') continue;
 		out[key] = undefined;
-		children.push({ value: raw, changed: bears ? NO_EDGES : changed, bearer: bears ? undefined : bearer, sided: fold || !isAliasContent(value, raw), holder: out, key, slot: key });
+		children.push({ value: raw, changed: bears ? NO_EDGES : changed, bearer: bears ? undefined : bearer, holder: out, key, slot: key });
 	}
 	work.push(() => {
-		finishNodeValue(value, out, edges, fold, sided, view);
+		finishNodeValue(value, out, edges, fold, view);
 		path.delete(value);
 	});
 	for (let index = children.length - 1; index >= 0; index -= 1) work.push(children[index]!);
 	return out;
 }
 
-function finishNodeValue(value: Record<string, unknown>, out: Record<string, unknown>, edges: ChangedEdges, fold: boolean, sided: boolean, view: KindView): void {
+function finishNodeValue(value: Record<string, unknown>, out: Record<string, unknown>, edges: ChangedEdges, fold: boolean, view: KindView): void {
 	const entryOf = fold ? entryData : (entry: unknown): unknown => toNodeValue(entry, view, NO_EDGES, false);
 	const given = (value as { readonly $_layout?: NodeDataLayout }).$_layout;
 	for (const [key, held] of Object.entries(given ?? {})) {
@@ -884,12 +838,12 @@ function finishNodeValue(value: Record<string, unknown>, out: Record<string, unk
 	}
 	const slots = fold ? given?.slots : slotsOf(value);
 	if (slots !== undefined && slots.length > 0) setLayout(out, 'slots', slots);
-	const trivia = fold ? triviaOf(value) : sided ? sidesOf(value) : undefined;
+	const trivia = fold ? triviaOf(value) : sidesOf(value);
 	if (trivia != null) {
 		if (fold) forEachTriviaList(trivia as TriviaSides<unknown>, assertTriviaHoldsTree);
 		setLayout(out, 'trivia', mapSideEntries(trivia as TriviaSides<unknown>, entryOf));
 	}
-	const units = fold || sided ? unitSidesOf(value) : undefined;
+	const units = unitSidesOf(value);
 	if (units !== undefined && units.length > 0) setLayout(out, 'units', mapUnitSides(units, entryOf));
 	const source = fold ? placeOf(value) : undefined;
 	if (source !== undefined && sourceTree(source) !== undefined) {

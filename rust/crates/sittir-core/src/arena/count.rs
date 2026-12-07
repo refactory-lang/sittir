@@ -22,7 +22,7 @@
 
 use std::sync::Arc;
 
-use super::cell::{built_cells, flag, header_of, parsed_cell_walk, Cell, CellWord, ListCell, Lists, ParsedCell};
+use super::cell::{built_cells, flag, header_of, parsed_cell_walk, Cell, CellWord, ListCell, Lists, ParsedCell, RELEASED};
 use super::memory::ChunkMem;
 use super::side::{RowFields, RunEntry, SideFacts, SideRecord};
 use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, RecordShape, ARENA_RELEASED};
@@ -511,7 +511,7 @@ impl ArenaChunks {
             *byte &= !OWNED;
         }
         if dropped {
-            walk.stack.push(held);
+            self.dies(held, walk)?;
         } else {
             self.drop_count(held, walk)?;
         }
@@ -523,8 +523,19 @@ impl ArenaChunks {
 
     fn drop_count(&mut self, held: Held, walk: &mut Releasing) -> Result<(), ArenaError> {
         if self.drop_one(held.at())? {
-            walk.stack.push(held);
+            self.dies(held, walk)?;
         }
+        Ok(())
+    }
+
+    /// Puts `held`, whose count reached zero, on the release stack. A
+    /// record's header takes the released bit first, so its views refuse it
+    /// even when releasing what it holds fails before the stack empties.
+    fn dies(&mut self, held: Held, walk: &mut Releasing) -> Result<(), ArenaError> {
+        if let Held::Record(at) = held {
+            self.words_mut(at, 1)?[0] |= RELEASED;
+        }
+        walk.stack.push(held);
         Ok(())
     }
 
@@ -635,7 +646,7 @@ impl ArenaChunks {
                 let header = self.word(at)?;
                 match header_of(header, self.kind_bits) {
                     (_, flag::LINK) => {
-                        let holder = self.word(at.offset(2).ok_or(malformed("link record", at.0))?)?;
+                        let holder = self.word(at.offset(1).ok_or(malformed("link record", at.0))?)?;
                         self.drop_cell(Address(holder), walk)?;
                     }
                     (kind, 0) if self.parsed_chunk(at.chunk()) => self.release_parsed(at, kind, walk)?,
@@ -795,11 +806,11 @@ mod tests {
 
     fn shape(kind: KindId) -> Option<RecordShape> {
         const CELLS: &[CellShape] = &[
-            CellShape { word: 2, width: 3, run: None, forms: form::NODE, built: 2, key: "_child", ..CellShape::BARE },
-            CellShape { word: 5, width: 1, run: Some(3), forms: form::NODE, built: 3, key: "_items", ..CellShape::BARE },
+            CellShape { word: 2, width: 1, run: None, forms: form::NODE, built: 2, key: "_child", ..CellShape::BARE },
+            CellShape { word: 3, width: 1, run: Some(1), forms: form::NODE, built: 3, key: "_items", ..CellShape::BARE },
         ];
         match kind {
-            PAIR => Some(RecordShape { words: 6, built_words: 4, cells: CELLS, ..RecordShape::BARE }),
+            PAIR => Some(RecordShape { words: 4, built_words: 4, cells: CELLS, ..RecordShape::BARE }),
             LEAF => Some(RecordShape { words: 2, built_words: 2, cells: &[], ..RecordShape::BARE }),
             _ => None,
         }
@@ -878,6 +889,37 @@ mod tests {
     }
 
     #[test]
+    fn a_released_record_s_header_holds_the_released_bit_and_keeps_its_kind() {
+        use crate::arena::cell::{kind_field, RELEASED};
+        let mut built = Builder::new();
+        let (only, shared) = (built.leaf(), built.leaf());
+        let first = built.pair(only, Address::NONE);
+        let second = built.pair(shared, Address::NONE);
+        built.release(first, true).expect("released");
+        let header = |at: Address| built.arena.word(at).expect("a header in a live chunk");
+        let released = [first, only, second, shared].map(|at| header(at) & RELEASED != 0);
+        assert_eq!(released, [true, true, false, false], "the root and the leaf only it held, not what another root holds");
+        let kinds = [first, only].map(|at| kind_field(header(at), BITS));
+        assert_eq!(kinds, [PAIR, LEAF]);
+    }
+
+    #[test]
+    fn a_record_whose_count_reached_zero_holds_the_released_bit_though_releasing_what_it_holds_failed() {
+        use crate::arena::cell::RELEASED;
+        let mut built = Builder::new();
+        let only = built.leaf();
+        let first = built.pair(only, Address::NONE);
+        let nothing = Address::new(built.chunk, only.word() + 1).expect("an address");
+        // SAFETY: no other slice of the chunk is live in a test.
+        let chunk = unsafe { built.mem.slice_mut() };
+        chunk[first.word() as usize + 3] = nothing.0 << 2;
+        assert!(built.release(first, true).is_err(), "the list cell names a word no entry starts at");
+        let header = |at: Address| built.arena.word(at).expect("a header in a live chunk");
+        let released = [first, only].map(|at| header(at) & RELEASED != 0);
+        assert_eq!(released, [true, true], "the root, and the leaf it dropped to zero before the walk failed");
+    }
+
+    #[test]
     fn releasing_a_root_releases_what_only_it_held_and_keeps_what_another_holds() {
         let mut built = Builder::new();
         let (only, shared) = (built.leaf(), built.leaf());
@@ -921,7 +963,7 @@ mod tests {
         let mut built = Builder::new();
         let mut reads = ParsedWriter::new(&mut built.arena);
         let child = reads.push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
-        let parsed = reads.push(&[with_kind(PAIR, BITS).expect("a kind"), 0, with_kind(LEAF, BITS).expect("a kind"), child.0, 0, 0]).expect("a read's record");
+        let parsed = reads.push(&[with_kind(PAIR, BITS).expect("a kind"), 0, child.0 << 2, 0]).expect("a read's record");
         built.release(parsed, false).expect("released");
         assert!(built.arena.take_freed().contains(&parsed.chunk()), "the record, the child its cell names, and with them the chunk");
     }
@@ -1059,7 +1101,7 @@ mod tests {
         let mut built = Builder::new();
         let holder = ParsedWriter::new(&mut built.arena).push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
         built.arena.adopt(holder).expect("the link holds it");
-        let link = built.place(&[with_kind(LEAF, BITS).expect("a kind") | flag::LINK << BITS, 0, holder.0, 1, 2, 0, 0, 3], 1);
+        let link = built.place(&[with_kind(LEAF, BITS).expect("a kind") | flag::LINK << BITS, holder.0, crate::types::NodeId::leaf(holder.0, 2, 0).packed_site(), 0, 3], 1);
         built.release(link, false).expect("released");
         assert_eq!(built.arena.count_of(holder), Ok(1), "the read still holds it");
     }

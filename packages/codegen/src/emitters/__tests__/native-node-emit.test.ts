@@ -410,7 +410,7 @@ describe('native node emission', () => {
 		);
 
 		expect(emitted.nodeRs.contents).toContain('pub enum AnyNode');
-		expect(emitted.nodeRs.contents).toContain('#[node(choice, stamp = stamp, view = AnyNodeRecord)]\npub enum AnyNode {');
+		expect(emitted.nodeRs.contents).toContain('#[node(choice, stamp = kind::decided_kind, view = AnyNodeRecord)]\npub enum AnyNode {');
 		expect(emitted.nodeRs.contents).toContain('CallExpression(Box<CallExpressionNode>),');
 		expect(emitted.nodeRs.contents).toContain('pub struct CallExpressionNode');
 		expect(emitted.nodeRs.contents).toContain('pub callee: ::sittir_core::SlotValue<ExpressionNode>,');
@@ -452,7 +452,7 @@ describe('native node emission', () => {
 		).nodeRs.contents;
 
 		expect(rust).toContain(
-			'#[wire(key = "_identifier")]\n    #[slot(word = 2, width = 3, forms = 1, built = 2)]\n    pub identifier: Option<::sittir_core::SlotValue<IdentifierNode>>,'
+			'#[wire(key = "_identifier")]\n    #[slot(word = 2, width = 1, forms = 1, built = 2)]\n    pub identifier: Option<::sittir_core::SlotValue<IdentifierNode>>,'
 		);
 		expect(rust).not.toContain('pub identifier: Option<Vec<');
 		expect(rust).not.toContain('pub identifier: OneOrMany<');
@@ -472,7 +472,7 @@ describe('native node emission', () => {
 		const structBody = emitted.nodeRs.contents.slice(start, end);
 
 		expect(structBody).toContain(
-			'#[wire(key = "_identifier")]\n    #[slot(word = 2, width = 3, forms = 1, built = 2)]\n    pub identifier: ::sittir_core::SlotValue<IdentifierNode>,'
+			'#[wire(key = "_identifier")]\n    #[slot(word = 2, width = 1, forms = 1, built = 2)]\n    pub identifier: ::sittir_core::SlotValue<IdentifierNode>,'
 		);
 		expect(structBody).not.toContain('pub identifier: Option<');
 		expect(structBody).not.toContain('pub identifier: Vec<');
@@ -504,7 +504,7 @@ describe('native node emission', () => {
 		const structBody = emitted.nodeRs.contents.slice(start, end);
 
 		expect(structBody).toContain(
-			'#[wire(key = "_content")]\n    #[slot(word = 2, width = 3, forms = 1, built = 2)]\n    pub content: ::sittir_core::SlotValue<SupertypeAliasParentContentNodeSlot>,'
+			'#[wire(key = "_content")]\n    #[slot(word = 2, width = 1, forms = 1, built = 2)]\n    pub content: ::sittir_core::SlotValue<SupertypeAliasParentContentNodeSlot>,'
 		);
 		expect(emitted.nodeRs.contents).toContain('pub enum SupertypeAliasParentContentNodeSlot {');
 		expect(emitted.nodeRs.contents).toContain('Identifier(IdentifierNode),');
@@ -525,7 +525,7 @@ describe('native node emission', () => {
 		const structBody = emitted.nodeRs.contents.slice(start, end);
 
 		expect(structBody).toContain(
-			'#[wire(key = "_identifier")]\n    #[slot(word = 2, width = 1, run = 3, forms = 1, built = 2)]\n    pub identifier: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,'
+			'#[wire(key = "_identifier")]\n    #[slot(word = 2, width = 1, run = 1, forms = 1, built = 2)]\n    pub identifier: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,'
 		);
 		expect(structBody).not.toContain('OneOrMany<');
 	});
@@ -548,7 +548,7 @@ describe('native node emission', () => {
 		const structBody = emitted.nodeRs.contents.slice(start, end);
 
 		expect(structBody).toContain(
-			'#[wire(key = "_identifier")]\n    #[slot(word = 2, width = 1, run = 3, forms = 1, built = 2)]\n    pub identifier: Vec<::sittir_core::SlotValue<IdentifierNode>>,'
+			'#[wire(key = "_identifier")]\n    #[slot(word = 2, width = 1, run = 1, forms = 1, built = 2)]\n    pub identifier: Vec<::sittir_core::SlotValue<IdentifierNode>>,'
 		);
 	});
 
@@ -649,7 +649,7 @@ describe('native node emission', () => {
 		const structBody = emitted.nodeRs.contents.slice(start, end);
 
 		expect(structBody).toContain(
-			'#[wire(key = "_items")]\n    #[slot(field = field::ITEMS, word = 2, width = 1, run = 3, forms = 1, built = 2)]\n    pub items: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,'
+			'#[wire(key = "_items")]\n    #[slot(field = field::ITEMS, word = 2, width = 1, run = 1, forms = 1, built = 2)]\n    pub items: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,'
 		);
 		expect(structBody).not.toContain('OneOrMany<');
 	});
@@ -668,7 +668,7 @@ describe('native node emission', () => {
 		const structBody = emitted.nodeRs.contents.slice(start, end);
 
 		expect(structBody).toContain(
-			'#[wire(key = "_items")]\n    #[slot(field = field::ITEMS, word = 2, width = 1, run = 3, forms = 1, built = 2)]\n    pub items: Vec<::sittir_core::SlotValue<IdentifierNode>>,'
+			'#[wire(key = "_items")]\n    #[slot(field = field::ITEMS, word = 2, width = 1, run = 1, forms = 1, built = 2)]\n    pub items: Vec<::sittir_core::SlotValue<IdentifierNode>>,'
 		);
 		expect(structBody).not.toContain('OneOrMany<');
 	});

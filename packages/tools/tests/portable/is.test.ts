@@ -303,8 +303,8 @@ describe('portable is: rust', async () => {
 		const SOURCE = 'fn f() { let x: Option<u8> = s.y; crate::g(); super::h(); }\n';
 		const names = [
 			find(SOURCE, 'identifier', 'x'),
-			find(SOURCE, 'type_identifier', 'Option'),
-			find(SOURCE, 'field_identifier', 'y'),
+			find(SOURCE, 'identifier', 'Option'),
+			find(SOURCE, 'identifier', 'y'),
 			find(SOURCE, 'crate'),
 			find(SOURCE, 'super')
 		];

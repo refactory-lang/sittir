@@ -100,7 +100,7 @@ A **version** is a built tree plus a node storage (object unless named), as in `
 For every version, in order, refusing with the first reason:
 
 1. `staleBuilds(tree)`: no TypeScript project is older than its sources.
-2. `nativeBuildFreshness(tree, grammar, profile)` for each grammar measured, with the profile the run names (release unless named).
+2. `nativeBuildFreshness(tree, grammar, profile)` for each grammar measured, with the profile the run names, else the profile the base tree's addons were stamped with.
 3. Every version's stamps agree on profile, toolchain, configuration and build path (`build-path.mjs check`).
 4. `capture()` fingerprints each tree, untracked non-ignored files included. The fingerprint goes in the receipt.
 

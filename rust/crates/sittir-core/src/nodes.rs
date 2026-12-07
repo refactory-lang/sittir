@@ -269,10 +269,21 @@ pub trait Nodes<'t> {
 /// (`Side::After`) where its holder does, found with one `Nodes::edge` and
 /// no node's children listed, until a node's render body writes a fixed
 /// token, a unit or a list's separator there (`Nodes::edge_token`), the last
-/// level. `stamped` is the kind a read stamps a level's grammar and display
-/// kinds with, and `arm` the separator the options the tree was read with
-/// write for a list of a kind.
-pub fn for_each_edge_part(nodes: &mut dyn Nodes<'_>, holder: &Kid, side: Side, stamped: &dyn Fn(KindId, KindId) -> KindId, arm: &dyn Fn(KindId) -> Option<KindId>, visit: &mut dyn FnMut(crate::render::EdgeLevel)) {
+/// level. A child with nodes under it that its holder reads as a unit of
+/// another kind, an enum kind's member read from its text, is the last level
+/// too, as that unit. `stamped` is the kind a read stamps a level's grammar
+/// and display kinds with, `unit` the id a holder's read stores a child as a
+/// unit by, and `arm` the separator the options the tree was read with write
+/// for a list of a kind.
+pub fn for_each_edge_part(
+    nodes: &mut dyn Nodes<'_>,
+    holder: &Kid,
+    side: Side,
+    stamped: &dyn Fn(KindId, KindId) -> KindId,
+    unit: &dyn Fn(&mut dyn Nodes<'_>, &Kid, &Kid) -> Option<KindId>,
+    arm: &dyn Fn(KindId) -> Option<KindId>,
+    visit: &mut dyn FnMut(crate::render::EdgeLevel),
+) {
     let mut holder = *holder;
     loop {
         if let Some(token) = nodes.edge_token(&holder, side, arm) {
@@ -285,7 +296,12 @@ pub fn for_each_edge_part(nodes: &mut dyn Nodes<'_>, holder: &Kid, side: Side, s
         }) else {
             return;
         };
-        visit(crate::render::EdgeLevel { stamp: stamped(child.grammar, child.display), grammar: child.grammar, display: child.display, field: child.field });
+        let stamp = stamped(child.grammar, child.display);
+        if let Some(member) = (child.count > 1).then(|| unit(nodes, &holder, &child)).flatten().filter(|&member| member != stamp) {
+            visit(crate::render::EdgeLevel { stamp: stamped(member, member), grammar: member, display: member, field: None });
+            return;
+        }
+        visit(crate::render::EdgeLevel { stamp, grammar: child.grammar, display: child.display, field: child.field });
         holder = child;
     }
 }

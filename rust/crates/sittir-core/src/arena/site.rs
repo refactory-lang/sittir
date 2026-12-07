@@ -4,6 +4,7 @@
 //! site names the node past a call as the row does, and each is found
 //! from the other through the record's shape.
 
+use super::cell::ParsedForm;
 use super::{Address, ArenaError, ArenaRead, Cell, CellShape, CellWord, ListCell, RecordShape};
 use crate::types::KindId;
 
@@ -19,15 +20,6 @@ fn malformed(what: &'static str, word: u32) -> ArenaError {
     ArenaError::Malformed { what, word }
 }
 
-/// The row a cell names in its record's run when it holds a node with no
-/// record of its own.
-fn leaf_row(cell: &Cell) -> Option<u32> {
-    match *cell {
-        Cell::ParsedLeaf { row, .. } | Cell::Unit { row: Some(row), .. } => Some(row.0),
-        _ => None,
-    }
-}
-
 fn shape_of(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32) -> Result<(RecordShape, &[u32]), ArenaError> {
     let kind = arena.header_kind(holder, bits)?;
     let shape = shape(kind).ok_or(malformed("record kind", u32::from(kind.0)))?;
@@ -38,19 +30,33 @@ fn slot_words(words: &[u32], cell: CellShape) -> Result<&[u32], ArenaError> {
     words.get(cell.word as usize..(cell.word + cell.width) as usize).ok_or(malformed("cell word", cell.word))
 }
 
-/// The cell at `site` of the read's record at `holder`, the record's shape
-/// found by `shape`; none for an item past the end of the list there.
-pub(crate) fn parsed_cell(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<Option<Cell>, ArenaError> {
+/// The words of the cell at `site` of the read's record at `holder`, and
+/// its slot's shape, the record's shape found by `shape`; none for an item
+/// past the end of the list there.
+fn cell_words(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<Option<(&[u32], CellShape)>, ArenaError> {
     let (shape, words) = shape_of(arena, holder, shape, bits)?;
     let cell = *shape.cells.iter().find(|cell| cell.word == site.word).ok_or(malformed("cell site word", site.word))?;
     match cell.run {
-        None if site.item == 0 => Cell::decode_parsed(slot_words(words, cell)?, cell, bits).map(Some),
+        None if site.item == 0 => Ok(Some((slot_words(words, cell)?, cell))),
         None => Err(malformed("cell site item", site.item)),
         Some(width) => {
             let list = ListCell::of_word(CellWord(slot_words(words, CellShape { width: 1, ..cell })?[0]), arena)?;
-            list.items(arena, width)?.nth(site.item as usize).map(|item| Cell::decode_parsed(item, cell, bits)).transpose()
+            Ok(list.items(arena, width)?.nth(site.item as usize).map(|item| (item, cell)))
         }
     }
+}
+
+/// The cell at `site` of the read's record at `holder`, the record's shape
+/// found by `shape`; none for an item past the end of the list there.
+pub(crate) fn parsed_cell(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<Option<Cell>, ArenaError> {
+    cell_words(arena, holder, shape, bits, site)?.map(|(words, cell)| Cell::decode_parsed(words, cell, holder, arena, bits)).transpose()
+}
+
+/// The form of the cell at `site` of the read's record at `holder`, the row
+/// a leaf or a `MISSING` unit names left unread (`Cell::parsed_form`); none
+/// for an item past the end of the list there.
+fn parsed_form(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<Option<ParsedForm>, ArenaError> {
+    cell_words(arena, holder, shape, bits, site)?.map(|(words, cell)| Cell::parsed_form(words, cell, arena, bits)).transpose()
 }
 
 /// The row in its run that the cell at `site` of the read's record at
@@ -61,8 +67,8 @@ pub(crate) fn parsed_cell(arena: &dyn ArenaRead, holder: Address, shape: fn(Kind
 /// What reading the record refuses, and `ArenaError::Malformed` for a site
 /// no cell of the record is at or whose cell holds no such node.
 pub fn site_row(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<u32, ArenaError> {
-    let cell = parsed_cell(arena, holder, shape, bits, site)?.ok_or(malformed("cell site item", site.item))?;
-    leaf_row(&cell).ok_or(malformed("cell site", site.word))
+    let form = parsed_form(arena, holder, shape, bits, site)?.ok_or(malformed("cell site item", site.item))?;
+    form.row().map(|row| row.0).ok_or(malformed("cell site", site.word))
 }
 
 /// Whether the child the record at `holder` holds at `site` is a unit: the
@@ -76,7 +82,7 @@ pub fn site_row(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Opt
 /// no cell of the record is at.
 pub fn holds_unit(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32, site: CellSite) -> Result<bool, ArenaError> {
     if arena.parsed_chunk(holder.chunk()) {
-        return Ok(matches!(parsed_cell(arena, holder, shape, bits, site)?, Some(Cell::Unit { .. })));
+        return Ok(matches!(parsed_form(arena, holder, shape, bits, site)?, Some(ParsedForm::Held(Cell::Unit { .. }) | ParsedForm::Missing(_))));
     }
     let (record, _) = shape_of(arena, holder, shape, bits)?;
     if !record.cells.iter().any(|cell| cell.word == site.word) {
@@ -133,8 +139,7 @@ fn visit_row_sites<B>(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) 
     for &cell in shape.cells {
         match cell.run {
             None => {
-                let decoded = Cell::decode_parsed(slot_words(words, cell)?, cell, bits)?;
-                if let Some(row) = leaf_row(&decoded) {
+                if let Some(row) = Cell::parsed_form(slot_words(words, cell)?, cell, arena, bits)?.row().map(|row| row.0) {
                     if let Break(found) = visit(row, CellSite { word: cell.word, item: 0 }) {
                         return Ok(Break(found));
                     }
@@ -146,8 +151,7 @@ fn visit_row_sites<B>(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) 
                     continue;
                 }
                 for (item, held) in ListCell::of_word(CellWord(word), arena)?.items(arena, width)?.enumerate() {
-                    let decoded = Cell::decode_parsed(held, cell, bits)?;
-                    if let Some(row) = leaf_row(&decoded) {
+                    if let Some(row) = Cell::parsed_form(held, cell, arena, bits)?.row().map(|row| row.0) {
                         if let Break(found) = visit(row, CellSite { word: cell.word, item: crate::types::narrow(item) }) {
                             return Ok(Break(found));
                         }
@@ -206,11 +210,11 @@ pub(crate) fn site_name_in_place(arena: &dyn ArenaRead, shape: fn(KindId) -> Opt
 pub fn node_site(arena: &dyn ArenaRead, shape: fn(KindId) -> Option<RecordShape>, bits: u32, name: crate::types::NodeId) -> Result<super::NodeSite, ArenaError> {
     let holder = Address(name.address());
     let Some([word, item]) = name.site() else { return Ok(super::NodeSite::Record(holder)) };
-    let cell = parsed_cell(arena, holder, shape, bits, CellSite { word, item })?.ok_or(malformed("cell site item", item))?;
-    if matches!(cell, Cell::Unit { row: None, .. }) {
+    let form = parsed_form(arena, holder, shape, bits, CellSite { word, item })?.ok_or(malformed("cell site item", item))?;
+    if matches!(form, ParsedForm::Held(Cell::Unit { row: None, .. })) {
         return Ok(super::NodeSite::Unit(crate::trivia_store::Site { holder, word, item: crate::types::ItemIndex(item) }));
     }
-    Ok(match leaf_row(&cell).ok_or(malformed("cell site", word))? {
+    Ok(match form.row().map(|row| row.0).ok_or(malformed("cell site", word))? {
         1 => super::NodeSite::Record(holder),
         row => super::NodeSite::Row { holder, word: row.checked_sub(2).ok_or(malformed("cell row", row))? },
     })
