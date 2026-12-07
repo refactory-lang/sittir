@@ -76,9 +76,70 @@ On next.js one round disturbed the control's second run (64 ns at its worst), so
 - Words: B takes more than the control, since a 4-word descriptor replaces a 4-word row and adds the source. C takes 3.0 words a cell. Of the candidates that keep the kind out of the cell, D0s is the smallest at 2.5, and the slowest of B to D (a branch on the cell's form, and C's entry for 81 to 88% of leaves). D1s takes 1.0 word a cell, a kind in the cell.
 - A header word for the holder's start (D0, D1) buys 0.5 to 1.3 ns over reading it from the side record (D0s, D1s) and costs 0.84 to 0.88 words a cell, since most holders hold one or two cells.
 
+## The whole arena with navigation removed
+
+`arena.mts` takes each read's words by what holds them (`SITTIR_CENSUS_READS`) and, for every candidate but the control, removes the navigation the brief's § 5 names, then adds the candidate's text words:
+
+- a leaf's row: the cell names its text instead;
+- the run's record entries: the cells name the child records;
+- a run's length word, where no trivia or unnamed row keeps the run (the census counts the records whose run does: `runs_kept`);
+- the side record's `source`: the chunk's;
+- the kind word of the side record's `at`: the header's;
+- the side record's node facts, kept where a record is aliased, extra or an error. This assumes a record's field comes from the slot of the parent's cell that names it, and its named flag from its kind; no parity test establishes either yet.
+
+A captured text loses its second cell word in every candidate. B adds 4 words a leaf or captured text, C 2, D0s 2 for a leaf its slot does not decide or whose span does not fit, D1s 2 for a span or index that does not fit.
+
+| navigation removed | matter.js | next.js | matter.js halved |
+|---|---|---|---|
+| leaf rows | 2,309,465 (13.8%) | 4,069,851 (11.7%) | 171,354 (2.7%) |
+| record entries | 1,889,710 (11.3%) | 4,068,032 (11.7%) | 189,886 (3.0%) |
+| run lengths | 871,822 (5.2%) | 1,859,176 (5.4%) | 85,903 (1.4%) |
+| side record's source | 947,265 (5.7%) | 2,039,579 (5.9%) | 97,353 (1.5%) |
+| the kind of its `at` | 947,265 (5.7%) | 2,039,579 (5.9%) | 97,353 (1.5%) |
+| its node facts | 927,757 (5.6%) | 1,991,042 (5.7%) | 89,684 (1.4%) |
+
+Written words, over today's:
+
+| candidate | matter.js (16,695,826 today) | next.js (34,689,014) | matter.js halved (6,339,098) |
+|---|---|---|---|
+| A | 1.000 | 1.000 | 1.000 |
+| B | 0.679 | 0.660 | 0.914 |
+| C | 0.601 | 0.597 | 0.899 |
+| D0s | 0.583 | 0.582 | 0.892 |
+| D1s | **0.523** | **0.535** | **0.884** |
+
+On malformed source every candidate saves about a tenth: an error region keeps its rows, which are 77% of that read's words.
+
+## Memory as allocated
+
+A read takes chunks of 2^14 words (64 KiB) of its own: `arena.mts` counts each candidate's chunks read by read, and, in a process per candidate, allocates them as `Uint32Array`s, writes each read's words, holds them all and reads what that added, three processes each. Today's chunks it counts agree with the census's (3,004 against 3,004 on matter.js, 6,601 against 6,600 on next.js, 2,566 against 2,574 halved).
+
+| candidate | matter.js: chunks | RSS per tree, KiB | heapUsed + arrayBuffers per tree, KiB | next.js: chunks | RSS | heapUsed + arrayBuffers | halved: chunks | RSS | heapUsed + arrayBuffers |
+|---|---|---|---|---|---|---|---|---|---|
+| A | 3,004 | 34.6–35.5 | 80.1 | 6,601 | 32.6–33.4 | 75.5 | 2,566 | 22.3–22.8 | 68.3 |
+| B | 2,765 | 27.8–28.7 | 73.7 | 6,119 | 25.3–25.6 | 70.0 | 2,560 | 21.0–21.7 | 68.2 |
+| C | 2,709 | 23.5–24.6 | 72.2 | 6,028 | 24.0–24.2 | 68.9 | 2,560 | 21.7–21.8 | 68.2 |
+| D0s | 2,696 | 23.2–24.7 | 71.9 | 6,003 | 23.3–23.8 | 68.6 | 2,560 | 21.4–21.9 | 68.2 |
+| D1s | 2,651 | 21.9–25.4 | 70.7 | 5,949 | 22.6–23.0 | 68.0 | 2,560 | 21.8–22.0 | 68.2 |
+
+- Resident memory follows the words written: 27 to 31% less per tree for C, D0s and D1s on the well-formed corpora (medians), since pages a read never writes are not resident.
+- Allocated memory hardly moves: heapUsed plus arrayBuffers, which counts every chunk's 64 KiB, falls 7 to 12%. A read takes a whole chunk however few words it writes (matter.js's average read writes 6,928 words, 27 KiB), so the chunk size, not the candidate, decides what a small read allocates.
+- These are JavaScript allocations of the arena's chunk sizes, not the engine's native chunks; whether the native allocator leaves unwritten pages unresident is not measured.
+
+## The first ask's copy
+
+A leaf's first `$text()` returns a slice of its read's source string today, which keeps the whole source alive after release (`../2026-12-07-textref-census/`, 1.79 MB for a 1.79 MB ASCII source); the second ask copies, `(' ' + slice).slice(1)`. `first-ask.mts` times, over every leaf in walk order, the slice, the slice copied where it is 13 characters or more (V8's shortest slice that names its parent), and every slice copied; a process per way, alternating, the slice run twice:
+
+| corpus | leaves of 13+ characters | slice, ns per leaf | copy 13+ | ÷ slice | ns per copied leaf over the slice | copy all | ÷ slice |
+|---|---|---|---|---|---|---|---|
+| matter.js | 125,829 of 573,641 (21.9%) | 13.3 (13.0–13.6; again 13.5) | 20.8 (19.7–21.4) | 1.56 | 34.2 | 26.6 (26.4–27.1) | 2.00 |
+| next.js | 231,286 of 1,015,578 (22.8%) | 14.9 (14.5–17.4; again 14.6) | 23.0 (21.9–24.2) | 1.54 | 35.3 | 28.3 (28.2–30.5) | 1.90 |
+
+Copying on the first ask costs about 34 to 35 ns for each leaf it copies, 7.5 to 8.1 ns a leaf over all leaves; the second-ask copy the memo makes today costs the same per copy, later. A text reference whose bytes do not pin the source string, or a copy made only when a text outlives its tree, would avoid paying it on every first ask; neither is measured.
+
 ## Not measured yet
 
 - The engine's own acquisition, which does more than the simulated control; the paired runner's parsed-leaf rows time it.
-- Memory as allocated: these are words, and a read leaves 66 to 68% of its chunks' words unwritten (the census).
-- Navigation rows and record entries other than a leaf's row: removing them (the brief's § 5) is the census's run words, apart from the text reference.
+- The engine's native chunks: the memory above is JavaScript's allocation of the same chunk sizes.
+- Parity tests for the navigation facts the whole-arena figures assume removable (a record's field and named flag).
 - Access out of walk order, built leaves, and captured text's sharing across holders.

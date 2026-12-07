@@ -14,7 +14,8 @@
 //! (`docs/superpowers/probes/2026-12-07-textref-census/`), read by that
 //! probe's own `analyze.mjs`. `SITTIR_CENSUS_LEAVES=<file>` also writes each
 //! leaf and captured-text cell's facts, one line each, for the lookup probe
-//! of the text-reference candidates.
+//! of the text-reference candidates, and `SITTIR_CENSUS_READS=<file>` each
+//! read's words by what holds them.
 #![cfg(feature = "arena")]
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -131,6 +132,9 @@ struct TextRefCensus {
     span_bits: BTreeMap<String, u64>,
     /// The words the reads' word chunks hold, written or not.
     chunk_capacity_words: u64,
+    /// Records whose run holds a trivia or unnamed row: a run that stays when
+    /// a leaf's row and the record entries leave it.
+    runs_kept: u64,
     /// Reads whose side records name more than one source chunk.
     reads_with_several_sources: u64,
     /// The source chunk every side record names, for the read being walked.
@@ -144,6 +148,80 @@ struct TextRefCensus {
     /// The index of the source being walked, in the corpus's order.
     #[serde(skip)]
     source_index: usize,
+    /// Where `SITTIR_CENSUS_READS` names a file, one JSON line per read: its
+    /// words by what holds them (`ReadWords`).
+    #[serde(skip)]
+    reads: Option<std::io::BufWriter<std::fs::File>>,
+}
+
+/// A read's words by what holds them, the difference of the tally across
+/// the read's walk: its chunks' written words and capacity, its records,
+/// side records and list runs, each side-record field's words, the run's
+/// record entries and rows by role, and its extra and error records.
+#[derive(Default, serde::Serialize)]
+struct ReadWords {
+    source: usize,
+    chunk_words: u64,
+    capacity: u64,
+    records: u64,
+    side: u64,
+    list_runs: u64,
+    side_records: u64,
+    side_fields: BTreeMap<String, u64>,
+    node_records: u64,
+    run_records: u64,
+    rows: BTreeMap<String, u64>,
+    runs_kept: u64,
+    records_extra: u64,
+    records_error: u64,
+}
+
+impl ReadWords {
+    fn of(tally: &Tally) -> Self {
+        let mut rows = BTreeMap::new();
+        for (key, count) in &tally.rows {
+            *rows.entry(key.split('\t').next().unwrap_or_default().to_string()).or_default() += count.words;
+        }
+        Self {
+            source: tally.textref.source_index,
+            chunk_words: tally.chunk_words,
+            capacity: tally.textref.chunk_capacity_words,
+            records: tally.records.words,
+            side: tally.side_encoded_words,
+            list_runs: tally.list_runs.words,
+            side_records: tally.side_records.n,
+            side_fields: tally.side_fields.iter().map(|(field, count)| (field.clone(), count.words)).collect(),
+            node_records: tally.side_fields.get("node").map_or(0, |count| count.n),
+            run_records: tally.run_records.words,
+            rows,
+            runs_kept: tally.textref.runs_kept,
+            records_extra: tally.records_extra,
+            records_error: tally.records_error,
+        }
+    }
+
+    fn since(mut self, before: &Self) -> Self {
+        let minus = |after: &mut BTreeMap<String, u64>, before: &BTreeMap<String, u64>| {
+            for (key, words) in after.iter_mut() {
+                *words -= before.get(key).copied().unwrap_or_default();
+            }
+            after.retain(|_, words| *words > 0);
+        };
+        self.chunk_words -= before.chunk_words;
+        self.capacity -= before.capacity;
+        self.records -= before.records;
+        self.side -= before.side;
+        self.list_runs -= before.list_runs;
+        self.side_records -= before.side_records;
+        minus(&mut self.side_fields, &before.side_fields);
+        self.node_records -= before.node_records;
+        self.run_records -= before.run_records;
+        minus(&mut self.rows, &before.rows);
+        self.runs_kept -= before.runs_kept;
+        self.records_extra -= before.records_extra;
+        self.records_error -= before.records_error;
+        self
+    }
 }
 
 /// The bucket of a span `len` bytes long.
@@ -253,8 +331,10 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         }
     }
     tally.textref.leaves = std::env::var("SITTIR_CENSUS_LEAVES").ok().map(|path| std::io::BufWriter::new(std::fs::File::create(path).expect("the leaf dump opens")));
+    tally.textref.reads = std::env::var("SITTIR_CENSUS_READS").ok().map(|path| std::io::BufWriter::new(std::fs::File::create(path).expect("the read dump opens")));
     for (index, (label, source)) in sources.iter().enumerate() {
         tally.textref.source_index = index;
+        let before = ReadWords::of(&tally);
         let text = source.as_str();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let parsed = engine.parse_records::<N>(source).expect("a read");
@@ -298,9 +378,15 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         if tally.textref.sources.len() > 1 {
             tally.textref.reads_with_several_sources += 1;
         }
+        if tally.textref.reads.is_some() {
+            let line = serde_json::to_string(&ReadWords::of(&tally).since(&before)).expect("a read's words serialize");
+            if let Some(reads) = tally.textref.reads.as_mut() {
+                writeln!(reads, "{line}").expect("the read dump writes");
+            }
+        }
     }
-    if let Some(leaves) = tally.textref.leaves.as_mut() {
-        leaves.flush().expect("the leaf dump flushes");
+    for dump in [tally.textref.leaves.as_mut(), tally.textref.reads.as_mut()].into_iter().flatten() {
+        dump.flush().expect("a dump flushes");
     }
     tally
 }
@@ -437,6 +523,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             }
         }
     }
+    let mut keeps_run = false;
     for (entry, run_entry) in side.run.iter().enumerate() {
         while open.last().is_some_and(|(last, _, _)| *last < entry) {
             open.pop();
@@ -488,6 +575,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                 } else {
                     "unnamed"
                 };
+                keeps_run |= role != "slot";
                 let held = [
                     ("rows", true),
                     ("extra", facts.extra),
@@ -545,6 +633,9 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                 }
             }
         }
+    }
+    if keeps_run {
+        tally.textref.runs_kept += 1;
     }
     for &entry in named.keys() {
         if entry >= side.run.len() {
