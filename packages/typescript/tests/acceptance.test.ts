@@ -116,15 +116,19 @@ describe('declarations in a one-statement body', () => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});
 
-	it.each([
-		['function', 'L: function g() {}\n', ts.kinds.FunctionExpression],
-		['class', 'L: class C {}\n', ts.kinds.Class]
-	])('reads a labelled %s as an expression statement holding the expression, since the grammar has no expression statement lookahead', (_, source, expression) => {
+	const labelledStatement = (source: string) => {
 		const [label] = [...ts.parse(source).$query().$descendants.ofType(ts.kinds.LabeledStatement)];
-		const body = label!.body();
-		expect(errorsOf(source)).toEqual([]);
-		expect(body.$type).toBe(ts.kinds.ExpressionStatement);
-		expect([...body.$query().$children][0]?.$type).toBe(expression);
+		return [...label!.$query().$children.ofType(ts.kinds.ExpressionStatement)][0]!;
+	};
+
+	it('reads a labelled function as an expression statement holding a function expression, since the grammar has no expression statement lookahead', () => {
+		expect(errorsOf('L: function g() {}\n')).toEqual([]);
+		expect([...labelledStatement('L: function g() {}\n').$query().$children.ofType(ts.kinds.FunctionExpression)]).toHaveLength(1);
+	});
+
+	it('reads a labelled class as an expression statement holding a class expression, since the grammar has no expression statement lookahead', () => {
+		expect(errorsOf('L: class C {}\n')).toEqual([]);
+		expect([...labelledStatement('L: class C {}\n').$query().$children.ofType(ts.kinds.Class)]).toHaveLength(1);
 	});
 
 	it.each([
