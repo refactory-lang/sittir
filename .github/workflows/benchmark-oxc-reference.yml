@@ -15,7 +15,7 @@ on:
         required: true
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   CARGO_NET_RETRY: '10'
@@ -34,6 +34,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
@@ -58,9 +59,15 @@ jobs:
         shell: bash
         env:
           BUILD_STORE: 'true'
-          BUILD_STORE_WRITE: 'true'
-          GH_TOKEN: ${{ github.token }}
+          BUILD_STORE_OUTBOX: ${{ runner.temp }}/outbox
         run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/oxc-reference" "$RUNNER_TEMP/trees" feature
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oxc-reference-bundles-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.copy }}
+          path: ${{ runner.temp }}/outbox/
+          retention-days: 1
+          if-no-files-found: ignore
       - name: Fingerprint the built tree
         shell: bash
         run: (cd "$RUNNER_TEMP/trees/feature" && node "$GITHUB_WORKSPACE/scripts/ci/arena-benchmark-report.mjs" capture "$RUNNER_TEMP/oxc-reference/before-feature.json")
@@ -139,3 +146,12 @@ jobs:
           path: ${{ runner.temp }}/summary/
           retention-days: 30
           if-no-files-found: warn
+
+  store:
+    needs: measure
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/benchmark-store.yml
+    with:
+      artifacts: oxc-reference-bundles-${{ github.run_id }}-${{ github.run_attempt }}*

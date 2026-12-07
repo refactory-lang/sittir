@@ -2,14 +2,15 @@ name: Paired refs benchmark
 
 # Feature, master, the merge base and any candidates, timed by the paired
 # runner (`sittir tool paired-refs`). A job per tree restores its compiled
-# packages and release addons from the build store, or builds and stores them
-# (build-store.mts: under this run's ref- labels, since only a push to master
-# writes master's). The tree jobs run one at a time, so a tree whose build
-# another tree already stored, a candidate whose native fingerprint matches
-# feature's among them, restores it instead of building it again. The
-# measuring job only restores: it builds the harness alone and runs every
-# comparison the summary reports, each calibrated on its base with an A/A
-# pair of its base at each end.
+# packages and release addons from the build store, or builds them and packs
+# them under this run's ref- labels for the store job, the one job that holds
+# the store's write token and runs no tree's code (benchmark-store.yml). The
+# tree jobs run one at a time and each reads the bundles the jobs before it
+# packed, so a tree whose build another tree already made, a candidate whose
+# native fingerprint matches feature's among them, restores it instead of
+# building it again. The measuring job only restores: it builds the harness
+# alone and runs every comparison the summary reports, each calibrated on its
+# base with an A/A pair of its base at each end.
 
 on:
   workflow_call:
@@ -78,7 +79,7 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   CARGO_NET_RETRY: '10'
@@ -134,6 +135,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
@@ -154,26 +156,52 @@ jobs:
         with:
           name: paired-refs-refs-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/paired-refs
-      - name: Restore ${{ matrix.tree }}, or build and store it
+      # The bundles the tree jobs before this one packed. The first tree finds
+      # none, and a failed read only means this tree builds what it would
+      # otherwise restore.
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: paired-refs-bundles-${{ github.run_id }}-${{ github.run_attempt }}-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/inbox
+      - name: Restore ${{ matrix.tree }}, or build and pack it
         shell: bash
         env:
           BUILD_STORE: 'true'
-          BUILD_STORE_WRITE: 'true'
-          GH_TOKEN: ${{ github.token }}
+          BUILD_STORE_INBOX: ${{ runner.temp }}/inbox
+          BUILD_STORE_OUTBOX: ${{ runner.temp }}/outbox
           TREE: ${{ matrix.tree }}
         run: |
           mkdir -p "$RUNNER_TEMP/trees"
           scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" "$TREE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-refs-bundles-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.tree }}
+          path: ${{ runner.temp }}/outbox/
+          retention-days: 1
+          if-no-files-found: ignore
+
+  store:
+    needs: build
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/benchmark-store.yml
+    with:
+      artifacts: paired-refs-bundles-${{ github.run_id }}-${{ github.run_attempt }}-*
 
   measure:
     name: Every comparison on one runner (${{ inputs.runner }})
-    needs: [resolve, build]
+    needs: [resolve, build, store]
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
@@ -199,7 +227,6 @@ jobs:
         env:
           BUILD_STORE: 'true'
           BUILD_STORE_ONLY: 'true'
-          GH_TOKEN: ${{ github.token }}
           TREES: ${{ join(fromJSON(needs.resolve.outputs.trees), ' ') }}
         run: |
           mkdir -p "$RUNNER_TEMP/trees"

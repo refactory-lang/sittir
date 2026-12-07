@@ -5,8 +5,9 @@
 # worktree at <trees-dir>/<tree>, installs from that commit's own lockfile and
 # compiles packages/*/dist. With BUILD_STORE=true, compiled packages stored
 # under the tree's sources are restored instead (build-store.mts), and with
-# BUILD_STORE_WRITE=true as well, packages it compiles are stored; a failed
-# store is a warning. With BUILD_STORE_ONLY=true it compiles nothing: a tree
+# BUILD_STORE_OUTBOX naming a directory as well, packages it compiles are
+# packed there for a job that holds the store's write token to upload; a failed
+# pack is a warning. With BUILD_STORE_ONLY=true it compiles nothing: a tree
 # whose packages are not stored fails. When refs.json names a build path, a tree it applies to
 # is patched after packages/*/dist is in place and before its addons are built
 # (build-path.mjs place); every tree's stamps must then agree on the path.
@@ -28,8 +29,8 @@ if ! [[ ${BUILD_STORE:-} == true ]] || ! "${store[@]}" fetch-compiled "$out/stor
 		exit 1
 	fi
 	pnpm -r --filter './packages/*' --workspace-concurrency=4 run build
-	if [[ ${BUILD_STORE:-} == true && ${BUILD_STORE_WRITE:-} == true ]]; then
-		"${store[@]}" store-compiled "$out/store/$name" || echo "::warning::$name: storing the compiled packages failed"
+	if [[ ${BUILD_STORE:-} == true && -n ${BUILD_STORE_OUTBOX:-} ]]; then
+		"${store[@]}" pack-compiled || echo "::warning::$name: packing the compiled packages failed"
 	fi
 fi
 node "$here/build-path.mjs" place "$out" "$name" "$tree"

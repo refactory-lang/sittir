@@ -116,7 +116,7 @@ jobs:
       arena-only: ${{ inputs.arena-only }}
   paired-aa:
     permissions:
-      contents: write
+      contents: read
     if: inputs.benchmark == 'paired-aa'
     uses: ./.github/workflows/benchmark-paired-aa.yml
     with:

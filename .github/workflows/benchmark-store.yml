@@ -1,0 +1,46 @@
+name: Store benchmark builds
+
+# The one benchmark job that holds the build store's write token. The jobs that
+# build a tree pack its bundles into an artifact with no token that can write;
+# this job installs nothing and runs no tree's code. It uploads those bundles
+# (build-store.mts upload), which refuses the whole lot if any bundle lies
+# outside the label space this run may write: its own head's ref- prefix, or
+# master's on a push to master. The scripts it runs come from the dispatched
+# ref, which whoever dispatches the run trusts.
+
+on:
+  workflow_call:
+    inputs:
+      artifacts:
+        description: The name pattern of the artifacts holding the packed bundles
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  store:
+    name: Upload the packed bundles
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/ci
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.12.0'
+      # A run whose trees were all restored packed nothing, so no artifact
+      # matches; that is not a failure.
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: ${{ inputs.artifacts }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/outbox
+      - name: Upload every bundle under this run's label space
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/paired-refs/build-store.mts upload "$RUNNER_TEMP/outbox"

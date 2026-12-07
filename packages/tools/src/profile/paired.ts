@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stableGrammars } from '@sittir/codegen/grammars';
 import { measureBuilt } from '../built.ts';
@@ -111,6 +111,7 @@ export interface RowSummary {
 	readonly floor: number | null;
 	readonly delta: number;
 	readonly decision: RowDecision;
+	readonly demoted?: RowDecision;
 }
 
 export interface ControlSummary {
@@ -250,6 +251,8 @@ const worded = (kind: WorkerKind, decision: Decision): RowDecision =>
 
 export async function run(options: PairedOptions, seams: PairedSeams = {}): Promise<number> {
 	(seams.harness ?? (() => measureBuilt('paired-refs')))();
+	const overrides = Object.keys(process.env).filter((name) => name.startsWith('NAPI_RS_'));
+	if (overrides.length) throw new Error(`unset ${overrides.join(', ')}: the addon loader honours it in every worker, so no version would load its own tree's addon`);
 	const versions = options.versions.map((spec) => parseVersion(spec, seams.reference ?? resolveReference));
 	if (!versions.length) throw new Error('paired-refs needs at least one version');
 	const names = new Set(versions.map((version) => version.name));
@@ -283,7 +286,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const launch: Launch = { cpus: pinnedCpus(options.cpus, host), rssCap: host.memory / 2 };
 	const profile = options.profile ?? (await builtProfile(base.tree, grammars[0]!));
 	const seed = options.seed ?? 1;
-	const out = options.output;
+	const out = resolve(options.output);
 	mkdirSync(join(out, 'results'), { recursive: true });
 	const resultOf = (label: string, at: Slot, order: 0 | 1): string => {
 		const group = join(out, 'results', at.versus === null ? (at.pair < 0 ? 'calibration' : 'aa') : at.versus.replace('/', '-vs-'));
@@ -293,6 +296,9 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const buildPath = await (seams.gate ?? ((v, g, p) => gateVersions(v, g, p)))(versions, grammars, profile);
 	const trees = distinctTrees(versions);
 	const fingerprints = trees.map((version) => ({ version: version.name, fingerprint: (seams.fingerprint ?? fingerprint)(version.tree, join(out, `before-${version.name}.json`)) }));
+	const installed = kinds.includes('library') ? grammarsOf('library', grammars) : [];
+	const installSize = seams.installSize ?? ((tree: string, grammar: string) => hostInstallSize(tree, grammar).bytes);
+	const installBytes = new Map(trees.map((version) => [version.name, Object.fromEntries(installed.map((grammar) => [grammar, installSize(version.tree, grammar)]))]));
 
 	const conditions = seams.readConditions ?? (() => readConditions());
 	const spawn = seams.spawnWorker ?? spawnWorker;
@@ -372,15 +378,27 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			controlRatios.set(key, entry);
 		}
 	};
+	const floorOf = (kind: WorkerKind, grammar: string, row: string): number | null => {
+		const history = [...earlier, ...measuredNoise];
+		return rowFloor(history, grammar, row) ?? rowFloor(history, controls.find((entry) => entry.kind === kind)!.grammar, row);
+	};
+	const judged = (ratios: readonly number[], delta: number): Decision => {
+		const decision = decidePairs(ratios, delta);
+		return decision !== 'inconclusive' || ratios.length < PAIRS_MAX ? decision : decideFinal(ratios, delta, seed);
+	};
+	const recheck = (row: RowSummary): RowSummary => {
+		if (row.decision === 'inconclusive' || row.decision === 'contaminated') return row;
+		const floor = floorOf(row.kind, row.grammar, row.row);
+		const delta = effectiveDelta(floor);
+		return worded(row.kind, judged(row.ratios, delta)) === row.decision ? row : { ...row, floor, delta, decision: 'inconclusive', demoted: row.decision };
+	};
 	const series = async (kind: WorkerKind, grammar: string, comparison: Comparison, count: number): Promise<RowSummary[]> => {
 		const clean = new Map<string, { base: number[]; other: number[]; ratios: number[] }>();
 		const seenRows = new Set<string>();
 		const unrated = new Set<string>();
 		const decided = new Map<string, Decision>();
-		const history = [...earlier, ...measuredNoise];
-		const controlled = controls.find((entry) => entry.kind === kind)!.grammar;
-		const floorOf = (row: string) => rowFloor(history, grammar, row) ?? rowFloor(history, controlled, row);
-		const deltaOf = (row: string) => effectiveDelta(floorOf(row));
+		const floored = (row: string) => floorOf(kind, grammar, row) !== null;
+		const deltaOf = (row: string) => effectiveDelta(floorOf(kind, grammar, row));
 		let pairs = 0;
 		let target = PAIRS_START;
 		let dirty = 0;
@@ -396,6 +414,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			}
 			pairs++;
 			for (const [row, pairValues] of values) {
+				if (decided.has(row)) continue;
 				const entry = clean.get(row) ?? { base: [], other: [], ratios: [] };
 				entry.base.push(pairValues.base);
 				entry.other.push(pairValues.other);
@@ -405,7 +424,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 				clean.set(row, entry);
 			}
 			if (pairs < target) continue;
-			const rated = [...clean].filter(([row]) => !unrated.has(row));
+			const rated = [...clean].filter(([row]) => !unrated.has(row) && floored(row));
 			for (const [row, { ratios }] of rated) if (!decided.has(row) && decidePairs(ratios, deltaOf(row)) !== 'inconclusive') decided.set(row, decidePairs(ratios, deltaOf(row)));
 			target += rated.some(([row]) => !decided.has(row)) ? morePairs(pairs, 'inconclusive') : 0;
 		}
@@ -416,8 +435,8 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		}
 		return [...seenRows].map((row) => {
 			const entry = clean.get(row) ?? { base: [], other: [], ratios: [] };
-			const rated = !unrated.has(row) && entry.ratios.length > 0;
-			const final: Decision = !rated || pairs < PAIRS_MAX ? 'inconclusive' : decideFinal(entry.ratios, deltaOf(row), seed);
+			const rated = !unrated.has(row) && entry.ratios.length > 0 && floored(row);
+			const final: Decision = rated ? judged(entry.ratios, deltaOf(row)) : 'inconclusive';
 			return {
 				kind,
 				grammar,
@@ -429,9 +448,9 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 				ratios: entry.ratios,
 				median: medianOrNull(entry.ratios),
 				range: entry.ratios.length ? bootstrapMedianRange(entry.ratios, seed) : null,
-				floor: floorOf(row),
+				floor: floorOf(kind, grammar, row),
 				delta: deltaOf(row),
-				decision: worded(kind, dirty > 1 ? 'contaminated' : unrated.has(row) ? 'inconclusive' : (decided.get(row) ?? final))
+				decision: worded(kind, dirty > 1 ? 'contaminated' : final)
 			};
 		});
 	};
@@ -477,8 +496,9 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 					counts.set(`${calibrated.name} ${kind} ${grammar}`, measured.count);
 					for (const row of Object.keys(measured.rows)) reported.add(rowName(kind, row));
 				}
+		for (const { kind } of planned) if (!KINDS[kind].calibrated) for (const row of KINDS[kind].rows ?? []) reported.add(row);
 		const unknown = named?.filter((row) => !reported.has(row)) ?? [];
-		if (unknown.length) throw new Error(`--rows names no row a calibrated worker reported: ${unknown.join(', ')}`);
+		if (unknown.length) throw new Error(`--rows names no row a calibrated worker reported or an uncalibrated kind declares: ${unknown.join(', ')}`);
 		const countOf = (version: Version, kind: WorkerKind, grammar: string) => counts.get(`${version.name} ${kind} ${grammar}`) ?? 1;
 
 		if (options.aa !== undefined) {
@@ -505,8 +525,10 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			};
 			for (const comparison of comparisons) {
 				await controlRun(comparison);
-				for (const { kind, grammar } of planned) rows.push(...(await series(kind, grammar, comparison, countOf(comparison.base, kind, grammar))));
+				const measured: RowSummary[] = [];
+				for (const { kind, grammar } of planned) measured.push(...(await series(kind, grammar, comparison, countOf(comparison.base, kind, grammar))));
 				await controlRun(comparison);
+				rows.push(...measured.map(recheck));
 			}
 		}
 		const calibratedOn = (version: Version): Version => (bases.includes(version) ? version : comparisons.find((comparison) => comparison.other === version)!.base);
@@ -558,8 +580,6 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	}
 	for (const entry of controlRatios.values()) control.push({ ...entry, floor: entry.ratios.length ? noiseFloor(entry.ratios) : null });
 
-	const installed = kinds.includes('library') ? grammarsOf('library', grammars) : [];
-	const installSize = seams.installSize ?? ((tree: string, grammar: string) => hostInstallSize(tree, grammar).bytes);
 	const moved: string[] = [];
 	for (const version of trees) {
 		const before = join(out, `before-${version.name}.json`);
@@ -581,7 +601,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		cpus: launch.cpus,
 		buildPath,
 		versions,
-		trees: installed.length ? fingerprints.map((entry) => ({ ...entry, installBytes: Object.fromEntries(installed.map((grammar) => [grammar, installSize(trees.find((version) => version.name === entry.version)!.tree, grammar)])) })) : fingerprints,
+		trees: installed.length ? fingerprints.map((entry) => ({ ...entry, installBytes: installBytes.get(entry.version)! })) : fingerprints,
 		rows,
 		values: [...versionValues.values()].map(({ values, ...at }) => ({ ...at, value: median(values) })),
 		control,
@@ -676,7 +696,7 @@ export function summaryMarkdown(summary: PairedSummary): string {
 		lines.push('| grammar | row | versus | base | other | pairs | median | range | noise floor | δ | decision |', '|---|---|---|---|---|---|---|---|---|---|---|');
 		for (const r of summary.rows)
 			lines.push(
-				`| ${r.grammar} | ${labelled(r.kind, r.row)} | ${r.versus} | ${amount(r.base, r.unit)} | ${amount(r.other, r.unit)} | ${r.ratios.map(percent).join(' ') || '–'} | ${percent(r.median)} | ${r.range ? `${percent(r.range.low)}–${percent(r.range.high)}` : '–'} | ${r.floor === null ? '–' : `${(r.floor * 100).toFixed(1)}%`} | ${(r.delta * 100).toFixed(1)}% | ${r.decision} |`
+				`| ${r.grammar} | ${labelled(r.kind, r.row)} | ${r.versus} | ${amount(r.base, r.unit)} | ${amount(r.other, r.unit)} | ${r.ratios.map(percent).join(' ') || '–'} | ${percent(r.median)} | ${r.range ? `${percent(r.range.low)}–${percent(r.range.high)}` : '–'} | ${r.floor === null ? '–' : `${(r.floor * 100).toFixed(1)}%`} | ${(r.delta * 100).toFixed(1)}% | ${r.demoted ? `${r.decision} (${r.demoted} before the closing A/A control)` : r.decision} |`
 			);
 		lines.push('');
 	}

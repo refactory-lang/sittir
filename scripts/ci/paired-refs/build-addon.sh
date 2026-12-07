@@ -5,8 +5,9 @@
 # under the tree's native build fingerprint is restored instead of built
 # (build-store.mts). Otherwise the tree's own build-native script builds it,
 # choosing the crate features, into a cargo target of its own that is removed
-# once the addon is built; with BUILD_STORE_WRITE=true as well, the built
-# addon is stored, and a failed store is a warning. With BUILD_STORE_ONLY=true
+# once the addon is built; with BUILD_STORE_OUTBOX naming a directory as well,
+# the built addon is packed there for a job that holds the store's write token
+# to upload, and a failed pack is a warning. With BUILD_STORE_ONLY=true
 # it builds nothing: an addon that is not stored fails. Where GNU time is
 # installed, the build's peak memory and wall time end the log.
 set -euo pipefail
@@ -30,7 +31,7 @@ measure=()
 if /usr/bin/time -f '' true 2>/dev/null; then measure=(/usr/bin/time -o "$peak" -f 'peak memory %M KB, %e s'); fi
 "${measure[@]}" pnpm exec tsx scripts/build-native.mts "$grammar" "${flags[@]}"
 rm -rf "$CARGO_TARGET_DIR"
-if [[ ${BUILD_STORE:-} == true && ${BUILD_STORE_WRITE:-} == true ]]; then
-	"${store[@]}" store "$grammar" "$profile" "$out/store/$name" || echo "::warning::$name $grammar: storing the built addon failed"
+if [[ ${BUILD_STORE:-} == true && -n ${BUILD_STORE_OUTBOX:-} ]]; then
+	"${store[@]}" pack "$grammar" "$profile" || echo "::warning::$name $grammar: packing the built addon failed"
 fi
 echo "$grammar: built${measure:+ ($(<"$peak"))}"

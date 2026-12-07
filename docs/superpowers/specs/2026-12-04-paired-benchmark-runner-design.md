@@ -137,11 +137,13 @@ After the last sample, `capture()` runs again. A tree whose fingerprint moved du
     - or all fall inside it, which is no difference larger than δ.
   - **Inconclusive:** two more pairs, up to nine in all. Then the row is decided by the median pair ratio and its seeded bootstrap range against the band. A range that straddles a band edge is reported inconclusive at δ, never resolved by more runs.
   - δ for a row is the larger of the row's declared δ and the machine's current noise floor for that row (below).
+  - A row is decided once. Its series stops at the check that decides it, so the ratios, median and range it reports are the pairs that decided it, while a row still undecided runs on; the receipts keep every pair.
 - **The A/A control:**
   - Each comparison starts and ends with one A/A pair (its base against itself) for each worker kind the run plans, on that kind's first planned grammar.
   - Its ratios go in the run's receipts and in a noise-floor history kept per machine, under the tool's state directory locally and the run's artifact in CI.
   - The noise floor of a row kind is the 95th percentile of |log ratio| over that history's last N A/A pairs.
-  - A row's floor is its own grammar's where that grammar has one, otherwise the same row's floor on the grammar the run's A/A pairs measured. A row never goes without a floor.
+  - A row's floor is its own grammar's where that grammar has one, otherwise the same row's floor on the grammar the run's A/A pairs measured. A row never goes without a floor: one with neither, as when the opening control is contaminated on a machine with no history, is inconclusive and asks for no more pairs.
+  - After the closing A/A pair, each decided row is checked again against its band widened by that pair's clean ratios. A row the wider band no longer decides the same way is inconclusive, and the summary names the decision the closing control took away.
 - **Forced GC:** rows whose worker forces collection (the corpus worker's matched window, the retained-memory worker, the held-tree modes, the validation buckets, the library's memory) form their own set. The default set leaves them out, and a run includes them by naming the set; the `validation` and `library` kinds still need naming.
 
 ### Contamination
@@ -193,7 +195,8 @@ Raw samples and receipts are kept as files beside the summary.
 - **Trust:**
   - only master pushes write master's bundles;
   - a bundle a pull request wrote serves only runs of that pull request;
-  - a restored addon passes `nativeBuildFreshness` like any other.
+  - a restored addon passes `nativeBuildFreshness` like any other;
+  - no job that installs or runs a tree's code holds a token that can write. Tree jobs pack their bundles into an artifact, and a store job that runs no tree's code uploads them, refusing the whole lot if any bundle lies outside the run's own label space. This protects against the measured candidates; a dispatched branch's own workflow file stays trusted by whoever dispatches it.
 - **Protocol:** the same as locally: three pairs, the sampling policy, and an A/A pair at each end of the job. A CI host changes from job to job, so the in-job A/A floor says whether this host was quiet.
 - **Not checked:** whether a restored tree still needs `pnpm install`, or whether the compiled-packages bundle can carry what the workers load.
 

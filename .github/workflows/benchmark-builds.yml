@@ -67,9 +67,12 @@ jobs:
         shell: bash
         env:
           BUILD_STORE: 'true'
-          BUILD_STORE_WRITE: 'true'
-          GH_TOKEN: ${{ github.token }}
+          BUILD_STORE_OUTBOX: ${{ runner.temp }}/outbox
         run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/addons" "$RUNNER_TEMP/trees" master
+      - name: Upload what the build packed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/paired-refs/build-store.mts upload "$RUNNER_TEMP/outbox"
       - name: Drop bundles older than 14 days that this commit doesn't use
         if: github.event_name == 'push'
         env:

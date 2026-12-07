@@ -167,6 +167,8 @@ export interface InstallSize {
 
 export function hostInstallSize(tree: string, grammar: GrammarName, suffix = platformSuffix(hostPlatform())): InstallSize {
 	const pkg = napiPackageIn(tree, grammar);
+	const staging = join(pkg.dir, NATIVE_PACKAGES_DIR);
+	if (existsSync(staging)) throw new Error(`${staging} already holds packages; sizing the host install would replace them`);
 	const packages: Record<string, number> = { [readManifest<{ name: string }>(pkg.dir).name]: packedBytes(pkg.dir) };
 	if (existsSync(pkg.config)) {
 		try {
@@ -174,7 +176,7 @@ export function hostInstallSize(tree: string, grammar: GrammarName, suffix = pla
 				packages[readManifest<PlatformPackageManifest>(dir).name] = packedBytes(dir);
 			}
 		} finally {
-			rmSync(join(pkg.dir, NATIVE_PACKAGES_DIR), { recursive: true, force: true });
+			rmSync(staging, { recursive: true, force: true });
 		}
 	}
 	return { packages, bytes: Object.values(packages).reduce((sum, bytes) => sum + bytes, 0) };

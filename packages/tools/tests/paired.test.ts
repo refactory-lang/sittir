@@ -1,6 +1,6 @@
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { isAbsolute, join, relative } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { Conditions } from '../src/profile/paired-conditions.ts';
 import { run, type PairedSeams, type PairedSummary, type Receipt } from '../src/profile/paired.ts';
@@ -20,6 +20,7 @@ interface Script {
 	readonly rows?: (request: WorkerRequest) => readonly string[];
 	readonly peak?: (request: WorkerRequest) => number;
 	readonly count?: (request: WorkerRequest) => number;
+	readonly rowTime?: (request: WorkerRequest, row: string) => number;
 }
 
 const MiB = 2 ** 20;
@@ -43,6 +44,7 @@ function harness(script: Script) {
 		gate: async () => BUILD_PATH,
 		fingerprint: fingerprintOf,
 		sameFingerprint: () => {},
+		installSize: () => 0,
 		readConditions: async () => ({ ...clean, busy: script.busy?.(conditionsRead++) ? ['rustc --crate-name peer'] : [] }),
 		host: { platform: 'darwin', isolated: () => '', perf: () => null, memory: MEMORY },
 		spawnWorker: async (request, launch) => {
@@ -64,7 +66,12 @@ function harness(script: Script) {
 						gc: { minor: { n: 2, ms: 1 } }
 					}))
 				}),
-				rows: Object.fromEntries((script.rows?.(request) ?? [`${request.kind}.parseMs`]).map((row) => [row, [ms, ms, ms]])),
+				rows: Object.fromEntries(
+					(script.rows?.(request) ?? [`${request.kind}.parseMs`]).map((row) => {
+						const at = script.rowTime?.(request, row) ?? ms;
+						return [row, [at, at, at]];
+					})
+				),
 				cpu: { userMicros: 1, systemMicros: 1 },
 				contextSwitches: { voluntary: 2, involuntary: 3 },
 				wallMs: ms * 3,
@@ -169,7 +176,8 @@ describe('a paired run filtered to rows', () => {
 	const ROWS_BY_KIND: Readonly<Record<string, readonly string[]>> = {
 		corpus: ['corpus.parseMs', 'corpus.textRereadMs'],
 		built: ['built.builtTextRereadMs'],
-		construction: ['construction.2000 distinct name.buildMs', 'construction.2000 distinct name.editMs']
+		construction: ['construction.2000 distinct name.buildMs', 'construction.2000 distinct name.editMs'],
+		library: ['library.oneGrammarRssBytes', 'library.allGrammarsRssBytes']
 	};
 	const byKind = (request: WorkerRequest) => ROWS_BY_KIND[request.kind] ?? [];
 	const filtered = (out: string, rows: readonly string[]) => ({ ...options(out), grammars: ['regex', 'rust'], kinds: undefined, rows });
@@ -193,6 +201,13 @@ describe('a paired run filtered to rows', () => {
 		const h = harness({ time: () => 100, rows: byKind });
 		expect(await run(filtered(h.out, ['textRereadMs', 'noSuchMs']), h.seams)).toBe(2);
 		expect(existsSync(join(h.out, 'summary.json'))).toBe(false);
+	});
+
+	it("takes a row an uncalibrated kind declares, such as the library's memory", async () => {
+		const h = harness({ time: () => 100, rows: byKind });
+		expect(await run(filtered(h.out, ['oneGrammarRssBytes']), h.seams)).toBe(0);
+		expect([...new Set(h.requests.map((request) => request.kind))]).toEqual(['library']);
+		expect([...new Set(h.summary().rows.map((row) => row.row))]).toEqual(['library.oneGrammarRssBytes']);
 	});
 
 	it('takes rows or worker kinds, not both', async () => {
@@ -614,5 +629,101 @@ describe('the paired run', () => {
 		const h = harness({ time: () => 100 });
 		await run(options(h.out), h.seams);
 		expect(h.summary().control[0]!.ratios).toHaveLength(2);
+	});
+});
+
+describe("a paired run's guards", () => {
+	const featureOrder = () => {
+		const seen = new Map<WorkerRequest, number>();
+		return (request: WorkerRequest): number => {
+			if (!seen.has(request)) seen.set(request, seen.size + 1);
+			return seen.get(request)!;
+		};
+	};
+
+	it('refuses to run while an addon loader override is set, since every worker would load that one binary', async () => {
+		const h = harness({ time: () => 100 });
+		vi.stubEnv('NAPI_RS_NATIVE_LIBRARY_PATH', '/tmp/one.node');
+		try {
+			await expect(run(options(h.out), h.seams)).rejects.toThrow('NAPI_RS_NATIVE_LIBRARY_PATH');
+		} finally {
+			vi.unstubAllEnvs();
+		}
+		expect(h.requests).toHaveLength(0);
+	});
+
+	it('decides no row that has no noise floor, when the opening control is contaminated and there is no history', async () => {
+		const h = harness({ time: (request) => (isFeature(request) ? 105 : 100), busy: (read) => read >= 1 && read <= 2 });
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		const row = h.summary().rows[0]!;
+		expect(row.floor).toBeNull();
+		expect(row.decision).toBe('inconclusive');
+		expect(row.ratios).toHaveLength(3);
+	});
+
+	it("reports a decided row on the pairs that decided it, while a sibling row runs on", async () => {
+		const straddle = [1.05, 1.0, 1.04, 1.01, 1.03, 0.99, 1.06, 1.0, 1.02];
+		const order = featureOrder();
+		const h = harness({
+			time: () => 100,
+			rows: () => ['corpus.parseMs', 'corpus.renderMs'],
+			rowTime: (request, row) => {
+				if (!isFeature(request)) return 100;
+				const at = order(request);
+				return row === 'corpus.parseMs' ? (at <= 3 ? 100 : 110) : 100 * straddle[at - 1]!;
+			}
+		});
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		const rows = h.summary().rows;
+		const parse = rows.find((row) => row.row === 'corpus.parseMs')!;
+		expect(rows.find((row) => row.row === 'corpus.renderMs')!.ratios).toHaveLength(9);
+		expect(parse.decision).toBe('equal');
+		expect(parse.ratios).toEqual([1, 1, 1]);
+		expect(parse.other).toBe(100);
+	});
+
+	it('demotes a row the closing control no longer lets it decide, saying so', async () => {
+		let features = 0;
+		let closing = 0;
+		const h = harness({
+			time: (request) => {
+				if (isFeature(request)) return (features++, 105);
+				if (features < 3) return 100;
+				return ++closing === 2 ? 112 : 100;
+			}
+		});
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		const row = h.summary().rows[0]!;
+		expect(row.ratios).toHaveLength(3);
+		expect(row.decision).toBe('inconclusive');
+		expect(row.demoted).toBe('slower');
+		expect(row.delta).toBeCloseTo(0.12, 10);
+		expect(readFileSync(join(h.out, 'summary.md'), 'utf8')).toContain('inconclusive (slower before the closing A/A control)');
+	});
+
+	it('keeps a decision the closing control agrees with', async () => {
+		const h = harness({ time: (request) => (isFeature(request) ? 105 : 100) });
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		expect(h.summary().rows[0]!.decision).toBe('slower');
+		expect(h.summary().rows[0]!.demoted).toBeUndefined();
+	});
+
+	it('resolves a relative output root before any fingerprint or worker writes under it', async () => {
+		const h = harness({ time: () => 100 });
+		const into: string[] = [];
+		const fingerprint = (tree: string, at: string): TreeFingerprint => (into.push(at), fingerprintOf(tree));
+		expect(await run(options(relative(process.cwd(), h.out)), { ...h.seams, fingerprint })).toBe(0);
+		expect(into.length).toBeGreaterThan(0);
+		expect(into.every((at) => isAbsolute(at))).toBe(true);
+		expect(h.requests.every((request) => isAbsolute(request.out))).toBe(true);
+	});
+
+	it('sizes the host installs before any worker runs, so a refusal costs no measurement', async () => {
+		const h = harness({ time: () => 100, rows: () => ['library.oneGrammarRssBytes'] });
+		const installSize = (): number => {
+			throw new Error('packages/regex/npm already holds packages');
+		};
+		await expect(run(options(h.out, { kinds: ['library'] }), { ...h.seams, installSize })).rejects.toThrow('already holds packages');
+		expect(h.requests).toHaveLength(0);
 	});
 });

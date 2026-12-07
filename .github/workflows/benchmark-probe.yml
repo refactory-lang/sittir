@@ -53,7 +53,7 @@ on:
         default: '50'
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   CARGO_NET_RETRY: '10'
@@ -68,6 +68,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
@@ -125,9 +126,15 @@ jobs:
         shell: bash
         env:
           BUILD_STORE: 'true'
-          BUILD_STORE_WRITE: 'true'
-          GH_TOKEN: ${{ github.token }}
+          BUILD_STORE_OUTBOX: ${{ runner.temp }}/outbox
         run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" base feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-bundles-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/outbox/
+          retention-days: 1
+          if-no-files-found: ignore
       - name: Hold every tree to one build path
         shell: bash
         run: node scripts/ci/paired-refs/build-path.mjs check "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" base feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json")
@@ -163,3 +170,12 @@ jobs:
           path: ${{ runner.temp }}/paired-refs/
           retention-days: 30
           if-no-files-found: warn
+
+  store:
+    needs: probe
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/benchmark-store.yml
+    with:
+      artifacts: probe-bundles-${{ github.run_id }}-${{ github.run_attempt }}*

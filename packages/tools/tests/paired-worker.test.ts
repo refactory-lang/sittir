@@ -136,6 +136,7 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(Object.keys(result.rows)).toEqual(['render.fixtureRenderMs']);
 		expect(result.rows['render.fixtureRenderMs']).toHaveLength(2);
 		expect(Number(result.facts['fixtures'])).toBeGreaterThan(100);
+		expect(result.facts['inputs']).toMatch(/^[0-9a-f]{64}$/);
 	});
 
 	it("parses each corpus entry's records and renders its root through the version's addon", () => {
@@ -151,6 +152,7 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(result.rows['validation.read-render-parse.validatorMs']).toHaveLength(1);
 		expect(result.rows['validation.ir-render-parse.validatorMs']).toHaveLength(1);
 		expect(result.byEntry?.map((entry) => entry.name)).toEqual(['read-render-parse', 'factory-render-parse', 'ir-render-parse']);
+		expect(result.facts['corpus']).toMatch(/^[0-9a-f]{64}$/);
 	});
 
 	it('reads the resident set after loading its grammar, then after loading every grammar', () => {

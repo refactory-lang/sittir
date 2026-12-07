@@ -358,6 +358,7 @@ async function renderWorkload(request: WorkloadRequest, engine: Engine): Promise
 	const { renderModuleFixturesPath } = await load('renderModulePaths');
 	const fixtures = JSON.parse(readFileSync(join(request.tree, renderModuleFixturesPath(request.grammar)), 'utf8')) as { readonly kind: string; readonly input: object }[];
 	const inputs = fixtures.flatMap((fixture) => (fixture.kind === 'render' ? [fixture.input] : []));
+	const digest = batches.hash(inputs);
 	return {
 		calibrated: true,
 		sample: () => {
@@ -366,7 +367,7 @@ async function renderWorkload(request: WorkloadRequest, engine: Engine): Promise
 			const fixtureRenderMs = performance.now() - start;
 			const rendered = batches.hash(texts);
 			const name = `${inputs.length} render fixtures`;
-			return { values: { fixtureRenderMs }, identity: rendered, facts: { fixtures: String(inputs.length), rendered }, entries: () => [{ name, rendered, edits: {} }] };
+			return { values: { fixtureRenderMs }, identity: rendered, facts: { fixtures: String(inputs.length), inputs: digest, rendered }, entries: () => [{ name, rendered, edits: {} }] };
 		}
 	};
 }
@@ -439,7 +440,7 @@ interface ValidationBucketRun {
 }
 
 interface ValidationSampler {
-	sampleValidationStorage(options: { grammar: string; storage: NodeStorage; warmup: number; iterations: number }): Promise<{ readonly buckets: readonly ValidationBucketRun[] }>;
+	sampleValidationStorage(options: { grammar: string; storage: NodeStorage; warmup: number; iterations: number }): Promise<{ readonly corpus: { readonly sha256: string }; readonly buckets: readonly ValidationBucketRun[] }>;
 }
 
 interface ValidationFingerprint {
@@ -455,12 +456,12 @@ async function validationWorkload(request: WorkloadRequest): Promise<Workload> {
 	return {
 		calibrated: true,
 		sample: async () => {
-			const { buckets } = await sampler.sampleValidationStorage({ grammar: request.grammar, storage: request.storage, warmup: 0, iterations: 1 });
+			const { corpus, buckets } = await sampler.sampleValidationStorage({ grammar: request.grammar, storage: request.storage, warmup: 0, iterations: 1 });
 			const fingerprints = buckets.map((bucket) => batches.hash(bucketFingerprint(bucket)));
 			return {
 				values: Object.fromEntries(buckets.flatMap(({ bucket, timings }) => Object.entries(timings).map(([phase, [ms]]) => [`${bucket}.${phase}Ms`, ms!]))),
 				identity: fingerprints,
-				facts: Object.fromEntries(buckets.map(({ bucket, counts }) => [bucket, Object.entries(counts).map(([name, count]) => `${name} ${count}`).join(', ')])),
+				facts: { corpus: corpus.sha256, ...Object.fromEntries(buckets.map(({ bucket, counts }) => [bucket, Object.entries(counts).map(([name, count]) => `${name} ${count}`).join(', ')])) },
 				entries: () => buckets.map(({ bucket }, at) => ({ name: bucket, rendered: fingerprints[at], edits: {} }))
 			};
 		}
