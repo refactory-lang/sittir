@@ -55,6 +55,7 @@ These rows land on the rule-library branch, before this PR, because Go's and Jav
 | X7 | python (slot types only; no read changes kind) | E8, O10: `type.expression.unary.underlying` and `type.expression.collection.map` make `type.expression` a namespace, and `vocabulary-features --write` refuses it while python-type-forms declares `type.expression` an alias (engine-api, Task 3) |
 | V5 | typescript | none: it rides with C4, whose `using` claim lets a case clause's `statements` hold a bare `declaration.variable`, which tsc rejects (TS1547, TS1548); an import or export there too (TS1184, TS1232) |
 | V6 | typescript | none: it follows V5, for the rest of what tsc refuses where upstream's `statement` or `export` holds a declaration (TS1156, TS1235, TS1184, TS1232, TS1344, TS1491, TS1495), and an empty `if` body (TS1313) |
+| V7 | typescript | none: it follows V6, whose label refusal leaves `L: function g() {}` and `L: class C {}` parsing as expression statements (TS1344). The expression statement's start also refuses `function () {}`, `class {}` and an object at every site (TS1003, TS1211, TS1005) |
 
 ## Global Constraints
 
@@ -180,7 +181,7 @@ The clause dissolves, as "a bounds clause is its bounds, read at its holder" alr
 
 ### V: syntax tree-sitter accepts and tsc rejects (grammar patches)
 
-Each removes the arm with a grammar edit: a member-level edit for V1–V4, and for V5 and V6 copies, since their arms sit under supertypes. For V1–V4 a local corpus entry records tsc's refusal, as the `typeof f()` entries at `packages/typescript/grammar.sittir.ts:92–98` do (the layout-table spec, "Where the parser and the language's compiler disagree").
+Each removes the arm with a grammar edit: a member-level edit for V1–V4, copies for V5 and V6, since their arms sit under supertypes, and for V7 sub-supertypes written out in the layer. For V1–V4 a local corpus entry records tsc's refusal, as the `typeof f()` entries at `packages/typescript/grammar.sittir.ts:92–98` do (the layout-table spec, "Where the parser and the language's compiler disagree").
 - **V1:** Flow's `{| a: string |}`. `object_type`'s `flow` arm goes (lines 906–912), and with it the `opening`/`closing` fields (L) and `type.object`'s `opening`, `closing`. `object_type` is already reauthored, under a stale `ambiguity` cause that typescript's `expectDiagnostics` lists as `rule-reauthored-without-cause`. It becomes `reauthored('accepts-invalid-syntax', <the Flow witnesses>, …)`, and that expected diagnostic goes (engine-api, 2026-12-04). With one slot left, `object_type` makes upstream's `interface_body` alias an envelope over `object_type_content`, so the interface's members capture is `body: (interface_body (_)? @members)`. The grammar edit lands after the rule-library branch rebases onto alias identity (2026-12-05). On the branch, `interface_body` then assembles as master's `AssembledAlias`, an alias over an envelope, which `irKeyedNodes` skips, so `build.interfaceBody` and the body's build step are lost. Alias identity classes an alias by its storage and asks its class tests of `storageNodeOf`, skipping only supertype envelopes, so `interface_body` keeps its key through `object_type`. No `irKeyedNodes` change rides the branch. Until the rebase, the renames commit keeps base's `object_type`. Not checked: that V1's `object_type` keeps `ownSurface` after the rebase. Go's `type_constraint` and C#'s `element_binding_expression` are base entries that alias identity's rebase note lists.
 - **V2:** Flow's `import typeof`, `import { typeof X }` and `export { typeof X }`. The `typeof` arms of `type_keyword` go; bindings lines 228, 284, 286 and 292 go, with the paths `statement.import.typeof`, `clause.import.specifier.typeof` and `clause.export.specifier.typeof`.
 - **V3:** Flow's existential type `*`. `existential_type` leaves the type rules, and `type.existential` goes.
@@ -280,9 +281,7 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4, and f
     const WITH_BODY_WITNESSES = [{ text: 'with (o) const y = 1;\n', form: ['with', { symbol: 'parenthesized_expression' }, { symbol: 'lexical_declaration' }], kind: 'with_statement', production: WITH_BODY }] as const;
     const LABELLED_WITNESSES = [
     	labelled('L: using d = f();\n', 'using_declaration'),
-    	labelled('L: var y = 1;\n', 'variable_declaration'),
-    	labelled('L: function g() {}\n', 'function_declaration'),
-    	labelled('L: class C {}\n', 'class_declaration')
+    	labelled('L: var y = 1;\n', 'variable_declaration')
     ] as const;
     const EXPORTED_USING_WITNESSES = [
     	{ text: 'export using d = f();\n', form: ['export', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING },
@@ -293,7 +292,7 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4, and f
     	edit(copy('statement', { name }), { 4: $._single_statement_declaration, '.': narrow.except(...moduleItems(), ...refused) });
 
     if_statement: reauthored('accepts-invalid-syntax', IF_BODY_WITNESSES, ($, original) => edit(original, { '2/consequence:': $._if_consequence })),
-    else_clause: reauthored('accepts-invalid-syntax', ELSE_BODY_WITNESSES, ($, original) => edit(original, { 1: $._single_statement })),
+    else_clause: reauthored('accepts-invalid-syntax', ELSE_BODY_WITNESSES, ($, original) => edit(original, { 1: field('body', $._single_statement) })),
     for_in_statement: reauthored('accepts-invalid-syntax', FOR_IN_BODY_WITNESSES, ($, original) => edit(original, { '3/body:': $._single_statement })),
     while_statement: reauthored('accepts-invalid-syntax', WHILE_BODY_WITNESSES, ($, original) => edit(original, { '2/body:': $._single_statement })),
     do_statement: reauthored('accepts-invalid-syntax', DO_BODY_WITNESSES, ($, original) => edit(original, { '1/body:': $._single_statement })),
@@ -308,31 +307,33 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4, and f
     ),
     _statement_without_declaration: vocabulary(() => edit(copy('statement', { name: '_statement_without_declaration' }), { '.': narrow.except(match('declaration'), ...moduleItems()) })),
     ```
-    Three rules the layer already has change:
+    Four rules the layer already has change:
     - `for_statement`'s witnesses become `[...FOR_INITIALIZER_WITNESSES, ...FOR_BODY_WITNESSES]`, and its edit gains `'6/body:': $._single_statement`.
-    - `export_statement` declares its causes as a list, as `public_field_definition` does: `[['rejects-valid-syntax', <its export type * witness, unchanged>], ['accepts-invalid-syntax', EXPORTED_USING_WITNESSES]]`. Its body is unchanged.
-    - `export_statement_default`'s `edits:` entries `'1/2/0'` and `'1/2/1/1/0'` hold `{ type: 'SYMBOL', name: '_declaration_without_using' }` where they hold `declaration`. Those two literal symbols, not the redefinition's `field('declaration', $.declaration)`, are what the parser gets (the glossary's "`export_statement_default` unfielded declaration arms").
+    - `else_clause`'s `edits:` entry `{ 1: field('body') }` goes, and its redefinition names the field instead (above). An `edits:` entry at a member the redefinition already edits inline is `edit-site-conflict`.
+    - `export_statement` declares its causes as a list, as `public_field_definition` does: `[['rejects-valid-syntax', <its export type * witness, unchanged>], ['accepts-invalid-syntax', EXPORTED_USING_WITNESSES]]`. Its body's two `field('declaration', $.declaration)` arms become `field('declaration', $._declaration_without_using)`.
+    - `export_statement_default`'s `edits:` entries `'1/2/0'` and `'1/2/1/1/0'` hold `{ type: 'SYMBOL', name: '_declaration_without_using' }` where they hold `declaration`. Those two literal symbols reach only the parser, where they drop the arms' field (the glossary's "`export_statement_default` unfielded declaration arms"). The model reads `export_statement`'s body, so the body names the copy too.
   - **Paths.**
     - Each path names the body field's member in upstream's rule, which typescript takes unchanged from tree-sitter-javascript 0.25.0: `if_statement` 2 (`consequence`), `for_statement` 6, `for_in_statement` 3, `while_statement` 2, `do_statement` 1, `with_statement` 2 and `labeled_statement` 2. A path passes through the `prec.right` around `do_statement` and the `prec.dynamic` around `labeled_statement`.
-    - `else_clause`'s statement is member 1 with no field upstream. The layer's `else_clause: { 1: field('body') }` names it afterwards.
+    - `else_clause`'s statement is member 1 with no field upstream, so its edit sets the copy and the `body` field in one value.
     - `4` in `singleStatement`'s copy is `statement`'s `declaration` member, as in V5.
     - All are read from upstream's `grammar.json`, not run.
     - Edits already addressing these rules keep their paths, since each redefinition changes only the body's symbol: `labeled_statement`'s `0/label:` in `grammar.bindings.ts`, `for_in_statement`'s `1/0`, and `do_statement`'s terminator.
   - **Cause.** `accepts-invalid-syntax`, as V5's. Each witness's form is one the upstream rule derives (through `statement` and `declaration`, both hidden upstream) and the edited rule doesn't, since no copy holds the refused kinds.
     - `FOR_INITIALIZER_WITNESSES` and `_for_header`'s witnesses end in `{ symbol: 'statement' }`, which the edited rules no longer derive either, so they still pass.
     - The copies are `vocabulary` helpers without `serves`, reached only by witness-verified reauthorings and verified helpers.
-    - `_declaration_without_using` is now also reached through enrich's `export_statement_default` variants from `export_statement`. Not checked: that the gate walks that reach to `export_statement`'s witnessed causes.
+    - `_declaration_without_using` is now also reached from `export_statement`'s body, whose causes both carry witnesses.
   - **Bindings.** Lines 258–259 name the exported declaration by its supertype, `(declaration)`, and a supertype query matches only where that supertype's hidden node wraps the child (the authoring spec §5.1). So they name the copy:
     ```scheme
     (export_statement_default_declaration (_declaration_without_using) @declaration)
     (export_statement_default_declaration (export_statement_default_declaration_default_kw (_declaration_without_using) @declaration))
     ```
-    - tree-sitter's query parser takes a hidden supertype's name: on the branch head's `parser.wasm`, `(_class_body_member)` matches, while `(_layout)` is refused as a bad node name. Not checked: that the bindings compiler resolves one in a claim, which no grammar's bindings do today. A refusal there is stop 6, and only the `export` part waits.
+    - tree-sitter's query parser takes a hidden supertype's name: on the branch head's `parser.wasm`, `(_class_body_member)` matches, while `(_layout)` is refused as a bad node name. The bindings compiler resolves one in a claim too: `slotByKind` matches the name with its underscore (engine-api, 2026-12-07).
+    - These lines hit stop 6 when `export_statement`'s body still held `field('declaration', $.declaration)` twice. The literal edits reach only the parser, so the model never held the copy, and no slot matched the claim's kind. That's why the body names the copy.
     - No other claim names `statement` or `declaration` at these sites: the body captures go through `statement_block` or `(_)`.
   - **Parse.** A pattern scan of the typescript corpus at the branch head finds none of the refused forms, so no corpus tree should change; any change is stop 2. The refused texts parse with an error, whose recovered tree isn't predicted. A tree-sitter conflict is stop 8.
   - **Parser size and states.**
-    - Before is V5's commit, whose regen records its numbers. The pre-V5 reference is the branch head 37a772314, in V5's row (`STATE_COUNT` 7766).
-    - The four copies should add four symbols and four supertypes; not measured.
+    - Before is V5's commit, 262742cf6: `STATE_COUNT` 7771, `LARGE_STATE_COUNT` 1122, `SYMBOL_COUNT` 509 and `SUPERTYPE_COUNT` 31. The pre-V5 reference is 37a772314, in V5's row (`STATE_COUNT` 7766).
+    - Without the `export` part, V6's commit 6a56399a6 measures `STATE_COUNT` 7768, `LARGE_STATE_COUNT` 1121, `SYMBOL_COUNT` 513 and `SUPERTYPE_COUNT` 35, with `parser.c` 11,505,647 bytes and `parser.wasm` 1,928,818 bytes: the four copies' four symbols and four supertypes, three fewer states, and no new conflict resolution (engine-api, 2026-12-07).
     - The regen compares `STATE_COUNT`, `LARGE_STATE_COUNT`, `SYMBOL_COUNT`, `SUPERTYPE_COUNT`, `parser.c` and `parser.wasm` against V5's commit, and sends them to brainstorm with the sha.
     - A rise of more than 10% in `STATE_COUNT` is a stop: the numbers go to brainstorm before engine-api commits.
     - A body's statement reduces through one hidden rule, and a declaration in it through two, as today, so the parse does no more work per statement (not measured). Read and build do no new work.
@@ -342,9 +343,110 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4, and f
   - **Tests, red first:**
     - `packages/typescript/tests/acceptance.test.ts` gains `describe('declarations in a one-statement body')`, in the file's `errorsOf` form.
       - It rejects every witness text above, `for (const k in o) const y = 1;\n` and `if (x) {} else if (x);\n`. All are red at the branch head.
+      - `L: function g() {}` and `L: class C {}` still parse, so they are not witnesses. With `declaration` refused after a label, they fall back to an expression statement holding a function or class expression, since upstream lacks ECMA-262's ExpressionStatement lookahead. A test pins that reading for V7 to flip (6a56399a6).
       - It accepts `if (x) var y = 1;\n`, `if (x) function g() {}\n`, `if (x) class C {}\n`, `if (x) enum E { A }\n`, `if (x) { const y = 1; }\n`, `if (x) L: f();\n`, `L: { const y = 1; }\n`, `export const y = 1;\n`, `export default class {}\n`, `export import A = B;\n` and `namespace N { export const y = 1; }\n`. It also accepts the empty statement where tsc does: `if (x) {}\n`, `if (x) {} else;\n`, `for (;;);\n`, `while (x);\n`, `do; while (x);\n` and `L: ;\n`. tsc 7.1.0-beta and 6.0.3 accept all seventeen (checked).
     - `packages/typescript/tests/portable-read.test.ts` reads `export const y = 1;` as `statement.export` with `declaration.variable.constant` in `declaration`, and `export default function g() {}` with its function in `declaration` (a named one: an anonymous default reads as a value). These pin lines 258–259 through the rename.
-  - **Placement:** on the rule-library branch, its own commit after V5's, the next in engine-api's queue: the grammar, the bindings, the tests and the regenerated outputs.
+  - **Placement:** on the rule-library branch, its own commit after V5's, the next in engine-api's queue: the grammar, the tests and the regenerated outputs. The `export` part, with `export_statement`'s causes and body, `export_statement_default`'s edits, the bindings and the `export` tests, is its own commit after that.
+- **V7:** an expression statement that is a function, class or object expression. ECMA-262's ExpressionStatement is `[lookahead ∉ { {, function, async [no LineTerminator here] function, class, let [ }] Expression ;`. Upstream's `expression_statement` is `seq(_expressions, _semicolon)` with no lookahead, so it holds any expression.
+  - **Where the gap shows.** At statement level a declaration or a block wins wherever one parses. So the gap shows where none parses, at every statement site, the top level included: `function () {}`, `async function () {}`, `function* () {}`, `class {}` and `{a: 1, b: 2};` read as expression statements. V6 adds four more: with `declaration` refused after a label, a labelled function, async function, generator or class declaration falls back to an expression statement holding the expression. 6a56399a6 pins `L: function g() {}` and `L: class C {}` reading that way, for this row to flip. The yardstick is V6's.
+  - **What this row refuses,** at every statement site; tsc 7.1.0-beta and 6.0.3 refuse each (checked, 2026-12-07):
+    - `function () {}`, `async function () {}` and `function* () {}` (TS1003);
+    - `class {}` (TS1211);
+    - `{a: 1, b: 2};` (TS1005);
+    - after a label: `function g() {}`, `async function g() {}`, `function* g() {}` and `class C {}` (TS1344).
+  - **What stays accepted, as upstream accepts it.** These forms start with the refused token, but the token begins the leftmost operand of a larger expression, so the larger kind is what the statement holds:
+    - `function g() {}.call(q);`, `class C {}.x;` and `{}.x;` (TS1128);
+    - `{a: 1, b: 2}.a;` (TS1005, TS1128);
+    - `L: function g() {}();` (TS1109) and `L: function g() {} + 1;` (TS1344);
+    - `let [p] = q;`, `let [p];` and `let` then `[p] = q;` on the next line, in an `if`, `else`, loop or `with` body (TS1156) or after a label (TS1344).
+
+    `function g() {}.call(q)` is a `call_expression`, the same kind as `f()`, so a set of kinds at the statement can't tell them apart. Refusing them takes a copy of every expression rule that holds an operand first, 24 rules, measured at 7794 states. The user chose the smaller edit instead: "cheaper sub-supertype, and i wouldn't want to magically create rules when this is a permitted rewrite" (2026-12-07). Case and default clauses add nothing: V5 keeps `let`, and its refused `using`, import and export don't fall back to an expression (checked).
+  - **Mechanism.** `expression_statement` holds a sub-supertype of `expression` (the user's term: a supertype holding part of another's arms). It reaches a sub-supertype of `primary_expression` without `function_expression`, `generator_function`, `class` and `object`. The statement's sequence starts with the same sub-supertype, since upstream's `sequence_expression` takes one expression (`commaSep1`): with the sequence left as it is, every refused form parses again as a one-element sequence (measured). All three rules are written out in the layer, as a permitted rewrite (the user, 2026-12-07). No rule is made by `copy()` or by codegen.
+  - **Grammar,** in `packages/typescript/grammar.sittir.ts`. The production text and witnesses go beside V6's. The three rules go into `rules:` after V6's, which places them after upstream's rules, as the layer places every vocabulary rule:
+    ```ts
+    const EXPRESSION_STATEMENT_START = 'ECMAScript ExpressionStatement: [lookahead ∉ { `{`, `function`, `async function`, `class`, `let [` }]; the statement\'s expression is never a function, generator, class or object expression (tsc TS1003, TS1211, TS1005, TS1344)';
+    const expressionStatement = (text: string, expression: string) => ({ text, form: [{ symbol: expression }, { symbol: '_semicolon' }], kind: 'expression_statement', production: EXPRESSION_STATEMENT_START });
+    const EXPRESSION_STATEMENT_WITNESSES = [
+    	expressionStatement('function () {}\n', 'function_expression'),
+    	expressionStatement('async function () {}\n', 'function_expression'),
+    	expressionStatement('function* () {}\n', 'generator_function'),
+    	expressionStatement('class {}\n', 'class'),
+    	expressionStatement('{a: 1, b: 2};\n', 'object'),
+    	expressionStatement('L: function g() {}\n', 'function_expression'),
+    	expressionStatement('L: async function g() {}\n', 'function_expression'),
+    	expressionStatement('L: function* g() {}\n', 'generator_function'),
+    	expressionStatement('L: class C {}\n', 'class')
+    ] as const;
+    const RESERVED_IDENTIFIERS = ['declare', 'namespace', 'type', 'public', 'private', 'protected', 'override', 'readonly', 'module', 'any', 'number', 'boolean', 'string', 'symbol', 'export', 'object', 'new', 'get', 'set', 'async', 'await', 'static', 'let', 'using', 'constructor'];
+
+    expression_statement: reauthored('accepts-invalid-syntax', EXPRESSION_STATEMENT_WITNESSES, ($) =>
+    	seq(
+    		field('expression', choice($._expression_statement_expression, alias($._expression_statement_sequence_expression, $.sequence_expression))),
+    		field('terminator', $._semicolon)
+    	)
+    ),
+    _expression_statement_expression: vocabulary(($) =>
+    	choice(
+    		$.as_expression, $.satisfies_expression, $.instantiation_expression, prec.dynamic(-1, $.type_assertion),
+    		$._expression_statement_primary_expression,
+    		$.assignment_expression, $.augmented_assignment_expression, $.await_expression, $.unary_expression,
+    		prec.dynamic(-1, $.binary_expression), $.ternary_expression, $.update_expression, $.new_expression, $.yield_expression
+    	)
+    ),
+    _expression_statement_primary_expression: vocabulary(($) =>
+    	choice(
+    		$.subscript_expression, $.member_expression, $.parenthesized_expression, $._identifier,
+    		...RESERVED_IDENTIFIERS.map((word) => alias(word, $.identifier)),
+    		$.this, $.super, $.number, $.string, $.template_string, $.regex, $.true, $.false, $.null, $.array,
+    		$.arrow_function, $.meta_property, $.call_expression, $.non_null_expression
+    	)
+    ),
+    _expression_statement_sequence_expression: vocabulary(($) =>
+    	prec.right(seq(field('expression', $._expression_statement_expression), repeat(seq(',', field('expression', $.expression)))))
+    ),
+    ```
+    - The lists are upstream's arms at the layer: `expression`'s after the layer drops `internal_module`, and `primary_expression`'s after it adds `using`, without the four refused kinds. Each word in `RESERVED_IDENTIFIERS` appears once, where upstream's list holds `readonly` and `export` twice. Checked against 6a56399a6's `grammar.json`: the written lists hold exactly those arms. An arm upstream later adds to either rule doesn't reach the statement until it's added here. That's the cost of writing them out.
+    - `expression_statement`'s `edits:` entry, `{ 0: field('expression'), 1: field('terminator') }`, goes: the rewrite names both fields, and an `edits:` entry at a member the rule's callback writes is `edit-site-conflict`.
+    - The layer lists the two sub-supertypes as supertypes, and gives each its source's place in every precedence list that names the source:
+      ```ts
+      supertypes: ($, previous) => [...previous, $._expression_statement_expression, $._expression_statement_primary_expression],
+      precedences: ($, previous) => [
+      	...(previous ?? []).map((list) => list.flatMap((entry) =>
+      		entry.type !== 'SYMBOL' ? [entry]
+      		: entry.name === 'primary_expression' ? [entry, $._expression_statement_primary_expression]
+      		: entry.name === 'expression' ? [entry, $._expression_statement_expression]
+      		: [entry])),
+      	[$.for_initializer_let_const_kind, $.primary_expression, $._expression_statement_primary_expression]
+      ],
+      ```
+      The `precedences:` callback replaces today's, which adds only the last list, without the sub-supertype. The layer has no `supertypes:` entry today. Both callbacks' shapes are read from `dsl/layer.ts` and `wire/wire.ts`, not run.
+  - **Cause.** `accepts-invalid-syntax`. Each witness's form is one that upstream's `expression_statement` derives through `_expressions`, `expression` and `primary_expression`, all without nodes, and the rewrite doesn't. The primary sub-supertype holds none of the four kinds, and the sequence shows as `sequence_expression`. The three vocabulary rules are reached only from the rewritten `expression_statement`, so they're verified helpers. Not checked: that the gate stops its expansion at the alias.
+  - **Ties, and the dynamic precedence.** The sub-supertypes come after every upstream rule in symbol order. tree-sitter breaks a tie between two parses by dynamic precedence, then by comparing their symbols. Where the two readings merge into one parse state first, as they do before a `;`, the earlier reading's tree is kept and no symbol decides. Where both trees survive to be compared, as at the end of input when the last statement has no `;`, the symbols decide. Three such ties meet at the statement's expression, where V6 compares `primary_expression` (symbol 235, the lowest of `expression`'s arms) with another arm:
+    - `f<T>(x)`: `call_expression_call` against `binary_expression_default`, `(f < T) > (x)`. This is the upstream "Generic calls" corpus entry.
+    - `<A>(x) => 2`: a generic `arrow_function` against `type_assertion` over `(x) => 2`.
+    - `await (x ? a : b)`: a call of `await` against `await_expression`.
+
+    Without precedence, the primary sub-supertype (about symbol 342) loses all three. `prec.dynamic(-1)` on the `binary_expression` and `type_assertion` arms restores the first two. The third moves to `await_expression`, tsc's reading in a module, and stays there: `prec.dynamic(1)` on the primary arm restores it, but it also acts at mid-file merges and moves two of the repo's files to a call of `await`, in `await (opts.all ? … : …)` and `await (slot[INIT] ??= …)`. Static `prec`, `prec.left` and `prec.right` can't decide these ties. Both readings run through upstream's declared conflicts at `<`, which the parse table leaves to the parser at run time.
+  - **Precedence lists.** V6's `[primary_expression, statement_block, 'object']` reads `{ type, x }` at a statement's start as a block. Without the primary sub-supertype in that list, tree-sitter asks for a conflict among `object`, `object_pattern` and the sub-supertype, at `{` followed by a reserved word and `,`. That conflict lets `{ type, x } = o;` parse, which V6 and tsc refuse. With each sub-supertype in its source's lists, no conflict is added (measured).
+  - **Bindings:** none. `(binary_expression) @expression.binary` still matches, since `binary_expression` stays an arm and its own hidden node wraps the child. `(sequence_expression) @expression.sequence` matches the alias, and line 269's `(expression_statement expression: (_) @element)` takes any child.
+  - **Parse,** measured on scratch builds of 6a56399a6's `grammar.json` with the rules above:
+    - The typescript corpus: "Objects with reserved words as keys" (`expressions.txt`) holds objects at statement level, `{ public: true, … };`, which tsc refuses (TS1005), so it parses with an error. Under the rule for rejected upstream syntax, `packages/codegen/fixtures/typescript/local.txt` gains the entry with each object in parentheses, its tree from the built parser. No other corpus tree changes; any other change is stop 2.
+    - The repo's 1648 hand-written `.ts` files: 1645 parse the same. The other three hold `await (await x).y()` at a statement's start, which now reads as `await_expression`, tsc's reading, where V6 reads a call of `await`. Both trees survive to be compared there, and the sub-supertype's symbol decides for `await_expression`. The corpus has no such statement.
+    - The refused texts parse with an error, whose recovered tree isn't predicted. A tree-sitter conflict is stop 8.
+  - **Parser size and states,** against 6a56399a6: `STATE_COUNT` 7790 (+22, 0.28%), `LARGE_STATE_COUNT` 1123, `SYMBOL_COUNT` 516 and `SUPERTYPE_COUNT` 37, with `parser.c` 11,543,561 bytes (+0.33%) and `parser.wasm` 1,940,053 bytes (+0.58%). No conflict is added. Parsing the 1648 files takes the same time: 1240 ms against 1253, the median of five interleaved runs, which is noise. V6's `export` part lands between them, so the regen measures against its commit, sends the numbers to brainstorm with the sha, and a rise of more than 10% in `STATE_COUNT` is a stop.
+  - **Stop for engine-api:** sittir's supertype reader must keep the two `prec.dynamic` arms. `supertypeArmsOf` (`dsl/symbol-table.ts`) keeps only `SYMBOL` arms, and the model reads a supertype's members from the normalized rules. sittir already models `_declaration_without_using`'s precedence-wrapped `internal_module` arm as a member, but a `prec.dynamic` arm isn't checked. If either arm drops out of `_expression_statement_expression`'s members, stop, and the finding goes to brainstorm.
+  - **Not checked:** that the model reads `sequence_expression` from both bodies, upstream's and the alias over `_expression_statement_sequence_expression`, as one kind, as it reads a copy aliased back to its source.
+  - **API rows:**
+    - `_expression_statement_expression` and `_expression_statement_primary_expression` are new supertypes, each with a public type and kind enum. The names aren't checked.
+    - `expression_statement`'s `expression` holds the expression sub-supertype or a sequence. A function, generator, class or object expression doesn't fit as the whole expression, read or build. The regen's portable diff lists the paths; they aren't listed here.
+  - **Tests, red first:**
+    - `packages/typescript/tests/acceptance.test.ts`: V6's test that pins `L: function g() {}` and `L: class C {}` reading as an expression statement goes. A new `describe('an expression statement that is a function, class or object expression')`, in the file's `errorsOf` form:
+      - It rejects the nine witness texts, all red at 6a56399a6.
+      - It accepts `(function () {})();\n`, `(class {});\n`, `({ a: 1, b: 2 });\n`, `x = function () {};\n`, `x = { a: 1 };\n`, `{ a: 1 }\n`, `async () => {};\n`, `f(function () {});\n`, `function g() {}\n`, `class C {}\n`, `L: { function g() {} }\n` and `async function g() {}\n`. tsc 7.1.0-beta and 6.0.3 accept all twelve (checked).
+      - It pins the three ties, each as the file's last statement without `;`: `f<T>(x)\n` reads `call_expression_call`, `<A>(x) => 2\n` reads `arrow_function`, and `await (x ? a : b)\n` reads `await_expression`.
+    - The local corpus entry above.
+  - **Placement:** on the rule-library branch, its own commit after V6's `export` part: the grammar, the tests, the local corpus entry and the regenerated outputs.
+  - **On V5's and V6's copies (a record, 2026-12-07).** They aren't rules "magically created" in the user's sense. Each is a rule the layer names in `rules:`. `copy()` and `narrow.except` derive its body from upstream's `statement` or `declaration`, and `copy()` lists it as a supertype. Their emitted bodies are plain choices of their source's arms without the refused kinds (checked in 6a56399a6's `grammar.json`). So writing them out as V7's are would emit the same grammar, with the same states, ties and bindings. It would lose DRY: a written list stops following upstream's arms.
 
 ### E: a comma with no meaning to name
 
