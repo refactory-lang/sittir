@@ -414,6 +414,10 @@ The round-trip result for the grammar, when it ran.
 
 The grammar's portable conformance report, or undefined when the grammar has no typed module.
 
+### `packages/tools/src/commands.ts::ALL_CLI_BACKENDS`
+
+The backends the `validate` commands validate against: native alone, the only render engine there is. `CliBackend` is its element type.
+
 ### `packages/tools/src/history.ts::ValidationRun::portableRoundTripPass`
 
 The number of round-trip entries that passed.

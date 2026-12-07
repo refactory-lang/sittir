@@ -21,8 +21,6 @@ export { run as probeParity, type ProbeParityOptions } from './probe/parity.ts';
 export { run as probeValidate, type ProbeValidateOptions } from './probe/validate.ts';
 export { run as profile, type ProfileOptions } from './profile/failures.ts';
 export { run as profileFactory, type ProfileFactoryOptions } from './profile/factory.ts';
-export { run as bench, type BenchOptions } from './profile/bench.ts';
-export { run as benchStorage, type StorageBenchOptions } from './profile/storage.ts';
 export { run as pairedRefs, type PairedOptions } from './profile/paired.ts';
 export { updateReference as pairedReference, type ReferenceOptions } from './profile/paired-reference.ts';
 export { run as diffFailures, type DiffFailuresOptions } from './validate/diff.ts';

@@ -82,12 +82,12 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(result.byEntry?.map((entry) => entry.name)).toEqual(['49153 parsed items']);
 	});
 
-	it('measures retained and held memory once, in bytes', () => {
+	it('measures retained and held memory once, in bytes, with heap and external apart', () => {
 		const retained = run({ kind: 'memory', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
-		expect(retained.rows['memory.heapPlusExternalBytes']![0]).toBeGreaterThan(0);
-		const held = run({ kind: 'held-unread', grammar: 'regex', storage: 'object', warmupMs: 0, count: 1 });
-		expect(held.rows['held-unread.heapPlusExternalBytes']).toHaveLength(1);
-		expect(held.rows['held-unread.rssBytes']).toHaveLength(1);
+		expect(retained.rows['memory.heapUsedBytes']![0]).toBeGreaterThan(0);
+		const held = run({ kind: 'held-unread', grammar: 'regex', storage: 'arena', warmupMs: 0, count: 1 });
+		expect(Object.keys(held.rows).sort()).toEqual(['held-unread.externalBytes', 'held-unread.heapUsedBytes', 'held-unread.rssBytes']);
+		for (const bytes of Object.values(held.rows)) expect(bytes).toHaveLength(1);
 	});
 
 	it('writes a CPU profile of its timed window alone when asked', () => {
@@ -129,6 +129,35 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 			expect(reading.liveTrees).toBe(0);
 			for (const gc of Object.values(reading.gc)) expect(gc.n).toBeGreaterThan(0);
 		}
+	});
+
+	it("renders every parity render fixture's input through the version's engine", () => {
+		const result = run({ kind: 'render', grammar: 'regex', storage: 'object', warmupMs: 0, count: 2 });
+		expect(Object.keys(result.rows)).toEqual(['render.fixtureRenderMs']);
+		expect(result.rows['render.fixtureRenderMs']).toHaveLength(2);
+		expect(Number(result.facts['fixtures'])).toBeGreaterThan(100);
+	});
+
+	it("parses each corpus entry's records and renders its root through the version's addon", () => {
+		const result = run({ kind: 'hydration', grammar: 'regex', storage: 'arena', warmupMs: 0, count: 2 });
+		expect(Object.keys(result.rows).sort()).toEqual(['hydration.recordParseMs', 'hydration.recordPipelineMs', 'hydration.recordRenderMs']);
+		expect(result.rows['hydration.recordPipelineMs']).toHaveLength(2);
+		expect(Number(result.facts['entries'])).toBeGreaterThan(0);
+		expect(result.facts['refused']).toBe('0');
+	});
+
+	it("runs the version's own validators, a pass of each bucket per batch, with each bucket's result as its entry", () => {
+		const result = run({ kind: 'validation', grammar: 'regex', storage: 'arena', warmupMs: 0, count: 1 });
+		expect(result.rows['validation.read-render-parse.validatorMs']).toHaveLength(1);
+		expect(result.rows['validation.ir-render-parse.validatorMs']).toHaveLength(1);
+		expect(result.byEntry?.map((entry) => entry.name)).toEqual(['read-render-parse', 'factory-render-parse', 'ir-render-parse']);
+	});
+
+	it('reads the resident set after loading its grammar, then after loading every grammar', () => {
+		const result = run({ kind: 'library', grammar: 'regex', storage: 'object', warmupMs: 0, count: 1 });
+		const one = result.rows['library.oneGrammarRssBytes']![0]!;
+		expect(one).toBeGreaterThan(16 * 2 ** 20);
+		expect(result.rows['library.allGrammarsRssBytes']![0]).toBeGreaterThan(one);
 	});
 
 	it('times the built side in its own kind', () => {

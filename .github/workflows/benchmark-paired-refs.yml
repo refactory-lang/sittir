@@ -62,7 +62,12 @@ on:
         required: false
         default: ''
       rows:
-        description: The rows to time and summarize, space-separated, corpus and built-text rows by name and construction steps as construction:<step> (paired-refs --rows); only the workers those rows need run. Empty times every row, the forced-collection work among them
+        description: The rows to time and summarize, space-separated, the corpus, built-text, render, hydration and library rows by name and the construction and validation steps as <kind>:<step> (paired-refs --rows); only the workers those rows need run. Empty times every row, the forced-collection work among them; not with kinds
+        type: string
+        required: false
+        default: ''
+      kinds:
+        description: The worker kinds to run, space-separated (paired-refs --kinds), every row of each; the validation and library kinds run only when named. Empty runs every other kind; not with rows
         type: string
         required: false
         default: ''
@@ -215,6 +220,7 @@ jobs:
           ARENA_ONLY: ${{ inputs.arena-only }}
           IDENTITY: ${{ inputs.identity }}
           ROWS: ${{ inputs.rows }}
+          KINDS: ${{ inputs.kinds }}
           BUILT_PROFILE: ${{ inputs.built-profile }}
           TRAJECTORY: ${{ inputs.trajectory }}
           CALLS: ${{ inputs.calls }}

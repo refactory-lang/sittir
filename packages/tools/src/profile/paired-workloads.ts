@@ -1,10 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { join } from 'node:path';
 import { PerformanceObserver } from 'node:perf_hooks';
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
+import { stableGrammars } from '@sittir/codegen/grammars';
+import { load } from '../codegen-surface.ts';
+import { SAMPLE_SOURCE } from '../sample-source.ts';
 import { harnessScript, type NodeStorage } from './paired-gate.ts';
-import { CONSTRUCTION_ROW, KINDS, type HeldMode, type WorkerKind } from './paired-kinds.ts';
+import { KINDS, fixedRowKindOf, kindOrder, stepKindOf, type HeldMode, type WorkerKind } from './paired-kinds.ts';
+import { collectGarbage } from './storage-common.ts';
 
 export interface EntryHashes {
 	readonly name: string;
@@ -26,7 +31,7 @@ export type Workload =
 			readonly calibrated: true;
 			readonly warmup?: (batch: number) => void;
 			readonly warmupBatches?: number;
-			readonly sample: (batch: number) => Sample;
+			readonly sample: (batch: number) => Sample | Promise<Sample>;
 			readonly after?: (count: number) => Promise<readonly Sample[]>;
 	  }
 	| { readonly calibrated: false; readonly warmup?: (batch: number) => void; readonly measure: () => Sample | Promise<Sample> };
@@ -73,6 +78,7 @@ interface BatchModule {
 	builtBatch(engine: Engine, sources: readonly string[], nonAscii: readonly string[], built: unknown): { times: Record<string, number>; texts: string[]; counts: unknown };
 	hash(value: unknown): string;
 	nonAsciiSources(grammar: string, sources: readonly string[]): string[];
+	renderPhase(engine: Engine, roots: readonly object[]): string[];
 	corpusPhasesOf(rows: readonly string[]): CorpusPhases;
 	editPhase(roots: readonly EditableNode[]): Disposable[];
 	editableMembers(node: EditableNode): [key: string, setter: Setter, read: (this: EditableNode) => unknown][];
@@ -172,16 +178,24 @@ export function observeGcs(onGc: (kind: string, ms: number) => void): Performanc
 export const batchModule = (): Promise<BatchModule> => scriptModule<BatchModule>('scripts/ci/paired-refs/corpus-batch.mjs');
 
 export async function kindsOfRows(rows: readonly string[]): Promise<WorkerKind[]> {
-	const timed = rows.filter((row) => !row.startsWith(CONSTRUCTION_ROW));
-	const workers = (await batchModule()).workersOf(timed);
-	return (['corpus', 'built', 'construction'] as const).filter((kind) => (kind === 'construction' ? timed.length < rows.length : workers[kind]));
+	const kinds = new Set<WorkerKind>();
+	const plain: string[] = [];
+	for (const row of rows) {
+		const kind = stepKindOf(row) ?? fixedRowKindOf(row);
+		if (kind === undefined) plain.push(row);
+		else kinds.add(kind);
+	}
+	const workers = (await batchModule()).workersOf(plain);
+	for (const kind of ['corpus', 'built'] as const) if (workers[kind]) kinds.add(kind);
+	return kindOrder(kinds);
 }
 
 export const corpusEntries = (grammar: string): { name: string; source: string }[] =>
 	JSON.parse(readFileSync(harnessScript(`scripts/ci/paired-refs/corpus-${grammar}.json`), 'utf8')) as { name: string; source: string }[];
 
 const memoryValues = (delta: Readonly<Record<string, number>>) => ({
-	heapPlusExternalBytes: delta['heapUsed']! + delta['external']!,
+	heapUsedBytes: delta['heapUsed']!,
+	externalBytes: delta['external']!,
 	rssBytes: delta['rss']!
 });
 
@@ -339,9 +353,159 @@ async function heldWorkload(request: WorkloadRequest, engine: Engine, mode: Held
 	};
 }
 
-export async function workload(request: WorkloadRequest, engine: Engine): Promise<Workload> {
+async function renderWorkload(request: WorkloadRequest, engine: Engine): Promise<Workload> {
+	const batches = await batchModule();
+	const { renderModuleFixturesPath } = await load('renderModulePaths');
+	const fixtures = JSON.parse(readFileSync(join(request.tree, renderModuleFixturesPath(request.grammar)), 'utf8')) as { readonly kind: string; readonly input: object }[];
+	const inputs = fixtures.flatMap((fixture) => (fixture.kind === 'render' ? [fixture.input] : []));
+	return {
+		calibrated: true,
+		sample: () => {
+			const start = performance.now();
+			const texts = batches.renderPhase(engine, inputs);
+			const fixtureRenderMs = performance.now() - start;
+			const rendered = batches.hash(texts);
+			const name = `${inputs.length} render fixtures`;
+			return { values: { fixtureRenderMs }, identity: rendered, facts: { fixtures: String(inputs.length), rendered }, entries: () => [{ name, rendered, edits: {} }] };
+		}
+	};
+}
+
+interface EngineHandle {
+	readonly handle: unknown;
+	dispose(): void;
+}
+
+interface RecordAddon {
+	readonly SittirEngine: new () => EngineHandle;
+	parseRecords(handle: unknown, source: string): string;
+	arenaRenderAt(handle: unknown, root: number, leading: boolean, trailing: boolean): string;
+}
+
+async function hydrationWorkload(request: WorkloadRequest): Promise<Workload> {
+	const batches = await batchModule();
+	const addon = addonOf<RecordAddon>(request);
+	const withEngine = <T>(use: (engine: EngineHandle) => T): T => {
+		const engine = new addon.SittirEngine();
+		try {
+			return use(engine);
+		} finally {
+			engine.dispose();
+		}
+	};
+	const rootOf = (engine: EngineHandle, source: string): number => {
+		const { root } = JSON.parse(addon.parseRecords(engine.handle, source)) as { readonly root: number | null };
+		if (root === null) throw new Error('its root has no arena record');
+		return root;
+	};
+	const refused: string[] = [];
+	const entries = withEngine((engine) =>
+		corpusEntries(request.grammar).filter((entry) => {
+			try {
+				addon.arenaRenderAt(engine.handle, rootOf(engine, entry.source), false, false);
+				return true;
+			} catch {
+				refused.push(entry.name);
+				return false;
+			}
+		})
+	);
+	return {
+		calibrated: true,
+		sample: () =>
+			withEngine((engine) => {
+				const start = performance.now();
+				const roots = entries.map((entry) => rootOf(engine, entry.source));
+				const parsed = performance.now();
+				const texts = roots.map((root) => addon.arenaRenderAt(engine.handle, root, false, false));
+				const finished = performance.now();
+				const rendered = batches.hash(texts);
+				return {
+					values: { recordParseMs: parsed - start, recordRenderMs: finished - parsed, recordPipelineMs: finished - start },
+					identity: { rendered, refused },
+					facts: { entries: String(entries.length), refused: String(refused.length), rendered },
+					entries: () => entries.map((entry, at) => ({ name: entry.name, rendered: batches.hash(texts[at]), edits: {} }))
+				};
+			})
+	};
+}
+
+const VALIDATION_MODULES = 'packages/tools/dist/profile';
+
+interface ValidationBucketRun {
+	readonly bucket: string;
+	readonly counts: Readonly<Record<string, number>>;
+	readonly timings: Readonly<Record<string, readonly number[]>>;
+}
+
+interface ValidationSampler {
+	sampleValidationStorage(options: { grammar: string; storage: NodeStorage; warmup: number; iterations: number }): Promise<{ readonly buckets: readonly ValidationBucketRun[] }>;
+}
+
+interface ValidationFingerprint {
+	bucketFingerprint(bucket: ValidationBucketRun): string;
+}
+
+const versionModule = async <T>(request: WorkloadRequest, file: string): Promise<T> => (await import(pathToFileURL(join(request.tree, VALIDATION_MODULES, file)).href)) as T;
+
+async function validationWorkload(request: WorkloadRequest): Promise<Workload> {
+	const batches = await batchModule();
+	const sampler = await versionModule<ValidationSampler>(request, 'validation-storage-worker.js');
+	const { bucketFingerprint } = await versionModule<ValidationFingerprint>(request, 'validation-storage.js');
+	return {
+		calibrated: true,
+		sample: async () => {
+			const { buckets } = await sampler.sampleValidationStorage({ grammar: request.grammar, storage: request.storage, warmup: 0, iterations: 1 });
+			const fingerprints = buckets.map((bucket) => batches.hash(bucketFingerprint(bucket)));
+			return {
+				values: Object.fromEntries(buckets.flatMap(({ bucket, timings }) => Object.entries(timings).map(([phase, [ms]]) => [`${bucket}.${phase}Ms`, ms!]))),
+				identity: fingerprints,
+				facts: Object.fromEntries(buckets.map(({ bucket, counts }) => [bucket, Object.entries(counts).map(([name, count]) => `${name} ${count}`).join(', ')])),
+				entries: () => buckets.map(({ bucket }, at) => ({ name: bucket, rendered: fingerprints[at], edits: {} }))
+			};
+		}
+	};
+}
+
+async function libraryWorkload(request: WorkloadRequest): Promise<Workload> {
+	const loaded = async (grammar: string): Promise<void> => {
+		const source = SAMPLE_SOURCE[grammar];
+		if (source === undefined) throw new Error(`no sample source for grammar ${grammar}`);
+		const engine = await engineOf({ tree: request.tree, grammar, storage: request.storage });
+		engine.render(engine.parse(source));
+	};
+	const residentAfter = async (grammars: readonly string[]): Promise<number> => {
+		for (const grammar of grammars) await loaded(grammar);
+		await collectGarbage();
+		return process.memoryUsage.rss();
+	};
+	return {
+		calibrated: false,
+		measure: async () => {
+			const others = stableGrammars().filter((grammar) => grammar !== request.grammar);
+			const values = { oneGrammarRssBytes: await residentAfter([request.grammar]), allGrammarsRssBytes: await residentAfter(others) };
+			const facts = { 'grammars loaded': [request.grammar, ...others].join(' ') };
+			return { values, identity: facts, facts };
+		}
+	};
+}
+
+export async function workload(request: WorkloadRequest, engine: () => Promise<Engine>): Promise<Workload> {
 	const { held, grammar } = KINDS[request.kind];
-	if (held !== undefined) return heldWorkload(request, engine, held);
-	if (grammar === 'rust') return rustWorkload(request, engine);
-	return request.kind === 'built' ? builtWorkload(request, engine) : corpusWorkload(request, engine);
+	if (held !== undefined) return heldWorkload(request, await engine(), held);
+	if (grammar === 'rust') return rustWorkload(request, await engine());
+	switch (request.kind) {
+		case 'built':
+			return builtWorkload(request, await engine());
+		case 'render':
+			return renderWorkload(request, await engine());
+		case 'hydration':
+			return hydrationWorkload(request);
+		case 'validation':
+			return validationWorkload(request);
+		case 'library':
+			return libraryWorkload(request);
+		default:
+			return corpusWorkload(request, await engine());
+	}
 }

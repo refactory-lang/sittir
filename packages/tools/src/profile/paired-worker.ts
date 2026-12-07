@@ -3,7 +3,7 @@ import { Session } from 'node:inspector/promises';
 import { performance } from 'node:perf_hooks';
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
-import { addonOf, engineOf, observeGcs, scriptModule, tally, workload, type EntryHashes, type Sample, type Tally, type Workload, type WorkloadRequest } from './paired-workloads.ts';
+import { addonOf, engineOf, observeGcs, scriptModule, tally, workload, type Engine, type EntryHashes, type Sample, type Tally, type Workload, type WorkloadRequest } from './paired-workloads.ts';
 
 export const WINDOW_MS = 2000;
 export const WARMUP_MS = 2000;
@@ -102,12 +102,12 @@ async function windowProfiler(into: string) {
 }
 
 async function warmUp(request: WorkerRequest, load: Workload, take: (sample: Sample) => void): Promise<void> {
-	const batch = load.warmup ?? (load.calibrated ? (at: number) => take(load.sample(at)) : undefined);
+	const batch = load.warmup ?? (load.calibrated ? async (at: number) => take(await load.sample(at)) : undefined);
 	if (batch === undefined) return;
 	const start = performance.now();
 	let done = 0;
 	do {
-		batch(done++);
+		await batch(done++);
 		await nextTurn();
 	} while (performance.now() - start < request.warmupMs || done < ((load.calibrated ? load.warmupBatches : undefined) ?? 1));
 }
@@ -115,9 +115,9 @@ async function warmUp(request: WorkerRequest, load: Workload, take: (sample: Sam
 export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 	const { hash } = await scriptModule<{ hash(value: unknown): string }>('scripts/ci/paired-refs/corpus-batch.mjs');
 	const { cpuModel } = await scriptModule<{ cpuModel(): string }>('scripts/ci/arena-benchmark-cpu.mjs');
-	const engine = await engineOf(request);
+	let engine: Engine | undefined;
 	try {
-		const load = await workload(request, engine);
+		const load = await workload(request, async () => (engine ??= await engineOf(request)));
 		const collected = collector(request, hash);
 		await warmUp(request, load, (sample) => collected.take('window', sample, false));
 		const trajectory = request.trajectory ? trajectoryOf(request) : undefined;
@@ -127,7 +127,7 @@ export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 		let count = 0;
 		if (load.calibrated) {
 			while (request.count === null ? count === 0 || performance.now() - start < windowMs() : count < request.count) {
-				collected.take('window', load.sample(count), true);
+				collected.take('window', await load.sample(count), true);
 				count++;
 				await nextTurn();
 				trajectory?.read();
@@ -157,11 +157,11 @@ export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 			cpuModel: cpuModel(),
 			node: process.version,
 			v8: process.versions.v8,
-			buildProfile: engine.diagnostics.buildProfile,
+			buildProfile: engine?.diagnostics.buildProfile,
 			...(trajectory && { trajectory: trajectory.readings })
 		};
 	} finally {
-		engine.dispose();
+		engine?.dispose();
 	}
 }
 

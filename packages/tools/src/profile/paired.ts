@@ -36,6 +36,7 @@ import {
 import { appendNoiseHistory, noiseHistoryPath, readNoiseHistory, rowFloor, type NoiseEntry } from './paired-history.ts';
 import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-identity.ts';
 import { parsePerf, pinnedCpus, runCapped, thisHost, workerCommand, type Counters, type Host, type Launch } from './paired-launch.ts';
+import { hostInstallSize } from '../native-pack.ts';
 import { KINDS, grammarsOf, rowName, selectedKinds, type WorkerKind } from './paired-kinds.ts';
 import { TRAJECTORY_BATCHES, WARMUP_MS, type BatchReading, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
 import { kindsOfRows } from './paired-workloads.ts';
@@ -72,6 +73,7 @@ export interface PairedSeams {
 	readonly sameFingerprint?: (before: string, after: string) => void;
 	readonly harness?: () => void;
 	readonly reference?: () => ReferenceTree;
+	readonly installSize?: (tree: string, grammar: string) => number;
 }
 
 export interface Receipt {
@@ -140,7 +142,7 @@ export interface PairedSummary {
 	readonly cpus: string | null;
 	readonly buildPath: BuildPath;
 	readonly versions: readonly Version[];
-	readonly trees: readonly { readonly version: string; readonly fingerprint: TreeFingerprint }[];
+	readonly trees: readonly { readonly version: string; readonly fingerprint: TreeFingerprint; readonly installBytes?: Readonly<Record<string, number>> }[];
 	readonly rows: readonly RowSummary[];
 	readonly values: readonly { readonly kind: WorkerKind; readonly grammar: string; readonly row: string; readonly version: string; readonly unit: RowSummary['unit']; readonly value: number }[];
 	readonly control: readonly ControlSummary[];
@@ -268,6 +270,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const unmeasured = options.kinds?.length || named !== undefined ? kinds.find((kind) => !grammarsOf(kind, grammars).length) : undefined;
 	if (unmeasured !== undefined) throw new Error(`${unmeasured} measures ${KINDS[unmeasured].grammar} alone, which --grammars leaves out`);
 	if (!planned.length) throw new Error('nothing to measure');
+	const controls = planned.filter((entry, at) => planned.findIndex((other) => other.kind === entry.kind) === at);
 	for (const [flag, named] of [
 		['--cpu-profile', options.cpuProfile],
 		['--trajectory', options.trajectory],
@@ -375,7 +378,8 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		const unrated = new Set<string>();
 		const decided = new Map<string, Decision>();
 		const history = [...earlier, ...measuredNoise];
-		const floorOf = (row: string) => rowFloor(history, grammar, row);
+		const controlled = controls.find((entry) => entry.kind === kind)!.grammar;
+		const floorOf = (row: string) => rowFloor(history, grammar, row) ?? rowFloor(history, controlled, row);
 		const deltaOf = (row: string) => effectiveDelta(floorOf(row));
 		let pairs = 0;
 		let target = PAIRS_START;
@@ -474,7 +478,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 					for (const row of Object.keys(measured.rows)) reported.add(rowName(kind, row));
 				}
 		const unknown = named?.filter((row) => !reported.has(row)) ?? [];
-		if (unknown.length) throw new Error(`--rows names no corpus, built or construction row: ${unknown.join(', ')}`);
+		if (unknown.length) throw new Error(`--rows names no row a calibrated worker reported: ${unknown.join(', ')}`);
 		const countOf = (version: Version, kind: WorkerKind, grammar: string) => counts.get(`${version.name} ${kind} ${grammar}`) ?? 1;
 
 		if (options.aa !== undefined) {
@@ -486,7 +490,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		} else {
 			let controlPair = 0;
 			const controlRun = async (comparison: Comparison) => {
-				for (const { kind, grammar } of planned.filter((entry, at) => planned.findIndex((other) => other.kind === entry.kind) === at)) {
+				for (const { kind, grammar } of controls) {
 					const { values, reasons } = await pairOf(comparison.base, comparison.base, {
 						kind,
 						grammar,
@@ -554,6 +558,8 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	}
 	for (const entry of controlRatios.values()) control.push({ ...entry, floor: entry.ratios.length ? noiseFloor(entry.ratios) : null });
 
+	const installed = kinds.includes('library') ? grammarsOf('library', grammars) : [];
+	const installSize = seams.installSize ?? ((tree: string, grammar: string) => hostInstallSize(tree, grammar).bytes);
 	const moved: string[] = [];
 	for (const version of trees) {
 		const before = join(out, `before-${version.name}.json`);
@@ -575,7 +581,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		cpus: launch.cpus,
 		buildPath,
 		versions,
-		trees: fingerprints,
+		trees: installed.length ? fingerprints.map((entry) => ({ ...entry, installBytes: Object.fromEntries(installed.map((grammar) => [grammar, installSize(trees.find((version) => version.name === entry.version)!.tree, grammar)])) })) : fingerprints,
 		rows,
 		values: [...versionValues.values()].map(({ values, ...at }) => ({ ...at, value: median(values) })),
 		control,
@@ -597,6 +603,8 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 
 const SHOWN_APART = 10;
 
+const labelled = (kind: WorkerKind, row: string): string => (KINDS[kind].ownSampler === undefined ? row : `${row} (${KINDS[kind].ownSampler})`);
+
 const percent = (ratio: number | null | undefined): string => (ratio == null ? '–' : `×${ratio.toFixed(3)}`);
 
 const amount = (value: number | null, unit: RowSummary['unit']): string =>
@@ -611,7 +619,7 @@ function byGrammar(summary: PairedSummary, unit: RowSummary['unit']): string[] {
 	if (!rows.length) return [];
 	const comparisons = [...new Set(summary.rows.map((r) => r.versus))];
 	const versions = summary.versions.map((version) => version.name);
-	const keyOf = (r: { readonly grammar: string; readonly row: string }) => `${r.grammar} | ${r.row}`;
+	const keyOf = (r: { readonly kind: WorkerKind; readonly grammar: string; readonly row: string }) => `${r.grammar} | ${labelled(r.kind, r.row)}`;
 	const ratio = (key: string, versus: string): string => {
 		const r = rows.find((row) => keyOf(row) === key && row.versus === versus);
 		return r?.median == null || r.range === null ? '–' : `${percent(r.median)} [${percent(r.range.low)}–${percent(r.range.high)}]`;
@@ -661,10 +669,14 @@ export function summaryMarkdown(summary: PairedSummary): string {
 		lines.push('');
 	}
 	if (summary.rows.length) {
-		lines.push('## Rows', '', '| grammar | row | versus | base | other | pairs | median | range | noise floor | δ | decision |', '|---|---|---|---|---|---|---|---|---|---|---|');
+		const sampled = [...new Set(summary.rows.flatMap((r) => KINDS[r.kind].ownSampler ?? []))];
+		lines.push('## Rows', '');
+		for (const label of sampled)
+			lines.push(`A row marked ${label} is measured by each version's own validators, not the runner's, so its ratio moves with a change to the validators as well as to the product; it gates nothing.`, '');
+		lines.push('| grammar | row | versus | base | other | pairs | median | range | noise floor | δ | decision |', '|---|---|---|---|---|---|---|---|---|---|---|');
 		for (const r of summary.rows)
 			lines.push(
-				`| ${r.grammar} | ${r.row} | ${r.versus} | ${amount(r.base, r.unit)} | ${amount(r.other, r.unit)} | ${r.ratios.map(percent).join(' ') || '–'} | ${percent(r.median)} | ${r.range ? `${percent(r.range.low)}–${percent(r.range.high)}` : '–'} | ${r.floor === null ? '–' : `${(r.floor * 100).toFixed(1)}%`} | ${(r.delta * 100).toFixed(1)}% | ${r.decision} |`
+				`| ${r.grammar} | ${labelled(r.kind, r.row)} | ${r.versus} | ${amount(r.base, r.unit)} | ${amount(r.other, r.unit)} | ${r.ratios.map(percent).join(' ') || '–'} | ${percent(r.median)} | ${r.range ? `${percent(r.range.low)}–${percent(r.range.high)}` : '–'} | ${r.floor === null ? '–' : `${(r.floor * 100).toFixed(1)}%`} | ${(r.delta * 100).toFixed(1)}% | ${r.decision} |`
 			);
 		lines.push('');
 	}
@@ -733,11 +745,19 @@ export function summaryMarkdown(summary: PairedSummary): string {
 	}
 	if (summary.trees.length) {
 		const digest = ({ sha256, files }: { readonly sha256: string; readonly files: number }) => `${sha256.slice(0, 12)} (${files})`;
-		lines.push('## Tree fingerprints (sha256, first 12)', '', '| tree | commit | runtime source | compiled runtime | native and wasm | working-tree diff |', '|---|---|---|---|---|---|');
-		for (const { version, fingerprint: f } of summary.trees)
+		const installs = summary.trees.some((tree) => tree.installBytes !== undefined);
+		lines.push(
+			'## Tree fingerprints (sha256, first 12)',
+			'',
+			`| tree | commit | runtime source | compiled runtime | native and wasm | working-tree diff |${installs ? ' host install |' : ''}`,
+			`|---|---|---|---|---|---|${installs ? '---|' : ''}`
+		);
+		for (const { version, fingerprint: f, installBytes } of summary.trees) {
+			const install = installs ? ` ${Object.entries(installBytes ?? {}).map(([grammar, bytes]) => `${grammar} ${(bytes / MiB).toFixed(1)} MiB`).join(', ') || '–'} |` : '';
 			lines.push(
-				`| ${version} | \`${f.commit.slice(0, 9)}\` | ${digest(f.sections.runtimeSource)} | ${digest(f.sections.compiledRuntime)} | ${digest(f.sections.nativeAndWasm)} | ${f.workingTreeDiffSha256 === EMPTY_DIFF ? 'clean' : f.workingTreeDiffSha256.slice(0, 12)} |`
+				`| ${version} | \`${f.commit.slice(0, 9)}\` | ${digest(f.sections.runtimeSource)} | ${digest(f.sections.compiledRuntime)} | ${digest(f.sections.nativeAndWasm)} | ${f.workingTreeDiffSha256 === EMPTY_DIFF ? 'clean' : f.workingTreeDiffSha256.slice(0, 12)} |${install}`
 			);
+		}
 		lines.push('');
 	}
 	return lines.join('\n');

@@ -49,6 +49,7 @@ Iterating on performance needs answers in minutes. They should come from builds 
   - A landing gate is a CI ARM64 run of a pushed commit.
   - Every report names its CPU.
 - **Like for like.** Every version in a run is built with the same profile, RUSTFLAGS, toolchain and build path, or the runner refuses. One harness, the runner's own tree, measures every version. A tree's own copy of the harness never measures it.
+  - One exception: the `validation` kind times each version's own validators, because the validators ship with the version and their timing is what that kind asks about. Its ratios therefore move with a change to the validators as well as to the product. Its rows are labelled `version's own validator` in the summary and gate nothing, and the identity check on each bucket's result still holds.
 - **Benchmarks run built output.** Workers run with plain `node` on `dist`, never through tsx, which forces `keepNames` and adds a `defineProperty` per generated function.
 - **The output-identity gate stays.** A version whose renders or edits differ from the identity tree fails the run, and its timing tables are read only after each differing entry is explained.
 - **One fact, one derivation.** The runner reuses the checks and fingerprints below and does not copy them (§ What exists).
@@ -109,6 +110,20 @@ After the last sample, `capture()` runs again. A tree whose fingerprint moved du
 ### The protocol
 
 - **A row** is one workload measured one way (corpus parse, a split built-text row, construction, a held-tree mode, …). Rows are named and selected by name or by named sets. The default set holds the timed rows without forced GC.
+- **A worker kind** is the worker that measures a group of rows:
+
+  | kind | workload | rows |
+  |---|---|---|
+  | `corpus` | the corpus pipeline: parse, query, render, edits | `parseMs`, `queryMs`, `renderMs`, `editMs`, … |
+  | `built` | built-node text and its reads | `builtTextRereadMs`, `placedTextAgainMs`, … |
+  | `construction`, `list` | built Rust construction cases; the long list | `construction:<step>`; `editMs` |
+  | `render` | every parity render fixture's input, rendered by the version's engine | `fixtureRenderMs` |
+  | `hydration` | each corpus entry parsed straight into arena records by the version's addon, its root rendered | `recordParseMs`, `recordRenderMs`, `recordPipelineMs` |
+  | `memory`, `held-read`, `held-unread`, `held-dropped` | retained memory; trees held in each mode, from a GC-settled baseline | `heapUsedBytes`, `externalBytes`, `rssBytes`, heap and external apart so native memory reads apart from JS handles |
+  | `validation` | a pass of each validation bucket by the version's own validators (§ Constraints) | `validation:<phase>Ms` |
+  | `library` | the resident set after loading one grammar, then every grammar; uncalibrated, in bytes | `oneGrammarRssBytes`, `allGrammarsRssBytes` |
+
+  The `validation` and `library` kinds run only when named. The fingerprint table gives each grammar's host install, the bytes `npm pack` reports for what a consumer on this host installs, when the `library` kind runs.
 - **A pair** is one fresh process of a comparison's base and one of its other version, for one row, run back to back. The order alternates by pair, and the row order rotates by pair. A run takes its comparisons in turn, and each runs its own pairs under the sampling policy, so every ratio comes from adjacent processes.
 - **The window:**
   - A worker warms up for a fixed time, then runs a fixed number of batches.
@@ -123,10 +138,11 @@ After the last sample, `capture()` runs again. A tree whose fingerprint moved du
   - **Inconclusive:** two more pairs, up to nine in all. Then the row is decided by the median pair ratio and its seeded bootstrap range against the band. A range that straddles a band edge is reported inconclusive at δ, never resolved by more runs.
   - δ for a row is the larger of the row's declared δ and the machine's current noise floor for that row (below).
 - **The A/A control:**
-  - Each comparison starts and ends with one A/A pair (its base against itself) for one row of each worker kind: corpus, built, construction, held.
+  - Each comparison starts and ends with one A/A pair (its base against itself) for each worker kind the run plans, on that kind's first planned grammar.
   - Its ratios go in the run's receipts and in a noise-floor history kept per machine, under the tool's state directory locally and the run's artifact in CI.
   - The noise floor of a row kind is the 95th percentile of |log ratio| over that history's last N A/A pairs.
-- **Forced GC:** rows whose worker forces collection (the corpus worker's matched window, the retained-memory worker, the held-tree modes) form their own set. The default set leaves them out, and a run includes them by naming the set.
+  - A row's floor is its own grammar's where that grammar has one, otherwise the same row's floor on the grammar the run's A/A pairs measured. A row never goes without a floor.
+- **Forced GC:** rows whose worker forces collection (the corpus worker's matched window, the retained-memory worker, the held-tree modes, the validation buckets, the library's memory) form their own set. The default set leaves them out, and a run includes them by naming the set; the `validation` and `library` kinds still need naming.
 
 ### Contamination
 
@@ -196,7 +212,20 @@ Raw samples and receipts are kept as files beside the summary.
 | `paired-refs/reference/summarize.py` | `reference-summary.ts` in the tools package, on the shared statistics module, which the reference workflow runs once it has built the packages |
 | `paired-refs/reference/run.py`, `profile.py`, `fetch-corpora.py` | the oxc reference harness's runs, ported beside the phase scripts' diagnostic modes; `profile.py`'s folding of sampled stacks by phase is theirs |
 
-One statistics module serves the paired summary, the reference summary and `bench-storage`.
+One statistics module serves the paired summary and the reference summary.
+
+### Leaving `bench` and `bench-storage`
+
+| workload | home |
+|---|---|
+| `bench`, coordinate: every corpus root read and rendered as read | the `corpus` kind's `renderMs` |
+| `bench`, node: the parity render fixtures | the `render` kind, `fixtureRenderMs` |
+| `bench-storage`, native workflow: parse into records, render, pipeline | the `hydration` kind |
+| `bench-storage`, native workflow's retained memory | the `held-unread` kind in arena storage, which parses through `engine.parse` and so holds each tree's JS handle as a user does, where the native workflow called the addon's `parseRecords` bare |
+| `bench-storage --validation`: memory left after the validators finish | dropped: `--trajectory` on the `validation` kind reads memory after every batch, so a leak shows as growth, and every worker's peak RSS is in the summary |
+| `bench-storage --validation`: the three validation buckets by phase | the `validation` kind, `validation:<phase>Ms` |
+| `bench-storage --baseline`: the library's resident set and each grammar's host install | the `library` kind and the fingerprint table's host install column |
+| `benchmark-corpus.yml`, `benchmark-build.yml`, `benchmark-native.yml` | the paired-refs workflow, whose build jobs and build store replace the build and addon workflows |
 
 ## Order
 

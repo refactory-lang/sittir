@@ -20,33 +20,9 @@ One measurement: grammar, file, bytes, nodes, the best round in milliseconds, an
 
 A read node as the timing calls it: a node the slot readers reach (`wrappedNodesOf`), with its `$trivia` reader.
 
-### `packages/tools/src/profile/storage.ts::run`
-
-Runs either native parse/hydrate/render measurements or, with validation enabled, the canonical deep read, factory and IR validator buckets under both storages. Fresh workers keep engine caches independent; paired storage order alternates by round. Settings and complete workload fingerprints are checked before aggregation. The report discriminates native hydration from paired validation samples.
-
 ### `packages/tools/src/profile/storage-common.ts::median`
 
 The middle value of a sorted sample, or the mean of its two middle values. An empty sample is an error.
-
-### `packages/tools/src/profile/storage.ts::integer`
-
-Refuses non-integer or out-of-range benchmark settings before any subprocess is started.
-
-### `packages/tools/src/profile/storage.ts::StorageBenchOptions`
-
-Shared runner settings for grammar selection, rounds, warmup and measured iterations, idle gating and JSON output. Validation mode compares the three existing full-corpus validator buckets across object and arena storage. Native mode defaults to full depth and also accepts bounded depth and a corpus smoke limit; those controls cannot silently restrict validation mode.
-
-### `packages/tools/src/profile/storage.ts::retainedMemory`
-
-Summarizes signed baseline-to-retained deltas for the five process memory fields across native worker rounds. External memory and array buffers overlap and must not be added.
-
-### `packages/tools/src/profile/storage.ts::summarizeNativeHydration`
-
-Requires identical corpus, depth, eligible/root-record counts, render bytes/hash and stage-labelled refusal populations across native rounds. Summarizes each phase's per-round batch medians and signed retained-memory deltas, preserving ranges and time per eligible root.
-
-### `packages/tools/src/profile/storage.ts::runWorker`
-
-Runs a named native-hydration or validation-storage worker in a fresh GC-enabled production Node process after the optional idle gate. Records round and idle observations; startup and module imports stay outside worker timings.
 
 ### `packages/tools/src/profile/storage-common.ts::collectGarbage`
 
@@ -56,50 +32,6 @@ Requires exposed GC and gives native finalizers three GC/event-loop turns to set
 
 The corpus-entry count, UTF-8 byte count and SHA-256 of ordered names and sources used by native workflow workers. Round aggregation requires the same population fingerprint.
 
-### `packages/tools/src/profile/native-hydration.ts::NativeHydrationSample`
-
-A native worker's timed entry count, roots with a record, stage-labelled refusals, rendered output fingerprint, memory samples and the durations of each phase in `nativePhases`. Root counts do not count individual records or native allocations.
-
-### `packages/tools/src/profile/native-hydration.ts::NativeContext`
-
-The backend each measurement makes its native engine from (`withRecordEngine`), the ordered corpus and the GC-settling callback for a native workflow measurement. It carries no JS node wrappers or copied chunks.
-
-### `packages/tools/src/profile/native-hydration.ts::withRecordEngine`
-
-Makes a native engine from the backend and hands the callback its records parse (`parseRecords`) and its render of a read record (`arenaRenderAt`). It refuses an addon without them, and disposes the engine in a finally block, including on a parse or callback failure. Disposal is outside all recorded timers.
-
-### `packages/tools/src/profile/native-hydration.ts::nativePopulation`
-
-Parses every root into the arena on one engine, which keeps no tree, and samples GC-settled memory with every parse's records held. Then preflights the render of each root's record, fingerprints the output and records complete-workflow eligibility and stage-labelled refusals; a root whose parse left no record is refused at render. Refused inputs remain in the memory population and leave the timed population.
-
-### `packages/tools/src/profile/native-hydration.ts::sampleNativeHydration`
-
-Runs the retained-memory population and the parse/render workflow measurements, each on its own engine of the backend. Requires the native record entry points and transfers only parse answers, addresses and rendered strings.
-
-### `packages/tools/src/profile/native-hydration.ts::renderFingerprint`
-
-The framed SHA-256 and UTF-8 byte count of rendered roots in corpus order. Shared by preflight and iteration checks, all outside timing; a changed output fails the run.
-
-### `packages/tools/src/profile/native-hydration.ts::timeNativeWorkflow`
-
-Measures the records parse, which hydrates the arena, and the render of each root's record sequentially on a fresh engine per iteration, plus their total. Checks the rendered bytes and hash against the population's after timing; a root with no record or a changed output fails the run. No record inspection or chunk transfer occurs.
-
-### `packages/tools/src/profile/native-hydration.ts::nativePhases`
-
-The native report's phase keys, shared by sample initialization and summary aggregation (`summarizeNativeHydration`): parse, render and the total pipeline.
-
-### `packages/tools/src/profile/native-hydration-worker.ts::NativeHydrationOptions`
-
-A fresh worker's grammar, warmup and measured iteration counts, and optional corpus smoke limit.
-
-### `packages/tools/src/profile/native-hydration-worker.ts::NativeHydrationRun`
-
-A native hydration sample with grammar, fresh worker PID and ordered corpus fingerprint. The parent adds round and idle-gate provenance.
-
-### `packages/tools/src/profile/native-hydration-worker.ts::sampleNative`
-
-Loads the grammar's native hooks and corpus, then measures the native records parse and the render of each root's record in a fresh process without constructing wrapped nodes. Returns raw samples plus worker and corpus provenance.
-
 ### `packages/tools/src/profile/validation-storage-worker.ts::ValidationStorageOptions`
 
 One fresh worker's grammar, explicit parsed-node storage, warmup count and measured iteration count. It always exercises the full corpus and deep read validation.
@@ -108,21 +40,29 @@ One fresh worker's grammar, explicit parsed-node storage, warmup count and measu
 
 Selects storage through the canonical validation switch before loading an engine, then profiles the actual deep read, raw factory and IR validators. Warmup, GC and memory capture are outside measured samples. GC-settled process snapshots bracket the complete validation workload; peak RSS is the process-lifetime high-water mark, including startup, warmups and all three buckets. Settled deltas describe memory after validation rather than a retained AST population. Each timing sample records total validator time plus instrumented phases, semantic-result, candidate and rendered-output fingerprints. Drift between iterations fails the worker; worker exit bounds cached native engine lifetime.
 
+### `packages/tools/src/profile/validation-storage.ts::validationBuckets`
+
+The three validation buckets a sampler pass runs, in order: deep `read-render-parse`, raw `factory-render-parse` and `ir-render-parse`. Each is the middle part of a validation kind's row (`validation.<bucket>.<phase>Ms`).
+
+### `packages/tools/src/profile/validation-storage.ts::validationPhases`
+
+The timers of a bucket: `validator`, the whole bucket run, then each round-trip phase (`roundtripPhases`). Each is the step a `validation:<phase>Ms` row names.
+
+### `packages/tools/src/profile/validation-storage.ts::ValidationBucket`
+
+One of `validationBuckets`.
+
 ### `packages/tools/src/profile/validation-storage.ts::ValidationBucketSample`
 
 One canonical validator bucket's counts, semantic-result digest, ordered candidate/output facts, per-phase call/throw counts and raw iteration durations. Total validator time includes preparation and AST checks; phase durations describe narrower operations.
 
 ### `packages/tools/src/profile/validation-storage.ts::ValidationStorageRun`
 
-One fresh process's grammar, selected storage, PID, full ordered corpus fingerprint, all three validation bucket samples, GC-settled baseline/after memory snapshots and peak RSS in bytes. Memory is optional for historical samples recorded before this instrumentation. The parent adds round and idle-gate observations.
+One fresh process's grammar, selected storage, PID, full ordered corpus fingerprint, all three validation bucket samples, GC-settled baseline/after memory snapshots and peak RSS in bytes. Memory is optional for historical samples recorded before this instrumentation.
 
 ### `packages/tools/src/profile/validation-storage.ts::bucketFingerprint`
 
-The non-timing identity of a bucket: complete validator-result digest, counts, ordered cases and phase call/throw counts, with exact rendered bytes by default. Deep read comparisons may omit byte details across storage modes because native source folding and object reconstruction can preserve different whitespace while passing identical AST checks. Every iteration and same-storage round still uses exact output identity.
-
-### `packages/tools/src/profile/validation-storage.ts::summarizeValidationStorage`
-
-Requires all canonical buckets, identical ordered work, complete validation results and call/throw counts across modes, and exactly paired distinct rounds. Rendered bytes must be stable within each storage mode; factory and IR bytes must also agree across modes. Deep read byte fingerprints are retained for both modes because their production render paths can format whitespace differently. Medians summarize iterations within workers, then medians and ranges across rounds; no expected winner is encoded.
+The non-timing identity of a bucket: the complete validator-result digest, counts, ordered cases, rendered output and phase call/throw counts. The validation kind takes it as each bucket's entry, and the sampler refuses an iteration whose fingerprint differs from its first.
 
 ### `packages/tools/src/profile/hold-peers.ts::HoldOptions`
 
@@ -300,7 +240,7 @@ One worker's measurement: its batch count, each row's value per batch (keyed `<k
 
 ### `packages/tools/src/profile/paired-worker.ts::measure`
 
-Loads the grammar from the measured tree's `dist` and runs its workload: warmup by time (and at least the workload's own batches), then the timed window, or one measurement for a kind that isn't calibrated, then any samples the workload takes after the window. Samples of one part must give that part's first output identity, or it throws. Releases are untimed. With a trajectory asked for, it reads the process after each timed batch's yield, from the first timed batch on. With a CPU profile asked for, the inspector's profiler samples every `CPU_PROFILE_INTERVAL_MICROS` from the start of the timed window (or of a kind's one measurement) to its end, so loading, warmup and samples after the window stay out of it. Run as a process, it reads its request as JSON from its argument and writes its result to the request's file.
+Runs its kind's workload, which loads the grammar's engine from the measured tree's `dist` only if it needs one: warmup by time (and at least the workload's own batches), then the timed window, or one measurement for a kind that isn't calibrated, then any samples the workload takes after the window. Samples of one part must give that part's first output identity, or it throws. Releases are untimed. With a trajectory asked for, it reads the process after each timed batch's yield, from the first timed batch on. With a CPU profile asked for, the inspector's profiler samples every `CPU_PROFILE_INTERVAL_MICROS` from the start of the timed window (or of a kind's one measurement) to its end, so loading, warmup and samples after the window stay out of it. Run as a process, it reads its request as JSON from its argument and writes its result to the request's file.
 
 ### `packages/tools/src/profile/paired-worker.ts::TRAJECTORY_BATCHES`
 
@@ -364,7 +304,7 @@ A paired run: its versions, its comparisons, each `<other>/<base>` (every versio
 
 ### `packages/tools/src/profile/paired.ts::PairedSeams`
 
-What a test may stand in for: spawning a worker or a native calls run, the host's platform, isolated cores and memory, the noise-floor history file, reading the machine, the gate and the build path it gives, fingerprinting and its comparison, the check that the runner itself is built, and the master reference.
+What a test may stand in for: spawning a worker or a native calls run, the host's platform, isolated cores and memory, the noise-floor history file, reading the machine, the gate and the build path it gives, fingerprinting and its comparison, the check that the runner itself is built, the master reference, and a grammar's host install size.
 
 ### `packages/tools/src/profile/paired.ts::Receipt`
 
@@ -380,15 +320,15 @@ One row's A/A ratios on one version, the base of the comparisons they bracket, c
 
 ### `packages/tools/src/profile/paired.ts::PairedSummary`
 
-A run's result: CPU, node, V8, profile and pinned CPUs, the build path the gate agreed on, the versions and each tree's fingerprint before the run, every row, each version's median value of each row over its clean pairs in every comparison it ran in, the A/A control, the contaminated series with their reasons, the identity version with the entries where it differs from the base and what each version holds on them, the identity mismatches, the diagnostic runs, each version's median largest resident set per kind and grammar, over every worker of that version, calibration and A/A runs included, the CPU profiles taken and where each went, the trajectory runs (`TrajectorySummary`), the native calls runs, and the trees that changed during the run.
+A run's result: CPU, node, V8, profile and pinned CPUs, the build path the gate agreed on, the versions and each tree's fingerprint before the run (with each grammar's host install in bytes when the library kind ran), every row, each version's median value of each row over its clean pairs in every comparison it ran in, the A/A control, the contaminated series with their reasons, the identity version with the entries where it differs from the base and what each version holds on them, the identity mismatches, the diagnostic runs, each version's median largest resident set per kind and grammar, over every worker of that version, calibration and A/A runs included, the CPU profiles taken and where each went, the trajectory runs (`TrajectorySummary`), the native calls runs, and the trees that changed during the run.
 
 ### `packages/tools/src/profile/paired.ts::run`
 
-Measures built trees in interleaved pairs, every worker capped at half the machine's memory (`runCapped`). It checks the runner is built, gates and fingerprints the trees, holds peers if asked, then calibrates each calibrated kind and grammar on the base of every comparison (a rust-only kind runs on rust, when rust is among the grammars; the other kinds take one measurement). A comparison is `<other>/<base>`, named by `--versus`, or else each version against the first; every version must be in one, and no version is compared with itself or a comparison named twice. Each comparison's pairs take the count calibrated on its base, and their result files a directory of their own, so two comparisons sharing a base never write one file. A run given rows takes only the kinds `kindsOfRows` gives, hands every worker the rows, refuses with exit 2 after calibration a row no calibrated worker reported (`rowName`), and keeps only the named rows in its pairs and A/A controls; it refuses kinds named beside rows. An A/A run, which takes no comparison, times that many pairs of the first version against itself. An A/B run takes each comparison in turn: one A/A control pair of its base per kind on the first grammar, then the other against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's band widened by its noise floor over the earlier history and this run's clean A/A pairs so far, which are appended to the history once the run ends with every base's tree unchanged, every worker pinned as `pinnedCpus` says, each row's decision fixed at the first check that decides it, then a second control pair of its base. With diagnostic runs asked for, each kind and grammar then runs once more for each version; those runs join no receipt, row or identity check (`diagnostics.json` and the summary's own section). With CPU profiles asked for, each kind the run measures on a named grammar then runs once more for each version with the profiler on over its timed window (`measure`), into `profiles/<kind>-<grammar>-<version>.cpuprofile` of the output, its result beside it, joining no receipt, row or identity check either; a grammar the run does not measure is refused before any worker starts. With trajectories asked for, each calibrated kind the run measures on a named grammar then runs once more for each version, `TRAJECTORY_BATCHES` timed batches with a reading after each, into `trajectories/<kind>-<grammar>-<version>.json` of the output, joining no receipt, row or identity check either, under the same refusal. With native calls asked for, the corpus batch on each named grammar then runs once more for each version in each edit mode (`measureCalls`), into `calls/` of the output, joining no receipt, row or identity check either, under the same refusal. A row one of whose values is zero or below has no ratio: it stays inconclusive and asks for no more pairs. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails, a worker killed at the cap among them, ends the run with exit 2 and no summary, naming the worker's kind, version label and grammar. Exit 1 when the identity rule finds a mismatch (`judgeIdentity` over every worker) or a tree changed during the run; else 0.
+Measures built trees in interleaved pairs, every worker capped at half the machine's memory (`runCapped`). It checks the runner is built, gates and fingerprints the trees, holds peers if asked, then calibrates each calibrated kind and grammar on the base of every comparison (a rust-only kind runs on rust, when rust is among the grammars; the other kinds take one measurement). A comparison is `<other>/<base>`, named by `--versus`, or else each version against the first; every version must be in one, and no version is compared with itself or a comparison named twice. Each comparison's pairs take the count calibrated on its base, and their result files a directory of their own, so two comparisons sharing a base never write one file. A run given rows takes only the kinds `kindsOfRows` gives, hands every worker the rows, refuses with exit 2 after calibration a row no calibrated worker reported (`rowName`), and keeps only the named rows in its pairs and A/A controls; it refuses kinds named beside rows. An A/A run, which takes no comparison, times that many pairs of the first version against itself. An A/B run takes each comparison in turn: one A/A control pair of its base per kind on that kind's first planned grammar, then the other against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's band widened by its noise floor over the earlier history and this run's clean A/A pairs so far (its own grammar's floor, else the same row's floor on the grammar the kind's A/A pairs measured), which are appended to the history once the run ends with every base's tree unchanged, every worker pinned as `pinnedCpus` says, each row's decision fixed at the first check that decides it, then a second control pair of its base. With diagnostic runs asked for, each kind and grammar then runs once more for each version; those runs join no receipt, row or identity check (`diagnostics.json` and the summary's own section). With CPU profiles asked for, each kind the run measures on a named grammar then runs once more for each version with the profiler on over its timed window (`measure`), into `profiles/<kind>-<grammar>-<version>.cpuprofile` of the output, its result beside it, joining no receipt, row or identity check either; a grammar the run does not measure is refused before any worker starts. With trajectories asked for, each calibrated kind the run measures on a named grammar then runs once more for each version, `TRAJECTORY_BATCHES` timed batches with a reading after each, into `trajectories/<kind>-<grammar>-<version>.json` of the output, joining no receipt, row or identity check either, under the same refusal. With native calls asked for, the corpus batch on each named grammar then runs once more for each version in each edit mode (`measureCalls`), into `calls/` of the output, joining no receipt, row or identity check either, under the same refusal. A row one of whose values is zero or below has no ratio: it stays inconclusive and asks for no more pairs. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails, a worker killed at the cap among them, ends the run with exit 2 and no summary, naming the worker's kind, version label and grammar. When the library kind runs, each tree's host install of each of its grammars is read after the last fingerprint check, since `npm pack` writes into the tree. Exit 1 when the identity rule finds a mismatch (`judgeIdentity` over every worker) or a tree changed during the run; else 0.
 
 ### `packages/tools/src/profile/paired.ts::summaryMarkdown`
 
-The run's summary as Markdown: CPU, builds, the build path and the master reference's commit first, a "Not like for like" section before any table when an identity mismatch was found or a tree changed, the entries where the identity version differs from the base when it does, then the rows, the times and then the memory by grammar (a ratio and range per comparison, a value per version), the A/A control by version, the largest resident sets (a column per version), the contaminated series, the CPU profiles, the native calls (`callsTable`), the diagnostic runs and each tree's fingerprint.
+The run's summary as Markdown: CPU, builds, the build path and the master reference's commit first, a "Not like for like" section before any table when an identity mismatch was found or a tree changed, the entries where the identity version differs from the base when it does, then the rows (a row measured by each version's own sampler carrying its kind's label, with a note that it gates nothing), the times and then the memory by grammar (a ratio and range per comparison, a value per version), the A/A control by version, the largest resident sets (a column per version), the contaminated series, the CPU profiles, the native calls (`callsTable`), the diagnostic runs and each tree's fingerprint, with each grammar's host install when the library kind ran.
 
 ### `packages/tools/src/profile/paired-reference.ts::REFERENCE_LOCK`
 
@@ -440,7 +380,7 @@ A `Decision` as a row words it: a row measured in bytes says `larger` and `small
 
 ### `packages/tools/src/profile/paired-kinds.ts::WorkerKind`
 
-One workload a paired worker measures, in a process of its own: `corpus` (parse, render, edit, release, query, whole read and the leaf-text phases), `built` (the built side's batch), `construction` (the Rust construction cases, then the parsed long list after them), `list` (the parsed long list alone), `memory` (the retained population) and `held-read`, `held-unread`, `held-dropped` (every corpus entry parsed and held, read or not, or read and dropped).
+One workload a paired worker measures, in a process of its own: `corpus` (parse, render, edit, release, query, whole read and the leaf-text phases), `built` (the built side's batch), `construction` (the Rust construction cases, then the parsed long list after them), `list` (the parsed long list alone), `render` (every parity render fixture's input), `hydration` (each corpus entry parsed into arena records and its root rendered, through the addon), `memory` (the retained population), `held-read`, `held-unread`, `held-dropped` (every corpus entry parsed and held, read or not, or read and dropped), `validation` (a pass of each validation bucket by the version's own validators) and `library` (the resident set after loading one grammar, then every grammar).
 
 ### `packages/tools/src/profile/paired-kinds.ts::HeldMode`
 
@@ -448,7 +388,7 @@ How a held-tree kind holds its trees, as `held-trees.mjs` names the modes.
 
 ### `packages/tools/src/profile/paired-kinds.ts::KindTraits`
 
-What the run loop needs to know of a kind: the one grammar it measures if it measures only one, whether it times a calibrated window of batches or takes one measurement, whether it forces collection (and so stays out of a run unless asked for), the unit of its rows and, for a held-tree kind, its mode.
+What the run loop needs to know of a kind: the one grammar it measures if it measures only one, whether it times a calibrated window of batches or takes one measurement, whether it forces collection (and so stays out of a run unless asked for), the unit of its rows, for a held-tree kind its mode, whether it runs only when named, whether its rows are steps named `<kind>:<step>`, the fixed rows it reports, and, for a kind measured by each version's own sampler, the label its rows carry.
 
 ### `packages/tools/src/profile/paired-kinds.ts::KINDS`
 
@@ -456,19 +396,27 @@ Every worker kind's traits, in the order a run takes them.
 
 ### `packages/tools/src/profile/paired-kinds.ts::selectedKinds`
 
-The kinds a run names, refusing an unknown one, or with none named every kind that forces no collection, plus the others when forced collection is asked for.
+The kinds a run names, refusing an unknown one, or with none named every kind that forces no collection and runs without being named, plus the forced-collection kinds when forced collection is asked for. The validation and library kinds run only when named.
 
 ### `packages/tools/src/profile/paired-kinds.ts::grammarsOf`
 
 The grammars of a run a kind measures: all of them, or only its own when it has one.
 
-### `packages/tools/src/profile/paired-kinds.ts::CONSTRUCTION_ROW`
-
-The prefix that names a construction step among a run's rows, as the CI harness named it: `construction:buildMs`.
-
 ### `packages/tools/src/profile/paired-kinds.ts::rowName`
 
-The name a worker's row goes by among a run's rows: its last step (a construction case row times every case, so one name covers the step in all of them), behind `CONSTRUCTION_ROW` for the construction kind.
+The name a worker's row goes by among a run's rows: its last part, behind `<kind>:` for a kind whose rows are steps (construction, validation), so one name covers that step in every case or bucket.
+
+### `packages/tools/src/profile/paired-kinds.ts::stepKindOf`
+
+The kind a `<kind>:<step>` row names, or undefined for a row with no `:`. A name before the `:` that is no kind whose rows are steps throws, listing the kinds that have them.
+
+### `packages/tools/src/profile/paired-kinds.ts::fixedRowKindOf`
+
+The kind whose fixed rows include the row (`render`, `hydration`, `library`), or undefined.
+
+### `packages/tools/src/profile/paired-kinds.ts::kindOrder`
+
+The given kinds in `KINDS` order, each once.
 
 ### `packages/tools/src/profile/paired-workloads.ts::EntryHashes`
 
@@ -480,7 +428,7 @@ One batch or measurement: each row's value, the output identity every sample of 
 
 ### `packages/tools/src/profile/paired-workloads.ts::Workload`
 
-How a kind is measured. A calibrated one has a warmup batch (its own sample unless it names one, with a least number of batches), the timed sample, and samples taken after the window. The others have a warmup, if any, and one measurement.
+How a kind is measured. A calibrated one has a warmup batch (its own sample unless it names one, with a least number of batches), the timed sample (which may be asynchronous), and samples taken after the window. The others have a warmup, if any, and one measurement.
 
 ### `packages/tools/src/profile/paired-workloads.ts::Engine`
 
@@ -516,11 +464,11 @@ A grammar's corpus, each entry's name and source, from the JSON beside the batch
 
 ### `packages/tools/src/profile/paired-workloads.ts::kindsOfRows`
 
-The worker kinds a run's rows need, in `KINDS` order: the corpus and built kinds as `workersOf` sorts the plain names, the construction kind when a name carries `CONSTRUCTION_ROW`.
+The worker kinds a run's rows need, in `KINDS` order: a step row's kind (`stepKindOf`), a fixed row's kind (`fixedRowKindOf`), and the corpus and built kinds as `workersOf` sorts the remaining names.
 
 ### `packages/tools/src/profile/paired-workloads.ts::workload`
 
-The workload of a request's kind, over the batch modules (`corpus-batch.mjs`, `built-text.mjs`, `construction-cases.mjs`, `held-trees.mjs`). The corpus kind skips the renders and edits no named row times (`corpusPhasesOf`). The corpus kind with forced collection, when it renders, times the pipeline again, count batches after two settled GCs (`matchedPipelineMs`), so every version starts that window just after its dead trees are reclaimed. The construction kind times every case once a batch, in an order rotated by batch, then the long list after the cases (`longList.`) unless rows are named; its entries are the cases and that list. Memory and held kinds report the heap-plus-external and resident-set deltas in bytes.
+The workload of a request's kind, over the batch modules (`corpus-batch.mjs`, `built-text.mjs`, `construction-cases.mjs`, `held-trees.mjs`). The corpus kind skips the renders and edits no named row times (`corpusPhasesOf`). The corpus kind with forced collection, when it renders, times the pipeline again, count batches after two settled GCs (`matchedPipelineMs`), so every version starts that window just after its dead trees are reclaimed. The construction kind times every case once a batch, in an order rotated by batch, then the long list after the cases (`longList.`) unless rows are named; its entries are the cases and that list. The render kind renders every parity render fixture's input with the version's engine. The hydration kind parses each corpus entry into arena records through the version's addon, on a fresh native engine each batch, and renders its root; the entries that refuse are left out once, before the window. The validation kind runs the version's own validation sampler from its `dist`, one pass of each bucket a batch, each bucket's `bucketFingerprint` as its entry. The library kind reads the resident set after a collection, first with its grammar's engine loaded and a sample parsed and rendered, then with every stable grammar's. Memory and held kinds report heap used, external and resident-set deltas in bytes, heap and external apart. The engine is created on first use, so a kind that needs none creates none.
 
 ### `packages/tools/src/profile/paired-workloads.ts::TreeRequest`
 

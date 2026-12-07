@@ -2173,7 +2173,7 @@ The gate's reading of a report: each accepted shape's count in each grammar agai
 
 ### `packages/tools/src/validate/storage-parity.ts::StorageParityOptions`
 
-The grammars to compare (none named: every stable grammar, as `bench-storage` reads them) and whether to print the report and its verdict as JSON.
+The grammars to compare (none named: every stable grammar) and whether to print the report and its verdict as JSON.
 
 ### `packages/tools/src/validate/storage-parity.ts::ACCEPTED_DIFFERENCES`
 
@@ -2193,4 +2193,4 @@ Gives each difference to the first accepted shape it matches and counts them per
 
 ### `packages/tools/src/validate/storage-parity.ts::run`
 
-The `sittir tool storage-parity` command. It compares the two storages on each grammar's validation corpus (`loadCorpusEntries`, what `bench-storage --validation` reads) and prints, for each check, how many of its units are apart, then each accepted count against its ceiling and each unaccepted difference with both storages' answers (or the report and its verdict as JSON). It exits 1 unless the verdict passes.
+The `sittir tool storage-parity` command. It compares the two storages on each grammar's validation corpus (`loadCorpusEntries`, what the paired runner's validation kind reads) and prints, for each check, how many of its units are apart, then each accepted count against its ceiling and each unaccepted difference with both storages' answers (or the report and its verdict as JSON). It exits 1 unless the verdict passes.

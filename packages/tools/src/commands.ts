@@ -34,11 +34,6 @@ import {
 	type ValidationReport
 } from './validate/validation-report.ts';
 
-/**
- * The `validate` CLI namespace only ever validates against native — js/all
- * backend selection was removed (see `tool bench`/`tool probe-kind` for the
- * separate js-vs-native comparison diagnostics, which are unaffected).
- */
 export const ALL_CLI_BACKENDS = ['native'] as const;
 export type CliBackend = (typeof ALL_CLI_BACKENDS)[number];
 type ProbeTraceFn = (

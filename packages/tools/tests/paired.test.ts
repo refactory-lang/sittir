@@ -516,6 +516,30 @@ describe('the paired run', () => {
 		expect(markdown).toContain(`| regex | corpus | feature | ${TRAJECTORY_BATCHES} | 200.0 → ${200 + last}.0 (${200 + last}.0) | 10.0 → 10.0 | 1.0 → 1.0 | 0 → ${last} | minor 2.00 (1.000 ms) |`);
 	});
 
+	it("labels the rows each version's own validator measures, which gate nothing", async () => {
+		const h = harness({ time: () => 100, rows: () => ['validation.read-render-parse.validatorMs'] });
+		expect(await run(options(h.out, { kinds: ['validation'] }), h.seams)).toBe(0);
+		const markdown = readFileSync(join(h.out, 'summary.md'), 'utf8');
+		expect(markdown).toContain("| regex | validation.read-render-parse.validatorMs (version's own validator) | feature/master |");
+		expect(markdown).toContain("A row marked version's own validator is measured by each version's own validators");
+		const plain = harness({ time: () => 100 });
+		await run(options(plain.out), plain.seams);
+		expect(readFileSync(join(plain.out, 'summary.md'), 'utf8')).not.toContain("version's own validator");
+	});
+
+	it("puts each tree's host install bytes in the fingerprint table when the library's memory is measured", async () => {
+		const sized: string[] = [];
+		const installSize = (tree: string, grammar: string): number => (sized.push(`${tree} ${grammar}`), tree === '/t/feature' ? 3 * MiB : 2 * MiB);
+		const h = harness({ time: () => 100, rows: () => ['library.oneGrammarRssBytes'] });
+		expect(await run(options(h.out, { kinds: ['library'] }), { ...h.seams, installSize })).toBe(0);
+		expect(sized).toEqual(['/t/master regex', '/t/feature regex']);
+		expect(h.summary().trees.map((tree) => tree.installBytes)).toEqual([{ regex: 2 * MiB }, { regex: 3 * MiB }]);
+		expect(readFileSync(join(h.out, 'summary.md'), 'utf8')).toContain('| feature | `feature00` | 111111111111 (10) | 222222222222 (20) | 333333333333 (3) | 444444444444 | regex 3.0 MiB |');
+		const plain = harness({ time: () => 100 });
+		await run(options(plain.out), { ...plain.seams, installSize });
+		expect(sized).toHaveLength(2);
+	});
+
 	it('refuses a trajectory on a grammar the run does not measure', async () => {
 		const h = harness({ time: () => 100 });
 		await expect(run(options(h.out, { trajectory: ['python'] }), h.seams)).rejects.toThrow('--trajectory python names a grammar the run does not measure');
@@ -546,6 +570,16 @@ describe('the paired run', () => {
 		expect(row.decision).toBe('equal');
 		expect(row.floor).toBeCloseTo(0.2, 10);
 		expect(row.delta).toBeCloseTo(0.2, 10);
+	});
+
+	it("gives a row whose grammar has no floor of its own the row's floor on the grammar its kind's A/A pairs measured", async () => {
+		const h = harness({ time: (request) => (isFeature(request) && request.grammar === 'rust' ? 105 : 100) });
+		appendNoiseHistory(h.seams.history!, Array.from({ length: 20 }, () => ({ at: '2000-01-01', cpu: 'test cpu', grammar: 'regex', row: 'corpus.parseMs', ratio: 1.2 })));
+		expect(await run(options(h.out, { grammars: ['regex', 'rust'] }), h.seams)).toBe(0);
+		const rust = h.summary().rows.find((row) => row.grammar === 'rust')!;
+		expect(rust.ratios.every((ratio) => Math.abs(ratio - 1.05) < 1e-9)).toBe(true);
+		expect(rust.floor).toBeCloseTo(0.2, 10);
+		expect(rust.decision).toBe('equal');
 	});
 
 	it("appends each run's clean A/A ratios, and none of a contaminated pair or a moved base", async () => {

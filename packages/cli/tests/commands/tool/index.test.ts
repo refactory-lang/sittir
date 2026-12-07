@@ -6,8 +6,6 @@ const EXPECTED = [
 	'assemble-shape-census',
 	'ast-diff',
 	'backer-parity',
-	'bench',
-	'bench-storage',
 	'bindings-inventory',
 	'bootstrap-grammar',
 	'cargo-test-tally',

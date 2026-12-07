@@ -1,4 +1,4 @@
-// Usage: ARENA=<true|false> ARENA_ONLY=<true|false> IDENTITY=<tree> ROWS='<row> ...' BUILT_PROFILE='<grammar> ...' TRAJECTORY='<grammar> ...' CALLS='<grammar> ...' node paired-args.mjs <refs.json> <trees-dir>
+// Usage: ARENA=<true|false> ARENA_ONLY=<true|false> IDENTITY=<tree> ROWS='<row> ...' KINDS='<kind> ...' BUILT_PROFILE='<grammar> ...' TRAJECTORY='<grammar> ...' CALLS='<grammar> ...' node paired-args.mjs <refs.json> <trees-dir>
 // Prints the arguments of `sittir tool paired-refs` for a paired-refs run, one
 // per line: every tree refs.json names (resolve-refs.sh: the merge base unless
 // its code equals master's, master, feature and the candidates) as a version
@@ -6,15 +6,17 @@
 // arena storage too (with ARENA_ONLY, in arena storage alone); the comparisons
 // the paired-refs summary reports (--versus); the identity tree, base meaning
 // master when master stands for the merge base, read in object storage when
-// that is measured; the cargo profile; the rows, or with none every row and
-// the forced-collection work (--gc); the grammars profiled (--cpu-profile);
+// that is measured; the cargo profile; the rows, or with none the named
+// kinds (--kinds) or else every kind a run takes unnamed, and the
+// forced-collection work (--gc); the grammars profiled (--cpu-profile);
 // the grammars whose trajectories are read (--trajectory); and the grammars
 // whose native calls are counted (--calls).
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-export function pairedArgs({ refs, trees, arena, arenaOnly, identity, rows, profiled, traced, called }) {
+export function pairedArgs({ refs, trees, arena, arenaOnly, identity, rows, kinds, profiled, traced, called }) {
 	if (arenaOnly && !arena) throw new Error('arena-only measures arena storage alone, so it needs arena');
+	if (rows.length && kinds.length) throw new Error('a run names rows or kinds, not both');
 	const base = refs.baseCodeEqualsMaster ? 'master' : 'base';
 	const candidates = Object.keys(refs.candidates);
 	const refTrees = [...(refs.baseCodeEqualsMaster ? [] : ['base']), 'master', 'feature'];
@@ -47,7 +49,7 @@ export function pairedArgs({ refs, trees, arena, arenaOnly, identity, rows, prof
 		measured.has(named) ? named : `${named}-arena`,
 		'--profile',
 		refs.profile,
-		...(rows.length ? ['--rows', ...rows] : ['--gc']),
+		...(rows.length ? ['--rows', ...rows] : [...(kinds.length ? ['--kinds', ...kinds] : []), '--gc']),
 		...(profiled.length ? ['--cpu-profile', ...profiled] : []),
 		...(traced.length ? ['--trajectory', ...traced] : []),
 		...(called.length ? ['--calls', ...called] : [])
@@ -64,6 +66,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
 		arenaOnly: process.env.ARENA_ONLY === 'true',
 		identity: process.env.IDENTITY || 'base',
 		rows: words('ROWS'),
+		kinds: words('KINDS'),
 		profiled: words('BUILT_PROFILE'),
 		traced: words('TRAJECTORY'),
 		called: words('CALLS')
