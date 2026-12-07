@@ -1,4 +1,4 @@
-// Usage: node --expose-gc waiting-trees.mjs <tree> <grammar> <storage> <out.json> <hold-grammar> <held>
+// Usage: node --expose-gc docs/superpowers/probes/2026-10-23-engine-dylib-migration/waiting-trees.mjs <tree> <grammar> <storage> <out.json> <hold-grammar> <held>
 // Holds <held> live trees of <hold-grammar> (their roots in an array), then
 // times <grammar>'s corpus batch (parse, then render) with a full GC and a
 // yield after every batch, outside the timed windows, so the only trees alive
@@ -7,12 +7,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { performance } from 'node:perf_hooks';
-import { cpuModel } from '../../arena-benchmark-cpu.mjs';
+import { cpuModel } from '../../../../scripts/ci/arena-benchmark-cpu.mjs';
 import path from 'node:path';
 const [root, grammar, nodeStorage, out, holdGrammar, heldArg] = process.argv.slice(2);
 const held = Number(heldArg);
 const here = path.dirname(new URL(import.meta.url).pathname);
-const corpusOf = (g) => JSON.parse(readFileSync(path.join(here, '..', `corpus-${g}.json`), 'utf8'));
+const corpusOf = (g) => JSON.parse(readFileSync(path.join(here, '../../../../scripts/ci/paired-refs', `corpus-${g}.json`), 'utf8'));
 const load = async (g) => (await import(`${root}/packages/${g}/dist/index.js`)).default.createEngine({ nodeStorage });
 const engine = await load(grammar);
 const holder = holdGrammar === grammar ? engine : await load(holdGrammar);

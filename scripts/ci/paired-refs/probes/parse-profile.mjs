@@ -1,7 +1,6 @@
 // Usage: node --expose-gc parse-profile.mjs <tree> <grammar> <storage> <out-prefix> <batches>
-// Times <grammar>'s corpus batch (parse, then render) as waiting-trees.mjs does
-// with no trees held: a full GC and a yield after every batch, outside the
-// timed windows. Records a CPU profile of the timed batches only (inspector
+// Times <grammar>'s corpus batch (parse, then render) with a full GC and a
+// yield after every batch, outside the timed windows. Records a CPU profile of the timed batches only (inspector
 // Profiler, 50 us sampling) as <out-prefix>.cpuprofile, and the medians as
 // <out-prefix>.json.
 import { readFileSync, writeFileSync } from 'node:fs';
