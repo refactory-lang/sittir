@@ -7440,6 +7440,31 @@
               "slot": "body"
             }
           ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": "alternative",
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "else_clause",
+          "slot": "body",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "if_statement",
+              "slot": "alternative"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
+            }
+          ]
         }
       ]
     },

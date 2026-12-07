@@ -208,6 +208,7 @@
 (if_statement consequence: (statement_block statements: (_) @statements))
 (if_statement consequence: (_) @statements)
 (if_statement alternative: (else_clause body: (statement_block statements: (_) @alternative)))
+(if_statement alternative: (else_clause body: (if_statement) @alternative))
 (if_statement alternative: (else_clause body: (_) @alternative))
 (for_statement) @statement.loop.counted
 (for_statement body: (statement_block statements: (_) @statements))

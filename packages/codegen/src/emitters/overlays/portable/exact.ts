@@ -2,7 +2,7 @@ import { nullaryBuilt, portablePathHasFacts, readableEntries, readableFlags, tex
 import type { PortableBuildArm } from '@sittir/types';
 import { type ModelNode, type ModelSlot, type SlotModel } from '../../../bindings/facts.ts';
 import { derive, levelSlots, type Derivation, type Scalar } from '../../../bindings/derive.ts';
-import { capturedKinds, concreteKinds, entryRoutes, guaranteedBy, modelNode, readEntriesLookup, valueTokensOf, type ReadEntry, type SlotStep } from '../../../bindings/routes.ts';
+import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, modelNode, readEntriesLookup, valueTokensOf, type ReadEntry, type SlotStep } from '../../../bindings/routes.ts';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { findKindEntry, fixedTextKinds } from '../../kind-discriminant.ts';
 import type { PortableTypedInput } from './typed.ts';
@@ -252,7 +252,7 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 				const refined = refinedBy(model, list, entry);
 				for (const route of entry.slots) {
 					if (route.name !== name || route.flag === true) continue;
-					const except = new Set(route.route === 'slot' ? (route.except ?? []) : []);
+					const except = new Set(exceptOf(route));
 					const slotKinds = route.route === 'kind' ? [route.kind] : route.route === 'slot' || route.route === 'nested' ? (route.slot?.kinds ?? []).filter((k) => !except.has(k)) : [];
 					const last = route.path?.at(-1);
 					const owner = last === undefined ? undefined : modelNode(model, last.owner);

@@ -2256,7 +2256,7 @@ The holder slot a nested capture names, when the capture reads that slot through
 
 ### `packages/codegen/src/bindings/routes.ts::NestedRoute`
 
-The `nested` form of a `SlotRoute`: a slot of a `parent` reached through the `via` kinds and found by its selector, with `kinds` where captures of one slot at one path were joined.
+The `nested` form of a `SlotRoute`: a slot of a `parent` reached through the `via` kinds and found by its selector, with `kinds` where captures of one slot at one path were joined, or where `oneBuildPerSlot` keeps a named capture built beside a list, and `except` where it captures any kind and its siblings take some (`excludingSiblings`).
 
 ### `packages/codegen/src/bindings/routes.ts::capturedKinds`
 
@@ -2268,7 +2268,7 @@ Joins the `nested` routes of one slot that land on one path with one arity, each
 
 ### `packages/codegen/src/bindings/routes.ts::oneBuildPerSlot`
 
-Marks the routes of a slot that the read takes and no build does. A slot's routes form a group when each comes from a capture of its own and they part at one grammar slot, each through kinds the others don't reach: the forms that grammar slot holds. A route holds a list when the vocabulary takes the slot as a list (`listed`, from the slot's declared arity) and its grammar slot holds many nodes, directly or through a chain to a list. Where one of them holds a list, every route that holds one node is `readOnly`: typescript's `for (;;) x();` reads `statements: [x()]` through the bare route, and every build makes the block that the other route reads through. A `slot` route that holds one node and whose captures name kinds (`named`, the kinds `slotsOf` finds those captures land on) splits instead: a route of those kinds stays built, stamped with them (`kinds`), and the slot's other kinds go to a route that is `readOnly`, so the slot reads every kind it read before. The built route builds the slot's only item when it is one of those kinds (`facts.ts::buildsOnlyItem`): rust's `else if c {}` and typescript's `(else_clause body: (if_statement) @statements)`, beside whose wildcard capture `else x();` still reads and builds braced. A slot the vocabulary takes as one value has no list form, so all its routes stay built: typescript's `exportClause` places the `export_clause` node whole, though that node holds the list of specifiers. Routes that each hold a list all stay built, and the build picks among them by what the items fit (rust's parameter list and its receiver form; python's indented and inline suites, where the grammar slot's default subtype breaks a tie). Several routes from one capture (a slot held through a split copy and the kind it shows as) are no group.
+Marks the routes of a slot that the read takes and no build does. A slot's routes form a group when each comes from a capture of its own and they part at one grammar slot, each through kinds the others don't reach: the forms that grammar slot holds. A route holds a list when the vocabulary takes the slot as a list (`listed`, from the slot's declared arity) and its grammar slot holds many nodes, directly or through a chain to a list. Where one of them holds a list, every route that holds one node is `readOnly`: typescript's `for (;;) x();` reads `statements: [x()]` through the bare route, and every build makes the block that the other route reads through. A `slot` route that holds one node and whose captures name kinds (`named`, the kinds `slotsOf` finds those captures land on) splits instead: a route of those kinds stays built, stamped with them (`kinds`), and the slot's other kinds go to a route that is `readOnly`, so the slot reads every kind it read before. The built route builds the slot's only item when it is one of those kinds (`facts.ts::buildsOnlyItem`): rust's `else if c {}`. A `nested` route takes the same split from its captures. A route that captures named kinds stays built, stamped with them, and a route that captures any kind (`capturesAny`) is `readOnly`, with its siblings' kinds already excluded (`excludingSiblings`). So typescript's `(if_statement alternative: (else_clause body: (if_statement) @alternative))` builds an else-if bare, and beside it the wildcard capture still reads `else x();` and builds it braced. A slot the vocabulary takes as one value has no list form, so all its routes stay built: typescript's `exportClause` places the `export_clause` node whole, though that node holds the list of specifiers. Routes that each hold a list all stay built, and the build picks among them by what the items fit (rust's parameter list and its receiver form; python's indented and inline suites, where the grammar slot's default subtype breaks a tie). Several routes from one capture (a slot held through a split copy and the kind it shows as) are no group.
 
 ### `packages/codegen/src/bindings/routes.ts::writesText`
 
@@ -2293,6 +2293,18 @@ The text of a member the kind's own form spells: for a `kind` route marked `spel
 ### `packages/codegen/src/bindings/routes.ts::ReadEntry::splitClone`
 
 The split clone of the entry's literal claim (`facts.ts::literalClaimOf`), on an entry read on any other form. The clone is the kind the claim's path names (`names.ts::boundKindName`) when the model has it as a split (`ModelNode.splitFrom`). python's `((method_declaration name: (identifier) @_name) @declaration.member.constructor (#eq? @_name "__init__"))` claims `method_declaration`, an alias of `function_definition`, and its clone `constructor_declaration` is split from `function_definition`, so the claim's forms never reach the clone. The parser reads the claimed text only as the clone. So the entry keeps its read test, but it builds no arm on a path where the clone has one (`portableBuildTable`).
+
+### `packages/codegen/src/bindings/routes.ts::excludingSiblings`
+
+Gives a `nested` route that captures any kind (`capturesAny`) the `except` a `slot` route gets: the kinds its sibling routes of the same slot take where it lands. That means the kind a deeper sibling enters at the next step, and the kinds a sibling at the same path captures by name, so no node is read through two routes. Typescript's else body reads `if_statement` through the else-if capture, `statement_block` through the block's statements, and any other statement through `(_)`, which excludes the first two. It runs after the check that refuses a slot routed both through a kind and deeper through it, and before `oneBuildPerSlot`, which then tells the routes' forms apart.
+
+### `packages/codegen/src/bindings/routes.ts::exceptOf`
+
+The kinds a route leaves to its siblings: a `slot` or `nested` route's `except`, and none for any other route. The build table's `reads`, the exact read sets and the typed read take it from here, so both route forms exclude alike.
+
+### `packages/codegen/src/bindings/routes.ts::capturesAny`
+
+Whether a `nested` route takes whatever its slot holds: it captures no named kind (a capture by field or position) or the wildcard `_`. Such a route is the one `excludingSiblings` narrows, and the one `oneBuildPerSlot` makes read only beside a route that holds a list.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::DeclaredAlias`
 

@@ -197,6 +197,8 @@ const MODEL = [
 	node('block_x', [slot('statements', ['_stmt_x'], { required: false, multiple: true })]),
 	node('expr_x', [slot('value', ['expr'])]),
 	node('if_x', [slot('condition', ['expr'])]),
+	node('cond_x', [slot('alt', ['else_x'], { required: false })]),
+	node('else_x', [slot('body', ['_stmt_x'])]),
 	node('loop_y', [slot('body', ['_stmt_y'])]),
 	node('_stmt_y', [], { modelType: 'supertype', subtypes: ['block_x', '_decl_y'] }),
 	node('_decl_y', [], { modelType: 'supertype', subtypes: ['expr_x', 'if_x'] }),
@@ -991,6 +993,30 @@ describe("keptKinds over a supertype the slot holds", () => {
 			expect.objectContaining({ route: 'nested', path: [{ owner: 'loop_x', slot: 'body' }, { owner: 'block_x', slot: 'statements' }] })
 		]);
 		expect(statements?.[1]).not.toHaveProperty('readOnly');
+	});
+
+	it("routes a slot nested in a container as it routes the container's own slot: the block's statements and the named if build, and any other statement reads only, excluding its siblings' kinds", async () => {
+		const routes = resolveRoutes(
+			await grammar(
+				[
+					'(cond_x) @expression.tuple',
+					'(cond_x alt: (else_x body: (block_x statements: (_) @statements)))',
+					'(cond_x alt: (else_x body: (if_x) @statements))',
+					'(cond_x alt: (else_x body: (_) @statements))'
+				].join('\n')
+			)
+		);
+		const body = [
+			{ owner: 'cond_x', slot: 'alt' },
+			{ owner: 'else_x', slot: 'body' }
+		];
+		const statements = routes.slots.get('cond_x')?.filter((m) => m.name === 'statements');
+		expect(statements).toEqual([
+			expect.objectContaining({ route: 'nested', path: [...body, { owner: 'block_x', slot: 'statements' }] }),
+			expect.objectContaining({ route: 'nested', kinds: ['if_x'], path: body }),
+			expect.objectContaining({ route: 'nested', except: ['block_x', 'if_x'], readOnly: true, path: body })
+		]);
+		expect(statements?.slice(0, 2).some((m) => m.readOnly === true)).toBe(false);
 	});
 
 	it("keeps every form that holds a list building, a list held through its slot's wrapper included, so the build picks among them by what the items fit, beside a grammar slot the bindings drop", async () => {

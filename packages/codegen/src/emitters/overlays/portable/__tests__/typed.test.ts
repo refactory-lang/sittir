@@ -142,3 +142,18 @@ describe('emitPortableTyped, python', () => {
 		expect(python.source).toMatch(/function CallAsExpressionCall\d*\$function\(this: Held<T\.Call\.Parsed>\) \{\n\treturn read\(without\(this\[low\]\.function\(\), TSKindId\.Attribute\)\);\n\}/);
 	});
 });
+
+describe('emitPortableTyped, typescript', () => {
+	let typescript: PortableTypedOutput;
+
+	beforeAll(async () => {
+		const generated = await generate({ grammar: 'typescript', outputDir: `${tmpdir()}/sittir-portable-typed-typescript/src` });
+		if (generated.portableTyped === undefined) throw new Error('typescript emitted no typed module');
+		typescript = generated.portableTyped;
+	}, 120_000);
+
+	it("reads a nested capture that names one kind in a list slot as a list of that kind: an else-if is the if's alternative of one if", () => {
+		const body = /function IfStatementAsStatementIf\d*\$alternative\(this: Held<T\.IfStatement\.Parsed>\) \{\n([^]*?)\n\}/.exec(typescript.source)?.[1];
+		expect(body).toContain('listed(read(of(stored<T.ElseClause.Parsed | undefined>(this[low], "_alternative")?.body(), TSKindId.IfStatement)))');
+	});
+});
