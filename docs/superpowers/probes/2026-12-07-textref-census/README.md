@@ -1,6 +1,6 @@
 # TextRef census
 
-Phase 0 of the maintainer's brief for record deduplication and common text references (`docs/superpowers/notes/2026-12-07-record-deduplication-brief.md`): where a parsed read's words go on current master, what the navigation runs hold, which code reads each fact, and what a text reference would have to carry. Nothing here changes a stored format.
+Phase 0 of the maintainer's brief for record deduplication and common text references (`docs/superpowers/notes/2026-12-07-record-deduplication-brief.md`): where a parsed read's words go on current master, what the navigation runs hold, which code reads each fact, what a text reference would have to carry, and what a kept leaf text retains. Nothing here changes a stored format.
 
 Measured on master `ffe35c80b`, after one-view-per-kind Tasks 5 and 6 (the one-word parsed cell and the five-word link).
 
@@ -10,84 +10,124 @@ The probe is the read census of `docs/superpowers/probes/2026-11-17-read-coordin
 
 - each leaf cell's and captured-text cell's span length, bucketed, and the largest byte offset a span ends at;
 - each row's facts beyond its kind and span (`NodeFacts` and `inner`), by the row's role (slot content, trivia, or unnamed: inside a row a cell names);
-- each leaf cell's kind by its slot (holder kind and slot key), to tell a slot whose kind decides its leaf's from one that holds several;
+- each leaf cell's kind by its slot (holder kind id and slot key), by kind id, since several rules can show one name (python's `dotted_name` and `member_type` both show as `qualified_identifier`);
 - each kind's parsed layout against its built one (`RecordShape::words` and `built_words`, each `CellShape::word` and `built`), by kind and by record read;
 - the words each read's word chunks hold, written or not;
 - the reads whose side records name more than one source chunk.
 
-`run.sh <out.jsonl> [<checkout>...]` runs it over every paired-run corpus and over the TypeScript files of each checkout named; `analyze.mjs <out.jsonl>` prints the tables. `report.md` is every table for the runs below; the tables here are taken from it. The corpora here: the five paired-run corpora (`scripts/ci/paired-refs/corpus-<grammar>.json`) and matter.js at `2078d664`, the commit the November census read.
+The scripts in this directory:
+
+- `run.sh <out.jsonl> [<corpora dir>...]` runs the census over every paired-run corpus (`scripts/ci/paired-refs/corpus-<grammar>.json`) and over each corpus a corpora dir holds;
+- `halve.mjs` writes the malformed corpus: each source of a fetched corpus cut to its first half of lines, as an editor holds a file mid-edit;
+- `analyze.mjs <out.jsonl>` prints the census tables;
+- `admitted.mjs <out.jsonl>` joins each slot's observed leaf kinds with the kinds the slot admits in `packages/<grammar>/.sittir/node-model.json5`: the rule each slot value names, through supertypes, kept where it is a variable-text leaf (`pattern` or `lexedPattern`) or an alias stored as one; an alias holder's slots are its storage's. Kind ids resolve to rule names through the grammar's generated `KIND_NAMES`;
+- `retention.mts` measures what a kept leaf text or leaf node retains after its tree is released.
+
+`report.md` holds every table for the runs below. The corpora: the five paired-run corpora; matter.js and next.js at the commits `scripts/ci/paired-refs/reference/corpora.json` pins, fetched with `fetch-corpora.py` as the November census was (`.ts`, `.mts` and `.cts` files, no declaration files); and matter.js halved.
+
+| corpus | sources | bytes | with parse errors |
+|---|---|---|---|
+| matter.js `2078d664` | 2,410 | 17,593,826 | 3 |
+| next.js `4e5335a0` | 5,563 | 23,890,734 | 21 |
+| matter.js halved | 2,410 | 8,632,581 | 1,371 |
 
 ## Findings
 
 ### Where a read's words go
 
-On matter.js (2,415 files, 17.6 MB), a read writes 16.7M words:
+| corpus | written words | records | side records | list runs | chunk words never written |
+|---|---|---|---|---|---|
+| matter.js | 16,695,826 | 23.4% | 70.2% | 5.4% | 66.1% |
+| next.js | 34,689,014 | 24.3% | 70.3% | 4.6% | 67.9% |
+| matter.js halved | 6,339,098 | 6.3% | 91.8% | 1.0% | 85.0% |
 
-| holder | words | share |
-|---|---|---|
-| records (header and cells) | 3,904,276 | 23.4% |
-| side records | 11,723,724 | 70.2% |
-| list runs | 903,947 | 5.4% |
-
-The paired corpora split the same way (records 22–25%, side records 69–70%, list runs 3–5%).
-
-Each read takes word chunks of up to 2^14 words. On matter.js 66.1% of the chunks' words are never written; on the paired corpora, whose sources are a few hundred bytes, 96–99% are not. Whether unwritten chunk words cost resident memory is not checked here.
+The paired corpora split as the whole ones do (records 22–25%, side records 69–70%, list runs 3–5%); their sources are a few hundred bytes, so 96–99% of their chunks' words are never written. Chunks hold up to 2^14 words. Whether unwritten chunk words cost resident memory is not checked here.
 
 ### What a side record holds
 
-Every parsed record has a side record. On matter.js it averages 12.37 words:
+Every parsed record has a side record:
 
-| field | share of side words | what it repeats |
-|---|---|---|
-| `run`, the navigation run | 43.3% | its record entries name the children the holder's cells name; its rows hold the kind and span of leaves the cells name |
-| `at`, the record's kind and span | 24.2% | the kind is the header's |
-| `node`, the record's `NodeFacts` | 8.1% | its field is the holder slot's; named follows from the kind |
-| `flags`, which fields are present | 8.1% | |
-| `source`, the string chunk of the read's source | 8.1% | one value for every record of a read: no read here names two |
-| `parent`, the holder's address | 8.1% | |
+| corpus | words each | `run` | `at` | `node` | `flags` | `source` | `parent` |
+|---|---|---|---|---|---|---|---|
+| matter.js | 12.38 | 43.3% | 24.2% | 8.1% | 8.1% | 8.1% | 8.1% |
+| next.js | 11.95 | 41.1% | 25.1% | 8.4% | 8.4% | 8.4% | 8.3% |
+| matter.js halved | 59.77 | 88.2% | 5.0% | 1.7% | 1.7% | 1.7% | 1.6% |
 
-The paired corpora give the same proportions within two points.
+What each field repeats:
+
+- `run`, the navigation run: its record entries name the children the holder's cells name, and its rows hold the kind and span of leaves the cells name;
+- `at`, the record's kind and span: the kind is the header's;
+- `node`, the record's `NodeFacts`: its field is the holder slot's, and named follows from the kind;
+- `source`, the string chunk of the read's source: one value for every record of a read. No read on any corpus names two.
+
+No cell on any corpus names its holder's own row (row 1): the census's `row_one_by_holder` is empty on all eight.
 
 ### Navigation runs
 
 | corpus | run words | of written | record entries | slot rows | trivia rows | unnamed rows | row words |
 |---|---|---|---|---|---|---|---|
-| matter.js | 5,071,902 | 30.4% | 944,969 (1,889,938 words) | 573,669 | 6 | 94 | 2,309,980 |
+| matter.js | 5,071,485 | 30.4% | 944,855 (1,889,710 words) | 573,641 | 6 | 94 | 2,309,868 |
+| next.js | 10,024,891 | 28.9% | 2,034,016 (4,068,032 words) | 1,015,582 | 6,416 | 411 | 4,097,338 |
+| matter.js halved | 5,132,528 | 81.0% | 94,943 (189,886 words) | 42,718 | 113,760 | 1,055,803 | 4,854,124 |
 | paired typescript | 11,093 | 27.1% | 2,323 (4,646 words) | 1,060 | 1 | 1 | 4,286 |
 | paired rust | 14,729 | 26.1% | 3,329 (6,658 words) | 1,276 | 2 | 0 | 5,124 |
 | paired python | 17,304 | 25.1% | 4,155 (8,310 words) | 1,287 | 9 | 6 | 5,236 |
 
-Almost every row is slot content: a leaf a cell names. On matter.js the slot rows' facts:
+On well-formed source almost every row is slot content, a leaf a cell names. The slot rows' facts:
 
-| rows | field | named | aliased | extra | missing | holds error | abuts next | inner | zero width |
-|---|---|---|---|---|---|---|---|---|---|
-| 573,669 | 98.1% | 100% | 2.6% | 0 | 1 | 1 | 1 | 0 | 1 |
+| corpus | slot rows | field | aliased | extra | missing | holds error | abuts next |
+|---|---|---|---|---|---|---|---|
+| matter.js | 573,641 | 98.1% | 2.6% | 0 | 1 | 1 | 1 |
+| next.js | 1,015,582 | 96.5% | 0.7% | 0 | 5 | 5 | 261 |
+| matter.js halved | 42,718 | 96.3% | 1.1% | 0 | 34 | 34 | 0 |
 
-On these well-formed corpora the exceptional facts (extra, missing, error) are absent from slot rows. A malformed corpus is not measured yet.
+### Malformed source
+
+Cut to its first half of lines, 1,371 of matter.js's 2,410 sources parse with errors, and a read keeps most of its structure in rows rather than records:
+
+- records fall to 97,353, against 947,265 whole, at half the bytes; a side record averages 59.8 words, 88% of them its run;
+- 1,055,803 unnamed rows: inside an error region every token and node is a row nested under a row, 323,346 of them with an inner run of their own. The largest groups are a string's `"` (139,230), a pair's `:` (70,429), a `pair` with its inner run (68,703), a string fragment (66,189) and a pair's identifier key (65,088);
+- 113,760 trivia rows, of which 5,201 are extra, 804 hold an error and 144 are missing.
+
+So a representation that removes rows on well-formed source still needs them, or an equivalent, for error regions, where they are 77% of a read's words.
 
 ### Leaf and captured-text spans
 
 | corpus | leaf cells | 1 byte | 2–3 | 4–7 | 8–15 | 16–31 | 32+ |
 |---|---|---|---|---|---|---|---|
-| matter.js | 573,669 | 7.4% | 7.6% | 37.5% | 31.4% | 9.6% | 6.5% |
+| matter.js | 573,641 | 7.4% | 7.6% | 37.5% | 31.4% | 9.6% | 6.5% |
+| next.js | 1,015,578 | 4.7% | 9.9% | 41.0% | 28.6% | 11.7% | 4.2% |
 | paired typescript | 1,060 | 49.6% | 17.6% | 21.5% | 10.4% | 0.8% | – |
 | paired rust | 1,276 | 46.3% | 16.0% | 24.2% | 10.0% | 2.4% | 1.0% |
 
-matter.js holds 77,388 captured-text cells, from 0 bytes to past 4 KiB (12.4% are 64–255 bytes). The largest byte offset any span ends at is 2,779,067, within 22 bits.
+matter.js holds 77,365 captured-text cells and next.js 71,449, from 0 bytes to 12,836. The largest byte offset any span ends at is 2,779,067 (matter.js), within 22 bits.
 
 ### Kinds a slot decides
 
-A leaf cell names a row, which holds the leaf's decided kind (the user's ruling of 2026-12-02 keeps the kind out of leaf cells). Counting the kinds each slot holds, as observed:
+A leaf cell names a row, which holds the leaf's decided kind (the user's ruling of 2026-12-02 keeps the kind out of leaf cells). For each slot holding leaves, the kinds observed there and the variable-text leaf kinds the slot contract admits:
 
-| corpus | slots holding leaves | one kind | several | leaves in one-kind slots |
+| corpus | slots holding leaves | admitting one leaf kind | leaves in slots observed with one kind | leaves in slots admitting one leaf kind |
 |---|---|---|---|---|
-| matter.js | 145 | 125 | 20 | 62.9% |
-| paired typescript | 124 | 118 | 6 | 96.5% |
-| paired rust | 146 | 141 | 5 | 94.7% |
-| paired python | 106 | 84 | 22 | 58.1% |
-| paired regex | 18 | 13 | 5 | 15.5% |
+| matter.js | 146 | 80 | 62.9% | 12.2% |
+| next.js | 152 | 80 | 83.7% | 18.5% |
+| matter.js halved | 136 | 78 | 88.3% | 38.8% |
+| paired typescript | 126 | 76 | 96.5% | 69.0% |
+| paired rust | 150 | 55 | 94.7% | 41.1% |
+| paired python | 107 | 38 | 58.1% | 32.9% |
+| paired regex | 18 | 13 | 15.5% | 15.5% |
+| paired scm | 10 | 9 | 100% | 84.2% |
 
-Observed kinds are a lower bound on what a slot admits; the generated slot contract is not read here. Where a slot holds several kinds, a text reference carries the kind, as a typed text entry would.
+Every observed kind is one its slot admits. Observation overstates what the contract decides: most leaves sit in a slot that admits several leaf kinds yet holds one in practice. On matter.js and next.js the heaviest are `member_expression.property` (identifier or private property identifier), a string's elements (its fragment or an escape sequence), and expression slots such as `call_expression.function`, `member_expression.object` and `arguments.elements`, which admit identifier and the 12 leaf kinds sittir splits `number` into.
+
+Named among its slot's admitted leaf kinds, every leaf's kind fits in 4 bits:
+
+| corpus | 0 bits | 1 bit | 2 bits | 3 bits | 4 bits |
+|---|---|---|---|---|---|
+| matter.js | 12.2% | 35.5% | – | – | 52.3% |
+| next.js | 18.5% | 39.1% | – | – | 42.4% |
+| paired python | 32.9% | – | – | – | 67.1% |
+| paired rust | 41.1% | 19.3% | – | 7.2% | 32.4% |
+| paired regex | 15.5% | 16.8% | 10.9% | 56.8% | – |
 
 ### Parsed and built layouts
 
@@ -95,9 +135,28 @@ Every kind's parsed and built record layouts agree word for word (same width, ev
 
 | corpus | agree: kinds / records | two-word text cell: kinds / records |
 |---|---|---|
-| matter.js | 232 / 893,083 | 16 / 54,153 |
+| matter.js | 232 / 892,987 | 16 / 54,130 |
+| next.js | 232 / 1,968,078 | 16 / 71,080 |
 | paired python | 168 / 3,870 | 22 / 387 |
 | paired rust | 231 / 3,280 | 17 / 198 |
+
+Header-only records (148 on matter.js, 421 on next.js) have no shape to compare.
+
+### What a kept leaf text retains
+
+`retention.mts`, typescript, a source of about 2 MiB (50,000 declarations), one identifier leaf of 20 characters, the tree released and the source dropped; bytes of heapUsed plus arrayBuffers after a full collection, against before the parse, three processes each:
+
+| storage | kept after release | ASCII source | Latin-1 source (é) | two-byte source (日) |
+|---|---|---|---|---|
+| arena | nothing | 2,088 | 3,192 | 3,192 |
+| arena | the leaf's first `$text()` | **1,791,352** | **2,042,880** | **4,081,768** |
+| arena | its second `$text()` | 2,480 | 4,008 | 4,032 |
+| arena | the leaf node | 6,112 | 7,216 | 7,216 |
+| object | nothing | about 0 | about 0 | about 0 |
+| object | the leaf's first or second `$text()` | about 0 | about 0 | about 0 |
+| object | the leaf node | 8,808,232 | 8,805,072 | 8,808,232 |
+
+Under arena storage a leaf's first `$text()` is a slice of the source's one string, so keeping it keeps the whole source: its bytes for a one-byte string, twice that for a two-byte one. The second ask returns a copy (the ruled leaf-text memo) and keeps nothing. A kept leaf node keeps nothing: its tree's chunks free with the release. Object storage's texts keep nothing, and its node keeps its whole tree. One object first-ask process read −8.0 MB, a collection that freed more before than after; its other two read about 0.
 
 ## Navigation facts and their readers
 
@@ -122,25 +181,23 @@ Each fact a row (`RunEntry::Row`: `NodeFacts`, span, `inner`) or a side record h
 
 ## A parsed leaf's lookup path
 
-What acquiring a parsed leaf's kind and span reads today, in TypeScript's `cellRow` (`packages/common/src/record-cell.ts`), the twin of `SideFacts::cell_row`:
+What acquiring a parsed leaf's kind and span reads today, in TypeScript's `decodeParsedCell` and `cellRow` (`packages/common/src/record-cell.ts`), the twin of `SideFacts::cell_row`, with the chunk lookups (`RecordWords.words`) and word loads each step takes:
 
-1. the cell word: its tag and row;
-2. the holder's header, for its side record's address;
-3. `sideUnderRows`, past a side record of rows to the parsed side record;
-4. the side record's presence mask;
-5. the offset of the run: each present fixed field, the slots, the parent, the node facts (one word or two) and the depth;
-6. the run's length, against the row;
-7. the row's facts word, and its alias word when it has one;
-8. the row's start and end;
+1. the cell word: its tag and row (1 load, from the holder's words already in hand);
+2. the holder's header word 1, for its side record's address (1 chunk lookup, 1 load);
+3. `sideUnderRows`: the side record's mask, to pass a side record of rows to the parsed one (1 chunk lookup, 1 load; more when the record has rows);
+4. the side record's mask again (1 chunk lookup, 1 load);
+5. the offset of the run past the fixed fields, the slots, the parent, the node facts and the depth (0–1 loads for the slot count, 1–2 for the node word, which is read twice);
+6. the run's length, against the row (1 load);
+7. the row's facts word, and its alias word when it has one (1–2 loads);
+8. the row's start and end (2 loads);
 9. then the bytes, from the read's source.
 
-A text reference that names its bytes directly would replace steps 2–8.
+That is 3 chunk lookups and 9 to 12 word loads before the bytes, from the code rather than counted at run time. A text reference that names its bytes directly would replace steps 2–8.
 
 ## Not measured yet
 
-- next.js, the other large TypeScript corpus of the November census.
-- Link records under edits: a read writes none, so a representative edit workload is needed.
-- Source bytes and their retention: the string chunks a read's source takes, and whether a retained substring keeps a large source alive.
-- A malformed corpus, for the error, missing and extra facts.
-- Lookups per acquisition, counted rather than read from the code (`deep_read_words`, `RUN_ENTRIES_DECODED`).
-- The kinds a slot admits, from the generated slot contract rather than observed.
+- Link records under edits: a read writes none, and the edit workload is the paired runner's (`paired-workloads.ts`), not yet on master. Phase 1 measures them there.
+- Lookups per acquisition counted at run time rather than read from the code (`RUN_ENTRIES_DECODED` counts run-entry decodes natively); Phase 1 counts them for each candidate.
+- Native source storage: the bytes a read's source chunk takes and when it frees, beside the JavaScript retention above.
+- Malformed python and rust sources; the halved corpus is typescript only.

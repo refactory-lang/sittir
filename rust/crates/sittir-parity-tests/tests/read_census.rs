@@ -116,7 +116,8 @@ struct TextRefCensus {
     /// Every row, by `role\tfact` for each fact it holds beyond its kind and
     /// span, and `role\trows` for all of them.
     row_facts: BTreeMap<String, u64>,
-    /// Leaf cells by `holder kind\tslot key`, then by the kind each holds.
+    /// Leaf cells by `holder kind id\tslot key`, then by the id of the kind
+    /// each holds: ids, since several rules can show one name.
     slot_leaf_kinds: BTreeMap<String, BTreeMap<String, u64>>,
     /// Parsed records by how their kind's parsed layout compares with its
     /// built one (`layout_agreement`), and the kinds with a shape so, once.
@@ -538,7 +539,7 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
             *tally.textref.leaf_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);
             let holder_kind = header_of(arena.word(holder).expect("a header"), sittir_core::record::PARSED_KIND_BITS).0;
-            *tally.textref.slot_leaf_kinds.entry(format!("{}\t{}", kind_name(grammar, holder_kind), shape.key)).or_default().entry(kind_name(grammar, kind)).or_default() += 1;
+            *tally.textref.slot_leaf_kinds.entry(format!("{}\t{}", holder_kind.0, shape.key)).or_default().entry(kind.0.to_string()).or_default() += 1;
             tally.largest_row = tally.largest_row.max(row.0);
             if row.0 >= 2 {
                 named.insert(row.0 as usize - 2, (kind, Naming::Leaf, shape.key));
