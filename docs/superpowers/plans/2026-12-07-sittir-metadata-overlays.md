@@ -493,7 +493,39 @@ git commit -m "build(codegen): the bindings compiler leaves the compiler's proje
 
 ### Task 13: Size the move
 
-- [ ] **Step 1: List what moves and what stays.** Cover `resolveRenderRules`' seam resolution, `stampStaticSpacing` and `collectSitePreferences`, with every caller and every compiler-side importer of `render-rules.ts` and `site-preferences.ts`. For each export, say which ones read the options block and which compiler passes use them.
-- [ ] **Step 2: Propose the split.** The derived facts become fields of the render rules the passes produce. `default` and `origin`, and the slot stamps `optionDefaultArm`, `optionDefaultKind` and `registeredOption`, become surface facts. Give the files and the edges cut.
+- [x] **Step 1: List what moves and what stays.** Cover `resolveRenderRules`' seam resolution, `stampStaticSpacing` and `collectSitePreferences`, with every caller and every compiler-side importer of `render-rules.ts` and `site-preferences.ts`. For each export, say which ones read the options block and which compiler passes use them.
+- [x] **Step 2: Propose the split.** The derived facts become fields of the render rules the passes produce. `default` and `origin`, and the slot stamps `optionDefaultArm`, `optionDefaultKind` and `registeredOption`, become surface facts. Give the files and the edges cut.
 - [ ] **Step 3: Report to brainstorm.** The phase's tasks are written from the ruling.
+
+**Sizing** (design, 2026-12-07, at 7b6d36edc; read from the code, nothing run).
+
+- **The passes run only from emitters.**
+  - `resolveRenderRules` and `stampStaticSpacing` are called only from `emitters/emit.ts`. `stampStaticSpacing` already lives in `emitters/templates.ts`.
+  - `collectSitePreferences` is called only from `emitters/emit.ts`, `render-module.ts` and `options.ts`.
+- **Three modules form a closed cluster, and they move to `emitters/surface/` whole:**
+  - `compiler/model/render-rules.ts`: 1202 lines, 32 exports;
+  - `compiler/model/site-preferences.ts`: 334 lines, 10 exports;
+  - `compiler/model/site-addresses.ts`: 287 lines, 11 exports.
+
+  No compiler-side file imports their exports, except each other and the two diagnostics below. `render-rules.ts` and `site-preferences.ts` read the options block (two reads each), and `site-addresses.ts` resolves its declarations.
+- **The edges to cut:**
+
+| site | what it reads | the cut |
+|---|---|---|
+| `compiler/diagnostics/grammar-diagnostics.ts`: `indentDiagnostics`, `undeclaredSeparatorDiagnostics` | the options block; `SitePreferencesConfig`, `undeclaredSeparatorSites` | both join Task 5's surface-side diagnostics, and their records keep their place |
+| `compiler/model/delimiter-facets.ts`: `stampDelimiterFacets` | `registeredOption`, `optionDefaultArm` | moves with the cluster. Its only caller is `site-preferences.ts`. `stampDelimiterTokens` (assemble) and `delimiterOwners` (delimited) stay |
+| node-map: `AbstractAssembledCompound.configSlots`, and through it `soleSlot`, `innerGaps` and `innerSite` | `registeredOption` | become surface functions. Every reader runs after compile: the emitters, sub-factories, and trivia's `innerKinds`/`innerRegions`, which only emitters call |
+| node-map: `AssembledSupertype.optionDefaultSubtype` | `optionDefaultArm`, with variant labels | a surface function. Its readers are `emitters/from.ts` and `emitters/overlays/portable/build.ts` |
+| `compiler/link.ts:911`, `options: renameRecord(raw.options)` | applies link's rename record to the options block | the surface applies the rename record where it reads the options, as with `renameOwner` in spec §3. Not checked: whether a compile pass reads the renamed options |
+
+- **No write-back.** `collectSitePreferences` writes `registeredOption`, `optionDefaultArm` and `optionDefaultKind` on slots, and `optionDefaultArm` on supertypes, after compile. Those fields go. As with Task 4's exported kinds, the surface keeps a site-preferences record in the map's bag. Its readers are about 25 sites in the emitters, plus `wrapper-chain.ts`, which is already on the surface after Task 2.
+- **Render facts.** `spacing`, `arm` and `edgeLiterals` become fields of the render rules `resolveRenderRules` returns, and `default` and `origin` become surface facts on them. Phase 2's interim move of all five keys to render-rule fields stands. The `RenderRule` type of the compiled model stays in the compiler; only seam resolution moves.
+- **Size:**
+  - 3 modules moved (1823 lines);
+  - 1 function split off `delimiter-facets.ts`;
+  - 5 node-map getters reworked as surface functions;
+  - 4 stamp fields replaced by the map record (about 30 read sites);
+  - 2 diagnostics moved;
+  - 1 rename application in link moved.
+- **Order.** The rule-library branch edits `render-rules.ts` (+291 lines) and `site-preferences.ts` (+31), so Phase 6 starts after the branch merges, and after Phase 1 (which provides Task 5's diagnostics module and the map bag). Its gate is the byte-identical regen.
 
