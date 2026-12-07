@@ -57,6 +57,7 @@ These rows land on the rule-library branch, before this PR, because Go's and Jav
 | V6 | typescript | none: it follows V5, for the rest of what tsc refuses where upstream's `statement` or `export` holds a declaration (TS1156, TS1235, TS1184, TS1232, TS1344, TS1491, TS1495), and an empty `if` body (TS1313) |
 | V7 | typescript | none: it follows V6, whose label refusal leaves `L: function g() {}` and `L: class C {}` parsing as expression statements (TS1344). The expression statement's start also refuses `function () {}`, `class {}` and an object at every site (TS1003, TS1211, TS1005) |
 | V8 | typescript | none: it follows V7, for the declarations tsc refuses after `declare` (TS1183, TS1040, TS1221, TS1079, TS1030, TS1491, TS1495), `export declare …` included |
+| V9 | typescript | none: it follows V8, whose reauthoring of `ambient_declaration` it extends. Flow's `declare module.exports: T` goes (TS1005), with `declaration.module_property` |
 
 ## Global Constraints
 
@@ -182,7 +183,7 @@ The clause dissolves, as "a bounds clause is its bounds, read at its holder" alr
 
 ### V: syntax tree-sitter accepts and tsc rejects (grammar patches)
 
-Each removes the arm with a grammar edit: a member-level edit for V1–V4, copies for V5, V6 and V8, since their arms sit under supertypes, and for V7 sub-supertypes written out in the layer. For V1–V4 a local corpus entry records tsc's refusal, as the `typeof f()` entries at `packages/typescript/grammar.sittir.ts:92–98` do (the layout-table spec, "Where the parser and the language's compiler disagree").
+Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9, copies for V5, V6 and V8, since their arms sit under supertypes, and for V7 sub-supertypes written out in the layer. For V1–V4 a local corpus entry records tsc's refusal, as the `typeof f()` entries at `packages/typescript/grammar.sittir.ts:92–98` do (the layout-table spec, "Where the parser and the language's compiler disagree").
 - **V1:** Flow's `{| a: string |}`. `object_type`'s `flow` arm goes (lines 906–912), and with it the `opening`/`closing` fields (L) and `type.object`'s `opening`, `closing`. `object_type` is already reauthored, under a stale `ambiguity` cause that typescript's `expectDiagnostics` lists as `rule-reauthored-without-cause`. It becomes `reauthored('accepts-invalid-syntax', <the Flow witnesses>, …)`, and that expected diagnostic goes (engine-api, 2026-12-04). With one slot left, `object_type` makes upstream's `interface_body` alias an envelope over `object_type_content`, so the interface's members capture is `body: (interface_body (_)? @members)`. The grammar edit lands after the rule-library branch rebases onto alias identity (2026-12-05). On the branch, `interface_body` then assembles as master's `AssembledAlias`, an alias over an envelope, which `irKeyedNodes` skips, so `build.interfaceBody` and the body's build step are lost. Alias identity classes an alias by its storage and asks its class tests of `storageNodeOf`, skipping only supertype envelopes, so `interface_body` keeps its key through `object_type`. No `irKeyedNodes` change rides the branch. Until the rebase, the renames commit keeps base's `object_type`. Not checked: that V1's `object_type` keeps `ownSurface` after the rebase. Go's `type_constraint` and C#'s `element_binding_expression` are base entries that alias identity's rebase note lists.
 - **V2:** Flow's `import typeof`, `import { typeof X }` and `export { typeof X }`. The `typeof` arms of `type_keyword` go; bindings lines 228, 284, 286 and 292 go, with the paths `statement.import.typeof`, `clause.import.specifier.typeof` and `clause.export.specifier.typeof`.
 - **V3:** Flow's existential type `*`. `existential_type` leaves the type rules, and `type.existential` goes.
@@ -520,7 +521,39 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4, copie
   - **Placement:** on the rule-library branch, its own commit after V7's: the grammar, the tests and the regenerated outputs.
   - **Not in this row:**
     - A body inside `declare namespace`, `declare global` or `declare module`. tsc refuses `using`, statements and implementations there, and a namespace nested inside inherits the refusal. That proposal goes to brainstorm separately.
-    - `declare module.exports: T`, Flow's form and `ambient_declaration`'s `module` arm, which tsc refuses (TS1005, checked). It's reported to brainstorm.
+    - `declare module.exports: T`, Flow's form and `ambient_declaration`'s `module` arm, which tsc refuses (TS1005, checked). It's V9's.
+- **V9:** Flow's `declare module.exports: T`. Upstream's `ambient_declaration` has a third arm, `seq('module', '.', alias($.identifier, $.property_identifier), ':', $.type, $._semicolon)`: Flow's declaration of a CommonJS module's export type. TypeScript's grammar has no such form. tsc 7.1.0-beta strict, 7.1.0-beta sloppy script and 6.0.3 strict refuse `declare module.exports: number;` (TS1005, checked 2026-12-07). The user approved the removal with its API row (2026-12-07, "that's fine").
+  - **Grammar.** V8's `ambient_declaration` reauthoring drops the arm in a first patch set. The arm is an anonymous `seq` upstream, so no kind names it for `narrow.except`. The layer drops arms from the raw rule elsewhere already: `expression`'s reauthoring filters `original.members`, and `object`'s uses `withoutExportAndNewArms`. V8's callback becomes:
+    ```ts
+    const FLOW_MODULE_EXPORTS = "Flow's `declare module.exports: T`, a form TypeScript's grammar doesn't have (tsc TS1005)";
+    const FLOW_MODULE_EXPORTS_WITNESSES = [
+    	{ text: 'declare module.exports: number;\n', form: ['declare', 'module', '.', { symbol: 'identifier' }, ':', { symbol: 'predefined_type' }, { symbol: '_semicolon' }], kind: 'ambient_declaration', production: FLOW_MODULE_EXPORTS }
+    ] as const;
+    const withoutFlowModuleExports = (_$: unknown, member: any): any =>
+    	choice(...member.members.filter((arm: any) => !(arm.type === 'SEQ' && arm.members[0]?.type === 'STRING' && arm.members[0].value === 'module')));
+
+    ambient_declaration: reauthored('accepts-invalid-syntax', [...DECLARED_WITNESSES, ...FLOW_MODULE_EXPORTS_WITNESSES], ($, original) =>
+    	edit(original, { 1: withoutFlowModuleExports }, { '1/0': $._declaration_after_declare, '1/1': variant('global') })
+    ),
+    ```
+    - `edit()` applies its patch sets in order (`transform` in `dsl/transform/transform.ts`, read), so after the first set, `1/0` and `1/1` still name the `declaration` and `global` arms. A function value at a path is replace's function form, as `reservedShorthand` is. Neither is run here.
+    - `variant('module')` and the `ambient_declaration_module` vocabulary rule in `rules:` go.
+  - **Cause.** `accepts-invalid-syntax`, as V1's Flow witnesses are. The witness's form is the arm's members, which upstream's `ambient_declaration` derives and the edited rule doesn't.
+  - **Bindings and vocabulary.**
+    - Line 155, `(ambient_declaration_module) @declaration.module_property`, goes.
+    - `declaration.module_property` leaves the vocabulary. Typescript is the only grammar that holds it. `ModuleProperty` goes from `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts`, and `augment.ts` and `vocabulary-paths.ts` regenerate without it. Its glossary entry goes too.
+    - The Go/Java plan's list of `AmbientDeclarations`' paths drops it.
+  - **Parse.**
+    - The upstream entry "Flow module.exports declarations" (`declarations.txt`) holds only this form, so it parses with an error, and the validators skip it as `parse-error`. No local entry restores it: its one shape is the kind that leaves. If the baseline check refuses the drop, stop.
+    - No other corpus tree changes, and the repo's 1648 files parse unchanged (measured).
+    - These still parse: `declare module 'm' {}`, `declare module M {}`, `declare global {}`, `module.exports = x;`, `declare const exports: { foo: string };` and `declare var module: { exports: number };`. tsc refuses `declare module M {}` (TS1540), a separate question that is not in this row.
+  - **Parser size and states,** against the V8 scratch build: `STATE_COUNT` 7796 (−12), `LARGE_STATE_COUNT` 1007 (−118), `SYMBOL_COUNT` 516 (−1), `SUPERTYPE_COUNT` 38, `parser.c` 11,133,263 bytes (−3.7%) and `parser.wasm` 1,826,288 bytes (−6.1%). No conflict is added. The regen measures against V8's commit and sends the numbers to brainstorm with the sha.
+  - **API rows** (approved, 2026-12-07):
+    - the kind `ambient_declaration_module` (`TSKindId.AmbientDeclarationModule`) and its builder go;
+    - `ambient_declaration` loses its `module` variant;
+    - the portable path `declaration.module_property` goes, with `declaration.ambient`'s `body` arm for it.
+  - **Tests, red first.** `packages/typescript/tests/acceptance.test.ts`'s V8 `describe` also rejects `declare module.exports: number;\n`, which is red at 6a56399a6. It accepts the five texts above that tsc takes, which is all of them except `declare module M {}`.
+  - **Placement:** on the rule-library branch, its own commit after V8's: the grammar, the bindings line, the vocabulary path, the tests and the regenerated outputs.
 
 ### E: a comma with no meaning to name
 

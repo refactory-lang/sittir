@@ -271,7 +271,7 @@ The user ruled that the contract and area test applies to every feature typescri
   - `JavaScriptPatterns`, new: `pattern.assignment` and `pattern.object.assignment`, a destructuring default (`{a = 1}`, `[a = 1]`), out of `ObjectPatterns`.
   - `JavaScriptComments`, new: `HtmlComments` (`comment.html`).
   - `TypeScriptDeclarations`, new, takes:
-    - `AmbientDeclarations` (`declaration.ambient`, `declare` on fields, `declaration.module_property`);
+    - `AmbientDeclarations` (`declaration.ambient`, `declare` on fields);
     - `ExternalModules` (`declaration.module.external`);
     - `StructuralConformance`'s call signature and mapped index signature (`declaration.member.signature.call`, `.index.mapped`);
     - `NonNullAssertions`' `definite` on fields, properties and variables. Property's `definite` stays an unheld member the guard exempts (the user's answer N).
