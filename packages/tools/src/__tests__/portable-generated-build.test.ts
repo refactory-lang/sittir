@@ -617,6 +617,20 @@ describe('a spelled member of a list slot', () => {
 	});
 });
 
+describe('a required list slot that holds one item', () => {
+	it('typescript: a case given an empty labels list is refused in both builds, the interpreter naming the slot', async () => {
+		const clause = await readAt('typescript', 'switch (x) { case 1: h(); }\n', 'clause.case.switch');
+		expect(clause).toMatchObject({ labels: [{ $path: 'literal.number.integer' }] });
+		const emptied = { ...clause, labels: [] } as PortableStructure;
+		using engine = await createEngine(await languageByName('typescript'), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('typescript')) as object);
+		const render = (node: unknown): string => engine.render(node as never).toString();
+		expect(() => render(runtime.build(emptied))).toThrow('portable build: clause.case.switch: labels requires at least one element');
+		expect(() => render((functionAt(generated, 'clause.case.switch') as PathFunction)(emptied))).toThrow(/^clause\.case\.switch: /);
+	});
+});
+
 describe('the generated portable build, through a builder that takes options', () => {
 	it.each([
 		['typescript', 'break;\n', 'statement.break', 'break;'],

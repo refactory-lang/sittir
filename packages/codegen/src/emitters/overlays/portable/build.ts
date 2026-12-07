@@ -703,14 +703,21 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			const sharing = same.flatMap(({ path: other }) => (other !== undefined && other.length > i && prefix.every((at, j) => sameStep(at, other[j]!)) ? [other] : []));
 			return !sharing.some((other) => other.length === i + 1) && !holdsOnlyForms(guaranteed?.present(prefix) ?? admitted(slot), sharing.map((other) => other[i + 1]!.owner));
 		});
-	const emptinessOf = (path: readonly SlotStep[], seats: readonly Seat[], same: readonly SlotRoute[], guaranteed?: Guaranteed): Pick<PortableSlotRoute, 'nonEmpty' | 'emptyContainer'> => {
-		const lists = seats.filter((seat) => seat.many);
-		if (lists.length === 0) return {};
+	const emptinessOf = (
+		path: readonly SlotStep[],
+		seats: readonly Seat[],
+		same: readonly SlotRoute[],
+		guaranteed: Guaranteed | undefined,
+		onlyItem: boolean
+	): Pick<PortableSlotRoute, 'nonEmpty' | 'emptyContainer'> => {
 		const required = (step: SlotStep): boolean => {
 			const slot = slotOf(step.owner, step.slot);
 			return slot !== undefined && isRequired(slot);
 		};
-		if (lists.every((seat) => isNonEmpty(seat.slot))) return lists.every((seat) => seat.within.every((container) => container.optional !== true)) && path.every(required) ? { nonEmpty: true } : {};
+		const filled = (held: readonly Seat[]): boolean => held.every((seat) => seat.within.every((container) => container.optional !== true)) && path.every(required);
+		const lists = seats.filter((seat) => seat.many);
+		if (lists.length === 0) return onlyItem && filled(seats) ? { nonEmpty: true } : {};
+		if (lists.every((seat) => isNonEmpty(seat.slot))) return filled(lists) ? { nonEmpty: true } : {};
 		if (lists.some((seat) => isNonEmpty(seat.slot) || (seat.final && isRequired(seat.slot)))) return {};
 		const leftOut = (seat: Seat): boolean => seat.within.slice(0, -1).some((container) => container.optional === true) || path.some((step) => slotOf(step.owner, step.slot) !== seat.slot && !required(step));
 		return otherFormHoldsNoRoute(path, same, guaranteed) || lists.every(leftOut) ? { emptyContainer: true } : {};
@@ -726,14 +733,17 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const seats = seatsOfRoute(route.path, route.route === 'slot' ? route.kinds : undefined);
 		if (steps === undefined || slot === undefined || seats === undefined) return undefined;
 		const reads = readsOf(route, slot);
+		const multiple = route.route === 'nested' ? route.multiple : isMultiple(slot) && !counted(slot);
+		const listed = route.list === undefined ? {} : { list: route.list };
+		const records = seats.map((seat) => seatRecord(seat, route.name === VALUE));
 		return {
 			slot: {
 				name: route.name,
 				steps,
-				multiple: route.route === 'nested' ? route.multiple : isMultiple(slot) && !counted(slot),
-				...emptinessOf(route.path, seats, siblings.filter((other) => other.name === route.name), guaranteed),
-				...(route.list === undefined ? {} : { list: route.list }),
-				seats: seats.map((seat) => seatRecord(seat, route.name === VALUE)),
+				multiple,
+				...emptinessOf(route.path, seats, siblings.filter((other) => other.name === route.name), guaranteed, buildsOnlyItem({ name: route.name, steps, multiple, ...listed, seats: records })),
+				...listed,
+				seats: records,
 				...(reads === undefined ? {} : { reads })
 			},
 			seats

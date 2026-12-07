@@ -245,7 +245,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter.receiver'>
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'body' | 'name' | 'parameters'>;
+			readonly $forms: V.Form<'body' | 'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.constructor.private': {
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -253,7 +253,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter.receiver'>
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'body' | 'modifiers' | 'name' | 'parameters'>;
+			readonly $forms: V.Form<'body' | 'modifiers' | 'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.constructor.protected': {
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -261,7 +261,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter.receiver'>
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'body' | 'modifiers' | 'name' | 'parameters'>;
+			readonly $forms: V.Form<'body' | 'modifiers' | 'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.constructor.public': {
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -269,7 +269,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.parameter.receiver'>
 				| V.Unmapped<'java:formal_parameters_list'>;
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'body' | 'modifiers' | 'name' | 'parameters'>;
+			readonly $forms: V.Form<'body' | 'modifiers' | 'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.enum_member': {
 			readonly arguments:
@@ -493,7 +493,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'void';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'parameters' | 'returnType'>;
+			readonly $forms: V.Form<'name' | 'returnType', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.method.private': {
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -524,7 +524,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'void';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'parameters' | 'returnType'>;
+			readonly $forms: V.Form<'name' | 'returnType', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.method.protected': {
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -555,7 +555,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'void';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'parameters' | 'returnType'>;
+			readonly $forms: V.Form<'name' | 'returnType', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.method.public': {
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -586,7 +586,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'void';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'parameters' | 'returnType'>;
+			readonly $forms: V.Form<'name' | 'returnType', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.method.signature': {
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -617,7 +617,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'void';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'parameters' | 'returnType'>;
+			readonly $forms: V.Form<'name' | 'returnType', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.method.signature.abstract': {
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -648,7 +648,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| 'void';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'parameters' | 'returnType'>;
+			readonly $forms: V.Form<'name' | 'returnType', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.static_block': {
 			readonly $forms: V.Form<'block'>;

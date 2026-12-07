@@ -351,7 +351,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly bounds: V.Read<GoMap, 'clause.bounds'>;
 			readonly name: never;
 			readonly names: V.Read<GoMap, 'identifier'>;
-			readonly $forms: V.Form<'bounds', never, {}, 'names'>;
+			readonly $forms: V.Form<never, never, {}, 'bounds' | 'names'>;
 		};
 		readonly 'declaration.variable': {
 			readonly name: never;

@@ -527,7 +527,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
-			readonly $forms: V.Form<never, never, { readonly labels: readonly ['default'] }> | V.Form<'labels'>;
+			readonly $forms:
+				| V.Form<never, never, { readonly labels: readonly ['default'] }>
+				| V.Form<never, never, {}, 'labels'>;
 		};
 		readonly 'clause.catch': {
 			readonly name:
@@ -16901,7 +16903,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 								| V.Read<TypeScriptMap, 'declaration.variable'>
 								| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
 							)[];
-						}
+						},
+						'declarators'
 				  >
 				| V.Form<
 						never,
@@ -16935,7 +16938,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 								| V.Read<TypeScriptMap, 'declaration.variable'>
 								| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
 							)[];
-						}
+						},
+						'declarators'
 				  >
 				| V.Form<
 						never,
@@ -17152,7 +17156,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 								| V.Read<TypeScriptMap, 'declaration.variable'>
 								| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
 							)[];
-						}
+						},
+						'declarators'
 				  >
 				| V.Form<
 						never,
@@ -17184,7 +17189,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 								| V.Read<TypeScriptMap, 'declaration.variable'>
 								| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
 							)[];
-						}
+						},
+						'declarators'
 				  >
 				| V.Form<
 						never,

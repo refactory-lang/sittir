@@ -67386,6 +67386,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							nonEmpty: true,
 							list: true,
 							seats: [
 								{
