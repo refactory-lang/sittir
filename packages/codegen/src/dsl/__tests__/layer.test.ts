@@ -474,7 +474,7 @@ describe('a lead entry in a layer', () => {
 			const receiver = lead('item', 'receiver', match('param', { pattern: [match('self_name')] }));
 			const result = layer(layer(named, {}), { edits: { param: { '0': field('binding') }, params: { '.': receiver } } });
 			expect(layerRecordOf(result)?.diagnostics).toEqual([]);
-			expect(layerRecordOf(result)?.projections?.leadFrom).toMatchObject({ _params_receiver: 'params' });
+			expect(layerRecordOf(result)?.projections.leadFrom).toMatchObject({ _params_receiver: 'params' });
 		});
 	});
 
@@ -627,7 +627,7 @@ describe('an inheriting layer', () => {
 			});
 			const first = layer(base, { supertypes: ($: Symbols) => [$._kind!] } as Config);
 			const second = layer(first, { edits: { _entry: { '0': field('key') } } });
-			expect(layerRecordOf(second)?.projections?.bindingEffects).toEqual([
+			expect(layerRecordOf(second)?.projections.bindingEffects).toEqual([
 				{ kind: 'segment', owner: '_kind', from: 'item:', to: 'key:' },
 				{ kind: 'segment', owner: '_entry', from: 'item:', to: 'key:' }
 			]);

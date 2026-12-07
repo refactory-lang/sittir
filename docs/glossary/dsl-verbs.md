@@ -206,7 +206,7 @@ The `Provenance` of a layer's effects, read over the layer's final rules, where 
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::appendProvenance`
 
-A layer's projections appended to the ones it inherits: each map merged with the layer's entries last, and the binding effects in order, under `provenance`'s presence rules. A layer that inherits no projections projects its own as they are.
+A layer's projections appended to the ones it inherits: each map merged with the layer's entries last, and the binding effects in order, under `provenance`'s presence rules.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::provenance`
 
