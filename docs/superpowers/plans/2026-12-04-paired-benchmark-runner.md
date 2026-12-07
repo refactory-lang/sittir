@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** 2026-12-04. Tasks 1–7 and 9 are done on `feat/paired-runner` (3eb756f41, then fd8c3a46e through 5b0774fcb). Task 8's first A/A run (47395794451) stopped at the gate: the restore stamped each file with its own extraction time, so `cli` and `codegen` looked older than `common`. ad776bfdf restores every file with one time, and the rerun (47404111786) passed in 29 minutes. Its findings are under Task 8. Tasks 10 and 11 wait for the view PR to merge, because it changes `run.py`, `summarize.py`, `corpus-batch.mjs` and `built-text.mjs`.
+**Status:** 2026-12-07. Tasks 1–7 and 9 are done on `feat/paired-runner`: Tasks 1–6 in 3eb756f41, Task 7 in its A/A job, Task 9 in fd8c3a46e through 5b0774fcb. Task 7's first A/A run (47395794451) stopped at the gate: the restore stamped each file with its own extraction time, so `cli` and `codegen` looked older than `common`. ad776bfdf restores every file with one time, and the rerun (47404111786) passed in 29 minutes; its findings are under Task 7 Step 2. Master, with the view PR, is merged in (8782abc5b). Tasks 10 and 11 are in progress.
 
 **Goal:** Build `sittir tool paired-refs`, one TypeScript runner that measures already-built trees in interleaved A/B process pairs under a fixed sampling policy, locally and in CI, and retire the Python harness.
 
@@ -19,7 +19,7 @@ Its worker imports the corpus and built batches from `scripts/ci/paired-refs/` b
 
 **Spec:** `docs/superpowers/specs/2026-12-04-paired-benchmark-runner-design.md` (approved by the user 2026-12-04).
 
-**Executor:** sittir-brainstorm, inline (the user, 2026-12-04), on branch `feat/paired-runner` from origin/master in brainstorm's own locked tree, `scratchpad/wt-brainstorm`. The main checkout stays on master for doc commits.
+**Executor:** sittir-brainstorm, inline (the user, 2026-12-04), on branch `feat/paired-runner` from origin/master in brainstorm's own locked tree, `scratchpad/wt-brainstorm`, for Tasks 1–9. Tasks 10 and 11: sittir-prototype, inline (the user's queue, 2026-12-07), on the same branch in `scratchpad/wt-arena-crossing`. The main checkout stays on master for doc commits.
 - There is no stability study (spec § Decided). Tasks 1–7 build the runner's core and its CI A/A job; Tasks 9–11 follow at once. The view PR's split built rows come with master once it merges.
 
 ## Global Constraints
@@ -70,7 +70,7 @@ Its worker imports the corpus and built batches from `scripts/ci/paired-refs/` b
   - `export function noiseFloor(aaRatios: readonly number[]): number`: `exp(p95(|ln r|)) − 1`, with p95 by nearest rank.
   - `export function effectiveDelta(floor: number | null, declared?: number): number`: `max(declared ?? DELTA, floor ?? 0)`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 import { describe, expect, it } from 'vitest';
@@ -121,12 +121,12 @@ describe('the bootstrap', () => {
 });
 ```
 
-- [ ] **Step 2: Run them and see them fail**
+- [x] **Step 2: Run them and see them fail**
 
 Run, from the repo root: `pnpm vitest run packages/tools/tests/paired-statistics.test.ts`
 Expected: FAIL, because the module doesn't exist.
 
-- [ ] **Step 3: Implement `paired-statistics.ts`**
+- [x] **Step 3: Implement `paired-statistics.ts`**
   - The band is `[1 / (1 + delta), 1 + delta]`. A ratio is the other version's time over the base's, so above the band is `slower`.
   - `decideFinal` takes the median and `bootstrapMedianRange`:
     - a range wholly above the band is `slower`;
@@ -134,9 +134,9 @@ Expected: FAIL, because the module doesn't exist.
     - wholly inside is `equal`;
     - anything else is `inconclusive`.
   - The PRNG is a seeded 32-bit generator (mulberry32 or the same kind), so a seed reproduces a range.
-- [ ] **Step 4: Run them again.** Expected: PASS.
-- [ ] **Step 5: Add a glossary entry for each export.** Then `pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`. Expected: no rise.
-- [ ] **Step 6: Commit** `packages/tools/src/profile/paired-statistics.ts packages/tools/tests/paired-statistics.test.ts docs/glossary/packages-tools-src-profile.md`, with the message `feat(tools): the paired runner's statistics and sampling policy`.
+- [x] **Step 4: Run them again.** Expected: PASS.
+- [x] **Step 5: Add a glossary entry for each export.** Then `pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`. Expected: no rise.
+- [x] **Step 6: Commit** `packages/tools/src/profile/paired-statistics.ts packages/tools/tests/paired-statistics.test.ts docs/glossary/packages-tools-src-profile.md`, with the message `feat(tools): the paired runner's statistics and sampling policy`.
 
 ### Task 2: The gate before measuring
 
@@ -160,19 +160,19 @@ Expected: FAIL, because the module doesn't exist.
   - `export function fingerprint(tree: string, into: string): void` runs `node scripts/ci/arena-benchmark-report.mjs capture <into>` with `cwd: tree`.
   - `export function sameFingerprint(before: string, after: string): void` runs `… verify <before> <after>` and throws if it fails.
 
-- [ ] **Step 1: Write the failing tests.** Build fixture trees in a temp directory the way `packages/codegen/src/scripts/__tests__/native-binary-freshness.test.ts` builds its stamps.
+- [x] **Step 1: Write the failing tests.** Build fixture trees in a temp directory the way `packages/codegen/src/scripts/__tests__/native-binary-freshness.test.ts` builds its stamps.
   - `parseVersion('feature=/t/a@arena')` → `{ name: 'feature', tree: '/t/a', storage: 'arena' }`; `parseVersion('m=/t/b').storage` → `'object'`; `parseVersion('nope')` throws `name=<tree>`.
   - `gateVersions` refuses two trees whose stamps differ in `profile` (`gate` against `release`), and the message names both trees.
   - `gateVersions` refuses a tree whose stamp records a different RUSTFLAGS, with `RUSTFLAGS changed since the build`.
   - `staleBuilds(tree)` reads the given tree, not the tools tree. A fixture with a source newer than its build info is listed.
-- [ ] **Step 2: Run them and see them fail.** `pnpm vitest run packages/tools/tests/paired-gate.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** `gateVersions` checks, in this order, and stops at the first failure:
+- [x] **Step 2: Run them and see them fail.** `pnpm vitest run packages/tools/tests/paired-gate.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** `gateVersions` checks, in this order, and stops at the first failure:
   1. `staleBuilds(tree)` for each version;
   2. `nativeBuildFreshness` for each version and grammar;
   3. `holdOnePath` over all versions.
-- [ ] **Step 4: Run them again.** Expected: PASS. Then run `node --test scripts/ci/paired-refs/build-path.test.mjs` and `pnpm vitest run scripts/ci/arena-benchmark-report.test.mjs`. Expected: PASS, since `capture`'s new untracked-file lines change only the source section.
-- [ ] **Step 5: Add glossary entries for each export** (`built.ts` → `packages-tools-src.md`). Run glossary-keys. Expected: no rise.
-- [ ] **Step 6: Commit**, with the message `feat(tools): the paired runner refuses stale or mismatched trees`.
+- [x] **Step 4: Run them again.** Expected: PASS. Then run `node --test scripts/ci/paired-refs/build-path.test.mjs` and `pnpm vitest run scripts/ci/arena-benchmark-report.test.mjs`. Expected: PASS, since `capture`'s new untracked-file lines change only the source section.
+- [x] **Step 5: Add glossary entries for each export** (`built.ts` → `packages-tools-src.md`). Run glossary-keys. Expected: no rise.
+- [x] **Step 6: Commit**, with the message `feat(tools): the paired runner refuses stale or mismatched trees`.
 
 ### Task 3: The worker
 
@@ -196,19 +196,19 @@ Expected: FAIL, because the module doesn't exist.
     - `signature` is `hash` of the first batch's identity fields, as the corpus and built workers compute them.
   - The worker reads one JSON `WorkerRequest` from `argv[2]` and prints one JSON `WorkerResult` on stdout.
 
-- [ ] **Step 1: Write the failing test.** Spawn `node --expose-gc packages/tools/dist/profile/paired-worker.js` on this checkout (built), for `regex`, the smallest corpus, with `{ kind: 'corpus', storage: 'object', warmupMs: 200, count: 3 }`.
+- [x] **Step 1: Write the failing test.** Spawn `node --expose-gc packages/tools/dist/profile/paired-worker.js` on this checkout (built), for `regex`, the smallest corpus, with `{ kind: 'corpus', storage: 'object', warmupMs: 200, count: 3 }`.
   - Assert: `count === 3`; every `rows[...]` has length 3; `cpu.userMicros > 0`; `signature` is a non-empty string.
   - Then with `count: null` and `WINDOW_MS` overridden by the environment variable `SITTIR_PAIRED_WINDOW_MS=300`: `count >= 1` and `wallMs` within 3× the window.
-- [ ] **Step 2: Run it and see it fail** (`pnpm build` first, then the vitest command). Expected: FAIL.
-- [ ] **Step 3: Implement the worker:**
+- [x] **Step 2: Run it and see it fail** (`pnpm build` first, then the vitest command). Expected: FAIL.
+- [x] **Step 3: Implement the worker:**
   - load the grammar from `<tree>/packages/<grammar>/dist/index.js` and create an engine with `nodeStorage`;
   - warm up for `warmupMs` by time;
   - with a null `count`, calibrate the count so `count` batches take about `WINDOW_MS`. The calibration method is the implementer's choice (spec § Left to the builder);
   - read `process.resourceUsage()` before and after the timed batches, and record the difference;
   - dispose every root after each batch, untimed, as `corpus-worker.mjs` does;
   - no forced GC.
-- [ ] **Step 4: Run it again.** Expected: PASS.
-- [ ] **Step 5: Glossary entries, glossary-keys, then commit**, with the message `feat(tools): the paired worker times a calibrated window and its CPU time`.
+- [x] **Step 4: Run it again.** Expected: PASS.
+- [x] **Step 5: Glossary entries, glossary-keys, then commit**, with the message `feat(tools): the paired worker times a calibrated window and its CPU time`.
 
 ### Task 4: The machine's conditions
 
@@ -230,14 +230,14 @@ Expected: FAIL, because the module doesn't exist.
   - `export async function readConditions(self: number): Promise<Conditions>`: one-second idle, load, pressure, thermal, busy.
   - `export function contamination(c: Conditions): string[]`: the reasons, empty when clean. They are `idle <N>% < 75%`, `memory pressure <level>`, `thermal <state>`, `busy: <command>`. An `unknown` reading is recorded, never a reason.
 
-- [ ] **Step 1: Capture this Mac's real outputs as fixtures:** `sysctl -n kern.memorystatus_vm_pressure_level` and `pmset -g therm`. Linux fixtures are `/proc/pressure/memory` text, for example `some avg10=12.00 avg60=1.00 avg300=0.10 total=1\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0`. Write the failing tests:
+- [x] **Step 1: Capture this Mac's real outputs as fixtures:** `sysctl -n kern.memorystatus_vm_pressure_level` and `pmset -g therm`. Linux fixtures are `/proc/pressure/memory` text, for example `some avg10=12.00 avg60=1.00 avg300=0.10 total=1\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0`. Write the failing tests:
   - macOS pressure `1` → `normal`, `2` → `warn`, `4` → `critical`;
   - Linux `some avg10` ≥ 10 → `warn`, `full avg10` ≥ 5 → `critical`, else `normal`;
   - the captured `pmset -g therm` text with no recorded warning → `nominal`, and a text with `CPU_Speed_Limit = 70` → `elevated`;
   - `busyProcesses` lists a non-background `rustc`, skips a background one, and skips the runner's own worker;
   - `contamination({ idle: 60, … })` includes `idle 60% < 75%`, and an all-`unknown` reading gives `[]`.
-- [ ] **Step 2: Fail. Step 3: Implement.** Linux thermal reads `/sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq` against `cpuinfo_max_freq`, elevated below 0.9 on any core. It reports `unknown` when the files aren't readable. **Step 4: Pass.**
-- [ ] **Step 5: Glossary entries, glossary-keys, then commit**, with the message `feat(tools): the paired runner's contamination readings and criteria`.
+- [x] **Step 2: Fail. Step 3: Implement.** Linux thermal reads `/sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq` against `cpuinfo_max_freq`, elevated below 0.9 on any core. It reports `unknown` when the files aren't readable. **Step 4: Pass.**
+- [x] **Step 5: Glossary entries, glossary-keys, then commit**, with the message `feat(tools): the paired runner's contamination readings and criteria`.
 
 ### Task 5: The run loop
 
@@ -272,7 +272,7 @@ The loop, fixed by the spec:
 7. **Identity:** every worker's `signature` must equal the base's for that `(kind, grammar)`. A mismatch is listed in the summary as `{ kind, grammar, version }`, and the exit code is 1.
 8. **After the last worker,** run `sameFingerprint` for each tree. A moved fingerprint is exit 1, naming the tree.
 
-- [ ] **Step 1: Write the failing tests,** with `spawnWorker` stubbed to return scripted rows:
+- [x] **Step 1: Write the failing tests,** with `spawnWorker` stubbed to return scripted rows:
   - three agreeing pairs at ratio 1.05 → that row is `slower` after exactly 3 pairs (count the stub's calls);
   - straddling ratios → 3 + 2 + 2 + 2 = 9 pairs, then `decideFinal`;
   - every calibrated count after the first equals the first (the stub records `request.count`);
@@ -280,8 +280,8 @@ The loop, fixed by the spec:
   - a stub that throws on the fourth worker → exit 2, `receipts.json` has three entries, and there's no `summary.json`;
   - a stub whose second version returns a different `signature` → exit 1 and `summary.json.mismatches` names it;
   - `aa: 5` on one version → 5 pairs per kind and grammar, all `aa: true`, no A/B rows.
-- [ ] **Step 2: Fail. Step 3: Implement. Step 4: Pass.**
-- [ ] **Step 5: Glossary entries, glossary-keys, then commit**, with the message `feat(tools): the paired run loop under the fixed sampling policy`.
+- [x] **Step 2: Fail. Step 3: Implement. Step 4: Pass.**
+- [x] **Step 5: Glossary entries, glossary-keys, then commit**, with the message `feat(tools): the paired run loop under the fixed sampling policy`.
 
 ### Task 6: The command, the summary text and an end-to-end run
 
@@ -302,8 +302,8 @@ The loop, fixed by the spec:
   - a contamination list;
   - the identity mismatches first, headed "Not like for like" when there are any.
 
-- [ ] **Step 1: Test the command.** `EXPECTED` gets `'paired-refs'`. Run `pnpm vitest run packages/cli/tests/commands/tool/index.test.ts`. Expected: FAIL, then PASS after registration.
-- [ ] **Step 2: Run it end to end on this checkout, built:**
+- [x] **Step 1: Test the command.** `EXPECTED` gets `'paired-refs'`. Run `pnpm vitest run packages/cli/tests/commands/tool/index.test.ts`. Expected: FAIL, then PASS after registration.
+- [x] **Step 2: Run it end to end on this checkout, built:**
 
 ```bash
 pnpm build
@@ -311,9 +311,9 @@ node --expose-gc packages/cli/dist/cli.js tool paired-refs base="$PWD" --grammar
 ```
 
 Expected: exit 0. `summary.md` has an A/A table for `corpus` and `built` on regex. `receipts.json` has 14 entries: 2 kinds × 3 pairs × 2 processes, plus one calibration process per kind.
-- [ ] **Step 3: Edit a tracked file in this checkout during that run,** then restore it. Expected: exit 1, naming `base` as the tree whose fingerprint moved.
-- [ ] **Step 4: Full gates:** `pnpm run lint`, the workspace type check, `pnpm vitest run packages/tools packages/cli`, and glossary-keys. Expected: green, no rise.
-- [ ] **Step 5: Commit**, with the message `feat(cli): sittir tool paired-refs`.
+- [x] **Step 3: Edit a tracked file in this checkout during that run,** then restore it. Expected: exit 1, naming `base` as the tree whose fingerprint moved.
+- [x] **Step 4: Full gates:** `pnpm run lint`, the workspace type check, `pnpm vitest run packages/tools packages/cli`, and glossary-keys. Expected: green, no rise.
+- [x] **Step 5: Commit**, with the message `feat(cli): sittir tool paired-refs`.
 
 ### Task 7: The CI A/A job
 
