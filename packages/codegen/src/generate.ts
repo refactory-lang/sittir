@@ -37,7 +37,7 @@ import { triviaKinds } from './compiler/model/trivia.ts';
 import { JOIN_SEAMS_FILE, printJoinSeams, readJoinSeams, settleJoinSeams } from './compiler/model/join-seams/file.ts';
 import { deriveJoinSeams, joinFactsOf, joinSeamInputOf, joinStampOf } from './compiler/model/join-seams/index.ts';
 import { defaultTriviaForm } from './emitters/surface/trivia.ts';
-import { deriveSurface, surfaceDerived } from './emitters/surface/surface.ts';
+import { surfaceCompilation } from './emitters/surface/diagnostics.ts';
 
 export interface GeneratedFiles {
 	types: string;
@@ -113,7 +113,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const inlineKinds = new Set(raw.inline);
 
 		assertCompilation(compilation);
-		if (!surfaceDerived(nodeMap)) deriveSurface(compilation);
+		const surfaced = surfaceCompilation(compilation, cfg.allowDiagnostics);
+		if (surfaced.blocked.length > 0) throw new GrammarDiagnosticError(surfaced.blocked, surfaced.compilation.grammarDiagnostics);
 
 		const compilerWarnings = compilation.diagnostics
 			.all()

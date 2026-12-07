@@ -40,6 +40,7 @@ describe('a surfaced compiler code is gated once, by the generation gate', () =>
 			diagnostics: compilerDiagnostics,
 			slotGroupingDiagnostics,
 			grammarDiagnostics: diagnosis.grammarDiagnostics,
+			surfacedCompilerAt: diagnosis.surfacedCompilerAt,
 			diagnosticRecords: diagnosis.diagnosticRecords
 		};
 		expect(() => assertCompilation(compilation)).not.toThrow();
@@ -65,6 +66,7 @@ describe('a surfaced compiler code is gated once, by the generation gate', () =>
 				diagnostics: compilerDiagnostics,
 				slotGroupingDiagnostics,
 				grammarDiagnostics: [],
+				surfacedCompilerAt: 0,
 				diagnosticRecords: []
 			})
 		).toThrow(EmitHaltedError);

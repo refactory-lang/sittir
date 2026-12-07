@@ -439,7 +439,7 @@ else the predicted rows, which match the parser's on every field including the i
 `dsl/symbol-table.ts::renameAwareSymbolSource` since the rules may still carry pre-rename names, for both alias
 diagnostics. The caller guarantees the prediction built (the gate, or `diagnoseStage`); link asserts it
 (`link.ts::assertPredictedKinds`). Records owned by a kind the grammar's own override orphaned are dropped
-(`withoutOrphanedGroups`).
+(`withoutOrphanedGroups`). The records the surface side adds after the compile (`emitters/surface/diagnostics.ts::renderAsEntryRecords`) are not among them: the result's `surfacedCompilerCount` is how many of its last records are the surfaced compiler diagnostics, which `compileGrammar` turns into the position (`Compilation.surfacedCompilerAt`) those records take.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::SURFACED_COMPILER_CODES`
 

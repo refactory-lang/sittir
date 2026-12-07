@@ -1,5 +1,3 @@
-import { textlessLeafKinds } from '../../emitters/built-from-text.ts';
-import { collectKindEntries } from '../../emitters/kind-discriminant.ts';
 import { writeFileSync } from 'node:fs';
 
 import { assemble, AssembleCtx, type AssembledNodeMap } from '../assemble.ts';
@@ -42,7 +40,6 @@ import { readOptionsBlock } from '../../dsl/wire/options-block.ts';
 import type { NodeMap } from '../types.ts';
 import { ENRICH_SHAPES } from '../../dsl/enrich-shapes.ts';
 import { SITE_EDITS_KEY } from '../../dsl/wire/wire.ts';
-import { externalsReadAs } from '../../dsl/wire/render-as-visibility.ts';
 import { unresolvedEnumTextsOf } from '../model/field-storage.ts';
 
 export type { GrammarDiagnostic };
@@ -485,13 +482,6 @@ export function collectGrammarDiagnostics(input: {
 	return { diagnostics: [...parseKindMapped, ...assembleWarningMapped, ...slotGroupingMapped] };
 }
 
-function externalsReadAsOf(raw: RawGrammar): (kind: string) => readonly string[] {
-	const externals = new Set(ruleListParts(raw.externals ?? []).names);
-	const sites = raw.upstreamAliasSites ?? [];
-	const visibleAs = raw.visibleAs ?? {};
-	return (kind) => externalsReadAs(kind, { externals, sites, visibleAs });
-}
-
 export const SURFACED_COMPILER_CODES: ReadonlySet<string> = new Set(['groups-config-invalid', 'refine-config-invalid', 'token-interior-unstructurable']);
 
 const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
@@ -540,25 +530,6 @@ export function unexpectableExpectEntries(
 			canProceed: false,
 			details: { code }
 		}));
-}
-
-export function renderAsEntryMissingDiagnostics(grammar: string, kinds: readonly string[], externalsOf: (kind: string) => readonly string[] = (kind) => [kind]): GrammarDiagnostic[] {
-	return kinds.flatMap((kind) =>
-		externalsOf(kind).map((external) => ({
-			scope: 'grammar' as const,
-			code: 'render-as-entry-missing',
-			severity: 'error' as const,
-			grammar,
-			ownerKind: external,
-			message:
-				external === kind
-					? `'${external}' is an external scanner token with a factory and no text shape`
-					: `'${external}' is an external scanner token, read as '${kind}', with a factory and no text shape`,
-			proposal: `Give '${external}' a renderAs: entry in grammar.sittir.ts: renderAs: ($) => ({ ${external}: <the text it renders and reads as> }).`,
-			canProceed: false,
-			details: { kind, external }
-		}))
-	);
 }
 
 export class CompilePhaseFailed extends Error {
@@ -617,6 +588,7 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 	compilerDiagnostics: DiagnosticSink;
 	slotGroupingDiagnostics: readonly SlotGroupingDiagnostic[];
 	diagnostics: readonly GrammarDiagnostic[];
+	surfacedCompilerCount: number;
 } {
 	const compilerDiagnostics = new DiagnosticSink();
 	const slotGroupingCollector = makeSlotGroupingCollector();
@@ -662,6 +634,7 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 		.all()
 		.filter((d) => SURFACED_COMPILER_CODES.has(d.code))
 		.map((d) => ({ ...d, scope: 'grammar' as const, grammar: rawGrammar.name }));
+	const surfacedCompiler = withoutOrphanedGroups(rawGrammar, surfacedCompilerDiagnostics);
 	return {
 		raw: rawGrammar,
 		linked,
@@ -669,7 +642,7 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 		nodeMap,
 		compilerDiagnostics,
 		slotGroupingDiagnostics,
-		diagnostics: withoutOrphanedGroups(rawGrammar, [
+		diagnostics: [...withoutOrphanedGroups(rawGrammar, [
 			...collectGrammarDiagnostics({
 				grammar: rawGrammar.name,
 				parseKindCollisions: nodeMap.parseKindCollisions,
@@ -687,10 +660,9 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 			...hiddenTerminalNonliteralDiagnostics(rawGrammar),
 			...undeclaredSeparatorDiagnostics(rawGrammar.name, { nodeMap, kindEntries, options: rawGrammar.options }),
 			...indentDiagnostics(rawGrammar.name, { nodeMap, options: rawGrammar.options }),
-			...unresolvedEnumTextDiagnostics(rawGrammar.name, nodeMap),
-			...renderAsEntryMissingDiagnostics(rawGrammar.name, textlessLeafKinds(nodeMap, collectKindEntries(nodeMap, linked.generatedIdTables)), externalsReadAsOf(input.rawGrammar)),
-			...surfacedCompilerDiagnostics
-		])
+			...unresolvedEnumTextDiagnostics(rawGrammar.name, nodeMap)
+		]), ...surfacedCompiler],
+		surfacedCompilerCount: surfacedCompiler.length
 	};
 }
 
@@ -782,7 +754,7 @@ export function diagnoseStage(raw: RawGrammar): { diagnostics: GrammarDiagnostic
 	}
 }
 
-function withoutOrphanedGroups(raw: Pick<RawGrammar, 'orphanedSyntheticGroups'>, records: GrammarDiagnostic[]): GrammarDiagnostic[] {
+export function withoutOrphanedGroups(raw: Pick<RawGrammar, 'orphanedSyntheticGroups'>, records: GrammarDiagnostic[]): GrammarDiagnostic[] {
 	const orphaned = new Set(raw.orphanedSyntheticGroups ?? []);
 	return orphaned.size === 0 ? records : records.filter((d) => d.ownerKind === undefined || !orphaned.has(d.ownerKind));
 }

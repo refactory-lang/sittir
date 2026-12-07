@@ -29,6 +29,7 @@ export interface Compilation {
 	readonly diagnostics: DiagnosticSink;
 	readonly slotGroupingDiagnostics: readonly SlotGroupingDiagnostic[];
 	readonly grammarDiagnostics: readonly GrammarDiagnostic[];
+	readonly surfacedCompilerAt: number;
 	readonly stages?: StageDiagnoses;
 	readonly diagnosticRecords: readonly DiagnosticRecord[];
 }
@@ -52,7 +53,7 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 		allowDiagnostics: cfg.allowDiagnostics
 	});
 	if (!diagnosis.passed) throw new GrammarDiagnosticError(diagnosis.blocked, diagnosis.grammarDiagnostics);
-	const { stages, grammarDiagnostics, diagnosticRecords } = diagnosis;
+	const { stages, grammarDiagnostics, surfacedCompilerAt, diagnosticRecords } = diagnosis;
 	const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = diagnosis.collected;
 
 	hydrateSlotRefs(nodeMap, {
@@ -76,6 +77,7 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 		diagnostics: compilerDiagnostics,
 		slotGroupingDiagnostics,
 		grammarDiagnostics,
+		surfacedCompilerAt,
 		stages,
 		diagnosticRecords
 	};
@@ -107,6 +109,7 @@ export type GrammarDiagnosis =
 	| (GrammarDiagnosisFacts & {
 			readonly passed: true;
 			readonly collected: ReturnType<typeof collectGrammarDiagnosticsForGrammar>;
+			readonly surfacedCompilerAt: number;
 			readonly diagnosticRecords: readonly DiagnosticRecord[];
 		});
 
@@ -155,7 +158,7 @@ export function diagnoseGrammar(cfg: DiagnoseGrammarConfig): GrammarDiagnosis {
 	const grammarDiagnostics = [...evaluateDiagnostics, ...patchSiteDiagnostics, ...collected.diagnostics];
 	const blocked = blockedRecords(grammarDiagnostics, expectations, allowDiagnostics);
 	if (blocked.length > 0) return { passed: false, stages, grammarDiagnostics, blocked };
-	return { passed: true, stages, grammarDiagnostics, blocked, collected, diagnosticRecords };
+	return { passed: true, stages, grammarDiagnostics, blocked, collected, surfacedCompilerAt: grammarDiagnostics.length - collected.surfacedCompilerCount, diagnosticRecords };
 }
 
 export function assertCompilation(compilation: Compilation): void {

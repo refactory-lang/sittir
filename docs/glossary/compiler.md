@@ -1628,6 +1628,8 @@ vocabularies stay separate: a grammar diagnostic blocks through `canProceed: fal
 
 `generatedIdTables` is the id tables link stamped (`LinkedGrammar.generatedIdTables`); generation reads them from the compilation instead of loading and stamping a second copy.
 
+`surfacedCompilerAt` is the index in `grammarDiagnostics` where the surfaced compiler diagnostics begin, so the records the surface side adds once the surface is derived (`emitters/surface/diagnostics.ts::surfaceCompilation`) join the list in the position the front half's own records would have held.
+
 `package` is the grammar package the compile resolved (`grammarPackage`): generation reads the package's grammar.json, node types and query roles through it, so every step after the compile reads the same package the compile evaluated.
 
 ### `packages/codegen/src/compiler/compile.ts::compileGrammar`

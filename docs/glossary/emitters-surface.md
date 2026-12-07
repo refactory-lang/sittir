@@ -828,3 +828,15 @@ The non-default arms of a polymorph, each with its leading regex (the `leadSourc
 ### `packages/codegen/src/emitters/surface/trivia.ts::leadSources`
 
 The alternatives a kind's text can begin with (`LeadAlternative`): each literal, each pattern, and each symbol resolved through the node map. A kind that can begin empty throws, since any text could read as it, and so does one the node map cannot read.
+
+### `packages/codegen/src/emitters/surface/diagnostics.ts::renderAsEntryRecords`
+
+One blocking `render-as-entry-missing` record per external scanner token that has a factory and no text shape, named by the external rule and, when the token is read as another kind, by that kind too. The textless leaf kinds come from the built-from-text classification of the node map, so the check needs the surface derived; the externals and the kinds they are read as come from the evaluated grammar (`raw`), which still names the externals as the grammar's author wrote them. Records owned by a dead enrich mint are dropped (`withoutOrphanedGroups`).
+
+### `packages/codegen/src/emitters/surface/diagnostics.ts::SurfacedCompilation`
+
+A compilation after its surface is derived and checked: `compilation` carries the grammar diagnostics with the surface-side records in place (a compilation with none is returned as it came), and `blocked` is the records among them that stop generation.
+
+### `packages/codegen/src/emitters/surface/diagnostics.ts::surfaceCompilation`
+
+Derives the compilation's surface once and runs the surface-side checks. A compilation whose surface is already derived is returned unchanged with nothing blocked. The records go into `grammarDiagnostics` at `surfacedCompilerAt`, where the compile-time check used to put them, and they block as any grammar diagnostic does: `blockedRecords` over the grammar's expectations and the allowed codes. Both the generation gate and `generate` call it, so a compilation that reaches generation unsurfaced is checked the same way.
