@@ -574,9 +574,9 @@ fn a_record_rendered_as_a_render_root_keeps_line_breaks_between_unmodified_contr
 #[test]
 fn a_class_range_dash_admits_no_site_and_renders_alike_in_both_storages() {
     use sittir_regex::render::{kind_ids, options};
+    type Regex = Renders<sittir_regex::RegexGrammar, sittir_regex::render::AnyNode>;
     let serde_json::Value::Object(settings) = serde_json::json!({"classRange": {"dash": {"before": kind_ids::_NEWLINE.0}}}) else { unreachable!() };
     assert_eq!(options::Options::read(&settings).err().as_deref(), Some("options: unknown key classRange"));
-    type Regex = Renders<sittir_regex::RegexGrammar, sittir_regex::render::AnyNode>;
     let renders: Regex = Renders { grammar: sittir_regex::RegexGrammar, options: options::defaults, native: sittir_regex::render::render_node_parts };
     let mut engine = renders.engine();
     let options = engine.options().clone();
