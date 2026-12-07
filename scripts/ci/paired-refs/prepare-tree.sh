@@ -6,7 +6,8 @@
 # compiles packages/*/dist. With BUILD_STORE=true, compiled packages stored
 # under the tree's sources are restored instead (build-store.mts), and with
 # BUILD_STORE_WRITE=true as well, packages it compiles are stored; a failed
-# store is a warning. When refs.json names a build path, a tree it applies to
+# store is a warning. With BUILD_STORE_ONLY=true it compiles nothing: a tree
+# whose packages are not stored fails. When refs.json names a build path, a tree it applies to
 # is patched after packages/*/dist is in place and before its addons are built
 # (build-path.mjs place); every tree's stamps must then agree on the path.
 # build-addon.sh then puts each addon in place.
@@ -22,6 +23,10 @@ cd "$tree"
 pnpm install --frozen-lockfile
 store=(node "$here/build-store.mts")
 if ! [[ ${BUILD_STORE:-} == true ]] || ! "${store[@]}" fetch-compiled "$out/store/$name"; then
+	if [[ ${BUILD_STORE_ONLY:-} == true ]]; then
+		echo "::error::$name: no compiled packages are stored for it, and a restore-only run builds nothing"
+		exit 1
+	fi
 	pnpm -r --filter './packages/*' --workspace-concurrency=4 run build
 	if [[ ${BUILD_STORE:-} == true && ${BUILD_STORE_WRITE:-} == true ]]; then
 		"${store[@]}" store-compiled "$out/store/$name" || echo "::warning::$name: storing the compiled packages failed"

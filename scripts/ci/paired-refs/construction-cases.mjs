@@ -1,10 +1,10 @@
-// The Rust construction cases the paired construction worker times and the
-// worker-shaped phase profile samples: public function builders and name
+// The Rust construction cases the paired runner's construction kind times and
+// the worker-shaped phase profile samples: public function builders and name
 // edits over 2000 and 8000 roots, each named x (a name node of its own, or one
 // shared) and edited to g, or each named x<i> and edited to y<i>, or each named
 // x and led by the comment // c, which the edit keeps. One case builds, renders,
 // edits, renders the edit, checks both texts and releases the roots and the
-// edit, recording each step's window so a GC can be put in the step it ran in.
+// edit, timing each step.
 // A release ends with a call to the engine's arenaMemory, which crosses a
 // batched release to native first, so the release step holds that work.
 // The list edit parses a list of statements, edits it through $with to hold
@@ -18,7 +18,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
-import v8 from 'node:v8';
 
 export const CASES = [2000, 8000].flatMap((n) => [
   { n, reuse: false, many: false, commented: false },
@@ -75,7 +74,7 @@ export function constructionCases(engine) {
     release(tree.roots, changed);
     return length;
   }
-  /** One case, timed: its sample (each step's milliseconds and window) and its two texts. */
+  /** One case, timed: its sample (each step's milliseconds) and its two texts. */
   function timed({ n, reuse, many, commented }) {
     const t0 = performance.now();
     const tree = build(n, reuse, many, commented);
@@ -94,20 +93,18 @@ export function constructionCases(engine) {
     const t5 = performance.now();
     const sample = {
       n, reuse, many, commented,
-      buildMs: t1 - t0, renderMs: t2 - t1, editMs: t3 - t2, releaseMs: t5 - t4, pipelineMs: t2 - t0,
-      windows: { build: [t0, t1], render: [t1, t2], edit: [t2, t3], checks: [t3, t4], release: [t4, t5] }
+      buildMs: t1 - t0, renderMs: t2 - t1, editMs: t3 - t2, releaseMs: t5 - t4, pipelineMs: t2 - t0
     };
     return { sample, text, edited };
   }
-  /** The list edit over `text`: its milliseconds, the edit's window and the edited text. */
+  /** The list edit over `text`: its milliseconds and the edited text. */
   function listEdit(text) {
     const root = engine.parse(text);
     const tail = engine.parse('tail;\n');
     const items = root.statements();
     let start = performance.now();
     const changed = root.$with.statements(...items, tail.statements()[0]);
-    const editWindow = [start, performance.now()];
-    const editMs = editWindow[1] - start;
+    const editMs = performance.now() - start;
     start = performance.now();
     const edited = rendered([changed]);
     const renderMs = performance.now() - start;
@@ -116,39 +113,17 @@ export function constructionCases(engine) {
     release([changed]);
     const releaseMs = performance.now() - start;
     release([root, tail]);
-    return { editMs, renderMs, releaseMs, editWindow, edited };
+    return { editMs, renderMs, releaseMs, edited };
   }
   return { build, rendered, release, warmup, timed, listEdit };
 }
 
-/** Each GC `entries` holds, put in the window of `samples` it started in: per sample and step, the count and milliseconds by kind. */
-export function gcBySample(samples, entries, kindName) {
-  const starts = samples.flatMap((sample, at) => Object.entries(sample.windows).map(([step, [from, to]]) => ({ at, step, from, to })));
-  for (const sample of samples) sample.gc = {};
-  for (const entry of entries) {
-    const window = starts.find(({ from, to }) => entry.startTime >= from && entry.startTime < to);
-    if (window === undefined) continue;
-    const kind = kindName(entry.detail?.kind);
-    const step = (samples[window.at].gc[window.step] ??= {});
-    const tally = (step[kind] ??= { n: 0, ms: 0 });
-    tally.n += 1;
-    tally.ms += entry.duration;
-  }
-}
-
-const heapOf = () => {
-  const heap = v8.getHeapStatistics();
-  return { used: heap.used_heap_size, total: heap.total_heap_size, external: heap.external_memory };
-};
-
-/** One edit of the parsed long list over `engine`, timed: its sample. `cases` is `constructionCases` over the same engine. */
-export function parsedList(engine, { listEdit }) {
+/** One edit of the parsed long list through `cases` (`constructionCases` over the measured engine), timed: its sample. */
+export function parsedList({ listEdit }) {
   const listText = listTextOf(LIST_ITEMS);
-  const arenaMemoryOf = () => engine.diagnostics.arenaMemory?.();
   return function parsedListEdit() {
-    const before = { heap: heapOf(), arenaMemory: arenaMemoryOf() };
-    const { editMs, renderMs, releaseMs, editWindow, edited } = listEdit(listText);
-    return { items: LIST_ITEMS, editMs, renderMs, releaseMs, renderSha256: sha(edited), before, editWindow };
+    const { editMs, renderMs, releaseMs, edited } = listEdit(listText);
+    return { items: LIST_ITEMS, editMs, renderMs, releaseMs, renderSha256: sha(edited) };
   };
 }
 

@@ -65,17 +65,13 @@ on:
         type: string
         default: base
       built-profile:
-        description: paired-refs. Grammars, space-separated, whose built-text worker runs once more for every version under the CPU profiler, after every timed round; the profiles join the artifact under profiles/. Empty profiles none.
+        description: paired-refs. Grammars, space-separated, on which every worker the run times runs once more for every version under the CPU profiler, after the timed pairs (the built-text worker alone when the rows name only built rows); the profiles join the artifact under run/profiles/. Empty profiles none.
         type: string
         default: ''
       rows:
-        description: paired-refs. The rows to time and summarize, space-separated, corpus and built-text rows by name and construction rows as construction:<row> (for example queryMs placedTextAgainMs construction:buildMs); only the workers those rows need run, no long list, retained-memory or held-tree worker runs, and the corpus worker skips renders and edits no named row times. Empty times every row.
+        description: paired-refs. The rows to time and summarize, space-separated, corpus and built-text rows by name and construction steps as construction:<step> (for example queryMs placedTextAgainMs construction:buildMs); only the workers those rows need run, no long list, retained-memory or held-tree worker runs, and the corpus worker skips renders and edits no named row times. Empty times every row.
         type: string
         default: ''
-      rounds:
-        description: paired-refs. Rounds of the corpus, built-text, construction and long-list workers; the retained-memory and held-tree workers run three, or fewer when this is fewer.
-        type: string
-        default: '5'
       arena-only:
         description: paired-refs. Measure every tree in arena storage alone, with no object-storage version; needs arena.
         type: boolean
@@ -178,7 +174,6 @@ jobs:
       identity: ${{ inputs.identity }}
       built-profile: ${{ inputs.built-profile }}
       rows: ${{ inputs.rows }}
-      rounds: ${{ inputs.rounds }}
       arena-only: ${{ inputs.arena-only }}
   paired-aa:
     permissions:

@@ -44,7 +44,7 @@ try {
   const protocol =
     'Public parse/render and same-value root edits over the identical complete corpus, each edit result released after the timed edit ' +
     '(releaseMs), then every descendant of each parsed root through $query (queryMs), then every entry read whole (depth: Infinity, wholeReadMs), ' +
-    'and each leaf\'s text read over the whole trees; no validator code is loaded (the built side runs in built-worker.mjs); every parse adopts ' +
+    'and each leaf\'s text read over the whole trees; no validator code is loaded (the built side runs in a worker of its own); every parse adopts ' +
     'its source\'s style (adoptStyle), and each entry\'s edits render after an untimed adopting re-parse of that entry; at least two seconds of ' +
     'warmup, fifty timed batches; event-loop yield between batches; no forced GC. Then a full GC, a yield for finalizers, a second full GC and ' +
     'fifty more timed batches (samplesMatched), so every version starts that window just after its dead trees are reclaimed. Peak RSS over every ' +

@@ -91,7 +91,7 @@ interface ConstructionModule {
 	caseName(shape: Case): string;
 	sha(text: string): string;
 	constructionCases(engine: Engine): ConstructionCases;
-	parsedList(engine: Engine, cases: ConstructionCases): () => ListSample;
+	parsedList(cases: ConstructionCases): () => ListSample;
 	retainedPopulation(cases: ConstructionCases): {
 		sample: { retainedFunctionRoots: number; delta: Readonly<Record<string, number>> };
 		sink: number;
@@ -229,7 +229,7 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 				return { values: memoryValues(sample.delta), identity: facts, facts };
 			}
 		};
-	const edit = construction.parsedList(engine, cases);
+	const edit = construction.parsedList(cases);
 	if (request.kind === 'list') {
 		const name = (list: ListSample) => `${list.items} parsed items`;
 		return {

@@ -6,7 +6,8 @@
 # (build-store.mts). Otherwise the tree's own build-native script builds it,
 # choosing the crate features, into a cargo target of its own that is removed
 # once the addon is built; with BUILD_STORE_WRITE=true as well, the built
-# addon is stored, and a failed store is a warning. Where GNU time is
+# addon is stored, and a failed store is a warning. With BUILD_STORE_ONLY=true
+# it builds nothing: an addon that is not stored fails. Where GNU time is
 # installed, the build's peak memory and wall time end the log.
 set -euo pipefail
 name=$1
@@ -18,6 +19,10 @@ here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 cd "$trees/$name"
 store=(pnpm exec tsx "$here/build-store.mts")
 if [[ ${BUILD_STORE:-} == true ]] && "${store[@]}" fetch "$grammar" "$profile" "$out/store/$name"; then exit 0; fi
+if [[ ${BUILD_STORE_ONLY:-} == true ]]; then
+	echo "::error::$name $grammar: no addon is stored for it, and a restore-only run builds nothing"
+	exit 1
+fi
 if [[ $profile == release ]]; then flags=(--release); else flags=(--profile "$profile"); fi
 export CARGO_TARGET_DIR="$trees/target-$name-$grammar"
 peak="$out/peak-$name-$grammar.txt"

@@ -1,11 +1,6 @@
 // The held-tree measure: every corpus entry parsed once, read or not, kept or
 // dropped, between two readings of process.memoryUsage(), each taken after two
-// forced GCs. The held worker and the paired runner's worker both run it.
-export const HELD_MODES = {
-  read: 'Every corpus entry parsed once and kept; every node of every tree read through $query().$descendants, and each leaf\'s $text() read. The trees stay referenced until after the measure.',
-  unread: 'Every corpus entry parsed once and kept; nothing read. The trees stay referenced until after the measure.',
-  dropped: 'Every corpus entry parsed once; every node of every tree read through $query().$descendants, and each leaf\'s $text() read; then every tree dropped without a release or a dispose, so only collection frees it.'
-};
+// forced GCs. The paired runner's held kinds run it.
 
 /** Two forced GCs, each followed by a 50 ms yield for finalizers. */
 export async function settle() {

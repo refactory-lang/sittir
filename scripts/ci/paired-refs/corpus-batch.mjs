@@ -7,7 +7,7 @@
 // sources (nonAsciiTextReadMs, nonAsciiTextRereadMs). The built side
 // (built-text.mjs) runs the validator's rebuild, tooling a product run never
 // loads, so its pass (builtBatch) runs in a worker of its own
-// (built-worker.mjs) and the corpus pass loads none of it.
+// (the paired runner's built kind) and the corpus pass loads none of it.
 // Every parse adopts its source's style (adoptStyle), as a version that infers
 // the style per tree does on its own, so the versions parse and edit alike; a
 // version whose parse takes no such option ignores it. Adopting sets the
