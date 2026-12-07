@@ -1,4 +1,8 @@
 // Usage: ARENA=<true|false> ARENA_ONLY=<true|false> IDENTITY=<tree> ROWS='<row> ...' KINDS='<kind> ...' BUILT_PROFILE='<grammar> ...' TRAJECTORY='<grammar> ...' CALLS='<grammar> ...' node paired-args.mjs <refs.json> <trees-dir>
+//        ROWS='<row> ...' KINDS='<kind> ...' node paired-args.mjs library
+// The second form prints true when the run measures the library kind, which
+// loads every grammar's addon into one process and so needs every addon of a
+// tree built in that tree's own job (measuresLibrary).
 // Prints the arguments of `sittir tool paired-refs` for a paired-refs run, one
 // per line: every tree refs.json names (resolve-refs.sh: the merge base unless
 // its code equals master's, master, feature and the candidates) as a version
@@ -13,6 +17,9 @@
 // whose native calls are counted (--calls).
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { fixedRowKindOf } from '../../../packages/tools/src/profile/paired-kinds.ts';
+
+export const measuresLibrary = ({ kinds, rows }) => kinds.includes('library') || rows.some((row) => fixedRowKindOf(row) === 'library');
 
 export function pairedArgs({ refs, trees, arena, arenaOnly, identity, rows, kinds, profiled, traced, called }) {
 	if (arenaOnly && !arena) throw new Error('arena-only measures arena storage alone, so it needs arena');
@@ -59,6 +66,10 @@ export function pairedArgs({ refs, trees, arena, arenaOnly, identity, rows, kind
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
 	const [refsPath, trees] = process.argv.slice(2);
 	const words = (name) => (process.env[name] ?? '').split(/\s+/).filter(Boolean);
+	if (refsPath === 'library') {
+		process.stdout.write(`${measuresLibrary({ kinds: words('KINDS'), rows: words('ROWS') })}\n`);
+		process.exit(0);
+	}
 	const args = pairedArgs({
 		refs: JSON.parse(readFileSync(refsPath, 'utf8')),
 		trees,

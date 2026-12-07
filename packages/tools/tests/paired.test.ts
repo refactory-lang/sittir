@@ -45,6 +45,8 @@ function harness(script: Script) {
 		fingerprint: fingerprintOf,
 		sameFingerprint: () => {},
 		installSize: () => 0,
+		engineStamp: () => '0.1.0@one',
+		waitIdle: async () => ({ reached: true, idle: 100, waitedMs: 0 }),
 		readConditions: async () => ({ ...clean, busy: script.busy?.(conditionsRead++) ? ['rustc --crate-name peer'] : [] }),
 		host: { platform: 'darwin', isolated: () => '', perf: () => null, memory: MEMORY },
 		spawnWorker: async (request, launch) => {
@@ -716,6 +718,46 @@ describe("a paired run's guards", () => {
 		expect(into.length).toBeGreaterThan(0);
 		expect(into.every((at) => isAbsolute(at))).toBe(true);
 		expect(h.requests.every((request) => isAbsolute(request.out))).toBe(true);
+	});
+
+	it("refuses a library run up front when a tree's addons carry more than one engine stamp, naming each", async () => {
+		const h = harness({ time: () => 100, rows: () => ['library.oneGrammarRssBytes'] });
+		const read: string[] = [];
+		const engineStamp = (tree: string, grammar: string): string => (read.push(tree), tree === '/t/feature' && ['scm', 'typescript'].includes(grammar) ? '0.1.0@cc015d42' : '0.1.0@6e1c3e93');
+		await expect(run(options(h.out, { kinds: ['library'] }), { ...h.seams, engineStamp })).rejects.toThrow(
+			"feature's addons carry 2 engine stamps: 0.1.0@6e1c3e93 (python, regex, rust), 0.1.0@cc015d42 (scm, typescript)"
+		);
+		expect(h.requests).toHaveLength(0);
+		expect(new Set(read)).toEqual(new Set(['/t/master', '/t/feature']));
+		const plain = harness({ time: () => 100 });
+		const unread = (): string => {
+			throw new Error('read a stamp');
+		};
+		expect(await run(options(plain.out), { ...plain.seams, engineStamp: unread })).toBe(0);
+	});
+
+	it('refuses an A/A pair count that is not a positive whole number, and a seed that is not a whole number', async () => {
+		const h = harness({ time: () => 100 });
+		for (const aa of [0, Number.NaN, -2, 1.5, Number.POSITIVE_INFINITY])
+			await expect(run(options(h.out, { versions: ['master=/t/master'], aa }), h.seams)).rejects.toThrow(`--aa takes a positive whole number of pairs, not ${aa}`);
+		for (const seed of [Number.NaN, 0.5, Number.POSITIVE_INFINITY]) await expect(run(options(h.out, { seed }), h.seams)).rejects.toThrow(`--seed takes a whole number, not ${seed}`);
+		expect(h.requests).toHaveLength(0);
+	});
+
+	it("waits for the machine to idle before each pair, then measures anyway, putting the wait on the pair's first receipt", async () => {
+		const h = harness({ time: () => 100 });
+		const waited: (readonly string[])[] = [];
+		const waitIdle = async (trees: readonly string[]) => {
+			waited.push(trees);
+			return waited.length === 2 ? { reached: false, idle: 60, waitedMs: 60_000 } : { reached: true, idle: 90, waitedMs: 1_000 };
+		};
+		expect(await run(options(h.out), { ...h.seams, waitIdle })).toBe(0);
+		const receipts = h.receipts();
+		const paired = receipts.filter((receipt) => receipt.pair >= 0);
+		expect(waited).toHaveLength(paired.length / 2);
+		expect(waited.every((trees) => trees.join(' ') === '/t/master /t/feature')).toBe(true);
+		expect(receipts.filter((receipt) => receipt.pair < 0).every((receipt) => receipt.idleWaitMs === 0)).toBe(true);
+		expect(paired.map((receipt) => receipt.idleWaitMs)).toEqual(waited.flatMap((_, at) => [at === 1 ? 60_000 : 1_000, 0]));
 	});
 
 	it('sizes the host installs before any worker runs, so a refusal costs no measurement', async () => {

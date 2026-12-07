@@ -3,14 +3,17 @@ name: Paired refs benchmark
 # Feature, master, the merge base and any candidates, timed by the paired
 # runner (`sittir tool paired-refs`). A job per tree restores its compiled
 # packages and release addons from the build store, or builds them and packs
-# them under this run's ref- labels for the store job, the one job that holds
+# them under the tree's ref- labels for the store job, the one job that holds
 # the store's write token and runs no tree's code (benchmark-store.yml). The
 # tree jobs run one at a time and each reads the bundles the jobs before it
-# packed, so a tree whose build another tree already made, a candidate whose
-# native fingerprint matches feature's among them, restores it instead of
-# building it again. The measuring job only restores: it builds the harness
-# alone and runs every comparison the summary reports, each calibrated on its
-# base with an A/A pair of its base at each end.
+# packed, so a tree whose build feature's or the merge base's job already
+# made, a candidate whose native fingerprint matches feature's among them,
+# restores it instead of building it again. A run that measures the library
+# kind restores no addon in a tree's job: one library worker loads every
+# grammar's addon, so each tree builds them all and they carry its one engine
+# stamp. The measuring job only restores: it builds the harness alone and runs
+# every comparison the summary reports, each calibrated on its base with an
+# A/A pair of its base at each end.
 
 on:
   workflow_call:
@@ -91,6 +94,7 @@ jobs:
     runs-on: ${{ inputs.runner }}
     outputs:
       trees: ${{ steps.refs.outputs.trees }}
+      whole: ${{ steps.refs.outputs.whole }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -110,11 +114,14 @@ jobs:
           ARENA: ${{ inputs.arena }}
           CANDIDATES: ${{ inputs.candidates }}
           BUILD_PATH: ${{ inputs.build-path }}
+          ROWS: ${{ inputs.rows }}
+          KINDS: ${{ inputs.kinds }}
         # The merge base is measured only when its code differs from master's;
         # otherwise master stands for it, and the summary says so.
         run: |
           scripts/ci/paired-refs/resolve-refs.sh "$RUNNER_TEMP/paired-refs"
           echo "trees=$(jq -c '["master", if .baseCodeEqualsMaster then empty else "base" end, "feature"] + (.candidates | keys_unsorted)' "$RUNNER_TEMP/paired-refs/refs.json")" >> "$GITHUB_OUTPUT"
+          echo "whole=$(node scripts/ci/paired-refs/paired-args.mjs library)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: paired-refs-refs-${{ github.run_id }}-${{ github.run_attempt }}
@@ -156,41 +163,47 @@ jobs:
         with:
           name: paired-refs-refs-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/paired-refs
-      # The bundles the tree jobs before this one packed. The first tree finds
-      # none, and a failed read only means this tree builds what it would
-      # otherwise restore.
+      # The bundles the tree jobs before this one packed, each tree's in the
+      # artifact this workflow named for it. The first tree finds none, and a
+      # failed read only means this tree builds what it would otherwise restore.
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
           pattern: paired-refs-bundles-${{ github.run_id }}-${{ github.run_attempt }}-*
-          merge-multiple: true
-          path: ${{ runner.temp }}/inbox
+          path: ${{ runner.temp }}/artifacts
       - name: Restore ${{ matrix.tree }}, or build and pack it
         shell: bash
         env:
           BUILD_STORE: 'true'
           BUILD_STORE_INBOX: ${{ runner.temp }}/inbox
           BUILD_STORE_OUTBOX: ${{ runner.temp }}/outbox
+          BUILD_STORE_WHOLE: ${{ needs.resolve.outputs.whole }}
+          PREFIX: paired-refs-bundles-${{ github.run_id }}-${{ github.run_attempt }}-
           TREE: ${{ matrix.tree }}
+          TREES: ${{ join(fromJSON(needs.resolve.outputs.trees), ' ') }}
         run: |
-          mkdir -p "$RUNNER_TEMP/trees"
+          mkdir -p "$RUNNER_TEMP/trees" "$RUNNER_TEMP/inbox"
+          for tree in $TREES; do
+            if [[ -d $RUNNER_TEMP/artifacts/$PREFIX$tree ]]; then mv "$RUNNER_TEMP/artifacts/$PREFIX$tree" "$RUNNER_TEMP/inbox/$tree"; fi
+          done
           scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" "$TREE"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: paired-refs-bundles-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.tree }}
-          path: ${{ runner.temp }}/outbox/
+          path: ${{ runner.temp }}/outbox/${{ matrix.tree }}/
           retention-days: 1
           if-no-files-found: ignore
 
   store:
-    needs: build
-    if: ${{ !cancelled() }}
+    needs: [resolve, build]
+    if: ${{ !cancelled() && needs.resolve.result == 'success' }}
     permissions:
       contents: write
     uses: ./.github/workflows/benchmark-store.yml
     with:
-      artifacts: paired-refs-bundles-${{ github.run_id }}-${{ github.run_attempt }}-*
+      prefix: paired-refs-bundles-${{ github.run_id }}-${{ github.run_attempt }}-
+      trees: ${{ join(fromJSON(needs.resolve.outputs.trees), ' ') }}
 
   measure:
     name: Every comparison on one runner (${{ inputs.runner }})

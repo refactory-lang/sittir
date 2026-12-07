@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseVersion } from '../src/profile/paired-gate.ts';
+import { parseVersion, type NativeProfile } from '../src/profile/paired-gate.ts';
 import {
 	REFERENCE_LOCK,
 	referenceAddonSteps,
@@ -63,6 +63,18 @@ describe('the master reference tree', () => {
 		expect(code).toBe(0);
 		expect(ran.at(-2)).toContain('run build');
 		expect(ran.at(-1)).toBe('pnpm exec tsx scripts/build-native.mts scm --profile gate');
+	});
+});
+
+describe('a reference update under an unknown profile', () => {
+	it('is refused before any step moves or builds the reference tree', async () => {
+		const ran: string[] = [];
+		const update = updateReference(
+			{ commit: 'abc123', profile: 'releas' as NativeProfile },
+			{ state: () => ({ main: '/m', exists: true, locked: true }), run: (step) => void ran.push(step.command), grammars: () => ['scm'], head: () => 'abc123def' }
+		);
+		await expect(update).rejects.toThrow('--profile releas');
+		expect(ran).toEqual([]);
 	});
 });
 

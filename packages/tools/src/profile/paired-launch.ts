@@ -1,6 +1,6 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { totalmem } from 'node:os';
 
 export interface Host {
@@ -56,16 +56,45 @@ export const thisHost: Host = {
 	memory: totalmem()
 };
 
-function residentBytes(pid: number): number {
+const quietly = <T>(read: () => T, otherwise: T): T => {
 	try {
-		if (!PROC) return Number(execFileSync('ps', ['-o', 'rss=', '-p', String(pid)], { encoding: 'utf8' }).trim()) * 1024;
-		const line = readFileSync(`/proc/${pid}/status`, 'utf8')
-			.split('\n')
-			.find((entry) => entry.startsWith('VmRSS:'));
-		return line === undefined ? 0 : Number(line.split(/\s+/)[1]) * 1024;
+		return read();
 	} catch {
-		return 0;
+		return otherwise;
 	}
+};
+
+function procChildren(pid: number): number[] {
+	const tasks = `/proc/${pid}/task`;
+	return quietly(() => readdirSync(tasks), []).flatMap((task) =>
+		quietly(() => readFileSync(`${tasks}/${task}/children`, 'utf8'), '')
+			.split(/\s+/)
+			.filter(Boolean)
+			.map(Number)
+	);
+}
+
+function procResident(pid: number): number {
+	const line = quietly(() => readFileSync(`/proc/${pid}/status`, 'utf8'), '')
+		.split('\n')
+		.find((entry) => entry.startsWith('VmRSS:'));
+	return line === undefined ? 0 : Number(line.split(/\s+/)[1]) * 1024;
+}
+
+function processTree(root: number): { readonly pids: readonly number[]; readonly bytes: number } {
+	const pids = [root];
+	if (PROC) {
+		for (let at = 0; at < pids.length; at++) pids.push(...procChildren(pids[at]!));
+		return { pids, bytes: pids.reduce((sum, pid) => sum + procResident(pid), 0) };
+	}
+	const rows = quietly(() => execFileSync('ps', ['-A', '-o', 'pid=,ppid=,rss='], { encoding: 'utf8' }), '')
+		.split('\n')
+		.flatMap((line) => {
+			const [pid, ppid, rss] = line.trim().split(/\s+/).map(Number);
+			return pid === undefined || ppid === undefined || rss === undefined || Number.isNaN(rss) ? [] : [{ pid, ppid, bytes: rss * 1024 }];
+		});
+	for (let at = 0; at < pids.length; at++) pids.push(...rows.filter((row) => row.ppid === pids[at]).map((row) => row.pid));
+	return { pids, bytes: rows.filter((row) => pids.includes(row.pid)).reduce((sum, row) => sum + row.bytes, 0) };
 }
 
 export async function runCapped(command: Command, options: { readonly cwd: string; readonly env: NodeJS.ProcessEnv }, cap: number): Promise<Capped> {
@@ -75,10 +104,10 @@ export async function runCapped(command: Command, options: { readonly cwd: strin
 	let killedAt: number | null = null;
 	const poll = setInterval(() => {
 		if (child.pid === undefined || killedAt !== null) return;
-		const size = residentBytes(child.pid);
-		if (size <= cap) return;
-		killedAt = size;
-		child.kill('SIGKILL');
+		const tree = processTree(child.pid);
+		if (tree.bytes <= cap) return;
+		killedAt = tree.bytes;
+		for (const pid of tree.pids) quietly(() => process.kill(pid, 'SIGKILL'), false);
 	}, POLL_MS);
 	try {
 		const [code, signal] = (await once(child, 'close')) as [number | null, NodeJS.Signals | null];

@@ -123,7 +123,7 @@ After the last sample, `capture()` runs again. A tree whose fingerprint moved du
   | `validation` | a pass of each validation bucket by the version's own validators (§ Constraints) | `validation:<phase>Ms` |
   | `library` | the resident set after loading one grammar, then every grammar; uncalibrated, in bytes | `oneGrammarRssBytes`, `allGrammarsRssBytes` |
 
-  The `validation` and `library` kinds run only when named. The fingerprint table gives each grammar's host install, the bytes `npm pack` reports for what a consumer on this host installs, when the `library` kind runs.
+  The `validation` and `library` kinds run only when named. The fingerprint table gives each grammar's host install, the bytes `npm pack` reports for what a consumer on this host installs, when the `library` kind runs. One library worker loads every grammar's addon into one process, which maps one engine, so before any worker the runner refuses a library run in which a tree's addons carry more than one engine stamp, naming each stamp and its grammars; and in CI a run of the `library` kind builds every addon of a tree in that tree's own job, restoring none.
 - **A pair** is one fresh process of a comparison's base and one of its other version, for one row, run back to back. The order alternates by pair, and the row order rotates by pair. A run takes its comparisons in turn, and each runs its own pairs under the sampling policy, so every ratio comes from adjacent processes.
 - **The window:**
   - A worker warms up for a fixed time, then runs a fixed number of batches.
@@ -153,7 +153,7 @@ These criteria are fixed in the tool, not chosen per run. A sample is **contamin
 - the machine is less than 75% idle (`waitForIdle`'s threshold);
 - a build or test process outside the hold is running (cargo, rustc, tsrs, vitest, another benchmark worker);
 - memory pressure is above normal (macOS `kern.memorystatus_vm_pressure_level`; Linux PSI `memory some avg10`);
-- the thermal state isn't nominal (macOS `pmset -g therm`; Linux thermal zones and frequency caps where readable).
+- the thermal state isn't nominal. On macOS that is `pmset -g therm`'s reading. On Linux it is any of: a `thermal_throttle` counter rose across the window, a thermal zone is at or above its passive trip point, or a policy's `scaling_max_freq` moved from its reading at the run's start; the current frequency never counts. Where none of these is readable the state is unknown, which the receipt prints and which doesn't flag.
 
 What happens to it:
 
@@ -174,7 +174,7 @@ What happens to it:
 - version, row, pair, order, calibrated count, start and end;
 - wall time per batch;
 - process CPU time (user and system, `process.resourceUsage()` around the window);
-- idle percentage, load, memory pressure, thermal state, peers held;
+- idle percentage, load, memory pressure, thermal state, peers held, and the time waited for idle before the pair;
 - fingerprint, CPU identity, node and V8 versions.
 
 **Per row:** the pair ratios, the decision under the policy, δ and the noise floor used.
@@ -189,14 +189,15 @@ Raw samples and receipts are kept as files beside the summary.
 
 - **The benchmark job restores and measures.** It never builds.
 - **Master's bundles** come from `benchmark-builds.yml`, as today.
-- **A pull request's ARM64 build** stores its compiled packages and addons under the store's labels.
+- **A pull request's ARM64 build** stores its compiled packages and addons under the store's labels, from its paired-refs run's tree jobs. `benchmark-builds.yml` on a pull request that changes the store's scripts builds the pull request's head commit, never the merge commit, in a job with no token that can write, and stores nothing.
   - Not checked: whether `ci.yml`'s release addons share the benchmark's build path. If they don't, `ci.yml`'s build takes the benchmark's flags, so one build serves CI and the benchmark.
 - **A candidate** whose native fingerprint equals feature's restores feature's addon, so only its compiled packages differ.
 - **Trust:**
   - only master pushes write master's bundles;
+  - any other run writes under `ref-<head>-<tree>-`: its head, and the tree whose job built the bundle. A tree restores from its own scope first, then feature's and the merge base's, never another candidate's, then master's. A scope is named by its tree, so no candidate's name is another's followed by a hyphen;
   - a bundle a pull request wrote serves only runs of that pull request;
   - a restored addon passes `nativeBuildFreshness` like any other;
-  - no job that installs or runs a tree's code holds a token that can write. Tree jobs pack their bundles into an artifact, and a store job that runs no tree's code uploads them, refusing the whole lot if any bundle lies outside the run's own label space. This protects against the measured candidates; a dispatched branch's own workflow file stays trusted by whoever dispatches it.
+  - no job that installs or runs a tree's code holds a token that can write. Each tree's job packs its bundles into an artifact the workflow names for that tree, and a store job that runs no tree's code takes each tree's bundles from the artifact its workflow names for it, never from what an artifact holds, and uploads them, refusing the whole lot if any bundle lies outside its tree's scope. A job that builds several trees, as the probe does, stores nothing when a candidate is among them. This protects against the measured candidates; a dispatched branch's own workflow file stays trusted by whoever dispatches it.
 - **Protocol:** the same as locally: three pairs, the sampling policy, and an A/A pair at each end of the job. A CI host changes from job to job, so the in-job A/A floor says whether this host was quiet.
 - **Not checked:** whether a restored tree still needs `pnpm install`, or whether the compiled-packages bundle can carry what the workers load.
 

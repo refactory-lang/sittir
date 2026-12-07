@@ -6,8 +6,8 @@
 # compiles packages/*/dist. With BUILD_STORE=true, compiled packages stored
 # under the tree's sources are restored instead (build-store.mts), and with
 # BUILD_STORE_OUTBOX naming a directory as well, packages it compiles are
-# packed there for a job that holds the store's write token to upload; a failed
-# pack is a warning. With BUILD_STORE_ONLY=true it compiles nothing: a tree
+# packed under the tree's name there for a job that holds the store's write
+# token to upload; a failed pack is a warning. With BUILD_STORE_ONLY=true it compiles nothing: a tree
 # whose packages are not stored fails. When refs.json names a build path, a tree it applies to
 # is patched after packages/*/dist is in place and before its addons are built
 # (build-path.mjs place); every tree's stamps must then agree on the path.
@@ -22,7 +22,7 @@ here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 git worktree add --detach "$tree" "$commit"
 cd "$tree"
 pnpm install --frozen-lockfile
-store=(node "$here/build-store.mts")
+store=(env "BUILD_STORE_TREE=$name" node "$here/build-store.mts")
 if ! [[ ${BUILD_STORE:-} == true ]] || ! "${store[@]}" fetch-compiled "$out/store/$name"; then
 	if [[ ${BUILD_STORE_ONLY:-} == true ]]; then
 		echo "::error::$name: no compiled packages are stored for it, and a restore-only run builds nothing"

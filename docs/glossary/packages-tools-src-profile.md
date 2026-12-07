@@ -236,7 +236,7 @@ One worker's work: what its workload reads (`WorkloadRequest`), its warmup, the 
 
 ### `packages/tools/src/profile/paired-worker.ts::WorkerResult`
 
-One worker's measurement: its batch count, each row's value per batch (keyed `<kind>.<phase>`, a time in milliseconds or a memory delta in bytes), the process CPU time, context switches and wall time of the timed batches, the process's largest resident set over its whole life (the kernel's high-water mark, in bytes), the hash of its output identity, each entry's render and edit hashes and the batch's facts from the first sample of each part, and the CPU, node, V8 and build profile it ran on; with a trajectory asked for, a reading after each timed batch (`BatchReading`).
+One worker's measurement: its batch count, each row's value per batch (keyed `<kind>.<phase>`, a time in milliseconds or a memory delta in bytes), the process CPU time, context switches and wall time of the timed batches, the process's largest resident set over its whole life (the kernel's high-water mark, in bytes), the hash of its output identity, each entry's render and edit hashes and the batch's facts from the first sample of each part, the digests of the inputs it read where its workload reports them, and the CPU, node, V8 and build profile it ran on; with a trajectory asked for, a reading after each timed batch (`BatchReading`).
 
 ### `packages/tools/src/profile/paired-worker.ts::measure`
 
@@ -257,6 +257,10 @@ The CPU profiler's sampling interval in a profiled worker, 50 µs.
 ### `packages/tools/src/profile/paired-conditions.ts::IDLE_MIN`
 
 The least idle share of the machine, 75%, a sample may start or end at without being contaminated.
+
+### `packages/tools/src/profile/paired-conditions.ts::IDLE_WAIT_MS`
+
+The longest the runner waits before a pair for the machine to reach `IDLE_MIN`, 60 seconds; it then measures anyway, and the readings around each worker still flag what the wait did not reach.
 
 ### `packages/tools/src/profile/paired-conditions.ts::MemoryPressure`
 
@@ -280,7 +284,19 @@ macOS `kern.memorystatus_vm_pressure_level` 1, 2, 4 as `normal`, `warn`, `critic
 
 ### `packages/tools/src/profile/paired-conditions.ts::parseThermal`
 
-macOS `pmset -g therm`: `elevated` under a CPU speed or scheduler limit below 100 or a recorded thermal or performance warning above 0, else `nominal`. Linux, from each core's current and maximum frequency: `elevated` when any core runs below 90% of its maximum. Empty output is `unknown`.
+macOS `pmset -g therm`: `elevated` under a CPU speed or scheduler limit below 100 or a recorded thermal or performance warning above 0, else `nominal`. Empty output is `unknown`. Linux's state is `linuxThermal`'s.
+
+### `packages/tools/src/profile/paired-conditions.ts::LinuxThermalReading`
+
+What sysfs says of the machine's heat at one moment: the sum of every core's `thermal_throttle` counters, whether any thermal zone is at or above one of its passive trip points, and each cpufreq policy's `scaling_max_freq`. A part sysfs does not expose is null, or no caps.
+
+### `packages/tools/src/profile/paired-conditions.ts::readLinuxThermal`
+
+Reads a `LinuxThermalReading` under a sysfs root (`/sys` unless a test names another). A zone counts only when it reports its temperature and has a passive trip point. The current frequency is never read: a governor lowers it on an idle core with no heat at all.
+
+### `packages/tools/src/profile/paired-conditions.ts::linuxThermal`
+
+The Linux thermal state of a reading: `elevated` when a throttle counter rose since the previous reading, a zone is at or above its passive trip point, or a policy's frequency cap differs from the run's first reading; `unknown` when nothing is readable, which is recorded and flags nothing; else `nominal`.
 
 ### `packages/tools/src/profile/paired-conditions.ts::parseCommandRows`
 
@@ -288,15 +304,23 @@ Reads `ps -axo pid=,ppid=,pri=,args=`. The background class is read only on macO
 
 ### `packages/tools/src/profile/paired-conditions.ts::busyProcesses`
 
-The cargo, rustc, tsrs, vitest and benchmark-worker processes that are not in the background class, not a language server (`--lsp`, which an open editor keeps running between requests), not the run itself, an ancestor of it or one of its workers, each command cut to 120 characters.
+The cargo, rustc, tsrs, vitest, benchmark-worker and native-call-worker processes that are not in the background class, not a language server (`--lsp`, which an open editor keeps running between requests), not the run itself, an ancestor of it or one of its workers, each command cut to 120 characters.
 
 ### `packages/tools/src/profile/paired-conditions.ts::contamination`
 
 The reasons a reading contaminates a sample, empty when it doesn't: idle below `IDLE_MIN`, memory pressure `warn` or `critical`, thermal `elevated`, and each busy process. An `unknown` reading is recorded but is no reason.
 
-### `packages/tools/src/profile/paired-conditions.ts::readConditions`
+### `packages/tools/src/profile/paired-conditions.ts::conditionsReader`
 
-Reads the machine once: idle over one second (`idlePercent`), load, memory pressure, thermal state and busy processes.
+The machine's reader for one run. Each call reads idle over one second (`idlePercent`), load, memory pressure, the thermal state and busy processes. On Linux the thermal state is `linuxThermal` against the reader's first reading and its previous one, so a run keeps one reader, and the readings before and after a worker frame that worker's window.
+
+### `packages/tools/src/profile/paired-conditions.ts::IdleWait`
+
+What a wait for idle came to: whether the machine reached the idle share asked for, the last idle share read, and the milliseconds waited.
+
+### `packages/tools/src/profile/paired-conditions.ts::waitIdle`
+
+Waits up to `IDLE_WAIT_MS` for the machine to be `IDLE_MIN` idle with no live Infigraph watcher on any of the measured trees (`waitForIdle` in `scripts/ci/arena-benchmark-idle.mjs`), and says what it came to rather than failing.
 
 ### `packages/tools/src/profile/paired.ts::PairedOptions`
 
@@ -304,11 +328,11 @@ A paired run: its versions, its comparisons, each `<other>/<base>` (every versio
 
 ### `packages/tools/src/profile/paired.ts::PairedSeams`
 
-What a test may stand in for: spawning a worker or a native calls run, the host's platform, isolated cores and memory, the noise-floor history file, reading the machine, the gate and the build path it gives, fingerprinting and its comparison, the check that the runner itself is built, the master reference, and a grammar's host install size.
+What a test may stand in for: spawning a worker or a native calls run, the host's platform, isolated cores and memory, the noise-floor history file, reading the machine, the gate and the build path it gives, fingerprinting and its comparison, the check that the runner itself is built, the master reference, a grammar's host install size, an addon's engine stamp, and the wait for idle before a pair.
 
 ### `packages/tools/src/profile/paired.ts::Receipt`
 
-One worker as run: version label, the comparison its pair belongs to (none for calibration and for an A/A run's pairs), kind, grammar, pair (−1 for calibration), whether it is an A/A pair, its order in the pair, batch count, start and end, the readings before and after, the contamination reasons, the CPUs it was pinned to, its largest resident set and its result file.
+One worker as run: version label, the comparison its pair belongs to (none for calibration and for an A/A run's pairs), kind, grammar, pair (−1 for calibration), whether it is an A/A pair, its order in the pair, batch count, start and end, the milliseconds waited for idle before it (the pair's wait on the pair's first worker, else 0), the readings before and after, the contamination reasons, the CPUs it was pinned to, its largest resident set and its result file.
 
 ### `packages/tools/src/profile/paired.ts::RowSummary`
 
@@ -324,7 +348,7 @@ A run's result: CPU, node, V8, profile and pinned CPUs, the build path the gate 
 
 ### `packages/tools/src/profile/paired.ts::run`
 
-Measures built trees in interleaved pairs, every worker capped at half the machine's memory (`runCapped`). It refuses to start while a `NAPI_RS_` variable is set, since the addon loader would honour it in every worker and no version would load its own tree's addon. It resolves the output root against the working directory, checks the runner is built, gates and fingerprints the trees, sizes each tree's host install when the library kind runs (so a refusal there costs no measurement), holds peers if asked, then calibrates each calibrated kind and grammar on the base of every comparison (a rust-only kind runs on rust, when rust is among the grammars; the other kinds take one measurement). A comparison is `<other>/<base>`, named by `--versus`, or else each version against the first; every version must be in one, and no version is compared with itself or a comparison named twice. Each comparison's pairs take the count calibrated on its base, and their result files a directory of their own, so two comparisons sharing a base never write one file. A run given rows takes only the kinds `kindsOfRows` gives, hands every worker the rows, refuses with exit 2 after calibration a row no calibrated worker reported and no uncalibrated kind declares (`rowName`), and keeps only the named rows in its pairs and A/A controls; it refuses kinds named beside rows. An A/A run, which takes no comparison, times that many pairs of the first version against itself. An A/B run takes each comparison in turn: one A/A control pair of its base per kind on that kind's first planned grammar, then the other against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's band widened by its noise floor over the earlier history and this run's clean A/A pairs so far (its own grammar's floor, else the same row's floor on the grammar the kind's A/A pairs measured), which are appended to the history once the run ends with every base's tree unchanged, every worker pinned as `pinnedCpus` says, each row's decision fixed at the first check that decides it, which ends that row's series, a row with no floor at all left inconclusive and asking for no more pairs, then a second control pair of its base, after which each decided row is checked again against its band widened by that pair and demoted to inconclusive when the wider band no longer decides it the same way. With diagnostic runs asked for, each kind and grammar then runs once more for each version; those runs join no receipt, row or identity check (`diagnostics.json` and the summary's own section). With CPU profiles asked for, each kind the run measures on a named grammar then runs once more for each version with the profiler on over its timed window (`measure`), into `profiles/<kind>-<grammar>-<version>.cpuprofile` of the output, its result beside it, joining no receipt, row or identity check either; a grammar the run does not measure is refused before any worker starts. With trajectories asked for, each calibrated kind the run measures on a named grammar then runs once more for each version, `TRAJECTORY_BATCHES` timed batches with a reading after each, into `trajectories/<kind>-<grammar>-<version>.json` of the output, joining no receipt, row or identity check either, under the same refusal. With native calls asked for, the corpus batch on each named grammar then runs once more for each version in each edit mode (`measureCalls`), into `calls/` of the output, joining no receipt, row or identity check either, under the same refusal. A row one of whose values is zero or below has no ratio: it stays inconclusive and asks for no more pairs. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails, a worker killed at the cap among them, ends the run with exit 2 and no summary, naming the worker's kind, version label and grammar. Exit 1 when the identity rule finds a mismatch (`judgeIdentity` over every worker) or a tree changed during the run; else 0.
+Measures built trees in interleaved pairs, every worker capped at half the machine's memory (`runCapped`). It refuses to start while a `NAPI_RS_` variable is set, since the addon loader would honour it in every worker and no version would load its own tree's addon, and refuses an A/A pair count other than a positive whole number and a seed other than a whole number. It resolves the output root against the working directory, checks the runner is built, gates and fingerprints the trees, sizes each tree's host install when the library kind runs (so a refusal there costs no measurement) and reads the engine stamp of each tree's stable addons (`hostAddonStamp`), refusing a tree whose addons carry more than one and naming each stamp with its grammars, since one library worker loads them all into one process, which maps one engine, holds peers if asked, then calibrates each calibrated kind and grammar on the base of every comparison (a rust-only kind runs on rust, when rust is among the grammars; the other kinds take one measurement). A comparison is `<other>/<base>`, named by `--versus`, or else each version against the first; every version must be in one, and no version is compared with itself or a comparison named twice. Each comparison's pairs take the count calibrated on its base, and their result files a directory of their own, so two comparisons sharing a base never write one file. A run given rows takes only the kinds `kindsOfRows` gives, hands every worker the rows, refuses with exit 2 after calibration a row no calibrated worker reported and no uncalibrated kind declares (`rowName`), and keeps only the named rows in its pairs and A/A controls; it refuses kinds named beside rows. An A/A run, which takes no comparison, times that many pairs of the first version against itself. An A/B run takes each comparison in turn: one A/A control pair of its base per kind on that kind's first planned grammar, then the other against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's band widened by its noise floor over the earlier history and this run's clean A/A pairs so far (its own grammar's floor, else the same row's floor on the grammar the kind's A/A pairs measured), which are appended to the history once the run ends with every base's tree unchanged, every worker pinned as `pinnedCpus` says, each row's decision fixed at the first check that decides it, which ends that row's series, a row with no floor at all left inconclusive and asking for no more pairs, then a second control pair of its base, after which each decided row is checked again against its band widened by that pair and demoted to inconclusive when the wider band no longer decides it the same way. With diagnostic runs asked for, each kind and grammar then runs once more for each version; those runs join no receipt, row or identity check (`diagnostics.json` and the summary's own section). With CPU profiles asked for, each kind the run measures on a named grammar then runs once more for each version with the profiler on over its timed window (`measure`), into `profiles/<kind>-<grammar>-<version>.cpuprofile` of the output, its result beside it, joining no receipt, row or identity check either; a grammar the run does not measure is refused before any worker starts. With trajectories asked for, each calibrated kind the run measures on a named grammar then runs once more for each version, `TRAJECTORY_BATCHES` timed batches with a reading after each, into `trajectories/<kind>-<grammar>-<version>.json` of the output, joining no receipt, row or identity check either, under the same refusal. With native calls asked for, the corpus batch on each named grammar then runs once more for each version in each edit mode (`measureCalls`), into `calls/` of the output, joining no receipt, row or identity check either, under the same refusal. A row one of whose values is zero or below has no ratio: it stays inconclusive and asks for no more pairs. Before each pair, A/A or A/B but not a calibration, it waits for the machine to idle (`waitIdle`) and measures whatever the wait came to, reading the machine afresh for the pair's first worker. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails, a worker killed at the cap among them, ends the run with exit 2 and no summary, naming the worker's kind, version label and grammar. Exit 1 when the identity rule finds a mismatch (`judgeIdentity` over every worker) or a tree changed during the run; else 0.
 
 ### `packages/tools/src/profile/paired.ts::summaryMarkdown`
 
@@ -372,7 +396,7 @@ The reference as a version reads it: its tree and checked-out commit. Throws whe
 
 ### `packages/tools/src/profile/paired-reference.ts::updateReference`
 
-`sittir tool paired-reference`: runs the steps that prepare the reference, then builds the addons of the stable grammars the tree itself lists. It is the one place the runner builds anything, and never during a run.
+`sittir tool paired-reference`: runs the steps that prepare the reference, then builds the addons of the stable grammars the tree itself lists. It refuses a profile the native profile flags do not name before any step, so a mistyped profile never moves the reference tree. It is the one place the runner builds anything, and never during a run.
 
 ### `packages/tools/src/profile/paired.ts::RowDecision`
 
@@ -424,7 +448,7 @@ One entry's output: the hash of its render, absent when the batch skipped the re
 
 ### `packages/tools/src/profile/paired-workloads.ts::Sample`
 
-One batch or measurement: each row's value, the output identity every sample of its part must repeat, the part it belongs to when it repeats the window's output, the facts of the whole batch that versions must agree on, the entry hashes (computed only for the first sample of a part) and the release of what it holds.
+One batch or measurement: each row's value, the output identity every sample of its part must repeat, the part it belongs to when it repeats the window's output, the facts of the whole batch that versions must agree on, the digests of the inputs it read, which every version must share with the base, the entry hashes (computed only for the first sample of a part) and the release of what it holds.
 
 ### `packages/tools/src/profile/paired-workloads.ts::Workload`
 
@@ -500,7 +524,7 @@ One held output: an entry (`#<position> <name>`, or `batch` for a fact of the wh
 
 ### `packages/tools/src/profile/paired-identity.ts::IdentityRun`
 
-What one worker of a version held for a kind and grammar: its entry hashes and batch facts.
+What one worker of a version held for a kind and grammar: its entry hashes and batch facts, and the digests of the inputs it read.
 
 ### `packages/tools/src/profile/paired-identity.ts::IdentityMismatch`
 
@@ -520,7 +544,7 @@ What a mismatch between runs of one version is held against.
 
 ### `packages/tools/src/profile/paired-identity.ts::judgeIdentity`
 
-The output-identity gate over every worker of a run. Every run of a version must hold its first run's values. For each kind and grammar, every version must hold the identity version's value of every key, a missing key included, except that where the identity version differs from the base a version may hold the base's instead. A tree read in arena storage must also equal the same tree read in object storage on every key. Throws when the identity names no version.
+The output-identity gate over every worker of a run. Every run of a version must hold its first run's values. For each kind and grammar, every version must hold the identity version's value of every key, a missing key included, except that where the identity version differs from the base a version may hold the base's instead. A tree read in arena storage must also equal the same tree read in object storage on every key. Every version must hold the base's inputs, with no fallback: a version that read other render fixtures or another validation corpus measured another workload. A mismatch lists every key a version differs on against one tree, though two checks find them. Throws when the identity names no version.
 
 ### `packages/tools/src/profile/paired-launch.ts::Host`
 
@@ -544,7 +568,7 @@ How a capped command ended: its exit code or signal, the resident set that passe
 
 ### `packages/tools/src/profile/paired-launch.ts::runCapped`
 
-Runs a command with stdout ignored and stderr kept, reading its resident set every 100 ms (`/proc/<pid>/status` where there is one, as on the CI runners, `ps` elsewhere) and killing it the first time that passes the cap. Under `perf` the process read is `perf`'s, not the worker's, so a diagnostic run is not held to the cap; it repeats a worker that already ran under it.
+Runs a command with stdout ignored and stderr kept, reading every 100 ms the resident sets of its process and every process under it (`/proc/<pid>/task/*/children` and `/proc/<pid>/status` where there are, as on the CI runners, `ps` elsewhere), and the first time their sum passes the cap killing each of them. So a worker run under `perf` or `taskset` is held to the cap and killed with its wrapper.
 
 ### `packages/tools/src/profile/paired-launch.ts::pinnedCpus`
 

@@ -37,6 +37,7 @@ export interface WorkerResult {
 	readonly signature: string;
 	readonly byEntry?: readonly EntryHashes[];
 	readonly facts: Readonly<Record<string, string>>;
+	readonly inputs?: Readonly<Record<string, string>>;
 	readonly cpuModel: string;
 	readonly node: string;
 	readonly v8: string;
@@ -51,6 +52,7 @@ function collector(request: WorkerRequest, hash: (value: unknown) => string) {
 	const identities = new Map<string, string>();
 	const entries: EntryHashes[] = [];
 	const facts: Record<string, string> = {};
+	const inputs: Record<string, string> = {};
 	const take = (part: string, sample: Sample, record: boolean): void => {
 		const identity = hash(sample.identity);
 		const first = identities.get(part);
@@ -58,11 +60,12 @@ function collector(request: WorkerRequest, hash: (value: unknown) => string) {
 			identities.set(part, identity);
 			entries.push(...(sample.entries?.() ?? []));
 			Object.assign(facts, sample.facts);
+			Object.assign(inputs, sample.inputs);
 		} else if (identity !== first) throw new Error(`${request.kind} ${request.grammar}: a batch gave other output than the first`);
 		if (record) for (const [key, value] of Object.entries(sample.values)) (rows[`${request.kind}.${key}`] ??= []).push(value);
 		sample.release?.();
 	};
-	return { rows, entries, facts, take, signature: () => hash([identities.get('window'), identities.get('after') ?? null]) };
+	return { rows, entries, facts, inputs, take, signature: () => hash([identities.get('window'), identities.get('after') ?? null]) };
 }
 
 function trajectoryOf(request: WorkerRequest) {
@@ -154,6 +157,7 @@ export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 			signature: collected.signature(),
 			...(collected.entries.length ? { byEntry: collected.entries } : {}),
 			facts: collected.facts,
+			...(Object.keys(collected.inputs).length ? { inputs: collected.inputs } : {}),
 			cpuModel: cpuModel(),
 			node: process.version,
 			v8: process.versions.v8,

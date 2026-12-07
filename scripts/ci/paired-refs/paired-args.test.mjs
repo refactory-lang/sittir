@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { pairedArgs } from './paired-args.mjs';
+import { measuresLibrary, pairedArgs } from './paired-args.mjs';
 
 const refs = (extra = {}) => ({ profile: 'release', baseCodeEqualsMaster: false, candidates: {}, ...extra });
 const run = (extra = {}) => ({ refs: refs(), trees: '/t', arena: true, arenaOnly: false, identity: 'base', rows: [], kinds: [], profiled: [], traced: [], called: [], ...extra });
@@ -88,4 +88,11 @@ test('counts native calls on named grammars', () => {
 
 test('refuses an identity that names no tree', () => {
 	assert.throws(() => pairedArgs(run({ identity: 'nobody' })), /identity nobody is none of base, master, feature/);
+});
+
+test("knows a run measures the library, by its kind or by one of its rows, so every tree's addons are built in one job", () => {
+	assert.equal(measuresLibrary({ kinds: ['render', 'library'], rows: [] }), true);
+	assert.equal(measuresLibrary({ kinds: [], rows: ['queryMs', 'allGrammarsRssBytes'] }), true);
+	assert.equal(measuresLibrary({ kinds: ['render'], rows: [] }), false);
+	assert.equal(measuresLibrary({ kinds: [], rows: [] }), false);
 });

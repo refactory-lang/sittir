@@ -77,7 +77,11 @@ const treeGrammars = (tree: string): string[] =>
 		.trim()
 		.split(/\s+/);
 
-const profileFlags = async (profile: NativeProfile): Promise<readonly string[]> => (await load('nativeBinaryFreshness')).NATIVE_PROFILE_FLAGS[profile];
+const profileFlags = async (profile: NativeProfile): Promise<readonly string[]> => {
+	const flags = (await load('nativeBinaryFreshness')).NATIVE_PROFILE_FLAGS;
+	if (!Object.hasOwn(flags, profile)) throw new Error(`--profile ${profile} is none of ${Object.keys(flags).join(', ')}`);
+	return flags[profile];
+};
 
 export function resolveReference(main?: string): ReferenceTree {
 	const tree = referenceDir(main);

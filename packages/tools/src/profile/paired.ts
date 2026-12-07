@@ -6,7 +6,7 @@ import { stableGrammars } from '@sittir/codegen/grammars';
 import { measureBuilt } from '../built.ts';
 import { holdPeers as holdPeerWork } from './hold-peers.ts';
 import { CALLS_MODES, CALLS_WARMUP_MS, CALLS_WINDOW_MS, callsTable, type CallsRequest, type CallsResult, type CallsRun } from './paired-calls.ts';
-import { contamination, readConditions, type Conditions } from './paired-conditions.ts';
+import { conditionsReader, contamination, waitIdle, type Conditions, type IdleWait } from './paired-conditions.ts';
 import {
 	builtProfile,
 	distinctTrees,
@@ -36,7 +36,7 @@ import {
 import { appendNoiseHistory, noiseHistoryPath, readNoiseHistory, rowFloor, type NoiseEntry } from './paired-history.ts';
 import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-identity.ts';
 import { parsePerf, pinnedCpus, runCapped, thisHost, workerCommand, type Counters, type Host, type Launch } from './paired-launch.ts';
-import { hostInstallSize } from '../native-pack.ts';
+import { hostAddonStamp, hostInstallSize } from '../native-pack.ts';
 import { KINDS, grammarsOf, rowName, selectedKinds, type WorkerKind } from './paired-kinds.ts';
 import { TRAJECTORY_BATCHES, WARMUP_MS, type BatchReading, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
 import { kindsOfRows } from './paired-workloads.ts';
@@ -74,6 +74,8 @@ export interface PairedSeams {
 	readonly harness?: () => void;
 	readonly reference?: () => ReferenceTree;
 	readonly installSize?: (tree: string, grammar: string) => number;
+	readonly engineStamp?: (tree: string, grammar: string) => string;
+	readonly waitIdle?: (trees: readonly string[]) => Promise<IdleWait>;
 }
 
 export interface Receipt {
@@ -87,6 +89,7 @@ export interface Receipt {
 	readonly count: number;
 	readonly start: string;
 	readonly end: string;
+	readonly idleWaitMs: number;
 	readonly before: Conditions;
 	readonly after: Conditions;
 	readonly contaminated: readonly string[];
@@ -261,6 +264,8 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const identity = options.identity ?? base.name;
 	if (!(options.aa === undefined ? names.has(identity) : identity === base.name)) throw new Error(`--identity ${identity} names no measured version`);
 	if (options.aa !== undefined && options.versus?.length) throw new Error('an A/A run (--aa) takes no --versus');
+	if (options.aa !== undefined && !(Number.isSafeInteger(options.aa) && options.aa > 0)) throw new Error(`--aa takes a positive whole number of pairs, not ${options.aa}`);
+	if (options.seed !== undefined && !Number.isSafeInteger(options.seed)) throw new Error(`--seed takes a whole number, not ${options.seed}`);
 	const comparisons = options.aa === undefined ? comparisonsOf(versions, options.versus) : [];
 	if (options.aa === undefined && !comparisons.length) throw new Error('an A/B run needs a second version; an A/A run takes --aa <pairs>');
 	const bases = options.aa === undefined ? [...new Set(comparisons.map((comparison) => comparison.base))] : [base];
@@ -299,8 +304,21 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const installed = kinds.includes('library') ? grammarsOf('library', grammars) : [];
 	const installSize = seams.installSize ?? ((tree: string, grammar: string) => hostInstallSize(tree, grammar).bytes);
 	const installBytes = new Map(trees.map((version) => [version.name, Object.fromEntries(installed.map((grammar) => [grammar, installSize(version.tree, grammar)]))]));
+	if (kinds.includes('library'))
+		for (const version of trees) {
+			const stamps = new Map<string, string[]>();
+			for (const grammar of stableGrammars()) {
+				const stamp = (seams.engineStamp ?? hostAddonStamp)(version.tree, grammar);
+				stamps.set(stamp, [...(stamps.get(stamp) ?? []), grammar]);
+			}
+			if (stamps.size > 1)
+				throw new Error(
+					`${version.name}'s addons carry ${stamps.size} engine stamps: ${[...stamps].map(([stamp, built]) => `${stamp} (${built.join(', ')})`).join(', ')}; the library worker loads every grammar's addon into one process, which maps one engine`
+				);
+		}
 
-	const conditions = seams.readConditions ?? (() => readConditions());
+	const conditions = seams.readConditions ?? conditionsReader();
+	const idleBefore = seams.waitIdle ?? waitIdle;
 	const spawn = seams.spawnWorker ?? spawnWorker;
 	const receipts: Receipt[] = [];
 	const runs: IdentityRun[] = [];
@@ -325,7 +343,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			throw new Error(`${worker}: ${error instanceof Error ? error.message : String(error)}`);
 		});
 	const launched = (label: string, request: WorkerRequest, using: Launch): Promise<WorkerResult> => nameFailure(`the ${request.kind} worker of ${label} on ${request.grammar}`, spawn(request, using));
-	const work = async (version: Version, label: string, at: Slot, order: 0 | 1) => {
+	const work = async (version: Version, label: string, at: Slot, order: 0 | 1, idleWaitMs = 0) => {
 		const { kind, grammar, count, pair, aa, versus } = at;
 		const before = last ?? (await conditions());
 		const result = resultOf(label, at, order);
@@ -335,20 +353,22 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		const after = await conditions();
 		last = after;
 		const reasons = [...new Set([...contamination(before), ...contamination(after)])];
-		receipts.push({ version: label, versus, kind, grammar, pair, aa, order, count: measured.count, start, end, before, after, contaminated: reasons, cpus: launch.cpus, peakRssBytes: measured.peakRssBytes, result });
+		receipts.push({ version: label, versus, kind, grammar, pair, aa, order, count: measured.count, start, end, idleWaitMs, before, after, contaminated: reasons, cpus: launch.cpus, peakRssBytes: measured.peakRssBytes, result });
 		const peak = `${kind} ${grammar} ${version.name}`;
 		peaks.set(peak, { kind, grammar, version: version.name, bytes: [...(peaks.get(peak)?.bytes ?? []), measured.peakRssBytes] });
 		writeFileSync(join(out, 'receipts.json'), JSON.stringify(receipts, null, 2) + '\n');
 		machine ??= measured;
-		runs.push({ version: version.name, kind, grammar, byEntry: measured.byEntry, facts: measured.facts });
+		runs.push({ version: version.name, kind, grammar, byEntry: measured.byEntry, facts: measured.facts, inputs: measured.inputs });
 		return { measured, reasons };
 	};
 
 	const pairOf = async (against: Version, other: Version, at: Slot) => {
 		const order: 0 | 1 = (at.pair % 2) as 0 | 1;
 		const [baseLabel, otherLabel] = at.aa ? [`${against.name}-a`, `${against.name}-b`] : [against.name, other.name];
-		const first = order === 0 ? await work(against, baseLabel, at, 0) : undefined;
-		const second = await work(other, otherLabel, at, order === 0 ? 1 : 0);
+		const { waitedMs } = await idleBefore(trees.map((version) => version.tree));
+		last = undefined;
+		const first = order === 0 ? await work(against, baseLabel, at, 0, waitedMs) : undefined;
+		const second = await work(other, otherLabel, at, order === 0 ? 1 : 0, first === undefined ? waitedMs : 0);
 		const baseRun = first ?? (await work(against, baseLabel, at, 1));
 		return { values: valuesOf(baseRun.measured, second.measured, (row) => keep(at.kind, row)), reasons: [...new Set([...baseRun.reasons, ...second.reasons])] };
 	};

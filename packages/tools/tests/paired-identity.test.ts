@@ -60,6 +60,28 @@ describe('the identity rule', () => {
 		expect(gone.mismatches[0]!.apart.map((a) => a.key)).toEqual(['render', 'edit term']);
 	});
 
+	it("holds every version's inputs to the base's, with no fallback to the identity tree", () => {
+		const fed = (version: string, corpus: string): IdentityRun => ({ ...ran(version, 'r'), inputs: { corpus } });
+		const four = [fed('base', 'a'), fed('master', 'a'), fed('feature', 'b'), fed('feature-arena', 'b')];
+		const verdict = judgeIdentity(versions, 'feature', four);
+		const apart = [{ entry: 'inputs', key: 'corpus' }];
+		expect(verdict.mismatches).toEqual([
+			{ version: 'feature', kind: 'corpus', grammar: 'regex', against: 'base', apart },
+			{ version: 'feature-arena', kind: 'corpus', grammar: 'regex', against: 'base', apart }
+		]);
+		expect(verdict.differs).toEqual([]);
+		expect(judgeIdentity(versions, 'base', [...four.slice(0, 2), fed('master', 'c')]).mismatches).toEqual([
+			{ version: 'master', kind: 'corpus', grammar: 'regex', against: 'its first run', apart }
+		]);
+	});
+
+	it('names every key a version differs on, though two comparisons find them', () => {
+		const verdict = judgeIdentity(versions, 'base', [ran('base', 'r'), { ...ran('master', 'x'), inputs: { corpus: 'b' } }]);
+		expect(verdict.mismatches).toEqual([
+			{ version: 'master', kind: 'corpus', grammar: 'regex', against: 'base', apart: [{ entry: '#0 alternation', key: 'render' }, { entry: 'inputs', key: 'corpus' }] }
+		]);
+	});
+
 	it('refuses an identity that names no measured version', () => {
 		expect(() => judgeIdentity(versions, 'other', all())).toThrow('--identity other');
 	});

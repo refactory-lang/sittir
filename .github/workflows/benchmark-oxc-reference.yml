@@ -55,17 +55,18 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/trees"
           scripts/ci/paired-refs/resolve-refs.sh "$RUNNER_TEMP/oxc-reference"
+      # The copies build the same tree, so the first alone packs what it built.
       - name: Build sittir
         shell: bash
         env:
           BUILD_STORE: 'true'
-          BUILD_STORE_OUTBOX: ${{ runner.temp }}/outbox
+          BUILD_STORE_OUTBOX: ${{ matrix.copy == 1 && format('{0}/outbox', runner.temp) || '' }}
         run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/oxc-reference" "$RUNNER_TEMP/trees" feature
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.copy == 1
         with:
-          name: oxc-reference-bundles-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.copy }}
-          path: ${{ runner.temp }}/outbox/
+          name: oxc-reference-bundles-${{ github.run_id }}-${{ github.run_attempt }}-feature
+          path: ${{ runner.temp }}/outbox/feature/
           retention-days: 1
           if-no-files-found: ignore
       - name: Fingerprint the built tree
@@ -154,4 +155,5 @@ jobs:
       contents: write
     uses: ./.github/workflows/benchmark-store.yml
     with:
-      artifacts: oxc-reference-bundles-${{ github.run_id }}-${{ github.run_attempt }}*
+      prefix: oxc-reference-bundles-${{ github.run_id }}-${{ github.run_attempt }}-
+      trees: feature

@@ -3,10 +3,12 @@
 # Puts <grammar>'s addon in the prepared tree <trees-dir>/<tree>, with the
 # profile <out-dir>/refs.json names. With BUILD_STORE=true, an addon stored
 # under the tree's native build fingerprint is restored instead of built
-# (build-store.mts). Otherwise the tree's own build-native script builds it,
+# (build-store.mts), unless BUILD_STORE_WHOLE=true: a run of the library kind
+# loads every grammar's addon into one process, which maps one engine, so the
+# tree's job builds every addon itself and they carry one engine stamp. Otherwise the tree's own build-native script builds it,
 # choosing the crate features, into a cargo target of its own that is removed
 # once the addon is built; with BUILD_STORE_OUTBOX naming a directory as well,
-# the built addon is packed there for a job that holds the store's write token
+# the built addon is packed under the tree's name there for a job that holds the store's write token
 # to upload, and a failed pack is a warning. With BUILD_STORE_ONLY=true
 # it builds nothing: an addon that is not stored fails. Where GNU time is
 # installed, the build's peak memory and wall time end the log.
@@ -18,8 +20,8 @@ trees=$4
 profile=$(jq -r .profile "$out/refs.json")
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 cd "$trees/$name"
-store=(pnpm exec tsx "$here/build-store.mts")
-if [[ ${BUILD_STORE:-} == true ]] && "${store[@]}" fetch "$grammar" "$profile" "$out/store/$name"; then exit 0; fi
+store=(env "BUILD_STORE_TREE=$name" pnpm exec tsx "$here/build-store.mts")
+if [[ ${BUILD_STORE:-} == true && ${BUILD_STORE_WHOLE:-} != true ]] && "${store[@]}" fetch "$grammar" "$profile" "$out/store/$name"; then exit 0; fi
 if [[ ${BUILD_STORE_ONLY:-} == true ]]; then
 	echo "::error::$name $grammar: no addon is stored for it, and a restore-only run builds nothing"
 	exit 1

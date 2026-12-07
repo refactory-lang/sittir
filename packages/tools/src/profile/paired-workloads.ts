@@ -22,6 +22,7 @@ export interface Sample {
 	readonly identity: unknown;
 	readonly part?: 'window';
 	readonly facts?: Readonly<Record<string, string>>;
+	readonly inputs?: Readonly<Record<string, string>>;
 	readonly entries?: () => readonly EntryHashes[];
 	readonly release?: () => void;
 }
@@ -367,7 +368,7 @@ async function renderWorkload(request: WorkloadRequest, engine: Engine): Promise
 			const fixtureRenderMs = performance.now() - start;
 			const rendered = batches.hash(texts);
 			const name = `${inputs.length} render fixtures`;
-			return { values: { fixtureRenderMs }, identity: rendered, facts: { fixtures: String(inputs.length), inputs: digest, rendered }, entries: () => [{ name, rendered, edits: {} }] };
+			return { values: { fixtureRenderMs }, identity: rendered, facts: { fixtures: String(inputs.length), rendered }, inputs: { 'render fixtures': digest }, entries: () => [{ name, rendered, edits: {} }] };
 		}
 	};
 }
@@ -461,7 +462,8 @@ async function validationWorkload(request: WorkloadRequest): Promise<Workload> {
 			return {
 				values: Object.fromEntries(buckets.flatMap(({ bucket, timings }) => Object.entries(timings).map(([phase, [ms]]) => [`${bucket}.${phase}Ms`, ms!]))),
 				identity: fingerprints,
-				facts: { corpus: corpus.sha256, ...Object.fromEntries(buckets.map(({ bucket, counts }) => [bucket, Object.entries(counts).map(([name, count]) => `${name} ${count}`).join(', ')])) },
+				facts: Object.fromEntries(buckets.map(({ bucket, counts }) => [bucket, Object.entries(counts).map(([name, count]) => `${name} ${count}`).join(', ')])),
+				inputs: { corpus: corpus.sha256 },
 				entries: () => buckets.map(({ bucket }, at) => ({ name: bucket, rendered: fingerprints[at], edits: {} }))
 			};
 		}

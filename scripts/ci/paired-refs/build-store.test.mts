@@ -1,60 +1,71 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { fromInbox, readScopes, uploadable, writableLabel, writeScope, type StoreContext } from './build-store.mts';
+import { readScopes, uploadable, writableLabel, writeScope, type StoreContext } from './build-store.mts';
 
 const LABEL = 'rust-release-linux-arm64-0123456789abcdef0123456789abcdef';
 const masterPush: StoreContext = { eventName: 'push', ref: 'refs/heads/master', sha: 'a'.repeat(40), pullRequestHead: undefined };
 const pullRequest: StoreContext = { eventName: 'pull_request', ref: 'refs/pull/7/merge', sha: 'b'.repeat(40), pullRequestHead: 'c'.repeat(40) };
 const dispatch: StoreContext = { eventName: 'workflow_dispatch', ref: 'refs/heads/feat/x', sha: 'd'.repeat(40), pullRequestHead: undefined };
 const local: StoreContext = { eventName: undefined, ref: undefined, sha: undefined, pullRequestHead: undefined };
+const scope = (tree: string, head = 'd') => `ref-${head.repeat(40)}-${tree}-`;
+const bundle = (label: string) => [`${label}.tar.gz`, `${label}.manifest.json`];
 
 test("only a push to master writes master's label space", () => {
-	assert.equal(writeScope(masterPush), '');
-	assert.equal(writableLabel(LABEL, masterPush), LABEL);
+	assert.equal(writeScope(masterPush, 'master'), '');
+	assert.equal(writableLabel(LABEL, masterPush, 'master'), LABEL);
 	for (const run of [pullRequest, dispatch, { ...masterPush, eventName: 'workflow_dispatch' }, { ...dispatch, ref: 'refs/heads/master' }])
-		assert.throws(() => writableLabel(LABEL, run), /only a push to master writes master's bundles/);
+		assert.throws(() => writableLabel(LABEL, run, 'feature'), /only a push to master writes master's bundles/);
 });
 
-test("any other run writes under its head's ref- prefix: a pull request's head, else the run's commit", () => {
-	assert.equal(writeScope(pullRequest), `ref-${'c'.repeat(40)}-`);
-	assert.equal(writeScope(dispatch), `ref-${'d'.repeat(40)}-`);
-	assert.equal(writableLabel(writeScope(pullRequest) + LABEL, pullRequest), `ref-${'c'.repeat(40)}-${LABEL}`);
-	assert.throws(() => writeScope(local), /stored only from a GitHub run/);
+test("any other run writes under its head and the tree that built the bundle: a pull request's head, else the run's commit", () => {
+	assert.equal(writeScope(pullRequest, 'feature'), scope('feature', 'c'));
+	assert.equal(writeScope(dispatch, 'candidate-2'), scope('candidate-2'));
+	assert.equal(writableLabel(scope('feature', 'c') + LABEL, pullRequest, 'feature'), `${scope('feature', 'c')}${LABEL}`);
+	assert.throws(() => writeScope(local, 'feature'), /stored only from a GitHub run/);
+	assert.throws(() => writeScope(dispatch, undefined), /under the tree that built it/);
+	assert.throws(() => writeScope(dispatch, '../feature'), /under the tree that built it/);
 });
 
-test("a run reads its own head's bundles first, then master's", () => {
-	assert.deepEqual(readScopes(pullRequest), [`ref-${'c'.repeat(40)}-`, '']);
-	assert.deepEqual(readScopes(dispatch), [`ref-${'d'.repeat(40)}-`, '']);
-	assert.deepEqual(readScopes(masterPush), ['']);
-	assert.deepEqual(readScopes(local), ['']);
+test("a tree reads its own scope first, then feature's and base's, never another candidate's, then master's", () => {
+	const read = (context: StoreContext, tree: string) => readScopes(context, tree).map((entry) => [entry.scope, entry.tree]);
+	assert.deepEqual(read(dispatch, 'candidate'), [
+		[scope('candidate'), 'candidate'],
+		[scope('feature'), 'feature'],
+		[scope('base'), 'base'],
+		['', null]
+	]);
+	assert.deepEqual(read(dispatch, 'feature'), [
+		[scope('feature'), 'feature'],
+		[scope('base'), 'base'],
+		['', null]
+	]);
+	assert.deepEqual(read(masterPush, 'master'), [['', null]]);
+	assert.deepEqual(read(local, 'feature'), [['', null]]);
 });
 
-test("a run writes under its own head's prefix alone, not another head's", () => {
-	assert.throws(() => writableLabel(`ref-${'e'.repeat(40)}-${LABEL}`, dispatch), /only a push to master writes master's bundles/);
-	assert.throws(() => writableLabel(`ref-${'d'.repeat(40)}-`, dispatch), /names no bundle/);
+test("a tree writes under its own scope alone, not another tree's or another head's", () => {
+	assert.throws(() => writableLabel(scope('feature') + LABEL, dispatch, 'candidate'), /may not write/);
+	assert.throws(() => writableLabel(scope('candidate', 'e') + LABEL, dispatch, 'candidate'), /may not write/);
+	assert.throws(() => writableLabel(scope('candidate'), dispatch, 'candidate'), /names no bundle/);
 });
 
-test('the store uploads every bundle of an outbox under the run\'s own prefix, each as its archive and its manifest', () => {
-	const scoped = `ref-${'d'.repeat(40)}-${LABEL}`;
-	const compiled = `ref-${'d'.repeat(40)}-compiled-linux-arm64-node26-12-0-${'f'.repeat(32)}`;
-	assert.deepEqual(uploadable([`${scoped}.tar.gz`, `${scoped}.manifest.json`, `${compiled}.manifest.json`, `${compiled}.tar.gz`], dispatch), [compiled, scoped]);
-	assert.deepEqual(uploadable([], dispatch), []);
+test("the store uploads every tree's bundles under that tree's scope, each as its archive and its manifest", () => {
+	const compiled = `${scope('candidate')}compiled-linux-arm64-node26-12-0-${'f'.repeat(32)}`;
+	assert.deepEqual(uploadable({ candidate: [...bundle(scope('candidate') + LABEL), ...bundle(compiled)], feature: bundle(scope('feature') + LABEL) }, dispatch), [
+		{ tree: 'candidate', label: compiled },
+		{ tree: 'candidate', label: scope('candidate') + LABEL },
+		{ tree: 'feature', label: scope('feature') + LABEL }
+	]);
+	assert.deepEqual(uploadable({ feature: [] }, dispatch), []);
 });
 
-test('the store refuses the whole outbox for one bundle outside the run\'s prefix, a lone half or a stray file', () => {
-	const scoped = `ref-${'d'.repeat(40)}-${LABEL}`;
-	const pair = [`${scoped}.tar.gz`, `${scoped}.manifest.json`];
-	assert.throws(() => uploadable([...pair, `${LABEL}.tar.gz`, `${LABEL}.manifest.json`], dispatch), /only a push to master writes master's bundles/);
-	assert.throws(() => uploadable([...pair, `ref-${'e'.repeat(40)}-${LABEL}.tar.gz`, `ref-${'e'.repeat(40)}-${LABEL}.manifest.json`], dispatch), /only a push to master/);
-	assert.throws(() => uploadable([`${scoped}.tar.gz`], dispatch), /lacks its manifest/);
-	assert.throws(() => uploadable([`${scoped}.manifest.json`], dispatch), /lacks its archive/);
-	assert.throws(() => uploadable([...pair, 'notes.txt'], dispatch), /notes.txt is no bundle/);
-});
-
-test("a run restores from its own earlier jobs' outbox only what it wrote under its own prefix", () => {
-	assert.equal(fromInbox(`ref-${'d'.repeat(40)}-${LABEL}`, dispatch), true);
-	assert.equal(fromInbox(LABEL, dispatch), false);
-	assert.equal(fromInbox(`ref-${'e'.repeat(40)}-${LABEL}`, dispatch), false);
-	assert.equal(fromInbox(LABEL, masterPush), false);
-	assert.equal(fromInbox(LABEL, local), false);
+test("the store refuses the whole lot for one bundle outside its tree's scope, a lone half or a stray file", () => {
+	const feature = bundle(scope('feature') + LABEL);
+	const refused = (candidate: string[]) => () => uploadable({ feature, candidate }, dispatch);
+	assert.throws(refused(bundle(scope('feature') + LABEL)), /candidate's job may not write/);
+	assert.throws(refused(bundle(LABEL)), /only a push to master writes master's bundles/);
+	assert.throws(refused(bundle(scope('candidate', 'e') + LABEL)), /may not write/);
+	assert.throws(refused([`${scope('candidate')}${LABEL}.tar.gz`]), /lacks its manifest/);
+	assert.throws(refused([`${scope('candidate')}${LABEL}.manifest.json`]), /lacks its archive/);
+	assert.throws(refused([...bundle(scope('candidate') + LABEL), 'notes.txt']), /notes.txt is no bundle/);
 });

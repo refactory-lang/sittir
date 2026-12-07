@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
-import { NATIVE_NAPI_CONFIG, REPO_ROOT, grammarPackageDir, nativeBindingDir, nativeCrateDir, type GrammarName } from '@sittir/codegen/grammars';
+import { NATIVE_NAPI_CONFIG, REPO_ROOT, grammarPackageDir, nativeBinaryName, nativeBindingDir, nativeCrateDir, type GrammarName } from '@sittir/codegen/grammars';
 import { addonFileName, engineLibraryName, engineStampOf, hostPlatform, platformSuffix, stdLibrariesLinkedBy } from '@sittir/common/engine';
 import { packageBin, run } from './spawn.ts';
 
@@ -163,6 +163,10 @@ export function packedBytes(dir: string): number {
 export interface InstallSize {
 	readonly packages: Readonly<Record<string, number>>;
 	readonly bytes: number;
+}
+
+export function hostAddonStamp(tree: string, grammar: GrammarName, suffix = platformSuffix(hostPlatform())): string {
+	return engineStampOf(join(inTree(tree, nativeBindingDir(grammar)), addonFileName(nativeBinaryName(grammar), suffix)));
 }
 
 export function hostInstallSize(tree: string, grammar: GrammarName, suffix = platformSuffix(hostPlatform())): InstallSize {

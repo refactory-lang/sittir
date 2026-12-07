@@ -13,6 +13,14 @@ describe('a worker under the resident-set cap', () => {
 		expect(run.code).not.toBe(0);
 	});
 
+	it('counts the processes a wrapper starts, and kills them all once their resident sets pass the cap', { timeout: 20_000 }, async () => {
+		const grow = 'const held = []; for (let i = 0; i < 32; i++) held.push(Buffer.alloc(16 * 2 ** 20, 1)); setInterval(() => held.length, 1000);';
+		const wrapper = `require('node:child_process').spawnSync(process.execPath, ['-e', ${JSON.stringify(grow)}], { stdio: 'inherit' });`;
+		const run = await runCapped(node(wrapper), { cwd: process.cwd(), env: process.env }, 256 * MiB);
+		expect(run.killedAt).toBeGreaterThan(256 * MiB);
+		expect(run.signal).toBe('SIGKILL');
+	});
+
 	it('runs to its own exit when it stays under the cap, keeping what it wrote to stderr', async () => {
 		const run = await runCapped(
 			node('const held = Buffer.alloc(64 * 2 ** 20, 1); process.stderr.write("held"); setTimeout(() => process.exit(held.length > 0 ? 3 : 4), 400);'),

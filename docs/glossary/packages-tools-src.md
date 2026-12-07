@@ -272,6 +272,10 @@ Every kind `argumentOptional` says can be built with no argument is built with n
 
 The files a packed grammar package must hold for its native binding and does not: the loader, its typings, and a binary for each required platform suffix. The caller chooses the suffixes — the host's alone for a development pack, every declared target for a release — so one check serves both. `unexpectedNativeBinaries` is the other direction: binaries in the pack outside those suffixes. The binding directory is packed whole and local builds accumulate in it, so a release also has to be free of a binary for a target that is no longer declared; a development pack is not checked for extras.
 
+### `packages/tools/src/native-pack.ts::hostAddonStamp`
+
+The engine stamp of a grammar's host addon in a tree (`engineStampOf`), which names the engine build it links. The paired runner's library kind reads it for every stable grammar of each measured tree.
+
 ### `packages/tools/src/native-pack.ts::hostInstallSize`
 
 The bytes a consumer on this host installs of a grammar, from one tree: the grammar package as `npm pack` reports it unpacked, plus the host's platform package, which napi assembles in the package's `npm` folder from the tree's own build and which is removed again afterwards. A tree whose `npm` folder already holds packages, such as a release's staging, is refused, so sizing never replaces them. The paired runner's library kind reads it for each measured tree.

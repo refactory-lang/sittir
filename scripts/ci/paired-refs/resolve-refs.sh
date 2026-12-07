@@ -28,6 +28,15 @@ for spec in ${CANDIDATES:-}; do
 	fi
 	candidates=$(jq --arg name "$name" --arg commit "$(resolve "$ref")" --arg ref "$ref" '. + {($name): {commit: $commit, ref: $ref}}' <<<"$candidates")
 done
+names=$(jq -r 'keys_unsorted[]' <<<"$candidates")
+for name in $names; do
+	for other in $names; do
+		if [[ $other == "$name"-* ]]; then
+			echo "candidate $other: its name continues $name's, and the build store scopes a tree's bundles by its name, so $name's scope would hold $other's" >&2
+			exit 1
+		fi
+	done
+done
 jq -n --arg base "$base" --arg master "$master" --arg feature "$feature" --argjson baseCodeEqualsMaster "$baseCodeEqualsMaster" \
 	--arg featureRef "$FEATURE_REF" --arg masterRef "$MASTER_REF" --arg profile "$PROFILE" --argjson arena "$ARENA" --argjson candidates "$candidates" \
 	'{base: $base, master: $master, feature: $feature, baseCodeEqualsMaster: $baseCodeEqualsMaster, featureRef: $featureRef, masterRef: $masterRef, profile: $profile, arena: $arena, candidates: $candidates}' \

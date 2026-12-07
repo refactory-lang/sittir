@@ -122,17 +122,26 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/trees"
           scripts/ci/paired-refs/resolve-refs.sh "$RUNNER_TEMP/paired-refs"
+      # One job builds every tree here, so a candidate's build could write into
+      # another tree's outbox: a probe with candidates packs nothing to store.
       - name: Build the merge base, feature and the candidates side by side
         shell: bash
         env:
           BUILD_STORE: 'true'
-          BUILD_STORE_OUTBOX: ${{ runner.temp }}/outbox
+          BUILD_STORE_OUTBOX: ${{ inputs.candidates == '' && format('{0}/outbox', runner.temp) || '' }}
         run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" base feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json")
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && inputs.candidates == ''
         with:
-          name: probe-bundles-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/outbox/
+          name: probe-bundles-${{ github.run_id }}-${{ github.run_attempt }}-base
+          path: ${{ runner.temp }}/outbox/base/
+          retention-days: 1
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.candidates == ''
+        with:
+          name: probe-bundles-${{ github.run_id }}-${{ github.run_attempt }}-feature
+          path: ${{ runner.temp }}/outbox/feature/
           retention-days: 1
           if-no-files-found: ignore
       - name: Hold every tree to one build path
@@ -178,4 +187,5 @@ jobs:
       contents: write
     uses: ./.github/workflows/benchmark-store.yml
     with:
-      artifacts: probe-bundles-${{ github.run_id }}-${{ github.run_attempt }}*
+      prefix: probe-bundles-${{ github.run_id }}-${{ github.run_attempt }}-
+      trees: base feature
