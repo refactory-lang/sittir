@@ -279,7 +279,7 @@ pub enum AnyNode {
     MethodDeclaration(Box<MethodDeclarationNode>),
     #[kind(kind::COMPACT_CONSTRUCTOR_DECLARATION)]
     CompactConstructorDeclaration(CompactConstructorDeclarationNode),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::LINE_COMMENT)]
     LineComment(LineCommentNode),
@@ -2241,7 +2241,7 @@ pub enum ExpressionNode {
     TernaryExpression(TernaryExpressionNode),
     #[kind(kind::UPDATE_EXPRESSION_POSTFIX, kind::UPDATE_EXPRESSION_PREFIX, kind::UPDATE_EXPRESSION)]
     UpdateExpression(UpdateExpressionNode),
-    #[kind(kind::DECIMAL_INTEGER_LITERAL_ARM1, kind::DECIMAL_INTEGER_LITERAL_ARM2, kind::HEX_INTEGER_LITERAL, kind::OCTAL_INTEGER_LITERAL, kind::BINARY_INTEGER_LITERAL, kind::DECIMAL_FLOATING_POINT_LITERAL, kind::HEX_FLOATING_POINT_LITERAL, kind::TRUE, kind::FALSE, kind::CHARACTER_LITERAL, kind::STRING_LITERAL_LINE, kind::STRING_LITERAL_TEXT_BLOCK, kind::NULL_LITERAL, kind::CLASS_LITERAL, kind::THIS, kind::QUALIFIED_THIS, kind::IDENTIFIER, kind::PARENTHESIZED_EXPRESSION, kind::OBJECT_CREATION_EXPRESSION, kind::FIELD_ACCESS, kind::ARRAY_ACCESS, kind::METHOD_INVOCATION, kind::METHOD_REFERENCE, kind::ARRAY_CREATION_EXPRESSION, kind::TEMPLATE_EXPRESSION, kind::PRIMARY_EXPRESSION, kind::_LITERAL, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::DECIMAL_INTEGER_LITERAL_ARM1, kind::DECIMAL_INTEGER_LITERAL_ARM2, kind::HEX_INTEGER_LITERAL, kind::OCTAL_INTEGER_LITERAL, kind::BINARY_INTEGER_LITERAL, kind::DECIMAL_FLOATING_POINT_LITERAL, kind::HEX_FLOATING_POINT_LITERAL, kind::TRUE, kind::FALSE, kind::CHARACTER_LITERAL, kind::STRING_LITERAL_LINE, kind::STRING_LITERAL_TEXT_BLOCK, kind::NULL_LITERAL, kind::CLASS_LITERAL, kind::THIS, kind::QUALIFIED_THIS, kind::IDENTIFIER, kind::PARENTHESIZED_EXPRESSION, kind::OBJECT_CREATION_EXPRESSION, kind::FIELD_ACCESS, kind::ARRAY_ACCESS, kind::METHOD_INVOCATION, kind::METHOD_REFERENCE, kind::ARRAY_CREATION_EXPRESSION, kind::TEMPLATE_EXPRESSION, kind::PRIMARY_EXPRESSION, kind::_LITERAL)]
     PrimaryExpression(PrimaryExpressionNode),
     #[kind(kind::UNARY_EXPRESSION)]
     UnaryExpression(UnaryExpressionNode),
@@ -2490,7 +2490,7 @@ pub enum PrimaryExpressionNode {
     This(::sittir_core::options::Edges),
     #[kind(kind::QUALIFIED_THIS)]
     QualifiedThis(QualifiedThisNode),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::PARENTHESIZED_EXPRESSION)]
     ParenthesizedExpression(ParenthesizedExpressionNode),
@@ -3286,7 +3286,7 @@ impl ::sittir_core::render::Render for ModuleDirectiveNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TypeNodeRecord)]
 pub enum TypeNode {
-    #[kind(kind::INTEGRAL_TYPE, kind::FLOATING_POINT_TYPE, kind::BOOLEAN_TYPE, kind::IDENTIFIER, kind::SCOPED_TYPE_IDENTIFIER, kind::GENERIC_TYPE, kind::ARRAY_TYPE, kind::_UNANNOTATED_TYPE, kind::BYTE_KEYWORD, kind::SHORT_KEYWORD, kind::INT_KEYWORD, kind::LONG_KEYWORD, kind::CHAR_KEYWORD, kind::FLOAT_KEYWORD, kind::DOUBLE_KEYWORD, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::INTEGRAL_TYPE, kind::FLOATING_POINT_TYPE, kind::BOOLEAN_TYPE, kind::IDENTIFIER, kind::SCOPED_TYPE_IDENTIFIER, kind::GENERIC_TYPE, kind::ARRAY_TYPE, kind::_UNANNOTATED_TYPE, kind::BYTE_KEYWORD, kind::SHORT_KEYWORD, kind::INT_KEYWORD, kind::LONG_KEYWORD, kind::CHAR_KEYWORD, kind::FLOAT_KEYWORD, kind::DOUBLE_KEYWORD)]
     UnannotatedType(UnannotatedTypeNode),
     #[kind(kind::ANNOTATED_TYPE)]
     AnnotatedType(AnnotatedTypeNode),
@@ -3369,7 +3369,7 @@ impl ::sittir_core::render::Render for TypeNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = UnannotatedTypeNodeRecord)]
 pub enum UnannotatedTypeNode {
-    #[kind(kind::IDENTIFIER, kind::SCOPED_TYPE_IDENTIFIER, kind::GENERIC_TYPE, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER, kind::SCOPED_TYPE_IDENTIFIER, kind::GENERIC_TYPE)]
     SimpleType(SimpleTypeNode),
     #[kind(kind::INTEGRAL_TYPE, kind::BYTE_KEYWORD, kind::SHORT_KEYWORD, kind::INT_KEYWORD, kind::LONG_KEYWORD, kind::CHAR_KEYWORD)]
     IntegralType(IntegralTypeEnum),
@@ -3519,7 +3519,7 @@ pub enum SimpleTypeNode {
     #[kind(kind::BOOLEAN_TYPE)]
     #[node(edged)]
     BooleanType(::sittir_core::options::Edges),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -4440,7 +4440,7 @@ pub enum CastExpressionValueNodeSlot {
     ClassLiteral(ClassLiteralNode),
     #[kind(kind::QUALIFIED_THIS)]
     QualifiedThis(QualifiedThisNode),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::PARENTHESIZED_EXPRESSION)]
     ParenthesizedExpression(ParenthesizedExpressionNode),
@@ -4750,7 +4750,7 @@ impl ::sittir_core::render::Render for CastExpressionValueNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AssignmentExpressionLeftNodeSlotRecord)]
 pub enum AssignmentExpressionLeftNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::FIELD_ACCESS)]
     FieldAccess(FieldAccessNode),
@@ -5073,7 +5073,7 @@ pub enum InstanceofExpressionRightNodeSlot {
     IntegralType(IntegralTypeEnum),
     #[kind(kind::FLOATING_POINT_TYPE, kind::FLOAT_KEYWORD, kind::DOUBLE_KEYWORD)]
     FloatingPointType(FloatingPointTypeEnum),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -5240,7 +5240,7 @@ impl ::sittir_core::render::Render for InstanceofExpressionRightNodeSlotRecord<'
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = LambdaExpressionParametersNodeSlotRecord)]
 pub enum LambdaExpressionParametersNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::FORMAL_PARAMETERS_RECEIVER)]
     FormalParametersReceiver(FormalParametersReceiverNode),
@@ -5388,7 +5388,7 @@ pub enum LambdaExpressionBodyNodeSlot {
     ClassLiteral(ClassLiteralNode),
     #[kind(kind::QUALIFIED_THIS)]
     QualifiedThis(QualifiedThisNode),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::PARENTHESIZED_EXPRESSION)]
     ParenthesizedExpression(ParenthesizedExpressionNode),
@@ -6000,7 +6000,7 @@ pub enum ClassLiteralContentNodeSlot {
     IntegralType(IntegralTypeEnum),
     #[kind(kind::FLOATING_POINT_TYPE, kind::FLOAT_KEYWORD, kind::DOUBLE_KEYWORD)]
     FloatingPointType(FloatingPointTypeEnum),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -6251,7 +6251,7 @@ pub enum FieldAccessObjectNodeSlot {
     ClassLiteral(ClassLiteralNode),
     #[kind(kind::QUALIFIED_THIS)]
     QualifiedThis(QualifiedThisNode),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::PARENTHESIZED_EXPRESSION)]
     ParenthesizedExpression(ParenthesizedExpressionNode),
@@ -6573,7 +6573,7 @@ impl ::sittir_core::render::Render for FieldAccessObjectNodeSlotRecord<'_> {
 pub enum MethodInvocationContentNodeSlot {
     #[kind(kind::METHOD_INVOCATION_ARM)]
     MethodInvocationArm(MethodInvocationArmNode),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[node(verbatim)]
     Verbatim(VerbatimNode),
@@ -6661,7 +6661,7 @@ impl ::sittir_core::render::Render for MethodInvocationContentNodeSlotRecord<'_>
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = MethodReferenceNameNodeSlotRecord)]
 pub enum MethodReferenceNameNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::NEW_KEYWORD)]
     NewKeyword,
@@ -6755,7 +6755,7 @@ pub enum MethodReferenceContentNodeSlot {
     IntegralType(IntegralTypeEnum),
     #[kind(kind::FLOATING_POINT_TYPE, kind::FLOAT_KEYWORD, kind::DOUBLE_KEYWORD)]
     FloatingPointType(FloatingPointTypeEnum),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -7170,7 +7170,7 @@ pub enum TypeArgumentsElementNodeSlot {
     IntegralType(IntegralTypeEnum),
     #[kind(kind::FLOATING_POINT_TYPE, kind::FLOAT_KEYWORD, kind::DOUBLE_KEYWORD)]
     FloatingPointType(FloatingPointTypeEnum),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -7331,7 +7331,7 @@ pub enum WildcardBoundsContentNodeSlot {
     IntegralType(IntegralTypeEnum),
     #[kind(kind::FLOATING_POINT_TYPE, kind::FLOAT_KEYWORD, kind::DOUBLE_KEYWORD)]
     FloatingPointType(FloatingPointTypeEnum),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -7818,7 +7818,7 @@ impl ::sittir_core::render::Render for PatternContentNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = RecordPatternContentNodeSlotRecord)]
 pub enum RecordPatternContentNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_TYPE)]
     GenericType(GenericTypeNode),
@@ -8108,7 +8108,7 @@ pub enum AssertStatementContentNodeSlot {
     ClassLiteral(ClassLiteralNode),
     #[kind(kind::QUALIFIED_THIS)]
     QualifiedThis(QualifiedThisNode),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::PARENTHESIZED_EXPRESSION)]
     ParenthesizedExpression(ParenthesizedExpressionNode),
@@ -8502,7 +8502,7 @@ impl ::sittir_core::render::Render for AssertStatementContentNodeSlotRecord<'_> 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = CatchFormalParameterNameNodeSlotRecord)]
 pub enum CatchFormalParameterNameNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::UNDERSCORE_PATTERN)]
     UnderscorePattern,
@@ -8594,7 +8594,7 @@ impl ::sittir_core::render::Render for CatchFormalParameterNameNodeSlotRecord<'_
 pub enum ResourceContentNodeSlot {
     #[kind(kind::RESOURCE_ARM)]
     ResourceArm(Box<ResourceArmNode>),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::FIELD_ACCESS)]
     FieldAccess(FieldAccessNode),
@@ -8772,7 +8772,7 @@ impl ::sittir_core::render::Render for ForStatementContentNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = MarkerAnnotationNameNodeSlotRecord)]
 pub enum MarkerAnnotationNameNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -8900,7 +8900,7 @@ pub enum AnnotationArgumentListContentNodeSlot {
     ClassLiteral(ClassLiteralNode),
     #[kind(kind::QUALIFIED_THIS)]
     QualifiedThis(QualifiedThisNode),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::PARENTHESIZED_EXPRESSION)]
     ParenthesizedExpression(ParenthesizedExpressionNode),
@@ -9364,7 +9364,7 @@ pub enum ElementValuePairValueNodeSlot {
     ClassLiteral(ClassLiteralNode),
     #[kind(kind::QUALIFIED_THIS)]
     QualifiedThis(QualifiedThisNode),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::PARENTHESIZED_EXPRESSION)]
     ParenthesizedExpression(ParenthesizedExpressionNode),
@@ -9780,7 +9780,7 @@ impl ::sittir_core::render::Render for ElementValuePairValueNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ImportDeclarationArgumentNodeSlotRecord)]
 pub enum ImportDeclarationArgumentNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -10858,7 +10858,7 @@ pub enum VariableDeclaratorValueNodeSlot {
     ClassLiteral(ClassLiteralNode),
     #[kind(kind::QUALIFIED_THIS)]
     QualifiedThis(QualifiedThisNode),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::PARENTHESIZED_EXPRESSION)]
     ParenthesizedExpression(ParenthesizedExpressionNode),
@@ -11254,7 +11254,7 @@ impl ::sittir_core::render::Render for VariableDeclaratorValueNodeSlotRecord<'_>
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ScopedTypeIdentifierQualifierNodeSlotRecord)]
 pub enum ScopedTypeIdentifierQualifierNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -11354,7 +11354,7 @@ impl ::sittir_core::render::Render for ScopedTypeIdentifierQualifierNodeSlotReco
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = GenericTypeContentNodeSlotRecord)]
 pub enum GenericTypeContentNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -11625,7 +11625,7 @@ pub enum SwitchLabelArmContentNodeSlot {
     ClassLiteral(ClassLiteralNode),
     #[kind(kind::QUALIFIED_THIS)]
     QualifiedThis(QualifiedThisNode),
-    #[kind(kind::IDENTIFIER, folded(kind::OPEN_KEYWORD), folded(kind::MODULE_KEYWORD), folded(kind::RECORD_KEYWORD), folded(kind::WITH_KEYWORD), folded(kind::SEALED_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::PARENTHESIZED_EXPRESSION)]
     ParenthesizedExpression(ParenthesizedExpressionNode),
@@ -23104,7 +23104,7 @@ impl ::sittir_core::render::Render for SuperNode {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IDENTIFIER, folded = [kind::OPEN_KEYWORD, kind::MODULE_KEYWORD, kind::RECORD_KEYWORD, kind::WITH_KEYWORD, kind::SEALED_KEYWORD, kind::YIELD_KEYWORD], text, words = 2, built_words = 2, fields = IdentifierFields, prepare = IdentifierPrepare, view = IdentifierNodeRecord, prepare_fn = prepare_identifier)]
+#[node(kind = kind::IDENTIFIER, stamp = kind::decided_kind, text, words = 2, built_words = 2, fields = IdentifierFields, prepare = IdentifierPrepare, view = IdentifierNodeRecord, prepare_fn = prepare_identifier)]
 pub struct IdentifierNode {
     #[wire(key = "$_layout")]
     #[layout]

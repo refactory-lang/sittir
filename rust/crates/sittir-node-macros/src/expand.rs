@@ -25,7 +25,6 @@ fn choice(ident: &Ident, attrs: &KindAttrs, data: &DataEnum) -> syn::Result<Toke
     }
     let mut by_display = Vec::new();
     let mut by_grammar = Vec::new();
-    let mut by_folded = Vec::new();
     let mut displayed = Vec::new();
     let mut scalars = Vec::new();
     let mut read_table: Vec<TokenStream> = vec![quote!(__unadmitted); data.variants.len()];
@@ -99,7 +98,10 @@ fn choice(ident: &Ident, attrs: &KindAttrs, data: &DataEnum) -> syn::Result<Toke
             builds.push(quote!(if [#(#claims),*].contains(&id) { return ::core::option::Option::Some(#built); }));
         }
         let i = index;
-        let first = kinds.kinds.first().or(kinds.shown.first()).or(kinds.folded.first()).cloned();
+        if let Some(folded) = kinds.folded.first() {
+            return Err(syn::Error::new_spanned(folded, "a choice reads a token the parser folds by its stamp: `folded` is an enum kind's"));
+        }
+        let first = kinds.kinds.first().or(kinds.shown.first()).cloned();
         wire.push(codec::WireVariant {
             index: Some(i),
             first: first.clone(),
@@ -120,10 +122,6 @@ fn choice(ident: &Ident, attrs: &KindAttrs, data: &DataEnum) -> syn::Result<Toke
             by_display.push(quote!(if [#(#ids),*].contains(&kind) { return ::core::option::Option::Some(#i); }));
         } else if !ids.is_empty() {
             by_grammar.push(quote!(if [#(#ids),*].contains(&kind) { return ::core::option::Option::Some(#i); }));
-        }
-        let folded = &kinds.folded;
-        if !folded.is_empty() {
-            by_folded.push(quote!(if [#(#folded),*].contains(&kind) { return ::core::option::Option::Some(#i); }));
         }
         match &variant.fields {
             fields if form.edged || matches!(fields, Fields::Unit) => {
@@ -240,7 +238,6 @@ fn choice(ident: &Ident, attrs: &KindAttrs, data: &DataEnum) -> syn::Result<Toke
                 fn __variant_of_kind(kind: __Kind) -> ::core::option::Option<u16> {
                     #(#by_display)*
                     #(#by_grammar)*
-                    #(#by_folded)*
                     ::core::option::Option::None
                 }
                 #[allow(dead_code)]
@@ -293,7 +290,6 @@ fn choice(ident: &Ident, attrs: &KindAttrs, data: &DataEnum) -> syn::Result<Toke
             fn __variant_of_kind(kind: __Kind) -> ::core::option::Option<u16> {
                 #(#by_display)*
                 #(#by_grammar)*
-                #(#by_folded)*
                 ::core::option::Option::None
             }
             fn __variant(grammar: __Kind, display: __Kind) -> ::core::option::Option<u16> {
@@ -593,11 +589,11 @@ fn structure(ident: &Ident, attrs: &KindAttrs, data: &DataStruct) -> syn::Result
         _ => {}
     }
     let displays = attrs.displays.iter().chain(&attrs.shown_as);
-    let folded = &attrs.folded;
-    let claims = if attrs.display { quote!(display == #kind) } else { quote!(grammar == #kind #(|| grammar == #folded)*) };
-    let admits = match &attrs.stamp {
-        Some(stamp) => quote!((#claims) && #stamp(grammar, display) == #kind),
-        None => claims,
+    let admits = match (&attrs.stamp, attrs.display) {
+        (Some(stamp), true) => quote!(display == #kind && #stamp(grammar, display) == #kind),
+        (Some(stamp), false) => quote!(#stamp(grammar, display) == #kind),
+        (None, true) => quote!(display == #kind),
+        (None, false) => quote!(grammar == #kind),
     };
     let layout: Vec<&Path> = attrs.layout.iter().flatten().collect();
     let Body { items, read, routes } = if let Some(fixed) = &attrs.text {

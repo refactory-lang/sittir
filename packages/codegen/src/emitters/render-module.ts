@@ -1,5 +1,5 @@
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
-import { shownFolds, decidedKindOf, type DecidedKinds } from './kind-id-rust.ts';
+import { shownFolds, decidedKindOf, foldedTokens, type DecidedKinds } from './kind-id-rust.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 import { ERROR_KIND_ID } from '@sittir/common/error-kind';
@@ -4756,7 +4756,8 @@ function renderEnumType(node: AssembledEnum, kindEntries: readonly KindEnumEntry
 	if (ownId === undefined) throw new Error(`node.rs: enum kind '${node.kind}' has no kind id`);
 	lines.push(...nodeDeclaration(read, NODE_DERIVE_ENUM_KIND, enumKindArgs(ownId, read.ctx), 'enum', enumName));
 	for (const arm of arms) {
-		lines.push(`    #[kind(${variantKindArgs(arm.ids, false, read.ctx)})]`);
+		const folded = arm.ids.flatMap((id) => foldedTokens(read.ctx.folds, id, read.ctx.kindEntries)).map((id) => `folded(${read.ctx.names.kind(id)})`);
+		lines.push(`    #[kind(${[variantKindArgs(arm.ids, false, read.ctx), ...folded].join(', ')})]`);
 		lines.push(`    ${arm.variant},`);
 	}
 	lines.push(`}`);

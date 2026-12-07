@@ -391,7 +391,7 @@ pub enum AnyNode {
     RawStringLiteralText(RawStringLiteralTextNode),
     #[kind(kind::BOOLEAN_LITERAL)]
     BooleanLiteral(BooleanLiteralEnum),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::PREPROC_IF)]
     PreprocIf(Box<PreprocIfNode>),
@@ -954,7 +954,7 @@ pub enum AnyNode {
     IsKeyword,
     #[kind(kind::SWITCH_KEYWORD)]
     SwitchKeyword,
-    #[kind(kind::DQUOTE, folded(kind::INTERPOLATION_START_QUOTE), folded(kind::INTERPOLATION_END_QUOTE))]
+    #[kind(kind::DQUOTE)]
     Dquote,
     #[kind(kind::COMMA)]
     Comma,
@@ -976,7 +976,7 @@ pub enum AnyNode {
     ReftypeKeyword,
     #[kind(kind::__REFVALUE_KEYWORD)]
     RefvalueKeyword,
-    #[kind(kind::SQUOTE, folded(kind::SQUOTE2))]
+    #[kind(kind::SQUOTE)]
     Squote,
     #[kind(kind::PREPROC_IF_TEXT1)]
     PreprocIfText1,
@@ -3954,7 +3954,7 @@ pub enum TypeNode {
     AliasQualifiedName(AliasQualifiedNameNode),
     #[kind(kind::QUALIFIED_NAME)]
     QualifiedName(QualifiedNameNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -4627,7 +4627,7 @@ impl ::sittir_core::render::Render for PatternNodeRecord<'_> {
 pub enum ExpressionNode {
     #[kind(kind::BASE_KEYWORD, kind::BINARY_EXPRESSION, kind::INTERPOLATED_STRING_EXPRESSION, kind::CONDITIONAL_EXPRESSION, kind::CONDITIONAL_ACCESS_EXPRESSION, kind::NULL_LITERAL, kind::CHARACTER_LITERAL, kind::INTEGER_LITERAL_ARM1, kind::INTEGER_LITERAL_ARM2, kind::INTEGER_LITERAL_ARM3, kind::REAL_LITERAL_ARM1, kind::REAL_LITERAL_ARM2, kind::REAL_LITERAL_ARM3, kind::REAL_LITERAL_ARM4, kind::BOOLEAN_LITERAL, kind::STRING_LITERAL, kind::VERBATIM_STRING_LITERAL, kind::RAW_STRING_LITERAL, kind::ASSIGNMENT_EXPRESSION, kind::INVOCATION_EXPRESSION, kind::POSTFIX_UNARY_EXPRESSION, kind::PREFIX_UNARY_EXPRESSION, kind::AWAIT_EXPRESSION, kind::OBJECT_CREATION_EXPRESSION, kind::PARENTHESIZED_EXPRESSION, kind::IS_EXPRESSION, kind::IS_PATTERN_EXPRESSION, kind::AS_EXPRESSION, kind::CAST_EXPRESSION, kind::CHECKED_EXPRESSION, kind::COLLECTION_EXPRESSION, kind::SWITCH_EXPRESSION, kind::THROW_EXPRESSION, kind::DEFAULT_EXPRESSION, kind::LAMBDA_EXPRESSION, kind::WITH_EXPRESSION, kind::SIZEOF_EXPRESSION, kind::TYPEOF_EXPRESSION, kind::MAKEREF_EXPRESSION, kind::REF_EXPRESSION, kind::REFTYPE_EXPRESSION, kind::REFVALUE_EXPRESSION, kind::STACKALLOC_EXPRESSION, kind::RANGE_EXPRESSION, kind::ARRAY_CREATION_EXPRESSION, kind::ANONYMOUS_METHOD_EXPRESSION, kind::ANONYMOUS_OBJECT_CREATION_EXPRESSION, kind::IMPLICIT_ARRAY_CREATION_EXPRESSION, kind::IMPLICIT_OBJECT_CREATION_EXPRESSION, kind::IMPLICIT_STACKALLOC_EXPRESSION, kind::INITIALIZER_EXPRESSION, kind::QUERY_EXPRESSION, kind::PREPROC_IF_IN_EXPRESSION, kind::NON_LVALUE_EXPRESSION, kind::LITERAL, kind::TRUE_KEYWORD, kind::FALSE_KEYWORD)]
     NonLvalueExpression(NonLvalueExpressionNode),
-    #[kind(kind::THIS_KEYWORD, kind::MEMBER_ACCESS_EXPRESSION, kind::TUPLE_EXPRESSION, kind::IDENTIFIER, kind::GENERIC_NAME, kind::ELEMENT_ACCESS_EXPRESSION, kind::_POINTER_INDIRECTION_EXPRESSION, kind::_PARENTHESIZED_LVALUE_EXPRESSION, kind::LVALUE_EXPRESSION, display(kind::_ELEMENT_BINDING_EXPRESSION), folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::THIS_KEYWORD, kind::MEMBER_ACCESS_EXPRESSION, kind::TUPLE_EXPRESSION, kind::IDENTIFIER, kind::GENERIC_NAME, kind::ELEMENT_ACCESS_EXPRESSION, kind::_POINTER_INDIRECTION_EXPRESSION, kind::_PARENTHESIZED_LVALUE_EXPRESSION, kind::LVALUE_EXPRESSION, display(kind::_ELEMENT_BINDING_EXPRESSION))]
     LvalueExpression(LvalueExpressionNode),
     #[node(verbatim)]
     Verbatim(VerbatimNode),
@@ -5220,7 +5220,7 @@ pub enum LvalueExpressionNode {
     MemberAccessExpression(MemberAccessExpressionNode),
     #[kind(kind::TUPLE_EXPRESSION)]
     TupleExpression(TupleExpressionNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -5568,7 +5568,7 @@ impl ::sittir_core::render::Render for RealLiteralNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TuplePatternElementNodeRecord)]
 pub enum TuplePatternElementNode {
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::DISCARD)]
     #[node(edged)]
@@ -5867,7 +5867,7 @@ pub enum UsingDirectiveContentNodeSlot {
     AliasQualifiedName(AliasQualifiedNameNode),
     #[kind(kind::QUALIFIED_NAME)]
     QualifiedName(QualifiedNameNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -6027,7 +6027,7 @@ pub enum AttributeNameNodeSlot {
     AliasQualifiedName(AliasQualifiedNameNode),
     #[kind(kind::QUALIFIED_NAME)]
     QualifiedName(QualifiedNameNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -6850,7 +6850,7 @@ impl ::sittir_core::render::Render for ConversionOperatorDeclarationOperatorNode
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AccessorDeclarationNameNodeSlotRecord)]
 pub enum AccessorDeclarationNameNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GET_KEYWORD)]
     GetKeyword,
@@ -7387,7 +7387,7 @@ pub enum ArgumentContentNodeSlot {
     MemberAccessExpression(MemberAccessExpressionNode),
     #[kind(kind::TUPLE_EXPRESSION)]
     TupleExpression(TupleExpressionNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -7984,7 +7984,7 @@ impl ::sittir_core::render::Render for ArgumentContentNodeSlotRecord<'_> {
 pub enum VariableDeclaratorContentNodeSlot {
     #[kind(kind::TUPLE_PATTERN)]
     TuplePattern(TuplePatternNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[node(verbatim)]
     Verbatim(VerbatimNode),
@@ -8072,7 +8072,7 @@ impl ::sittir_core::render::Render for VariableDeclaratorContentNodeSlotRecord<'
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AliasQualifiedNameNameNodeSlotRecord)]
 pub enum AliasQualifiedNameNameNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -8168,7 +8168,7 @@ pub enum ArrayTypeTypeNodeSlot {
     AliasQualifiedName(AliasQualifiedNameNode),
     #[kind(kind::QUALIFIED_NAME)]
     QualifiedName(QualifiedNameNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -8338,7 +8338,7 @@ pub enum NullableTypeTypeNodeSlot {
     AliasQualifiedName(AliasQualifiedNameNode),
     #[kind(kind::QUALIFIED_NAME)]
     QualifiedName(QualifiedNameNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -8476,7 +8476,7 @@ pub enum PointerTypeTypeNodeSlot {
     AliasQualifiedName(AliasQualifiedNameNode),
     #[kind(kind::QUALIFIED_NAME)]
     QualifiedName(QualifiedNameNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -8716,7 +8716,7 @@ pub enum FunctionPointerParameterTypeNodeSlot {
     AliasQualifiedName(AliasQualifiedNameNode),
     #[kind(kind::QUALIFIED_NAME)]
     QualifiedName(QualifiedNameNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -8897,7 +8897,7 @@ pub enum ScopedTypeTypeNodeSlot {
     AliasQualifiedName(AliasQualifiedNameNode),
     #[kind(kind::QUALIFIED_NAME)]
     QualifiedName(QualifiedNameNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -9453,7 +9453,7 @@ pub enum UsingStatementContentNodeSlot {
     MemberAccessExpression(MemberAccessExpressionNode),
     #[kind(kind::TUPLE_EXPRESSION)]
     TupleExpression(TupleExpressionNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -10154,7 +10154,7 @@ pub enum ForeachStatementContentNodeSlot {
     MemberAccessExpression(MemberAccessExpressionNode),
     #[kind(kind::TUPLE_EXPRESSION)]
     TupleExpression(TupleExpressionNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -10791,7 +10791,7 @@ impl ::sittir_core::render::Render for GotoStatementOperatorNodeSlot {
 pub enum ParenthesizedPatternWithDesignationVariableDesignationNodeSlot {
     #[kind(kind::PARENTHESIZED_VARIABLE_DESIGNATION)]
     ParenthesizedVariableDesignation(ParenthesizedVariableDesignationNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::DISCARD)]
     #[node(edged)]
@@ -10916,7 +10916,7 @@ pub enum ConstantPatternContentNodeSlot {
     ComplexInvocationExpression(ComplexInvocationExpressionNode),
     #[kind(kind::CAST_EXPRESSION)]
     CastExpression(CastExpressionNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -11365,7 +11365,7 @@ pub enum RecursivePatternTypeNodeSlot {
     AliasQualifiedName(AliasQualifiedNameNode),
     #[kind(kind::QUALIFIED_NAME)]
     QualifiedName(QualifiedNameNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -12648,7 +12648,7 @@ pub enum MemberAccessExpressionExpressionNodeSlot {
     MemberAccessExpression(MemberAccessExpressionNode),
     #[kind(kind::TUPLE_EXPRESSION)]
     TupleExpression(TupleExpressionNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -13307,7 +13307,7 @@ impl ::sittir_core::render::Render for MemberAccessExpressionOperatorNodeSlot {
 pub enum LambdaExpressionParametersNodeSlot {
     #[kind(kind::PARAMETER_LIST)]
     ParameterList(ParameterListNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[node(verbatim)]
     Verbatim(VerbatimNode),
@@ -13503,7 +13503,7 @@ pub enum LambdaExpressionBodyNodeSlot {
     MemberAccessExpression(MemberAccessExpressionNode),
     #[kind(kind::TUPLE_EXPRESSION)]
     TupleExpression(TupleExpressionNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -14416,7 +14416,7 @@ impl ::sittir_core::render::Render for StringLiteralElementsNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = PreprocIfConditionNodeSlotRecord)]
 pub enum PreprocIfConditionNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::BOOLEAN_LITERAL, kind::TRUE_KEYWORD, kind::FALSE_KEYWORD)]
     BooleanLiteral(BooleanLiteralEnum),
@@ -15928,7 +15928,7 @@ pub enum ForStatementConditionsInitializerContentNodeSlot {
     MemberAccessExpression(MemberAccessExpressionNode),
     #[kind(kind::TUPLE_EXPRESSION)]
     TupleExpression(TupleExpressionNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -16627,7 +16627,7 @@ pub enum SwitchSectionArm2ContentNodeSlot {
     MemberAccessExpression(MemberAccessExpressionNode),
     #[kind(kind::TUPLE_EXPRESSION)]
     TupleExpression(TupleExpressionNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -17531,7 +17531,7 @@ pub enum AnonymousObjectMemberDeclaratorsItemNodeSlot {
     MemberAccessExpression(MemberAccessExpressionNode),
     #[kind(kind::TUPLE_EXPRESSION)]
     TupleExpression(TupleExpressionNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -18124,7 +18124,7 @@ impl ::sittir_core::render::Render for AnonymousObjectMemberDeclaratorsItemNodeS
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = PreprocPragmaArm1ElementNodeSlotRecord)]
 pub enum PreprocPragmaArm1ElementNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::INTEGER_LITERAL_ARM1)]
     IntegerLiteralArm1(IntegerLiteralArm1Node),
@@ -18318,7 +18318,7 @@ impl ::sittir_core::render::Render for AttributeArgumentArmOperatorNodeSlot {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = CallingConventionArmElementNodeSlotRecord)]
 pub enum CallingConventionArmElementNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::CDECL_KEYWORD)]
     CdeclKeyword,
@@ -18438,7 +18438,7 @@ impl ::sittir_core::render::Render for CallingConventionArmElementNodeSlotRecord
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ForeachStatementInitializerArmLeftNodeSlotRecord)]
 pub enum ForeachStatementInitializerArmLeftNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::TUPLE_PATTERN)]
     TuplePattern(TuplePatternNode),
@@ -18576,7 +18576,7 @@ pub enum TypeParameterConstraintDefaultContentNodeSlot {
     AliasQualifiedName(AliasQualifiedNameNode),
     #[kind(kind::QUALIFIED_NAME)]
     QualifiedName(QualifiedNameNode),
-    #[kind(kind::IDENTIFIER, folded(kind::ALIAS_KEYWORD), folded(kind::ASCENDING_KEYWORD), folded(kind::BY_KEYWORD), folded(kind::DESCENDING_KEYWORD), folded(kind::EQUALS_KEYWORD), folded(kind::FILE_KEYWORD), folded(kind::FROM_KEYWORD), folded(kind::GLOBAL_KEYWORD), folded(kind::GROUP_KEYWORD), folded(kind::INTO_KEYWORD), folded(kind::JOIN_KEYWORD), folded(kind::LET_KEYWORD), folded(kind::NOTNULL_KEYWORD), folded(kind::ON_KEYWORD), folded(kind::ORDERBY_KEYWORD), folded(kind::SCOPED_KEYWORD), folded(kind::SELECT_KEYWORD), folded(kind::UNMANAGED_KEYWORD), folded(kind::VAR_KEYWORD), folded(kind::WHEN_KEYWORD), folded(kind::WHERE_KEYWORD), folded(kind::YIELD_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::GENERIC_NAME)]
     GenericName(GenericNameNode),
@@ -34371,7 +34371,7 @@ impl ::sittir_core::render::Render for BooleanLiteralEnum {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IDENTIFIER, folded = [kind::ALIAS_KEYWORD, kind::ASCENDING_KEYWORD, kind::BY_KEYWORD, kind::DESCENDING_KEYWORD, kind::EQUALS_KEYWORD, kind::FILE_KEYWORD, kind::FROM_KEYWORD, kind::GLOBAL_KEYWORD, kind::GROUP_KEYWORD, kind::INTO_KEYWORD, kind::JOIN_KEYWORD, kind::LET_KEYWORD, kind::NOTNULL_KEYWORD, kind::ON_KEYWORD, kind::ORDERBY_KEYWORD, kind::SCOPED_KEYWORD, kind::SELECT_KEYWORD, kind::UNMANAGED_KEYWORD, kind::VAR_KEYWORD, kind::WHEN_KEYWORD, kind::WHERE_KEYWORD, kind::YIELD_KEYWORD], text, words = 2, built_words = 2, fields = IdentifierFields, prepare = IdentifierPrepare, view = IdentifierNodeRecord, prepare_fn = prepare_identifier)]
+#[node(kind = kind::IDENTIFIER, stamp = kind::decided_kind, text, words = 2, built_words = 2, fields = IdentifierFields, prepare = IdentifierPrepare, view = IdentifierNodeRecord, prepare_fn = prepare_identifier)]
 pub struct IdentifierNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -47314,7 +47314,7 @@ impl ::sittir_core::render::Render for SwitchKeywordNode {
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DquoteNode {
-    #[kind(kind::DQUOTE, folded(kind::INTERPOLATION_START_QUOTE), folded(kind::INTERPOLATION_END_QUOTE))]
+    #[kind(kind::DQUOTE)]
     Dquote,
 }
 
@@ -47655,7 +47655,7 @@ impl ::sittir_core::render::Render for RefvalueKeywordNode {
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum SquoteNode {
-    #[kind(kind::SQUOTE, folded(kind::SQUOTE2))]
+    #[kind(kind::SQUOTE)]
     Squote,
 }
 

@@ -277,7 +277,7 @@ pub enum AnyNode {
     LineComment(LineCommentNode),
     #[kind(kind::BLOCK_COMMENT)]
     BlockComment(BlockCommentNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SHEBANG)]
     Shebang(ShebangNode),
@@ -640,7 +640,7 @@ pub enum AnyNode {
     Lbrack,
     #[kind(kind::RBRACK)]
     Rbrack,
-    #[kind(kind::BANG, folded(kind::BANG2))]
+    #[kind(kind::BANG)]
     Bang,
     #[kind(kind::LBRACE)]
     Lbrace,
@@ -680,7 +680,7 @@ pub enum AnyNode {
     TraitKeyword,
     #[kind(kind::FOR_KEYWORD)]
     ForKeyword,
-    #[kind(kind::LT, folded(kind::LT2))]
+    #[kind(kind::LT)]
     Lt,
     #[kind(kind::GT)]
     Gt,
@@ -724,7 +724,7 @@ pub enum AnyNode {
     LtLt,
     #[kind(kind::GT_GT)]
     GtGt,
-    #[kind(kind::SLASH, folded(kind::SLASH2))]
+    #[kind(kind::SLASH)]
     Slash,
     #[kind(kind::PERCENT)]
     Percent,
@@ -3773,7 +3773,7 @@ pub enum TypeNode {
     ArrayType(ArrayTypeNode),
     #[kind(kind::FUNCTION_TYPE_TRAIT_FORM, kind::FUNCTION_TYPE_FN_FORM, kind::FUNCTION_TYPE)]
     FunctionType(FunctionTypeNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::MACRO_INVOCATION)]
     MacroInvocation(MacroInvocationNode),
@@ -4153,7 +4153,7 @@ pub enum ExpressionNode {
     IntegerLiteral(IntegerLiteralNode),
     #[kind(kind::FLOAT_LITERAL)]
     FloatLiteral(FloatLiteralNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SELF)]
     #[node(edged)]
@@ -4997,7 +4997,7 @@ impl ::sittir_core::render::Render for ClosureExpressionNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = PatternNodeRecord)]
 pub enum PatternNode {
-    #[kind(kind::STRING_LITERAL, kind::RAW_STRING_LITERAL, kind::CHAR_LITERAL_ESCAPED_SIMPLE, kind::CHAR_LITERAL_ESCAPED_UNICODE_FIXED, kind::CHAR_LITERAL_ESCAPED_UNICODE_BRACED, kind::CHAR_LITERAL_ESCAPED_HEX, kind::CHAR_LITERAL_PLAIN, kind::CHAR_LITERAL_EMPTY, kind::BOOLEAN_LITERAL, kind::INTEGER_LITERAL_DECIMAL, kind::INTEGER_LITERAL_HEX, kind::INTEGER_LITERAL_BINARY, kind::INTEGER_LITERAL_OCTAL, kind::FLOAT_LITERAL, kind::NEGATIVE_LITERAL, kind::IDENTIFIER, kind::SCOPED_IDENTIFIER, kind::GENERIC_PATTERN, kind::TUPLE_PATTERN, kind::TUPLE_STRUCT_PATTERN, kind::STRUCT_PATTERN, kind::REF_PATTERN, kind::SLICE_PATTERN, kind::CAPTURED_PATTERN, kind::REFERENCE_PATTERN, kind::REMAINING_FIELD_PATTERN, kind::MUT_PATTERN, kind::CONST_BLOCK, kind::MACRO_INVOCATION, kind::_WILDCARD_PATTERN, kind::RANGE_PATTERN_BOUNDED, kind::RANGE_PATTERN_LOWER_BOUNDED, kind::RANGE_PATTERN_UPPER_BOUNDED, kind::_PATTERN_NO_TOP_ALT, kind::_PATTERN_WITHOUT_RANGE, kind::RANGE_PATTERN, kind::TRUE_KEYWORD, kind::FALSE_KEYWORD, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::STRING_LITERAL, kind::RAW_STRING_LITERAL, kind::CHAR_LITERAL_ESCAPED_SIMPLE, kind::CHAR_LITERAL_ESCAPED_UNICODE_FIXED, kind::CHAR_LITERAL_ESCAPED_UNICODE_BRACED, kind::CHAR_LITERAL_ESCAPED_HEX, kind::CHAR_LITERAL_PLAIN, kind::CHAR_LITERAL_EMPTY, kind::BOOLEAN_LITERAL, kind::INTEGER_LITERAL_DECIMAL, kind::INTEGER_LITERAL_HEX, kind::INTEGER_LITERAL_BINARY, kind::INTEGER_LITERAL_OCTAL, kind::FLOAT_LITERAL, kind::NEGATIVE_LITERAL, kind::IDENTIFIER, kind::SCOPED_IDENTIFIER, kind::GENERIC_PATTERN, kind::TUPLE_PATTERN, kind::TUPLE_STRUCT_PATTERN, kind::STRUCT_PATTERN, kind::REF_PATTERN, kind::SLICE_PATTERN, kind::CAPTURED_PATTERN, kind::REFERENCE_PATTERN, kind::REMAINING_FIELD_PATTERN, kind::MUT_PATTERN, kind::CONST_BLOCK, kind::MACRO_INVOCATION, kind::_WILDCARD_PATTERN, kind::RANGE_PATTERN_BOUNDED, kind::RANGE_PATTERN_LOWER_BOUNDED, kind::RANGE_PATTERN_UPPER_BOUNDED, kind::_PATTERN_NO_TOP_ALT, kind::_PATTERN_WITHOUT_RANGE, kind::RANGE_PATTERN, kind::TRUE_KEYWORD, kind::FALSE_KEYWORD)]
     PatternNoTopAlt(PatternNoTopAltNode),
     #[kind(kind::OR_PATTERN_BINARY, kind::OR_PATTERN_PREFIX, kind::OR_PATTERN)]
     OrPattern(OrPatternNode),
@@ -5589,7 +5589,7 @@ impl ::sittir_core::render::Render for CharLiteralNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = PatternNoTopAltNodeRecord)]
 pub enum PatternNoTopAltNode {
-    #[kind(kind::STRING_LITERAL, kind::RAW_STRING_LITERAL, kind::CHAR_LITERAL_ESCAPED_SIMPLE, kind::CHAR_LITERAL_ESCAPED_UNICODE_FIXED, kind::CHAR_LITERAL_ESCAPED_UNICODE_BRACED, kind::CHAR_LITERAL_ESCAPED_HEX, kind::CHAR_LITERAL_PLAIN, kind::CHAR_LITERAL_EMPTY, kind::BOOLEAN_LITERAL, kind::INTEGER_LITERAL_DECIMAL, kind::INTEGER_LITERAL_HEX, kind::INTEGER_LITERAL_BINARY, kind::INTEGER_LITERAL_OCTAL, kind::FLOAT_LITERAL, kind::NEGATIVE_LITERAL, kind::IDENTIFIER, kind::SCOPED_IDENTIFIER, kind::GENERIC_PATTERN, kind::TUPLE_PATTERN, kind::TUPLE_STRUCT_PATTERN, kind::STRUCT_PATTERN, kind::REF_PATTERN, kind::SLICE_PATTERN, kind::CAPTURED_PATTERN, kind::REFERENCE_PATTERN, kind::REMAINING_FIELD_PATTERN, kind::MUT_PATTERN, kind::CONST_BLOCK, kind::MACRO_INVOCATION, kind::_WILDCARD_PATTERN, kind::_PATTERN_WITHOUT_RANGE, kind::_LITERAL_PATTERN, kind::TRUE_KEYWORD, kind::FALSE_KEYWORD, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::STRING_LITERAL, kind::RAW_STRING_LITERAL, kind::CHAR_LITERAL_ESCAPED_SIMPLE, kind::CHAR_LITERAL_ESCAPED_UNICODE_FIXED, kind::CHAR_LITERAL_ESCAPED_UNICODE_BRACED, kind::CHAR_LITERAL_ESCAPED_HEX, kind::CHAR_LITERAL_PLAIN, kind::CHAR_LITERAL_EMPTY, kind::BOOLEAN_LITERAL, kind::INTEGER_LITERAL_DECIMAL, kind::INTEGER_LITERAL_HEX, kind::INTEGER_LITERAL_BINARY, kind::INTEGER_LITERAL_OCTAL, kind::FLOAT_LITERAL, kind::NEGATIVE_LITERAL, kind::IDENTIFIER, kind::SCOPED_IDENTIFIER, kind::GENERIC_PATTERN, kind::TUPLE_PATTERN, kind::TUPLE_STRUCT_PATTERN, kind::STRUCT_PATTERN, kind::REF_PATTERN, kind::SLICE_PATTERN, kind::CAPTURED_PATTERN, kind::REFERENCE_PATTERN, kind::REMAINING_FIELD_PATTERN, kind::MUT_PATTERN, kind::CONST_BLOCK, kind::MACRO_INVOCATION, kind::_WILDCARD_PATTERN, kind::_PATTERN_WITHOUT_RANGE, kind::_LITERAL_PATTERN, kind::TRUE_KEYWORD, kind::FALSE_KEYWORD)]
     PatternWithoutRange(PatternWithoutRangeNode),
     #[kind(kind::RANGE_PATTERN_BOUNDED, kind::RANGE_PATTERN_LOWER_BOUNDED, kind::RANGE_PATTERN_UPPER_BOUNDED, kind::RANGE_PATTERN)]
     RangePattern(RangePatternNode),
@@ -5782,7 +5782,7 @@ impl ::sittir_core::render::Render for CharLiteralEscapedNodeRecord<'_> {
 pub enum PatternWithoutRangeNode {
     #[kind(kind::STRING_LITERAL, kind::RAW_STRING_LITERAL, kind::CHAR_LITERAL_ESCAPED_SIMPLE, kind::CHAR_LITERAL_ESCAPED_UNICODE_FIXED, kind::CHAR_LITERAL_ESCAPED_UNICODE_BRACED, kind::CHAR_LITERAL_ESCAPED_HEX, kind::CHAR_LITERAL_PLAIN, kind::CHAR_LITERAL_EMPTY, kind::BOOLEAN_LITERAL, kind::INTEGER_LITERAL_DECIMAL, kind::INTEGER_LITERAL_HEX, kind::INTEGER_LITERAL_BINARY, kind::INTEGER_LITERAL_OCTAL, kind::FLOAT_LITERAL, kind::NEGATIVE_LITERAL, kind::_LITERAL_PATTERN, kind::CHAR_LITERAL, kind::INTEGER_LITERAL, kind::TRUE_KEYWORD, kind::FALSE_KEYWORD)]
     LiteralPattern(LiteralPatternNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -6961,11 +6961,11 @@ pub enum NonSpecialTokenContentNodeSlot {
     IntegerLiteralOctal(IntegerLiteralOctalNode),
     #[kind(kind::FLOAT_LITERAL)]
     FloatLiteral(FloatLiteralNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::_PRIMITIVE_TYPE, kind::U8_KEYWORD, kind::I8_KEYWORD, kind::U16_KEYWORD, kind::I16_KEYWORD, kind::U32_KEYWORD, kind::I32_KEYWORD, kind::U64_KEYWORD, kind::I64_KEYWORD, kind::U128_KEYWORD, kind::I128_KEYWORD, kind::ISIZE_KEYWORD, kind::USIZE_KEYWORD, kind::F32_KEYWORD, kind::F64_KEYWORD, kind::BOOL_KEYWORD, kind::STR_KEYWORD, kind::CHAR_KEYWORD)]
     PrimitiveType(PrimitiveTypeEnum),
-    #[kind(kind::_TOKEN_TREE_PUNCTUATION, kind::PLUS, kind::DASH, kind::STAR, kind::SLASH, kind::PERCENT, kind::CARET, kind::BANG, kind::AMP, kind::PIPE, kind::AMP_AMP, kind::PIPE_PIPE, kind::LT_LT, kind::GT_GT, kind::PLUS_EQ, kind::DASH_EQ, kind::STAR_EQ, kind::SLASH_EQ, kind::PERCENT_EQ, kind::CARET_EQ, kind::AMP_EQ, kind::PIPE_EQ, kind::LT_LT_EQ, kind::GT_GT_EQ, kind::EQ, kind::EQ_EQ, kind::BANG_EQ, kind::GT, kind::LT, kind::GT_EQ, kind::LT_EQ, kind::AT, kind::UNDERSCORE, kind::DOT, kind::DOT_DOT, kind::DOT_DOT_DOT, kind::DOT_DOT_EQ, kind::COMMA, kind::SEMI, kind::COLON, kind::COLON_COLON, kind::DASH_GT, kind::EQ_GT, kind::POUND, kind::QMARK, folded(kind::SLASH2), folded(kind::BANG2), folded(kind::LT2))]
+    #[kind(kind::_TOKEN_TREE_PUNCTUATION, kind::PLUS, kind::DASH, kind::STAR, kind::SLASH, kind::PERCENT, kind::CARET, kind::BANG, kind::AMP, kind::PIPE, kind::AMP_AMP, kind::PIPE_PIPE, kind::LT_LT, kind::GT_GT, kind::PLUS_EQ, kind::DASH_EQ, kind::STAR_EQ, kind::SLASH_EQ, kind::PERCENT_EQ, kind::CARET_EQ, kind::AMP_EQ, kind::PIPE_EQ, kind::LT_LT_EQ, kind::GT_GT_EQ, kind::EQ, kind::EQ_EQ, kind::BANG_EQ, kind::GT, kind::LT, kind::GT_EQ, kind::LT_EQ, kind::AT, kind::UNDERSCORE, kind::DOT, kind::DOT_DOT, kind::DOT_DOT_DOT, kind::DOT_DOT_EQ, kind::COMMA, kind::SEMI, kind::COLON, kind::COLON_COLON, kind::DASH_GT, kind::EQ_GT, kind::POUND, kind::QMARK)]
     TokenTreePunctuation(TokenTreePunctuationEnum),
     #[kind(kind::_TOKEN_KEYWORDS, kind::SQUOTE, kind::AS_KEYWORD, kind::ASYNC_KEYWORD, kind::AWAIT_KEYWORD, kind::BREAK_KEYWORD, kind::CONST_KEYWORD, kind::CONTINUE_KEYWORD, kind::DEFAULT_KEYWORD, kind::ENUM_KEYWORD, kind::FN_KEYWORD, kind::FOR_KEYWORD, kind::GEN_KEYWORD, kind::IF_KEYWORD, kind::IMPL_KEYWORD, kind::LET_KEYWORD, kind::LOOP_KEYWORD, kind::MATCH_KEYWORD, kind::MOD_KEYWORD, kind::PUB_KEYWORD, kind::RETURN_KEYWORD, kind::STATIC_KEYWORD, kind::STRUCT_KEYWORD, kind::TRAIT_KEYWORD, kind::TYPE_KEYWORD, kind::UNION_KEYWORD, kind::UNSAFE_KEYWORD, kind::USE_KEYWORD, kind::WHERE_KEYWORD, kind::WHILE_KEYWORD)]
     TokenKeywords(TokenKeywordsEnum),
@@ -7228,7 +7228,7 @@ impl ::sittir_core::render::Render for NonSpecialTokenContentNodeSlotRecord<'_> 
 pub enum AttributePathNodeSlot {
     #[kind(kind::METAVARIABLE)]
     Metavariable(MetavariableNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -7439,7 +7439,7 @@ impl ::sittir_core::render::Render for EnumVariantBodyNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = FunctionItemNameNodeSlotRecord)]
 pub enum FunctionItemNameNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::METAVARIABLE)]
     Metavariable(MetavariableNode),
@@ -7641,7 +7641,7 @@ impl ::sittir_core::render::Render for FunctionModifiersModifierNodeSlotRecord<'
 pub enum WherePredicateLeftNodeSlot {
     #[kind(kind::LIFETIME)]
     Lifetime(LifetimeNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER, kind::SCOPED_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -7841,7 +7841,7 @@ pub enum TraitBoundsBoundsNodeSlot {
     FunctionTypeTraitForm(FunctionTypeTraitFormNode),
     #[kind(kind::FUNCTION_TYPE_FN_FORM)]
     FunctionTypeFnForm(FunctionTypeFnFormNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::MACRO_INVOCATION)]
     MacroInvocation(MacroInvocationNode),
@@ -8103,7 +8103,7 @@ impl ::sittir_core::render::Render for TraitBoundsBoundsNodeSlotRecord<'_> {
 pub enum ConstParameterDefaultNodeSlot {
     #[kind(kind::BLOCK)]
     Block(BlockNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::STRING_LITERAL)]
     StringLiteral(StringLiteralNode),
@@ -8343,7 +8343,7 @@ impl ::sittir_core::render::Render for ConstParameterDefaultNodeSlotRecord<'_> {
 pub enum UseDeclarationArgumentNodeSlot {
     #[kind(kind::METAVARIABLE)]
     Metavariable(MetavariableNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -8697,7 +8697,7 @@ pub enum BracketedTypeTypeNodeSlot {
     FunctionTypeTraitForm(FunctionTypeTraitFormNode),
     #[kind(kind::FUNCTION_TYPE_FN_FORM)]
     FunctionTypeFnForm(FunctionTypeFnFormNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::MACRO_INVOCATION)]
     MacroInvocation(MacroInvocationNode),
@@ -8947,7 +8947,7 @@ impl ::sittir_core::render::Render for BracketedTypeTypeNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = GenericFunctionFunctionNodeSlotRecord)]
 pub enum GenericFunctionFunctionNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -9047,7 +9047,7 @@ impl ::sittir_core::render::Render for GenericFunctionFunctionNodeSlotRecord<'_>
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = GenericTypeTypeNodeSlotRecord)]
 pub enum GenericTypeTypeNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER, kind::SCOPED_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -9137,7 +9137,7 @@ impl ::sittir_core::render::Render for GenericTypeTypeNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = GenericTypeWithTurbofishTypeNodeSlotRecord)]
 pub enum GenericTypeWithTurbofishTypeNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -9251,7 +9251,7 @@ pub enum BoundedTypeLeftNodeSlot {
     FunctionTypeTraitForm(FunctionTypeTraitFormNode),
     #[kind(kind::FUNCTION_TYPE_FN_FORM)]
     FunctionTypeFnForm(FunctionTypeFnFormNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::MACRO_INVOCATION)]
     MacroInvocation(MacroInvocationNode),
@@ -9509,7 +9509,7 @@ impl ::sittir_core::render::Render for BoundedTypeLeftNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AbstractTypeTraitNodeSlotRecord)]
 pub enum AbstractTypeTraitNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER, kind::SCOPED_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -9661,7 +9661,7 @@ impl ::sittir_core::render::Render for AbstractTypeTraitNodeSlotRecord<'_> {
 pub enum DynamicTypeTraitNodeSlot {
     #[kind(kind::HIGHER_RANKED_TRAIT_BOUND)]
     HigherRankedTraitBound(HigherRankedTraitBoundNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER, kind::SCOPED_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -9801,7 +9801,7 @@ impl ::sittir_core::render::Render for DynamicTypeTraitNodeSlotRecord<'_> {
 pub enum MacroInvocationFunctionNodeSlot {
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[node(verbatim)]
     Verbatim(VerbatimNode),
@@ -9891,7 +9891,7 @@ impl ::sittir_core::render::Render for MacroInvocationFunctionNodeSlotRecord<'_>
 pub enum ScopedIdentifierQualifierNodeSlot {
     #[kind(kind::METAVARIABLE)]
     Metavariable(MetavariableNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -10042,7 +10042,7 @@ impl ::sittir_core::render::Render for ScopedIdentifierQualifierNodeSlotRecord<'
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ScopedIdentifierNameNodeSlotRecord)]
 pub enum ScopedIdentifierNameNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SUPER)]
     #[node(edged)]
@@ -10135,7 +10135,7 @@ impl ::sittir_core::render::Render for ScopedIdentifierNameNodeSlotRecord<'_> {
 pub enum ScopedTypeIdentifierInExpressionPositionQualifierNodeSlot {
     #[kind(kind::METAVARIABLE)]
     Metavariable(MetavariableNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -10278,7 +10278,7 @@ impl ::sittir_core::render::Render for ScopedTypeIdentifierInExpressionPositionQ
 pub enum ScopedTypeIdentifierQualifierNodeSlot {
     #[kind(kind::METAVARIABLE)]
     Metavariable(MetavariableNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -10443,7 +10443,7 @@ pub enum UnaryExpressionOperatorNodeSlot {
     Dash,
     #[kind(kind::STAR)]
     Star,
-    #[kind(kind::BANG, folded(kind::BANG2))]
+    #[kind(kind::BANG)]
     Bang,
 }
 
@@ -10500,7 +10500,7 @@ pub enum BinaryExpressionOperatorNodeSlot {
     EqEq,
     #[kind(kind::BANG_EQ)]
     BangEq,
-    #[kind(kind::LT, folded(kind::LT2))]
+    #[kind(kind::LT)]
     Lt,
     #[kind(kind::LT_EQ)]
     LtEq,
@@ -10518,7 +10518,7 @@ pub enum BinaryExpressionOperatorNodeSlot {
     Dash,
     #[kind(kind::STAR)]
     Star,
-    #[kind(kind::SLASH, folded(kind::SLASH2))]
+    #[kind(kind::SLASH)]
     Slash,
     #[kind(kind::PERCENT)]
     Percent,
@@ -10744,7 +10744,7 @@ pub enum CallExpressionFunctionNodeSlot {
     IntegerLiteralOctal(IntegerLiteralOctalNode),
     #[kind(kind::FLOAT_LITERAL)]
     FloatLiteral(FloatLiteralNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -11332,7 +11332,7 @@ impl ::sittir_core::render::Render for CallExpressionFunctionNodeSlotRecord<'_> 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = StructExpressionNameNodeSlotRecord)]
 pub enum StructExpressionNameNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER_IN_EXPRESSION_POSITION, kind::SCOPED_IDENTIFIER)]
     ScopedTypeIdentifierInExpressionPosition(ScopedTypeIdentifierInExpressionPositionNode),
@@ -11432,7 +11432,7 @@ impl ::sittir_core::render::Render for StructExpressionNameNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = FieldInitializerNameNodeSlotRecord)]
 pub enum FieldInitializerNameNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::INTEGER_LITERAL_DECIMAL)]
     IntegerLiteralDecimal(IntegerLiteralDecimalNode),
@@ -11606,7 +11606,7 @@ pub enum IfExpressionConditionNodeSlot {
     IntegerLiteralOctal(IntegerLiteralOctalNode),
     #[kind(kind::FLOAT_LITERAL)]
     FloatLiteral(FloatLiteralNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -12312,7 +12312,7 @@ pub enum LetChainLeftNodeSlot {
     IntegerLiteralOctal(IntegerLiteralOctalNode),
     #[kind(kind::FLOAT_LITERAL)]
     FloatLiteral(FloatLiteralNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -13012,7 +13012,7 @@ pub enum LetChainRightNodeSlot {
     IntegerLiteralOctal(IntegerLiteralOctalNode),
     #[kind(kind::FLOAT_LITERAL)]
     FloatLiteral(FloatLiteralNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -13930,7 +13930,7 @@ impl ::sittir_core::render::Render for ClosureParametersParametersNodeSlotRecord
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TupleStructPatternTypeNodeSlotRecord)]
 pub enum TupleStructPatternTypeNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -14030,7 +14030,7 @@ impl ::sittir_core::render::Render for TupleStructPatternTypeNodeSlotRecord<'_> 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = StructPatternTypeNodeSlotRecord)]
 pub enum StructPatternTypeNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER, kind::SCOPED_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -14130,7 +14130,7 @@ impl ::sittir_core::render::Render for StructPatternTypeNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = MutPatternPatternNodeSlotRecord)]
 pub enum MutPatternPatternNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::CAPTURED_PATTERN)]
     CapturedPattern(CapturedPatternNode),
@@ -14220,7 +14220,7 @@ impl ::sittir_core::render::Render for MutPatternPatternNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = RefPatternPatternNodeSlotRecord)]
 pub enum RefPatternPatternNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::CAPTURED_PATTERN)]
     CapturedPattern(CapturedPatternNode),
@@ -14772,7 +14772,7 @@ impl ::sittir_core::render::Render for BlockCommentContentNodeSlotRecord<'_> {
 pub enum UseBoundsElementsItemNodeSlot {
     #[kind(kind::LIFETIME)]
     Lifetime(LifetimeNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[node(verbatim)]
     Verbatim(VerbatimNode),
@@ -14980,7 +14980,7 @@ pub enum TuplePatternElementsItemNodeSlot {
     FloatLiteral(FloatLiteralNode),
     #[kind(kind::NEGATIVE_LITERAL)]
     NegativeLiteral(NegativeLiteralNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -15539,7 +15539,7 @@ pub enum ArrayExpressionListElementsItemNodeSlot {
     IntegerLiteralOctal(IntegerLiteralOctalNode),
     #[kind(kind::FLOAT_LITERAL)]
     FloatLiteral(FloatLiteralNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -16229,7 +16229,7 @@ pub enum ClosureExpressionExprBodyNodeSlot {
     IntegerLiteralOctal(IntegerLiteralOctalNode),
     #[kind(kind::FLOAT_LITERAL)]
     FloatLiteral(FloatLiteralNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -16867,7 +16867,7 @@ impl ::sittir_core::render::Render for ClosureExpressionExprBodyNodeSlotRecord<'
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ImplItemPositiveClauseTraitNodeSlotRecord)]
 pub enum ImplItemPositiveClauseTraitNodeSlot {
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER, kind::SCOPED_IDENTIFIER)]
     ScopedTypeIdentifier(ScopedTypeIdentifierNode),
@@ -17509,7 +17509,7 @@ pub enum RangePatternUpperBoundedEndNodeSlot {
     NegativeLiteral(NegativeLiteralNode),
     #[kind(kind::METAVARIABLE)]
     Metavariable(MetavariableNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
     ScopedIdentifier(ScopedIdentifierNode),
@@ -17875,7 +17875,7 @@ pub enum AttributedParameterContentNodeSlot {
     FunctionTypeTraitForm(FunctionTypeTraitFormNode),
     #[kind(kind::FUNCTION_TYPE_FN_FORM)]
     FunctionTypeFnForm(FunctionTypeFnFormNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::MACRO_INVOCATION)]
     MacroInvocation(MacroInvocationNode),
@@ -18263,7 +18263,7 @@ pub enum TypeArgumentContentNodeSlot {
     FunctionTypeTraitForm(FunctionTypeTraitFormNode),
     #[kind(kind::FUNCTION_TYPE_FN_FORM)]
     FunctionTypeFnForm(FunctionTypeFnFormNode),
-    #[kind(kind::IDENTIFIER, folded(kind::U8_KEYWORD), folded(kind::I8_KEYWORD), folded(kind::U16_KEYWORD), folded(kind::I16_KEYWORD), folded(kind::U32_KEYWORD), folded(kind::I32_KEYWORD), folded(kind::U64_KEYWORD), folded(kind::I64_KEYWORD), folded(kind::U128_KEYWORD), folded(kind::I128_KEYWORD), folded(kind::ISIZE_KEYWORD), folded(kind::USIZE_KEYWORD), folded(kind::F32_KEYWORD), folded(kind::F64_KEYWORD), folded(kind::BOOL_KEYWORD), folded(kind::STR_KEYWORD), folded(kind::CHAR_KEYWORD), folded(kind::DEFAULT_KEYWORD), folded(kind::UNION_KEYWORD), folded(kind::GEN_KEYWORD), folded(kind::RAW_KEYWORD))]
+    #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::MACRO_INVOCATION)]
     MacroInvocation(MacroInvocationNode),
@@ -29304,7 +29304,7 @@ fn prepare_block_comment<N: BlockCommentPrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IDENTIFIER, folded = [kind::U8_KEYWORD, kind::I8_KEYWORD, kind::U16_KEYWORD, kind::I16_KEYWORD, kind::U32_KEYWORD, kind::I32_KEYWORD, kind::U64_KEYWORD, kind::I64_KEYWORD, kind::U128_KEYWORD, kind::I128_KEYWORD, kind::ISIZE_KEYWORD, kind::USIZE_KEYWORD, kind::F32_KEYWORD, kind::F64_KEYWORD, kind::BOOL_KEYWORD, kind::STR_KEYWORD, kind::CHAR_KEYWORD, kind::DEFAULT_KEYWORD, kind::UNION_KEYWORD, kind::GEN_KEYWORD, kind::RAW_KEYWORD], text, words = 2, built_words = 2, fields = IdentifierFields, prepare = IdentifierPrepare, view = IdentifierNodeRecord, prepare_fn = prepare_identifier)]
+#[node(kind = kind::IDENTIFIER, stamp = kind::decided_kind, text, words = 2, built_words = 2, fields = IdentifierFields, prepare = IdentifierPrepare, view = IdentifierNodeRecord, prepare_fn = prepare_identifier)]
 pub struct IdentifierNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -40919,7 +40919,7 @@ impl ::sittir_core::render::Render for RbrackNode {
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BangNode {
-    #[kind(kind::BANG, folded(kind::BANG2))]
+    #[kind(kind::BANG)]
     Bang,
 }
 
@@ -41539,7 +41539,7 @@ impl ::sittir_core::render::Render for ForKeywordNode {
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum LtNode {
-    #[kind(kind::LT, folded(kind::LT2))]
+    #[kind(kind::LT)]
     Lt,
 }
 
@@ -42221,7 +42221,7 @@ impl ::sittir_core::render::Render for GtGtNode {
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum SlashNode {
-    #[kind(kind::SLASH, folded(kind::SLASH2))]
+    #[kind(kind::SLASH)]
     Slash,
 }
 

@@ -17,7 +17,8 @@ import { closeUsedSupertypes, emitRenderModule, grammarRenderInputs, holderArmSe
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { PAYLOAD_CEILING_BYTES } from '../boxed-payloads.ts';
 import { ENVELOPE_PINS } from '../envelope-claims.ts';
-import { collectKindEntries, findKindEntry } from '../kind-discriminant.ts';
+import { collectKindEntries, findKindEntry, findKindEntryForLiteral } from '../kind-discriminant.ts';
+import { decidedKindOf } from '../kind-id-rust.ts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { PATTERN, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
@@ -436,14 +437,18 @@ describe('render options on nodes', () => {
 describe('the typed sink replaces the mark-based Display path', () => {
 	it('reads a keyword the grammar aliases to its word rule as the word rule', async () => {
 		// rust aliases the `default` keyword to `identifier`: the expression slot
-		// holds no keyword arm for it, and the identifier arm folds its token in.
+		// holds no keyword arm for it, and the stamp reads its token as the identifier.
 		const nodeRs = await getRustTemplatesRs();
 		const from = nodeRs.indexOf('pub enum ExpressionNode {');
 		expect(from).toBeGreaterThan(-1);
 		const body = nodeRs.slice(from, nodeRs.indexOf('\n}\n', from));
 		expect(_rustKindEntries?.some((entry) => entry.kind === '_reserved_identifier')).toBe(false);
 		expect(body).not.toContain('\n    DefaultKeyword,');
-		expect(body).toContain('folded(kind::DEFAULT_KEYWORD)');
+		expect(body).not.toContain('folded(');
+		const { nodeMap, kindEntries, generatedIdTables } = await modelFor('rust');
+		const identifier = findKindEntry(kindEntries, 'identifier')!.id;
+		const decided = decidedKindOf(nodeMap, { entries: kindEntries, folds: generatedIdTables.folds });
+		expect(decided.of(findKindEntryForLiteral(kindEntries, 'default')!.id, identifier)).toBe(identifier);
 		expect(body).toContain('\n    #[node(verbatim)]\n    Verbatim(VerbatimNode),');
 	});
 
@@ -1022,7 +1027,7 @@ describe('the wire codec facts', () => {
 		const src = await getTypescriptNodeRs();
 		const member = src.slice(src.indexOf('pub enum MemberExpressionPropertyNodeSlot {'));
 		const slot = member.slice(0, member.indexOf('\n}\n'));
-		expect(slot).toMatch(/    #\[kind\(kind::IDENTIFIER(?:, folded\(kind::\w+_KEYWORD\))+\)\]\n    Identifier\(/);
+		expect(slot).toMatch(/    #\[kind\(kind::IDENTIFIER\)\]\n    Identifier\(/);
 		expect(slot).not.toMatch(/decodes\(/);
 	});
 

@@ -319,8 +319,7 @@ export function nodeArgs(
 	const foldedAway = [...ctx.folds.keys()].some((display) => display !== ownId && foldedTokens(ctx.folds, display, ctx.kindEntries).includes(ownId));
 	const kind = [
 		`kind = ${ctx.names.kind(ownId)}`,
-		...(foldedAway ? [DECIDED_STAMP] : []),
-		...(folded.length === 0 ? [] : [`folded = [${folded.map((id) => ctx.names.kind(id)).join(', ')}]`]),
+		...(foldedAway || folded.length > 0 ? [DECIDED_STAMP] : []),
 		...(displays.length === 0 ? [] : [`displays = [${displays.map((id) => ctx.names.kind(id)).join(', ')}]`]),
 		...(shown.length === 0 ? [] : [`shown_as = [${shown.map((envelope) => ctx.names.kind(envelope.aliasTypeId)).join(', ')}]`])
 	].join(', ');
@@ -567,7 +566,6 @@ export function variantKindArgs(ids: readonly number[], display: boolean, ctx: R
 	return [
 		...plain.map((id) => ctx.names.kind(id)),
 		...shown.map((id) => `display(${ctx.names.kind(id)})`),
-		...plain.flatMap((id) => foldedTokens(ctx.folds, id, ctx.kindEntries)).map((id) => `folded(${ctx.names.kind(id)})`),
 		...(display ? ['display'] : [])
 	].join(', ');
 }

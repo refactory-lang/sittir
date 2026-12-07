@@ -2293,7 +2293,7 @@ Every kind with a parser id that a kind id alone renders as text (`compiler/mode
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::decidedKindOf`
 
-The kind a node with a grammar id and a display id stamps, as codegen's one fact for it: the display id where the grammar claims the node by it (`displayClaimedIds`), or where the node is a token the display id folds (`shownFolds`), and the grammar id everywhere else. A folded token is one the native node of the display kind already claims by its grammar id, so a row holds the kind the read stamps. The `decided_kind` match in each grammar's `kind_ids.rs` prints these arm sets, and the boundary arms are keyed by `of`.
+The kind a node with a grammar id and a display id stamps, as codegen's one fact for it: the display id where the grammar claims the node by it (`displayClaimedIds`), or where the node is a token the display id folds (`shownFolds`), and the grammar id everywhere else. The display kind's native node admits a folded token by this stamp, so a row holds the kind the read stamps. The `decided_kind` match in each grammar's `kind_ids.rs` prints these arm sets, and the boundary arms are keyed by `of`.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKindCtx`
 
@@ -3599,7 +3599,10 @@ sides use. An arm missing either side is left out.
  * Emits for multi-member enums:
  * - `#[derive(Debug, Clone, Copy)] pub enum XxxEnum { ... }`
  * - a `#[kind(…)]` line per member: the derive's codec decodes a member's
- *   kind id and nothing else, and encodes a member as its first claimed id
+ *   kind id and nothing else, and encodes a member as its first claimed id;
+ *   it also names, `folded(kind)`, each raw symbol the parser shows as the
+ *   member's token, which the member admits by grammar id: an enum kind
+ *   takes no stamp
  * - `impl Render` — writes the static literal text per variant; a variant
  *   whose arm has a seam pair (`armSeamPairsOf`) writes its before site, the
  *   text, then its after site, each read from the resolved options with
@@ -13909,7 +13912,7 @@ The item slot of a separated list that has a delimiter flank or a separator, or 
 
 ### `packages/codegen/src/emitters/node-projection.ts::nodeArgs`
 
-The `#[node(…)]` arguments of a struct: an alias envelope reads by its display id and selects envelope reading through `content = content`, a text leaf as its text (with the fixed text it reads when its span is empty), a token interior by its pattern, and every other kind by its own id with its minimum depth, layout tokens and `item = <slot>` when it selects list reading. A kind the parser folds into another kind's token (`kind-id-rust.ts::foldedTokens`) also takes `DECIDED_STAMP`, so its node admits only a node that stamps as its own kind: where the parser shows it as that token, it is the token, read as a fixed token, not this node (a C# interpolation quote shown as `"`). The content and item field arguments select their reader modes without separate marker flags. The reader seats no trivia, so no inner gap is named here: a node's sides are the trivia table's. Each fact comes from the derivation the wrap already uses.
+The `#[node(…)]` arguments of a struct: an alias envelope reads by its display id and selects envelope reading through `content = content`, a text leaf as its text (with the fixed text it reads when its span is empty), a token interior by its pattern, and every other kind by its own id with its minimum depth, layout tokens and `item = <slot>` when it selects list reading. A kind on either side of a fold (`kind-id-rust.ts::foldedTokens`), one the parser folds into another kind's token or one whose token others fold into, also takes `DECIDED_STAMP`, so its node admits exactly the nodes that stamp as its kind: where the parser shows a folded kind as the other token, it is that token, read as a fixed token, not this node (a C# interpolation quote shown as `"`), and a token folded into this kind is this node only where the parser shows it as this kind (a C# `into` used as a name, not the `into` that continues a query). The node names no folded tokens of its own. The content and item field arguments select their reader modes without separate marker flags. The reader seats no trivia, so no inner gap is named here: a node's sides are the trivia table's. Each fact comes from the derivation the wrap already uses.
 
 ### `packages/codegen/src/emitters/node-projection.ts::takesUntagged`
 
@@ -13937,7 +13940,7 @@ The `#[node(…)]` arguments of an enum kind: its own id, and `spelled` so its n
 
 ### `packages/codegen/src/emitters/node-projection.ts::variantKindArgs`
 
-The `#[kind(…)]` arguments of a variant: the ids it claims, and `display` when they are display ids. An alias envelope's id is printed `display(kind)`, because the parser shows it only by its public symbol. The raw symbols the parser folds into a claimed kind are printed `folded(kind)`: the choice matches them after every exact claim, so a sibling variant that claims the raw symbol itself keeps it. An enum's members take their ids from the arms its decoder holds, so the reader and the decoder read one list.
+The `#[kind(…)]` arguments of a variant: the ids it claims, and `display` when they are display ids. An alias envelope's id is printed `display(kind)`, because the parser shows it only by its public symbol. No raw symbol the parser folds into a claimed kind is printed: the choice picks a variant by the node's `DECIDED_STAMP`, which stamps a folded token as the claimed kind only where the parser shows it as that kind, and as itself elsewhere, where only a variant that claims it takes it. An enum's members take their ids from the arms its decoder holds, so the reader and the decoder read one list.
 
 ### `packages/codegen/src/emitters/node-projection.ts::assertOneUntaggedSlot`
 
@@ -14581,7 +14584,7 @@ The catalog ids of the tokens of `relaxedWordTexts`: the keyword tokens `decided
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::shownFolds`
 
-The parser's fold table with the relaxed keyword tokens added under the word rule's kind id: what each shown kind admits by grammar id. The native node's `folded` list and `decided_kind` both read it.
+The parser's fold table with the relaxed keyword tokens added under the word rule's kind id: what each shown kind admits by grammar id. `decided_kind` reads it, and so does an enum kind member's `folded` list, the one native item that takes no stamp.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::TokenFolds`
 

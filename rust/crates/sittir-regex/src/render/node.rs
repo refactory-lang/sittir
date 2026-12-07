@@ -85,7 +85,7 @@ pub enum AnyNode {
     ControlEscape(ControlEscapeNode),
     #[kind(kind::CONTROL_LETTER_ESCAPE)]
     ControlLetterEscape(ControlLetterEscapeNode),
-    #[kind(kind::IDENTITY_ESCAPE, folded(kind::BSLASH_DASH))]
+    #[kind(kind::IDENTITY_ESCAPE)]
     IdentityEscape(IdentityEscapeNode),
     #[kind(kind::GROUP_NAME)]
     GroupName(GroupNameNode),
@@ -847,7 +847,7 @@ impl ::sittir_core::render::Render for LookaheadAssertionOperatorNodeSlot {
 pub enum CharacterClassClassAtomsNodeSlot {
     #[kind(kind::CLASS_CHARACTER, kind::DASH)]
     ClassCharacter(ClassCharacterNode),
-    #[kind(kind::BSLASH_DASH, kind::IDENTITY_ESCAPE, folded(kind::BSLASH_DASH))]
+    #[kind(kind::BSLASH_DASH, kind::IDENTITY_ESCAPE)]
     IdentityEscape(IdentityEscapeNode),
     #[kind(kind::CHARACTER_CLASS_ESCAPE)]
     CharacterClassEscape(CharacterClassEscapeNode),
@@ -1553,7 +1553,7 @@ pub enum TermGroupContentNodeSlot {
     ControlEscape(ControlEscapeNode),
     #[kind(kind::CONTROL_LETTER_ESCAPE)]
     ControlLetterEscape(ControlLetterEscapeNode),
-    #[kind(kind::IDENTITY_ESCAPE, kind::BSLASH_DASH, folded(kind::BSLASH_DASH))]
+    #[kind(kind::IDENTITY_ESCAPE, kind::BSLASH_DASH)]
     IdentityEscape(IdentityEscapeNode),
     #[kind(kind::BACKREFERENCE_ESCAPE)]
     BackreferenceEscape(BackreferenceEscapeNode),
@@ -4282,7 +4282,7 @@ fn prepare_control_letter_escape<N: ControlLetterEscapePrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IDENTITY_ESCAPE, folded = [kind::BSLASH_DASH], interior = "^\\\\(?<content>(?:[^kdDsSpPwWbfnrtv0-9]))$", affixes = ("\\", ""), words = 6, built_words = 4, fields = IdentityEscapeFields, prepare = IdentityEscapePrepare, view = IdentityEscapeNodeRecord, prepare_fn = prepare_identity_escape)]
+#[node(kind = kind::IDENTITY_ESCAPE, stamp = kind::decided_kind, interior = "^\\\\(?<content>(?:[^kdDsSpPwWbfnrtv0-9]))$", affixes = ("\\", ""), words = 6, built_words = 4, fields = IdentityEscapeFields, prepare = IdentityEscapePrepare, view = IdentityEscapeNodeRecord, prepare_fn = prepare_identity_escape)]
 pub struct IdentityEscapeNode {
     #[wire(key = "$_layout")]
     #[layout]

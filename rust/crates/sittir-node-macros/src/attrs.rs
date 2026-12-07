@@ -15,7 +15,6 @@ pub struct KindAttrs {
     pub blank: bool,
     pub min_depth: Option<u32>,
     pub layout: Vec<TokenGroup>,
-    pub folded: Vec<Path>,
     /// On a struct: the display ids its kind is also shown as, which its
     /// `$type` field holds when the node shows one of them.
     pub displays: Vec<Path>,
@@ -222,8 +221,9 @@ pub struct VariantKinds {
     pub kinds: Vec<Path>,
     /// Kinds this variant matches by display id alone, written `display(PATH)`.
     pub shown: Vec<Path>,
-    /// Raw symbols the grammar folds into a claimed kind, written
-    /// `folded(PATH)`; matched by grammar id after every exact claim.
+    /// On an enum kind's member: raw symbols the parser shows as its token,
+    /// written `folded(PATH)`; matched by grammar id. A choice reads such a
+    /// token by its stamp and takes no `folded`.
     pub folded: Vec<Path>,
     pub display: bool,
     /// Ids the codec also decodes as this variant, written `decodes(PATH, …)`;
@@ -323,7 +323,6 @@ pub fn kind_attrs(attrs: &[Attribute]) -> syn::Result<KindAttrs> {
                 "blank" => out.blank = true,
                 "min_depth" => out.min_depth = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
                 "layout" => out.layout = token_groups(meta.value()?)?,
-                "folded" => out.folded = paths(meta.value()?)?,
                 "displays" => out.displays = paths(meta.value()?)?,
                 "shown_as" => out.shown_as = paths(meta.value()?)?,
                 "content_list" => out.content_list = true,

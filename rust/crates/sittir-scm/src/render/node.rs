@@ -101,11 +101,11 @@ pub enum AnyNode {
     Star,
     #[kind(kind::PLUS)]
     Plus,
-    #[kind(kind::QMARK, folded(kind::QMARK2))]
+    #[kind(kind::QMARK)]
     Qmark,
     #[kind(kind::AT)]
     At,
-    #[kind(kind::DQUOTE, folded(kind::DQUOTE2))]
+    #[kind(kind::DQUOTE)]
     Dquote,
     #[kind(kind::LBRACK)]
     Lbrack,
@@ -121,7 +121,7 @@ pub enum AnyNode {
     Underscore,
     #[kind(kind::COLON)]
     Colon,
-    #[kind(kind::BANG, folded(kind::BANG2))]
+    #[kind(kind::BANG)]
     Bang,
     #[kind(kind::POUND)]
     Pound,
@@ -4288,7 +4288,7 @@ impl ::sittir_core::render::Render for PlusNode {
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum QmarkNode {
-    #[kind(kind::QMARK, folded(kind::QMARK2))]
+    #[kind(kind::QMARK)]
     Qmark,
 }
 
@@ -4350,7 +4350,7 @@ impl ::sittir_core::render::Render for AtNode {
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum DquoteNode {
-    #[kind(kind::DQUOTE, folded(kind::DQUOTE2))]
+    #[kind(kind::DQUOTE)]
     Dquote,
 }
 
@@ -4598,7 +4598,7 @@ impl ::sittir_core::render::Render for ColonNode {
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum BangNode {
-    #[kind(kind::BANG, folded(kind::BANG2))]
+    #[kind(kind::BANG)]
     Bang,
 }
 
