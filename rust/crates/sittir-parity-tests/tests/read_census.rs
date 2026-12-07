@@ -10,7 +10,9 @@
 //!
 //! Paths are absolute: the test runs in its crate's directory. Each run
 //! appends one JSON line; `analyze.mjs` in the probe's directory turns the
-//! lines into the report.
+//! lines into the report. The `textref` section is the text-reference census
+//! (`docs/superpowers/probes/2026-12-07-textref-census/`), read by that
+//! probe's own `analyze.mjs`.
 #![cfg(feature = "arena")]
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -98,6 +100,66 @@ struct Tally {
     /// `label@start..end: text`.
     row_cell_examples: BTreeMap<String, String>,
     stage_one: StageOne,
+    textref: TextRefCensus,
+}
+
+/// What a text reference would name in place of a row, and what a row holds
+/// besides a leaf's kind and span.
+#[derive(Default, serde::Serialize)]
+struct TextRefCensus {
+    /// Leaf cells, and captured-text cells, by the byte length of their span,
+    /// bucketed by `length_bucket`.
+    leaf_lengths: BTreeMap<&'static str, u64>,
+    text_lengths: BTreeMap<&'static str, u64>,
+    /// The largest byte offset a leaf's or captured string's span ends at.
+    largest_end: u32,
+    /// Every row, by `role\tfact` for each fact it holds beyond its kind and
+    /// span, and `role\trows` for all of them.
+    row_facts: BTreeMap<String, u64>,
+    /// Leaf cells by `holder kind\tslot key`, then by the kind each holds.
+    slot_leaf_kinds: BTreeMap<String, BTreeMap<String, u64>>,
+    /// Parsed records by how their kind's parsed layout compares with its
+    /// built one (`layout_agreement`), and the kinds with a shape so, once.
+    record_layouts: BTreeMap<&'static str, u64>,
+    kind_layouts: BTreeMap<&'static str, u64>,
+    /// The words the reads' word chunks hold, written or not.
+    chunk_capacity_words: u64,
+    /// Reads whose side records name more than one source chunk.
+    reads_with_several_sources: u64,
+    /// The source chunk every side record names, for the read being walked.
+    #[serde(skip)]
+    sources: HashSet<u32>,
+}
+
+/// The bucket of a span `len` bytes long.
+fn length_bucket(len: u32) -> &'static str {
+    match len {
+        0 => "0",
+        1 => "1",
+        2..=3 => "2-3",
+        4..=7 => "4-7",
+        8..=15 => "8-15",
+        16..=31 => "16-31",
+        32..=63 => "32-63",
+        64..=255 => "64-255",
+        256..=4095 => "256-4095",
+        _ => "4096+",
+    }
+}
+
+/// How a kind's parsed record layout compares with its built one: `agree`
+/// when every cell is one word at one place in both and the records are as
+/// wide, else the first difference.
+fn layout_agreement(shape: sittir_core::arena::RecordShape) -> &'static str {
+    if shape.cells.iter().any(|cell| cell.width > 1 || cell.run.is_some_and(|item| item > 1)) {
+        "two-word text cell"
+    } else if shape.words.max(2) != shape.built_words.max(2) {
+        "width"
+    } else if shape.cells.iter().any(|cell| cell.word != cell.built) {
+        "placement"
+    } else {
+        "agree"
+    }
 }
 
 /// The form of a cell that names a row.
@@ -155,6 +217,11 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
     SHAPES.with(|shapes| *shapes.borrow_mut() = Some(N::shape));
     let model = ListModel::of(name);
     let mut tally = Tally { grammar: name.to_string(), corpus: corpus.to_string(), ..Tally::default() };
+    for kind in (1..1u32 << G::KIND_BITS).filter_map(|kind| u16::try_from(kind).ok()).map(KindId) {
+        if let Some(shape) = N::shape(kind) {
+            *tally.textref.kind_layouts.entry(layout_agreement(shape)).or_default() += 1;
+        }
+    }
     for (label, source) in sources {
         let text = source.as_str();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
@@ -176,6 +243,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
             if let Some(chunk) = arena.chunk(n) {
                 tally.read_chunks += 1;
                 tally.chunk_words += chunk.iter().rposition(|&word| word != 0).map_or(0, |last| last + 1) as u64;
+                tally.textref.chunk_capacity_words += chunk.len() as u64;
             }
         }
         let Some(root) = parsed.root else { continue };
@@ -189,10 +257,14 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         tally.read_sides.add(encoded(&read_side).len() as u64);
         let mut seen = HashSet::new();
         let mut pending = vec![root];
+        tally.textref.sources.clear();
         while let Some(at) = pending.pop() {
             if seen.insert(at) {
                 walk_record(arena, at, G::KIND_BITS, &grammar, &mut tally, &mut pending, (label, text));
             }
+        }
+        if tally.textref.sources.len() > 1 {
+            tally.textref.reads_with_several_sources += 1;
         }
     }
     tally
@@ -221,6 +293,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
     let record_shape = if kind == KindId::ERROR { None } else { SHAPES.with(|shapes| (shapes.borrow().as_ref().expect("shapes"))(kind)) };
     let header_only = record_shape.is_none_or(|shape| shape.cells.is_empty());
     tally.records.add(u64::from(record_shape.map_or(2, |shape| shape.words.max(2))));
+    *tally.textref.record_layouts.entry(record_shape.map_or("no shape", layout_agreement)).or_default() += 1;
     if header_only {
         tally.records_header_only += 1;
     }
@@ -239,6 +312,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             tally.side_row_runs.add(1 + u64::from(ListCell::of_word(cell, arena).expect("a row").len));
         }
     }
+    tally.textref.sources.extend(side.source);
     let extra = side.node.is_some_and(|facts| facts.extra);
     if extra {
         tally.records_extra += 1;
@@ -378,6 +452,22 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                 } else {
                     "unnamed"
                 };
+                let held = [
+                    ("rows", true),
+                    ("extra", facts.extra),
+                    ("missing", facts.missing),
+                    ("holds_error", facts.holds_error),
+                    ("aliased", facts.alias.is_some()),
+                    ("field", facts.field.is_some()),
+                    ("named", facts.named),
+                    ("abuts_next", facts.abuts_next),
+                    ("inner", inner > 0),
+                    ("zero_width", span.start == span.end),
+                    ("error_kind", facts.kind == KindId::ERROR),
+                ];
+                for (fact, _) in held.into_iter().filter(|&(_, set)| set) {
+                    *tally.textref.row_facts.entry(format!("{role}\t{fact}")).or_default() += 1;
+                }
                 let list_place = lists.iter().zip(&separators).find_map(|(items, kinds)| {
                     let (first, last) = (items[0], *items.last().expect("an item"));
                     if entry > first && entry < last && items.binary_search(&entry).is_err() {
@@ -443,8 +533,12 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
     };
     let form = match cell {
         Cell::Absent => "absent",
-        Cell::ParsedLeaf { kind, row, .. } => {
+        Cell::ParsedLeaf { kind, row, span } => {
             tally.leaf_cells.entry(kind_name(grammar, kind)).or_default().add(width);
+            *tally.textref.leaf_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
+            tally.textref.largest_end = tally.textref.largest_end.max(span.end);
+            let holder_kind = header_of(arena.word(holder).expect("a header"), sittir_core::record::PARSED_KIND_BITS).0;
+            *tally.textref.slot_leaf_kinds.entry(format!("{}\t{}", kind_name(grammar, holder_kind), shape.key)).or_default().entry(kind_name(grammar, kind)).or_default() += 1;
             tally.largest_row = tally.largest_row.max(row.0);
             if row.0 >= 2 {
                 named.insert(row.0 as usize - 2, (kind, Naming::Leaf, shape.key));
@@ -455,6 +549,8 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
         }
         Cell::ParsedText { span } => {
             tally.longest_text = tally.longest_text.max(span.end - span.start);
+            *tally.textref.text_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
+            tally.textref.largest_end = tally.textref.largest_end.max(span.end);
             "text"
         }
         Cell::Child { at, .. } => {
