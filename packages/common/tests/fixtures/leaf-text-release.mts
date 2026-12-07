@@ -5,7 +5,7 @@
 // three with multibyte text, each leaf read once, twice or three times before
 // its root's release. A collection can only be forced under `--expose-gc`.
 import rust from '../../../rust/src/index.ts';
-import { TSKindId } from '../../../rust/src/kinds.ts';
+import { functionItemOf, identifierOf } from './function-item.mts';
 
 if (typeof globalThis.gc !== 'function') throw new Error('run with --expose-gc');
 const collect = globalThis.gc;
@@ -27,10 +27,7 @@ for (const nodeStorage of ['object', 'arena'] as const) {
 	using engine = await rust.createEngine({ nodeStorage });
 	const read = (source: string, name: string, reads: number): object => {
 		const root = engine.parse(source);
-		const [statement] = root.statements();
-		if (typeof statement !== 'object' || statement.$type !== TSKindId.FunctionItem) throw new Error('the source reads as a function item');
-		const leaf = statement.name();
-		if (leaf.$type !== TSKindId.Identifier) throw new Error('the function is named by an identifier');
+		const leaf = identifierOf(functionItemOf(root));
 		for (let n = 0; n < reads; n += 1) if (leaf.$text() !== name) throw new Error(`expected ${name}`);
 		engine.release(root);
 		return leaf;
