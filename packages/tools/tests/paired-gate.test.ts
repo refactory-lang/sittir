@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { gateVersions, parseVersion, type GateChecks, type Version } from '../src/profile/paired-gate.ts';
+import { gateVersions, parseVersion, type BuildPath, type GateChecks, type Version } from '../src/profile/paired-gate.ts';
+
+const BUILD_PATH: BuildPath = { profile: 'release', keptUnstrippedCopy: false, config: {} };
 
 const passing: GateChecks = {
 	staleBuilds: () => [],
 	freshness: () => ({ fresh: true, reason: 'built from the current native inputs (release)' }),
-	onePath: () => {}
+	onePath: () => BUILD_PATH
 };
 
 const versions: readonly Version[] = [
@@ -26,9 +28,9 @@ describe('a version', () => {
 });
 
 describe('the gate', () => {
-	it('passes fresh trees built alike, checking each tree once', async () => {
+	it('passes fresh trees built alike, checking each tree once, and gives the build path they agree on', async () => {
 		const seen: string[] = [];
-		await gateVersions(versions, ['rust'], 'release', { ...passing, staleBuilds: (tree) => (seen.push(tree), []) });
+		expect(await gateVersions(versions, ['rust'], 'release', { ...passing, staleBuilds: (tree) => (seen.push(tree), []) })).toEqual(BUILD_PATH);
 		expect(seen).toEqual(['/t/master', '/t/feature']);
 	});
 
@@ -64,7 +66,7 @@ describe('the gate', () => {
 		await gateVersions(versions.slice(0, 1), ['rust'], 'release', {
 			staleBuilds: () => (order.push('stale'), []),
 			freshness: () => (order.push('fresh'), { fresh: true, reason: '' }),
-			onePath: () => void order.push('path')
+			onePath: () => (order.push('path'), BUILD_PATH)
 		});
 		expect(order).toEqual(['stale', 'fresh', 'path']);
 	});

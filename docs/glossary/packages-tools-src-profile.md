@@ -192,7 +192,7 @@ One measured version: its name in the run, the built tree it reads (an absolute 
 
 ### `packages/tools/src/profile/paired-gate.ts::GateChecks`
 
-The three checks a gate runs, so a test can stand in for each: the stale TypeScript projects of a tree, the freshness of a grammar's addon under a profile, and the one-build-path check over every tree, which throws when the trees' stamps disagree.
+The three checks a gate runs, so a test can stand in for each: the stale TypeScript projects of a tree, the freshness of a grammar's addon under a profile, and the one-build-path check over every tree, which throws when the trees' stamps disagree and otherwise gives the build path they share.
 
 ### `packages/tools/src/profile/paired-gate.ts::HARNESS_ROOT`
 
@@ -228,11 +228,19 @@ The profile a tree's addon for one grammar was built under, from its native buil
 
 ### `packages/tools/src/profile/paired-gate.ts::gateVersions`
 
-Refuses to measure unless every tree is fresh and built alike, checking each tree once, in this order, and throwing at the first failure: no TypeScript project older than its sources (`<version>: stale TypeScript builds: …`), every measured grammar's addon fresh under the profile (`<version>: <grammar>: <reason>`), then one build path across every tree. It never builds.
+Refuses to measure unless every tree is fresh and built alike, checking each tree once, in this order, and throwing at the first failure: no TypeScript project older than its sources (`<version>: stale TypeScript builds: …`), every measured grammar's addon fresh under the profile (`<version>: <grammar>: <reason>`), then one build path across every tree, which it gives back. It never builds.
 
 ### `packages/tools/src/profile/paired-gate.ts::fingerprint`
 
-Writes a tree's fingerprint (`arena-benchmark-report.mjs capture`, run in the tree): its source, untracked files included, its compiled packages, addons and wasm, and its working-tree diff.
+Writes a tree's fingerprint (`arena-benchmark-report.mjs capture`, run in the tree) and gives it back: its source, untracked files included, its compiled packages, addons and wasm, and its working-tree diff.
+
+### `packages/tools/src/profile/paired-gate.ts::BuildPath`
+
+What every addon's native build stamp agreed on across the measured trees: the cargo profile, whether the unstripped copy was kept, and each cargo configuration file's hash by path.
+
+### `packages/tools/src/profile/paired-gate.ts::TreeFingerprint`
+
+The part of a tree's fingerprint the summary shows: its commit, the digest and file count of its runtime source, its compiled runtime and its addons and wasm, and the hash of its working-tree diff.
 
 ### `packages/tools/src/profile/paired-gate.ts::sameFingerprint`
 
@@ -308,7 +316,7 @@ A paired run: its versions, its comparisons, each `<other>/<base>` (every versio
 
 ### `packages/tools/src/profile/paired.ts::PairedSeams`
 
-What a test may stand in for: spawning a worker, the host's platform and isolated cores, the noise-floor history file, reading the machine, the gate, fingerprinting and its comparison, the check that the runner itself is built, and the master reference.
+What a test may stand in for: spawning a worker, the host's platform, isolated cores and memory, the noise-floor history file, reading the machine, the gate and the build path it gives, fingerprinting and its comparison, the check that the runner itself is built, and the master reference.
 
 ### `packages/tools/src/profile/paired.ts::Receipt`
 
@@ -324,7 +332,7 @@ One row's A/A ratios on one version, the base of the comparisons they bracket, c
 
 ### `packages/tools/src/profile/paired.ts::PairedSummary`
 
-A run's result: CPU, node, V8, profile and pinned CPUs, the versions, every row, the A/A control, the contaminated series with their reasons, the identity version with the entries where it differs from the base and what each version holds on them, the identity mismatches, the diagnostic runs, each version's median largest resident set per kind and grammar, over every worker of that version, calibration and A/A runs included, the CPU profiles taken and where each went, and the trees that changed during the run.
+A run's result: CPU, node, V8, profile and pinned CPUs, the build path the gate agreed on, the versions and each tree's fingerprint before the run, every row, each version's median value of each row over its clean pairs in every comparison it ran in, the A/A control, the contaminated series with their reasons, the identity version with the entries where it differs from the base and what each version holds on them, the identity mismatches, the diagnostic runs, each version's median largest resident set per kind and grammar, over every worker of that version, calibration and A/A runs included, the CPU profiles taken and where each went, and the trees that changed during the run.
 
 ### `packages/tools/src/profile/paired.ts::run`
 
@@ -332,7 +340,7 @@ Measures built trees in interleaved pairs, every worker capped at half the machi
 
 ### `packages/tools/src/profile/paired.ts::summaryMarkdown`
 
-The run's summary as Markdown: CPU, builds and the master reference's commit first, a "Not like for like" section before any table when an identity mismatch was found or a tree changed, the entries where the identity version differs from the base when it does, then the rows, the A/A control by version, the largest resident sets (a column per version), the contaminated series, the CPU profiles and the diagnostic runs.
+The run's summary as Markdown: CPU, builds, the build path and the master reference's commit first, a "Not like for like" section before any table when an identity mismatch was found or a tree changed, the entries where the identity version differs from the base when it does, then the rows, the times and then the memory by grammar (a ratio and range per comparison, a value per version), the A/A control by version, the largest resident sets (a column per version), the contaminated series, the CPU profiles, the diagnostic runs and each tree's fingerprint.
 
 ### `packages/tools/src/profile/paired-reference.ts::REFERENCE_LOCK`
 

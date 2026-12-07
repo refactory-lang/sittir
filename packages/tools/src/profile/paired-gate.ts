@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { staleBuilds } from '../built.ts';
@@ -22,10 +23,22 @@ export interface ReferenceTree {
 
 export const REFERENCE = 'reference';
 
+export interface BuildPath {
+	readonly profile: NativeProfile;
+	readonly keptUnstrippedCopy: boolean;
+	readonly config: Readonly<Record<string, string>>;
+}
+
+export interface TreeFingerprint {
+	readonly commit: string;
+	readonly sections: Readonly<Record<'runtimeSource' | 'compiledRuntime' | 'nativeAndWasm', { readonly sha256: string; readonly files: number }>>;
+	readonly workingTreeDiffSha256: string;
+}
+
 export interface GateChecks {
 	readonly staleBuilds: (tree: string) => readonly string[];
 	readonly freshness: (tree: string, grammar: string, profile: NativeProfile) => { readonly fresh: boolean; readonly reason: string };
-	readonly onePath: (trees: readonly { readonly name: string; readonly dir: string }[]) => void;
+	readonly onePath: (trees: readonly { readonly name: string; readonly dir: string }[]) => BuildPath;
 }
 
 export const HARNESS_ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -72,7 +85,7 @@ export async function gateVersions(
 	grammars: readonly string[],
 	profile: NativeProfile,
 	checks?: GateChecks
-): Promise<void> {
+): Promise<BuildPath> {
 	const check = checks ?? (await defaultGateChecks());
 	const trees = distinctTrees(versions);
 	for (const version of trees) {
@@ -83,11 +96,12 @@ export async function gateVersions(
 			if (!fresh) throw new Error(`${version.name}: ${grammar}: ${reason}`);
 		}
 	}
-	check.onePath(trees.map((version) => ({ name: version.name, dir: version.tree })));
+	return check.onePath(trees.map((version) => ({ name: version.name, dir: version.tree })));
 }
 
-export function fingerprint(tree: string, into: string): void {
+export function fingerprint(tree: string, into: string): TreeFingerprint {
 	execFileSync(process.execPath, [harnessScript('scripts/ci/arena-benchmark-report.mjs'), 'capture', into], { cwd: tree, stdio: ['ignore', 'ignore', 'pipe'] });
+	return JSON.parse(readFileSync(into, 'utf8')) as TreeFingerprint;
 }
 
 export function sameFingerprint(before: string, after: string): void {

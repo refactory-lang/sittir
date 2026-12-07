@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -5,7 +6,19 @@ import { stableGrammars } from '@sittir/codegen/grammars';
 import { measureBuilt } from '../built.ts';
 import { holdPeers as holdPeerWork } from './hold-peers.ts';
 import { contamination, readConditions, type Conditions } from './paired-conditions.ts';
-import { builtProfile, distinctTrees, fingerprint, gateVersions, parseVersion, sameFingerprint, type NativeProfile, type ReferenceTree, type Version } from './paired-gate.ts';
+import {
+	builtProfile,
+	distinctTrees,
+	fingerprint,
+	gateVersions,
+	parseVersion,
+	sameFingerprint,
+	type BuildPath,
+	type NativeProfile,
+	type ReferenceTree,
+	type TreeFingerprint,
+	type Version
+} from './paired-gate.ts';
 import { resolveReference } from './paired-reference.ts';
 import {
 	PAIRS_MAX,
@@ -50,8 +63,8 @@ export interface PairedSeams {
 	readonly host?: Host;
 	readonly history?: string;
 	readonly readConditions?: () => Promise<Conditions>;
-	readonly gate?: (versions: readonly Version[], grammars: readonly string[], profile: NativeProfile) => Promise<void>;
-	readonly fingerprint?: (tree: string, into: string) => void;
+	readonly gate?: (versions: readonly Version[], grammars: readonly string[], profile: NativeProfile) => Promise<BuildPath>;
+	readonly fingerprint?: (tree: string, into: string) => TreeFingerprint;
 	readonly sameFingerprint?: (before: string, after: string) => void;
 	readonly harness?: () => void;
 	readonly reference?: () => ReferenceTree;
@@ -121,8 +134,11 @@ export interface PairedSummary {
 	readonly v8: string;
 	readonly profile: NativeProfile;
 	readonly cpus: string | null;
+	readonly buildPath: BuildPath;
 	readonly versions: readonly Version[];
+	readonly trees: readonly { readonly version: string; readonly fingerprint: TreeFingerprint }[];
 	readonly rows: readonly RowSummary[];
+	readonly values: readonly { readonly kind: WorkerKind; readonly grammar: string; readonly row: string; readonly version: string; readonly unit: RowSummary['unit']; readonly value: number }[];
 	readonly control: readonly ControlSummary[];
 	readonly contaminated: readonly { readonly kind: WorkerKind; readonly grammar: string; readonly versus: string; readonly reasons: readonly string[] }[];
 	readonly identity: Omit<IdentityVerdict, 'mismatches'>;
@@ -229,9 +245,9 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		mkdirSync(group, { recursive: true });
 		return join(group, `${at.kind}-${at.grammar}-${label}-${at.pair}-${order}.json`);
 	};
-	await (seams.gate ?? ((v, g, p) => gateVersions(v, g, p)))(versions, grammars, profile);
+	const buildPath = await (seams.gate ?? ((v, g, p) => gateVersions(v, g, p)))(versions, grammars, profile);
 	const trees = distinctTrees(versions);
-	for (const version of trees) (seams.fingerprint ?? fingerprint)(version.tree, join(out, `before-${version.name}.json`));
+	const fingerprints = trees.map((version) => ({ version: version.name, fingerprint: (seams.fingerprint ?? fingerprint)(version.tree, join(out, `before-${version.name}.json`)) }));
 
 	const conditions = seams.readConditions ?? (() => readConditions());
 	const spawn = seams.spawnWorker ?? spawnWorker;
@@ -291,6 +307,13 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const historyPath = seams.history ?? noiseHistoryPath(out);
 	const earlier = readNoiseHistory(historyPath);
 	const measuredNoise: NoiseEntry[] = [];
+	const versionValues = new Map<string, { kind: WorkerKind; grammar: string; row: string; version: string; unit: RowSummary['unit']; values: number[] }>();
+	const addValues = (kind: WorkerKind, grammar: string, row: string, version: Version, values: readonly number[]) => {
+		const key = `${kind} ${grammar} ${row} ${version.name}`;
+		const entry = versionValues.get(key) ?? { kind, grammar, row, version: version.name, unit: KINDS[kind].unit, values: [] };
+		entry.values.push(...values);
+		versionValues.set(key, entry);
+	};
 	const controlRatios = new Map<string, { version: string; kind: WorkerKind; grammar: string; row: string; ratios: number[]; contaminatedRatios: number[] }>();
 	const addControl = (version: Version, kind: WorkerKind, grammar: string, values: Map<string, RowValues>, dirty: boolean) => {
 		for (const [row, pairValues] of values) {
@@ -340,6 +363,10 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			target += rated.some(([row]) => !decided.has(row)) ? morePairs(pairs, 'inconclusive') : 0;
 		}
 		if (dirty > 1) contaminated.push({ kind, grammar, versus: comparison.name, reasons: reasonsSeen });
+		for (const [row, entry] of clean) {
+			addValues(kind, grammar, row, comparison.base, entry.base);
+			addValues(kind, grammar, row, comparison.other, entry.other);
+		}
 		return [...seenRows].map((row) => {
 			const entry = clean.get(row) ?? { base: [], other: [], ratios: [] };
 			const rated = !unrated.has(row) && entry.ratios.length > 0;
@@ -475,8 +502,11 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		v8: machine?.v8 ?? process.versions.v8,
 		profile,
 		cpus: launch.cpus,
+		buildPath,
 		versions,
+		trees: fingerprints,
 		rows,
+		values: [...versionValues.values()].map(({ values, ...at }) => ({ ...at, value: median(values) })),
 		control,
 		contaminated,
 		identity: verdict,
@@ -499,9 +529,44 @@ const percent = (ratio: number | null | undefined): string => (ratio == null ? '
 const amount = (value: number | null, unit: RowSummary['unit']): string =>
 	value === null ? '–' : unit === 'ms' ? `${value.toFixed(3)} ms` : `${(value / 2 ** 20).toFixed(3)} MiB`;
 
+const EMPTY_DIFF = createHash('sha256').update('').digest('hex');
+
+const plural = (count: number, noun: string): string => `${count} ${noun}${count === 1 ? '' : 's'}`;
+
+function byGrammar(summary: PairedSummary, unit: RowSummary['unit']): string[] {
+	const rows = summary.rows.filter((r) => r.unit === unit);
+	if (!rows.length) return [];
+	const comparisons = [...new Set(summary.rows.map((r) => r.versus))];
+	const versions = summary.versions.map((version) => version.name);
+	const keyOf = (r: { readonly grammar: string; readonly row: string }) => `${r.grammar} | ${r.row}`;
+	const ratio = (key: string, versus: string): string => {
+		const r = rows.find((row) => keyOf(row) === key && row.versus === versus);
+		return r?.median == null || r.range === null ? '–' : `${percent(r.median)} [${percent(r.range.low)}–${percent(r.range.high)}]`;
+	};
+	const value = (key: string, version: string): string => amount(summary.values.find((v) => keyOf(v) === key && v.version === version)?.value ?? null, unit);
+	const columns = [...comparisons, ...versions];
+	return [
+		`## ${unit === 'ms' ? 'Times' : 'Memory'} by grammar`,
+		'',
+		"Each ratio is a comparison's median pair ratio with its bootstrap range; each value is a version's median over its clean pairs in every comparison it ran in.",
+		'',
+		`| grammar | row | ${columns.join(' | ')} |`,
+		`|---|---|${columns.map(() => '---|').join('')}`,
+		...[...new Set(rows.map(keyOf))].map((key) => `| ${key} | ${[...comparisons.map((versus) => ratio(key, versus)), ...versions.map((version) => value(key, version))].join(' | ')} |`),
+		''
+	];
+}
+
 export function summaryMarkdown(summary: PairedSummary): string {
 	const pinned = summary.cpus === null ? '' : `, workers pinned to CPUs ${summary.cpus}`;
-	const lines = [`# Paired run`, '', `${summary.cpu}, node ${summary.node}, V8 ${summary.v8}, ${summary.profile} builds${pinned}.`, ''];
+	const { profile, keptUnstrippedCopy, config } = summary.buildPath;
+	const lines = [
+		`# Paired run`,
+		'',
+		`${summary.cpu}, node ${summary.node}, V8 ${summary.v8}, ${summary.profile} builds${pinned}.`,
+		`Build path: every addon's stamp agrees: profile ${profile}, ${keptUnstrippedCopy ? 'the unstripped copy kept' : 'no unstripped copy'}, one build config of ${plural(Object.keys(config).length, 'file')}.`,
+		''
+	];
 	const references = summary.versions.filter((version) => version.commit !== undefined);
 	if (references.length) lines.push(...references.map((version) => `${version.name} is the master reference at ${version.commit}.`), '');
 	if (summary.mismatches.length || summary.moved.length) {
@@ -530,6 +595,7 @@ export function summaryMarkdown(summary: PairedSummary): string {
 			);
 		lines.push('');
 	}
+	lines.push(...byGrammar(summary, 'ms'), ...byGrammar(summary, 'bytes'));
 	if (summary.control.length) {
 		lines.push('## A/A control', '', '| version | grammar | row | clean pairs | contaminated pairs | noise floor |', '|---|---|---|---|---|---|');
 		for (const c of summary.control)
@@ -562,6 +628,15 @@ export function summaryMarkdown(summary: PairedSummary): string {
 		lines.push('## Diagnostic runs', '', 'One more run of each worker, apart from the timed pairs.', '', '| grammar | kind | version | instructions | context switches | counted over | unsupported |', '|---|---|---|---|---|---|---|');
 		for (const d of summary.diagnostics)
 			lines.push(`| ${d.grammar} | ${d.kind} | ${d.version} | ${d.instructions ?? '–'} | ${d.contextSwitches ?? '–'} | ${d.over === 'process' ? 'the whole process' : 'the timed window'} | ${d.unsupported.join('; ') || '–'} |`);
+		lines.push('');
+	}
+	if (summary.trees.length) {
+		const digest = ({ sha256, files }: { readonly sha256: string; readonly files: number }) => `${sha256.slice(0, 12)} (${files})`;
+		lines.push('## Tree fingerprints (sha256, first 12)', '', '| tree | commit | runtime source | compiled runtime | native and wasm | working-tree diff |', '|---|---|---|---|---|---|');
+		for (const { version, fingerprint: f } of summary.trees)
+			lines.push(
+				`| ${version} | \`${f.commit.slice(0, 9)}\` | ${digest(f.sections.runtimeSource)} | ${digest(f.sections.compiledRuntime)} | ${digest(f.sections.nativeAndWasm)} | ${f.workingTreeDiffSha256 === EMPTY_DIFF ? 'clean' : f.workingTreeDiffSha256.slice(0, 12)} |`
+			);
 		lines.push('');
 	}
 	return lines.join('\n');

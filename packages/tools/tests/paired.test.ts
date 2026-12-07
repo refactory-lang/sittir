@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Conditions } from '../src/profile/paired-conditions.ts';
 import { run, type PairedSeams, type PairedSummary, type Receipt } from '../src/profile/paired.ts';
 import { appendNoiseHistory, readNoiseHistory } from '../src/profile/paired-history.ts';
+import type { BuildPath, TreeFingerprint } from '../src/profile/paired-gate.ts';
 import type { Launch } from '../src/profile/paired-launch.ts';
 import type { WorkerRequest, WorkerResult } from '../src/profile/paired-worker.ts';
 
@@ -22,6 +23,13 @@ interface Script {
 
 const MiB = 2 ** 20;
 const MEMORY = 16 * 2 ** 30;
+const BUILD_PATH: BuildPath = { profile: 'release', keptUnstrippedCopy: false, config: { '/t/.cargo/config.toml': 'abc' } };
+const EMPTY_DIFF = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+const fingerprintOf = (tree: string): TreeFingerprint => ({
+	commit: `${tree.slice(3)}`.padEnd(40, '0'),
+	sections: { runtimeSource: { sha256: '1'.repeat(64), files: 10 }, compiledRuntime: { sha256: '2'.repeat(64), files: 20 }, nativeAndWasm: { sha256: '3'.repeat(64), files: 3 } },
+	workingTreeDiffSha256: tree === '/t/feature' ? '4'.repeat(64) : EMPTY_DIFF
+});
 
 function harness(script: Script) {
 	const out = mkdtempSync(join(tmpdir(), 'paired-run-'));
@@ -31,8 +39,8 @@ function harness(script: Script) {
 	const seams: PairedSeams = {
 		harness: () => {},
 		history: join(out, 'history.jsonl'),
-		gate: async () => {},
-		fingerprint: () => {},
+		gate: async () => BUILD_PATH,
+		fingerprint: fingerprintOf,
 		sameFingerprint: () => {},
 		readConditions: async () => ({ ...clean, busy: script.busy?.(conditionsRead++) ? ['rustc --crate-name peer'] : [] }),
 		host: { platform: 'darwin', isolated: () => '', perf: () => null, memory: MEMORY },
@@ -104,6 +112,44 @@ describe("a paired run's resident sets", () => {
 			{ kind: 'corpus', grammar: 'regex', version: 'feature', bytes: 300 * MiB }
 		]);
 		expect(readFileSync(join(h.out, 'summary.md'), 'utf8')).toContain('| regex | corpus | 100.000 MiB | 300.000 MiB |');
+	});
+});
+
+describe("a paired run's summary", () => {
+	const markdownOf = (out: string) => readFileSync(join(out, 'summary.md'), 'utf8');
+
+	it('states the build path the gate agreed on and fingerprints each tree', async () => {
+		const h = harness({ time: () => 100 });
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		expect(h.summary().buildPath).toEqual(BUILD_PATH);
+		expect(h.summary().trees.map((tree) => [tree.version, tree.fingerprint.commit.slice(0, 7)])).toEqual([
+			['master', 'master0'],
+			['feature', 'feature']
+		]);
+		const markdown = markdownOf(h.out);
+		expect(markdown).toContain("Build path: every addon's stamp agrees: profile release, no unstripped copy, one build config of 1 file.");
+		expect(markdown).toContain('| master | `master000` | 111111111111 (10) | 222222222222 (20) | 333333333333 (3) | clean |');
+		expect(markdown).toContain('| feature | `feature00` | 111111111111 (10) | 222222222222 (20) | 333333333333 (3) | 444444444444 |');
+	});
+
+	it('tables each row by grammar, a ratio per comparison and a value per version', async () => {
+		const h = harness({ time: (request) => (isFeature(request) ? 105 : request.tree === '/t/candidate' ? 95 : 100) });
+		expect(await run(options(h.out, { versions: ['master=/t/master', 'feature=/t/feature', 'candidate=/t/candidate'] }), h.seams)).toBe(0);
+		const markdown = markdownOf(h.out);
+		expect(markdown).toContain('## Times by grammar');
+		expect(markdown).toContain('| grammar | row | feature/master | candidate/master | master | feature | candidate |');
+		expect(markdown).toContain('| regex | corpus.parseMs | ×1.050 [×1.050–×1.050] | ×0.950 [×0.950–×0.950] | 100.000 ms | 105.000 ms | 95.000 ms |');
+		expect(markdown).not.toContain('## Memory by grammar');
+		expect(h.summary().values).toContainEqual({ kind: 'corpus', grammar: 'regex', row: 'corpus.parseMs', version: 'master', unit: 'ms', value: 100 });
+	});
+
+	it('tables memory rows apart from times, in MiB', async () => {
+		const h = harness({ time: (request) => (isFeature(request) ? 2 * MiB : MiB) });
+		expect(await run(options(h.out, { kinds: ['memory' as const], grammars: ['rust'] }), h.seams)).toBe(0);
+		const markdown = markdownOf(h.out);
+		expect(markdown).toContain('## Memory by grammar');
+		expect(markdown).toContain('| rust | memory.parseMs | ×2.000 [×2.000–×2.000] | 1.000 MiB | 2.000 MiB |');
+		expect(markdown).not.toContain('## Times by grammar');
 	});
 });
 
