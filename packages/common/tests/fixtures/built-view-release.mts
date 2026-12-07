@@ -48,7 +48,11 @@ const before = snapshotText();
 const named = b.callExpression({ function: identifierOf(functionItemOf(rs.parse('fn f /* kept */() {}\n'))), arguments: b.arguments() });
 const typeItem = rs.parse('type A = Foo;\n').statements()[0];
 if (typeof typeItem !== 'object' || typeItem.$type !== TSKindId.TypeItem) throw new Error(`expected a type item, got ${kindOf(typeItem)}`);
-const typed = b.callExpression({ function: typeItem.value() as never, arguments: b.arguments() });
+const typed = b.callExpression({
+	// @ts-expect-error a type name is no expression: the call holds one on purpose
+	function: typeItem.value(),
+	arguments: b.arguments()
+});
 await settle();
 const unchanged = snapshotText() === before;
 const first = block.statements()[0];
