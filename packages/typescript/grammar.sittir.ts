@@ -26,6 +26,8 @@ import {
 	copy,
 	edit,
 	replace,
+	narrow,
+	match,
 	enrich,
 	wire
 } from '../codegen/src/dsl/dsl-authoring.ts';
@@ -106,6 +108,19 @@ const USING_ASSIGNMENT = 'TypeScript using declaration: `using` opens a declarat
 const USING_ASSIGNMENT_WITNESSES = [
 	{ text: 'x = using y = 1;\n', form: ['using', { symbol: '_lhs_expression' }, '=', { symbol: 'expression' }], kind: 'assignment_expression', production: USING_ASSIGNMENT }
 ] as const;
+const USING_IN_CASE = 'ECMAScript CaseClause and DefaultClause: the clause\'s own StatementList holds no `using` or `await using` declaration (ContainsUsing, an early error), while a block inside the clause may hold one (tsc TS1547, TS1548)';
+const MODULE_ITEM_IN_CASE = 'ECMAScript CaseClause and DefaultClause: the clause\'s StatementList holds StatementListItems, and an import or an export is a ModuleItem, never one (tsc TS1184, TS1232)';
+const SWITCH_CASE_WITNESSES = [
+	{ text: 'switch (x) { case 1: using d = f(); }\n', form: ['case', { symbol: '_expressions' }, ':', { symbol: 'using_declaration' }], kind: 'switch_case', production: USING_IN_CASE },
+	{ text: 'switch (x) { case 1: export const y = 1; }\n', form: ['case', { symbol: '_expressions' }, ':', { symbol: 'export_statement' }], kind: 'switch_case', production: MODULE_ITEM_IN_CASE },
+	{ text: "switch (x) { case 1: import y from 'z'; }\n", form: ['case', { symbol: '_expressions' }, ':', { symbol: 'import_statement' }], kind: 'switch_case', production: MODULE_ITEM_IN_CASE }
+] as const;
+const SWITCH_DEFAULT_WITNESSES = [
+	{ text: 'switch (x) { default: await using d = f(); }\n', form: ['default', ':', { symbol: 'using_declaration' }], kind: 'switch_default', production: USING_IN_CASE },
+	{ text: 'switch (x) { default: export const y = 1; }\n', form: ['default', ':', { symbol: 'export_statement' }], kind: 'switch_default', production: MODULE_ITEM_IN_CASE },
+	{ text: "switch (x) { default: import y from 'z'; }\n", form: ['default', ':', { symbol: 'import_statement' }], kind: 'switch_default', production: MODULE_ITEM_IN_CASE }
+] as const;
+const moduleItems = () => [match('export_statement'), match('import_statement')];
 const FOR_INITIALIZER_SEMICOLON = 'ECMAScript ForStatement: the two semicolons of a for header are never inserted automatically, so a declaration initializer is followed by the loop\'s own `;`';
 const FOR_INITIALIZER_WITNESSES = [
 	{ text: 'for (let i = 0\ni < 3;) {}\n', form: ['for', '(', { symbol: 'lexical_declaration' }, { symbol: '_expressions' }, ';', ')', { symbol: 'statement' }], kind: 'for_statement', production: FOR_INITIALIZER_SEMICOLON },
@@ -742,6 +757,10 @@ export default grammar(enrich(base), wire({
 		for_statement: reauthored('accepts-invalid-syntax', FOR_INITIALIZER_WITNESSES, ($, original) =>
 			edit(original, { '2/0': seq(field('initializer', $._for_initializer), ';') })
 		),
+		switch_case: reauthored('accepts-invalid-syntax', SWITCH_CASE_WITNESSES, ($, original) => edit(original, { '3/body:/0': $._case_clause_statement })),
+		switch_default: reauthored('accepts-invalid-syntax', SWITCH_DEFAULT_WITNESSES, ($, original) => edit(original, { '2/body:/0': $._case_clause_statement })),
+		_case_clause_statement: vocabulary(($) => edit(copy('statement', { name: '_case_clause_statement' }), { 4: $._declaration_without_using, '.': narrow.except(...moduleItems()) })),
+		_declaration_without_using: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_using' }), { '.': narrow.except(match('using_declaration')) })),
 		_for_initializer: vocabulary(($) => {
 			const declarators = () => seq(field('declarators', $.variable_declarator), repeat(seq(',', field('declarators', $.variable_declarator))));
 			return choice(

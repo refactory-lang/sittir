@@ -292,6 +292,53 @@ export interface KindMembers {
 		| TSKindId.NumberBigintOctal
 		| TSKindId.NumberBigintDecimal;
 	[TSKindId.ExportStatementDefault]: TSKindId.ExportStatementDefaultFrom | TSKindId.ExportStatementDefaultDeclaration;
+	[TSKindId.CaseClauseStatement]:
+		| TSKindId.DebuggerStatement
+		| TSKindId.ExpressionStatement
+		| TSKindId.FunctionDeclaration
+		| TSKindId.GeneratorFunctionDeclaration
+		| TSKindId.ClassDeclaration
+		| TSKindId.LexicalDeclaration
+		| TSKindId.VariableDeclaration
+		| TSKindId.FunctionSignature
+		| TSKindId.AbstractClassDeclaration
+		| TSKindId.Module
+		| TSKindId.InternalModule
+		| TSKindId.TypeAliasDeclaration
+		| TSKindId.EnumDeclaration
+		| TSKindId.InterfaceDeclaration
+		| TSKindId.ImportAlias
+		| TSKindId.AmbientDeclaration
+		| TSKindId.StatementBlock
+		| TSKindId.IfStatement
+		| TSKindId.SwitchStatement
+		| TSKindId.ForStatement
+		| TSKindId.ForInStatement
+		| TSKindId.WhileStatement
+		| TSKindId.DoStatement
+		| TSKindId.TryStatement
+		| TSKindId.WithStatement
+		| TSKindId.BreakStatement
+		| TSKindId.ContinueStatement
+		| TSKindId.ReturnStatement
+		| TSKindId.ThrowStatement
+		| TSKindId.EmptyStatement
+		| TSKindId.LabeledStatement;
+	[TSKindId.DeclarationWithoutUsing]:
+		| TSKindId.FunctionDeclaration
+		| TSKindId.GeneratorFunctionDeclaration
+		| TSKindId.ClassDeclaration
+		| TSKindId.LexicalDeclaration
+		| TSKindId.VariableDeclaration
+		| TSKindId.FunctionSignature
+		| TSKindId.AbstractClassDeclaration
+		| TSKindId.Module
+		| TSKindId.InternalModule
+		| TSKindId.TypeAliasDeclaration
+		| TSKindId.EnumDeclaration
+		| TSKindId.InterfaceDeclaration
+		| TSKindId.ImportAlias
+		| TSKindId.AmbientDeclaration;
 	[TSKindId.MethodDefinitionClassBodyMemberMethod]:
 		| TSKindId.MethodDefinitionPlain
 		| TSKindId.ConstructorDeclaration
@@ -1536,6 +1583,12 @@ export interface IsGuards {
 			};
 		};
 	};
+	caseClauseStatement<T extends { readonly $type: number } | number>(
+		v: T
+	): v is NarrowTo<T, KindMembers[TSKindId.CaseClauseStatement]>;
+	declarationWithoutUsing<T extends { readonly $type: number } | number>(
+		v: T
+	): v is NarrowTo<T, KindMembers[TSKindId.DeclarationWithoutUsing]>;
 	layout<T extends { readonly $type: number } | number>(
 		v: T
 	): v is NarrowTo<
@@ -1647,16 +1700,16 @@ const _supertype_comment_ids = new Set<number>([137, 138]);
 const _supertype_number_ids = new Set<number>([139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150]);
 const _supertype_metaProperty_ids = new Set<number>([443, 444]);
 const _supertype_pattern_ids = new Set<number>([260, 291]);
-const _supertype_methodDefinition_ids = new Set<number>([458, 459, 460]);
-const _supertype_publicFieldDefinition_ids = new Set<number>([467, 468]);
-const _supertype_methodSignature_ids = new Set<number>([461, 462, 463]);
-const _supertype_abstractMethodSignature_ids = new Set<number>([464, 465, 466]);
+const _supertype_methodDefinition_ids = new Set<number>([460, 461, 462]);
+const _supertype_publicFieldDefinition_ids = new Set<number>([469, 470]);
+const _supertype_methodSignature_ids = new Set<number>([463, 464, 465]);
+const _supertype_abstractMethodSignature_ids = new Set<number>([466, 467, 468]);
 const _supertype_type_ids = new Set<number>([
-	243, 508, 365, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 318, 350, 368, 377, 378, 364, 357, 358, 363, 361, 359,
+	243, 511, 365, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 318, 350, 368, 377, 378, 364, 357, 358, 363, 361, 359,
 	349, 347, 381, 380, 68, 382, 379, 344, 348, 334, 335
 ]);
 const _supertype_primaryType_ids = new Set<number>([
-	243, 508, 365, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 318, 350, 368, 377, 378, 364, 357, 358, 363, 361, 359,
+	243, 511, 365, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 318, 350, 368, 377, 378, 364, 357, 358, 363, 361, 359,
 	349, 347, 381, 380, 68
 ]);
 const _supertype_indexSignature_ids = new Set<number>([412, 413]);
@@ -1666,8 +1719,15 @@ const _supertype_forInitializer_ids = new Set<number>([448, 449, 450]);
 const _supertype_forDeclaration_ids = new Set<number>([445, 446, 447]);
 const _supertype_numberBigint_ids = new Set<number>([147, 148, 149, 150]);
 const _supertype_exportStatementDefault_ids = new Set<number>([434, 435]);
+const _supertype_caseClauseStatement_ids = new Set<number>([
+	223, 205, 248, 250, 245, 207, 206, 302, 313, 314, 315, 324, 321, 319, 317, 312, 210, 212, 213, 214, 215, 217, 218,
+	219, 220, 221, 222, 224, 225, 226, 227
+]);
+const _supertype_declarationWithoutUsing_ids = new Set<number>([
+	248, 250, 245, 207, 206, 302, 313, 314, 315, 324, 321, 319, 317, 312
+]);
 const _supertype_layout_ids = new Set<number>([181, 182, 183, 184, 185, 186, 187, 188]);
-const _supertype_methodDefinitionClassBodyMemberMethod_ids = new Set<number>([458, 473, 459, 460]);
+const _supertype_methodDefinitionClassBodyMemberMethod_ids = new Set<number>([460, 475, 461, 462]);
 
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ExportStatement, _supertype_exportStatement_ids],
@@ -1698,6 +1758,8 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ForDeclaration, _supertype_forDeclaration_ids],
 	[TSKindId.NumberBigint, _supertype_numberBigint_ids],
 	[TSKindId.ExportStatementDefault, _supertype_exportStatementDefault_ids],
+	[TSKindId.CaseClauseStatement, _supertype_caseClauseStatement_ids],
+	[TSKindId.DeclarationWithoutUsing, _supertype_declarationWithoutUsing_ids],
 	[TSKindId.MethodDefinitionClassBodyMemberMethod, _supertype_methodDefinitionClassBodyMemberMethod_ids],
 	[TSKindId.AccessibilityModifier, new Set<number>([33, 34, 35])],
 	[TSKindId.PredefinedType, new Set<number>([39, 40, 41, 42, 43, 124, 78, 125, 126, 45])]
@@ -2518,6 +2580,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		forDeclaration: _supertype_forDeclaration_guard,
 		numberBigint: _supertype_numberBigint_guard,
 		exportStatementDefault: _supertype_exportStatementDefault_guard,
+		caseClauseStatement: _mg(458),
+		declarationWithoutUsing: _mg(459),
 		layout: _sg(_supertype_layout_ids),
 		import: _kind_Import_guard,
 		emptyStatement: _kind_EmptyStatement_guard,

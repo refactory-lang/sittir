@@ -20248,7 +20248,7 @@ function viewSwitchCase$labels(this: RecordHandle) {
 	return viewSlot<T.Expression | T.SequenceExpression>(this, 2, 1, 3, 2);
 }
 function viewSwitchCase$statements(this: RecordHandle) {
-	return viewSlots<T.Statement>(this, 3, 1, 1, 3, 3);
+	return viewSlots<T.CaseClauseStatement>(this, 3, 1, 1, 3, 3);
 }
 function viewSwitchCase(data: RecordPosition, tree: TreeHandle): T.SwitchCase.Parsed {
 	const node = {
@@ -20277,7 +20277,7 @@ function viewSwitchCase(data: RecordPosition, tree: TreeHandle): T.SwitchCase.Pa
 }
 
 function viewSwitchDefault$statements(this: RecordHandle) {
-	return viewSlots<T.Statement>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.CaseClauseStatement>(this, 2, 1, 1, 3, 2);
 }
 function viewSwitchDefault(data: RecordPosition, tree: TreeHandle): T.SwitchDefault.Parsed {
 	const node = {

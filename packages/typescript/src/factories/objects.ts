@@ -2893,10 +2893,10 @@ export function objectSwitchCase$with$statements(this: WithMembers, ...args: unk
 	return callSetter(this, 'statements', args);
 }
 
-export function buildSwitchDefault<A extends Admit<T.Statement[]>>(
+export function buildSwitchDefault<A extends Admit<T.CaseClauseStatement[]>>(
 	...children: A & RefuseUndeclared<A>
 ): T.SwitchDefault.Bound;
-export function buildSwitchDefault(...children: Admit<T.Statement[]>): T.SwitchDefault.Bound {
+export function buildSwitchDefault(...children: Admit<T.CaseClauseStatement[]>): T.SwitchDefault.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchDefault, children);
 	const _statements = children;
 	const handle = currentHandle();
@@ -2927,7 +2927,7 @@ function buildSwitchDefault$with(node: Held, setter: string, args: readonly unkn
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'statements':
-			return applySetter(args, (...vs: Admit<T.Statement>[]) =>
+			return applySetter(args, (...vs: Admit<T.CaseClauseStatement>[]) =>
 				rebuilt(node, handle, () => buildSwitchDefault(...restItems('statements', vs)))
 			);
 	}

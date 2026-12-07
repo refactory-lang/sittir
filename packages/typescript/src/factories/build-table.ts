@@ -2374,6 +2374,41 @@ export interface Ir<Table extends AnyTable> {
 		readonly intersection: Table['buildIntersectionType'];
 		readonly union: Table['buildUnionType'];
 	};
+	readonly caseClauseStatement: {
+		readonly debugger: Table['buildDebuggerStatement'];
+		readonly expression: Table['buildExpressionStatement'];
+		readonly block: Table['buildStatementBlock'];
+		readonly if: Table['buildIfStatement'];
+		readonly switch: Table['buildSwitchStatement'];
+		readonly for: Table['buildForStatement'];
+		readonly forIn: Table['buildForInStatement'];
+		readonly while: Table['buildWhileStatement'];
+		readonly do: Table['buildDoStatement'];
+		readonly try: Table['buildTryStatement'];
+		readonly with: Table['buildWithStatement'];
+		readonly break: Table['buildBreakStatement'];
+		readonly continue: Table['buildContinueStatement'];
+		readonly return: Table['buildReturnStatement'];
+		readonly throw: Table['buildThrowStatement'];
+		readonly empty: typeof F.buildEmptyStatement;
+		readonly labeled: Table['buildLabeledStatement'];
+	};
+	readonly declarationWithoutUsing: {
+		readonly function: Table['buildFunctionDeclaration'];
+		readonly generatorFunction: Table['buildGeneratorFunctionDeclaration'];
+		readonly class: Table['buildClassDeclaration'];
+		readonly lexical: Table['buildLexicalDeclaration'];
+		readonly variable: Table['buildVariableDeclaration'];
+		readonly functionSignature: Table['buildFunctionSignature'];
+		readonly abstractClass: Table['buildAbstractClassDeclaration'];
+		readonly module: Table['buildModule'];
+		readonly internalModule: Table['buildInternalModule'];
+		readonly typeAlias: Table['buildTypeAliasDeclaration'];
+		readonly enum: Table['buildEnumDeclaration'];
+		readonly interface: Table['buildInterfaceDeclaration'];
+		readonly importAlias: Table['buildImportAlias'];
+		readonly ambient: Routes<Table>['ambientDeclaration'];
+	};
 	readonly layout: {
 		readonly tight: typeof F.buildTight;
 		readonly space: typeof F.buildSpace;
@@ -4098,6 +4133,41 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			templateLiteral: $at('buildTemplateLiteralType'),
 			intersection: $at('buildIntersectionType'),
 			union: $at('buildUnionType')
+		} as const),
+		caseClauseStatement: Object.freeze({
+			debugger: $at('buildDebuggerStatement'),
+			expression: $at('buildExpressionStatement'),
+			block: $at('buildStatementBlock'),
+			if: $at('buildIfStatement'),
+			switch: $at('buildSwitchStatement'),
+			for: $at('buildForStatement'),
+			forIn: $at('buildForInStatement'),
+			while: $at('buildWhileStatement'),
+			do: $at('buildDoStatement'),
+			try: $at('buildTryStatement'),
+			with: $at('buildWithStatement'),
+			break: $at('buildBreakStatement'),
+			continue: $at('buildContinueStatement'),
+			return: $at('buildReturnStatement'),
+			throw: $at('buildThrowStatement'),
+			empty: F.buildEmptyStatement,
+			labeled: $at('buildLabeledStatement')
+		} as const),
+		declarationWithoutUsing: Object.freeze({
+			function: $at('buildFunctionDeclaration'),
+			generatorFunction: $at('buildGeneratorFunctionDeclaration'),
+			class: $at('buildClassDeclaration'),
+			lexical: $at('buildLexicalDeclaration'),
+			variable: $at('buildVariableDeclaration'),
+			functionSignature: $at('buildFunctionSignature'),
+			abstractClass: $at('buildAbstractClassDeclaration'),
+			module: $at('buildModule'),
+			internalModule: $at('buildInternalModule'),
+			typeAlias: $at('buildTypeAliasDeclaration'),
+			enum: $at('buildEnumDeclaration'),
+			interface: $at('buildInterfaceDeclaration'),
+			importAlias: $at('buildImportAlias'),
+			ambient: ambientDeclaration
 		} as const),
 		layout: Object.freeze({
 			tight: F.buildTight,

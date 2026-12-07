@@ -3833,10 +3833,10 @@ function withSwitchCase(node: object, setter: string, args: readonly unknown[]):
 	throw new Error(`switch_case has no $with.${setter}`);
 }
 
-export function buildSwitchDefault<A extends Admit<T.Statement[]>>(
+export function buildSwitchDefault<A extends Admit<T.CaseClauseStatement[]>>(
 	...children: A & RefuseUndeclared<A>
 ): T.SwitchDefault.Bound;
-export function buildSwitchDefault(...children: Admit<T.Statement[]>): T.SwitchDefault.Bound {
+export function buildSwitchDefault(...children: Admit<T.CaseClauseStatement[]>): T.SwitchDefault.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchDefault, children);
 	const _statements = children;
 	const handle = currentHandle();
@@ -3851,7 +3851,7 @@ export function buildSwitchDefault(...children: Admit<T.Statement[]>): T.SwitchD
 	});
 }
 
-function buildSwitchDefault$patch(source: object, ...children: Admit<T.Statement[]>): T.SwitchDefault.Bound {
+function buildSwitchDefault$patch(source: object, ...children: Admit<T.CaseClauseStatement[]>): T.SwitchDefault.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchDefault, children);
 	const _statements = children;
 	const handle = currentHandle();
@@ -3869,7 +3869,7 @@ function withSwitchDefault(node: object, setter: string, args: readonly unknown[
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'statements':
-			return applySetter(args, (...vs: Admit<T.Statement>[]) =>
+			return applySetter(args, (...vs: Admit<T.CaseClauseStatement>[]) =>
 				rebuilt(node, handle, () => buildSwitchDefault$patch(node, ...restItems('statements', vs)))
 			);
 	}
@@ -34170,22 +34170,22 @@ export const builtViews: BuiltViews = Object.freeze({
 		453: withFormalParametersSetAccessorSignature,
 		454: withFormalParametersElementsSetAccessorSignature,
 		455: withSetterParameter,
-		458: withMethodDefinitionPlain,
-		459: withMethodDefinitionGetter,
-		460: withMethodDefinitionSetter,
-		461: withMethodSignaturePlain,
-		462: withMethodSignatureGetter,
-		463: withMethodSignatureSetter,
-		464: withAbstractMethodSignaturePlain,
-		465: withAbstractMethodSignatureGetter,
-		466: withAbstractMethodSignatureSetter,
-		467: withPublicFieldDefinitionPlain,
-		468: withPublicFieldDefinitionAccessor,
-		473: withConstructorDeclaration,
-		477: withReceiverParameterDeclaration,
-		479: withFormalParametersElementsReceiver,
-		480: withFormalParametersElementsReceiverGroup,
-		506: withInterfaceBody
+		460: withMethodDefinitionPlain,
+		461: withMethodDefinitionGetter,
+		462: withMethodDefinitionSetter,
+		463: withMethodSignaturePlain,
+		464: withMethodSignatureGetter,
+		465: withMethodSignatureSetter,
+		466: withAbstractMethodSignaturePlain,
+		467: withAbstractMethodSignatureGetter,
+		468: withAbstractMethodSignatureSetter,
+		469: withPublicFieldDefinitionPlain,
+		470: withPublicFieldDefinitionAccessor,
+		475: withConstructorDeclaration,
+		479: withReceiverParameterDeclaration,
+		481: withFormalParametersElementsReceiver,
+		482: withFormalParametersElementsReceiverGroup,
+		509: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
@@ -34409,22 +34409,22 @@ export const builtViews: BuiltViews = Object.freeze({
 		453: 3,
 		454: 4,
 		455: 7,
-		458: 9,
-		459: 7,
-		460: 7,
-		461: 8,
-		462: 6,
-		463: 6,
-		464: 8,
+		460: 9,
+		461: 7,
+		462: 7,
+		463: 8,
+		464: 6,
 		465: 6,
-		466: 6,
-		467: 9,
-		468: 8,
-		473: 5,
-		477: 7,
-		479: 4,
-		480: 3,
-		506: 5
+		466: 8,
+		467: 6,
+		468: 6,
+		469: 9,
+		470: 8,
+		475: 5,
+		479: 7,
+		481: 4,
+		482: 3,
+		509: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
@@ -34648,8 +34648,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		453: 2,
 		454: 2,
 		455: 3,
-		458: 3,
-		459: 3,
 		460: 3,
 		461: 3,
 		462: 3,
@@ -34659,11 +34657,13 @@ export const builtViews: BuiltViews = Object.freeze({
 		466: 3,
 		467: 3,
 		468: 3,
-		473: 2,
-		477: 3,
-		479: 2,
-		480: 2,
-		506: 2
+		469: 3,
+		470: 3,
+		475: 2,
+		479: 3,
+		481: 2,
+		482: 2,
+		509: 2
 	}),
 	places: Object.freeze({
 		2: [[2, 2, 2, 4, 0, '_content']],
@@ -35411,7 +35411,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 3, 0, '_pattern'],
 			[6, 6, 1, 1, 0, '_type']
 		],
-		458: [
+		460: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35425,7 +35425,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_return_type'],
 			[8, 8, 1, 1, 0, '_body']
 		],
-		459: [
+		461: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35433,7 +35433,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		460: [
+		462: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35441,7 +35441,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_parameters'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		461: [
+		463: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35454,21 +35454,21 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		462: [
+		464: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		463: [
+		465: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_parameters']
 		],
-		464: [
+		466: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35478,19 +35478,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		465: [
+		467: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		466: [
+		468: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_parameters']
 		],
-		467: [
+		469: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[2, 0],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
@@ -35503,7 +35503,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_type'],
 			[8, 8, 1, 3, 0, '_value']
 		],
-		468: [
+		470: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35513,12 +35513,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_type'],
 			[7, 7, 1, 3, 0, '_value']
 		],
-		473: [
+		475: [
 			[2, 2, 1, 2, 0, '_accessibility_modifier'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		477: [
+		479: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35526,12 +35526,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 3, 0, '_value']
 		],
-		479: [
+		481: [
 			[2, 2, 1, 1, 0, '_receiver'],
 			[3, 3, 1, 1, 0, '_formal_parameters_elements_receiver_group']
 		],
-		480: [[2, 2, 1, 1, 0, '_elements']],
-		506: [
+		482: [[2, 2, 1, 1, 0, '_elements']],
+		509: [
 			[2, 2, 1, 2, 0, '_opening'],
 			[3, 3, 1, 1, 0, '_members'],
 			[4, 4, 1, 2, 0, '_closing']

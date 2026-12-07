@@ -66,3 +66,24 @@ describe('class accessor modifiers', () => {
 		expect(found).toHaveLength(1);
 	});
 });
+
+describe('using, import and export in a case clause', () => {
+	it.each([
+		['using declaration in a case clause', 'switch (x) { case 1: using d = f(); }\n'],
+		['export in a case clause', 'switch (x) { case 1: export const y = 1; }\n'],
+		['import in a case clause', "switch (x) { case 1: import y from 'z'; }\n"],
+		['await using declaration in a default clause', 'switch (x) { default: await using d = f(); }\n'],
+		['export in a default clause', 'switch (x) { default: export const y = 1; }\n'],
+		['import in a default clause', "switch (x) { default: import y from 'z'; }\n"]
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+
+	it.each([
+		['using declaration in a block in a case clause', 'switch (x) { case 1: { using d = f(); } }\n'],
+		['using declaration in an if body in a case clause', 'switch (x) { case 1: if (x) { using d = f(); } }\n'],
+		['lexical declaration in a case clause', 'switch (x) { case 1: let y = 1; }\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});

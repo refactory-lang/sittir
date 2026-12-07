@@ -505,7 +505,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[258, 'member_expression'],
 	[259, 'subscript_expression'],
 	[260, '_lhs_expression'],
-	[507, '_lhs_expression'],
+	[510, '_lhs_expression'],
 	[261, 'assignment_expression'],
 	[262, '_augmented_assignment_lhs'],
 	[263, 'augmented_assignment_expression'],
@@ -703,56 +703,59 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[455, 'setter_parameter'],
 	[456, '_parameter_name_set_accessor_signature'],
 	[457, '_pattern_0_set_accessor_signature'],
-	[458, 'method_definition_plain'],
-	[459, 'method_definition_getter'],
-	[460, 'method_definition_setter'],
-	[461, 'method_signature_plain'],
-	[462, 'method_signature_getter'],
-	[463, 'method_signature_setter'],
-	[464, 'abstract_method_signature_plain'],
-	[465, 'abstract_method_signature_getter'],
-	[466, 'abstract_method_signature_setter'],
-	[467, 'public_field_definition_plain'],
-	[468, 'public_field_definition_accessor'],
-	[469, '_for_header_arm1_for_declaration'],
-	[470, '_for_header_arm2_for_declaration'],
-	[471, '_for_header_arm3_for_declaration'],
-	[472, '_for_binding_name'],
-	[473, 'constructor_declaration'],
-	[474, '_call_signature_class_body_member_method'],
-	[475, '_method_definition_class_body_member_method'],
-	[476, '_parameter_name_receiver'],
-	[477, 'receiver_parameter_declaration'],
-	[478, '_parameter_name_formal_parameter'],
-	[479, 'formal_parameters_elements_receiver'],
-	[480, 'formal_parameters_elements_receiver_group'],
-	[481, 'program_repeat1'],
-	[482, 'variable_declaration_repeat1'],
-	[483, 'switch_body_repeat1'],
-	[484, 'object_repeat1'],
-	[485, 'object_pattern_repeat1'],
-	[486, 'array_repeat1'],
-	[487, 'array_pattern_repeat1'],
-	[488, 'class_repeat1'],
-	[489, 'sequence_expression_repeat1'],
-	[490, 'template_string_repeat1'],
-	[491, 'class_body_repeat1'],
-	[492, 'extends_clause_repeat1'],
-	[493, 'implements_clause_repeat1'],
-	[494, 'extends_type_clause_repeat1'],
-	[495, 'template_literal_type_repeat1'],
-	[496, 'export_specifiers_repeat1'],
-	[497, 'import_specifiers_repeat1'],
-	[498, 'formal_parameters_elements_repeat1'],
-	[499, 'enum_body_elements_repeat1'],
-	[500, 'types_repeat1'],
-	[501, 'type_parameters_elements_repeat1'],
-	[502, 'tuple_type_members_repeat1'],
-	[503, 'object_type_content_repeat1'],
-	[504, 'string_double_repeat1'],
-	[505, 'string_single_repeat1'],
-	[506, 'interface_body'],
-	[508, 'this_type'],
+	[458, '_case_clause_statement'],
+	[459, '_declaration_without_using'],
+	[460, 'method_definition_plain'],
+	[461, 'method_definition_getter'],
+	[462, 'method_definition_setter'],
+	[463, 'method_signature_plain'],
+	[464, 'method_signature_getter'],
+	[465, 'method_signature_setter'],
+	[466, 'abstract_method_signature_plain'],
+	[467, 'abstract_method_signature_getter'],
+	[468, 'abstract_method_signature_setter'],
+	[469, 'public_field_definition_plain'],
+	[470, 'public_field_definition_accessor'],
+	[471, '_for_header_arm1_for_declaration'],
+	[472, '_for_header_arm2_for_declaration'],
+	[473, '_for_header_arm3_for_declaration'],
+	[474, '_for_binding_name'],
+	[475, 'constructor_declaration'],
+	[476, '_call_signature_class_body_member_method'],
+	[477, '_method_definition_class_body_member_method'],
+	[478, '_parameter_name_receiver'],
+	[479, 'receiver_parameter_declaration'],
+	[480, '_parameter_name_formal_parameter'],
+	[481, 'formal_parameters_elements_receiver'],
+	[482, 'formal_parameters_elements_receiver_group'],
+	[483, 'program_repeat1'],
+	[484, 'variable_declaration_repeat1'],
+	[485, 'switch_body_repeat1'],
+	[486, 'switch_case_repeat1'],
+	[487, 'object_repeat1'],
+	[488, 'object_pattern_repeat1'],
+	[489, 'array_repeat1'],
+	[490, 'array_pattern_repeat1'],
+	[491, 'class_repeat1'],
+	[492, 'sequence_expression_repeat1'],
+	[493, 'template_string_repeat1'],
+	[494, 'class_body_repeat1'],
+	[495, 'extends_clause_repeat1'],
+	[496, 'implements_clause_repeat1'],
+	[497, 'extends_type_clause_repeat1'],
+	[498, 'template_literal_type_repeat1'],
+	[499, 'export_specifiers_repeat1'],
+	[500, 'import_specifiers_repeat1'],
+	[501, 'formal_parameters_elements_repeat1'],
+	[502, 'enum_body_elements_repeat1'],
+	[503, 'types_repeat1'],
+	[504, 'type_parameters_elements_repeat1'],
+	[505, 'tuple_type_members_repeat1'],
+	[506, 'object_type_content_repeat1'],
+	[507, 'string_double_repeat1'],
+	[508, 'string_single_repeat1'],
+	[509, 'interface_body'],
+	[511, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -1018,7 +1021,7 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[258, 'member_expression'],
 	[259, 'subscript_expression'],
 	[260, '_lhs_expression'],
-	[507, 'lhs_expression'],
+	[510, 'lhs_expression'],
 	[261, 'assignment_expression'],
 	[262, '_augmented_assignment_lhs'],
 	[263, 'augmented_assignment_expression'],
@@ -1216,56 +1219,59 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[455, 'setter_parameter'],
 	[456, '_parameter_name_set_accessor_signature'],
 	[457, '_pattern_0_set_accessor_signature'],
-	[458, 'method_definition_plain'],
-	[459, 'method_definition_getter'],
-	[460, 'method_definition_setter'],
-	[461, 'method_signature_plain'],
-	[462, 'method_signature_getter'],
-	[463, 'method_signature_setter'],
-	[464, 'abstract_method_signature_plain'],
-	[465, 'abstract_method_signature_getter'],
-	[466, 'abstract_method_signature_setter'],
-	[467, 'public_field_definition_plain'],
-	[468, 'public_field_definition_accessor'],
-	[469, '_for_header_arm1_for_declaration'],
-	[470, '_for_header_arm2_for_declaration'],
-	[471, '_for_header_arm3_for_declaration'],
-	[472, '_for_binding_name'],
-	[473, 'constructor_declaration'],
-	[474, '_call_signature_class_body_member_method'],
-	[475, '_method_definition_class_body_member_method'],
-	[476, '_parameter_name_receiver'],
-	[477, 'receiver_parameter_declaration'],
-	[478, '_parameter_name_formal_parameter'],
-	[479, 'formal_parameters_elements_receiver'],
-	[480, 'formal_parameters_elements_receiver_group'],
-	[481, 'program_repeat1'],
-	[482, 'variable_declaration_repeat1'],
-	[483, 'switch_body_repeat1'],
-	[484, 'object_repeat1'],
-	[485, 'object_pattern_repeat1'],
-	[486, 'array_repeat1'],
-	[487, 'array_pattern_repeat1'],
-	[488, 'class_repeat1'],
-	[489, 'sequence_expression_repeat1'],
-	[490, 'template_string_repeat1'],
-	[491, 'class_body_repeat1'],
-	[492, 'extends_clause_repeat1'],
-	[493, 'implements_clause_repeat1'],
-	[494, 'extends_type_clause_repeat1'],
-	[495, 'template_literal_type_repeat1'],
-	[496, 'export_specifiers_repeat1'],
-	[497, 'import_specifiers_repeat1'],
-	[498, 'formal_parameters_elements_repeat1'],
-	[499, 'enum_body_elements_repeat1'],
-	[500, 'types_repeat1'],
-	[501, 'type_parameters_elements_repeat1'],
-	[502, 'tuple_type_members_repeat1'],
-	[503, 'object_type_content_repeat1'],
-	[504, 'string_double_repeat1'],
-	[505, 'string_single_repeat1'],
-	[506, 'interface_body'],
-	[508, 'this_type'],
+	[458, '_case_clause_statement'],
+	[459, '_declaration_without_using'],
+	[460, 'method_definition_plain'],
+	[461, 'method_definition_getter'],
+	[462, 'method_definition_setter'],
+	[463, 'method_signature_plain'],
+	[464, 'method_signature_getter'],
+	[465, 'method_signature_setter'],
+	[466, 'abstract_method_signature_plain'],
+	[467, 'abstract_method_signature_getter'],
+	[468, 'abstract_method_signature_setter'],
+	[469, 'public_field_definition_plain'],
+	[470, 'public_field_definition_accessor'],
+	[471, '_for_header_arm1_for_declaration'],
+	[472, '_for_header_arm2_for_declaration'],
+	[473, '_for_header_arm3_for_declaration'],
+	[474, '_for_binding_name'],
+	[475, 'constructor_declaration'],
+	[476, '_call_signature_class_body_member_method'],
+	[477, '_method_definition_class_body_member_method'],
+	[478, '_parameter_name_receiver'],
+	[479, 'receiver_parameter_declaration'],
+	[480, '_parameter_name_formal_parameter'],
+	[481, 'formal_parameters_elements_receiver'],
+	[482, 'formal_parameters_elements_receiver_group'],
+	[483, 'program_repeat1'],
+	[484, 'variable_declaration_repeat1'],
+	[485, 'switch_body_repeat1'],
+	[486, 'switch_case_repeat1'],
+	[487, 'object_repeat1'],
+	[488, 'object_pattern_repeat1'],
+	[489, 'array_repeat1'],
+	[490, 'array_pattern_repeat1'],
+	[491, 'class_repeat1'],
+	[492, 'sequence_expression_repeat1'],
+	[493, 'template_string_repeat1'],
+	[494, 'class_body_repeat1'],
+	[495, 'extends_clause_repeat1'],
+	[496, 'implements_clause_repeat1'],
+	[497, 'extends_type_clause_repeat1'],
+	[498, 'template_literal_type_repeat1'],
+	[499, 'export_specifiers_repeat1'],
+	[500, 'import_specifiers_repeat1'],
+	[501, 'formal_parameters_elements_repeat1'],
+	[502, 'enum_body_elements_repeat1'],
+	[503, 'types_repeat1'],
+	[504, 'type_parameters_elements_repeat1'],
+	[505, 'tuple_type_members_repeat1'],
+	[506, 'object_type_content_repeat1'],
+	[507, 'string_double_repeat1'],
+	[508, 'string_single_repeat1'],
+	[509, 'interface_body'],
+	[511, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -2192,6 +2198,10 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId._ParameterNameSetAccessorSignature;
 		case '_pattern_0_set_accessor_signature':
 			return TSKindId._Pattern0SetAccessorSignature;
+		case '_case_clause_statement':
+			return TSKindId.CaseClauseStatement;
+		case '_declaration_without_using':
+			return TSKindId.DeclarationWithoutUsing;
 		case 'method_definition_plain':
 			return TSKindId.MethodDefinitionPlain;
 		case 'method_definition_getter':
@@ -2244,6 +2254,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.VariableDeclarationRepeat1;
 		case 'switch_body_repeat1':
 			return TSKindId.SwitchBodyRepeat1;
+		case 'switch_case_repeat1':
+			return TSKindId.SwitchCaseRepeat1;
 		case 'object_repeat1':
 			return TSKindId.ObjectRepeat1;
 		case 'object_pattern_repeat1':
@@ -2882,6 +2894,44 @@ export enum NumberBigintKind {
 export enum ExportStatementDefaultKind {
 	ExportStatementDefaultFrom = 'export_statement_default_from',
 	ExportStatementDefaultDeclaration = 'export_statement_default_declaration'
+}
+
+export enum CaseClauseStatementKind {
+	DebuggerStatement = 'debugger_statement',
+	ExpressionStatement = 'expression_statement',
+	DeclarationWithoutUsing = '_declaration_without_using',
+	StatementBlock = 'statement_block',
+	IfStatement = 'if_statement',
+	SwitchStatement = 'switch_statement',
+	ForStatement = 'for_statement',
+	ForInStatement = 'for_in_statement',
+	WhileStatement = 'while_statement',
+	DoStatement = 'do_statement',
+	TryStatement = 'try_statement',
+	WithStatement = 'with_statement',
+	BreakStatement = 'break_statement',
+	ContinueStatement = 'continue_statement',
+	ReturnStatement = 'return_statement',
+	ThrowStatement = 'throw_statement',
+	EmptyStatement = 'empty_statement',
+	LabeledStatement = 'labeled_statement'
+}
+
+export enum DeclarationWithoutUsingKind {
+	FunctionDeclaration = 'function_declaration',
+	GeneratorFunctionDeclaration = 'generator_function_declaration',
+	ClassDeclaration = 'class_declaration',
+	LexicalDeclaration = 'lexical_declaration',
+	VariableDeclaration = 'variable_declaration',
+	FunctionSignature = 'function_signature',
+	AbstractClassDeclaration = 'abstract_class_declaration',
+	Module = 'module',
+	InternalModule = 'internal_module',
+	TypeAliasDeclaration = 'type_alias_declaration',
+	EnumDeclaration = 'enum_declaration',
+	InterfaceDeclaration = 'interface_declaration',
+	ImportAlias = 'import_alias',
+	AmbientDeclaration = 'ambient_declaration'
 }
 
 export enum ForBindingNameKind {
@@ -3660,7 +3710,7 @@ export interface SwitchBody {
 export interface SwitchCase {
 	readonly $type: TSKindId.SwitchCase;
 	readonly _labels: Expression | SequenceExpression;
-	readonly _statements: readonly Statement[];
+	readonly _statements: readonly CaseClauseStatement[];
 	readonly __slotNames__?: {
 		readonly _labels: 'labels';
 		readonly _statements: 'statements';
@@ -3678,7 +3728,7 @@ export interface SwitchCase {
 			  >
 			| Expression
 			| SequenceExpression;
-		readonly statements?: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
+		readonly statements?: readonly (KindEnum<';', TSKindId.Semi> | CaseClauseStatement)[];
 	};
 	readonly __slotHints__?: {
 		readonly labels: SlotHint<NonNullable<T.SwitchCase.Config>['labels']>;
@@ -3689,22 +3739,22 @@ export interface SwitchCase {
 		>;
 	};
 	readonly labels: () => Expression | SequenceExpression;
-	readonly statements: () => readonly Statement[];
+	readonly statements: () => readonly CaseClauseStatement[];
 }
 
 export interface SwitchDefault {
 	readonly $type: TSKindId.SwitchDefault;
-	readonly _statements: readonly Statement[];
+	readonly _statements: readonly CaseClauseStatement[];
 	readonly __slotNames__?: {
 		readonly _statements: 'statements';
 	};
 	readonly __inputHints__?: {
-		readonly statements?: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
+		readonly statements?: readonly (KindEnum<';', TSKindId.Semi> | CaseClauseStatement)[];
 	};
 	readonly __slotHints__?: {
-		readonly statements: SlotHint<T.Statement[], false, true>;
+		readonly statements: SlotHint<T.CaseClauseStatement[], false, true>;
 	};
-	readonly statements: () => readonly Statement[];
+	readonly statements: () => readonly CaseClauseStatement[];
 }
 
 export interface CatchClause {
@@ -11390,6 +11440,42 @@ export type NumberBigint = NumberBigintHex | NumberBigintBinary | NumberBigintOc
 
 export type ExportStatementDefault = ExportStatementDefaultFrom | ExportStatementDefaultDeclaration;
 
+export type CaseClauseStatement =
+	| DebuggerStatement
+	| ExpressionStatement
+	| DeclarationWithoutUsing
+	| StatementBlock
+	| IfStatement
+	| SwitchStatement
+	| ForStatement
+	| ForInStatement
+	| WhileStatement
+	| DoStatement
+	| TryStatement
+	| WithStatement
+	| BreakStatement
+	| ContinueStatement
+	| ReturnStatement
+	| ThrowStatement
+	| EmptyStatement
+	| LabeledStatement;
+
+export type DeclarationWithoutUsing =
+	| FunctionDeclaration
+	| GeneratorFunctionDeclaration
+	| ClassDeclaration
+	| LexicalDeclaration
+	| VariableDeclaration
+	| FunctionSignature
+	| AbstractClassDeclaration
+	| Module
+	| InternalModule
+	| TypeAliasDeclaration
+	| EnumDeclaration
+	| InterfaceDeclaration
+	| ImportAlias
+	| AmbientDeclaration;
+
 export type Layout = Tight | Space | Tab | Newline | Blankline | DoubleBlankline | Indent | Dedent;
 
 export type MethodDefinitionClassBodyMemberMethod =
@@ -11570,6 +11656,18 @@ export namespace ExportStatementDefault {
 	export type Kind = 'export_statement_default';
 	export type Bound = SupertypeSurface<ExportStatementDefault, BoundByKindId>;
 	export type Parsed = SupertypeSurface<ExportStatementDefault, ParsedByKindId>;
+}
+
+export namespace CaseClauseStatement {
+	export type Kind = '_case_clause_statement';
+	export type Bound = SupertypeSurface<CaseClauseStatement, BoundByKindId>;
+	export type Parsed = SupertypeSurface<CaseClauseStatement, ParsedByKindId>;
+}
+
+export namespace DeclarationWithoutUsing {
+	export type Kind = '_declaration_without_using';
+	export type Bound = SupertypeSurface<DeclarationWithoutUsing, BoundByKindId>;
+	export type Parsed = SupertypeSurface<DeclarationWithoutUsing, ParsedByKindId>;
 }
 
 export namespace Layout {
@@ -12278,10 +12376,6 @@ export namespace SwitchCase {
 				readonly emptyStatement?: { readonly after?: LayoutKindId };
 				readonly end?: LayoutKindId;
 				readonly enumDeclaration?: { readonly after?: LayoutKindId };
-				readonly exportStatementDefaultDeclaration?: { readonly after?: LayoutKindId };
-				readonly exportStatementDefaultFrom?: { readonly after?: LayoutKindId };
-				readonly exportStatementEqualsExport?: { readonly after?: LayoutKindId };
-				readonly exportStatementNamespaceExport?: { readonly after?: LayoutKindId };
 				readonly expressionStatement?: { readonly after?: LayoutKindId };
 				readonly forInStatement?: { readonly after?: LayoutKindId };
 				readonly forStatement?: { readonly after?: LayoutKindId };
@@ -12290,7 +12384,6 @@ export namespace SwitchCase {
 				readonly generatorFunctionDeclaration?: { readonly after?: LayoutKindId };
 				readonly ifStatement?: { readonly after?: LayoutKindId };
 				readonly importAlias?: { readonly after?: LayoutKindId };
-				readonly importStatement?: { readonly after?: LayoutKindId };
 				readonly interfaceDeclaration?: { readonly after?: LayoutKindId };
 				readonly internalModule?: { readonly after?: LayoutKindId };
 				readonly labeledStatement?: { readonly after?: LayoutKindId };
@@ -12304,7 +12397,6 @@ export namespace SwitchCase {
 				readonly throwStatement?: { readonly after?: LayoutKindId };
 				readonly tryStatement?: { readonly after?: LayoutKindId };
 				readonly typeAliasDeclaration?: { readonly after?: LayoutKindId };
-				readonly usingDeclaration?: { readonly after?: LayoutKindId };
 				readonly variableDeclaration?: { readonly after?: LayoutKindId };
 				readonly whileStatement?: { readonly after?: LayoutKindId };
 				readonly withStatement?: { readonly after?: LayoutKindId };
@@ -12331,10 +12423,6 @@ export namespace SwitchDefault {
 				readonly emptyStatement?: { readonly after?: LayoutKindId };
 				readonly end?: LayoutKindId;
 				readonly enumDeclaration?: { readonly after?: LayoutKindId };
-				readonly exportStatementDefaultDeclaration?: { readonly after?: LayoutKindId };
-				readonly exportStatementDefaultFrom?: { readonly after?: LayoutKindId };
-				readonly exportStatementEqualsExport?: { readonly after?: LayoutKindId };
-				readonly exportStatementNamespaceExport?: { readonly after?: LayoutKindId };
 				readonly expressionStatement?: { readonly after?: LayoutKindId };
 				readonly forInStatement?: { readonly after?: LayoutKindId };
 				readonly forStatement?: { readonly after?: LayoutKindId };
@@ -12343,7 +12431,6 @@ export namespace SwitchDefault {
 				readonly generatorFunctionDeclaration?: { readonly after?: LayoutKindId };
 				readonly ifStatement?: { readonly after?: LayoutKindId };
 				readonly importAlias?: { readonly after?: LayoutKindId };
-				readonly importStatement?: { readonly after?: LayoutKindId };
 				readonly interfaceDeclaration?: { readonly after?: LayoutKindId };
 				readonly internalModule?: { readonly after?: LayoutKindId };
 				readonly labeledStatement?: { readonly after?: LayoutKindId };
@@ -12357,7 +12444,6 @@ export namespace SwitchDefault {
 				readonly throwStatement?: { readonly after?: LayoutKindId };
 				readonly tryStatement?: { readonly after?: LayoutKindId };
 				readonly typeAliasDeclaration?: { readonly after?: LayoutKindId };
-				readonly usingDeclaration?: { readonly after?: LayoutKindId };
 				readonly variableDeclaration?: { readonly after?: LayoutKindId };
 				readonly whileStatement?: { readonly after?: LayoutKindId };
 				readonly withStatement?: { readonly after?: LayoutKindId };
@@ -20334,15 +20420,15 @@ export namespace SwitchDefault {
 	}
 	export type Loose = LooseFor<TSKindId.SwitchDefault>;
 	export type LooseConfig = LooseConfigFor<TSKindId.SwitchDefault>;
-	export type BuildArgs = [...children: Admit<T.Statement[]>];
+	export type BuildArgs = [...children: Admit<T.CaseClauseStatement[]>];
 	export type LooseArgs =
 		| [
 				...children: (
 					| T.SwitchDefault.Loose
-					| LooseValue<T.Statement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| LooseValue<T.CaseClauseStatement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
 				)[]
 		  ]
-		| [children: Readonly<LooseValue<T.Statement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
+		| [children: Readonly<LooseValue<T.CaseClauseStatement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
 	export type Kind = TSKindId.SwitchDefault;
 }
 export namespace CatchClause {
