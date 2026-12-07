@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** 2026-12-07. Tasks 1–7 and 9 are done on `feat/paired-runner`: Tasks 1–6 in 3eb756f41, Task 7 in its A/A job, Task 9 in fd8c3a46e through 5b0774fcb. Task 7's first A/A run (47395794451) stopped at the gate: the restore stamped each file with its own extraction time, so `cli` and `codegen` looked older than `common`. ad776bfdf restores every file with one time, and the rerun (47404111786) passed in 29 minutes; its findings are under Task 7 Step 2. Master, with the view PR, is merged in (8782abc5b). Tasks 10 and 11 are in progress.
+**Status:** 2026-12-07. Tasks 1–7 and 9 are done on `feat/paired-runner`: Tasks 1–6 in 3eb756f41, Task 7 in its A/A job, Task 9 in fd8c3a46e through 5b0774fcb. Task 7's first A/A run (47395794451) stopped at the gate: the restore stamped each file with its own extraction time, so `cli` and `codegen` looked older than `common`. ad776bfdf restores every file with one time, and the rerun (47404111786) passed in 29 minutes; its findings are under Task 7 Step 2. Master, with the view PR, is merged in (8782abc5b). Task 10: the runner's half is done (7f4eba6e7 through 6804f026f, the spec amended in 58424d55e), and the CI half switched the job to the runner (84ceb28f6, 7637dfe50); the batch modules' move to TypeScript remains. Task 11 has not started.
 
 **Goal:** Build `sittir tool paired-refs`, one TypeScript runner that measures already-built trees in interleaved A/B process pairs under a fixed sampling policy, locally and in CI, and retire the Python harness.
 
@@ -376,6 +376,24 @@ Done as `sittir tool paired-reference [--commit] [--profile]`, its own command r
 - `benchmark-paired-refs.yml` measures with `sittir tool paired-refs`. Its build step becomes a restore.
 - `run.py`, `summarize.py` and `summarize.test.mjs` are deleted.
 - The workers' batch modules (`corpus-batch.mjs`, `built-text.mjs`, the corpus JSONs) move into `packages/tools/src/profile/` as TypeScript, with glossary entries. `capture`, `verify`, `cpu` and `idlePercent` move beside them, and `scripts/ci` keeps nothing that a workflow no longer calls.
+
+**Ledger (Task 10).** The rulings brainstorm relayed (2026-12-07), all covered by the spec and this plan:
+
+- The workflow's `rounds` input is dropped: the sampling policy sets the pairs.
+- `BUILT_PROFILE` becomes `--cpu-profile <grammars>`, a run after the pairs and never a timed row, as `--diagnose` is; the workflow's `built-profile` input keeps working through it.
+- The summary keeps the decision table and adds the wide per-grammar table, the memory tables, the build path and the fingerprints. The 10-29 column is dropped.
+- A job per tree fetches its bundles or builds and stores them under `ref-<head sha>-`, never in master's label space; the measuring job only restores; master's labels are written only by master pushes, and a test refuses a non-master write to one.
+- `--versus <other>/<base>` comparisons, every version against the first by default, each with its own calibrated, interleaved pairs and an A/A pair of its base at each end; the identity check stays per version; the spec's version and pair definitions amended in this PR.
+- `--rows`, the resident-set cap (half the machine's memory; kill and stop, naming the worker and size) and the peak table.
+
+The executor's rulings:
+
+- Ruling: `ci.yml` has no ARM64 job, on this branch or on master. Master's bundles come from `benchmark-builds.yml`, on every master push, on the benchmark runner, through the same `build-trees.sh`, so its build path is the benchmark's by construction; `ci.yml` gains nothing. Cost if wrong: one more store job.
+- Ruling: the tree jobs run one at a time (`max-parallel: 1`). Parallel tree jobs that share a label both build and both upload, and one upload's manifest beside the other's archive fails the restore. In turn, a later tree restores what an earlier one stored, a candidate whose native fingerprint matches feature's among them. Cost if wrong: the wall time of serial jobs.
+- Ruling: `--cpu-profile` profiles every kind the run measures on a named grammar. A run filtered to built rows profiles the built worker alone, as `BUILT_PROFILE` did; the input keeps its name. Cost if wrong: more profiles on an unfiltered run.
+- Ruling: a worker's peak resident set is its own `maxRSS`, exact and free; the cap is a 100 ms poll, as `rss_cap.py`'s was. A diagnostic run under `perf` is not held to the cap, since the polled process is `perf`'s. Cost if wrong: a diagnostic run could pass the cap.
+- Ruling: result files take a directory per comparison. With three versions, the base's files of two comparisons had one name, and the second overwrote the first.
+- Ruling: `corpus-worker.mjs` stays while the profile probe runs it; the probes' fate is Task 11's first stop. The built, held and construction workers are deleted.
 
 ### Task 11: The rest of Python, and one harness
 
