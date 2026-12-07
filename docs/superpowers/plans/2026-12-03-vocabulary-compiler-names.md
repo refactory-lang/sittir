@@ -54,6 +54,7 @@ These rows land on the rule-library branch, before this PR, because Go's and Jav
 | H17 | python, rust | J36: `arguments`. It moves whole, its path included: moving only its members would respell rust's `pattern.struct.tuple` twice. `pattern.struct.field` keeps its path until H15 |
 | X7 | python (slot types only; no read changes kind) | E8, O10: `type.expression.unary.underlying` and `type.expression.collection.map` make `type.expression` a namespace, and `vocabulary-features --write` refuses it while python-type-forms declares `type.expression` an alias (engine-api, Task 3) |
 | V5 | typescript | none: it rides with C4, whose `using` claim lets a case clause's `statements` hold a bare `declaration.variable`, which tsc rejects (TS1547, TS1548) |
+| V6 | typescript | none: it follows V5, for the rest of what tsc refuses where upstream's `statement` or `export` holds a declaration (TS1156, TS1235, TS1184, TS1232, TS1344, TS1491, TS1495) |
 
 ## Global Constraints
 
@@ -179,7 +180,7 @@ The clause dissolves, as "a bounds clause is its bounds, read at its holder" alr
 
 ### V: syntax tree-sitter accepts and tsc rejects (grammar patches)
 
-Each removes the arm with a grammar edit: a member-level edit for V1–V4, and for V5 a copy, since its arm sits two supertypes down. For V1–V4 a local corpus entry records tsc's refusal, as the `typeof f()` entries at `packages/typescript/grammar.sittir.ts:92–98` do (the layout-table spec, "Where the parser and the language's compiler disagree").
+Each removes the arm with a grammar edit: a member-level edit for V1–V4, and for V5 and V6 copies, since their arms sit under supertypes. For V1–V4 a local corpus entry records tsc's refusal, as the `typeof f()` entries at `packages/typescript/grammar.sittir.ts:92–98` do (the layout-table spec, "Where the parser and the language's compiler disagree").
 - **V1:** Flow's `{| a: string |}`. `object_type`'s `flow` arm goes (lines 906–912), and with it the `opening`/`closing` fields (L) and `type.object`'s `opening`, `closing`. `object_type` is already reauthored, under a stale `ambiguity` cause that typescript's `expectDiagnostics` lists as `rule-reauthored-without-cause`. It becomes `reauthored('accepts-invalid-syntax', <the Flow witnesses>, …)`, and that expected diagnostic goes (engine-api, 2026-12-04). With one slot left, `object_type` makes upstream's `interface_body` alias an envelope over `object_type_content`, so the interface's members capture is `body: (interface_body (_)? @members)`. The grammar edit lands after the rule-library branch rebases onto alias identity (2026-12-05). On the branch, `interface_body` then assembles as master's `AssembledAlias`, an alias over an envelope, which `irKeyedNodes` skips, so `build.interfaceBody` and the body's build step are lost. Alias identity classes an alias by its storage and asks its class tests of `storageNodeOf`, skipping only supertype envelopes, so `interface_body` keeps its key through `object_type`. No `irKeyedNodes` change rides the branch. Until the rebase, the renames commit keeps base's `object_type`. Not checked: that V1's `object_type` keeps `ownSurface` after the rebase. Go's `type_constraint` and C#'s `element_binding_expression` are base entries that alias identity's rebase note lists.
 - **V2:** Flow's `import typeof`, `import { typeof X }` and `export { typeof X }`. The `typeof` arms of `type_keyword` go; bindings lines 228, 284, 286 and 292 go, with the paths `statement.import.typeof`, `clause.import.specifier.typeof` and `clause.export.specifier.typeof`.
 - **V3:** Flow's existential type `*`. `existential_type` leaves the type rules, and `type.existential` goes.
@@ -198,18 +199,18 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4, and f
 
     switch_case: reauthored('accepts-invalid-syntax', SWITCH_CASE_USING_WITNESSES, ($, original) => edit(original, { '3/body:/0': $._case_clause_statement })),
     switch_default: reauthored('accepts-invalid-syntax', SWITCH_DEFAULT_USING_WITNESSES, ($, original) => edit(original, { '2/body:/0': $._case_clause_statement })),
-    _case_clause_statement: vocabulary(($) => edit(copy('statement', { name: '_case_clause_statement' }), { 4: $._case_clause_declaration })),
-    _case_clause_declaration: vocabulary(() => edit(copy('declaration', { name: '_case_clause_declaration' }), { '.': narrow.except(match('using_declaration')) })),
+    _case_clause_statement: vocabulary(($) => edit(copy('statement', { name: '_case_clause_statement' }), { 4: $._declaration_without_using })),
+    _declaration_without_using: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_using' }), { '.': narrow.except(match('using_declaration')) })),
     ```
     - `3/body:/0` is the item of `switch_case`'s upstream `body` field, its member 3; `switch_default`'s field is its member 2. A path steps into a repeat with `0`, as `object`'s `1/properties:/0/1/0` does. A kind-match, `(statement)`, would pass over the symbol, which sits inside a named field. `4` is `statement`'s `declaration` member, upstream's fifth. All three are read from upstream's `grammar.json`, not run.
     - The edits that already address the clauses keep their paths, since the redefinition changes only the repeat's item: `switch_default`'s two `edits:` blocks (member 0), `grammar.bindings.ts`'s `labels` and `statements` fields (`switch_case`'s members 1 and 3, `switch_default`'s member 2), and the layout keys on `body:`.
-    - The copies are named for ECMA-262's CaseClause, whose own StatementList they hold; DefaultClause holds the same list. A whole copy of a supertype is listed as a supertype (`mintLists` in `dsl/verbs/copy.ts`), as rust's `_pattern_without_range` is. So tree-sitter shows no node for either, and the named tree doesn't change for any text the clauses still admit.
+    - `_case_clause_statement` is named for ECMA-262's CaseClause, whose own StatementList it holds; DefaultClause holds the same list. `_declaration_without_using` is named for what it leaves out, since V6's `export` arms hold it too. A whole copy of a supertype is listed as a supertype (`mintLists` in `dsl/verbs/copy.ts`), as rust's `_pattern_without_range` is. So tree-sitter shows no node for either, and the named tree doesn't change for any text the clauses still admit.
   - **Cause:** `accepts-invalid-syntax`, the registry's cause for syntax upstream accepts and the language rejects. Each witness's form is one the upstream clause derives, through `statement` and `declaration`, both hidden upstream, and the edited clause doesn't. The two copies are `vocabulary` helpers without `serves`: every rule that reaches them is a witness-verified reauthoring or a verified helper, so they're verified (the authoring spec's rule for an entry without `serves`). A `vocabulary` rule declares that what parses is unchanged, so the cause sits on the clauses.
   - **Bindings:** none. `(switch_case body: (_) @statements)` and `(switch_default body: (_) @statements)` match any named child, and no claim names `statement` or `declaration` under a clause.
   - **Parse:** the typescript corpus holds no `using` (checked at the branch head), so no corpus tree changes and no local entry is added. The refused texts parse with an error, whose recovered tree isn't predicted. The admitted texts parse as at the base. A tree-sitter conflict is stop 8.
   - **Parser size and states.** At the branch head, 37a772314: `STATE_COUNT` 7766, `LARGE_STATE_COUNT` 1117, `SYMBOL_COUNT` 506, `SUPERTYPE_COUNT` 29, `parser.c` 11,506,086 bytes and `parser.wasm` 1,907,348 bytes. The copies should add two symbols and two supertypes (508 and 31); not measured. The regen measures the state count and both sizes, which go to brainstorm with the commit's sha, with no threshold. A case's statement reduces through the copies where it reduced through `statement` and `declaration`, the same number of hidden reductions, so the parse does no more work per statement (not measured). Read and build do no new work.
   - **API rows:**
-    - `_case_clause_statement` and `_case_clause_declaration` are new supertypes, so each brings a new public type and kind enum, as rust's `_pattern_no_top_alt` gives `PatternNoTopAlt` and `PatternNoTopAltKind`. The exact names aren't checked.
+    - `_case_clause_statement` and `_declaration_without_using` are new supertypes, so each brings a new public type and kind enum, as rust's `_pattern_no_top_alt` gives `PatternNoTopAlt` and `PatternNoTopAltKind`. The exact names aren't checked.
     - `switch_case`'s and `switch_default`'s `statements` hold `_case_clause_statement`. A value typed as the whole `statement` no longer fits without narrowing, and a `using_declaration` never fits.
     - Portable: `clause.case.switch`'s `statements` leaves out bare `declaration.variable`, read and build. `using_declaration` is the one statement that reads as it, since `lexical_declaration` always reads as `.constant` or `.reassignable` (checked in the branch head's `node-model-portable.json5` and bindings lines 120–123). `statement.block`'s `statements` keeps it.
   - **Tests, red first:**
@@ -220,7 +221,118 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4, and f
       export const blockReadsVariable: [Extract<NonNullable<V.Read<TypeScriptMap, 'statement.block'>['statements']>[number], { readonly $path: 'declaration.variable' }>] extends [never] ? false : true = true;
       ```
   - **Placement:** on the rule-library branch, its own commit after C4's `using` claim: the grammar, the tests and the regenerated outputs.
-  - **Not in this row:** upstream also accepts `using` at other sites ECMA-262 refuses: `export using d = f();` (tsc TS1491), `label: using d = f();` (TS1344), and a one-statement body, `if (x) using d = f();` (TS1156, which tsc also gives `if (x) const y = 1;`). Each reaches `declaration` through `statement`. Reported to brainstorm on 2026-12-07; not ruled.
+  - **Not in this row:** `using` at the other sites upstream accepts and tsc refuses, after `export`, after a label and in a one-statement body, is V6's.
+- **V6:** declarations in a one-statement body or after a label, and `using` after `export`. ECMA-262's IfStatement, IterationStatement and WithStatement take a Statement there, and LabelledItem takes a Statement or, outside strict code, a FunctionDeclaration. A Statement holds no Declaration, import or export. Upstream holds `statement` at each of those bodies, and `statement` holds `declaration`, `export_statement` and `import_statement`. Upstream's `export_statement` holds any `declaration`, `using_declaration` included. It rides the rule-library branch under the user's in-place rule (brainstorm, 2026-12-07).
+  - **The yardstick is tsc,** as the over-acceptance census's judge runs it: tsc 7.1.0-beta with `--strict --target esnext --module esnext`. That reads strict code: a module when the file imports or exports, and a script otherwise. Sloppy scripts (no `--strict`, no import or export) give the same verdict for every text in this row, and so does tsc 6.0.3 in strict module mode (checked, 2026-12-07). So Annex B's web-legacy grammar decides nothing here. tsc accepts `if (x) function g() {}` even in strict module code, where ECMA-262 refuses it outside Annex B's sloppy scripts, and it refuses `L: function g() {}` in sloppy scripts, where Annex B allows it.
+  - **What tsc refuses, by site:**
+    - The body of `if`, `else`, `for`, `for…in`, `for…of`, `while` and `do`:
+      - a `let`, `const` or `using` declaration, a type alias or an interface (TS1156);
+      - `namespace` or `module` (TS1235);
+      - `declare …` or `export …` (TS1184);
+      - `import A = B` or `import … from` (TS1232).
+
+      tsc keeps `var`, `function` (generator and async ones too), `class`, `abstract class`, `enum` and a function signature, and every statement that isn't a declaration. A signature there draws TS2391, the missing-implementation check a top-level signature draws too, so that isn't a refusal of where it stands.
+    - `with`'s body: tsc refuses every `with` statement (TS1101 in strict code, TS2410 always), so it gives no verdict on the body. ECMA-262's WithStatement takes a Statement, as `if` does, so the body follows `if`'s.
+    - A label's body: every declaration, `var` and `function` included, and import and export (TS1344). Statements that aren't declarations stay.
+    - `export` and `export default`: `using` (TS1491) and `await using` (TS1495); `export default using …` is TS1005. Every other declaration stays.
+  - **Three copies, one per set tsc refuses.** Each is shared by every site that refuses that set, and `export` reuses V5's `_declaration_without_using`:
+    - `_single_statement` is `statement` without import and export, whose `declaration` member is `_single_statement_declaration`. It's named for the single-statement context V8's message names ("Lexical declaration cannot appear in a single-statement context"). The bodies of `if`, `else`, `for`, `for…in`, `while`, `do` and `with` hold it.
+    - `_single_statement_declaration` is `declaration` without the eight kinds tsc refuses in those bodies.
+    - `_statement_without_declaration` is `statement` without `declaration`, import and export: ECMA-262's Statement. A label's body holds it.
+
+    One copy can't serve both the label and the other bodies. tsc keeps `var`, `function`, `class` and `enum` in an `if` body and refuses them after a label, so a shared copy would either refuse valid `if` bodies or keep invalid labelled ones. `_single_statement` copies `statement` rather than holding `_statement_without_declaration` in a choice, so a body's statement still reduces through one hidden rule, as it does today.
+  - **Grammar,** in `packages/typescript/grammar.sittir.ts`, beside V5's constants and rules:
+    ```ts
+    const SINGLE_STATEMENT_BODY = 'ECMAScript IfStatement and IterationStatement: the body is a Statement, never a lexical or `using` declaration, an import or an export; TypeScript also allows no type alias, interface, namespace, ambient or import-alias declaration there (tsc TS1156, TS1235, TS1184, TS1232)';
+    const WITH_BODY = 'ECMAScript WithStatement: the body is a Statement, as an if or loop body is; tsc refuses every `with` (TS1101 in strict code, TS2410)';
+    const LABELLED_ITEM = 'ECMAScript LabelledItem: a label takes a Statement, or outside strict code a function declaration; TypeScript takes no declaration after a label, `var` and functions included (tsc TS1344)';
+    const EXPORTED_USING = 'TypeScript ExportDeclaration: neither `export` nor `export default` takes a `using` or `await using` declaration (tsc TS1491, TS1495, TS1005)';
+    const ifBody = (text: string, declared: string) => ({ text, form: ['if', { symbol: 'parenthesized_expression' }, { symbol: declared }], kind: 'if_statement', production: SINGLE_STATEMENT_BODY });
+    const labelled = (text: string, declared: string) => ({ text, form: [{ symbol: 'identifier' }, ':', { symbol: declared }], kind: 'labeled_statement', production: LABELLED_ITEM });
+    const IF_BODY_WITNESSES = [
+    	ifBody('if (x) const y = 1;\n', 'lexical_declaration'),
+    	ifBody('if (x) using d = f();\n', 'using_declaration'),
+    	ifBody('if (x) type T = number;\n', 'type_alias_declaration'),
+    	ifBody('if (x) interface I {}\n', 'interface_declaration'),
+    	ifBody('if (x) namespace N {}\n', 'internal_module'),
+    	ifBody('if (x) module M {}\n', 'module'),
+    	ifBody('if (x) declare const y: number;\n', 'ambient_declaration'),
+    	ifBody('if (x) import A = B;\n', 'import_alias'),
+    	ifBody('if (x) export const y = 1;\n', 'export_statement'),
+    	ifBody("if (x) import y from 'z';\n", 'import_statement')
+    ] as const;
+    const ELSE_BODY_WITNESSES = [{ text: 'if (x) {} else const y = 1;\n', form: ['else', { symbol: 'lexical_declaration' }], kind: 'else_clause', production: SINGLE_STATEMENT_BODY }] as const;
+    const FOR_BODY_WITNESSES = [{ text: 'for (;;) const y = 1;\n', form: ['for', '(', { symbol: 'empty_statement' }, { symbol: 'empty_statement' }, ')', { symbol: 'lexical_declaration' }], kind: 'for_statement', production: SINGLE_STATEMENT_BODY }] as const;
+    const FOR_IN_BODY_WITNESSES = [{ text: 'for (const k of [1]) const y = 1;\n', form: ['for', { symbol: '_for_header' }, { symbol: 'lexical_declaration' }], kind: 'for_in_statement', production: SINGLE_STATEMENT_BODY }] as const;
+    const WHILE_BODY_WITNESSES = [{ text: 'while (x) const y = 1;\n', form: ['while', { symbol: 'parenthesized_expression' }, { symbol: 'lexical_declaration' }], kind: 'while_statement', production: SINGLE_STATEMENT_BODY }] as const;
+    const DO_BODY_WITNESSES = [{ text: 'do const y = 1; while (x);\n', form: ['do', { symbol: 'lexical_declaration' }, 'while', { symbol: 'parenthesized_expression' }], kind: 'do_statement', production: SINGLE_STATEMENT_BODY }] as const;
+    const WITH_BODY_WITNESSES = [{ text: 'with (o) const y = 1;\n', form: ['with', { symbol: 'parenthesized_expression' }, { symbol: 'lexical_declaration' }], kind: 'with_statement', production: WITH_BODY }] as const;
+    const LABELLED_WITNESSES = [
+    	labelled('L: using d = f();\n', 'using_declaration'),
+    	labelled('L: var y = 1;\n', 'variable_declaration'),
+    	labelled('L: function g() {}\n', 'function_declaration'),
+    	labelled('L: class C {}\n', 'class_declaration')
+    ] as const;
+    const EXPORTED_USING_WITNESSES = [
+    	{ text: 'export using d = f();\n', form: ['export', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING },
+    	{ text: 'export await using d = f();\n', form: ['export', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING },
+    	{ text: 'export default using d = f();\n', form: ['export', 'default', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING }
+    ] as const;
+    const moduleItems = () => [match('export_statement'), match('import_statement')];
+
+    if_statement: reauthored('accepts-invalid-syntax', IF_BODY_WITNESSES, ($, original) => edit(original, { '2/consequence:': $._single_statement })),
+    else_clause: reauthored('accepts-invalid-syntax', ELSE_BODY_WITNESSES, ($, original) => edit(original, { 1: $._single_statement })),
+    for_in_statement: reauthored('accepts-invalid-syntax', FOR_IN_BODY_WITNESSES, ($, original) => edit(original, { '3/body:': $._single_statement })),
+    while_statement: reauthored('accepts-invalid-syntax', WHILE_BODY_WITNESSES, ($, original) => edit(original, { '2/body:': $._single_statement })),
+    do_statement: reauthored('accepts-invalid-syntax', DO_BODY_WITNESSES, ($, original) => edit(original, { '1/body:': $._single_statement })),
+    with_statement: reauthored('accepts-invalid-syntax', WITH_BODY_WITNESSES, ($, original) => edit(original, { '2/body:': $._single_statement })),
+    labeled_statement: reauthored('accepts-invalid-syntax', LABELLED_WITNESSES, ($, original) => edit(original, { '2/body:': $._statement_without_declaration })),
+    _single_statement: vocabulary(($) => edit(copy('statement', { name: '_single_statement' }), { 4: $._single_statement_declaration, '.': narrow.except(...moduleItems()) })),
+    _single_statement_declaration: vocabulary(() =>
+    	edit(copy('declaration', { name: '_single_statement_declaration' }), {
+    		'.': narrow.except(match('lexical_declaration'), match('using_declaration'), match('type_alias_declaration'), match('interface_declaration'), match('module'), match('internal_module'), match('ambient_declaration'), match('import_alias'))
+    	})
+    ),
+    _statement_without_declaration: vocabulary(() => edit(copy('statement', { name: '_statement_without_declaration' }), { '.': narrow.except(match('declaration'), ...moduleItems()) })),
+    ```
+    Three rules the layer already has change:
+    - `for_statement`'s witnesses become `[...FOR_INITIALIZER_WITNESSES, ...FOR_BODY_WITNESSES]`, and its edit gains `'6/body:': $._single_statement`.
+    - `export_statement` declares its causes as a list, as `public_field_definition` does: `[['rejects-valid-syntax', <its export type * witness, unchanged>], ['accepts-invalid-syntax', EXPORTED_USING_WITNESSES]]`. Its body is unchanged.
+    - `export_statement_default`'s `edits:` entries `'1/2/0'` and `'1/2/1/1/0'` hold `{ type: 'SYMBOL', name: '_declaration_without_using' }` where they hold `declaration`. Those two literal symbols, not the redefinition's `field('declaration', $.declaration)`, are what the parser gets (the glossary's "`export_statement_default` unfielded declaration arms").
+  - **Paths.**
+    - Each path names the body field's member in upstream's rule, which typescript takes unchanged from tree-sitter-javascript 0.25.0: `if_statement` 2 (`consequence`), `for_statement` 6, `for_in_statement` 3, `while_statement` 2, `do_statement` 1, `with_statement` 2 and `labeled_statement` 2. A path passes through the `prec.right` around `do_statement` and the `prec.dynamic` around `labeled_statement`.
+    - `else_clause`'s statement is member 1 with no field upstream. The layer's `else_clause: { 1: field('body') }` names it afterwards.
+    - `4` in `_single_statement` is `statement`'s `declaration` member, as in V5.
+    - All are read from upstream's `grammar.json`, not run.
+    - Edits already addressing these rules keep their paths, since each redefinition changes only the body's symbol: `labeled_statement`'s `0/label:` in `grammar.bindings.ts`, `for_in_statement`'s `1/0`, and `do_statement`'s terminator.
+  - **Cause.** `accepts-invalid-syntax`, as V5's. Each witness's form is one the upstream rule derives (through `statement` and `declaration`, both hidden upstream) and the edited rule doesn't, since no copy holds the refused kinds.
+    - `FOR_INITIALIZER_WITNESSES` and `_for_header`'s witnesses end in `{ symbol: 'statement' }`, which the edited rules no longer derive either, so they still pass.
+    - The copies are `vocabulary` helpers without `serves`, reached only by witness-verified reauthorings and verified helpers.
+    - `_declaration_without_using` is now also reached through enrich's `export_statement_default` variants from `export_statement`. Not checked: that the gate walks that reach to `export_statement`'s witnessed causes.
+  - **Bindings.** Lines 258–259 name the exported declaration by its supertype, `(declaration)`, and a supertype query matches only where that supertype's hidden node wraps the child (the authoring spec §5.1). So they name the copy:
+    ```scheme
+    (export_statement_default_declaration (_declaration_without_using) @declaration)
+    (export_statement_default_declaration (export_statement_default_declaration_default_kw (_declaration_without_using) @declaration))
+    ```
+    - tree-sitter's query parser takes a hidden supertype's name: on the branch head's `parser.wasm`, `(_class_body_member)` matches, while `(_layout)` is refused as a bad node name. Not checked: that the bindings compiler resolves one in a claim, which no grammar's bindings do today. A refusal there is stop 6, and only the `export` part waits.
+    - No other claim names `statement` or `declaration` at these sites: the body captures go through `statement_block` or `(_)`.
+  - **Parse.** A pattern scan of the typescript corpus at the branch head finds none of the refused forms, so no corpus tree should change; any change is stop 2. The refused texts parse with an error, whose recovered tree isn't predicted. A tree-sitter conflict is stop 8.
+  - **Parser size and states.**
+    - Before is V5's commit, whose regen records its numbers. The pre-V5 reference is the branch head 37a772314, in V5's row (`STATE_COUNT` 7766).
+    - The three copies should add three symbols and three supertypes; not measured.
+    - The regen compares `STATE_COUNT`, `LARGE_STATE_COUNT`, `SYMBOL_COUNT`, `SUPERTYPE_COUNT`, `parser.c` and `parser.wasm` against V5's commit, and sends them to brainstorm with the sha.
+    - A rise of more than 10% in `STATE_COUNT` is a stop: the numbers go to brainstorm before engine-api commits.
+    - A body's statement reduces through one hidden rule, and a declaration in it through two, as today, so the parse does no more work per statement (not measured). Read and build do no new work.
+  - **API rows:**
+    - `_single_statement`, `_single_statement_declaration` and `_statement_without_declaration` are new supertypes, each with a public type and kind enum, as V5's are. The names aren't checked.
+    - The bodies of `if`, `else`, `for`, `for…in`, `while`, `do` and `with` hold `_single_statement`, a label's body holds `_statement_without_declaration`, and `export`'s declaration holds `_declaration_without_using`. Each slot's type leaves out the refused kinds and the portable paths they read. The regen's portable diff lists those paths; they aren't listed here.
+  - **Tests, red first:**
+    - `packages/typescript/tests/acceptance.test.ts` gains `describe('declarations in a one-statement body')`, in the file's `errorsOf` form.
+      - It rejects every witness text above, and `for (const k in o) const y = 1;\n`. All are red at the branch head.
+      - It accepts `if (x) var y = 1;\n`, `if (x) function g() {}\n`, `if (x) class C {}\n`, `if (x) enum E { A }\n`, `if (x) { const y = 1; }\n`, `if (x) L: f();\n`, `L: { const y = 1; }\n`, `export const y = 1;\n`, `export default class {}\n`, `export import A = B;\n` and `namespace N { export const y = 1; }\n`. tsc 7.1.0-beta and 6.0.3 accept all eleven (checked).
+    - `packages/typescript/tests/portable-read.test.ts` reads `export const y = 1;` as `statement.export` with `declaration.variable.constant` in `declaration`, and `export default function g() {}` with its function in `declaration` (a named one: an anonymous default reads as a value). These pin lines 258–259 through the rename.
+  - **Placement:** on the rule-library branch, its own commit after V5's, the next in engine-api's queue: the grammar, the bindings, the tests and the regenerated outputs.
+  - **Not in this row:** tsc refuses an empty `if` body, `if (x);` (TS1313), which upstream accepts. A case clause's own items also take import and export, which tsc refuses: `case 1: export const y = 1;` is TS1184 and `case 1: import y from 'z';` is TS1232. V5's `_case_clause_statement` could leave them out as `_single_statement` does. Both were reported to brainstorm on 2026-12-07 and aren't ruled.
 
 ### E: a comma with no meaning to name
 
