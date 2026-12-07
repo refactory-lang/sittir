@@ -1,8 +1,27 @@
 import { describe, expect, it } from 'vitest';
-import { parsePerf, pinnedCpus, workerCommand } from '../src/profile/paired-launch.ts';
+import { parsePerf, pinnedCpus, runCapped, workerCommand } from '../src/profile/paired-launch.ts';
 
-const linux = (isolated: string) => ({ platform: 'linux' as const, isolated: () => isolated, perf: () => null });
-const mac = { platform: 'darwin' as const, isolated: () => '', perf: () => null };
+const linux = (isolated: string) => ({ platform: 'linux' as const, isolated: () => isolated, perf: () => null, memory: 2 ** 34 });
+const mac = { platform: 'darwin' as const, isolated: () => '', perf: () => null, memory: 2 ** 34 };
+const MiB = 2 ** 20;
+const node = (script: string) => ({ command: process.execPath, args: ['-e', script] });
+
+describe('a worker under the resident-set cap', () => {
+	it('is killed once its resident set passes the cap, with the size it reached', async () => {
+		const run = await runCapped(node('const held = []; for (let i = 0; i < 128; i++) held.push(Buffer.alloc(16 * 2 ** 20, 1));'), { cwd: process.cwd(), env: process.env }, 256 * MiB);
+		expect(run.killedAt).toBeGreaterThan(256 * MiB);
+		expect(run.code).not.toBe(0);
+	});
+
+	it('runs to its own exit when it stays under the cap, keeping what it wrote to stderr', async () => {
+		const run = await runCapped(
+			node('const held = Buffer.alloc(64 * 2 ** 20, 1); process.stderr.write("held"); setTimeout(() => process.exit(held.length > 0 ? 3 : 4), 400);'),
+			{ cwd: process.cwd(), env: process.env },
+			1024 * MiB
+		);
+		expect(run).toEqual({ code: 3, signal: null, killedAt: null, stderr: 'held' });
+	});
+});
 
 describe('pinning the workers', () => {
 	it('takes the named CPUs on Linux', () => {
@@ -21,14 +40,14 @@ describe('pinning the workers', () => {
 	});
 
 	it('runs a pinned worker under taskset', () => {
-		expect(workerCommand('/node', ['--expose-gc', 'w.js'], { cpus: '2,3' })).toEqual({ command: 'taskset', args: ['-c', '2,3', '/node', '--expose-gc', 'w.js'] });
-		expect(workerCommand('/node', ['w.js'], { cpus: null })).toEqual({ command: '/node', args: ['w.js'] });
+		expect(workerCommand('/node', ['--expose-gc', 'w.js'], { cpus: '2,3', rssCap: 1 })).toEqual({ command: 'taskset', args: ['-c', '2,3', '/node', '--expose-gc', 'w.js'] });
+		expect(workerCommand('/node', ['w.js'], { cpus: null, rssCap: 1 })).toEqual({ command: '/node', args: ['w.js'] });
 	});
 });
 
 describe('a diagnostic run', () => {
 	it('runs a worker under perf stat, outside taskset', () => {
-		expect(workerCommand('/node', ['w.js'], { cpus: '2', perfOutput: '/o/p.csv' })).toEqual({
+		expect(workerCommand('/node', ['w.js'], { cpus: '2', rssCap: 1, perfOutput: '/o/p.csv' })).toEqual({
 			command: 'perf',
 			args: ['stat', '-e', 'instructions,context-switches', '-x,', '-o', '/o/p.csv', '--', 'taskset', '-c', '2', '/node', 'w.js']
 		});

@@ -20,6 +20,7 @@ export interface WorkerResult {
 	readonly cpu: { readonly userMicros: number; readonly systemMicros: number };
 	readonly contextSwitches: { readonly voluntary: number; readonly involuntary: number };
 	readonly wallMs: number;
+	readonly peakRssBytes: number;
 	readonly signature: string;
 	readonly byEntry?: readonly EntryHashes[];
 	readonly facts: Readonly<Record<string, string>>;
@@ -97,6 +98,7 @@ export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 				involuntary: after.involuntaryContextSwitches - usage.involuntaryContextSwitches
 			},
 			wallMs,
+			peakRssBytes: process.resourceUsage().maxRSS * 1024,
 			signature: collected.signature(),
 			...(collected.entries.length ? { byEntry: collected.entries } : {}),
 			facts: collected.facts,

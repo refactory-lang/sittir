@@ -1,7 +1,7 @@
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Conditions } from '../src/profile/paired-conditions.ts';
 import { run, type PairedSeams, type PairedSummary, type Receipt } from '../src/profile/paired.ts';
 import { appendNoiseHistory, readNoiseHistory } from '../src/profile/paired-history.ts';
@@ -16,7 +16,11 @@ interface Script {
 	readonly fail?: (call: number) => boolean;
 	readonly busy?: (call: number) => boolean;
 	readonly rows?: (request: WorkerRequest) => readonly string[];
+	readonly peak?: (request: WorkerRequest) => number;
 }
+
+const MiB = 2 ** 20;
+const MEMORY = 16 * 2 ** 30;
 
 function harness(script: Script) {
 	const out = mkdtempSync(join(tmpdir(), 'paired-run-'));
@@ -30,7 +34,7 @@ function harness(script: Script) {
 		fingerprint: () => {},
 		sameFingerprint: () => {},
 		readConditions: async () => ({ ...clean, busy: script.busy?.(conditionsRead++) ? ['rustc --crate-name peer'] : [] }),
-		host: { platform: 'darwin', isolated: () => '', perf: () => null },
+		host: { platform: 'darwin', isolated: () => '', perf: () => null, memory: MEMORY },
 		spawnWorker: async (request, launch) => {
 			launches.push(launch);
 			if (launch.perfOutput) writeFileSync(launch.perfOutput, '4000,,instructions,1,100.00,,\n7,,context-switches,1,100.00,,\n');
@@ -43,6 +47,7 @@ function harness(script: Script) {
 				cpu: { userMicros: 1, systemMicros: 1 },
 				contextSwitches: { voluntary: 2, involuntary: 3 },
 				wallMs: ms * 3,
+				peakRssBytes: script.peak?.(request) ?? 100 * MiB,
 				signature: 'same',
 				byEntry: [{ name: 'alternation', rendered: script.rendered?.(request) ?? 'same', edits: {} }],
 				facts: {},
@@ -68,6 +73,38 @@ const options = (out: string, extra: object = {}) => ({
 });
 
 const isFeature = (request: WorkerRequest) => request.tree === '/t/feature';
+
+describe("a paired run's resident sets", () => {
+	it("caps every worker at half the machine's memory", async () => {
+		const h = harness({ time: () => 100 });
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		expect(h.launches.every((launch) => launch.rssCap === MEMORY / 2)).toBe(true);
+	});
+
+	it('stops at a worker that fails, naming it', async () => {
+		const h = harness({ time: () => 100, fail: (call) => call === 5 });
+		const written: string[] = [];
+		const spy = vi.spyOn(process.stderr, 'write').mockImplementation((chunk) => written.push(String(chunk)) > 0);
+		try {
+			expect(await run(options(h.out), h.seams)).toBe(2);
+		} finally {
+			spy.mockRestore();
+		}
+		expect(written.join('')).toContain('the corpus worker of feature on regex: worker 5 exited 1');
+		expect(existsSync(join(h.out, 'summary.json'))).toBe(false);
+	});
+
+	it("records each worker's peak and tables each version's median peak", async () => {
+		const h = harness({ time: () => 100, peak: (request) => (isFeature(request) ? 300 : 100) * MiB });
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		expect(h.receipts().every((r) => r.peakRssBytes === (r.version === 'feature' ? 300 : 100) * MiB)).toBe(true);
+		expect(h.summary().peaks).toEqual([
+			{ kind: 'corpus', grammar: 'regex', version: 'master', bytes: 100 * MiB },
+			{ kind: 'corpus', grammar: 'regex', version: 'feature', bytes: 300 * MiB }
+		]);
+		expect(readFileSync(join(h.out, 'summary.md'), 'utf8')).toContain('| regex | corpus | 100.000 MiB | 300.000 MiB |');
+	});
+});
 
 describe('a paired run filtered to rows', () => {
 	const ROWS_BY_KIND: Readonly<Record<string, readonly string[]>> = {
@@ -223,7 +260,7 @@ describe('the paired run', () => {
 
 	it('pins every worker to the named CPUs on Linux, recording them', async () => {
 		const h = harness({ time: () => 100 });
-		const seams: PairedSeams = { ...h.seams, host: { platform: 'linux', isolated: () => '', perf: () => null } };
+		const seams: PairedSeams = { ...h.seams, host: { platform: 'linux', isolated: () => '', perf: () => null, memory: MEMORY } };
 		expect(await run(options(h.out, { cpus: '2-3' }), seams)).toBe(0);
 		expect(h.launches.every((launch) => launch.cpus === '2-3')).toBe(true);
 		expect(h.receipts().every((r) => r.cpus === '2-3')).toBe(true);
@@ -232,7 +269,7 @@ describe('the paired run', () => {
 
 	it('runs each worker once more under perf on Linux, apart from the timed rows', async () => {
 		const h = harness({ time: () => 100 });
-		const seams: PairedSeams = { ...h.seams, host: { platform: 'linux', isolated: () => '', perf: () => null } };
+		const seams: PairedSeams = { ...h.seams, host: { platform: 'linux', isolated: () => '', perf: () => null, memory: MEMORY } };
 		await run(options(h.out), seams);
 		const timed = h.requests.length;
 		const again = harness({ time: () => 100 });
@@ -249,7 +286,7 @@ describe('the paired run', () => {
 
 	it('reports diagnostics unsupported where perf cannot run, running nothing more', async () => {
 		const h = harness({ time: () => 100 });
-		const seams: PairedSeams = { ...h.seams, host: { platform: 'linux', isolated: () => '', perf: () => 'perf is not installed' } };
+		const seams: PairedSeams = { ...h.seams, host: { platform: 'linux', isolated: () => '', perf: () => 'perf is not installed', memory: MEMORY } };
 		expect(await run(options(h.out, { diagnose: true }), seams)).toBe(0);
 		expect(h.launches.some((launch) => launch.perfOutput)).toBe(false);
 		expect(h.requests).toHaveLength(h.receipts().length);

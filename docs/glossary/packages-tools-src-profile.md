@@ -252,7 +252,7 @@ One worker's work: what its workload reads (`WorkloadRequest`), its warmup, the 
 
 ### `packages/tools/src/profile/paired-worker.ts::WorkerResult`
 
-One worker's measurement: its batch count, each row's value per batch (keyed `<kind>.<phase>`, a time in milliseconds or a memory delta in bytes), the process CPU time, context switches and wall time of the timed batches, the hash of its output identity, each entry's render and edit hashes and the batch's facts from the first sample of each part, and the CPU, node, V8 and build profile it ran on.
+One worker's measurement: its batch count, each row's value per batch (keyed `<kind>.<phase>`, a time in milliseconds or a memory delta in bytes), the process CPU time, context switches and wall time of the timed batches, the process's largest resident set over its whole life (the kernel's high-water mark, in bytes), the hash of its output identity, each entry's render and edit hashes and the batch's facts from the first sample of each part, and the CPU, node, V8 and build profile it ran on.
 
 ### `packages/tools/src/profile/paired-worker.ts::measure`
 
@@ -312,7 +312,7 @@ What a test may stand in for: spawning a worker, the host's platform and isolate
 
 ### `packages/tools/src/profile/paired.ts::Receipt`
 
-One worker as run: version label, kind, grammar, pair (−1 for calibration), whether it is an A/A pair, its order in the pair, batch count, start and end, the readings before and after, the contamination reasons, the CPUs it was pinned to and its result file.
+One worker as run: version label, kind, grammar, pair (−1 for calibration), whether it is an A/A pair, its order in the pair, batch count, start and end, the readings before and after, the contamination reasons, the CPUs it was pinned to, its largest resident set and its result file.
 
 ### `packages/tools/src/profile/paired.ts::RowSummary`
 
@@ -324,15 +324,15 @@ One row's A/A ratios, clean and contaminated apart, and the noise floor of the c
 
 ### `packages/tools/src/profile/paired.ts::PairedSummary`
 
-A run's result: CPU, node, V8, profile and pinned CPUs, the versions, every row, the A/A control, the contaminated series with their reasons, the identity version with the entries where it differs from the base and what each version holds on them, the identity mismatches, the diagnostic runs and the trees that changed during the run.
+A run's result: CPU, node, V8, profile and pinned CPUs, the versions, every row, the A/A control, the contaminated series with their reasons, the identity version with the entries where it differs from the base and what each version holds on them, the identity mismatches, the diagnostic runs, each version's median largest resident set per kind and grammar, over every worker of that version, calibration and A/A runs included, and the trees that changed during the run.
 
 ### `packages/tools/src/profile/paired.ts::run`
 
-Measures built trees in interleaved pairs. It checks the runner is built, gates and fingerprints the trees, holds peers if asked, then calibrates each calibrated kind and grammar on the base (a rust-only kind runs on rust, when rust is among the grammars; the other kinds take one measurement). A run given rows takes only the kinds `kindsOfRows` gives, hands every worker the rows, refuses with exit 2 after calibration a row no calibrated worker reported (`rowName`), and keeps only the named rows in its pairs and A/A controls; it refuses kinds named beside rows. An A/A run times that many base-against-base pairs. An A/B run times one A/A control pair per kind on the first grammar, then each version against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's band widened by its noise floor over the earlier history and this run's clean A/A pairs so far, which are appended to the history once the run ends with the base's tree unchanged, every worker pinned as `pinnedCpus` says, each row's decision fixed at the first check that decides it, then a second control pair. With diagnostic runs asked for, each kind and grammar then runs once more for each version; those runs join no receipt, row or identity check (`diagnostics.json` and the summary's own section). A row one of whose values is zero or below has no ratio: it stays inconclusive and asks for no more pairs. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails ends the run with exit 2 and no summary. Exit 1 when the identity rule finds a mismatch (`judgeIdentity` over every worker) or a tree changed during the run; else 0.
+Measures built trees in interleaved pairs, every worker capped at half the machine's memory (`runCapped`). It checks the runner is built, gates and fingerprints the trees, holds peers if asked, then calibrates each calibrated kind and grammar on the base (a rust-only kind runs on rust, when rust is among the grammars; the other kinds take one measurement). A run given rows takes only the kinds `kindsOfRows` gives, hands every worker the rows, refuses with exit 2 after calibration a row no calibrated worker reported (`rowName`), and keeps only the named rows in its pairs and A/A controls; it refuses kinds named beside rows. An A/A run times that many base-against-base pairs. An A/B run times one A/A control pair per kind on the first grammar, then each version against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's band widened by its noise floor over the earlier history and this run's clean A/A pairs so far, which are appended to the history once the run ends with the base's tree unchanged, every worker pinned as `pinnedCpus` says, each row's decision fixed at the first check that decides it, then a second control pair. With diagnostic runs asked for, each kind and grammar then runs once more for each version; those runs join no receipt, row or identity check (`diagnostics.json` and the summary's own section). A row one of whose values is zero or below has no ratio: it stays inconclusive and asks for no more pairs. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails, a worker killed at the cap among them, ends the run with exit 2 and no summary, naming the worker's kind, version label and grammar. Exit 1 when the identity rule finds a mismatch (`judgeIdentity` over every worker) or a tree changed during the run; else 0.
 
 ### `packages/tools/src/profile/paired.ts::summaryMarkdown`
 
-The run's summary as Markdown: CPU, builds and the master reference's commit first, a "Not like for like" section before any table when an identity mismatch was found or a tree changed, the entries where the identity version differs from the base when it does, then the rows, the A/A control, the contaminated series and the diagnostic runs.
+The run's summary as Markdown: CPU, builds and the master reference's commit first, a "Not like for like" section before any table when an identity mismatch was found or a tree changed, the entries where the identity version differs from the base when it does, then the rows, the A/A control, the largest resident sets (a column per version), the contaminated series and the diagnostic runs.
 
 ### `packages/tools/src/profile/paired-reference.ts::REFERENCE_LOCK`
 
@@ -484,11 +484,11 @@ The output-identity gate over every worker of a run. Every run of a version must
 
 ### `packages/tools/src/profile/paired-launch.ts::Host`
 
-What starting a worker reads of a machine: its platform, the kernel's list of isolated cores, and why `perf stat` cannot run there (`null` when it can).
+What starting a worker reads of a machine: its platform, the kernel's list of isolated cores, why `perf stat` cannot run there (`null` when it can), and its memory in bytes.
 
 ### `packages/tools/src/profile/paired-launch.ts::Launch`
 
-How a worker is started: the CPUs it is pinned to, or none, and for a diagnostic run under `perf`, the file the counters go to.
+How a worker is started: the CPUs it is pinned to, or none, the resident set past which it is killed, and for a diagnostic run under `perf`, the file the counters go to.
 
 ### `packages/tools/src/profile/paired-launch.ts::Command`
 
@@ -497,6 +497,14 @@ A command and its arguments.
 ### `packages/tools/src/profile/paired-launch.ts::thisHost`
 
 This machine as a `Host`, reading `/sys/devices/system/cpu/isolated` where it exists.
+
+### `packages/tools/src/profile/paired-launch.ts::Capped`
+
+How a capped command ended: its exit code or signal, the resident set that passed the cap when it was killed (`null` when it ran to its own exit), and what it wrote to stderr.
+
+### `packages/tools/src/profile/paired-launch.ts::runCapped`
+
+Runs a command with stdout ignored and stderr kept, reading its resident set every 100 ms (`/proc/<pid>/status` where there is one, as on the CI runners, `ps` elsewhere) and killing it the first time that passes the cap. Under `perf` the process read is `perf`'s, not the worker's, so a diagnostic run is not held to the cap; it repeats a worker that already ran under it.
 
 ### `packages/tools/src/profile/paired-launch.ts::pinnedCpus`
 

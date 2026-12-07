@@ -1,15 +1,26 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { existsSync, readFileSync } from 'node:fs';
+import { totalmem } from 'node:os';
 
 export interface Host {
 	readonly platform: NodeJS.Platform;
 	readonly isolated: () => string;
 	readonly perf: () => string | null;
+	readonly memory: number;
 }
 
 export interface Launch {
 	readonly cpus: string | null;
+	readonly rssCap: number;
 	readonly perfOutput?: string;
+}
+
+export interface Capped {
+	readonly code: number | null;
+	readonly signal: NodeJS.Signals | null;
+	readonly killedAt: number | null;
+	readonly stderr: string;
 }
 
 export interface Counters {
@@ -23,6 +34,8 @@ export interface Command {
 }
 
 const ISOLATED = '/sys/devices/system/cpu/isolated';
+const PROC = existsSync('/proc/self/status');
+const POLL_MS = 100;
 const CPU_LIST = /^\d+(-\d+)?(,\d+(-\d+)?)*$/;
 const PERF_STAT = ['stat', '-e', 'instructions,context-switches', '-x,'];
 
@@ -39,8 +52,41 @@ function perfFailure(): string | null {
 export const thisHost: Host = {
 	platform: process.platform,
 	isolated: () => (existsSync(ISOLATED) ? readFileSync(ISOLATED, 'utf8') : ''),
-	perf: perfFailure
+	perf: perfFailure,
+	memory: totalmem()
 };
+
+function residentBytes(pid: number): number {
+	try {
+		if (!PROC) return Number(execFileSync('ps', ['-o', 'rss=', '-p', String(pid)], { encoding: 'utf8' }).trim()) * 1024;
+		const line = readFileSync(`/proc/${pid}/status`, 'utf8')
+			.split('\n')
+			.find((entry) => entry.startsWith('VmRSS:'));
+		return line === undefined ? 0 : Number(line.split(/\s+/)[1]) * 1024;
+	} catch {
+		return 0;
+	}
+}
+
+export async function runCapped(command: Command, options: { readonly cwd: string; readonly env: NodeJS.ProcessEnv }, cap: number): Promise<Capped> {
+	const child = spawn(command.command, [...command.args], { ...options, stdio: ['ignore', 'ignore', 'pipe'] });
+	let stderr = '';
+	child.stderr.setEncoding('utf8').on('data', (chunk: string) => (stderr += chunk));
+	let killedAt: number | null = null;
+	const poll = setInterval(() => {
+		if (child.pid === undefined || killedAt !== null) return;
+		const size = residentBytes(child.pid);
+		if (size <= cap) return;
+		killedAt = size;
+		child.kill('SIGKILL');
+	}, POLL_MS);
+	try {
+		const [code, signal] = (await once(child, 'close')) as [number | null, NodeJS.Signals | null];
+		return { code, signal, killedAt, stderr };
+	} finally {
+		clearInterval(poll);
+	}
+}
 
 export function pinnedCpus(named: string | undefined, host: Host = thisHost): string | null {
 	if (host.platform !== 'linux') {

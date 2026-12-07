@@ -25,6 +25,7 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(Object.keys(result.rows)).toContain('corpus.parseMs');
 		for (const times of Object.values(result.rows)) expect(times).toHaveLength(3);
 		expect(result.cpu.userMicros).toBeGreaterThan(0);
+		expect(result.peakRssBytes).toBeGreaterThan(16 * 2 ** 20);
 		expect(result.contextSwitches.voluntary + result.contextSwitches.involuntary).toBeGreaterThanOrEqual(0);
 		expect(result.signature).toMatch(/^[0-9a-f]{64}$/);
 		expect(result.byEntry?.length).toBeGreaterThan(0);

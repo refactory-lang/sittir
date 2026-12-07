@@ -1,8 +1,6 @@
-import { execFile } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { promisify } from 'node:util';
 import { stableGrammars } from '@sittir/codegen/grammars';
 import { measureBuilt } from '../built.ts';
 import { holdPeers as holdPeerWork } from './hold-peers.ts';
@@ -23,13 +21,11 @@ import {
 } from './paired-statistics.ts';
 import { appendNoiseHistory, noiseHistoryPath, readNoiseHistory, rowFloor, type NoiseEntry } from './paired-history.ts';
 import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-identity.ts';
-import { parsePerf, pinnedCpus, thisHost, workerCommand, type Counters, type Host, type Launch } from './paired-launch.ts';
+import { parsePerf, pinnedCpus, runCapped, thisHost, workerCommand, type Counters, type Host, type Launch } from './paired-launch.ts';
 import { KINDS, grammarsOf, rowName, selectedKinds, type WorkerKind } from './paired-kinds.ts';
 import { WARMUP_MS, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
 import { kindsOfRows } from './paired-workloads.ts';
 import { median } from './storage-common.ts';
-
-const execute = promisify(execFile);
 
 export interface PairedOptions {
 	readonly versions: readonly string[];
@@ -73,6 +69,7 @@ export interface Receipt {
 	readonly after: Conditions;
 	readonly contaminated: readonly string[];
 	readonly cpus: string | null;
+	readonly peakRssBytes: number;
 	readonly result: string;
 }
 
@@ -127,18 +124,18 @@ export interface PairedSummary {
 	readonly identity: Omit<IdentityVerdict, 'mismatches'>;
 	readonly mismatches: IdentityVerdict['mismatches'];
 	readonly diagnostics: readonly Diagnostic[];
+	readonly peaks: readonly { readonly kind: WorkerKind; readonly grammar: string; readonly version: string; readonly bytes: number }[];
 	readonly moved: readonly string[];
 }
 
 const WORKER = fileURLToPath(new URL('./paired-worker.js', import.meta.url));
 
+const MiB = 2 ** 20;
+
 async function spawnWorker(request: WorkerRequest, launch: Launch): Promise<WorkerResult> {
-	const { command, args } = workerCommand(process.execPath, ['--expose-gc', WORKER, JSON.stringify(request)], launch);
-	await execute(command, [...args], {
-		cwd: request.tree,
-		maxBuffer: 16 << 20,
-		env: { ...process.env, NODE_ENV: 'production' }
-	});
+	const ran = await runCapped(workerCommand(process.execPath, ['--expose-gc', WORKER, JSON.stringify(request)], launch), { cwd: request.tree, env: { ...process.env, NODE_ENV: 'production' } }, launch.rssCap);
+	if (ran.killedAt !== null) throw new Error(`its resident set reached ${Math.round(ran.killedAt / MiB)} MiB, past the cap of ${Math.round(launch.rssCap / MiB)} MiB, half the machine's memory; killed`);
+	if (ran.code !== 0) throw new Error(`it exited ${ran.code ?? ran.signal}: ${ran.stderr.trim()}`);
 	return JSON.parse(readFileSync(request.out, 'utf8')) as WorkerResult;
 }
 
@@ -182,7 +179,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	if (unmeasured !== undefined) throw new Error(`${unmeasured} measures ${KINDS[unmeasured].grammar} alone, which --grammars leaves out`);
 	if (!planned.length) throw new Error('nothing to measure');
 	const host = seams.host ?? thisHost;
-	const launch: Launch = { cpus: pinnedCpus(options.cpus, host) };
+	const launch: Launch = { cpus: pinnedCpus(options.cpus, host), rssCap: host.memory / 2 };
 	const profile = options.profile ?? (await builtProfile(base.tree, grammars[0]!));
 	const seed = options.seed ?? 1;
 	const out = options.output;
@@ -195,6 +192,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const spawn = seams.spawnWorker ?? spawnWorker;
 	const receipts: Receipt[] = [];
 	const runs: IdentityRun[] = [];
+	const peaks = new Map<string, { kind: WorkerKind; grammar: string; version: string; bytes: number[] }>();
 	let last: Conditions | undefined;
 	let machine: Pick<WorkerResult, 'cpuModel' | 'node' | 'v8'> | undefined;
 	const keep = (kind: WorkerKind, row: string): boolean => named === undefined || named.includes(rowName(kind, row));
@@ -210,16 +208,22 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		...(named !== undefined && { rows: named })
 	});
 
+	const launched = (label: string, request: WorkerRequest, using: Launch): Promise<WorkerResult> =>
+		spawn(request, using).catch((error: unknown) => {
+			throw new Error(`the ${request.kind} worker of ${label} on ${request.grammar}: ${error instanceof Error ? error.message : String(error)}`);
+		});
 	const work = async (version: Version, label: string, kind: WorkerKind, grammar: string, count: number | null, pair: number, aa: boolean, order: 0 | 1) => {
 		const before = last ?? (await conditions());
 		const result = join(out, 'results', `${kind}-${grammar}-${label}-${pair}-${order}.json`);
 		const start = new Date().toISOString();
-		const measured = await spawn(requestOf(version, kind, grammar, count, result), launch);
+		const measured = await launched(label, requestOf(version, kind, grammar, count, result), launch);
 		const end = new Date().toISOString();
 		const after = await conditions();
 		last = after;
 		const reasons = [...new Set([...contamination(before), ...contamination(after)])];
-		receipts.push({ version: label, kind, grammar, pair, aa, order, count: measured.count, start, end, before, after, contaminated: reasons, cpus: launch.cpus, result });
+		receipts.push({ version: label, kind, grammar, pair, aa, order, count: measured.count, start, end, before, after, contaminated: reasons, cpus: launch.cpus, peakRssBytes: measured.peakRssBytes, result });
+		const peak = `${kind} ${grammar} ${version.name}`;
+		peaks.set(peak, { kind, grammar, version: version.name, bytes: [...(peaks.get(peak)?.bytes ?? []), measured.peakRssBytes] });
 		writeFileSync(join(out, 'receipts.json'), JSON.stringify(receipts, null, 2) + '\n');
 		machine ??= measured;
 		runs.push({ version: version.name, kind, grammar, byEntry: measured.byEntry, facts: measured.facts });
@@ -316,7 +320,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		const entry = { version: version.name, kind, grammar, count, cpus: launch.cpus };
 		const request = requestOf(version, kind, grammar, count, `${at}.json`);
 		if (host.platform !== 'linux') {
-			const { contextSwitches } = await spawn(request, launch);
+			const { contextSwitches } = await launched(version.name, request, launch);
 			return {
 				...entry,
 				over: 'window',
@@ -329,7 +333,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		const failure = host.perf();
 		if (failure !== null) return { ...entry, over: 'process', instructions: null, contextSwitches: null, unsupported: [failure], result: null };
 		const perfOutput = `${at}.perf.csv`;
-		await spawn(request, { ...launch, perfOutput });
+		await launched(version.name, request, { ...launch, perfOutput });
 		const counters = parsePerf(readFileSync(perfOutput, 'utf8'));
 		const unsupported = Object.entries(counters)
 			.filter(([, value]) => value === null)
@@ -412,6 +416,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		identity: verdict,
 		mismatches,
 		diagnostics,
+		peaks: [...peaks.values()].map(({ bytes, ...at }) => ({ ...at, bytes: median(bytes) })),
 		moved
 	};
 	writeFileSync(join(out, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
@@ -464,6 +469,16 @@ export function summaryMarkdown(summary: PairedSummary): string {
 			lines.push(
 				`| ${c.grammar} | ${c.row} | ${c.ratios.map(percent).join(' ') || '–'} | ${c.contaminatedRatios.map(percent).join(' ') || '–'} | ${c.floor === null ? '–' : `${(c.floor * 100).toFixed(2)}%`} |`
 			);
+		lines.push('');
+	}
+	if (summary.peaks.length) {
+		const versions = summary.versions.map((version) => version.name);
+		const groups = [...new Set(summary.peaks.map((p) => `${p.grammar} | ${p.kind}`))];
+		lines.push('## Peak resident set', '', "Each worker's largest resident set, the median over its version's workers.", '', `| grammar | kind | ${versions.join(' | ')} |`, `|---|---|${versions.map(() => '---|').join('')}`);
+		for (const group of groups) {
+			const at = (version: string) => summary.peaks.find((p) => `${p.grammar} | ${p.kind}` === group && p.version === version);
+			lines.push(`| ${group} | ${versions.map((version) => amount(at(version)?.bytes ?? null, 'bytes')).join(' | ')} |`);
+		}
 		lines.push('');
 	}
 	if (summary.contaminated.length) {
