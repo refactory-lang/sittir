@@ -117,6 +117,19 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(Object.keys(calls('noedit').usPerTree).sort()).toEqual(['parse', 'render']);
 	});
 
+	it('reads memory, live trees and collections after each batch only when asked for a trajectory', () => {
+		expect(run({ kind: 'corpus', grammar: 'regex', storage: 'arena', warmupMs: 0, count: 3 }).trajectory).toBeUndefined();
+		const result = run({ kind: 'corpus', grammar: 'regex', storage: 'arena', warmupMs: 0, count: 3, trajectory: true });
+		expect(result.trajectory).toHaveLength(3);
+		for (const reading of result.trajectory!) {
+			expect(reading.rssBytes).toBeGreaterThan(16 * 2 ** 20);
+			expect(reading.heapUsedBytes).toBeGreaterThan(0);
+			expect(reading.externalBytes).toBeGreaterThan(0);
+			expect(reading.liveTrees).toBe(0);
+			for (const gc of Object.values(reading.gc)) expect(gc.n).toBeGreaterThan(0);
+		}
+	});
+
 	it('times the built side in its own kind', () => {
 		const result = run({ kind: 'built', grammar: 'regex', storage: 'object', warmupMs: 0, count: 2 });
 		expect(Object.keys(result.rows).every((row) => row.startsWith('built.'))).toBe(true);

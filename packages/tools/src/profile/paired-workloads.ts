@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { PerformanceObserver } from 'node:perf_hooks';
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { harnessScript, type NodeStorage } from './paired-gate.ts';
@@ -118,11 +120,8 @@ interface HeldModule {
 	): Promise<{ entries: number; nodes: number; leaves: number; delta: Readonly<Record<string, number>>; release(): void }>;
 }
 
-export interface WorkloadRequest {
-	readonly tree: string;
+export interface WorkloadRequest extends TreeRequest {
 	readonly kind: WorkerKind;
-	readonly grammar: string;
-	readonly storage: NodeStorage;
 	readonly gc: boolean;
 	readonly rows?: readonly string[];
 }
@@ -130,6 +129,45 @@ export interface WorkloadRequest {
 const CONSTRUCTION_STEPS = ['buildMs', 'renderMs', 'editMs', 'releaseMs', 'pipelineMs'] as const;
 
 export const scriptModule = async <T>(path: string): Promise<T> => (await import(pathToFileURL(harnessScript(path)).href)) as T;
+
+export interface TreeRequest {
+	readonly tree: string;
+	readonly grammar: string;
+	readonly storage: NodeStorage;
+}
+
+export const engineOf = async (request: TreeRequest): Promise<Engine> =>
+	((await import(pathToFileURL(`${request.tree}/packages/${request.grammar}/dist/index.js`).href)).default as { createEngine(options: { nodeStorage: NodeStorage }): Promise<Engine> }).createEngine({
+		nodeStorage: request.storage
+	});
+
+export const addonOf = <T>(request: TreeRequest): T => createRequire(import.meta.url)(`${request.tree}/packages/${request.grammar}/native/index.cjs`) as T;
+
+export interface Tally {
+	n: number;
+	ms: number;
+}
+
+export const tally = (into: Map<string, Tally>, key: string, ms: number): void => {
+	const entry = into.get(key) ?? { n: 0, ms: 0 };
+	entry.n++;
+	entry.ms += ms;
+	into.set(key, entry);
+};
+
+const GC_KINDS: Readonly<Record<number, string>> = { 1: 'minor', 2: 'major', 4: 'incremental', 8: 'weakcb' };
+
+export function observeGcs(onGc: (kind: string, ms: number) => void): PerformanceObserver {
+	const observer = new PerformanceObserver((list) => {
+		for (const entry of list.getEntries()) {
+			const detail: unknown = 'detail' in entry ? entry.detail : undefined;
+			const kind = typeof detail === 'object' && detail !== null && 'kind' in detail && typeof detail.kind === 'number' ? detail.kind : undefined;
+			onGc((kind === undefined ? undefined : GC_KINDS[kind]) ?? String(kind), entry.duration);
+		}
+	});
+	observer.observe({ entryTypes: ['gc'] });
+	return observer;
+}
 
 export const batchModule = (): Promise<BatchModule> => scriptModule<BatchModule>('scripts/ci/paired-refs/corpus-batch.mjs');
 

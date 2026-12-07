@@ -8,7 +8,7 @@ import { appendNoiseHistory, readNoiseHistory } from '../src/profile/paired-hist
 import type { BuildPath, TreeFingerprint } from '../src/profile/paired-gate.ts';
 import type { CallsRequest, CallsResult } from '../src/profile/paired-calls.ts';
 import type { Launch } from '../src/profile/paired-launch.ts';
-import type { WorkerRequest, WorkerResult } from '../src/profile/paired-worker.ts';
+import { TRAJECTORY_BATCHES, type WorkerRequest, type WorkerResult } from '../src/profile/paired-worker.ts';
 
 const clean: Conditions = { idle: 95, load1: 0.5, memoryPressure: 'normal', thermal: 'nominal', busy: [] };
 
@@ -51,8 +51,19 @@ function harness(script: Script) {
 			const call = requests.push(request);
 			if (script.fail?.(call)) throw new Error(`worker ${call} exited 1`);
 			const ms = script.time(request, call);
+			const count = request.count ?? script.count?.(request) ?? 4;
 			return {
-				count: request.count ?? script.count?.(request) ?? 4,
+				count,
+				...(request.trajectory && {
+					trajectory: Array.from({ length: count }, (_, at) => ({
+						rssBytes: (isFeature(request) ? 200 + at : 100) * MiB,
+						heapUsedBytes: 10 * MiB,
+						externalBytes: MiB,
+						arrayBuffersBytes: 0,
+						liveTrees: isFeature(request) ? at : 0,
+						gc: { minor: { n: 2, ms: 1 } }
+					}))
+				}),
 				rows: Object.fromEntries((script.rows?.(request) ?? [`${request.kind}.parseMs`]).map((row) => [row, [ms, ms, ms]])),
 				cpu: { userMicros: 1, systemMicros: 1 },
 				contextSwitches: { voluntary: 2, involuntary: 3 },
@@ -461,6 +472,53 @@ describe('the paired run', () => {
 		expect(markdown).toContain('| **parse without edits** | 9.00 | 9.00 | +0.00 |');
 		expect(markdown).toContain('| call parse engine.parse (calls/tree 1.00) | 7.00 | 8.00 | +1.00 |');
 		expect(markdown).toContain('| gc minor (per batch 2.00) | 0.50 | 0.50 | +0.00 |');
+	});
+
+	it('reads memory, live trees and collections after each batch of each kind on the named grammars for every version, apart from the timed rows', async () => {
+		const plain = harness({ time: () => 100 });
+		await run(options(plain.out, { grammars: ['regex', 'rust'] }), plain.seams);
+		const h = harness({ time: () => 100 });
+		expect(await run(options(h.out, { grammars: ['regex', 'rust'], trajectory: ['regex'] }), h.seams)).toBe(0);
+		expect(h.requests.filter((request) => request.trajectory).map((request) => [request.tree, request.kind, request.grammar, request.count, request.out])).toEqual([
+			['/t/master', 'corpus', 'regex', TRAJECTORY_BATCHES, join(h.out, 'trajectories', 'corpus-regex-master.json')],
+			['/t/feature', 'corpus', 'regex', TRAJECTORY_BATCHES, join(h.out, 'trajectories', 'corpus-regex-feature.json')]
+		]);
+		expect(h.requests).toHaveLength(plain.requests.length + 2);
+		expect(h.receipts()).toHaveLength(plain.receipts().length);
+		expect(h.summary().rows).toEqual(plain.summary().rows);
+		const last = TRAJECTORY_BATCHES - 1;
+		expect(h.summary().trajectories).toEqual([
+			{
+				version: 'master',
+				kind: 'corpus',
+				grammar: 'regex',
+				at: join(h.out, 'trajectories', 'corpus-regex-master.json'),
+				batches: TRAJECTORY_BATCHES,
+				first: { rssBytes: 100 * MiB, heapUsedBytes: 10 * MiB, externalBytes: MiB, arrayBuffersBytes: 0, liveTrees: 0, gc: { minor: { n: 2, ms: 1 } } },
+				last: { rssBytes: 100 * MiB, heapUsedBytes: 10 * MiB, externalBytes: MiB, arrayBuffersBytes: 0, liveTrees: 0, gc: { minor: { n: 2, ms: 1 } } },
+				peakRssBytes: 100 * MiB,
+				gcPerBatch: { minor: { n: 2, ms: 1 } }
+			},
+			{
+				version: 'feature',
+				kind: 'corpus',
+				grammar: 'regex',
+				at: join(h.out, 'trajectories', 'corpus-regex-feature.json'),
+				batches: TRAJECTORY_BATCHES,
+				first: { rssBytes: 200 * MiB, heapUsedBytes: 10 * MiB, externalBytes: MiB, arrayBuffersBytes: 0, liveTrees: 0, gc: { minor: { n: 2, ms: 1 } } },
+				last: { rssBytes: (200 + last) * MiB, heapUsedBytes: 10 * MiB, externalBytes: MiB, arrayBuffersBytes: 0, liveTrees: last, gc: { minor: { n: 2, ms: 1 } } },
+				peakRssBytes: (200 + last) * MiB,
+				gcPerBatch: { minor: { n: 2, ms: 1 } }
+			}
+		]);
+		const markdown = readFileSync(join(h.out, 'summary.md'), 'utf8');
+		expect(markdown).toContain('## Trajectories');
+		expect(markdown).toContain(`| regex | corpus | feature | ${TRAJECTORY_BATCHES} | 200.0 → ${200 + last}.0 (${200 + last}.0) | 10.0 → 10.0 | 1.0 → 1.0 | 0 → ${last} | minor 2.00 (1.000 ms) |`);
+	});
+
+	it('refuses a trajectory on a grammar the run does not measure', async () => {
+		const h = harness({ time: () => 100 });
+		await expect(run(options(h.out, { trajectory: ['python'] }), h.seams)).rejects.toThrow('--trajectory python names a grammar the run does not measure');
 	});
 
 	it('refuses to count native calls on a grammar the run does not measure', async () => {

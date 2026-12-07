@@ -37,7 +37,7 @@ import { appendNoiseHistory, noiseHistoryPath, readNoiseHistory, rowFloor, type 
 import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-identity.ts';
 import { parsePerf, pinnedCpus, runCapped, thisHost, workerCommand, type Counters, type Host, type Launch } from './paired-launch.ts';
 import { KINDS, grammarsOf, rowName, selectedKinds, type WorkerKind } from './paired-kinds.ts';
-import { WARMUP_MS, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
+import { TRAJECTORY_BATCHES, WARMUP_MS, type BatchReading, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
 import { kindsOfRows } from './paired-workloads.ts';
 import { median } from './storage-common.ts';
 
@@ -57,6 +57,7 @@ export interface PairedOptions {
 	readonly diagnose?: boolean;
 	readonly cpuProfile?: readonly string[];
 	readonly calls?: readonly string[];
+	readonly trajectory?: readonly string[];
 	readonly seed?: number;
 }
 
@@ -149,8 +150,33 @@ export interface PairedSummary {
 	readonly diagnostics: readonly Diagnostic[];
 	readonly peaks: readonly { readonly kind: WorkerKind; readonly grammar: string; readonly version: string; readonly bytes: number }[];
 	readonly profiles: readonly { readonly version: string; readonly kind: WorkerKind; readonly grammar: string; readonly at: string }[];
+	readonly trajectories: readonly TrajectorySummary[];
 	readonly calls: readonly CallsRun[];
 	readonly moved: readonly string[];
+}
+
+export interface TrajectorySummary {
+	readonly version: string;
+	readonly kind: WorkerKind;
+	readonly grammar: string;
+	readonly at: string;
+	readonly batches: number;
+	readonly first: BatchReading;
+	readonly last: BatchReading;
+	readonly peakRssBytes: number;
+	readonly gcPerBatch: Readonly<Record<string, { readonly n: number; readonly ms: number }>>;
+}
+
+function gcPerBatch(readings: readonly BatchReading[]): TrajectorySummary['gcPerBatch'] {
+	const sums = new Map<string, { n: number; ms: number }>();
+	for (const reading of readings)
+		for (const [kind, { n, ms }] of Object.entries(reading.gc)) {
+			const sum = sums.get(kind) ?? { n: 0, ms: 0 };
+			sum.n += n;
+			sum.ms += ms;
+			sums.set(kind, sum);
+		}
+	return Object.fromEntries([...sums].map(([kind, { n, ms }]) => [kind, { n: n / readings.length, ms: ms / readings.length }]));
 }
 
 const WORKER = fileURLToPath(new URL('./paired-worker.js', import.meta.url));
@@ -244,6 +270,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	if (!planned.length) throw new Error('nothing to measure');
 	for (const [flag, named] of [
 		['--cpu-profile', options.cpuProfile],
+		['--trajectory', options.trajectory],
 		['--calls', options.calls]
 	] as const) {
 		const unmeasured = named?.find((grammar) => !grammars.includes(grammar));
@@ -406,6 +433,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	};
 	const diagnostics: Diagnostic[] = [];
 	const profiles: PairedSummary['profiles'][number][] = [];
+	const trajectories: TrajectorySummary[] = [];
 	const callsRuns: CallsRun[] = [];
 	const measuredVersions = options.aa === undefined ? versions : [base];
 	const diagnose = async (version: Version, kind: WorkerKind, grammar: string, count: number): Promise<Diagnostic> => {
@@ -492,6 +520,24 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 					await launched(version.name, requestOf(version, kind, grammar, countOf(calibratedOn(version), kind, grammar), join(at, 'result.json')), { ...launch, cpuProfile: at });
 					profiles.push({ version: version.name, kind, grammar, at });
 				}
+		if (options.trajectory?.length) mkdirSync(join(out, 'trajectories'), { recursive: true });
+		for (const traced of options.trajectory ?? [])
+			for (const { kind, grammar } of planned.filter((entry) => entry.grammar === traced && KINDS[entry.kind].calibrated))
+				for (const version of measuredVersions) {
+					const at = join(out, 'trajectories', `${kind}-${grammar}-${version.name}.json`);
+					const readings = (await launched(version.name, { ...requestOf(version, kind, grammar, TRAJECTORY_BATCHES, at), trajectory: true }, launch)).trajectory!;
+					trajectories.push({
+						version: version.name,
+						kind,
+						grammar,
+						at,
+						batches: readings.length,
+						first: readings[0]!,
+						last: readings.at(-1)!,
+						peakRssBytes: Math.max(...readings.map((reading) => reading.rssBytes)),
+						gcPerBatch: gcPerBatch(readings)
+					});
+				}
 		if (options.calls?.length) mkdirSync(join(out, 'calls'), { recursive: true });
 		for (const grammar of options.calls ?? [])
 			for (const version of measuredVersions)
@@ -539,6 +585,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		diagnostics,
 		peaks: [...peaks.values()].map(({ bytes, ...at }) => ({ ...at, bytes: median(bytes) })),
 		profiles,
+		trajectories,
 		calls: callsRuns,
 		moved
 	};
@@ -648,6 +695,26 @@ export function summaryMarkdown(summary: PairedSummary): string {
 	if (summary.profiles.length) {
 		lines.push('## CPU profiles', '', 'One more run of each worker under the CPU profiler, apart from the timed pairs.', '', '| grammar | kind | version | profiles in |', '|---|---|---|---|');
 		for (const p of summary.profiles) lines.push(`| ${p.grammar} | ${p.kind} | ${p.version} | ${p.at} |`);
+		lines.push('');
+	}
+	if (summary.trajectories.length) {
+		const mib = (bytes: number): string => (bytes / MiB).toFixed(1);
+		lines.push(
+			'## Trajectories',
+			'',
+			'One more run of each worker, apart from the timed pairs, reading after each of its batches the memory in MiB, the native trees still live and the garbage collections by kind (count per batch, and milliseconds per batch).',
+			'',
+			'| grammar | kind | version | batches | resident set, first → last (peak) | heap used, first → last | external, first → last | live trees, first → last | collections per batch |',
+			'|---|---|---|---|---|---|---|---|---|'
+		);
+		for (const t of summary.trajectories) {
+			const collections = Object.entries(t.gcPerBatch)
+				.sort(([a], [b]) => a.localeCompare(b))
+				.map(([kind, { n, ms }]) => `${kind} ${n.toFixed(2)} (${ms.toFixed(3)} ms)`);
+			lines.push(
+				`| ${t.grammar} | ${t.kind} | ${t.version} | ${t.batches} | ${mib(t.first.rssBytes)} → ${mib(t.last.rssBytes)} (${mib(t.peakRssBytes)}) | ${mib(t.first.heapUsedBytes)} → ${mib(t.last.heapUsedBytes)} | ${mib(t.first.externalBytes)} → ${mib(t.last.externalBytes)} | ${t.first.liveTrees ?? '–'} → ${t.last.liveTrees ?? '–'} | ${collections.join(', ') || 'none'} |`
+			);
+		}
 		lines.push('');
 	}
 	if (summary.calls.length)

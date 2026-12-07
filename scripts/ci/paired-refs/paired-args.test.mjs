@@ -3,7 +3,7 @@ import test from 'node:test';
 import { pairedArgs } from './paired-args.mjs';
 
 const refs = (extra = {}) => ({ profile: 'release', baseCodeEqualsMaster: false, candidates: {}, ...extra });
-const run = (extra = {}) => ({ refs: refs(), trees: '/t', arena: true, arenaOnly: false, identity: 'base', rows: [], profiled: [], called: [], ...extra });
+const run = (extra = {}) => ({ refs: refs(), trees: '/t', arena: true, arenaOnly: false, identity: 'base', rows: [], profiled: [], traced: [], called: [], ...extra });
 const after = (args, flag) => {
 	const at = args.indexOf(flag);
 	if (at < 0) return undefined;
@@ -67,6 +67,11 @@ test('decides only named rows, with no forced collection unless they ask for it,
 	assert.equal(after(args, '--gc'), undefined);
 	assert.deepEqual(after(args, '--cpu-profile'), ['rust']);
 	assert.equal(after(args, '--calls'), undefined);
+	assert.equal(after(args, '--trajectory'), undefined);
+});
+
+test('reads trajectories on named grammars', () => {
+	assert.deepEqual(after(pairedArgs(run({ traced: ['regex', 'rust'] })), '--trajectory'), ['regex', 'rust']);
 });
 
 test('counts native calls on named grammars', () => {

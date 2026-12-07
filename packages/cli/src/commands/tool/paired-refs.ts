@@ -18,13 +18,14 @@ export const pairedRefs: CommandModule = {
 			.option('--cpus <list>', 'On Linux, pin every worker to these CPUs with taskset (the isolated cores when the kernel has some and none is named)')
 			.option('--diagnose', 'After the timed pairs, run each worker once more for instructions retired and context switches (perf stat on Linux; context switches alone elsewhere)')
 			.option('--cpu-profile <grammars...>', "After the timed pairs, run each worker kind on these grammars once more for every version under node's CPU profiler, the profiles under profiles/ in the output")
+			.option('--trajectory <grammars...>', 'After the timed pairs, run each worker kind on these grammars once more for every version, reading after each of its batches the memory, the native trees still live and the garbage collections by kind, the readings under trajectories/ in the output')
 			.option('--calls <grammars...>', "After the timed pairs, run the corpus batch on these grammars once more for every version in each edit mode (joint, split, noedit), every native export wrapped and timed, and the garbage collections counted by kind")
 			.option('--seed <n>', 'The bootstrap seed', '1')
 			.requiredOption('--output <dir>', 'Where receipts, raw samples and the summary are written')
 			.action(
 				async (
 					versions: string[],
-					opts: { versus?: string[]; grammars?: string[]; kinds?: string[]; rows?: string[]; gc?: boolean; identity?: string; aa?: string; profile?: string; holdPeers?: boolean; cpus?: string; diagnose?: boolean; cpuProfile?: string[]; calls?: string[]; seed: string; output: string }
+					opts: { versus?: string[]; grammars?: string[]; kinds?: string[]; rows?: string[]; gc?: boolean; identity?: string; aa?: string; profile?: string; holdPeers?: boolean; cpus?: string; diagnose?: boolean; cpuProfile?: string[]; trajectory?: string[]; calls?: string[]; seed: string; output: string }
 				) => {
 					const { pairedRefs: run } = await import('@sittir/tools');
 					process.exitCode = await run({
@@ -41,6 +42,7 @@ export const pairedRefs: CommandModule = {
 						cpus: opts.cpus,
 						diagnose: opts.diagnose,
 						cpuProfile: opts.cpuProfile,
+						trajectory: opts.trajectory,
 						calls: opts.calls,
 						seed: Number(opts.seed),
 						output: opts.output

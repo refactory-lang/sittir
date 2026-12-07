@@ -1,10 +1,8 @@
 import { writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { performance, PerformanceObserver } from 'node:perf_hooks';
+import { performance } from 'node:perf_hooks';
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
-import type { NodeStorage } from './paired-gate.ts';
-import { batchModule, corpusEntries, scriptModule, type Engine } from './paired-workloads.ts';
+import { addonOf, batchModule, corpusEntries, engineOf, observeGcs, scriptModule, tally, type Tally, type TreeRequest } from './paired-workloads.ts';
 
 export type CallsMode = 'joint' | 'split' | 'noedit';
 
@@ -16,10 +14,7 @@ export const CALLS_WINDOW_MS = 3000;
 
 const CALLS_MIN_BATCHES = 50;
 
-export interface CallsRequest {
-	readonly tree: string;
-	readonly grammar: string;
-	readonly storage: NodeStorage;
+export interface CallsRequest extends TreeRequest {
 	readonly mode: CallsMode;
 	readonly warmupMs: number;
 	readonly windowMs: number;
@@ -43,24 +38,10 @@ export interface CallsRun {
 	readonly result: CallsResult;
 }
 
-const GC_KINDS: Readonly<Record<number, string>> = { 1: 'minor', 2: 'major', 4: 'incremental', 8: 'weakcb' };
-
 const PHASES: Readonly<Record<CallsMode, readonly string[]>> = {
 	joint: ['parse', 'render', 'edit', 'release'],
 	split: ['parse', 'render', 'read', 'set', 'release'],
 	noedit: ['parse', 'render']
-};
-
-interface Tally {
-	n: number;
-	ms: number;
-}
-
-const tally = (into: Map<string, Tally>, key: string, ms: number): void => {
-	const entry = into.get(key) ?? { n: 0, ms: 0 };
-	entry.n++;
-	entry.ms += ms;
-	into.set(key, entry);
 };
 
 export async function measureCalls(request: CallsRequest): Promise<CallsResult> {
@@ -81,28 +62,17 @@ export async function measureCalls(request: CallsRequest): Promise<CallsResult> 
 			}
 		};
 	};
-	const native = createRequire(import.meta.url)(`${request.tree}/packages/${request.grammar}/native/index.cjs`) as Record<string, unknown> & {
-		readonly SittirEngine: { readonly prototype: Record<string, unknown> };
-	};
+	const native = addonOf<Record<string, unknown> & { readonly SittirEngine: { readonly prototype: Record<string, unknown> } }>(request);
 	for (const name of Object.keys(native)) if (name !== 'SittirEngine') wrap(native, name, name);
 	const prototype = native.SittirEngine.prototype;
 	for (const name of Object.getOwnPropertyNames(prototype)) if (name !== 'constructor' && typeof Object.getOwnPropertyDescriptor(prototype, name)?.value === 'function') wrap(prototype, name, `engine.${name}`);
-	const language = (await import(pathToFileURL(`${request.tree}/packages/${request.grammar}/dist/index.js`).href)).default as {
-		createEngine(options: { nodeStorage: NodeStorage }): Promise<Engine>;
-	};
-	const engine = await language.createEngine({ nodeStorage: request.storage });
+	const engine = await engineOf(request);
 	const batches = await batchModule();
 	const { cpuModel } = await scriptModule<{ cpuModel(): string }>('scripts/ci/arena-benchmark-cpu.mjs');
 	const sources = corpusEntries(request.grammar).map((entry) => entry.source);
-	const observer = new PerformanceObserver((list) => {
-		if (!recording) return;
-		for (const entry of list.getEntries()) {
-			const detail: unknown = 'detail' in entry ? entry.detail : undefined;
-			const kind = typeof detail === 'object' && detail !== null && 'kind' in detail && typeof detail.kind === 'number' ? detail.kind : undefined;
-			tally(gcs, (kind === undefined ? undefined : GC_KINDS[kind]) ?? String(kind), entry.duration);
-		}
+	const observer = observeGcs((kind, ms) => {
+		if (recording) tally(gcs, kind, ms);
 	});
-	observer.observe({ entryTypes: ['gc'] });
 	const time: Record<string, number> = Object.fromEntries(PHASES[request.mode].map((name) => [name, 0]));
 	const timed = <T>(name: string, step: () => T): T => {
 		phase = name;

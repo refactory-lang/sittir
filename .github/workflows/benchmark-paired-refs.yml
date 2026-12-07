@@ -51,6 +51,11 @@ on:
         type: string
         required: false
         default: ''
+      trajectory:
+        description: Grammars, space-separated, on which every worker the run times runs once more for every version, reading after each batch the memory, the native trees still live and the garbage collections by kind, after the timed pairs (paired-refs --trajectory); empty reads none
+        type: string
+        required: false
+        default: ''
       calls:
         description: Grammars, space-separated, on which the corpus batch runs once more for every version in each edit mode with every native call timed, after the timed pairs (paired-refs --calls); empty counts none
         type: string
@@ -211,6 +216,7 @@ jobs:
           IDENTITY: ${{ inputs.identity }}
           ROWS: ${{ inputs.rows }}
           BUILT_PROFILE: ${{ inputs.built-profile }}
+          TRAJECTORY: ${{ inputs.trajectory }}
           CALLS: ${{ inputs.calls }}
         run: |
           node scripts/ci/paired-refs/paired-args.mjs "$RUNNER_TEMP/paired-refs/refs.json" "$RUNNER_TEMP/trees" > "$RUNNER_TEMP/paired-refs/args.txt"

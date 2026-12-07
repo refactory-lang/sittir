@@ -2,16 +2,26 @@ import { writeFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
-import type { NodeStorage } from './paired-gate.ts';
-import { scriptModule, workload, type Engine, type EntryHashes, type Sample, type Workload, type WorkloadRequest } from './paired-workloads.ts';
+import { addonOf, engineOf, observeGcs, scriptModule, tally, workload, type EntryHashes, type Sample, type Tally, type Workload, type WorkloadRequest } from './paired-workloads.ts';
 
 export const WINDOW_MS = 2000;
 export const WARMUP_MS = 2000;
+export const TRAJECTORY_BATCHES = 150;
 
 export interface WorkerRequest extends WorkloadRequest {
 	readonly warmupMs: number;
 	readonly count: number | null;
 	readonly out: string;
+	readonly trajectory?: boolean;
+}
+
+export interface BatchReading {
+	readonly rssBytes: number;
+	readonly heapUsedBytes: number;
+	readonly externalBytes: number;
+	readonly arrayBuffersBytes: number;
+	readonly liveTrees: number | null;
+	readonly gc: Readonly<Record<string, Tally>>;
 }
 
 export interface WorkerResult {
@@ -28,6 +38,7 @@ export interface WorkerResult {
 	readonly node: string;
 	readonly v8: string;
 	readonly buildProfile: string | undefined;
+	readonly trajectory?: readonly BatchReading[];
 }
 
 const windowMs = (): number => Number(process.env['SITTIR_PAIRED_WINDOW_MS'] ?? WINDOW_MS);
@@ -51,6 +62,29 @@ function collector(request: WorkerRequest, hash: (value: unknown) => string) {
 	return { rows, entries, facts, take, signature: () => hash([identities.get('window'), identities.get('after') ?? null]) };
 }
 
+function trajectoryOf(request: WorkerRequest) {
+	const addon = addonOf<{ liveTreeCount?(): number }>(request);
+	const readings: BatchReading[] = [];
+	let gcs = new Map<string, Tally>();
+	const observer = observeGcs((kind, ms) => tally(gcs, kind, ms));
+	return {
+		readings,
+		read: (): void => {
+			const memory = process.memoryUsage();
+			readings.push({
+				rssBytes: memory.rss,
+				heapUsedBytes: memory.heapUsed,
+				externalBytes: memory.external,
+				arrayBuffersBytes: memory.arrayBuffers,
+				liveTrees: addon.liveTreeCount?.() ?? null,
+				gc: Object.fromEntries(gcs)
+			});
+			gcs = new Map();
+		},
+		stop: (): void => observer.disconnect()
+	};
+}
+
 async function warmUp(request: WorkerRequest, load: Workload, take: (sample: Sample) => void): Promise<void> {
 	const batch = load.warmup ?? (load.calibrated ? (at: number) => take(load.sample(at)) : undefined);
 	if (batch === undefined) return;
@@ -65,14 +99,12 @@ async function warmUp(request: WorkerRequest, load: Workload, take: (sample: Sam
 export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 	const { hash } = await scriptModule<{ hash(value: unknown): string }>('scripts/ci/paired-refs/corpus-batch.mjs');
 	const { cpuModel } = await scriptModule<{ cpuModel(): string }>('scripts/ci/arena-benchmark-cpu.mjs');
-	const language = (await import(pathToFileURL(`${request.tree}/packages/${request.grammar}/dist/index.js`).href)).default as {
-		createEngine(options: { nodeStorage: NodeStorage }): Promise<Engine>;
-	};
-	const engine = await language.createEngine({ nodeStorage: request.storage });
+	const engine = await engineOf(request);
 	try {
 		const load = await workload(request, engine);
 		const collected = collector(request, hash);
 		await warmUp(request, load, (sample) => collected.take('window', sample, false));
+		const trajectory = request.trajectory ? trajectoryOf(request) : undefined;
 		const usage = process.resourceUsage();
 		const start = performance.now();
 		let count = 0;
@@ -81,6 +113,7 @@ export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 				collected.take('window', load.sample(count), true);
 				count++;
 				await nextTurn();
+				trajectory?.read();
 			}
 		} else {
 			collected.take('window', await load.measure(), true);
@@ -88,6 +121,7 @@ export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 		}
 		const wallMs = performance.now() - start;
 		const after = process.resourceUsage();
+		trajectory?.stop();
 		if (load.calibrated && load.after) for (const sample of await load.after(count)) collected.take(sample.part ?? 'after', sample, true);
 		return {
 			count,
@@ -105,7 +139,8 @@ export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 			cpuModel: cpuModel(),
 			node: process.version,
 			v8: process.versions.v8,
-			buildProfile: engine.diagnostics.buildProfile
+			buildProfile: engine.diagnostics.buildProfile,
+			...(trajectory && { trajectory: trajectory.readings })
 		};
 	} finally {
 		engine.dispose();
