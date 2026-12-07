@@ -22,7 +22,10 @@ The scripts in this directory:
 - `halve.mjs` writes the malformed corpus: each source of a fetched corpus cut to its first half of lines, as an editor holds a file mid-edit;
 - `analyze.mjs <out.jsonl>` prints the census tables;
 - `admitted.mjs <out.jsonl>` joins each slot's observed leaf kinds with the kinds the slot admits in `packages/<grammar>/.sittir/node-model.json5`: the rule each slot value names, through supertypes, kept where it is a variable-text leaf (`pattern` or `lexedPattern`) or an alias stored as one; an alias holder's slots are its storage's. Kind ids resolve to rule names through the grammar's generated `KIND_NAMES`;
+- `slot-contract.mjs` is that slot-contract lookup, which `admitted.mjs` and the candidates probe (`../2026-12-07-textref-candidates/`) share;
 - `retention.mts` measures what a kept leaf text or leaf node retains after its tree is released.
+
+With `SITTIR_CENSUS_LEAVES=<file>` the census also writes each leaf and captured-text cell's facts, one line each, which the candidates probe lays out.
 
 `report.md` holds every table for the runs below. The corpora: the five paired-run corpora; matter.js and next.js at the commits `scripts/ci/paired-refs/reference/corpora.json` pins, fetched with `fetch-corpora.py` as the November census was (`.ts`, `.mts` and `.cts` files, no declaration files); and matter.js halved.
 

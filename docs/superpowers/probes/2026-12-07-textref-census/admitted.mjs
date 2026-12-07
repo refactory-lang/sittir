@@ -9,39 +9,8 @@
 // grammar and corpus, the leaf cells whose slot admits one leaf kind, and
 // every observed kind the model does not admit at its slot.
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { admitted, modelOf } from './slot-contract.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '../../../..');
-const LEAF = new Set(['pattern', 'lexedPattern']);
-const models = new Map();
-const modelOf = (grammar) => {
-	if (!models.has(grammar)) {
-		const model = JSON.parse(readFileSync(join(root, `packages/${grammar}/.sittir/node-model.json5`), 'utf8'));
-		const types = readFileSync(join(root, `packages/${grammar}/src/types.ts`), 'utf8');
-		const start = types.indexOf('export const KIND_NAMES');
-		const names = new Map([...types.slice(start, types.indexOf(']);', start)).matchAll(/\[(\d+), '([^']*)'\]/g)].map(([, id, name]) => [id, name]));
-		models.set(grammar, { nodes: new Map(model.nodes.map((node) => [node.kind, node])), names });
-	}
-	return models.get(grammar);
-};
-const leavesUnder = (nodes, kind, out = new Set(), seen = new Set()) => {
-	if (seen.has(kind)) return out;
-	seen.add(kind);
-	const node = nodes.get(kind);
-	if (node === undefined) return out;
-	if (LEAF.has(node.modelType) || (node.modelType === 'alias' && LEAF.has(nodes.get(node.aliasStorage)?.modelType))) out.add(kind);
-	for (const sub of node.subtypes ?? []) leavesUnder(nodes, sub, out, seen);
-	return out;
-};
-const admitted = (nodes, holder, key) => {
-	const node = nodes.get(holder);
-	const slot = (node?.modelType === 'alias' ? nodes.get(node.aliasStorage) : node)?.slots?.find((s) => `_${s.name}` === key);
-	if (slot === undefined) return undefined;
-	const out = new Set();
-	for (const value of slot.values ?? []) if ((value.name ?? value.parseKind) !== undefined) leavesUnder(nodes, value.name ?? value.parseKind, out);
-	return out;
-};
 const n = (value) => value.toLocaleString('en-US');
 const pct = (part, whole) => (whole ? `${((100 * part) / whole).toFixed(1)}%` : '–');
 const sum = (values) => values.reduce((total, value) => total + value, 0);

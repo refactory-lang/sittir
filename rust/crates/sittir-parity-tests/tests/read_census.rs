@@ -12,7 +12,9 @@
 //! appends one JSON line; `analyze.mjs` in the probe's directory turns the
 //! lines into the report. The `textref` section is the text-reference census
 //! (`docs/superpowers/probes/2026-12-07-textref-census/`), read by that
-//! probe's own `analyze.mjs`.
+//! probe's own `analyze.mjs`. `SITTIR_CENSUS_LEAVES=<file>` also writes each
+//! leaf and captured-text cell's facts, one line each, for the lookup probe
+//! of the text-reference candidates.
 #![cfg(feature = "arena")]
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -134,6 +136,14 @@ struct TextRefCensus {
     /// The source chunk every side record names, for the read being walked.
     #[serde(skip)]
     sources: HashSet<u32>,
+    /// Where `SITTIR_CENSUS_LEAVES` names a file, one line per leaf and
+    /// captured-text cell, in walk order: `form source holder holder-kind
+    /// holder-start slot-key kind start end`, a captured text's kind 0.
+    #[serde(skip)]
+    leaves: Option<std::io::BufWriter<std::fs::File>>,
+    /// The index of the source being walked, in the corpus's order.
+    #[serde(skip)]
+    source_index: usize,
 }
 
 /// The bucket of a span `len` bytes long.
@@ -142,6 +152,14 @@ struct TextRefCensus {
 fn count_span_bits(tally: &mut Tally, form: &str, (start, end): (u32, u32), holder_start: u32) {
     let offset = start.checked_sub(holder_start).expect("a cell's span starts within its holder's");
     *tally.textref.span_bits.entry(format!("{form}\t{}\t{}", (end - start).bit_width(), offset.bit_width())).or_default() += 1;
+}
+
+/// Writes a leaf or captured-text cell's line to the leaf dump, when one is open.
+fn dump_cell(tally: &mut Tally, form: &str, (holder, holder_kind, holder_start): (Address, KindId, u32), key: &str, kind: KindId, (start, end): (u32, u32)) {
+    let source = tally.textref.source_index;
+    if let Some(leaves) = tally.textref.leaves.as_mut() {
+        writeln!(leaves, "{form}\t{source}\t{}\t{}\t{holder_start}\t{key}\t{}\t{start}\t{end}", holder.0, holder_kind.0, kind.0).expect("the leaf dump writes");
+    }
 }
 
 fn length_bucket(len: u32) -> &'static str {
@@ -234,7 +252,9 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
             *tally.textref.kind_layouts.entry(layout_agreement(shape)).or_default() += 1;
         }
     }
-    for (label, source) in sources {
+    tally.textref.leaves = std::env::var("SITTIR_CENSUS_LEAVES").ok().map(|path| std::io::BufWriter::new(std::fs::File::create(path).expect("the leaf dump opens")));
+    for (index, (label, source)) in sources.iter().enumerate() {
+        tally.textref.source_index = index;
         let text = source.as_str();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let parsed = engine.parse_records::<N>(source).expect("a read");
@@ -278,6 +298,9 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         if tally.textref.sources.len() > 1 {
             tally.textref.reads_with_several_sources += 1;
         }
+    }
+    if let Some(leaves) = tally.textref.leaves.as_mut() {
+        leaves.flush().expect("the leaf dump flushes");
     }
     tally
 }
@@ -552,6 +575,7 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);
             count_span_bits(tally, "leaf", (span.start, span.end), holder_start);
             let holder_kind = header_of(arena.word(holder).expect("a header"), sittir_core::record::PARSED_KIND_BITS).0;
+            dump_cell(tally, "leaf", (holder, holder_kind, holder_start), shape.key, kind, (span.start, span.end));
             *tally.textref.slot_leaf_kinds.entry(format!("{}\t{}", holder_kind.0, shape.key)).or_default().entry(kind.0.to_string()).or_default() += 1;
             tally.largest_row = tally.largest_row.max(row.0);
             if row.0 >= 2 {
@@ -566,6 +590,8 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
             *tally.textref.text_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);
             count_span_bits(tally, "text", (span.start, span.end), holder_start);
+            let holder_kind = header_of(arena.word(holder).expect("a header"), sittir_core::record::PARSED_KIND_BITS).0;
+            dump_cell(tally, "text", (holder, holder_kind, holder_start), shape.key, KindId(0), (span.start, span.end));
             "text"
         }
         Cell::Child { at, .. } => {
