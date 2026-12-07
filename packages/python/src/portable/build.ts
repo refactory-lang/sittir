@@ -91955,6 +91955,9 @@ const statement_exec = (input: PathInput<PythonMap, 'statement.exec'>) => {
 const statement_global = (input: PathInput<PythonMap, 'statement.global'>) => {
 	return statement_global$175(input);
 };
+const statement_if = (input: PathInput<PythonMap, 'statement.if'>) => {
+	return statement_if$156(input);
+};
 const statement_import = (input: PathInput<PythonMap, 'statement.import'>) => {
 	return statement_import$136(input);
 };
@@ -92144,6 +92147,7 @@ export const portableBuild = {
 		empty: statement_empty,
 		exec: statement_exec,
 		global: statement_global,
+		if: statement_if,
 		import: Object.assign(statement_import, { future: statement_import_future }),
 		loop: { for_each: statement_loop_for_each, while: statement_loop_while },
 		match: statement_match,

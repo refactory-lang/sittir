@@ -16,45 +16,40 @@ const builds: Readonly<Record<string, (structure: Structure) => unknown>> = {
 	generated: (structure) => (structure.$path.split('.').reduce<unknown>((at, segment) => (at as Record<string, unknown>)[segment], generated) as (input: Structure) => unknown)(structure)
 };
 
-const emptied = (value: unknown, path: string, slot: string, stated: boolean, found: { count: number }): unknown => {
-	if (Array.isArray(value)) return value.map((item) => emptied(item, path, slot, stated, found));
+const emptied = (value: unknown, path: string, stated: boolean, found: { count: number }): unknown => {
+	if (Array.isArray(value)) return value.map((item) => emptied(item, path, stated, found));
 	if (typeof value !== 'object' || value === null) return value;
-	const held = (value as Structure)[slot];
+	const held = (value as Structure).statements;
 	if ((value as Structure).$path === path && Array.isArray(held) && held.length === 0) {
 		found.count++;
-		const { [slot]: _, ...rest } = value as Structure;
-		return stated ? { ...rest, [slot]: [] } : rest;
+		const { statements: _, ...rest } = value as Structure;
+		return stated ? { ...rest, statements: [] } : rest;
 	}
-	return Object.fromEntries(Object.entries(value).map(([key, member]) => [key, emptied(member, path, slot, stated, found)]));
+	return Object.fromEntries(Object.entries(value).map(([key, member]) => [key, emptied(member, path, stated, found)]));
 };
 
 const holders = [
-	['declaration.function', 'declaration.function', 'def f():\n', 'built', 'statements'],
-	['declaration.member.method', 'declaration.member.method', 'class A:\n    def f(self):\n', 'not generated', 'statements'],
-	['declaration.member.method.special', 'declaration.member.method.special', 'class A:\n    def __eq__(self, other):\n', 'not generated', 'statements'],
-	['declaration.member.constructor', 'declaration.member.constructor', 'class A:\n    def __init__(self):\n', 'built', 'statements'],
-	['declaration.member.property.getter', 'declaration.member.property.getter', 'class A:\n    @property\n    def x(self):\n', 'not generated', 'statements'],
-	['declaration.member.property.setter', 'declaration.member.property.setter', 'class A:\n    @x.setter\n    def x(self, value):\n', 'not generated', 'statements'],
-	['statement.if', 'statement.if', 'if x:\n', 'built', 'statements'],
-	["an elif's statement.if", 'statement.if', 'if x:\n    pass\nelif y:\n', 'built', 'statements'],
-	["an else, the if's alternative", 'statement.if', 'if x:\n    pass\nelse:\n', 'built', 'alternative'],
-	['statement.loop.while', 'statement.loop.while', 'while x:\n', 'built', 'statements'],
-	['statement.loop.for_each', 'statement.loop.for_each', 'for a in b:\n', 'built', 'statements']
+	['declaration.function', 'declaration.function', 'def f():\n', 'built'],
+	['declaration.member.method', 'declaration.member.method', 'class A:\n    def f(self):\n', 'not generated'],
+	['declaration.member.method.special', 'declaration.member.method.special', 'class A:\n    def __eq__(self, other):\n', 'not generated'],
+	['declaration.member.constructor', 'declaration.member.constructor', 'class A:\n    def __init__(self):\n', 'built'],
+	['declaration.member.property.getter', 'declaration.member.property.getter', 'class A:\n    @property\n    def x(self):\n', 'not generated'],
+	['declaration.member.property.setter', 'declaration.member.property.setter', 'class A:\n    @x.setter\n    def x(self, value):\n', 'not generated'],
+	['statement.if', 'statement.if', 'if x:\n', 'built'],
+	["an elif's statement.if", 'statement.if', 'if x:\n    pass\nelif y:\n', 'built'],
+	['statement.loop.while', 'statement.loop.while', 'while x:\n', 'built'],
+	['statement.loop.for_each', 'statement.loop.for_each', 'for a in b:\n', 'built']
 ] as const;
 
-const cases = holders.flatMap(([label, path, source, generatedOutcome, slot]) =>
-	Object.keys(builds).flatMap((build) =>
-		(slot === 'alternative' ? (['none stated'] as const) : (['no statements', 'none stated'] as const)).map(
-			(given) => [label, build, given, path, source, build === 'generated' ? generatedOutcome : 'built', slot] as const
-		)
-	)
+const cases = holders.flatMap(([label, path, source, generatedOutcome]) =>
+	Object.keys(builds).flatMap((build) => (['no statements', 'none stated'] as const).map((given) => [label, build, given, path, source, build === 'generated' ? generatedOutcome : 'built'] as const))
 );
 
 describe('a python suite holder with no statements builds the empty suite', () => {
-	it.each(cases)('%s, through the %s build from %s', (_, build, given, path, source, outcome, slot) => {
+	it.each(cases)('%s, through the %s build from %s', (_, build, given, path, source, outcome) => {
 		const [top] = (runtime.read(engine.parse(source)) as unknown as { readonly statements: readonly Structure[] }).statements;
 		const found = { count: 0 };
-		const structure = emptied(top, path, slot, given === 'none stated', found) as Structure;
+		const structure = emptied(top, path, given === 'no statements', found) as Structure;
 		expect(found.count, 'one holder with an empty suite').toBe(1);
 		if (outcome === 'not generated') {
 			expect(() => builds[build]!(structure)).toThrow(/ is not generated$/);
@@ -72,5 +67,21 @@ describe('a python suite holder with no statements builds the empty suite', () =
 		const beside = runtime.build({ $path: 'declaration.function', name: 'f', parameters: [], statements: [], doc: 'd' } as never) as unknown as { body(): { $type: number } };
 		expect(beside.body().$type).toBe(python.kinds.SuiteBlock);
 		expect(String(engine.render(beside as never))).toBe(String(engine.render(runtime.build(function_ as never) as never)));
+	});
+});
+
+describe.each(['object', 'arena'] as const)('a python if with no else, in %s storage', (nodeStorage) => {
+	it('reads alternative: [] and builds it as no else in both builds, as it builds the alternative left out', async () => {
+		using engine = await createEngine(python, { api: 'strict', nodeStorage });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, portableBuild) as unknown as { readonly statement: { readonly if: (input: Structure) => unknown } };
+		const source = 'if x:\n    pass\n';
+		const [top] = (runtime.read(engine.parse(source)) as unknown as { readonly statements: readonly Structure[] }).statements;
+		expect(top).toMatchObject({ $path: 'statement.if', alternative: [] });
+		const { alternative: _, ...absent } = top!;
+		for (const structure of [top!, absent as Structure]) {
+			expect(String(engine.render(runtime.build(structure as never) as never))).toBe(source);
+			expect(String(engine.render(generated.statement.if(structure) as never))).toBe(source);
+		}
 	});
 });

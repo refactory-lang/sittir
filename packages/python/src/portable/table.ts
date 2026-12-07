@@ -17615,7 +17615,7 @@ export const build: PortableBuildTable = {
 			]
 		},
 		'statement.if': {
-			root: false,
+			root: true,
 			arms: [
 				{
 					kind: 156,
@@ -18211,11 +18211,6 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['condition']
 						}
-					],
-					holders: [
-						[133, 'statements'],
-						[185, 'statements'],
-						[319, 'statements']
 					]
 				},
 				{
