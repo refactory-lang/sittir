@@ -1702,7 +1702,7 @@ literal text of a keyword-shaped rule body (STRING, TOKEN- or prec-wrapped).
  */
 ```
 
-The result also keeps the original's `fixedTokens`, joined with its own, through `absorbIds`, as every rewrite that builds a rule from other rules does.
+The result also keeps the original's `spelledFields`, joined with its own, through `absorbIds`, as every rewrite that builds a rule from other rules does.
 
 #### body
 
@@ -1727,7 +1727,7 @@ The result also keeps the original's `fixedTokens`, joined with its own, through
 ```
 
 
-It also joins each absorbed rule's own `fixedTokens` onto the host (`withFixedTokens`), and its own `spelledFields` (`withSpelledFields`). Every rewrite that builds a rule from other rules absorbs them, since their ids must survive it: a collapse or splice through `withAttrsFrom`, choice factoring through `absorbAlignedIds` and `factoredSeqOf`. So it is the one place `fixedTokens` compose, and two aliases of one text that factoring merges keep both kinds they parse as.
+It also joins each absorbed rule's own `spelledFields` onto the host (`withSpelledFields`). Every rewrite that builds a rule from other rules absorbs them, since their ids must survive it: a collapse or splice through `withAttrsFrom`, choice factoring through `absorbAlignedIds` and `factoredSeqOf`. So every such rewrite keeps the fields its rules spell.
 ### `packages/codegen/src/dsl/rule-attrs.ts::withKindFacts`
 
 ```text
@@ -6357,7 +6357,7 @@ Rewrites each alias to a word display (`wordDisplaysOf`) to the word itself, a k
 
 ### `packages/codegen/src/dsl/builders.ts::collapsedInto`
 
-A wrapper that collapses into its one survivor: a sequence of one member, or a choice whose one non-blank arm became optional. The wrapper's attributes merge onto the survivor by the composition rules every collapse uses: `rule-attrs.ts::withAttrsFrom`'s absent-only transfer for the identity and flag attributes, and the multiplicity lattice for the composing one (`withWrapperMultiplicity`), so a survivor `optional` inside an `array` sequence is `array`. The wrapper's `fixedTokens` join the survivor's through the same transfer. The one collapse for `buildSeq` and simplify's sequence and choice collapses (`compiler/simplify.ts::collapseSingleMemberSeq`, `simplifySeqRule`, `simplifyChoiceRule`).
+A wrapper that collapses into its one survivor: a sequence of one member, or a choice whose one non-blank arm became optional. The wrapper's attributes merge onto the survivor by the composition rules every collapse uses: `rule-attrs.ts::withAttrsFrom`'s absent-only transfer for the identity and flag attributes, and the multiplicity lattice for the composing one (`withWrapperMultiplicity`), so a survivor `optional` inside an `array` sequence is `array`. The one collapse for `buildSeq` and simplify's sequence and choice collapses (`compiler/simplify.ts::collapseSingleMemberSeq`, `simplifySeqRule`, `simplifyChoiceRule`).
 
 ### `packages/codegen/src/dsl/builders.ts::withWrapperMultiplicity`
 
@@ -9301,21 +9301,13 @@ Runs a factoring over a kind's root so each root fact ends up on one node. `hidd
 
 A rule's own id followed by the ids it absorbed (`absorbedIds`): every id that names this rule, without looking into its content. `absorbIds` gives a host the own ids of the rules it replaces, and the render reads them to match a join fact keyed by an id the rule absorbed.
 
-### `packages/codegen/src/dsl/rule-attrs.ts::fixedTokensWithin`
-
-The grammar kinds the fixed tokens in `rule` parse as: its own `fixedTokens`, a literal's `resolvedKindId`, and the same of each member of a sequence or choice. A rule with a field (`fieldName`) gives only its own `fixedTokens`, the kinds carried onto it from stripped siblings: its own text is read through its field, never by kind, so it puts no token into a slot another arm reads by kind. A literal has two ids. Its `resolvedKindId` is the kind it shows as, which is what the edge and layout readers take it for. The kind it parses as goes in `fixedTokens` only when the two differ, as for the literal an anonymous alias lowers to (`compiler/link.ts::resolveRule`). For a plain literal, or one a renderAs lowers, the two ids are the same, so it needs no `fixedTokens`. This is the one reader of the kinds a literal parses as. `compiler/collect-slots.ts::stampArms` matches each slot's stored kind against an arm's.
-
-### `packages/codegen/src/dsl/rule-attrs.ts::withFixedTokens`
-
-`rule` with `kinds` added to its `fixedTokens`, sorted and without repeats, or `rule` itself when it already holds them all. Link puts there the kind a literal parses as when it differs from the kind it shows as (`compiler/link.ts::resolveRule`). Simplify adds the kinds of the literals it strips from a sequence to that sequence (`compiler/simplify.ts::simplifySeqRule`), and `absorbIds` carries each absorbed rule's `fixedTokens` onto the rule that takes its place, so an arm's fixed tokens outlive the stripping and every merge. `fixedTokensWithin` reads them.
-
 ### `packages/codegen/src/dsl/rule-attrs.ts::withSpelledFields`
 
 `rule` with `fields` (field name → kind) added to its `spelledFields`, or `rule` itself when it already holds them all. Simplify stamps there the fields of the one-word members it strips from a sequence (`compiler/simplify.ts::simplifySeqRule`), and `absorbIds` carries each absorbed rule's `spelledFields` onto the rule that takes its place, as it does `fixedTokens`, so the field outlives the stripping and every merge. `spelledFieldsWithin` reads them.
 
 ### `packages/codegen/src/dsl/rule-attrs.ts::spelledFieldsWithin`
 
-The fields a rule's form spells as one fixed word, by the kind that spells each: its own `spelledFields` and those of each member of a sequence or choice. As in `fixedTokensWithin`, a rule with a field gives only its own: what lies under a field belongs to that slot's content, not to the kind. `compiler/model/node-map.ts::AbstractAssembledCompound` stamps the result on the node as `spelledFields`.
+The fields a rule's form spells as one fixed word, by the kind that spells each: its own `spelledFields` and those of each member of a sequence or choice. A rule with a field gives only its own: what lies under a field belongs to that slot's content, not to the kind. `compiler/model/node-map.ts::AbstractAssembledCompound` stamps the result on the node as `spelledFields`.
 
 ### `packages/codegen/src/dsl/rule-metadata.ts::Placement`
 

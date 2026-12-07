@@ -17916,50 +17916,6 @@ function buildInterpolatedStringExpression$patch(
 		return node as unknown as T.InterpolatedStringExpression.Bound;
 	});
 }
-function buildInterpolatedStringExpression$set(
-	source: object,
-	...[slot, input]:
-		| ['interpolationStartQuote', Partial<T.InterpolatedStringExpression.Config>]
-		| ['interpolationEndQuote', Partial<T.InterpolatedStringExpression.Config>]
-): T.InterpolatedStringExpression.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'interpolationStartQuote':
-			case 'interpolationEndQuote':
-				return buildInterpolatedStringExpression$patch(source, {
-					...(inputs.config as T.InterpolatedStringExpression.Config),
-					...input
-				});
-		}
-	}
-	switch (slot) {
-		case 'interpolationStartQuote': {
-			const config = input;
-			const _interpolation_start_quote = config.interpolationStartQuote;
-			return setSlot(
-				source,
-				TSKindId.InterpolatedStringExpression as const,
-				'interpolated_string_expression',
-				6,
-				'interpolationStartQuote',
-				_interpolation_start_quote
-			) as unknown as T.InterpolatedStringExpression.Bound;
-		}
-		case 'interpolationEndQuote': {
-			const config = input;
-			const _interpolation_end_quote = config.interpolationEndQuote;
-			return setSlot(
-				source,
-				TSKindId.InterpolatedStringExpression as const,
-				'interpolated_string_expression',
-				7,
-				'interpolationEndQuote',
-				_interpolation_end_quote
-			) as unknown as T.InterpolatedStringExpression.Bound;
-		}
-	}
-}
 function withInterpolatedStringExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
@@ -17979,6 +17935,8 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 								interpolatedRawStringContents: undefined,
 								interpolationVerbatimStart: undefined,
 								interpolationRawStart: undefined,
+								interpolationStartQuote: undefined,
+								interpolationEndQuote: undefined,
 								interpolatedStringContents: restItems('interpolatedStringContents', values)
 							})
 				)
@@ -18000,6 +17958,8 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 								interpolatedRawStringContents: undefined,
 								interpolationRegularStart: undefined,
 								interpolationRawStart: undefined,
+								interpolationStartQuote: undefined,
+								interpolationEndQuote: undefined,
 								interpolatedVerbatimStringContents: restItems('interpolatedVerbatimStringContents', values)
 							})
 				)
@@ -18039,6 +17999,8 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 								interpolatedRawStringContents: undefined,
 								interpolationVerbatimStart: undefined,
 								interpolationRawStart: undefined,
+								interpolationStartQuote: undefined,
+								interpolationEndQuote: undefined,
 								interpolationRegularStart: value
 							})
 				)
@@ -18057,6 +18019,8 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 								interpolatedRawStringContents: undefined,
 								interpolationRegularStart: undefined,
 								interpolationRawStart: undefined,
+								interpolationStartQuote: undefined,
+								interpolationEndQuote: undefined,
 								interpolationVerbatimStart: value
 							})
 				)
@@ -18080,18 +18044,42 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 				)
 			);
 		}
-		case 'interpolationStartQuote':
-			return applySetter(args, (value?: Admit<T.InterpolationStartQuote>) =>
+		case 'interpolationStartQuote': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.InterpolatedStringExpression.Config;
+			return applySetter(args, (value: Admit<T.InterpolationStartQuote>) =>
 				rebuilt(node, handle, () =>
-					buildInterpolatedStringExpression$set(node, 'interpolationStartQuote', { interpolationStartQuote: value })
+					value === undefined
+						? buildInterpolatedStringExpression$patch(node, { ...config, interpolationStartQuote: value })
+						: buildInterpolatedStringExpression$patch(node, {
+								...config,
+								interpolatedStringContents: undefined,
+								interpolatedVerbatimStringContents: undefined,
+								interpolationRegularStart: undefined,
+								interpolationVerbatimStart: undefined,
+								interpolationStartQuote: value
+							})
 				)
 			);
-		case 'interpolationEndQuote':
-			return applySetter(args, (value?: Admit<T.InterpolationEndQuote>) =>
+		}
+		case 'interpolationEndQuote': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.InterpolatedStringExpression.Config;
+			return applySetter(args, (value: Admit<T.InterpolationEndQuote>) =>
 				rebuilt(node, handle, () =>
-					buildInterpolatedStringExpression$set(node, 'interpolationEndQuote', { interpolationEndQuote: value })
+					value === undefined
+						? buildInterpolatedStringExpression$patch(node, { ...config, interpolationEndQuote: value })
+						: buildInterpolatedStringExpression$patch(node, {
+								...config,
+								interpolatedStringContents: undefined,
+								interpolatedVerbatimStringContents: undefined,
+								interpolationRegularStart: undefined,
+								interpolationVerbatimStart: undefined,
+								interpolationEndQuote: value
+							})
 				)
 			);
+		}
 	}
 	throw new Error(`interpolated_string_expression has no $with.${setter}`);
 }

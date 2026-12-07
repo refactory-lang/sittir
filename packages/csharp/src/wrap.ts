@@ -10686,6 +10686,8 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 								_interpolated_raw_string_contents: [],
 								_interpolation_verbatim_start: undefined,
 								_interpolation_raw_start: undefined,
+								_interpolation_start_quote: undefined,
+								_interpolation_end_quote: undefined,
 								_interpolated_string_contents: admitSlot(
 									handle,
 									TSKindId.InterpolatedStringExpression,
@@ -10709,6 +10711,8 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 								_interpolated_raw_string_contents: [],
 								_interpolation_regular_start: undefined,
 								_interpolation_raw_start: undefined,
+								_interpolation_start_quote: undefined,
+								_interpolation_end_quote: undefined,
 								_interpolated_verbatim_string_contents: admitSlot(
 									handle,
 									TSKindId.InterpolatedStringExpression,
@@ -10766,6 +10770,8 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									_interpolated_raw_string_contents: [],
 									_interpolation_verbatim_start: undefined,
 									_interpolation_raw_start: undefined,
+									_interpolation_start_quote: undefined,
+									_interpolation_end_quote: undefined,
 									_interpolation_regular_start: admitSlot(
 										handle,
 										TSKindId.InterpolatedStringExpression,
@@ -10800,6 +10806,8 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									_interpolated_raw_string_contents: [],
 									_interpolation_regular_start: undefined,
 									_interpolation_raw_start: undefined,
+									_interpolation_start_quote: undefined,
+									_interpolation_end_quote: undefined,
 									_interpolation_verbatim_start: admitSlot(
 										handle,
 										TSKindId.InterpolatedStringExpression,
@@ -10848,35 +10856,69 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 		case 'interpolationStartQuote':
 			return applySetter(args, (v: NonNullable<T.InterpolatedStringExpression['_interpolation_start_quote']>) =>
 				rebuilt(node, handle, () =>
-					wrapInterpolatedStringExpression(
-						{
-							...$edited(data),
-							_interpolation_start_quote: admitSlot(
-								handle,
-								TSKindId.InterpolatedStringExpression,
-								'interpolationStartQuote',
-								v
+					v === undefined
+						? wrapInterpolatedStringExpression(
+								{
+									...$edited(data),
+									_interpolation_start_quote: admitSlot(
+										handle,
+										TSKindId.InterpolatedStringExpression,
+										'interpolationStartQuote',
+										v
+									)
+								},
+								tree
 							)
-						},
-						tree
-					)
+						: wrapInterpolatedStringExpression(
+								{
+									...$edited(data),
+									_interpolated_string_contents: [],
+									_interpolated_verbatim_string_contents: [],
+									_interpolation_regular_start: undefined,
+									_interpolation_verbatim_start: undefined,
+									_interpolation_start_quote: admitSlot(
+										handle,
+										TSKindId.InterpolatedStringExpression,
+										'interpolationStartQuote',
+										v
+									)
+								},
+								tree
+							)
 				)
 			);
 		case 'interpolationEndQuote':
 			return applySetter(args, (v: NonNullable<T.InterpolatedStringExpression['_interpolation_end_quote']>) =>
 				rebuilt(node, handle, () =>
-					wrapInterpolatedStringExpression(
-						{
-							...$edited(data),
-							_interpolation_end_quote: admitSlot(
-								handle,
-								TSKindId.InterpolatedStringExpression,
-								'interpolationEndQuote',
-								v
+					v === undefined
+						? wrapInterpolatedStringExpression(
+								{
+									...$edited(data),
+									_interpolation_end_quote: admitSlot(
+										handle,
+										TSKindId.InterpolatedStringExpression,
+										'interpolationEndQuote',
+										v
+									)
+								},
+								tree
 							)
-						},
-						tree
-					)
+						: wrapInterpolatedStringExpression(
+								{
+									...$edited(data),
+									_interpolated_string_contents: [],
+									_interpolated_verbatim_string_contents: [],
+									_interpolation_regular_start: undefined,
+									_interpolation_verbatim_start: undefined,
+									_interpolation_end_quote: admitSlot(
+										handle,
+										TSKindId.InterpolatedStringExpression,
+										'interpolationEndQuote',
+										v
+									)
+								},
+								tree
+							)
 				)
 			);
 	}

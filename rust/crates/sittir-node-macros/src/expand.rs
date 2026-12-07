@@ -594,7 +594,11 @@ fn structure(ident: &Ident, attrs: &KindAttrs, data: &DataStruct) -> syn::Result
     }
     let displays = attrs.displays.iter().chain(&attrs.shown_as);
     let folded = &attrs.folded;
-    let admits = if attrs.display { quote!(display == #kind) } else { quote!(grammar == #kind #(|| grammar == #folded)*) };
+    let claims = if attrs.display { quote!(display == #kind) } else { quote!(grammar == #kind #(|| grammar == #folded)*) };
+    let admits = match &attrs.stamp {
+        Some(stamp) => quote!((#claims) && #stamp(grammar, display) == #kind),
+        None => claims,
+    };
     let layout: Vec<&Path> = attrs.layout.iter().flatten().collect();
     let Body { items, read, routes } = if let Some(fixed) = &attrs.text {
         text_body(ident, &fields, fixed.as_ref())?

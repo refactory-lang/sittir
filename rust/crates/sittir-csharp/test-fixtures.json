@@ -12621,17 +12621,9 @@
                     }
                   ],
                   "_interpolated_verbatim_string_contents": [],
-                  "_interpolation_end_quote": {
-                    "$text": "\"",
-                    "$type": 237
-                  },
                   "_interpolation_regular_start": {
                     "$text": "$",
                     "$type": 233
-                  },
-                  "_interpolation_start_quote": {
-                    "$text": "\"",
-                    "$type": 236
                   }
                 }
               }
@@ -15184,17 +15176,9 @@
                 }
               ],
               "_interpolated_verbatim_string_contents": [],
-              "_interpolation_end_quote": {
-                "$text": "\"",
-                "$type": 237
-              },
               "_interpolation_regular_start": {
                 "$text": "$",
                 "$type": 233
-              },
-              "_interpolation_start_quote": {
-                "$text": "\"",
-                "$type": 236
               }
             }
           }
@@ -15274,17 +15258,9 @@
               }
             ],
             "_interpolated_verbatim_string_contents": [],
-            "_interpolation_end_quote": {
-              "$text": "\"",
-              "$type": 237
-            },
             "_interpolation_regular_start": {
               "$text": "$",
               "$type": 233
-            },
-            "_interpolation_start_quote": {
-              "$text": "\"",
-              "$type": 236
             }
           }
         }
@@ -15353,17 +15329,9 @@
           }
         ],
         "_interpolated_verbatim_string_contents": [],
-        "_interpolation_end_quote": {
-          "$text": "\"",
-          "$type": 237
-        },
         "_interpolation_regular_start": {
           "$text": "$",
           "$type": 233
-        },
-        "_interpolation_start_quote": {
-          "$text": "\"",
-          "$type": 236
         }
       }
     },
@@ -15395,17 +15363,9 @@
         }
       ],
       "_interpolated_verbatim_string_contents": [],
-      "_interpolation_end_quote": {
-        "$text": "\"",
-        "$type": 237
-      },
       "_interpolation_regular_start": {
         "$text": "$",
         "$type": 233
-      },
-      "_interpolation_start_quote": {
-        "$text": "\"",
-        "$type": 236
       }
     },
     "kind": "render",

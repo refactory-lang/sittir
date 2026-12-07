@@ -7,7 +7,7 @@ import { flatten } from './flatten.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { DedupedCollector } from './model/node-map.ts';
 import type { AttributeBuilder } from '../dsl/builders.ts';
-import { withAttrsFrom, withKindFacts, sharedArmAttrs, absorbIds, structuralKey, fixedTokensWithin, withFixedTokens, withSpelledFields } from '../dsl/rule-attrs.ts';
+import { withAttrsFrom, withKindFacts, sharedArmAttrs, absorbIds, structuralKey, withSpelledFields } from '../dsl/rule-attrs.ts';
 import { diagnoseSlotGrouping, type SlotGroupingDiagnostic } from './diagnostics/slot-grouping.ts';
 import { attributeBuilder, collapsedInto, isSlotPromotedLiteral, withWrapperMultiplicity } from '../dsl/builders.ts';
 import { BaseCtx, type BaseCtxInit } from './ctx.ts';
@@ -314,18 +314,17 @@ function isAllTextRender(rule: RenderRule): boolean {
 function simplifySeqRule(rule: SeqRule, ctx: SimplifyCtx = makeDefaultCtx()): RenderRule {
 	if (rule.members.length > 0 && isAllTextRender(rule)) {
 		const text = collectFixedLiteral(rule, { tokenized: false, deterministic: false, wordMatcher: ctx.grammar.wordMatcher });
-		return text === undefined ? rule : withAttrsFrom(withFixedTokens(rule, fixedTokensWithin(rule)), { type: STRING, value: text });
+		return text === undefined ? rule : withAttrsFrom(rule, { type: STRING, value: text });
 	}
 	const kept = (m: RenderRule): boolean => m.nonterminal !== false && !(m.type === SEQ && (m.members.length === 0 || isAllTextRender(m)));
 	const filtered = rule.members.filter(kept);
-	const spliced = filtered.filter(isSpliceableBareMember);
 	const stripped = rule.members.filter((m) => !kept(m));
-	const fixed = withSpelledFields(
-		withFixedTokens(rule, [...stripped.flatMap(fixedTokensWithin), ...spliced.flatMap((m) => m.fixedTokens ?? [])]),
+	const spelled = withSpelledFields(
+		rule,
 		Object.fromEntries(stripped.flatMap((m) => (m.type === SYMBOL && m.fieldName !== undefined ? [[m.fieldName, m.name] as const] : [])))
 	);
 	const members = filtered.flatMap((m) => (isSpliceableBareMember(m) ? m.members : [m]));
-	if (members.length === 0) return withAttrsFrom(fixed, { type: SEQ, members: [] });
-	if (members.length === 1) return collapsedInto(fixed, members[0]!);
-	return withAttrsFrom(fixed, { type: SEQ, members });
+	if (members.length === 0) return withAttrsFrom(spelled, { type: SEQ, members: [] });
+	if (members.length === 1) return collapsedInto(spelled, members[0]!);
+	return withAttrsFrom(spelled, { type: SEQ, members });
 }

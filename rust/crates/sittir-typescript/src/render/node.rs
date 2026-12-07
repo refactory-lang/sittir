@@ -41249,7 +41249,7 @@ fn prepare_formal_parameters_elements_receiver_group<N: FormalParametersElements
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_TERNARY_QMARK, text, words = 2, built_words = 2, fields = TernaryQmarkFields, prepare = TernaryQmarkPrepare, view = TernaryQmarkNodeRecord, prepare_fn = prepare_ternary_qmark)]
+#[node(kind = kind::_TERNARY_QMARK, stamp = kind::decided_kind, text, words = 2, built_words = 2, fields = TernaryQmarkFields, prepare = TernaryQmarkPrepare, view = TernaryQmarkNodeRecord, prepare_fn = prepare_ternary_qmark)]
 pub struct TernaryQmarkNode {
     #[wire(key = "$_layout")]
     #[layout]

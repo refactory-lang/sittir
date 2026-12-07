@@ -13909,7 +13909,7 @@ The item slot of a separated list that has a delimiter flank or a separator, or 
 
 ### `packages/codegen/src/emitters/node-projection.ts::nodeArgs`
 
-The `#[node(…)]` arguments of a struct: an alias envelope reads by its display id and selects envelope reading through `content = content`, a text leaf as its text (with the fixed text it reads when its span is empty), a token interior by its pattern, and every other kind by its own id with its minimum depth, layout tokens and `item = <slot>` when it selects list reading. The content and item field arguments select their reader modes without separate marker flags. The reader seats no trivia, so no inner gap is named here: a node's sides are the trivia table's. Each fact comes from the derivation the wrap already uses.
+The `#[node(…)]` arguments of a struct: an alias envelope reads by its display id and selects envelope reading through `content = content`, a text leaf as its text (with the fixed text it reads when its span is empty), a token interior by its pattern, and every other kind by its own id with its minimum depth, layout tokens and `item = <slot>` when it selects list reading. A kind the parser folds into another kind's token (`kind-id-rust.ts::foldedTokens`) also takes `DECIDED_STAMP`, so its node admits only a node that stamps as its own kind: where the parser shows it as that token, it is the token, read as a fixed token, not this node (a C# interpolation quote shown as `"`). The content and item field arguments select their reader modes without separate marker flags. The reader seats no trivia, so no inner gap is named here: a node's sides are the trivia table's. Each fact comes from the derivation the wrap already uses.
 
 ### `packages/codegen/src/emitters/node-projection.ts::takesUntagged`
 
@@ -14486,6 +14486,10 @@ and answers `kind_in` with its own id. Every other enum names a fixed-text
 alias's node through its storage's literal (`fixedLiteralOf`); a supertype's
 conversion into `AnyNode` takes the unit that claims every id its variant
 claims.
+
+### `packages/codegen/src/emitters/render-module.ts::DECIDED_STAMP`
+
+The `#[node(…)]` argument naming the function a native node stamps a kind with from its grammar and display ids: each grammar's `kind_ids.rs` `decided_kind` (`kind-id-rust.ts::decidedKindOf`). A choice picks its variant by it, and a struct that carries it admits only a node that stamps as the struct's kind (`node-projection.ts::nodeArgs`).
 
 ### `packages/codegen/src/emitters/shared.ts::EnumArm`
 
@@ -15577,7 +15581,7 @@ Whether any kind of the grammar has a present and an absent shape (`hasShapes`).
 
 ### `packages/codegen/src/emitters/factories.ts::exclusiveArmsOf`
 
-The arms of a kind's one required choice of arms, read from its slots' arm stamps: the config keys of every arm, and, for each of the choice's `armCount` arms, the keys it holds and the keys it requires, so an arm that holds no slot is a row with no keys. Arms with the same keys and required keys collapse to one. It answers undefined when no slot is stamped, and when the arms do not differ (`common/src/arms.ts::armsDiffer`) in the keys they hold other than flags (boolean storage) or in the keys they need, because arms that differ only in flags cannot be told apart by a config. Arms that hold the same slots but need different ones keep their rows: a fixed-token hold (`compiler/collect-slots.ts::stampArms`) can give every arm every slot, and then only the needed keys refuse a build that fills none of them. It throws for slots stamped by two choices, and for an option slot an arm holds, rather than leave the row untyped. The builder's `BuildArgs` and `LooseArgs` wrap their rows in `ArmRows` over this fact, and the kind's structure row records it for the runtime check (`armRowsOf`).
+The arms of a kind's one required choice of arms, read from its slots' arm stamps: the config keys of every arm, and, for each of the choice's `armCount` arms, the keys it holds and the keys it requires, so an arm that holds no slot is a row with no keys. Arms with the same keys and required keys collapse to one. It answers undefined when no slot is stamped, and when the arms do not differ (`common/src/arms.ts::armsDiffer`) in the keys they hold other than flags (boolean storage) or in the keys they need, because arms that differ only in flags cannot be told apart by a config. Arms that hold the same slots but need different ones keep their rows: only the needed keys tell them apart, and they refuse a build that fills none of them. It throws for slots stamped by two choices, and for an option slot an arm holds, rather than leave the row untyped. The builder's `BuildArgs` and `LooseArgs` wrap their rows in `ArmRows` over this fact, and the kind's structure row records it for the runtime check (`armRowsOf`).
 
 ### `packages/codegen/src/emitters/factories.ts::exclusiveArmsOfNode`
 

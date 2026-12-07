@@ -97,7 +97,7 @@ import { assertPredictedKindEntries, catalogRenames, catalogSymbolSource, collec
 import { parsePath, type PathSegment } from '../dsl/transform/transform-path.ts';
 import { DiagnosticSink } from '../types/diagnostics.ts';
 import { BaseCtx, type BaseCtxInit } from './ctx.ts';
-import { absorbAlignedIds, absorbDroppedIds, absorbIds, withId, rebaseRuleIds, withKindFacts, withFixedTokens } from '../dsl/rule-attrs.ts';
+import { absorbAlignedIds, absorbDroppedIds, absorbIds, withId, rebaseRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { peelWrapper } from './canonical-rules.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import { isAllTextShape } from './assemble.ts';
@@ -1846,10 +1846,7 @@ function resolveRule(rule: Rule<'link'>, ctx: LinkCtx, currentName: string): Rul
 				!isParserHiddenKind(rule.value, ctx.kindEntries) &&
 				!ctx.isWordShaped(rule.value)
 			) {
-				const parsedAs = aliasedSymbolWithin(rule.content);
-				const parsedAsId = parsedAs === undefined ? undefined : findEntryForKindName(ctx.kindEntries, parsedAs.name)?.id;
-				const literal = withFixedTokens<StringRule<'link'>>({ type: STRING, value: rule.value }, parsedAsId === undefined ? [] : [parsedAsId]);
-				return literalReplacing(literal, aliasesImmediateToken(rule.content, ctx), rule.id, [rule, rule.content]);
+				return literalReplacing({ type: STRING, value: rule.value }, aliasesImmediateToken(rule.content, ctx), rule.id, [rule, rule.content]);
 			}
 			return resolveRule(rule.content, ctx, currentName);
 		}

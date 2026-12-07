@@ -3600,18 +3600,14 @@ export const structure: StructureTable = Object.freeze({
 			[
 				[
 					['_interpolated_string_contents', 'interpolatedStringContents'],
-					['_interpolation_regular_start', 'interpolationRegularStart'],
-					['_interpolation_start_quote', 'interpolationStartQuote'],
-					['_interpolation_end_quote', 'interpolationEndQuote']
+					['_interpolation_regular_start', 'interpolationRegularStart']
 				],
 				['_interpolation_regular_start']
 			],
 			[
 				[
 					['_interpolated_verbatim_string_contents', 'interpolatedVerbatimStringContents'],
-					['_interpolation_verbatim_start', 'interpolationVerbatimStart'],
-					['_interpolation_start_quote', 'interpolationStartQuote'],
-					['_interpolation_end_quote', 'interpolationEndQuote']
+					['_interpolation_verbatim_start', 'interpolationVerbatimStart']
 				],
 				['_interpolation_verbatim_start']
 			],

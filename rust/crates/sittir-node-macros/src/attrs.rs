@@ -76,7 +76,8 @@ pub struct KindAttrs {
     pub seat_through: Option<Ident>,
     /// On a choice: the function that stamps a node's kind from its grammar
     /// and display ids, which picks the variant; absent, the choice stamps
-    /// with its own displays and no relaxed keywords.
+    /// with its own displays and no relaxed keywords. On a struct: the same
+    /// function, and the struct admits only a node that stamps as its kind.
     pub stamp: Option<Path>,
     /// On a delimiter token: its derived facet's field, which its record's
     /// view reads from the overlay where prepare filled it.

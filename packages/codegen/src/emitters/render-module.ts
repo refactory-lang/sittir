@@ -1413,7 +1413,8 @@ function readPrintOf(
 const NODE_DERIVE = '#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]';
 const NODE_DERIVE_UNIT = '#[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]';
 const NODE_DERIVE_ENUM_KIND = '#[derive(Debug, Clone, Copy, PartialEq, Eq, ::sittir_core::Node)]';
-const CHOICE_ARGS = 'choice, stamp = kind::decided_kind';
+export const DECIDED_STAMP = 'stamp = kind::decided_kind';
+const CHOICE_ARGS = `choice, ${DECIDED_STAMP}`;
 
 function nodeDeclaration(read: ReadPrint, derive: string, args: string, keyword: 'struct' | 'enum', name: string): string[] {
 	read.nodes.add(name);

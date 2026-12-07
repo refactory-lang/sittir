@@ -1,4 +1,4 @@
-import { CHOICE, SEQ, STRING } from '../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, SEQ } from '../types/rule-types.ts'; // @rule-type-consts
 import type { AnyRule, PhaseName, Rule, RuleBase, Multiplicity, RuleId, RuleAnnotations, SeqRule } from '../types/rule.ts';
 import { RuleWalker } from './rule-walker.ts';
 import { separatorFactsEqual } from './rule-patterns.ts';
@@ -26,7 +26,7 @@ export function ownRuleIds(rule: { readonly id?: RuleId; readonly absorbedIds?: 
 
 export function absorbIds<R extends AnyRule>(host: R, ...absorbed: readonly AnyRule[]): R {
 	return withSpelledFields(
-		withFixedTokens(withAbsorbedIds(host, absorbed.flatMap(ownRuleIds)), absorbed.flatMap((rule) => rule.fixedTokens ?? [])),
+		withAbsorbedIds(host, absorbed.flatMap(ownRuleIds)),
 		Object.assign({}, ...absorbed.map((rule) => rule.spelledFields ?? {}))
 	);
 }
@@ -216,20 +216,6 @@ export function rebaseRuleIds<R extends AnyRule>(body: R, hostId: RuleId | undef
 	if (hostId === undefined) return body;
 	const rebase = (r: R): R => (r.id === undefined ? r : { ...r, id: rebasedRuleId(r.id, hostId) });
 	return rebase(new RuleWalker<R>().map(body, rebase));
-}
-
-export function fixedTokensWithin(rule: AnyRule): readonly number[] {
-	const own = rule.fixedTokens ?? [];
-	if ('fieldName' in rule && rule.fieldName !== undefined) return own;
-	const literal = rule.type === STRING && rule.resolvedKindId !== undefined ? [rule.resolvedKindId] : [];
-	const members = rule.type === SEQ || rule.type === CHOICE ? rule.members.flatMap(fixedTokensWithin) : [];
-	return [...own, ...literal, ...members];
-}
-
-export function withFixedTokens<R extends AnyRule>(rule: R, kinds: readonly number[]): R {
-	const own = rule.fixedTokens ?? [];
-	if (kinds.every((kind) => own.includes(kind))) return rule;
-	return { ...rule, fixedTokens: [...new Set([...own, ...kinds])].sort((a, b) => a - b) };
 }
 
 export function withSpelledFields<R extends AnyRule>(rule: R, fields: Readonly<Record<string, string>>): R {

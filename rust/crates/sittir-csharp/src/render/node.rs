@@ -41443,7 +41443,7 @@ fn prepare_interpolation_raw_start<N: InterpolationRawStartPrepare + ?Sized>(nod
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTERPOLATION_START_QUOTE, text, words = 2, built_words = 2, fields = InterpolationStartQuoteFields, prepare = InterpolationStartQuotePrepare, view = InterpolationStartQuoteNodeRecord, prepare_fn = prepare_interpolation_start_quote)]
+#[node(kind = kind::INTERPOLATION_START_QUOTE, stamp = kind::decided_kind, text, words = 2, built_words = 2, fields = InterpolationStartQuoteFields, prepare = InterpolationStartQuotePrepare, view = InterpolationStartQuoteNodeRecord, prepare_fn = prepare_interpolation_start_quote)]
 pub struct InterpolationStartQuoteNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -41514,7 +41514,7 @@ fn prepare_interpolation_start_quote<N: InterpolationStartQuotePrepare + ?Sized>
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTERPOLATION_END_QUOTE, text, words = 2, built_words = 2, fields = InterpolationEndQuoteFields, prepare = InterpolationEndQuotePrepare, view = InterpolationEndQuoteNodeRecord, prepare_fn = prepare_interpolation_end_quote)]
+#[node(kind = kind::INTERPOLATION_END_QUOTE, stamp = kind::decided_kind, text, words = 2, built_words = 2, fields = InterpolationEndQuoteFields, prepare = InterpolationEndQuotePrepare, view = InterpolationEndQuoteNodeRecord, prepare_fn = prepare_interpolation_end_quote)]
 pub struct InterpolationEndQuoteNode {
     #[wire(key = "$_layout")]
     #[layout]

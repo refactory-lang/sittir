@@ -3813,12 +3813,9 @@ The shell declares no file types (`NO_FILE_TYPES`) and no name: it stands in for
  * `nonterminal: false` (`flatten.ts::stampTerminality`: a literal, a layout
  * token, a reference to a literal) and an all-text SEQ member are stripped, and empty
  * seqs are dropped; a spliceable bare seq member is spliced into this
- * seq's own member list. The kinds the stripped members' fixed tokens
- * parse as (`fixedTokensWithin`), and a spliced member's `fixedTokens`,
- * stay on the result's `fixedTokens` (composed by `withAttrsFrom`), and a
- * stripped reference that held a field stays on its `spelledFields`, the
- * field by the kind that spells it (`withSpelledFields`); a
- * folded STRING keeps the whole seq's. A single surviving member absorbs the seq
+ * seq's own member list. A stripped reference that held a field stays on
+ * the result's `spelledFields`, the field by the kind that spells it
+ * (`withSpelledFields`). A single surviving member absorbs the seq
  * (`collapsedInto`: the seq's attrs, and its multiplicity composed with the
  * survivor's, so a survivor `optional` inside an `array` seq combines to
  * `array`); more than one survivor keeps the SEQ shape.
@@ -7803,7 +7800,7 @@ A field over a sequence names that sequence's one named child: tree-sitter puts 
 
 ### `packages/codegen/src/compiler/collect-slots.ts::stampArms`
 
-Stamps the slots of a structural choice with the arm that holds each and the choice's arm count, before the arms merge and a slot that only some arms hold is relaxed to optional. It stamps only when the arms differ (`common/src/arms.ts::armsDiffer`) in the slots they hold or the slots they require, and the choice has a rule id; a choice whose arms all hold and require the same slots keeps its slots as they are. The caller does not stamp a choice that repeats (array or nonEmptyArray multiplicity, own or inherited): separate iterations may take different arms, so a config holding both arms' slots is valid. A slot already stamped by an inner choice records a blocking `unclassifiable-shape` diagnostic (`nested-arms`) rather than lose the inner stamp. Requiredness is the slot's own inside the arm, so an optional choice, which pushes optional onto every arm, stamps every slot as not required. A slot read by kind (`isUnnamed`) is also held, not required, by each other arm that does not hold it as a slot but writes its stored kind (`storageKindId`, else `resolvedKindId`) among its fixed tokens (`dsl/rule-attrs.ts::fixedTokensWithin`): a parse through that arm reads the token into the slot, so a build that keeps it is valid there. A slot with a field is filled from its field only, so a token another arm writes outside the field never reaches it, and that arm does not hold it.
+Stamps the slots of a structural choice with the arm that holds each and the choice's arm count, before the arms merge and a slot that only some arms hold is relaxed to optional. It stamps only when the arms differ (`common/src/arms.ts::armsDiffer`) in the slots they hold or the slots they require, and the choice has a rule id; a choice whose arms all hold and require the same slots keeps its slots as they are. The caller does not stamp a choice that repeats (array or nonEmptyArray multiplicity, own or inherited): separate iterations may take different arms, so a config holding both arms' slots is valid. A slot already stamped by an inner choice records a blocking `unclassifiable-shape` diagnostic (`nested-arms`) rather than lose the inner stamp. Requiredness is the slot's own inside the arm, so an optional choice, which pushes optional onto every arm, stamps every slot as not required. Only the arm that holds a slot as a slot holds it: an arm that writes the slot's token as fixed text reads that token as a fixed token, not into the slot (`emitters/node-projection.ts::nodeArgs` gives such a token's node the `decided_kind` stamp).
 
 ### `packages/codegen/src/compiler/assemble.ts::perInstanceSeparator`
 
@@ -7952,7 +7949,7 @@ Collects the subtypes of a choice, as symbol refs. A bare symbol is its own subt
 
 ### `packages/codegen/src/compiler/link.ts::resolveRule`
 
-Resolves a rule's references at link, recursively. SEQ, CHOICE, OPTIONAL, REPEAT, FIELD and TOKEN resolve their members or content. REPEAT1 goes through `resolveRepeat1PreservingNonEmpty`. A named ALIAS whose value is not a parser-hidden kind keeps its ALIAS wrapper when its content is a string or wraps an aliased symbol, or when the value has no rule of its own; otherwise it becomes a SYMBOL reference to the value. An unnamed alias whose value is a non-empty, not-hidden string that `ctx.isWordShaped` does not accept becomes that STRING through `literalReplacing`, with the kind of the symbol it aliases in its `fixedTokens` (the kind it parses as; the kind it shows as is stamped from its text, as for any literal), wrapped in a TOKEN with `immediate` when `aliasesImmediateToken` says so, keeping the alias id and absorbing its content's; other unnamed aliases resolve their content. A SYMBOL with `inline` set resolves through `resolveSymbolRoleOrPass`. STRING, PATTERN, SUPERTYPE, INDENT, DEDENT and NEWLINE pass through unchanged.
+Resolves a rule's references at link, recursively. SEQ, CHOICE, OPTIONAL, REPEAT, FIELD and TOKEN resolve their members or content. REPEAT1 goes through `resolveRepeat1PreservingNonEmpty`. A named ALIAS whose value is not a parser-hidden kind keeps its ALIAS wrapper when its content is a string or wraps an aliased symbol, or when the value has no rule of its own; otherwise it becomes a SYMBOL reference to the value. An unnamed alias whose value is a non-empty, not-hidden string that `ctx.isWordShaped` does not accept becomes that STRING through `literalReplacing`, wrapped in a TOKEN with `immediate` when `aliasesImmediateToken` says so, keeping the alias id and absorbing its content's; other unnamed aliases resolve their content. A SYMBOL with `inline` set resolves through `resolveSymbolRoleOrPass`. STRING, PATTERN, SUPERTYPE, INDENT, DEDENT and NEWLINE pass through unchanged.
 
 ### `packages/codegen/src/compiler/link.ts::stampStaticRenderAs`
 

@@ -28,7 +28,7 @@ import { rustStringLiteral } from '../util/string-literal.ts';
 import { STRING, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
 import type { RenderRule } from '../types/rule.ts';
 import { rustFieldIdent } from './node-common.ts';
-import type { NodeSlotShape } from './render-module.ts';
+import { DECIDED_STAMP, type NodeSlotShape } from './render-module.ts';
 
 const SCALAR_STORAGE: ReadonlySet<string> = new Set(['boolean', 'bitflag', 'kindEnum', 'mixedEnum']);
 
@@ -316,8 +316,10 @@ export function nodeArgs(
 	const folded = foldedTokens(ctx.folds, ownId, ctx.kindEntries);
 	const displays = displayIdsOf(node.kindId, { nodeMap: ctx.nodeMap });
 	const shown = envelopesOverList(node, ctx.nodeMap);
+	const foldedAway = [...ctx.folds.keys()].some((display) => display !== ownId && foldedTokens(ctx.folds, display, ctx.kindEntries).includes(ownId));
 	const kind = [
 		`kind = ${ctx.names.kind(ownId)}`,
+		...(foldedAway ? [DECIDED_STAMP] : []),
 		...(folded.length === 0 ? [] : [`folded = [${folded.map((id) => ctx.names.kind(id)).join(', ')}]`]),
 		...(displays.length === 0 ? [] : [`displays = [${displays.map((id) => ctx.names.kind(id)).join(', ')}]`]),
 		...(shown.length === 0 ? [] : [`shown_as = [${shown.map((envelope) => ctx.names.kind(envelope.aliasTypeId)).join(', ')}]`])
