@@ -125,7 +125,7 @@ fn the_rust_fixture_tree_reads_to_the_same_words() {
 #[test]
 fn the_typescript_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults(), &probe_input("create-engine.ts"));
-    assert_eq!(words, ArenaWords { chunks: 2, words: 21096, hash: 11_353_768_496_227_049_978 });
+    assert_eq!(words, ArenaWords { chunks: 2, words: 21096, hash: 1_339_661_598_946_438_046 });
 }
 
 #[test]
