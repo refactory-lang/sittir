@@ -44,6 +44,13 @@ function readBack(value: unknown, depth = 0): unknown {
 	};
 }
 
+function leafText(node: unknown): string {
+	if (typeof node !== 'object' || node === null || !('$text' in node) || typeof node.$text !== 'function') throw new Error('the node is a leaf that answers its text');
+	const text: unknown = node.$text();
+	if (typeof text !== 'string') throw new Error('a leaf answers its text as a string');
+	return text;
+}
+
 function functionItemOf(engine: typeof objects, source: string | ReturnType<typeof objects.parse>) {
 	const [statement] = (typeof source === 'string' ? engine.parse(source) : source).statements();
 	if (typeof statement !== 'object' || statement.$type !== TSKindId.FunctionItem) throw new Error('the source reads as a function item');
@@ -150,10 +157,10 @@ describe('record construction', () => {
 
 	it('takes how it stores built nodes from its storage alone, ignoring a construction key as it ignores any key it does not know', async () => {
 		const objectOptions = { nodeStorage: 'object' as const, nodeConstruction: 'record' };
-		const arenaOptions = { nodeStorage: 'arena' as const, nodeConstruction: 'object' };
+		const defaultStorageOptions = { render: {}, nodeConstruction: 'object' };
 		using objectEngine = await rust.createEngine(objectOptions);
 		expect(recordOf(build(objectEngine))).toBeUndefined();
-		using arenaEngine = await rust.createEngine(arenaOptions);
+		using arenaEngine = await rust.createEngine(defaultStorageOptions);
 		expect(recordOf(build(arenaEngine))).toBeTypeOf('number');
 	});
 
@@ -201,9 +208,9 @@ describe('record construction', () => {
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body });
 		const renamed = fn.$with.name(b.identifier('g'));
 		expect(recordOf(renamed)).not.toBe(recordOf(fn));
-		expect(String(renamed.name())).toBe('g');
+		expect(leafText(renamed.name())).toBe('g');
 		expectGiven(renamed.body(), body);
-		expect(String(fn.name())).toBe('f');
+		expect(leafText(fn.name())).toBe('f');
 	});
 
 	it("resolves the record of a rebuild's source once in the rebuild, beside the two the setter's copy resolves", () => {
@@ -233,6 +240,10 @@ describe('record construction', () => {
 	});
 
 	it("builds a kind that seats a group: a key reads the group's field while the group is there, and $with seats it", () => {
+		const pathOf = (node: object): unknown => {
+			if (!('path' in node) || typeof node.path !== 'function') throw new Error('a wildcard given a path reads it');
+			return readBack(node.path());
+		};
 		const seated = (engine: typeof objects) => {
 			const b = engine.build;
 			const withGroup = b.useWildcard(b.identifier('a'));
@@ -241,13 +252,14 @@ describe('record construction', () => {
 			const without = b.useWildcard();
 			const reseated = setters.path(b.identifier('c'));
 			return {
-				withGroup: [String(engine.render(withGroup)), readBack(withGroup.path?.())],
+				withGroup: [String(engine.render(withGroup)), pathOf(withGroup)],
 				without: [String(engine.render(without)), 'path' in without ? without.path : undefined],
-				reseated: [String(engine.render(reseated)), readBack(reseated.path?.())]
+				reseated: [String(engine.render(reseated)), pathOf(reseated)]
 			};
 		};
 		const record = seated(records);
 		expect(record.without[1]).toBeUndefined();
+		expect([record.withGroup[1], record.reseated[1]]).toMatchObject([{ $text: 'a' }, { $text: 'c' }]);
 		expect(record).toEqual(seated(objects));
 		expect(recordOf(records.build.useWildcard(records.build.identifier('a')))).toBeTypeOf('number');
 	});
