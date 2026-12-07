@@ -68,7 +68,7 @@
 		"dev": "tsrs --build tsconfig.build.json --watch",
 		"test": "vitest run",
 		"test:coverage": "vitest run --coverage",
-		"type-check": "tsrs --noEmit",
+		"type-check": "tsrs --noEmit && tsrs -p tsconfig.compiler.json",
 		"generate:rust": "tsx ./src/cli.ts --grammar rust -a --output packages/rust/src",
 		"generate:ts": "tsx ./src/cli.ts --grammar typescript -a --output packages/typescript/src",
 		"generate:python": "tsx ./src/cli.ts --grammar python -a --output packages/python/src",
