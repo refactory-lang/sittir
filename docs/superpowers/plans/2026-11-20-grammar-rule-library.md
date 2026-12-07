@@ -415,7 +415,7 @@ Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
 
 **Files:**
 - Modify: `packages/codegen/src/bindings/module.ts` (`printBindingsModule`, `editEntries`; delete `renamesData` and the `renames` export)
-- Modify: `packages/codegen/src/bindings/grammar-bindings.ts` (`deriveGrammarBindings`: report refused renames)
+- Modify: `packages/codegen/src/bindings/grammar-bindings.ts` (`deriveGrammarBindings`: report refused renames; `sameShapeAs`: a member's count tells two kinds apart)
 - Modify: `packages/tools/src/inventory/index.ts` (`bindingsModule`: check captures against the derivation's result)
 - Modify: `docs/glossary/bindings.md`, `docs/glossary/packages-tools-src-inventory.md` (the entries for every symbol changed)
 - Test: `packages/codegen/src/bindings/__tests__/grammar-bindings.test.ts`, `packages/codegen/src/bindings/__tests__/round-trip.test.ts`
@@ -423,14 +423,14 @@ Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
 **Interfaces:**
 - Produces: the generated layer's `edits` carry `{ [baseKind]: { '.': rename(boundName) } }` for every accepted rename. `GrammarBindings.renames` stays the derivation's output. `GrammarBindings.refusedRenames: readonly { kind: string; to: string; reason: 'merge' | 'start-rule' | 'factory-inline' | 'hiddenness' }[]`, printed by the inventory report.
 
-**Known risk: a list member and a single member of one name merge.** `sameShapeAs` compares the member names a kind supplies, not whether a member holds a list.
+**Ruled: a list member and a single member of one name don't merge** (the user, 2026-12-07, taking design's proposal). Until Step 3, `sameShapeAs` compares only the member names a kind supplies, not whether a member holds a list.
 - **The case** (engine-api, 2026-12-05). Typescript's statement `lexical_declaration` and the `for…in` head's `for_declaration_let_const_kind` both supply `kind`, `declarators` and the `terminator` option, so they merge under one name. But `declarators` is a list on the statement and one `for_binding` on the head.
   - It's inert until this task, since nothing applies the generated `renames`. The `lexical_declaration → variable_declaration` rename it held before the `for_binding` commit has dropped out of them.
   - Applied in the parser, the merge would give both kinds one name. The head's `declarators` would then read and build a list, and the builder would accept `for (let a, b of c)`, which tsc rejects (TS1091, TS1188). That's the shape the user's accessor-class grant (2026-12-05) kept out.
   - Step 1's first test names that rename, so it can't pass while the merge stands.
-- **Design's ruling.** A member's count is part of what a kind supplies, so a list member and a single member of one name tell two kinds apart. A path is defined by its slots, and `x: T` and `x: T[]` are two slots, not one slot restricted. `lambda_within_for_in_clause` is a legitimate merge only because its body admits less.
-- **The cost.** It's a codegen change in `sameShapeAs`, compile-time only, so it needs the user's word through brainstorm before Step 3.
-- **Not checked:** which other merges in the five grammars pair a list member with a single one. Each merge the change splits keeps its base name, an API row.
+- **The ruling.** A member's count is part of what a kind supplies, so a list member and a single member of one name tell two kinds apart. A path is defined by its slots, and `x: T` and `x: T[]` are two slots, not one slot restricted. `lambda_within_for_in_clause` stays a legitimate merge: its members agree in name and count, and only its body admits less.
+- **The change, in Step 3.** `sameShapeAs` compares each supplied member's name together with whether it holds a list, read from `slotShape`, the fact `formFieldRenames` already compares when it refuses a field rename because "a form holds the slot in another shape". A routed member with no model slot holds no list. Compile-time only. Step 1 adds `it('a list member and a single member of one name keep two kinds apart')`, on two kinds that supply one member name, a list on one and a single node on the other.
+- **Not checked:** which other merges in the five grammars pair a list member with a single one. Step 3 lists every merge the change splits; each keeps its base name and is an API row, sent to brainstorm before the commit.
 
 - [ ] **Step 1: Failing tests.** In `grammar-bindings.test.ts`: `it('a derived kind rename is a rename entry in the generated layer')`, asserting the printed module holds `rename('variable_declaration')` under `lexical_declaration` and no `export const renames`; `it('a rename onto a kind another rename already gives is refused as a merge')`, on two naming claims of one path, asserting the second appears in `refusedRenames` with `reason: 'merge'` and keeps its base name. typescript's header kinds are placed claims, pinned by the `for` header branch's test, which keeps passing.
 - [ ] **Step 2:** Run them; they fail.
