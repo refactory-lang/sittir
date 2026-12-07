@@ -336,8 +336,19 @@ fn a_unit_of_several_tokens_drops_what_lies_between_them() {
         }
     }
     check("rust", &rust_renders(), &[("let x = ( );", "( )", "()"), ("fn f() -> ( ) {}", "( )", "()"), ("let x = (/* c */);", "(/* c */)", "()")]);
-    check("typescript", &typescript_renders(), &[("function f() { new . target; }", "new . target", "new.target"), ("import . meta;", "import . meta", "import.meta"), ("await  using x = y;", "await  using", "await using"), ("let x: unique /* c */ symbol;", "unique /* c */ symbol", "unique symbol")]);
+    check("typescript", &typescript_renders(), &[("function f() { new . target; }", "new . target", "new.target"), ("import . meta;", "import . meta", "import.meta"), ("let x: unique  symbol;", "unique  symbol", "unique symbol"), ("let x: unique /* c */ symbol;", "unique /* c */ symbol", "unique symbol")]);
     check("python", &python_renders(), &[("a not  in b\n", "not  in", "not in"), ("a is  not b\n", "is  not", "is not"), ("(a not # c\n in b)\n", "not # c\n in", "not in")]);
+}
+
+#[test]
+fn await_before_using_is_a_flag_of_its_own_and_both_storages_render_its_gap_alike() {
+    let typescript = typescript_renders();
+    let source = "await  using x = y;";
+    let (tree, options) = typescript.parse(source);
+    let seating = tree.seating();
+    let object = typescript.coordinate(&tree, &ThroughTemplates(&seating), &options).expect("an object render");
+    let arena = typescript.records(source).expect("a read").expect("a root");
+    assert_eq!((object.as_str(), arena.as_str()), ("await using x = y;", "await using x = y;"));
 }
 
 /// A parsed unit renders from its templates as its row did: a zero-width one
