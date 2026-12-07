@@ -24,8 +24,9 @@ import {
 import { appendNoiseHistory, noiseHistoryPath, readNoiseHistory, rowFloor, type NoiseEntry } from './paired-history.ts';
 import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-identity.ts';
 import { parsePerf, pinnedCpus, thisHost, workerCommand, type Counters, type Host, type Launch } from './paired-launch.ts';
-import { KINDS, grammarsOf, selectedKinds, type WorkerKind } from './paired-kinds.ts';
+import { KINDS, grammarsOf, rowName, selectedKinds, type WorkerKind } from './paired-kinds.ts';
 import { WARMUP_MS, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
+import { kindsOfRows } from './paired-workloads.ts';
 import { median } from './storage-common.ts';
 
 const execute = promisify(execFile);
@@ -34,6 +35,7 @@ export interface PairedOptions {
 	readonly versions: readonly string[];
 	readonly grammars?: readonly string[];
 	readonly kinds?: readonly string[];
+	readonly rows?: readonly string[];
 	readonly gc?: boolean;
 	readonly aa?: number;
 	readonly identity?: string;
@@ -145,8 +147,12 @@ interface RowValues {
 	readonly other: number;
 }
 
-const valuesOf = (base: WorkerResult, other: WorkerResult): Map<string, RowValues> =>
-	new Map(Object.keys(base.rows).map((row) => [row, { base: median(base.rows[row]!), other: median(other.rows[row] ?? []) }]));
+const valuesOf = (base: WorkerResult, other: WorkerResult, keep: (row: string) => boolean): Map<string, RowValues> =>
+	new Map(
+		Object.keys(base.rows)
+			.filter(keep)
+			.map((row) => [row, { base: median(base.rows[row]!), other: median(other.rows[row] ?? []) }])
+	);
 
 const ratioOf = ({ base, other }: RowValues): number | null => (base > 0 && other > 0 ? other / base : null);
 
@@ -167,9 +173,12 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const others = options.aa === undefined ? versions.slice(1) : [];
 	if (options.aa === undefined && !others.length) throw new Error('an A/B run needs a second version; an A/A run takes --aa <pairs>');
 	const grammars = options.grammars?.length ? [...options.grammars] : [...stableGrammars()];
-	const gc = options.gc ?? false;
-	const planned = selectedKinds(options.kinds, gc).flatMap((kind) => grammarsOf(kind, grammars).map((grammar) => ({ kind, grammar })));
-	const unmeasured = options.kinds?.length ? selectedKinds(options.kinds, gc).find((kind) => !grammarsOf(kind, grammars).length) : undefined;
+	const named = options.rows?.length ? options.rows : undefined;
+	if (named !== undefined && options.kinds?.length) throw new Error('take --rows or --kinds, not both');
+	const gc = options.gc ?? named?.includes('matchedPipelineMs') ?? false;
+	const kinds = named === undefined ? selectedKinds(options.kinds, gc) : await kindsOfRows(named);
+	const planned = kinds.flatMap((kind) => grammarsOf(kind, grammars).map((grammar) => ({ kind, grammar })));
+	const unmeasured = options.kinds?.length || named !== undefined ? kinds.find((kind) => !grammarsOf(kind, grammars).length) : undefined;
 	if (unmeasured !== undefined) throw new Error(`${unmeasured} measures ${KINDS[unmeasured].grammar} alone, which --grammars leaves out`);
 	if (!planned.length) throw new Error('nothing to measure');
 	const host = seams.host ?? thisHost;
@@ -188,12 +197,24 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const runs: IdentityRun[] = [];
 	let last: Conditions | undefined;
 	let machine: Pick<WorkerResult, 'cpuModel' | 'node' | 'v8'> | undefined;
+	const keep = (kind: WorkerKind, row: string): boolean => named === undefined || named.includes(rowName(kind, row));
+	const requestOf = (version: Version, kind: WorkerKind, grammar: string, count: number | null, at: string): WorkerRequest => ({
+		tree: version.tree,
+		kind,
+		grammar,
+		storage: version.storage,
+		gc,
+		warmupMs: WARMUP_MS,
+		count,
+		out: at,
+		...(named !== undefined && { rows: named })
+	});
 
 	const work = async (version: Version, label: string, kind: WorkerKind, grammar: string, count: number | null, pair: number, aa: boolean, order: 0 | 1) => {
 		const before = last ?? (await conditions());
 		const result = join(out, 'results', `${kind}-${grammar}-${label}-${pair}-${order}.json`);
 		const start = new Date().toISOString();
-		const measured = await spawn({ tree: version.tree, kind, grammar, storage: version.storage, gc, warmupMs: WARMUP_MS, count, out: result }, launch);
+		const measured = await spawn(requestOf(version, kind, grammar, count, result), launch);
 		const end = new Date().toISOString();
 		const after = await conditions();
 		last = after;
@@ -210,7 +231,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		const first = order === 0 ? await work(base, aa ? `${base.name}-a` : base.name, kind, grammar, count, pair, aa, 0) : undefined;
 		const second = await work(other, label, kind, grammar, count, pair, aa, order === 0 ? 1 : 0);
 		const baseRun = first ?? (await work(base, aa ? `${base.name}-a` : base.name, kind, grammar, count, pair, aa, 1));
-		return { values: valuesOf(baseRun.measured, second.measured), reasons: [...new Set([...baseRun.reasons, ...second.reasons])] };
+		return { values: valuesOf(baseRun.measured, second.measured, (row) => keep(kind, row)), reasons: [...new Set([...baseRun.reasons, ...second.reasons])] };
 	};
 
 	const rows: RowSummary[] = [];
@@ -293,7 +314,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const diagnose = async (version: Version, kind: WorkerKind, grammar: string, count: number): Promise<Diagnostic> => {
 		const at = join(out, 'results', `diagnose-${kind}-${grammar}-${version.name}`);
 		const entry = { version: version.name, kind, grammar, count, cpus: launch.cpus };
-		const request = { tree: version.tree, kind, grammar, storage: version.storage, gc, warmupMs: WARMUP_MS, count, out: `${at}.json` };
+		const request = requestOf(version, kind, grammar, count, `${at}.json`);
 		if (host.platform !== 'linux') {
 			const { contextSwitches } = await spawn(request, launch);
 			return {
@@ -320,8 +341,15 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	try {
 		if (options.holdPeers && process.platform === 'darwin') hold = await holdPeerWork({ exclusive: true });
 		const counts = new Map<string, number>();
+		const reported = new Set<string>();
 		for (const { kind, grammar } of planned)
-			if (KINDS[kind].calibrated) counts.set(`${kind} ${grammar}`, (await work(base, base.name, kind, grammar, null, -1, false, 0)).measured.count);
+			if (KINDS[kind].calibrated) {
+				const { measured } = await work(base, base.name, kind, grammar, null, -1, false, 0);
+				counts.set(`${kind} ${grammar}`, measured.count);
+				for (const row of Object.keys(measured.rows)) reported.add(rowName(kind, row));
+			}
+		const unknown = named?.filter((row) => !reported.has(row)) ?? [];
+		if (unknown.length) throw new Error(`--rows names no corpus, built or construction row: ${unknown.join(', ')}`);
 		const countOf = (kind: WorkerKind, grammar: string) => counts.get(`${kind} ${grammar}`) ?? 1;
 
 		if (options.aa !== undefined) {

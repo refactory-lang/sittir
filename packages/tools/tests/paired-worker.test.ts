@@ -60,6 +60,20 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(result.byEntry).toHaveLength(9);
 	});
 
+	it('skips the corpus renders and edits no named row times', () => {
+		const result = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs: 0, count: 1, rows: ['queryMs'] });
+		expect(result.rows['corpus.queryMs']).toHaveLength(1);
+		expect(result.rows['corpus.renderMs']).toBeUndefined();
+		expect(result.rows['corpus.editMs']).toBeUndefined();
+		expect(result.byEntry?.some((entry) => entry.rendered !== undefined || Object.keys(entry.edits).length > 0)).toBe(false);
+	});
+
+	it('skips the long list after the construction cases when rows are named', () => {
+		const result = run({ kind: 'construction', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1, rows: ['construction:buildMs'] });
+		expect(result.rows['construction.2000 distinct name.buildMs']).toHaveLength(1);
+		expect(Object.keys(result.rows).some((row) => row.startsWith('construction.longList.'))).toBe(false);
+	});
+
 	it('times the long list alone', () => {
 		const result = run({ kind: 'list', grammar: 'rust', storage: 'arena', warmupMs: 0, count: 2 });
 		expect(result.rows['list.editMs']).toHaveLength(2);

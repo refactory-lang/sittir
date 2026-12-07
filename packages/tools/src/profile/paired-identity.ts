@@ -43,7 +43,7 @@ function valuesOf(run: IdentityRun): Values {
 	const values = new Map<string, string>();
 	(run.byEntry ?? []).forEach((entry, at) => {
 		const name = `#${at} ${entry.name}`;
-		values.set(JSON.stringify([name, 'render']), entry.rendered);
+		if (entry.rendered !== undefined) values.set(JSON.stringify([name, 'render']), entry.rendered);
 		for (const [key, hash] of Object.entries(entry.edits)) values.set(JSON.stringify([name, `edit ${key}`]), hash);
 	});
 	for (const [key, value] of Object.entries(run.facts)) values.set(JSON.stringify(['batch', key]), value);

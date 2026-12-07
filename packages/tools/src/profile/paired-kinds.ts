@@ -35,6 +35,10 @@ export function selectedKinds(named: readonly string[] | undefined, gc: boolean)
 	});
 }
 
+export const CONSTRUCTION_ROW = 'construction:';
+
+export const rowName = (kind: WorkerKind, row: string): string => `${kind === 'construction' ? CONSTRUCTION_ROW : ''}${row.slice(row.lastIndexOf('.') + 1)}`;
+
 export function grammarsOf(kind: WorkerKind, grammars: readonly string[]): readonly string[] {
 	const only = KINDS[kind].grammar;
 	return only === undefined ? grammars : grammars.filter((grammar) => grammar === only);

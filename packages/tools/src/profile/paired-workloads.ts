@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs';
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { harnessScript, type NodeStorage } from './paired-gate.ts';
-import { KINDS, type HeldMode, type WorkerKind } from './paired-kinds.ts';
+import { CONSTRUCTION_ROW, KINDS, type HeldMode, type WorkerKind } from './paired-kinds.ts';
 
 export interface EntryHashes {
 	readonly name: string;
-	readonly rendered: string;
+	readonly rendered?: string;
 	readonly edits: Readonly<Record<string, string>>;
 }
 
@@ -39,11 +39,17 @@ export interface Engine {
 	readonly diagnostics: { readonly buildProfile?: string };
 }
 
+interface CorpusPhases {
+	readonly renders: boolean;
+	readonly edits: boolean;
+}
+
 interface BatchModule {
 	corpusBatch(
 		engine: Engine,
 		sources: readonly string[],
-		nonAscii: readonly string[]
+		nonAscii: readonly string[],
+		phases: CorpusPhases
 	): {
 		times: Record<string, number>;
 		queried: number;
@@ -57,6 +63,8 @@ interface BatchModule {
 	builtBatch(engine: Engine, sources: readonly string[], nonAscii: readonly string[], built: unknown): { times: Record<string, number>; texts: string[]; counts: unknown };
 	hash(value: unknown): string;
 	nonAsciiSources(grammar: string, sources: readonly string[]): string[];
+	corpusPhasesOf(rows: readonly string[]): CorpusPhases;
+	workersOf(rows: readonly string[]): { readonly corpus: boolean; readonly built: boolean };
 }
 
 interface Case {
@@ -105,11 +113,20 @@ export interface WorkloadRequest {
 	readonly grammar: string;
 	readonly storage: NodeStorage;
 	readonly gc: boolean;
+	readonly rows?: readonly string[];
 }
 
 const CONSTRUCTION_STEPS = ['buildMs', 'renderMs', 'editMs', 'releaseMs', 'pipelineMs'] as const;
 
 export const scriptModule = async <T>(path: string): Promise<T> => (await import(pathToFileURL(harnessScript(path)).href)) as T;
+
+const batchModule = (): Promise<BatchModule> => scriptModule<BatchModule>('scripts/ci/paired-refs/corpus-batch.mjs');
+
+export async function kindsOfRows(rows: readonly string[]): Promise<WorkerKind[]> {
+	const timed = rows.filter((row) => !row.startsWith(CONSTRUCTION_ROW));
+	const workers = (await batchModule()).workersOf(timed);
+	return (['corpus', 'built', 'construction'] as const).filter((kind) => (kind === 'construction' ? timed.length < rows.length : workers[kind]));
+}
 
 const corpusEntries = (grammar: string): { name: string; source: string }[] =>
 	JSON.parse(readFileSync(harnessScript(`scripts/ci/paired-refs/corpus-${grammar}.json`), 'utf8')) as { name: string; source: string }[];
@@ -120,12 +137,13 @@ const memoryValues = (delta: Readonly<Record<string, number>>) => ({
 });
 
 async function corpusWorkload(request: WorkloadRequest, engine: Engine): Promise<Workload> {
-	const batches = await scriptModule<BatchModule>('scripts/ci/paired-refs/corpus-batch.mjs');
+	const batches = await batchModule();
 	const entries = corpusEntries(request.grammar);
 	const sources = entries.map((entry) => entry.source);
 	const nonAscii = batches.nonAsciiSources(request.grammar, sources);
+	const phases = batches.corpusPhasesOf(request.rows ?? []);
 	const sample = (): Sample => {
-		const run = batches.corpusBatch(engine, sources, nonAscii);
+		const run = batches.corpusBatch(engine, sources, nonAscii, phases);
 		return {
 			values: run.times,
 			identity: {
@@ -139,7 +157,7 @@ async function corpusWorkload(request: WorkloadRequest, engine: Engine): Promise
 			},
 			facts: { 'leaf texts': batches.hash(run.texts), leaves: String(run.texts.length), 'descendants queried': String(run.queried) },
 			entries: () => {
-				const hashes = entries.map((entry, at) => ({ name: entry.name, rendered: batches.hash(run.renders[at]), edits: {} as Record<string, string> }));
+				const hashes = entries.map((entry, at) => ({ name: entry.name, ...(phases.renders && { rendered: batches.hash(run.renders[at]) }), edits: {} as Record<string, string> }));
 				run.editLabels.forEach(({ entry, key }, at) => (hashes[entry]!.edits[key] = batches.hash(run.editedRenders[at])));
 				return hashes;
 			},
@@ -148,7 +166,7 @@ async function corpusWorkload(request: WorkloadRequest, engine: Engine): Promise
 			}
 		};
 	};
-	if (!request.gc) return { calibrated: true, sample };
+	if (!request.gc || !phases.renders) return { calibrated: true, sample };
 	const { settle } = await scriptModule<HeldModule>('scripts/ci/paired-refs/held-trees.mjs');
 	return {
 		calibrated: true,
@@ -168,7 +186,7 @@ async function corpusWorkload(request: WorkloadRequest, engine: Engine): Promise
 }
 
 async function builtWorkload(request: WorkloadRequest, engine: Engine): Promise<Workload> {
-	const batches = await scriptModule<BatchModule>('scripts/ci/paired-refs/corpus-batch.mjs');
+	const batches = await batchModule();
 	const sources = corpusEntries(request.grammar).map((entry) => entry.source);
 	const nonAscii = batches.nonAsciiSources(request.grammar, sources);
 	const { checkedBuiltText } = await scriptModule<{
@@ -246,15 +264,17 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 				entries: () => ordered.map(({ name, rendered, edited }) => ({ name: `${name} function roots`, rendered, edits: { edit: edited } }))
 			};
 		},
-		after: async () => {
-			const lists: Sample[] = [];
-			for (let round = 0; round < construction.ROUNDS; round++) {
-				const list = edit();
-				lists.push(listSample(list, 'longList.', `${list.items} parsed items after construction`));
-				await nextTurn();
+		...(!request.rows?.length && {
+			after: async () => {
+				const lists: Sample[] = [];
+				for (let round = 0; round < construction.ROUNDS; round++) {
+					const list = edit();
+					lists.push(listSample(list, 'longList.', `${list.items} parsed items after construction`));
+					await nextTurn();
+				}
+				return lists;
 			}
-			return lists;
-		}
+		})
 	};
 }
 

@@ -695,6 +695,7 @@ Time built trees in interleaved A/B process pairs under a fixed sampling policy,
 
 - `--grammars <grammars...>` — Defaults to all stable grammars
 - `--kinds <kinds...>` — Worker kinds: corpus, built, construction, list, memory, held-read, held-unread, held-dropped (the timed ones unless named; construction, list and memory measure rust alone)
+- `--rows <rows...>` — Only these rows, and only the workers that time them: corpus and built rows by name, construction steps as construction:<step>; the corpus worker skips the renders and edits none of them times, the construction worker the long list; takes no --kinds, and adds the forced-collection work when it names matchedPipelineMs
 - `--gc` — Add the forced-collection work: the corpus pipeline again after forced GC, retained memory and the held-tree kinds
 - `--identity <version>` — The version whose renders and edits every version must hold (the base unless named); where it differs from the base, the base may be held
 - `--aa <pairs>` — An A/A run of the first version alone, with this many pairs per kind and grammar

@@ -15,6 +15,7 @@ interface Script {
 	readonly rendered?: (request: WorkerRequest) => string;
 	readonly fail?: (call: number) => boolean;
 	readonly busy?: (call: number) => boolean;
+	readonly rows?: (request: WorkerRequest) => readonly string[];
 }
 
 function harness(script: Script) {
@@ -38,7 +39,7 @@ function harness(script: Script) {
 			const ms = script.time(request, call);
 			return {
 				count: request.count ?? 4,
-				rows: { [`${request.kind}.parseMs`]: [ms, ms, ms] },
+				rows: Object.fromEntries((script.rows?.(request) ?? [`${request.kind}.parseMs`]).map((row) => [row, [ms, ms, ms]])),
 				cpu: { userMicros: 1, systemMicros: 1 },
 				contextSwitches: { voluntary: 2, involuntary: 3 },
 				wallMs: ms * 3,
@@ -67,6 +68,42 @@ const options = (out: string, extra: object = {}) => ({
 });
 
 const isFeature = (request: WorkerRequest) => request.tree === '/t/feature';
+
+describe('a paired run filtered to rows', () => {
+	const ROWS_BY_KIND: Readonly<Record<string, readonly string[]>> = {
+		corpus: ['corpus.parseMs', 'corpus.textRereadMs'],
+		built: ['built.builtTextRereadMs'],
+		construction: ['construction.2000 distinct name.buildMs', 'construction.2000 distinct name.editMs']
+	};
+	const byKind = (request: WorkerRequest) => ROWS_BY_KIND[request.kind] ?? [];
+	const filtered = (out: string, rows: readonly string[]) => ({ ...options(out), grammars: ['regex', 'rust'], kinds: undefined, rows });
+
+	it('runs only the kinds its rows need, tells each worker the rows, and decides only those rows', async () => {
+		const h = harness({ time: (request) => (isFeature(request) ? 105 : 100), rows: byKind });
+		expect(await run(filtered(h.out, ['textRereadMs', 'construction:buildMs']), h.seams)).toBe(0);
+		expect([...new Set(h.requests.map((request) => request.kind))].sort()).toEqual(['construction', 'corpus']);
+		expect(h.requests.every((request) => request.rows?.join(' ') === 'textRereadMs construction:buildMs')).toBe(true);
+		expect([...new Set(h.summary().rows.map((row) => row.row))].sort()).toEqual(['construction.2000 distinct name.buildMs', 'corpus.textRereadMs']);
+		expect([...new Set(h.summary().control.map((row) => row.row))].sort()).toEqual(['construction.2000 distinct name.buildMs', 'corpus.textRereadMs']);
+	});
+
+	it('forces collections when its rows name the matched pipeline', async () => {
+		const h = harness({ time: () => 100, rows: () => ['corpus.matchedPipelineMs'] });
+		expect(await run(filtered(h.out, ['matchedPipelineMs']), h.seams)).toBe(0);
+		expect(h.requests.every((request) => request.gc)).toBe(true);
+	});
+
+	it('refuses a row no worker it runs times, with exit 2 and no summary', async () => {
+		const h = harness({ time: () => 100, rows: byKind });
+		expect(await run(filtered(h.out, ['textRereadMs', 'noSuchMs']), h.seams)).toBe(2);
+		expect(existsSync(join(h.out, 'summary.json'))).toBe(false);
+	});
+
+	it('takes rows or worker kinds, not both', async () => {
+		const h = harness({ time: () => 100, rows: byKind });
+		await expect(run({ ...filtered(h.out, ['textRereadMs']), kinds: ['corpus'] }, h.seams)).rejects.toThrow('--rows or --kinds');
+	});
+});
 
 describe('the paired run', () => {
 	it('decides on three agreeing pairs and runs no more', async () => {

@@ -8,6 +8,7 @@ export const pairedRefs: CommandModule = {
 			.argument('<versions...>', 'name=<tree>[@object|@arena], each a built tree, or `reference` for the master reference; the first is the base')
 			.option('--grammars <grammars...>', 'Defaults to all stable grammars')
 			.option('--kinds <kinds...>', 'Worker kinds: corpus, built, construction, list, memory, held-read, held-unread, held-dropped (the timed ones unless named; construction, list and memory measure rust alone)')
+			.option('--rows <rows...>', 'Only these rows, and only the workers that time them: corpus and built rows by name, construction steps as construction:<step>; the corpus worker skips the renders and edits none of them times, the construction worker the long list; takes no --kinds, and adds the forced-collection work when it names matchedPipelineMs')
 			.option('--gc', 'Add the forced-collection work: the corpus pipeline again after forced GC, retained memory and the held-tree kinds')
 			.option('--identity <version>', 'The version whose renders and edits every version must hold (the base unless named); where it differs from the base, the base may be held')
 			.option('--aa <pairs>', 'An A/A run of the first version alone, with this many pairs per kind and grammar')
@@ -20,13 +21,14 @@ export const pairedRefs: CommandModule = {
 			.action(
 				async (
 					versions: string[],
-					opts: { grammars?: string[]; kinds?: string[]; gc?: boolean; identity?: string; aa?: string; profile?: string; holdPeers?: boolean; cpus?: string; diagnose?: boolean; seed: string; output: string }
+					opts: { grammars?: string[]; kinds?: string[]; rows?: string[]; gc?: boolean; identity?: string; aa?: string; profile?: string; holdPeers?: boolean; cpus?: string; diagnose?: boolean; seed: string; output: string }
 				) => {
 					const { pairedRefs: run } = await import('@sittir/tools');
 					process.exitCode = await run({
 						versions,
 						grammars: opts.grammars,
 						kinds: opts.kinds,
+						rows: opts.rows,
 						gc: opts.gc,
 						identity: opts.identity,
 						aa: opts.aa === undefined ? undefined : Number(opts.aa),
