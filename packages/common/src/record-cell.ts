@@ -465,8 +465,9 @@ export function cellRow(records: RecordWords, holder: number, row: number): Side
 	const side = sideUnderRows(records, records.words(holder, 2)[wordOf(holder, format) + 1]!);
 	if (side === 0) throw outside();
 	const start = wordOf(side, format);
+	const words = records.words(side, 1);
 	const word = (n: number): number => {
-		const value = records.words(side, n + 1)[start + n];
+		const value = words[start + n];
 		if (value === undefined) throw outside();
 		return value;
 	};

@@ -7,12 +7,12 @@
 // because a collection can only be forced under `--expose-gc`.
 import { createEngine } from '../../src/index.ts';
 import rust from '../../../rust/src/index.ts';
+import { TSKindId } from '../../../rust/src/kinds.ts';
+import { kindOf } from './function-item.mts';
 
 if (typeof globalThis.gc !== 'function') throw new Error('run with --expose-gc');
 const collect = globalThis.gc;
 
-type Let = { readonly $type: number; $equals(other: unknown): boolean };
-type Root = { $query(): { $descendants: Iterable<unknown> }; statements(): readonly unknown[] };
 const SOURCE = 'fn a() {}\nfn b() { let x = 1; }\n';
 
 const tick = (): Promise<unknown> => new Promise((resolve) => setTimeout(resolve, 25));
@@ -28,27 +28,27 @@ async function collected(ref: WeakRef<object>): Promise<boolean> {
 	return false;
 }
 
-async function releasedRootKeepsNone(root: Root, read: (root: Root) => object): Promise<boolean> {
-	const child = new WeakRef(read(root));
-	(root as unknown as Disposable)[Symbol.dispose]();
-	const kept = await collected(child);
-	return kept && typeof root.statements === 'function';
-}
-
 async function measure(nodeStorage: 'object' | 'arena') {
 	const engine = await createEngine(rust, { nodeStorage });
-	const isLet = (node: unknown): node is Let => engine.is.letDeclaration(node as never);
-	const parse = (): Root => engine.parse(SOURCE, { depth: 1 }) as unknown as Root;
-	const viaQuery = (root: Root): Let => {
-		const found = Array.from(root.$query().$descendants).find(isLet);
+	type Root = ReturnType<typeof parse>;
+	const parse = () => engine.parse(SOURCE, { depth: 1 });
+	const viaQuery = (root: Root) => {
+		const found = Array.from(root.$query().$descendants).find((node) => engine.is.letDeclaration(node));
 		if (found === undefined) throw new Error('expected a let declaration');
 		return found;
 	};
-	const viaAccessors = (root: Root): Let => {
-		const second = root.statements()[1] as { body(): { statements(): readonly unknown[] } };
+	const viaAccessors = (root: Root) => {
+		const second = root.statements()[1];
+		if (typeof second !== 'object' || second.$type !== TSKindId.FunctionItem) throw new Error(`expected a function item, got ${kindOf(second)}`);
 		const found = second.body().statements()[0];
-		if (!isLet(found)) throw new Error('expected a let declaration');
+		if (found === undefined || !engine.is.letDeclaration(found)) throw new Error(`expected a let declaration, got ${kindOf(found)}`);
 		return found;
+	};
+	const releasedRootKeepsNone = async (root: Root): Promise<boolean> => {
+		const child = new WeakRef(viaAccessors(root));
+		engine.release(root);
+		const kept = await collected(child);
+		return kept && typeof root.statements === 'function';
 	};
 	const live = parse();
 	const queryViewCollected = await collected(new WeakRef(viaQuery(live)));
@@ -60,7 +60,7 @@ async function measure(nodeStorage: 'object' | 'arena') {
 	})();
 	let droppedTreeViewsCollected = true;
 	for (const ref of dropped) droppedTreeViewsCollected = (await collected(ref)) && droppedTreeViewsCollected;
-	const releasedRootKeepsNoChild = nodeStorage === 'arena' ? await releasedRootKeepsNone(parse(), viaAccessors) : undefined;
+	const releasedRootKeepsNoChild = nodeStorage === 'arena' ? await releasedRootKeepsNone(parse()) : undefined;
 	engine.dispose();
 	return { queryViewCollected, equalAfter, droppedTreeViewsCollected, releasedRootKeepsNoChild };
 }

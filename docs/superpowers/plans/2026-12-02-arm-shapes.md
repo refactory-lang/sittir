@@ -177,6 +177,8 @@ From `exclusiveArmsOfNode` plus the set rule:
 
 The admission rule isn't in it, since the model lacks per-arm values until Task 1. Task 1's tool reruns all of it at the merged head (Stop rule 1).
 
+C#'s `interpolated_string_expression` rows follow the rule library's tooling item 22 (the user, 2026-12-07), which came after `dd499e3a7`. The regular and verbatim arms write their quotes as fixed `"` text and hold no quote slot. So both quote setters are absent from those two arms, `interpolationRawStart` needs both quotes outright, and both quotes narrow to the raw arm. That is design's reading of the set rule, not run; Task 1's census checks it.
+
 **Kinds whose node type becomes per-arm (20):**
 
 | grammar | kinds |
@@ -187,7 +189,7 @@ The admission rule isn't in it, since the model lacks per-arm values until Task 
 | csharp | `operator_declaration`, `conversion_operator_declaration`, `constructor_declaration`, `destructor_declaration`, `method_declaration`, `event_declaration`, `accessor_declaration`, `indexer_declaration`, `yield_statement`, `local_function_statement`, `recursive_pattern`, `interpolated_string_expression`, `subpattern_arm` |
 | typescript, python, regex, scm | none |
 
-**Setters absent from an arm (13; the set rule):**
+**Setters absent from an arm (17; the set rule):**
 
 | grammar | kind | arm | absent | needs |
 |---|---|---|---|---|
@@ -198,10 +200,14 @@ The admission rule isn't in it, since the model lacks per-arm values until Task 
 | java | `cast_expression` | `(T) x` | `value` | `types` |
 | csharp | `interpolated_string_expression` | regular | `interpolatedVerbatimStringContents` | `interpolationVerbatimStart` |
 | csharp | `interpolated_string_expression` | regular | `interpolatedRawStringContents` | the raw start and both quotes |
-| csharp | `interpolated_string_expression` | regular | `interpolationRawStart` | both quotes, held optionally (the set rule) |
+| csharp | `interpolated_string_expression` | regular | `interpolationRawStart` | both quotes |
+| csharp | `interpolated_string_expression` | regular | `interpolationStartQuote` | the raw start and the end quote |
+| csharp | `interpolated_string_expression` | regular | `interpolationEndQuote` | the raw start and the start quote |
 | csharp | `interpolated_string_expression` | verbatim | `interpolatedStringContents` | `interpolationRegularStart` |
 | csharp | `interpolated_string_expression` | verbatim | `interpolatedRawStringContents` | the raw start and both quotes |
-| csharp | `interpolated_string_expression` | verbatim | `interpolationRawStart` | both quotes, held optionally (the set rule) |
+| csharp | `interpolated_string_expression` | verbatim | `interpolationRawStart` | both quotes |
+| csharp | `interpolated_string_expression` | verbatim | `interpolationStartQuote` | the raw start and the end quote |
+| csharp | `interpolated_string_expression` | verbatim | `interpolationEndQuote` | the raw start and the start quote |
 | csharp | `interpolated_string_expression` | raw | `interpolatedStringContents` | `interpolationRegularStart` |
 | csharp | `interpolated_string_expression` | raw | `interpolatedVerbatimStringContents` | `interpolationVerbatimStart` |
 
@@ -227,7 +233,7 @@ The admission rule isn't in it, since the model lacks per-arm values until Task 
 | csharp | `indexer_declaration` | 2 | `accessors`, `value` | none |
 | csharp | `yield_statement` | 2 | `expression` | none |
 | csharp | `recursive_pattern` | 10 | `type`, `positionalPatternClause`, `variableDesignation` | arms 2\|6, 3\|7 |
-| csharp | `interpolated_string_expression` | 3 | the three starts | none |
+| csharp | `interpolated_string_expression` | 3 | the three starts, and both quotes for the raw arm | none |
 | csharp | `subpattern_arm` | 2 | `expression`, `identifier` | none |
 
 ## API rows
@@ -242,7 +248,7 @@ The user sees these with the PR.
   - new exported types: `ArmHint`, `ArmsHint`, `ArmsOf`, `ArmShapesOf`;
   - `ArmRows`' parameters change to `<Row, As extends ArmsHint>`;
   - the `$clears` slot hint is replaced by `$arms`.
-- **go, java and csharp (the rule library's grammars):** the 19 kinds' types become per-arm; the 13 setters above are absent from those arms; and the admission drops are listed once Task 1's census has them.
+- **go, java and csharp (the rule library's grammars):** the 19 kinds' types become per-arm; the 17 setters above are absent from those arms; and the admission drops are listed once Task 1's census has them.
 - **No other kind** in any grammar changes type.
 
 ## Expected generated diff
@@ -328,7 +334,7 @@ None move. The change is to types and to one member that answers a read. A moved
     - `capacity` is absent from the two-index arm and offered after `n.$has('capacity')`;
     - on the three-index arm, `n.$with.capacity()` is an error (no empty arm).
   - **java `cast_expression`:** `types` and `value` are absent from the `castExpressionArm` arm.
-  - **csharp `interpolated_string_expression`:** on the regular arm, the verbatim and raw contents setters and `interpolationRawStart` are absent, and `interpolationVerbatimStart` is offered and returns the verbatim arm.
+  - **csharp `interpolated_string_expression`:** on the regular arm, the verbatim and raw contents setters, `interpolationRawStart` and both quote setters are absent, and `interpolationVerbatimStart` is offered and returns the verbatim arm.
   - **csharp `recursive_pattern`:** the unions 2|6 and 3|7 are reached by guards, and one admission drop from Task 1's census is absent from its arm.
 - [ ] **Step 2: Run-time `$has`.** Add the arm kinds to `has-guard.test.ts`'s cases: rust `#[a = 1]` and `#[a(x)]`, go `S { *T }` and `S { a, b int }`, and java `(T) x` and `(A & B) x`.
   - `$has(<narrowing name>)` answers `true`/`false` on parsed, built and edited nodes, in object and arena storage.

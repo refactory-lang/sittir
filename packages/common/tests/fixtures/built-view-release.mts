@@ -8,11 +8,12 @@
 // parsed node, whether it still snapshots, and the call's render. Then a parsed
 // type name only a built call names: its kind and text, and the call's render.
 // A child process, because a collection can only be forced under `--expose-gc`.
-import { createEngine } from '../../src/index.ts';
 import { arenaRefOf } from '../../src/built-ref.ts';
 import { isNode, isParsedNode, nodeText, snapshotOf } from '../../src/utils.ts';
 import { structureOf } from '../../../../examples/helpers.ts';
-import rust, { type Engine } from '../../../rust/src/index.ts';
+import rust from '../../../rust/src/index.ts';
+import { TSKindId } from '../../../rust/src/kinds.ts';
+import { functionItemOf, identifierOf, kindOf } from './function-item.mts';
 
 if (typeof globalThis.gc !== 'function') throw new Error('run with --expose-gc');
 const collect = globalThis.gc;
@@ -24,20 +25,16 @@ async function settle(): Promise<void> {
 	}
 }
 
-async function engineOf(construction: string): Promise<Engine> {
-	if (construction === 'objects') return (await createEngine(rust, { nodeStorage: 'object' })) as unknown as Engine;
+async function engineOf(construction: string) {
+	if (construction === 'objects') return rust.createEngine({ nodeStorage: 'object' });
 	if (construction === 'records') return rust.createEngine();
 	throw new Error('name the construction: objects or records');
 }
 
-type Call = { function(): unknown; $with: { function(value: unknown): object }; $trivia: { trailing(...items: unknown[]): unknown } };
-type Statement = { content(): { expression(): Call } };
-type Block = { statements(): readonly Statement[]; $with: { statements(...items: unknown[]): Block } };
-
 const rs = await engineOf(process.argv[2] ?? '');
-const b = rs.build as unknown as Record<string, (...args: unknown[]) => unknown>;
-const statement = (name: string) => b.expressionStatement!(b.callExpression!({ function: b.identifier!(name) }));
-const block = (b.block!({ statements: [statement('x')] }) as Block).$with.statements(statement('y'), ...(b.block!({ statements: [statement('x')] }) as Block).statements());
+const b = rs.build;
+const statement = (name: string) => b.expressionStatement(b.callExpression({ function: b.identifier(name), arguments: b.arguments() }));
+const block = b.block({ statements: [statement('x')] }).$with.statements(statement('y'), ...b.block({ statements: [statement('x')] }).statements());
 const attemptValue = (f: () => unknown): unknown => {
 	try {
 		return f();
@@ -48,32 +45,49 @@ const attemptValue = (f: () => unknown): unknown => {
 const attempt = (f: () => unknown): string => String(attemptValue(f));
 const snapshotText = () => attempt(() => JSON.stringify(snapshotOf(block)));
 const before = snapshotText();
-const named = b.callExpression!({ function: (rs.parse('fn f /* kept */() {}\n').statements()[0] as unknown as { name(): unknown }).name() }) as Call;
-const typed = b.callExpression!({ function: (rs.parse('type A = Foo;\n').statements()[0] as unknown as { value(): unknown }).value() }) as Call;
+const named = b.callExpression({ function: identifierOf(functionItemOf(rs.parse('fn f /* kept */() {}\n'))), arguments: b.arguments() });
+const typeItem = rs.parse('type A = Foo;\n').statements()[0];
+if (typeof typeItem !== 'object' || typeItem.$type !== TSKindId.TypeItem) throw new Error(`expected a type item, got ${kindOf(typeItem)}`);
+const typed = b.callExpression({
+	// @ts-expect-error a type name is no expression: the call holds one on purpose
+	function: typeItem.value(),
+	arguments: b.arguments()
+});
 await settle();
 const unchanged = snapshotText() === before;
-const call = block.statements()[0]!.content().expression();
+const first = block.statements()[0];
+if (typeof first !== 'object' || first.$type !== TSKindId.ExpressionStatement) throw new Error(`expected an expression statement, got ${kindOf(first)}`);
+const content = first.content();
+if (content.$type !== TSKindId.ExpressionStatementWithSemi) throw new Error(`expected an expression with its semicolon, got ${kindOf(content)}`);
+const call = content.expression();
+if (typeof call !== 'object' || call.$type !== TSKindId.CallExpression) throw new Error(`expected a call expression, got ${kindOf(call)}`);
 const node = isNode(call);
-const leaf = attempt(() => rs.render(call.function() as never).toString());
-let edited: object | undefined;
-const editing = attempt(() => (edited = call.$with.function(b.identifier!('z'))));
-const siding = attempt(() => call.$trivia.trailing(b.blockComment!(b.blockCommentRegular!(' c '))));
+const leaf = attempt(() => rs.render(call.function()).toString());
+let edited: ReturnType<typeof call.$with.function> | undefined;
+const editing = attempt(() => (edited = call.$with.function(b.identifier('z'))));
+const siding = attempt(() => call.$trivia.trailing(b.blockComment(b.blockCommentRegular(' c '))));
+const done = edited;
 console.log(
 	JSON.stringify({
 		unchanged,
 		node,
 		leaf,
-		edited: edited === undefined ? editing : attempt(() => rs.render(edited as never).toString()),
-		editedBuilt: edited !== undefined && arenaRefOf(edited) !== undefined,
-		sided: siding.startsWith('throws') ? siding : attempt(() => rs.render(block as never).toString()),
-		parsedName: attemptValue(() => structureOf(snapshotOf(named.function() as object))),
+		edited: done === undefined ? editing : attempt(() => rs.render(done).toString()),
+		editedBuilt: done !== undefined && arenaRefOf(done) !== undefined,
+		sided: siding.startsWith('throws') ? siding : attempt(() => rs.render(block).toString()),
+		parsedName: attemptValue(() => {
+			const name = named.function();
+			if (typeof name !== 'object') throw new Error(`expected a node, got ${kindOf(name)}`);
+			return structureOf(snapshotOf(name));
+		}),
 		parsed: isParsedNode(named.function()),
 		snapshots: typeof (named.function() as { $snapshot?: unknown }).$snapshot === 'function',
-		namedRender: attempt(() => rs.render(named as never).toString()),
+		namedRender: attempt(() => rs.render(named).toString()),
 		typeName: attemptValue(() => {
-			const name = typed.function() as { readonly $type: number };
+			const name = typed.function();
+			if (typeof name !== 'object') throw new Error(`expected a node, got ${kindOf(name)}`);
 			return { $type: name.$type, $text: nodeText(name) };
 		}),
-		typedRender: attempt(() => rs.render(typed as never).toString())
+		typedRender: attempt(() => rs.render(typed).toString())
 	})
 );

@@ -244,9 +244,9 @@ change after the grammar rule library, which adds the grammars that have such se
   branch-absent node is a type error.
 - **What a new arm admits.** A kept value is admitted by kind, as the new arm's own
   content of the slot names it, so each arm's slot carries its own values in the
-  model. Spellings within one kind are outside the rule: a raw string's `"""` quote
-  run kept across a crossing to a regular string is the same kind, so neither the
-  types nor `'runtime'` see it.
+  model. Spellings within one kind are outside the rule: a kept value whose kind the
+  new arm admits is kept whatever its text, and neither the types nor `'runtime'`
+  check its spelling.
 - **One source.** The builder's arm rows, the node's arm shapes and `$clears` read one
   per-arm fact the compiler emits for the kind.
 
