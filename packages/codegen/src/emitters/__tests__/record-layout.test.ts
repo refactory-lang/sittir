@@ -10,12 +10,12 @@ describe('recordLayoutOf', () => {
 			{ field: 'text', form: slotRecordForm(false, STORED.text, false) }
 		]);
 		expect(layout.places).toEqual([
-			{ field: 'pattern', word: RECORD_HEADER_WORDS + 1, forms: FORM.node, width: 3, built: RECORD_HEADER_WORDS + 1 },
+			{ field: 'pattern', word: RECORD_HEADER_WORDS + 1, forms: FORM.node, width: 1, built: RECORD_HEADER_WORDS + 1 },
 			{ field: 'mutable', word: RECORD_HEADER_WORDS, bit: 0 },
-			{ field: 'items', word: RECORD_HEADER_WORDS + 4, forms: FORM.node | FORM.unit, width: 1, run: 4, built: RECORD_HEADER_WORDS + 2 },
-			{ field: 'text', word: RECORD_HEADER_WORDS + 5, forms: FORM.text, width: 2, built: RECORD_HEADER_WORDS + 3 }
+			{ field: 'items', word: RECORD_HEADER_WORDS + 2, forms: FORM.node | FORM.unit, width: 1, run: 1, built: RECORD_HEADER_WORDS + 2 },
+			{ field: 'text', word: RECORD_HEADER_WORDS + 3, forms: FORM.text, width: 2, built: RECORD_HEADER_WORDS + 3 }
 		]);
-		expect(layout.words).toBe(RECORD_HEADER_WORDS + 7);
+		expect(layout.words).toBe(RECORD_HEADER_WORDS + 5);
 		expect(layout.builtWords).toBe(RECORD_HEADER_WORDS + 4);
 	});
 
@@ -34,14 +34,15 @@ describe('recordLayoutOf', () => {
 
 	it("names a child's record from a node cell, and a list of them holds their cells", () => {
 		const layout = recordLayoutOf([{ field: 'child', form: slotRecordForm(false, STORED.record, false) }]);
-		expect(layout).toEqual({ words: 5, builtWords: 3, places: [{ field: 'child', word: 2, forms: FORM.node, width: 3, built: 2 }] });
-		expect(recordArgs(layout.places[0]!)).toBe('word = 2, width = 3, forms = 1, built = 2');
-		expect(slotRecordForm(false, STORED.record, true)).toEqual({ tag: 'cell', forms: FORM.node, width: 1, run: 3 });
+		expect(layout).toEqual({ words: 3, builtWords: 3, places: [{ field: 'child', word: 2, forms: FORM.node, width: 1, built: 2 }] });
+		expect(recordArgs(layout.places[0]!)).toBe('word = 2, width = 1, forms = 1, built = 2');
+		expect(slotRecordForm(false, STORED.record, true)).toEqual({ tag: 'cell', forms: FORM.node, width: 1, run: 1 });
 	});
 
-	it('opens a cell of several forms with a tag word, and a blank arm adds no width', () => {
+	it('takes one word for a cell of any forms, two where captured text can be held, and a blank arm adds no width', () => {
 		expect(slotRecordForm(false, STORED.unit | STORED.blank, false)).toEqual({ tag: 'cell', forms: FORM.unit | FORM.blank, width: 1 });
-		expect(slotRecordForm(false, STORED.leaf | STORED.text, false)).toEqual({ tag: 'cell', forms: FORM.node | FORM.text, width: 4 });
+		expect(slotRecordForm(false, STORED.record | STORED.leaf | STORED.unit, false)).toEqual({ tag: 'cell', forms: FORM.node | FORM.unit, width: 1 });
+		expect(slotRecordForm(false, STORED.leaf | STORED.text, false)).toEqual({ tag: 'cell', forms: FORM.node | FORM.text, width: 2 });
 	});
 });
 

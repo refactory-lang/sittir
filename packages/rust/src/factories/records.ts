@@ -146,7 +146,7 @@ function buildSourceFile$patch(source: object, config: Partial<T.SourceFile.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SourceFile as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'shebang', _shebang));
-		patchList(arena, record, 3, 5, _statements);
+		patchList(arena, record, 3, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.SourceFile.Bound;
 	});
@@ -348,7 +348,7 @@ function buildMacroRule$patch(source: object, config: T.MacroRule.Config): T.Mac
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroRule as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.MacroRule.Bound;
 	});
@@ -441,7 +441,7 @@ function buildTokenBindingPattern$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TokenBindingPattern as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'fragment', _fragment));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'fragment', _fragment));
 		const node = arena.view(record);
 		return node as unknown as T.TokenBindingPattern.Bound;
 	});
@@ -560,7 +560,7 @@ function buildTokenRepetitionPattern$patch(
 		const record = arena.copy(source, TSKindId.TokenRepetitionPattern as const);
 		patchList(arena, record, 2, 2, _token_patterns);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'separator', _separator));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'operator', _operator));
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetitionPattern.Bound;
 	});
@@ -700,7 +700,7 @@ function buildTokenRepetition$patch(source: object, config: T.TokenRepetition.Co
 		const record = arena.copy(source, TSKindId.TokenRepetition as const);
 		patchList(arena, record, 2, 2, _tokens);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'separator', _separator));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'operator', _operator));
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetition.Bound;
 	});
@@ -1520,7 +1520,7 @@ function buildAttribute$patch(source: object, config: T.Attribute.Config): T.Att
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Attribute as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'path', _path));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'input', _input));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'input', _input));
 		const node = arena.view(record);
 		return node as unknown as T.Attribute.Bound;
 	});
@@ -1762,10 +1762,10 @@ function buildUnionItem$patch(source: object, config: T.UnionItem.Config): T.Uni
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UnionItem as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.UnionItem.Bound;
 	});
@@ -2131,10 +2131,10 @@ function buildEnumItem$patch(source: object, config: T.EnumItem.Config): T.EnumI
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EnumItem as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.EnumItem.Bound;
 	});
@@ -2538,9 +2538,9 @@ function buildEnumVariant$patch(source: object, config: T.EnumVariant.Config): T
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EnumVariant as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'body', _body));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.EnumVariant.Bound;
 	});
@@ -2828,8 +2828,8 @@ function buildFieldDeclaration$patch(source: object, config: T.FieldDeclaration.
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FieldDeclaration as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.FieldDeclaration.Bound;
 	});
@@ -3116,8 +3116,8 @@ function buildExternCrateDeclaration$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExternCrateDeclaration as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'alias', _alias));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'alias', _alias));
 		const node = arena.view(record);
 		return node as unknown as T.ExternCrateDeclaration.Bound;
 	});
@@ -3285,9 +3285,9 @@ function buildConstItem$patch(source: object, config: T.ConstItem.Config): T.Con
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ConstItem as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 5, 12, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.ConstItem.Bound;
 	});
@@ -3494,9 +3494,9 @@ function buildStaticItem$patch(source: object, config: T.StaticItem.Config): T.S
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
 		patchFlag(record, 2, 1, _by_reference);
 		patchFlag(record, 2, 2, _mutable);
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 9, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 6, 13, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.StaticItem.Bound;
 	});
@@ -3764,11 +3764,11 @@ function buildTypeItem$patch(source: object, config: T.TypeItem.Config): T.TypeI
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeItem as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 7, 18, carriedSlot(source, 'trailingWhereClause', _trailing_where_clause));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'trailingWhereClause', _trailing_where_clause));
 		const node = arena.view(record);
 		return node as unknown as T.TypeItem.Bound;
 	});
@@ -4112,13 +4112,13 @@ function buildFunctionItem$patch(source: object, config: T.FunctionItem.Config):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionItem as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'functionModifiers', _function_modifiers));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 7, 17, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 8, 21, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 9, 24, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'functionModifiers', _function_modifiers));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 8, 8, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 9, 9, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionItem.Bound;
 	});
@@ -4533,12 +4533,12 @@ function buildFunctionSignatureItem$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionSignatureItem as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'functionModifiers', _function_modifiers));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 7, 17, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 8, 21, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'functionModifiers', _function_modifiers));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 8, 8, carriedSlot(source, 'whereClause', _where_clause));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionSignatureItem.Bound;
 	});
@@ -5079,7 +5079,7 @@ function buildWherePredicate$patch(source: object, config: T.WherePredicate.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.WherePredicate as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'bounds', _bounds));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'bounds', _bounds));
 		const node = arena.view(record);
 		return node as unknown as T.WherePredicate.Bound;
 	});
@@ -5337,11 +5337,11 @@ function buildTraitItem$patch(source: object, config: T.TraitItem.Config): T.Tra
 		const record = arena.copy(source, TSKindId.TraitItem as const);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
 		patchFlag(record, 2, 1, _unsafe);
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 9, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 6, 12, carriedSlot(source, 'bounds', _bounds));
-		patchCell(arena, record, 7, 15, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 8, 18, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'bounds', _bounds));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 8, 8, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.TraitItem.Bound;
 	});
@@ -5703,9 +5703,9 @@ function buildAssociatedType$patch(source: object, config: T.AssociatedType.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AssociatedType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'bounds', _bounds));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'bounds', _bounds));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'whereClause', _where_clause));
 		const node = arena.view(record);
 		return node as unknown as T.AssociatedType.Bound;
 	});
@@ -5975,7 +5975,7 @@ function buildHigherRankedTraitBound$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.HigherRankedTraitBound as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.HigherRankedTraitBound.Bound;
 	});
@@ -6278,8 +6278,8 @@ function buildConstParameter$patch(source: object, config: T.ConstParameter.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ConstParameter as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 4, 9, carriedSlot(source, 'default', _default));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'default', _default));
 		const node = arena.view(record);
 		return node as unknown as T.ConstParameter.Bound;
 	});
@@ -6408,8 +6408,8 @@ function buildTypeParameter$patch(source: object, config: T.TypeParameter.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParameter as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'bounds', _bounds));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'default', _default));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'bounds', _bounds));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'default', _default));
 		const node = arena.view(record);
 		return node as unknown as T.TypeParameter.Bound;
 	});
@@ -6556,7 +6556,7 @@ function buildLifetimeParameter$patch(source: object, config: T.LifetimeParamete
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LifetimeParameter as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'bounds', _bounds));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'bounds', _bounds));
 		const node = arena.view(record);
 		return node as unknown as T.LifetimeParameter.Bound;
 	});
@@ -6702,9 +6702,9 @@ function buildLetDeclaration$patch(source: object, config: T.LetDeclaration.Conf
 		const record = arena.copy(source, TSKindId.LetDeclaration as const);
 		patchFlag(record, 2, 1, _mutable);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 6, 15, carriedSlot(source, 'alternative', _alternative));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'alternative', _alternative));
 		const node = arena.view(record);
 		return node as unknown as T.LetDeclaration.Bound;
 	});
@@ -6876,7 +6876,7 @@ function buildUseDeclaration$patch(source: object, config: T.UseDeclaration.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UseDeclaration as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'argument', _argument));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'argument', _argument));
 		const node = arena.view(record);
 		return node as unknown as T.UseDeclaration.Bound;
 	});
@@ -7025,7 +7025,7 @@ function buildScopedUseList$patch(source: object, config: Partial<T.ScopedUseLis
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ScopedUseList as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'path', _path));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'list', _list));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'list', _list));
 		const node = arena.view(record);
 		return node as unknown as T.ScopedUseList.Bound;
 	});
@@ -7297,7 +7297,7 @@ function buildUseAsClause$patch(source: object, config: T.UseAsClause.Config): T
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UseAsClause as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'rename', _rename));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'rename', _rename));
 		const node = arena.view(record);
 		return node as unknown as T.UseAsClause.Bound;
 	});
@@ -7743,7 +7743,7 @@ function buildParameter$patch(source: object, config: T.Parameter.Config): T.Par
 		const record = arena.copy(source, TSKindId.Parameter as const);
 		patchFlag(record, 2, 1, _mutable);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.Parameter.Bound;
 	});
@@ -8016,7 +8016,7 @@ function buildQualifiedType$patch(source: object, config: T.QualifiedType.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.QualifiedType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'alias', _alias));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'alias', _alias));
 		const node = arena.view(record);
 		return node as unknown as T.QualifiedType.Bound;
 	});
@@ -8146,7 +8146,7 @@ function buildArrayType$patch(source: object, config: T.ArrayType.Config): T.Arr
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArrayType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'element', _element));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'length', _length));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'length', _length));
 		const node = arena.view(record);
 		return node as unknown as T.ArrayType.Bound;
 	});
@@ -8453,7 +8453,7 @@ function buildGenericFunction$patch(source: object, config: T.GenericFunction.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericFunction as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericFunction.Bound;
 	});
@@ -8600,7 +8600,7 @@ function buildGenericType$patch(source: object, config: T.GenericType.Config): T
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericType.Bound;
 	});
@@ -8752,7 +8752,7 @@ function buildGenericTypeWithTurbofish$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericTypeWithTurbofish as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericTypeWithTurbofish.Bound;
 	});
@@ -8890,7 +8890,7 @@ function buildBoundedType$patch(source: object, config: T.BoundedType.Config): T
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BoundedType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.BoundedType.Bound;
 	});
@@ -9225,8 +9225,8 @@ function buildTypeBinding$patch(source: object, config: T.TypeBinding.Config): T
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeBinding as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'typeArguments', _type_arguments));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.TypeBinding.Bound;
 	});
@@ -9389,7 +9389,7 @@ function buildReferenceType$patch(source: object, config: T.ReferenceType.Config
 		const record = arena.copy(source, TSKindId.ReferenceType as const);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'lifetime', _lifetime));
 		patchFlag(record, 2, 1, _exclusive);
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.ReferenceType.Bound;
 	});
@@ -9522,7 +9522,7 @@ function buildAbstractType$patch(source: object, config: T.AbstractType.Config):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AbstractType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'trait', _trait));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'trait', _trait));
 		const node = arena.view(record);
 		return node as unknown as T.AbstractType.Bound;
 	});
@@ -9736,7 +9736,7 @@ function buildMacroInvocation$patch(source: object, config: T.MacroInvocation.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroInvocation as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'arguments', _arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.MacroInvocation.Bound;
 	});
@@ -9849,7 +9849,7 @@ function buildScopedIdentifier$patch(source: object, config: T.ScopedIdentifier.
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ScopedIdentifier as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'qualifier', _qualifier));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.ScopedIdentifier.Bound;
 	});
@@ -9972,7 +9972,7 @@ function buildScopedTypeIdentifierInExpressionPosition$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ScopedTypeIdentifierInExpressionPosition as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'qualifier', _qualifier));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.ScopedTypeIdentifierInExpressionPosition.Bound;
 	});
@@ -10092,7 +10092,7 @@ function buildScopedTypeIdentifier$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ScopedTypeIdentifier as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'qualifier', _qualifier));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.ScopedTypeIdentifier.Bound;
 	});
@@ -10329,8 +10329,8 @@ function buildBinaryExpression$patch(source: object, config: T.BinaryExpression.
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BinaryExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.BinaryExpression.Bound;
 	});
@@ -10446,7 +10446,7 @@ function buildAssignmentExpression$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AssignmentExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.AssignmentExpression.Bound;
 	});
@@ -10550,8 +10550,8 @@ function buildCompoundAssignmentExpr$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CompoundAssignmentExpr as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.CompoundAssignmentExpr.Bound;
 	});
@@ -10670,7 +10670,7 @@ function buildTypeCastExpression$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeCastExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.TypeCastExpression.Bound;
 	});
@@ -10877,7 +10877,7 @@ function buildCallExpression$patch(source: object, config: T.CallExpression.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CallExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'arguments', _arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.CallExpression.Bound;
 	});
@@ -11310,7 +11310,7 @@ function buildStructExpression$patch(source: object, config: T.StructExpression.
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StructExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.StructExpression.Bound;
 	});
@@ -11709,7 +11709,7 @@ function buildFieldInitializer$patch(source: object, config: T.FieldInitializer.
 		const record = arena.copy(source, TSKindId.FieldInitializer as const);
 		patchList(arena, record, 2, 2, _attributes);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.FieldInitializer.Bound;
 	});
@@ -11905,8 +11905,8 @@ function buildIfExpression$patch(source: object, config: T.IfExpression.Config):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IfExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'condition', _condition));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'consequence', _consequence));
-		patchCell(arena, record, 4, 9, carriedSlot(source, 'alternative', _alternative));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'consequence', _consequence));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'alternative', _alternative));
 		const node = arena.view(record);
 		return node as unknown as T.IfExpression.Bound;
 	});
@@ -12032,7 +12032,7 @@ function buildLetCondition$patch(source: object, config: T.LetCondition.Config):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LetCondition as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'pattern', _pattern));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.LetCondition.Bound;
 	});
@@ -12123,7 +12123,7 @@ function buildLetChain$patch(source: object, config: T.LetChain.Config): T.LetCh
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LetChain as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchList(arena, record, 3, 6, _right);
+		patchList(arena, record, 3, 3, _right);
 		const node = arena.view(record);
 		return node as unknown as T.LetChain.Bound;
 	});
@@ -12271,7 +12271,7 @@ function buildMatchExpression$patch(source: object, config: T.MatchExpression.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MatchExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'subject', _subject));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.MatchExpression.Bound;
 	});
@@ -12504,8 +12504,8 @@ function buildLastMatchArm$patch(
 		const record = arena.copy(source, TSKindId.LastMatchArm as const);
 		patchList(arena, record, 2, 2, _attributes);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'match', _match));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'body', _body));
-		patchCell(arena, record, 5, 10, carriedSlot(source, 'trailingComma', _trailing_comma));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'trailingComma', _trailing_comma));
 		const node = arena.view(record);
 		return node as unknown as T.LastMatchArm.Bound;
 	});
@@ -12690,7 +12690,7 @@ function buildMatchPattern$patch(source: object, config: T.MatchPattern.Config):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MatchPattern as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'pattern', _pattern));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'condition', _condition));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'condition', _condition));
 		const node = arena.view(record);
 		return node as unknown as T.MatchPattern.Bound;
 	});
@@ -12789,8 +12789,8 @@ function buildWhileExpression$patch(source: object, config: T.WhileExpression.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.WhileExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'condition', _condition));
-		patchCell(arena, record, 4, 9, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'condition', _condition));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.WhileExpression.Bound;
 	});
@@ -12906,7 +12906,7 @@ function buildLoopExpression$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LoopExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.LoopExpression.Bound;
 	});
@@ -13009,9 +13009,9 @@ function buildForExpression$patch(source: object, config: T.ForExpression.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 4, 9, carriedSlot(source, 'right', _right));
-		patchCell(arena, record, 5, 13, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ForExpression.Bound;
 	});
@@ -13329,7 +13329,7 @@ function buildBreakExpression$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BreakExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.BreakExpression.Bound;
 	});
@@ -13461,7 +13461,7 @@ function buildIndexExpression$patch(source: object, config: T.IndexExpression.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IndexExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'object', _object));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'index', _index));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'index', _index));
 		const node = arena.view(record);
 		return node as unknown as T.IndexExpression.Bound;
 	});
@@ -13595,7 +13595,7 @@ function buildFieldExpression$patch(source: object, config: T.FieldExpression.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FieldExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'object', _object));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'property', _property));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'property', _property));
 		const node = arena.view(record);
 		return node as unknown as T.FieldExpression.Bound;
 	});
@@ -14034,8 +14034,8 @@ function buildBlock$patch(source: object, config: Partial<T.Block.Config> = {}):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Block as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchList(arena, record, 3, 5, _statements);
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'trailingExpression', _trailing_expression));
+		patchList(arena, record, 3, 3, _statements);
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'trailingExpression', _trailing_expression));
 		const node = arena.view(record);
 		return node as unknown as T.Block.Bound;
 	});
@@ -14161,7 +14161,7 @@ function buildGenericPattern$patch(source: object, config: T.GenericPattern.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericPattern as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericPattern.Bound;
 	});
@@ -14517,7 +14517,7 @@ function buildTupleStructPattern$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TupleStructPattern as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'fields', _fields));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'fields', _fields));
 		const node = arena.view(record);
 		return node as unknown as T.TupleStructPattern.Bound;
 	});
@@ -14653,7 +14653,7 @@ function buildStructPattern$patch(source: object, config: T.StructPattern.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StructPattern as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'fields', _fields));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'fields', _fields));
 		const node = arena.view(record);
 		return node as unknown as T.StructPattern.Bound;
 	});
@@ -14857,7 +14857,7 @@ function buildCapturedPattern$patch(source: object, config: T.CapturedPattern.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CapturedPattern as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.CapturedPattern.Bound;
 	});
@@ -15084,7 +15084,7 @@ function buildStringLiteral$patch(source: object, config: T.StringLiteral.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StringLiteral as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'stringOpen', _string_open));
-		patchList(arena, record, 3, 5, _elements);
+		patchList(arena, record, 3, 3, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.StringLiteral.Bound;
 	});
@@ -15208,8 +15208,8 @@ function buildRawStringLiteral$patch(source: object, config: T.RawStringLiteral.
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.RawStringLiteral as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'rawStringLiteralStart', _raw_string_literal_start));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'stringContent', _string_content));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'rawStringLiteralEnd', _raw_string_literal_end));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'stringContent', _string_content));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'rawStringLiteralEnd', _raw_string_literal_end));
 		const node = arena.view(record);
 		return node as unknown as T.RawStringLiteral.Bound;
 	});
@@ -20138,7 +20138,7 @@ function buildAttributeInput$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AttributeInput as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'arguments', _arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.AttributeInput.Bound;
 	});
@@ -20280,8 +20280,8 @@ function buildClosureExpressionBlock$patch(
 		patchFlag(record, 2, 2, _async);
 		patchFlag(record, 2, 4, _move);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 5, 10, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ClosureExpressionBlock.Bound;
 	});
@@ -20529,7 +20529,7 @@ function buildClosureExpressionExpr$patch(
 		patchFlag(record, 2, 2, _async);
 		patchFlag(record, 2, 4, _move);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ClosureExpressionExpr.Bound;
 	});
@@ -21068,10 +21068,10 @@ function buildImplItemBody$patch(source: object, config: T.ImplItemBody.Config):
 		const record = arena.copy(source, TSKindId.ImplItemBody as const);
 		patchFlag(record, 2, 1, _unsafe);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'traitClause', _trait_clause));
-		patchCell(arena, record, 5, 9, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 6, 13, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 7, 16, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'traitClause', _trait_clause));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ImplItemBody.Bound;
 	});
@@ -21378,9 +21378,9 @@ function buildImplItemSemi$patch(source: object, config: T.ImplItemSemi.Config):
 		const record = arena.copy(source, TSKindId.ImplItemSemi as const);
 		patchFlag(record, 2, 1, _unsafe);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'traitClause', _trait_clause));
-		patchCell(arena, record, 5, 9, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 6, 13, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'traitClause', _trait_clause));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'whereClause', _where_clause));
 		const node = arena.view(record);
 		return node as unknown as T.ImplItemSemi.Bound;
 	});
@@ -21853,9 +21853,9 @@ function buildFunctionTypeTraitForm$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionTypeTraitForm as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'forLifetimes', _for_lifetimes));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'trait', _trait));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'trait', _trait));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'returnType', _return_type));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionTypeTraitForm.Bound;
 	});
@@ -22122,9 +22122,9 @@ function buildFunctionTypeFnForm$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionTypeFnForm as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'forLifetimes', _for_lifetimes));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'functionModifiers', _function_modifiers));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'functionModifiers', _function_modifiers));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'returnType', _return_type));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionTypeFnForm.Bound;
 	});
@@ -22339,7 +22339,7 @@ function buildModItemExternal$patch(source: object, config: T.ModItemExternal.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ModItemExternal as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.ModItemExternal.Bound;
 	});
@@ -22492,8 +22492,8 @@ function buildModItemInline$patch(source: object, config: T.ModItemInline.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ModItemInline as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ModItemInline.Bound;
 	});
@@ -22654,7 +22654,7 @@ function buildOrPatternBinary$patch(source: object, config: T.OrPatternBinary.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.OrPatternBinary as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.OrPatternBinary.Bound;
 	});
@@ -22876,8 +22876,8 @@ function buildRangeExpressionBounded$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.RangeExpressionBounded as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'start', _start));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'end', _end));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'end', _end));
 		const node = arena.view(record);
 		return node as unknown as T.RangeExpressionBounded.Bound;
 	});
@@ -23296,7 +23296,7 @@ function buildForeignModItemBody$patch(
 		const record = arena.copy(source, TSKindId.ForeignModItemBody as const);
 		patchFlag(record, 2, 1, _unsafe);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'externModifier', _extern_modifier));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ForeignModItemBody.Bound;
 	});
@@ -23463,7 +23463,7 @@ function buildMatchArmWithComma$patch(source: object, config: T.MatchArmWithComm
 		const record = arena.copy(source, TSKindId.MatchArmWithComma as const);
 		patchList(arena, record, 2, 2, _attributes);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'match', _match));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.MatchArmWithComma.Bound;
 	});
@@ -23629,7 +23629,7 @@ function buildMatchArmBlockEnding$patch(
 		const record = arena.copy(source, TSKindId.MatchArmBlockEnding as const);
 		patchList(arena, record, 2, 2, _attributes);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'match', _match));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.MatchArmBlockEnding.Bound;
 	});
@@ -24699,7 +24699,7 @@ function buildFieldPatternNamed$patch(source: object, config: T.FieldPatternName
 		patchFlag(record, 2, 1, _by_reference);
 		patchFlag(record, 2, 2, _mutable);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternNamed.Bound;
 	});
@@ -24843,7 +24843,7 @@ function buildMacroDefinitionParen$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroDefinitionParen as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'macroRules', _macro_rules));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'macroRules', _macro_rules));
 		const node = arena.view(record);
 		return node as unknown as T.MacroDefinitionParen.Bound;
 	});
@@ -24987,7 +24987,7 @@ function buildMacroDefinitionBracket$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroDefinitionBracket as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'macroRules', _macro_rules));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'macroRules', _macro_rules));
 		const node = arena.view(record);
 		return node as unknown as T.MacroDefinitionBracket.Bound;
 	});
@@ -25129,7 +25129,7 @@ function buildMacroDefinitionBrace$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroDefinitionBrace as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'macroRules', _macro_rules));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'macroRules', _macro_rules));
 		const node = arena.view(record);
 		return node as unknown as T.MacroDefinitionBrace.Bound;
 	});
@@ -25401,8 +25401,8 @@ function buildRangePatternBounded$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.RangePatternBounded as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'start', _start));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'end', _end));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'end', _end));
 		const node = arena.view(record);
 		return node as unknown as T.RangePatternBounded.Bound;
 	});
@@ -25715,10 +25715,10 @@ function buildStructItemBrace$patch(source: object, config: T.StructItemBrace.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StructItemBrace as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.StructItemBrace.Bound;
 	});
@@ -26086,10 +26086,10 @@ function buildStructItemTuple$patch(source: object, config: T.StructItemTuple.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StructItemTuple as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'body', _body));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'whereClause', _where_clause));
 		const node = arena.view(record);
 		return node as unknown as T.StructItemTuple.Bound;
 	});
@@ -26407,8 +26407,8 @@ function buildStructItemUnit$patch(source: object, config: T.StructItemUnit.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StructItemUnit as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
 		const node = arena.view(record);
 		return node as unknown as T.StructItemUnit.Bound;
 	});
@@ -26893,7 +26893,7 @@ function buildAttributedParameter$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AttributedParameter as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'attributeItem', _attribute_item));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.AttributedParameter.Bound;
 	});
@@ -27305,7 +27305,7 @@ function buildAttributedOrderedField$patch(
 		const record = arena.copy(source, TSKindId.AttributedOrderedField as const);
 		patchList(arena, record, 2, 2, _attribute_item);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.AttributedOrderedField.Bound;
 	});
@@ -27482,7 +27482,7 @@ function buildTypeArgument$patch(source: object, config: T.TypeArgument.Config):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeArgument as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'traitBounds', _trait_bounds));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'traitBounds', _trait_bounds));
 		const node = arena.view(record);
 		return node as unknown as T.TypeArgument.Bound;
 	});
@@ -27648,7 +27648,7 @@ function buildArrayExpressionSemi$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArrayExpressionSemi as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'element', _element));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'length', _length));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'length', _length));
 		const node = arena.view(record);
 		return node as unknown as T.ArrayExpressionSemi.Bound;
 	});
@@ -28498,7 +28498,7 @@ function buildAttributedParameterReceiver$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AttributedParameterReceiver as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'attributeItem', _attribute_item));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.AttributedParameterReceiver.Bound;
 	});
@@ -28643,7 +28643,7 @@ function buildParametersElementsReceiver$patch(
 			arena,
 			record,
 			3,
-			5,
+			3,
 			carriedSlot(source, 'parametersElementsReceiverGroup', _parameters_elements_receiver_group)
 		);
 		const node = arena.view(record);
@@ -29121,13 +29121,13 @@ function buildMethodDeclaration$patch(source: object, config: T.MethodDeclaratio
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MethodDeclaration as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'functionModifiers', _function_modifiers));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 7, 17, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 8, 21, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 9, 24, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'functionModifiers', _function_modifiers));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 8, 8, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 9, 9, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.MethodDeclaration.Bound;
 	});
@@ -29544,12 +29544,12 @@ function buildSignatureMethodDeclaration$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SignatureMethodDeclaration as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'functionModifiers', _function_modifiers));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 7, 17, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 8, 21, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'functionModifiers', _function_modifiers));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 8, 8, carriedSlot(source, 'whereClause', _where_clause));
 		const node = arena.view(record);
 		return node as unknown as T.SignatureMethodDeclaration.Bound;
 	});
@@ -31132,724 +31132,724 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		161: [[2, 2, 2, 4, 0, '_hashes']],
 		176: [
-			[2, 2, 3, 1, 0, '_shebang'],
-			[5, 3, 1, 3, 4, '_statements']
+			[2, 2, 1, 1, 0, '_shebang'],
+			[3, 3, 1, 3, 1, '_statements']
 		],
-		179: [[2, 2, 3, 1, 0, '_content']],
+		179: [[2, 2, 1, 1, 0, '_content']],
 		181: [
-			[2, 2, 3, 1, 0, '_left'],
-			[5, 3, 3, 1, 0, '_right']
+			[2, 2, 1, 1, 0, '_left'],
+			[3, 3, 1, 1, 0, '_right']
 		],
 		184: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 1, 2, 0, '_fragment']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 2, 0, '_fragment']
 		],
 		185: [
-			[2, 2, 1, 1, 3, '_token_patterns'],
-			[3, 3, 3, 1, 0, '_separator'],
-			[6, 4, 1, 2, 0, '_operator']
+			[2, 2, 1, 1, 1, '_token_patterns'],
+			[3, 3, 1, 1, 0, '_separator'],
+			[4, 4, 1, 2, 0, '_operator']
 		],
 		188: [
-			[2, 2, 1, 1, 3, '_tokens'],
-			[3, 3, 3, 1, 0, '_separator'],
-			[6, 4, 1, 2, 0, '_operator']
+			[2, 2, 1, 1, 1, '_tokens'],
+			[3, 3, 1, 1, 0, '_separator'],
+			[4, 4, 1, 2, 0, '_operator']
 		],
-		189: [[2, 2, 4, 3, 0, '_content']],
-		190: [[2, 2, 3, 1, 0, '_attribute']],
-		191: [[2, 2, 3, 1, 0, '_attribute']],
+		189: [[2, 2, 1, 3, 0, '_content']],
+		190: [[2, 2, 1, 1, 0, '_attribute']],
+		191: [[2, 2, 1, 1, 0, '_attribute']],
 		192: [
-			[2, 2, 4, 3, 0, '_path'],
-			[6, 3, 3, 1, 0, '_input']
+			[2, 2, 1, 3, 0, '_path'],
+			[3, 3, 1, 1, 0, '_input']
 		],
-		195: [[2, 2, 1, 3, 4, '_declarations']],
+		195: [[2, 2, 1, 3, 1, '_declarations']],
 		197: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_type_parameters'],
-			[11, 5, 3, 1, 0, '_where_clause'],
-			[14, 6, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_type_parameters'],
+			[5, 5, 1, 1, 0, '_where_clause'],
+			[6, 6, 1, 1, 0, '_body']
 		],
 		198: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_type_parameters'],
-			[11, 5, 3, 1, 0, '_where_clause'],
-			[14, 6, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_type_parameters'],
+			[5, 5, 1, 1, 0, '_where_clause'],
+			[6, 6, 1, 1, 0, '_body']
 		],
-		199: [[2, 2, 3, 1, 0, '_elements']],
+		199: [[2, 2, 1, 1, 0, '_elements']],
 		200: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_body'],
-			[11, 5, 4, 3, 0, '_value']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_body'],
+			[5, 5, 1, 3, 0, '_value']
 		],
-		201: [[2, 2, 3, 1, 0, '_elements']],
+		201: [[2, 2, 1, 1, 0, '_elements']],
 		202: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 4, 3, 0, '_type']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 3, 0, '_type']
 		],
-		203: [[2, 2, 3, 1, 0, '_elements']],
+		203: [[2, 2, 1, 1, 0, '_elements']],
 		204: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_alias']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_alias']
 		],
 		205: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 4, 3, 0, '_type'],
-			[12, 5, 4, 3, 0, '_value']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 3, 0, '_type'],
+			[5, 5, 1, 3, 0, '_value']
 		],
 		206: [
-			[3, 3, 3, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_visibility_modifier'],
 			[2, 0],
 			[2, 1],
-			[6, 4, 3, 1, 0, '_name'],
-			[9, 5, 4, 3, 0, '_type'],
-			[13, 6, 4, 3, 0, '_value']
+			[4, 4, 1, 1, 0, '_name'],
+			[5, 5, 1, 3, 0, '_type'],
+			[6, 6, 1, 3, 0, '_value']
 		],
 		207: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_type_parameters'],
-			[11, 5, 3, 1, 0, '_where_clause'],
-			[14, 6, 4, 3, 0, '_value'],
-			[18, 7, 3, 1, 0, '_trailing_where_clause']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_type_parameters'],
+			[5, 5, 1, 1, 0, '_where_clause'],
+			[6, 6, 1, 3, 0, '_value'],
+			[7, 7, 1, 1, 0, '_trailing_where_clause']
 		],
 		208: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_function_modifiers'],
-			[8, 4, 3, 1, 0, '_name'],
-			[11, 5, 3, 1, 0, '_type_parameters'],
-			[14, 6, 3, 1, 0, '_parameters'],
-			[17, 7, 4, 3, 0, '_return_type'],
-			[21, 8, 3, 1, 0, '_where_clause'],
-			[24, 9, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_function_modifiers'],
+			[4, 4, 1, 1, 0, '_name'],
+			[5, 5, 1, 1, 0, '_type_parameters'],
+			[6, 6, 1, 1, 0, '_parameters'],
+			[7, 7, 1, 3, 0, '_return_type'],
+			[8, 8, 1, 1, 0, '_where_clause'],
+			[9, 9, 1, 1, 0, '_body']
 		],
 		209: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_function_modifiers'],
-			[8, 4, 3, 1, 0, '_name'],
-			[11, 5, 3, 1, 0, '_type_parameters'],
-			[14, 6, 3, 1, 0, '_parameters'],
-			[17, 7, 4, 3, 0, '_return_type'],
-			[21, 8, 3, 1, 0, '_where_clause']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_function_modifiers'],
+			[4, 4, 1, 1, 0, '_name'],
+			[5, 5, 1, 1, 0, '_type_parameters'],
+			[6, 6, 1, 1, 0, '_parameters'],
+			[7, 7, 1, 3, 0, '_return_type'],
+			[8, 8, 1, 1, 0, '_where_clause']
 		],
-		210: [[2, 2, 1, 3, 4, '_modifier']],
-		211: [[2, 2, 3, 1, 0, '_where_predicates']],
+		210: [[2, 2, 1, 3, 1, '_modifier']],
+		211: [[2, 2, 1, 1, 0, '_where_predicates']],
 		212: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 3, 1, 0, '_bounds']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 1, 0, '_bounds']
 		],
 		214: [
-			[3, 3, 3, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_visibility_modifier'],
 			[2, 0],
-			[6, 4, 3, 1, 0, '_name'],
-			[9, 5, 3, 1, 0, '_type_parameters'],
-			[12, 6, 3, 1, 0, '_bounds'],
-			[15, 7, 3, 1, 0, '_where_clause'],
-			[18, 8, 3, 1, 0, '_body']
+			[4, 4, 1, 1, 0, '_name'],
+			[5, 5, 1, 1, 0, '_type_parameters'],
+			[6, 6, 1, 1, 0, '_bounds'],
+			[7, 7, 1, 1, 0, '_where_clause'],
+			[8, 8, 1, 1, 0, '_body']
 		],
 		215: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_type_parameters'],
-			[8, 4, 3, 1, 0, '_bounds'],
-			[11, 5, 3, 1, 0, '_where_clause']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_type_parameters'],
+			[4, 4, 1, 1, 0, '_bounds'],
+			[5, 5, 1, 1, 0, '_where_clause']
 		],
-		216: [[2, 2, 1, 3, 4, '_bounds']],
+		216: [[2, 2, 1, 3, 1, '_bounds']],
 		217: [
-			[2, 2, 3, 1, 0, '_type_parameters'],
-			[5, 3, 4, 3, 0, '_type']
+			[2, 2, 1, 1, 0, '_type_parameters'],
+			[3, 3, 1, 3, 0, '_type']
 		],
-		218: [[2, 2, 4, 3, 0, '_type']],
-		219: [[2, 2, 3, 1, 0, '_elements']],
+		218: [[2, 2, 1, 3, 0, '_type']],
+		219: [[2, 2, 1, 1, 0, '_elements']],
 		220: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 4, 3, 0, '_type'],
-			[9, 4, 4, 3, 0, '_default']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 3, 0, '_type'],
+			[4, 4, 1, 3, 0, '_default']
 		],
 		221: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_bounds'],
-			[8, 4, 4, 3, 0, '_default']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_bounds'],
+			[4, 4, 1, 3, 0, '_default']
 		],
 		222: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_bounds']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_bounds']
 		],
 		223: [
 			[2, 0],
-			[3, 3, 4, 3, 0, '_name'],
-			[7, 4, 4, 3, 0, '_type'],
-			[11, 5, 4, 3, 0, '_value'],
-			[15, 6, 3, 1, 0, '_alternative']
+			[3, 3, 1, 3, 0, '_name'],
+			[4, 4, 1, 3, 0, '_type'],
+			[5, 5, 1, 3, 0, '_value'],
+			[6, 6, 1, 1, 0, '_alternative']
 		],
 		224: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 4, 3, 0, '_argument']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 3, 0, '_argument']
 		],
 		226: [
-			[2, 2, 4, 3, 0, '_path'],
-			[6, 3, 3, 1, 0, '_list']
+			[2, 2, 1, 3, 0, '_path'],
+			[3, 3, 1, 1, 0, '_list']
 		],
-		227: [[2, 2, 3, 1, 0, '_use_clauses']],
+		227: [[2, 2, 1, 1, 0, '_use_clauses']],
 		228: [
-			[2, 2, 4, 3, 0, '_name'],
-			[6, 3, 3, 1, 0, '_rename']
+			[2, 2, 1, 3, 0, '_name'],
+			[3, 3, 1, 1, 0, '_rename']
 		],
-		229: [[2, 2, 3, 1, 0, '_use_wildcard_group']],
-		230: [[2, 2, 3, 1, 0, '_elements']],
+		229: [[2, 2, 1, 1, 0, '_use_wildcard_group']],
+		230: [[2, 2, 1, 1, 0, '_elements']],
 		231: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_lifetime'],
+			[3, 3, 1, 1, 0, '_lifetime'],
 			[2, 1]
 		],
 		232: [
 			[2, 0],
-			[3, 3, 4, 3, 0, '_pattern']
+			[3, 3, 1, 3, 0, '_pattern']
 		],
 		233: [
 			[2, 0],
-			[3, 3, 4, 3, 0, '_name'],
-			[7, 4, 4, 3, 0, '_type']
+			[3, 3, 1, 3, 0, '_name'],
+			[4, 4, 1, 3, 0, '_type']
 		],
-		234: [[2, 2, 3, 1, 0, '_abi']],
-		235: [[2, 2, 4, 3, 0, '_content']],
-		237: [[2, 2, 4, 3, 0, '_type']],
+		234: [[2, 2, 1, 1, 0, '_abi']],
+		235: [[2, 2, 1, 3, 0, '_content']],
+		237: [[2, 2, 1, 3, 0, '_type']],
 		238: [
-			[2, 2, 4, 3, 0, '_type'],
-			[6, 3, 4, 3, 0, '_alias']
+			[2, 2, 1, 3, 0, '_type'],
+			[3, 3, 1, 3, 0, '_alias']
 		],
-		239: [[2, 2, 3, 1, 0, '_name']],
+		239: [[2, 2, 1, 1, 0, '_name']],
 		240: [
-			[2, 2, 4, 3, 0, '_element'],
-			[6, 3, 4, 3, 0, '_length']
+			[2, 2, 1, 3, 0, '_element'],
+			[3, 3, 1, 3, 0, '_length']
 		],
-		241: [[2, 2, 3, 1, 0, '_lifetimes']],
-		243: [[2, 2, 3, 1, 0, '_types']],
+		241: [[2, 2, 1, 1, 0, '_lifetimes']],
+		243: [[2, 2, 1, 1, 0, '_types']],
 		245: [
-			[2, 2, 3, 1, 0, '_function'],
-			[5, 3, 3, 1, 0, '_type_arguments']
+			[2, 2, 1, 1, 0, '_function'],
+			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		246: [
-			[2, 2, 3, 1, 0, '_type'],
-			[5, 3, 3, 1, 0, '_type_arguments']
+			[2, 2, 1, 1, 0, '_type'],
+			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		247: [
-			[2, 2, 3, 1, 0, '_type'],
-			[5, 3, 3, 1, 0, '_type_arguments']
+			[2, 2, 1, 1, 0, '_type'],
+			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		248: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 4, 3, 0, '_right']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 3, 0, '_right']
 		],
-		249: [[2, 2, 3, 1, 0, '_bounds']],
-		250: [[2, 2, 3, 1, 0, '_elements']],
+		249: [[2, 2, 1, 1, 0, '_bounds']],
+		250: [[2, 2, 1, 1, 0, '_elements']],
 		251: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_type_arguments'],
-			[8, 4, 4, 3, 0, '_type']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_type_arguments'],
+			[4, 4, 1, 3, 0, '_type']
 		],
 		252: [
-			[3, 3, 3, 1, 0, '_lifetime'],
+			[3, 3, 1, 1, 0, '_lifetime'],
 			[2, 0],
-			[6, 4, 4, 3, 0, '_type']
+			[4, 4, 1, 3, 0, '_type']
 		],
 		255: [
-			[2, 2, 3, 1, 0, '_type_parameters'],
-			[5, 3, 3, 1, 0, '_trait']
+			[2, 2, 1, 1, 0, '_type_parameters'],
+			[3, 3, 1, 1, 0, '_trait']
 		],
-		256: [[2, 2, 3, 1, 0, '_trait']],
+		256: [[2, 2, 1, 1, 0, '_trait']],
 		259: [
-			[2, 2, 3, 1, 0, '_function'],
-			[5, 3, 3, 1, 0, '_arguments']
+			[2, 2, 1, 1, 0, '_function'],
+			[3, 3, 1, 1, 0, '_arguments']
 		],
 		263: [
-			[2, 2, 4, 3, 0, '_qualifier'],
-			[6, 3, 4, 3, 0, '_name']
+			[2, 2, 1, 3, 0, '_qualifier'],
+			[3, 3, 1, 3, 0, '_name']
 		],
 		264: [
-			[2, 2, 4, 3, 0, '_qualifier'],
-			[6, 3, 3, 1, 0, '_name']
+			[2, 2, 1, 3, 0, '_qualifier'],
+			[3, 3, 1, 1, 0, '_name']
 		],
 		265: [
-			[2, 2, 4, 3, 0, '_qualifier'],
-			[6, 3, 3, 1, 0, '_name']
+			[2, 2, 1, 3, 0, '_qualifier'],
+			[3, 3, 1, 1, 0, '_name']
 		],
 		267: [
 			[2, 2, 1, 2, 0, '_operator'],
-			[3, 3, 4, 3, 0, '_argument']
+			[3, 3, 1, 3, 0, '_argument']
 		],
-		268: [[2, 2, 4, 3, 0, '_argument']],
+		268: [[2, 2, 1, 3, 0, '_argument']],
 		270: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 1, 2, 0, '_operator'],
-			[7, 4, 4, 3, 0, '_right']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 2, 0, '_operator'],
+			[4, 4, 1, 3, 0, '_right']
 		],
 		271: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 4, 3, 0, '_right']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 3, 0, '_right']
 		],
 		272: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 1, 2, 0, '_operator'],
-			[7, 4, 4, 3, 0, '_right']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 2, 0, '_operator'],
+			[4, 4, 1, 3, 0, '_right']
 		],
 		273: [
-			[2, 2, 4, 3, 0, '_expression'],
-			[6, 3, 4, 3, 0, '_type']
+			[2, 2, 1, 3, 0, '_expression'],
+			[3, 3, 1, 3, 0, '_type']
 		],
-		274: [[2, 2, 4, 3, 0, '_expression']],
-		275: [[2, 2, 4, 3, 0, '_expression']],
+		274: [[2, 2, 1, 3, 0, '_expression']],
+		275: [[2, 2, 1, 3, 0, '_expression']],
 		276: [
-			[2, 2, 4, 3, 0, '_function'],
-			[6, 3, 3, 1, 0, '_arguments']
+			[2, 2, 1, 3, 0, '_function'],
+			[3, 3, 1, 1, 0, '_arguments']
 		],
-		277: [[2, 2, 3, 1, 0, '_elements']],
-		279: [[2, 2, 4, 3, 0, '_expression']],
-		280: [[2, 2, 3, 1, 0, '_elements']],
+		277: [[2, 2, 1, 1, 0, '_elements']],
+		279: [[2, 2, 1, 3, 0, '_expression']],
+		280: [[2, 2, 1, 1, 0, '_elements']],
 		282: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_body']
 		],
-		283: [[2, 2, 3, 1, 0, '_initializers']],
+		283: [[2, 2, 1, 1, 0, '_initializers']],
 		284: [
-			[2, 2, 1, 1, 3, '_attributes'],
-			[3, 3, 3, 1, 0, '_name']
+			[2, 2, 1, 1, 1, '_attributes'],
+			[3, 3, 1, 1, 0, '_name']
 		],
 		285: [
-			[2, 2, 1, 1, 3, '_attributes'],
-			[3, 3, 3, 1, 0, '_name'],
-			[6, 4, 4, 3, 0, '_value']
+			[2, 2, 1, 1, 1, '_attributes'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 3, 0, '_value']
 		],
-		286: [[2, 2, 4, 3, 0, '_value']],
+		286: [[2, 2, 1, 3, 0, '_value']],
 		287: [
-			[2, 2, 4, 3, 0, '_condition'],
-			[6, 3, 3, 1, 0, '_consequence'],
-			[9, 4, 3, 1, 0, '_alternative']
+			[2, 2, 1, 3, 0, '_condition'],
+			[3, 3, 1, 1, 0, '_consequence'],
+			[4, 4, 1, 1, 0, '_alternative']
 		],
 		288: [
-			[2, 2, 4, 3, 0, '_pattern'],
-			[6, 3, 4, 3, 0, '_value']
+			[2, 2, 1, 3, 0, '_pattern'],
+			[3, 3, 1, 3, 0, '_value']
 		],
 		289: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 1, 3, 4, '_right']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 3, 1, '_right']
 		],
-		291: [[2, 2, 3, 1, 0, '_body']],
+		291: [[2, 2, 1, 1, 0, '_body']],
 		292: [
-			[2, 2, 4, 3, 0, '_subject'],
-			[6, 3, 3, 1, 0, '_body']
+			[2, 2, 1, 3, 0, '_subject'],
+			[3, 3, 1, 1, 0, '_body']
 		],
-		293: [[2, 2, 3, 1, 0, '_match_block_arms']],
+		293: [[2, 2, 1, 1, 0, '_match_block_arms']],
 		295: [
-			[2, 2, 1, 1, 3, '_attributes'],
-			[3, 3, 3, 1, 0, '_match'],
-			[6, 4, 4, 3, 0, '_body'],
-			[10, 5, 1, 18, 0, '_trailing_comma']
+			[2, 2, 1, 1, 1, '_attributes'],
+			[3, 3, 1, 1, 0, '_match'],
+			[4, 4, 1, 3, 0, '_body'],
+			[5, 5, 1, 18, 0, '_trailing_comma']
 		],
 		296: [
-			[2, 2, 4, 3, 0, '_pattern'],
-			[6, 3, 4, 3, 0, '_condition']
+			[2, 2, 1, 3, 0, '_pattern'],
+			[3, 3, 1, 3, 0, '_condition']
 		],
 		297: [
-			[2, 2, 3, 1, 0, '_label'],
-			[5, 3, 4, 3, 0, '_condition'],
-			[9, 4, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_label'],
+			[3, 3, 1, 3, 0, '_condition'],
+			[4, 4, 1, 1, 0, '_body']
 		],
 		298: [
-			[2, 2, 3, 1, 0, '_label'],
-			[5, 3, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_label'],
+			[3, 3, 1, 1, 0, '_body']
 		],
 		299: [
-			[2, 2, 3, 1, 0, '_label'],
-			[5, 3, 4, 3, 0, '_left'],
-			[9, 4, 4, 3, 0, '_right'],
-			[13, 5, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_label'],
+			[3, 3, 1, 3, 0, '_left'],
+			[4, 4, 1, 3, 0, '_right'],
+			[5, 5, 1, 1, 0, '_body']
 		],
-		300: [[2, 2, 3, 1, 0, '_body']],
-		302: [[2, 2, 1, 1, 3, '_parameters']],
-		303: [[2, 2, 3, 1, 0, '_name']],
+		300: [[2, 2, 1, 1, 0, '_body']],
+		302: [[2, 2, 1, 1, 1, '_parameters']],
+		303: [[2, 2, 1, 1, 0, '_name']],
 		304: [
-			[2, 2, 3, 1, 0, '_label'],
-			[5, 3, 4, 3, 0, '_expression']
+			[2, 2, 1, 1, 0, '_label'],
+			[3, 3, 1, 3, 0, '_expression']
 		],
-		305: [[2, 2, 3, 1, 0, '_label']],
+		305: [[2, 2, 1, 1, 0, '_label']],
 		306: [
-			[2, 2, 4, 3, 0, '_object'],
-			[6, 3, 4, 3, 0, '_index']
+			[2, 2, 1, 3, 0, '_object'],
+			[3, 3, 1, 3, 0, '_index']
 		],
-		307: [[2, 2, 4, 3, 0, '_expression']],
+		307: [[2, 2, 1, 3, 0, '_expression']],
 		308: [
-			[2, 2, 4, 3, 0, '_object'],
-			[6, 3, 3, 1, 0, '_property']
+			[2, 2, 1, 3, 0, '_object'],
+			[3, 3, 1, 1, 0, '_property']
 		],
-		309: [[2, 2, 3, 1, 0, '_body']],
+		309: [[2, 2, 1, 1, 0, '_body']],
 		310: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_body']
+			[3, 3, 1, 1, 0, '_body']
 		],
 		311: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_body']
+			[3, 3, 1, 1, 0, '_body']
 		],
-		312: [[2, 2, 3, 1, 0, '_body']],
+		312: [[2, 2, 1, 1, 0, '_body']],
 		313: [
-			[2, 2, 3, 1, 0, '_label'],
-			[5, 3, 1, 3, 4, '_statements'],
-			[6, 4, 4, 3, 0, '_trailing_expression']
+			[2, 2, 1, 1, 0, '_label'],
+			[3, 3, 1, 3, 1, '_statements'],
+			[4, 4, 1, 3, 0, '_trailing_expression']
 		],
 		315: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_type_arguments']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_type_arguments']
 		],
-		316: [[2, 2, 3, 1, 0, '_elements']],
-		317: [[2, 2, 3, 1, 0, '_elements']],
+		316: [[2, 2, 1, 1, 0, '_elements']],
+		317: [[2, 2, 1, 1, 0, '_elements']],
 		318: [
-			[2, 2, 3, 1, 0, '_type'],
-			[5, 3, 3, 1, 0, '_fields']
+			[2, 2, 1, 1, 0, '_type'],
+			[3, 3, 1, 1, 0, '_fields']
 		],
 		319: [
-			[2, 2, 3, 1, 0, '_type'],
-			[5, 3, 3, 1, 0, '_fields']
+			[2, 2, 1, 1, 0, '_type'],
+			[3, 3, 1, 1, 0, '_fields']
 		],
-		322: [[2, 2, 4, 3, 0, '_pattern']],
-		324: [[2, 2, 4, 3, 0, '_pattern']],
+		322: [[2, 2, 1, 3, 0, '_pattern']],
+		324: [[2, 2, 1, 3, 0, '_pattern']],
 		325: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 4, 3, 0, '_pattern']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 3, 0, '_pattern']
 		],
 		326: [
 			[2, 0],
-			[3, 3, 4, 3, 0, '_pattern']
+			[3, 3, 1, 3, 0, '_pattern']
 		],
-		330: [[2, 2, 3, 1, 0, '_value']],
+		330: [[2, 2, 1, 1, 0, '_value']],
 		332: [
-			[2, 2, 3, 1, 0, '_string_open'],
-			[5, 3, 1, 1, 3, '_elements']
+			[2, 2, 1, 1, 0, '_string_open'],
+			[3, 3, 1, 1, 1, '_elements']
 		],
 		333: [
-			[2, 2, 3, 1, 0, '_raw_string_literal_start'],
-			[5, 3, 3, 1, 0, '_string_content'],
-			[8, 4, 3, 1, 0, '_raw_string_literal_end']
+			[2, 2, 1, 1, 0, '_raw_string_literal_start'],
+			[3, 3, 1, 1, 0, '_string_content'],
+			[4, 4, 1, 1, 0, '_raw_string_literal_end']
 		],
-		337: [[2, 2, 3, 1, 0, '_content']],
-		340: [[2, 2, 3, 1, 0, '_content']],
+		337: [[2, 2, 1, 1, 0, '_content']],
+		340: [[2, 2, 1, 1, 0, '_content']],
 		342: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		343: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		344: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		345: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		346: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		347: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		348: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		349: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		350: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		351: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		352: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		353: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		354: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		355: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		356: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		357: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		358: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
-		359: [[2, 2, 4, 3, 0, '_path']],
+		359: [[2, 2, 1, 3, 0, '_path']],
 		363: [
-			[2, 2, 1, 1, 3, '_attributes'],
-			[3, 3, 4, 3, 0, '_expression']
+			[2, 2, 1, 1, 1, '_attributes'],
+			[3, 3, 1, 3, 0, '_expression']
 		],
 		364: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		365: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		368: [
-			[2, 2, 4, 3, 0, '_value'],
-			[6, 3, 3, 1, 0, '_arguments']
+			[2, 2, 1, 3, 0, '_value'],
+			[3, 3, 1, 1, 0, '_arguments']
 		],
 		369: [
 			[2, 0],
 			[2, 1],
 			[2, 2],
-			[3, 3, 3, 1, 0, '_parameters'],
-			[6, 4, 4, 3, 0, '_return_type'],
-			[10, 5, 3, 1, 0, '_body']
+			[3, 3, 1, 1, 0, '_parameters'],
+			[4, 4, 1, 3, 0, '_return_type'],
+			[5, 5, 1, 1, 0, '_body']
 		],
 		370: [
 			[2, 0],
 			[2, 1],
 			[2, 2],
-			[3, 3, 3, 1, 0, '_parameters'],
-			[6, 4, 4, 3, 0, '_body']
+			[3, 3, 1, 1, 0, '_parameters'],
+			[4, 4, 1, 3, 0, '_body']
 		],
-		371: [[2, 2, 4, 3, 0, '_argument']],
-		372: [[2, 2, 4, 3, 0, '_argument']],
-		373: [[2, 2, 4, 3, 0, '_argument']],
-		374: [[2, 2, 4, 3, 0, '_argument']],
-		375: [[2, 2, 3, 1, 0, '_trait']],
-		376: [[2, 2, 3, 1, 0, '_trait']],
+		371: [[2, 2, 1, 3, 0, '_argument']],
+		372: [[2, 2, 1, 3, 0, '_argument']],
+		373: [[2, 2, 1, 3, 0, '_argument']],
+		374: [[2, 2, 1, 3, 0, '_argument']],
+		375: [[2, 2, 1, 1, 0, '_trait']],
+		376: [[2, 2, 1, 1, 0, '_trait']],
 		377: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_type_parameters'],
-			[6, 4, 3, 1, 0, '_trait_clause'],
-			[9, 5, 4, 3, 0, '_type'],
-			[13, 6, 3, 1, 0, '_where_clause'],
-			[16, 7, 3, 1, 0, '_body']
+			[3, 3, 1, 1, 0, '_type_parameters'],
+			[4, 4, 1, 1, 0, '_trait_clause'],
+			[5, 5, 1, 3, 0, '_type'],
+			[6, 6, 1, 1, 0, '_where_clause'],
+			[7, 7, 1, 1, 0, '_body']
 		],
 		378: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_type_parameters'],
-			[6, 4, 3, 1, 0, '_trait_clause'],
-			[9, 5, 4, 3, 0, '_type'],
-			[13, 6, 3, 1, 0, '_where_clause']
+			[3, 3, 1, 1, 0, '_type_parameters'],
+			[4, 4, 1, 1, 0, '_trait_clause'],
+			[5, 5, 1, 3, 0, '_type'],
+			[6, 6, 1, 1, 0, '_where_clause']
 		],
-		379: [[2, 2, 4, 3, 0, '_path']],
-		380: [[2, 2, 4, 3, 0, '_content']],
-		381: [[2, 2, 3, 1, 0, '_visibility_modifier_pub_scope']],
+		379: [[2, 2, 1, 3, 0, '_path']],
+		380: [[2, 2, 1, 3, 0, '_content']],
+		381: [[2, 2, 1, 1, 0, '_visibility_modifier_pub_scope']],
 		382: [
-			[2, 2, 3, 1, 0, '_for_lifetimes'],
-			[5, 3, 3, 1, 0, '_trait'],
-			[8, 4, 3, 1, 0, '_parameters'],
-			[11, 5, 4, 3, 0, '_return_type']
+			[2, 2, 1, 1, 0, '_for_lifetimes'],
+			[3, 3, 1, 1, 0, '_trait'],
+			[4, 4, 1, 1, 0, '_parameters'],
+			[5, 5, 1, 3, 0, '_return_type']
 		],
 		383: [
-			[2, 2, 3, 1, 0, '_for_lifetimes'],
-			[5, 3, 3, 1, 0, '_function_modifiers'],
-			[8, 4, 3, 1, 0, '_parameters'],
-			[11, 5, 4, 3, 0, '_return_type']
+			[2, 2, 1, 1, 0, '_for_lifetimes'],
+			[3, 3, 1, 1, 0, '_function_modifiers'],
+			[4, 4, 1, 1, 0, '_parameters'],
+			[5, 5, 1, 3, 0, '_return_type']
 		],
 		384: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name']
 		],
 		385: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_body']
 		],
 		386: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 4, 3, 0, '_right']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 3, 0, '_right']
 		],
-		387: [[2, 2, 4, 3, 0, '_right']],
-		388: [[2, 2, 4, 3, 0, '_type']],
-		389: [[2, 2, 4, 3, 0, '_type']],
+		387: [[2, 2, 1, 3, 0, '_right']],
+		388: [[2, 2, 1, 3, 0, '_type']],
+		389: [[2, 2, 1, 3, 0, '_type']],
 		390: [
-			[2, 2, 4, 3, 0, '_start'],
-			[6, 3, 1, 2, 0, '_operator'],
-			[7, 4, 4, 3, 0, '_end']
+			[2, 2, 1, 3, 0, '_start'],
+			[3, 3, 1, 2, 0, '_operator'],
+			[4, 4, 1, 3, 0, '_end']
 		],
-		391: [[2, 2, 4, 3, 0, '_start']],
-		392: [[2, 2, 4, 3, 0, '_end']],
+		391: [[2, 2, 1, 3, 0, '_start']],
+		392: [[2, 2, 1, 3, 0, '_end']],
 		393: [],
-		394: [[2, 2, 4, 3, 0, '_expression']],
+		394: [[2, 2, 1, 3, 0, '_expression']],
 		395: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_extern_modifier']
+			[3, 3, 1, 1, 0, '_extern_modifier']
 		],
 		396: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_extern_modifier'],
-			[6, 4, 3, 1, 0, '_body']
+			[3, 3, 1, 1, 0, '_extern_modifier'],
+			[4, 4, 1, 1, 0, '_body']
 		],
 		397: [
-			[2, 2, 1, 1, 3, '_attributes'],
-			[3, 3, 3, 1, 0, '_match'],
-			[6, 4, 4, 3, 0, '_body']
+			[2, 2, 1, 1, 1, '_attributes'],
+			[3, 3, 1, 1, 0, '_match'],
+			[4, 4, 1, 3, 0, '_body']
 		],
 		398: [
-			[2, 2, 1, 1, 3, '_attributes'],
-			[3, 3, 3, 1, 0, '_match'],
-			[6, 4, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 1, '_attributes'],
+			[3, 3, 1, 1, 0, '_match'],
+			[4, 4, 1, 1, 0, '_body']
 		],
-		400: [[2, 2, 3, 1, 0, '_doc']],
-		401: [[2, 2, 3, 1, 0, '_doc']],
-		402: [[2, 2, 3, 1, 0, '_doc']],
-		403: [[2, 2, 3, 1, 0, '_doc']],
-		405: [[2, 2, 1, 1, 3, '_token_patterns']],
-		406: [[2, 2, 1, 1, 3, '_token_patterns']],
-		407: [[2, 2, 1, 1, 3, '_token_patterns']],
-		408: [[2, 2, 1, 1, 3, '_tokens']],
-		409: [[2, 2, 1, 1, 3, '_tokens']],
-		410: [[2, 2, 1, 1, 3, '_tokens']],
-		411: [[2, 2, 1, 3, 4, '_delim_tokens']],
-		412: [[2, 2, 1, 3, 4, '_delim_tokens']],
-		413: [[2, 2, 1, 3, 4, '_delim_tokens']],
+		400: [[2, 2, 1, 1, 0, '_doc']],
+		401: [[2, 2, 1, 1, 0, '_doc']],
+		402: [[2, 2, 1, 1, 0, '_doc']],
+		403: [[2, 2, 1, 1, 0, '_doc']],
+		405: [[2, 2, 1, 1, 1, '_token_patterns']],
+		406: [[2, 2, 1, 1, 1, '_token_patterns']],
+		407: [[2, 2, 1, 1, 1, '_token_patterns']],
+		408: [[2, 2, 1, 1, 1, '_tokens']],
+		409: [[2, 2, 1, 1, 1, '_tokens']],
+		410: [[2, 2, 1, 1, 1, '_tokens']],
+		411: [[2, 2, 1, 3, 1, '_delim_tokens']],
+		412: [[2, 2, 1, 3, 1, '_delim_tokens']],
+		413: [[2, 2, 1, 3, 1, '_delim_tokens']],
 		414: [
 			[2, 0],
 			[2, 1],
-			[3, 3, 3, 1, 0, '_name']
+			[3, 3, 1, 1, 0, '_name']
 		],
 		415: [
 			[2, 0],
 			[2, 1],
-			[3, 3, 3, 1, 0, '_name'],
-			[6, 4, 4, 3, 0, '_pattern']
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 3, 0, '_pattern']
 		],
 		416: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_macro_rules']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_macro_rules']
 		],
 		417: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_macro_rules']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_macro_rules']
 		],
 		418: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_macro_rules']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_macro_rules']
 		],
 		419: [
 			[2, 2, 1, 2, 0, '_operator'],
-			[3, 3, 4, 3, 0, '_end']
+			[3, 3, 1, 3, 0, '_end']
 		],
 		420: [
-			[2, 2, 4, 3, 0, '_start'],
-			[6, 3, 1, 2, 0, '_operator'],
-			[7, 4, 4, 3, 0, '_end']
+			[2, 2, 1, 3, 0, '_start'],
+			[3, 3, 1, 2, 0, '_operator'],
+			[4, 4, 1, 3, 0, '_end']
 		],
-		421: [[2, 2, 4, 3, 0, '_start']],
+		421: [[2, 2, 1, 3, 0, '_start']],
 		422: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_type_parameters'],
-			[11, 5, 3, 1, 0, '_where_clause'],
-			[14, 6, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_type_parameters'],
+			[5, 5, 1, 1, 0, '_where_clause'],
+			[6, 6, 1, 1, 0, '_body']
 		],
 		423: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_type_parameters'],
-			[11, 5, 3, 1, 0, '_body'],
-			[14, 6, 3, 1, 0, '_where_clause']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_type_parameters'],
+			[5, 5, 1, 1, 0, '_body'],
+			[6, 6, 1, 1, 0, '_where_clause']
 		],
 		424: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_type_parameters']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_type_parameters']
 		],
 		426: [
-			[2, 2, 1, 1, 3, '_attribute_item'],
-			[3, 3, 3, 1, 0, '_field_declaration']
+			[2, 2, 1, 1, 1, '_attribute_item'],
+			[3, 3, 1, 1, 0, '_field_declaration']
 		],
 		427: [
-			[2, 2, 1, 1, 3, '_attribute_item'],
-			[3, 3, 3, 1, 0, '_enum_variant']
+			[2, 2, 1, 1, 1, '_attribute_item'],
+			[3, 3, 1, 1, 0, '_enum_variant']
 		],
 		428: [
-			[2, 2, 3, 1, 0, '_attribute_item'],
-			[5, 3, 4, 3, 0, '_content']
+			[2, 2, 1, 1, 0, '_attribute_item'],
+			[3, 3, 1, 3, 0, '_content']
 		],
 		429: [
-			[2, 2, 1, 1, 3, '_attribute_item'],
-			[3, 3, 3, 1, 0, '_content']
+			[2, 2, 1, 1, 1, '_attribute_item'],
+			[3, 3, 1, 1, 0, '_content']
 		],
 		430: [
-			[2, 2, 1, 1, 3, '_attribute_item'],
-			[3, 3, 4, 3, 0, '_expression']
+			[2, 2, 1, 1, 1, '_attribute_item'],
+			[3, 3, 1, 3, 0, '_expression']
 		],
 		431: [
-			[2, 2, 1, 1, 3, '_attribute_item'],
-			[3, 3, 3, 1, 0, '_visibility_modifier'],
-			[6, 4, 4, 3, 0, '_type']
+			[2, 2, 1, 1, 1, '_attribute_item'],
+			[3, 3, 1, 1, 0, '_visibility_modifier'],
+			[4, 4, 1, 3, 0, '_type']
 		],
 		432: [
-			[2, 2, 4, 3, 0, '_content'],
-			[6, 3, 3, 1, 0, '_trait_bounds']
+			[2, 2, 1, 3, 0, '_content'],
+			[3, 3, 1, 1, 0, '_trait_bounds']
 		],
-		433: [[2, 2, 1, 1, 3, '_arms']],
+		433: [[2, 2, 1, 1, 1, '_arms']],
 		434: [
-			[2, 2, 4, 3, 0, '_element'],
-			[6, 3, 4, 3, 0, '_length']
+			[2, 2, 1, 3, 0, '_element'],
+			[3, 3, 1, 3, 0, '_length']
 		],
-		435: [[2, 2, 3, 1, 0, '_elements']],
-		436: [[2, 2, 1, 3, 4, '_declarations']],
-		437: [[2, 2, 1, 3, 4, '_declarations']],
+		435: [[2, 2, 1, 1, 0, '_elements']],
+		436: [[2, 2, 1, 3, 1, '_declarations']],
+		437: [[2, 2, 1, 3, 1, '_declarations']],
 		438: [
 			[2, 0],
-			[3, 3, 4, 3, 0, '_type']
+			[3, 3, 1, 3, 0, '_type']
 		],
 		439: [
-			[2, 2, 3, 1, 0, '_attribute_item'],
-			[5, 3, 3, 1, 0, '_content']
+			[2, 2, 1, 1, 0, '_attribute_item'],
+			[3, 3, 1, 1, 0, '_content']
 		],
 		440: [
-			[2, 2, 3, 1, 0, '_receiver'],
-			[5, 3, 3, 1, 0, '_parameters_elements_receiver_group']
+			[2, 2, 1, 1, 0, '_receiver'],
+			[3, 3, 1, 1, 0, '_parameters_elements_receiver_group']
 		],
-		441: [[2, 2, 3, 1, 0, '_elements']],
-		475: [[2, 2, 4, 3, 0, '_content']],
+		441: [[2, 2, 1, 1, 0, '_elements']],
+		475: [[2, 2, 1, 3, 0, '_content']],
 		478: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_function_modifiers'],
-			[8, 4, 3, 1, 0, '_name'],
-			[11, 5, 3, 1, 0, '_type_parameters'],
-			[14, 6, 3, 1, 0, '_parameters'],
-			[17, 7, 4, 3, 0, '_return_type'],
-			[21, 8, 3, 1, 0, '_where_clause'],
-			[24, 9, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_function_modifiers'],
+			[4, 4, 1, 1, 0, '_name'],
+			[5, 5, 1, 1, 0, '_type_parameters'],
+			[6, 6, 1, 1, 0, '_parameters'],
+			[7, 7, 1, 3, 0, '_return_type'],
+			[8, 8, 1, 1, 0, '_where_clause'],
+			[9, 9, 1, 1, 0, '_body']
 		],
 		480: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_function_modifiers'],
-			[8, 4, 3, 1, 0, '_name'],
-			[11, 5, 3, 1, 0, '_type_parameters'],
-			[14, 6, 3, 1, 0, '_parameters'],
-			[17, 7, 4, 3, 0, '_return_type'],
-			[21, 8, 3, 1, 0, '_where_clause']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_function_modifiers'],
+			[4, 4, 1, 1, 0, '_name'],
+			[5, 5, 1, 1, 0, '_type_parameters'],
+			[6, 6, 1, 1, 0, '_parameters'],
+			[7, 7, 1, 3, 0, '_return_type'],
+			[8, 8, 1, 1, 0, '_where_clause']
 		]
 	} as const),
 	leaves: Object.freeze({

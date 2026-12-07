@@ -67,8 +67,8 @@ describe('a built node that holds a parsed node', () => {
 });
 
 describe('a link record', () => {
-	it('takes 8 words', () => {
-		expect(cellFormatOf(addon())?.linkWords).toBe(8);
+	it('takes 5 words', () => {
+		expect(cellFormatOf(addon())?.linkWords).toBe(5);
 	});
 });
 

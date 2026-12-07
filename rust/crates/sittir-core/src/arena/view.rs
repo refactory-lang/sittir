@@ -192,7 +192,7 @@ impl<'a, T> RecordCtx<'a, T> {
             return self.built_cell(word);
         }
         let cell = words.get(shape.word as usize..(shape.word + shape.width) as usize).ok_or(malformed("cell word", shape.word))?;
-        self.named(at, shape.word, 0, Cell::decode_parsed(cell, shape, self.bits)?)
+        self.named(at, shape.word, 0, Cell::decode_parsed(cell, shape, at, self.arena, self.bits)?)
     }
 
     /// The list of the slot of shape `shape` in `words`, and the words each
@@ -212,7 +212,7 @@ impl<'a, T> RecordCtx<'a, T> {
         if self.node.is_none() {
             return self.built_cell(*item.first().ok_or(malformed("cell width", 0))?);
         }
-        self.named(holder, shape.word, at, Cell::decode_parsed(item, shape, self.bits)?)
+        self.named(holder, shape.word, at, Cell::decode_parsed(item, shape, holder, self.arena, self.bits)?)
     }
 
     #[must_use]

@@ -646,7 +646,7 @@ impl ArenaChunks {
                 let header = self.word(at)?;
                 match header_of(header, self.kind_bits) {
                     (_, flag::LINK) => {
-                        let holder = self.word(at.offset(2).ok_or(malformed("link record", at.0))?)?;
+                        let holder = self.word(at.offset(1).ok_or(malformed("link record", at.0))?)?;
                         self.drop_cell(Address(holder), walk)?;
                     }
                     (kind, 0) if self.parsed_chunk(at.chunk()) => self.release_parsed(at, kind, walk)?,
@@ -806,11 +806,11 @@ mod tests {
 
     fn shape(kind: KindId) -> Option<RecordShape> {
         const CELLS: &[CellShape] = &[
-            CellShape { word: 2, width: 3, run: None, forms: form::NODE, built: 2, key: "_child", ..CellShape::BARE },
-            CellShape { word: 5, width: 1, run: Some(3), forms: form::NODE, built: 3, key: "_items", ..CellShape::BARE },
+            CellShape { word: 2, width: 1, run: None, forms: form::NODE, built: 2, key: "_child", ..CellShape::BARE },
+            CellShape { word: 3, width: 1, run: Some(1), forms: form::NODE, built: 3, key: "_items", ..CellShape::BARE },
         ];
         match kind {
-            PAIR => Some(RecordShape { words: 6, built_words: 4, cells: CELLS, ..RecordShape::BARE }),
+            PAIR => Some(RecordShape { words: 4, built_words: 4, cells: CELLS, ..RecordShape::BARE }),
             LEAF => Some(RecordShape { words: 2, built_words: 2, cells: &[], ..RecordShape::BARE }),
             _ => None,
         }
@@ -963,7 +963,7 @@ mod tests {
         let mut built = Builder::new();
         let mut reads = ParsedWriter::new(&mut built.arena);
         let child = reads.push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
-        let parsed = reads.push(&[with_kind(PAIR, BITS).expect("a kind"), 0, with_kind(LEAF, BITS).expect("a kind"), child.0, 0, 0]).expect("a read's record");
+        let parsed = reads.push(&[with_kind(PAIR, BITS).expect("a kind"), 0, child.0 << 2, 0]).expect("a read's record");
         built.release(parsed, false).expect("released");
         assert!(built.arena.take_freed().contains(&parsed.chunk()), "the record, the child its cell names, and with them the chunk");
     }
@@ -1101,7 +1101,7 @@ mod tests {
         let mut built = Builder::new();
         let holder = ParsedWriter::new(&mut built.arena).push(&[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
         built.arena.adopt(holder).expect("the link holds it");
-        let link = built.place(&[with_kind(LEAF, BITS).expect("a kind") | flag::LINK << BITS, 0, holder.0, 1, 2, 0, 0, 3], 1);
+        let link = built.place(&[with_kind(LEAF, BITS).expect("a kind") | flag::LINK << BITS, holder.0, crate::types::NodeId::leaf(holder.0, 2, 0).packed_site(), 0, 3], 1);
         built.release(link, false).expect("released");
         assert_eq!(built.arena.count_of(holder), Ok(1), "the read still holds it");
     }
