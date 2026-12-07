@@ -512,13 +512,13 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 					diagnostics.push(await diagnose(version, kind, grammar, countOf(calibratedOn(version), kind, grammar)));
 					writeFileSync(join(out, 'diagnostics.json'), JSON.stringify(diagnostics, null, 2) + '\n');
 				}
+		if (options.cpuProfile?.length) mkdirSync(join(out, 'profiles'), { recursive: true });
 		for (const profiled of options.cpuProfile ?? [])
 			for (const { kind, grammar } of planned.filter((entry) => entry.grammar === profiled))
 				for (const version of measuredVersions) {
 					const at = join(out, 'profiles', `${kind}-${grammar}-${version.name}`);
-					mkdirSync(at, { recursive: true });
-					await launched(version.name, requestOf(version, kind, grammar, countOf(calibratedOn(version), kind, grammar), join(at, 'result.json')), { ...launch, cpuProfile: at });
-					profiles.push({ version: version.name, kind, grammar, at });
+					await launched(version.name, { ...requestOf(version, kind, grammar, countOf(calibratedOn(version), kind, grammar), `${at}.json`), cpuProfile: `${at}.cpuprofile` }, launch);
+					profiles.push({ version: version.name, kind, grammar, at: `${at}.cpuprofile` });
 				}
 		if (options.trajectory?.length) mkdirSync(join(out, 'trajectories'), { recursive: true });
 		for (const traced of options.trajectory ?? [])
@@ -693,7 +693,7 @@ export function summaryMarkdown(summary: PairedSummary): string {
 		lines.push('');
 	}
 	if (summary.profiles.length) {
-		lines.push('## CPU profiles', '', 'One more run of each worker under the CPU profiler, apart from the timed pairs.', '', '| grammar | kind | version | profiles in |', '|---|---|---|---|');
+		lines.push('## CPU profiles', '', 'One more run of each worker, apart from the timed pairs, with the CPU profiler on over its timed window alone.', '', '| grammar | kind | version | profile |', '|---|---|---|---|');
 		for (const p of summary.profiles) lines.push(`| ${p.grammar} | ${p.kind} | ${p.version} | ${p.at} |`);
 		lines.push('');
 	}

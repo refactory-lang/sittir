@@ -17,7 +17,7 @@ export const pairedRefs: CommandModule = {
 			.option('--hold-peers', "On macOS, keep other sessions' work on the efficiency cores for the whole run")
 			.option('--cpus <list>', 'On Linux, pin every worker to these CPUs with taskset (the isolated cores when the kernel has some and none is named)')
 			.option('--diagnose', 'After the timed pairs, run each worker once more for instructions retired and context switches (perf stat on Linux; context switches alone elsewhere)')
-			.option('--cpu-profile <grammars...>', "After the timed pairs, run each worker kind on these grammars once more for every version under node's CPU profiler, the profiles under profiles/ in the output")
+			.option('--cpu-profile <grammars...>', "After the timed pairs, run each worker kind on these grammars once more for every version with node's CPU profiler on over its timed window alone, the profiles under profiles/ in the output")
 			.option('--trajectory <grammars...>', 'After the timed pairs, run each worker kind on these grammars once more for every version, reading after each of its batches the memory, the native trees still live and the garbage collections by kind, the readings under trajectories/ in the output')
 			.option('--calls <grammars...>', "After the timed pairs, run the corpus batch on these grammars once more for every version in each edit mode (joint, split, noedit), every native export wrapped and timed, and the garbage collections counted by kind")
 			.option('--seed <n>', 'The bootstrap seed', '1')

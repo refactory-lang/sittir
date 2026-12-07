@@ -45,15 +45,6 @@ describe('pinning the workers', () => {
 	});
 });
 
-describe('a profiled run', () => {
-	it("passes node's CPU profiler flags before the worker's own, inside taskset", () => {
-		expect(workerCommand('/node', ['--expose-gc', 'w.js'], { cpus: '2', rssCap: 1, cpuProfile: '/o/p' })).toEqual({
-			command: 'taskset',
-			args: ['-c', '2', '/node', '--cpu-prof', '--cpu-prof-interval', '50', '--cpu-prof-dir', '/o/p', '--expose-gc', 'w.js']
-		});
-	});
-});
-
 describe('a diagnostic run', () => {
 	it('runs a worker under perf stat, outside taskset', () => {
 		expect(workerCommand('/node', ['w.js'], { cpus: '2', rssCap: 1, perfOutput: '/o/p.csv' })).toEqual({

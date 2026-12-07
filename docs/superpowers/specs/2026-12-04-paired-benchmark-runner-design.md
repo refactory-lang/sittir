@@ -187,8 +187,9 @@ Raw samples and receipts are kept as files beside the summary.
 |---|---|
 | `paired-refs/run.py`, `paired-refs/summarize.py` | replaced by the runner and its summary |
 | `paired-refs/probes/run-phase-time.py` | a row selection of the runner (one phase, no profiler) |
-| `paired-refs/probes/run-profile.py` | two diagnostics of the runner, after the pairs: `--cpu-profile`, each worker once more under the CPU profiler, and `--trajectory`, each worker once more, reading the memory, the native trees still live and the collections by kind after each batch; `corpus-worker.mjs`, which only it ran, goes with it |
-| `paired-refs/probes/run-phase-profile.py`, `run-phase-flat.py`, `run-parse-profile.py` | diagnostic modes of the runner |
+| `paired-refs/probes/run-profile.py` | two diagnostics of the runner, after the pairs: `--cpu-profile`, each worker once more with the CPU profiler on over its timed window, and `--trajectory`, each worker once more, reading the memory, the native trees still live and the collections by kind after each batch; `corpus-worker.mjs`, which only it ran, goes with it |
+| `paired-refs/probes/run-parse-profile.py` | the runner's `--cpu-profile`, which profiles each worker's timed window alone, as its probe did, with the rows `parseMs renderMs` for its times; `parse-profile.mjs` goes with it |
+| `paired-refs/probes/run-phase-profile.py`, `run-phase-flat.py` | diagnostic modes of the runner |
 | `paired-refs/probes/run-probe.py` | its worker, `native-calls.mjs`, is the runner's `--calls` diagnostic: native calls by phase and collections by kind, in three edit modes, after the pairs |
 | `paired-refs/probes/run-waiting.py` | retired from CI; its worker is kept as a record with the engine dylib migration's probes, since the live-tree table it measured against is gone |
 | `paired-refs/probes/phase_trees.py` | goes with the last of the phase scripts it serves; its lookup of a tree's unstripped addon moves into the runner's profiling diagnostics |

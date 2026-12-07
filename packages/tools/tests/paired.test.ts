@@ -415,17 +415,17 @@ describe('the paired run', () => {
 		await run(options(plain.out, { grammars: ['regex', 'rust'] }), plain.seams);
 		const h = harness({ time: () => 100 });
 		expect(await run(options(h.out, { grammars: ['regex', 'rust'], cpuProfile: ['rust'] }), h.seams)).toBe(0);
-		const profiled = h.launches.flatMap((launch, at) => (launch.cpuProfile === undefined ? [] : [[h.requests[at]!.tree, h.requests[at]!.grammar, launch.cpuProfile]]));
+		const profiled = h.requests.flatMap((request) => (request.cpuProfile === undefined ? [] : [[request.tree, request.grammar, request.cpuProfile, request.out]]));
 		expect(profiled).toEqual([
-			['/t/master', 'rust', join(h.out, 'profiles', 'corpus-rust-master')],
-			['/t/feature', 'rust', join(h.out, 'profiles', 'corpus-rust-feature')]
+			['/t/master', 'rust', join(h.out, 'profiles', 'corpus-rust-master.cpuprofile'), join(h.out, 'profiles', 'corpus-rust-master.json')],
+			['/t/feature', 'rust', join(h.out, 'profiles', 'corpus-rust-feature.cpuprofile'), join(h.out, 'profiles', 'corpus-rust-feature.json')]
 		]);
 		expect(h.requests).toHaveLength(plain.requests.length + 2);
 		expect(h.receipts()).toHaveLength(plain.receipts().length);
 		expect(h.summary().rows).toEqual(plain.summary().rows);
 		expect(h.summary().profiles).toEqual([
-			{ version: 'master', kind: 'corpus', grammar: 'rust', at: join(h.out, 'profiles', 'corpus-rust-master') },
-			{ version: 'feature', kind: 'corpus', grammar: 'rust', at: join(h.out, 'profiles', 'corpus-rust-feature') }
+			{ version: 'master', kind: 'corpus', grammar: 'rust', at: join(h.out, 'profiles', 'corpus-rust-master.cpuprofile') },
+			{ version: 'feature', kind: 'corpus', grammar: 'rust', at: join(h.out, 'profiles', 'corpus-rust-feature.cpuprofile') }
 		]);
 		expect(readFileSync(join(h.out, 'summary.md'), 'utf8')).toContain('## CPU profiles');
 	});

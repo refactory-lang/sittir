@@ -1,4 +1,5 @@
 import { writeFileSync } from 'node:fs';
+import { Session } from 'node:inspector/promises';
 import { performance } from 'node:perf_hooks';
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
@@ -7,12 +8,14 @@ import { addonOf, engineOf, observeGcs, scriptModule, tally, workload, type Entr
 export const WINDOW_MS = 2000;
 export const WARMUP_MS = 2000;
 export const TRAJECTORY_BATCHES = 150;
+export const CPU_PROFILE_INTERVAL_MICROS = 50;
 
 export interface WorkerRequest extends WorkloadRequest {
 	readonly warmupMs: number;
 	readonly count: number | null;
 	readonly out: string;
 	readonly trajectory?: boolean;
+	readonly cpuProfile?: string;
 }
 
 export interface BatchReading {
@@ -85,6 +88,19 @@ function trajectoryOf(request: WorkerRequest) {
 	};
 }
 
+async function windowProfiler(into: string) {
+	const session = new Session();
+	session.connect();
+	await session.post('Profiler.enable');
+	await session.post('Profiler.setSamplingInterval', { interval: CPU_PROFILE_INTERVAL_MICROS });
+	await session.post('Profiler.start');
+	return async (): Promise<void> => {
+		const { profile } = await session.post('Profiler.stop');
+		session.disconnect();
+		writeFileSync(into, JSON.stringify(profile));
+	};
+}
+
 async function warmUp(request: WorkerRequest, load: Workload, take: (sample: Sample) => void): Promise<void> {
 	const batch = load.warmup ?? (load.calibrated ? (at: number) => take(load.sample(at)) : undefined);
 	if (batch === undefined) return;
@@ -105,6 +121,7 @@ export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 		const collected = collector(request, hash);
 		await warmUp(request, load, (sample) => collected.take('window', sample, false));
 		const trajectory = request.trajectory ? trajectoryOf(request) : undefined;
+		const profiled = request.cpuProfile === undefined ? undefined : await windowProfiler(request.cpuProfile);
 		const usage = process.resourceUsage();
 		const start = performance.now();
 		let count = 0;
@@ -121,6 +138,7 @@ export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 		}
 		const wallMs = performance.now() - start;
 		const after = process.resourceUsage();
+		await profiled?.();
 		trajectory?.stop();
 		if (load.calibrated && load.after) for (const sample of await load.after(count)) collected.take(sample.part ?? 'after', sample, true);
 		return {

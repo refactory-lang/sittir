@@ -47,7 +47,7 @@ on:
         required: false
         default: base
       built-profile:
-        description: Grammars, space-separated, on which every worker the run times runs once more for every version under the CPU profiler, after the timed pairs (paired-refs --cpu-profile); empty profiles none
+        description: Grammars, space-separated, on which every worker the run times runs once more for every version with the CPU profiler on over its timed window, after the timed pairs (paired-refs --cpu-profile); empty profiles none
         type: string
         required: false
         default: ''

@@ -1,11 +1,10 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { CallsResult } from '../src/profile/paired-calls.ts';
-import { runCapped, workerCommand } from '../src/profile/paired-launch.ts';
 import type { WorkerRequest, WorkerResult } from '../src/profile/paired-worker.ts';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -91,12 +90,14 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(held.rows['held-unread.rssBytes']).toHaveLength(1);
 	});
 
-	it("writes a CPU profile when launched under node's profiler", async () => {
-		const at = mkdtempSync(join(tmpdir(), 'paired-profile-'));
-		const request = { kind: 'corpus', grammar: 'regex', storage: 'object', gc: false, warmupMs: 0, count: 1, tree: ROOT, out: join(at, 'result.json') };
-		const ran = await runCapped(workerCommand(process.execPath, ['--expose-gc', WORKER, JSON.stringify(request)], { cpus: null, rssCap: 2 ** 32, cpuProfile: at }), { cwd: ROOT, env: { ...process.env, NODE_ENV: 'production' } }, 2 ** 32);
-		expect(ran.code).toBe(0);
-		expect(readdirSync(at).filter((name) => name.endsWith('.cpuprofile'))).toHaveLength(1);
+	it('writes a CPU profile of its timed window alone when asked', () => {
+		const at = join(mkdtempSync(join(tmpdir(), 'paired-profile-')), 'window.cpuprofile');
+		const result = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs: 1000, count: 3, cpuProfile: at });
+		const profile = JSON.parse(readFileSync(at, 'utf8')) as { readonly nodes: readonly unknown[]; readonly startTime: number; readonly endTime: number };
+		expect(profile.nodes.length).toBeGreaterThan(1);
+		const profiledMs = (profile.endTime - profile.startTime) / 1000;
+		expect(profiledMs).toBeGreaterThanOrEqual(result.wallMs * 0.9);
+		expect(profiledMs).toBeLessThan(result.wallMs + 200);
 	});
 
 	it('counts native calls by phase, and garbage collections by kind, in each edit mode', () => {

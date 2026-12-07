@@ -14,7 +14,6 @@ export interface Launch {
 	readonly cpus: string | null;
 	readonly rssCap: number;
 	readonly perfOutput?: string;
-	readonly cpuProfile?: string;
 }
 
 export interface Capped {
@@ -39,7 +38,6 @@ const PROC = existsSync('/proc/self/status');
 const POLL_MS = 100;
 const CPU_LIST = /^\d+(-\d+)?(,\d+(-\d+)?)*$/;
 const PERF_STAT = ['stat', '-e', 'instructions,context-switches', '-x,'];
-const CPU_PROFILE_INTERVAL_MICROS = '50';
 
 function perfFailure(): string | null {
 	try {
@@ -101,8 +99,7 @@ export function pinnedCpus(named: string | undefined, host: Host = thisHost): st
 }
 
 export function workerCommand(node: string, args: readonly string[], launch: Launch): Command {
-	const nodeArgs = launch.cpuProfile === undefined ? args : ['--cpu-prof', '--cpu-prof-interval', CPU_PROFILE_INTERVAL_MICROS, '--cpu-prof-dir', launch.cpuProfile, ...args];
-	const pinned: Command = launch.cpus === null ? { command: node, args: nodeArgs } : { command: 'taskset', args: ['-c', launch.cpus, node, ...nodeArgs] };
+	const pinned: Command = launch.cpus === null ? { command: node, args } : { command: 'taskset', args: ['-c', launch.cpus, node, ...args] };
 	if (launch.perfOutput === undefined) return pinned;
 	return { command: 'perf', args: [...PERF_STAT, '-o', launch.perfOutput, '--', pinned.command, ...pinned.args] };
 }

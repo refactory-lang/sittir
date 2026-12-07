@@ -292,7 +292,7 @@ The untimed warmup of every worker, two seconds of whole batches.
 
 ### `packages/tools/src/profile/paired-worker.ts::WorkerRequest`
 
-One worker's work: what its workload reads (`WorkloadRequest`), its warmup, the batch count (`null` to calibrate), the file its result goes to, and whether to read a trajectory.
+One worker's work: what its workload reads (`WorkloadRequest`), its warmup, the batch count (`null` to calibrate), the file its result goes to, whether to read a trajectory, and the file a CPU profile of its timed window goes to, if one is asked for.
 
 ### `packages/tools/src/profile/paired-worker.ts::WorkerResult`
 
@@ -300,7 +300,7 @@ One worker's measurement: its batch count, each row's value per batch (keyed `<k
 
 ### `packages/tools/src/profile/paired-worker.ts::measure`
 
-Loads the grammar from the measured tree's `dist` and runs its workload: warmup by time (and at least the workload's own batches), then the timed window, or one measurement for a kind that isn't calibrated, then any samples the workload takes after the window. Samples of one part must give that part's first output identity, or it throws. Releases are untimed. With a trajectory asked for, it reads the process after each timed batch's yield, from the first timed batch on. Run as a process, it reads its request as JSON from its argument and writes its result to the request's file.
+Loads the grammar from the measured tree's `dist` and runs its workload: warmup by time (and at least the workload's own batches), then the timed window, or one measurement for a kind that isn't calibrated, then any samples the workload takes after the window. Samples of one part must give that part's first output identity, or it throws. Releases are untimed. With a trajectory asked for, it reads the process after each timed batch's yield, from the first timed batch on. With a CPU profile asked for, the inspector's profiler samples every `CPU_PROFILE_INTERVAL_MICROS` from the start of the timed window (or of a kind's one measurement) to its end, so loading, warmup and samples after the window stay out of it. Run as a process, it reads its request as JSON from its argument and writes its result to the request's file.
 
 ### `packages/tools/src/profile/paired-worker.ts::TRAJECTORY_BATCHES`
 
@@ -309,6 +309,10 @@ The timed batches of a trajectory run, 150: enough for memory that grows batch b
 ### `packages/tools/src/profile/paired-worker.ts::BatchReading`
 
 What a trajectory run reads after each timed batch and the yield after it: the resident set, heap used, external and array-buffer memory in bytes, the native trees the grammar's addon still holds (`liveTreeCount`; none when the addon has no such export), and the garbage collections reported since the last reading, by kind, each with its count and milliseconds.
+
+### `packages/tools/src/profile/paired-worker.ts::CPU_PROFILE_INTERVAL_MICROS`
+
+The CPU profiler's sampling interval in a profiled worker, 50 µs.
 
 ### `packages/tools/src/profile/paired-conditions.ts::IDLE_MIN`
 
@@ -380,7 +384,7 @@ A run's result: CPU, node, V8, profile and pinned CPUs, the build path the gate 
 
 ### `packages/tools/src/profile/paired.ts::run`
 
-Measures built trees in interleaved pairs, every worker capped at half the machine's memory (`runCapped`). It checks the runner is built, gates and fingerprints the trees, holds peers if asked, then calibrates each calibrated kind and grammar on the base of every comparison (a rust-only kind runs on rust, when rust is among the grammars; the other kinds take one measurement). A comparison is `<other>/<base>`, named by `--versus`, or else each version against the first; every version must be in one, and no version is compared with itself or a comparison named twice. Each comparison's pairs take the count calibrated on its base, and their result files a directory of their own, so two comparisons sharing a base never write one file. A run given rows takes only the kinds `kindsOfRows` gives, hands every worker the rows, refuses with exit 2 after calibration a row no calibrated worker reported (`rowName`), and keeps only the named rows in its pairs and A/A controls; it refuses kinds named beside rows. An A/A run, which takes no comparison, times that many pairs of the first version against itself. An A/B run takes each comparison in turn: one A/A control pair of its base per kind on the first grammar, then the other against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's band widened by its noise floor over the earlier history and this run's clean A/A pairs so far, which are appended to the history once the run ends with every base's tree unchanged, every worker pinned as `pinnedCpus` says, each row's decision fixed at the first check that decides it, then a second control pair of its base. With diagnostic runs asked for, each kind and grammar then runs once more for each version; those runs join no receipt, row or identity check (`diagnostics.json` and the summary's own section). With CPU profiles asked for, each kind the run measures on a named grammar then runs once more for each version under node's CPU profiler, into `profiles/<kind>-<grammar>-<version>` of the output, joining no receipt, row or identity check either; a grammar the run does not measure is refused before any worker starts. With trajectories asked for, each calibrated kind the run measures on a named grammar then runs once more for each version, `TRAJECTORY_BATCHES` timed batches with a reading after each, into `trajectories/<kind>-<grammar>-<version>.json` of the output, joining no receipt, row or identity check either, under the same refusal. With native calls asked for, the corpus batch on each named grammar then runs once more for each version in each edit mode (`measureCalls`), into `calls/` of the output, joining no receipt, row or identity check either, under the same refusal. A row one of whose values is zero or below has no ratio: it stays inconclusive and asks for no more pairs. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails, a worker killed at the cap among them, ends the run with exit 2 and no summary, naming the worker's kind, version label and grammar. Exit 1 when the identity rule finds a mismatch (`judgeIdentity` over every worker) or a tree changed during the run; else 0.
+Measures built trees in interleaved pairs, every worker capped at half the machine's memory (`runCapped`). It checks the runner is built, gates and fingerprints the trees, holds peers if asked, then calibrates each calibrated kind and grammar on the base of every comparison (a rust-only kind runs on rust, when rust is among the grammars; the other kinds take one measurement). A comparison is `<other>/<base>`, named by `--versus`, or else each version against the first; every version must be in one, and no version is compared with itself or a comparison named twice. Each comparison's pairs take the count calibrated on its base, and their result files a directory of their own, so two comparisons sharing a base never write one file. A run given rows takes only the kinds `kindsOfRows` gives, hands every worker the rows, refuses with exit 2 after calibration a row no calibrated worker reported (`rowName`), and keeps only the named rows in its pairs and A/A controls; it refuses kinds named beside rows. An A/A run, which takes no comparison, times that many pairs of the first version against itself. An A/B run takes each comparison in turn: one A/A control pair of its base per kind on the first grammar, then the other against the base, pair order alternating, three pairs at first and more under the sampling policy, each row's band widened by its noise floor over the earlier history and this run's clean A/A pairs so far, which are appended to the history once the run ends with every base's tree unchanged, every worker pinned as `pinnedCpus` says, each row's decision fixed at the first check that decides it, then a second control pair of its base. With diagnostic runs asked for, each kind and grammar then runs once more for each version; those runs join no receipt, row or identity check (`diagnostics.json` and the summary's own section). With CPU profiles asked for, each kind the run measures on a named grammar then runs once more for each version with the profiler on over its timed window (`measure`), into `profiles/<kind>-<grammar>-<version>.cpuprofile` of the output, its result beside it, joining no receipt, row or identity check either; a grammar the run does not measure is refused before any worker starts. With trajectories asked for, each calibrated kind the run measures on a named grammar then runs once more for each version, `TRAJECTORY_BATCHES` timed batches with a reading after each, into `trajectories/<kind>-<grammar>-<version>.json` of the output, joining no receipt, row or identity check either, under the same refusal. With native calls asked for, the corpus batch on each named grammar then runs once more for each version in each edit mode (`measureCalls`), into `calls/` of the output, joining no receipt, row or identity check either, under the same refusal. A row one of whose values is zero or below has no ratio: it stays inconclusive and asks for no more pairs. A contaminated pair is kept and replaced once; a second contaminates the series. Receipts are written after every worker. A worker that fails, a worker killed at the cap among them, ends the run with exit 2 and no summary, naming the worker's kind, version label and grammar. Exit 1 when the identity rule finds a mismatch (`judgeIdentity` over every worker) or a tree changed during the run; else 0.
 
 ### `packages/tools/src/profile/paired.ts::summaryMarkdown`
 
@@ -576,7 +580,7 @@ What starting a worker reads of a machine: its platform, the kernel's list of is
 
 ### `packages/tools/src/profile/paired-launch.ts::Launch`
 
-How a worker is started: the CPUs it is pinned to, or none, the resident set past which it is killed, for a diagnostic run under `perf`, the file the counters go to, and for a profiled run, the directory node's CPU profile goes to.
+How a worker is started: the CPUs it is pinned to, or none, the resident set past which it is killed, and for a diagnostic run under `perf`, the file the counters go to.
 
 ### `packages/tools/src/profile/paired-launch.ts::Command`
 
@@ -600,7 +604,7 @@ The CPUs every worker of a run is pinned to: the list `--cpus` names, else on Li
 
 ### `packages/tools/src/profile/paired-launch.ts::workerCommand`
 
-The command that starts a worker with node: with `--cpu-prof` sampling every 50 µs into the launch's directory for a profiled run, under `taskset -c` when pinned, and the whole under `perf stat -e instructions,context-switches -x,` for a diagnostic run.
+The command that starts a worker with node: under `taskset -c` when pinned, and the whole under `perf stat -e instructions,context-switches -x,` for a diagnostic run.
 
 ### `packages/tools/src/profile/paired-launch.ts::Counters`
 
