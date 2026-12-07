@@ -402,7 +402,8 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 			return indices.size === 0 || !Array.isArray(items) ? items : items.filter((_, i) => !indices.has(i));
 		};
 		for (const { slot: route, value } of held.get(node) ?? []) if (!(route.name in structure)) structure[route.name] = read(taken(route, value), carried, route.seats);
-		for (const route of readArms.flatMap(readRoutesOf)) if ((route.list ?? route.multiple) && route.emptyContainer !== true && !(route.name in structure)) structure[route.name] = [];
+		const keptApart = new Set(readArms.flatMap(readRoutesOf).flatMap((route) => (route.emptyContainer === true ? [route.name] : [])));
+		for (const route of readArms.flatMap(readRoutesOf)) if ((route.list ?? route.multiple) && !keptApart.has(route.name) && !(route.name in structure)) structure[route.name] = [];
 		for (const test of readArms.flatMap((arm) => arm.when)) {
 			if ('empty' in test) for (const name of test.empty) if (!(name in structure)) structure[name] = [];
 			if ('spelled' in test) structure[test.spelled] = test.value;
