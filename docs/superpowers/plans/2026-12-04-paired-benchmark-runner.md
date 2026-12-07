@@ -396,10 +396,15 @@ The executor's rulings:
 
 ### Task 11: The rest of Python, and one harness
 
-- The workers' batch modules (`corpus-batch.mjs`, `built-text.mjs`, the corpus JSONs) move into `packages/tools/src/profile/` as TypeScript, with glossary entries. `capture`, `verify`, `cpu` and `idlePercent` move beside them, and `scripts/ci` keeps nothing that a workflow no longer calls.
-- Each script in the spec's § Leaving Python table gets its stated fate. The three unread probe runners are read first, and their fate goes to brainstorm before porting.
+- Each script in the spec's § Leaving Python table gets its stated fate, except those the next pull request takes (below). The three unread probe runners are read first, and their fate goes to brainstorm before porting.
 - The oxc reference summary uses `paired-statistics.ts`, and its Python is deleted.
-- `bench-storage`'s and `bench`'s workloads become rows of `paired-refs`. Their commands either remain as named row sets or are removed. That's an API question about the CLI surface, so it goes to the user.
+- `bench-storage`'s and `bench`'s workloads become worker kinds of `paired-refs` (render, hydration, validation), chosen with `--kinds` or `--rows`, and `benchmark-corpus.yml` moves onto `paired-refs`. The two commands are removed.
+
+**Next pull request**, which lands just before the native hydration work that needs its native profiles:
+
+- `run-phase-profile.py`, `run-phase-flat.py`, `phase-profile.mjs`, `alloc-count.c` and `alloc-buckets.json` become diagnostic modes of the runner, with `phase_trees.py`'s lookup of a tree's unstripped addon in TypeScript; `phase_trees.py` is deleted.
+- The oxc reference's `run.py`, `profile.py` and `fetch-corpora.py`. `profile.py`'s folding of sampled stacks by phase is the phase modes' folding. Whether the reference becomes one `oxc-reference` command is CLI surface, so it goes to the user then.
+- The workers' batch modules (`corpus-batch.mjs`, `built-text.mjs`, `construction-cases.mjs`, `held-trees.mjs`, the corpus JSONs) move into `packages/tools/src/profile/` as TypeScript, with glossary entries. `capture`, `verify`, `cpu` and `idlePercent` move beside them, and `scripts/ci` keeps nothing that a workflow no longer calls.
 
 **Ledger (Task 11).** The rulings brainstorm relayed (2026-12-07):
 
@@ -408,6 +413,9 @@ The executor's rulings:
 - `phase_trees.py`: the lookup of a tree's unstripped addon moves to TypeScript in the runner's profiling diagnostics, its tree names go, and the file is deleted with the last phase script.
 - The oxc reference summary moves onto `paired-statistics.ts`.
 - The `bench` and `bench-storage` commands go to the user.
+- The user: remove both. Their workloads become `paired-refs` worker kinds, and `benchmark-corpus.yml` moves onto `paired-refs`. The removed commands, flags and exports are API rows in the pull request's body.
+- The phase scripts (phase-profile, phase-flat, alloc-count) are deferred to the next pull request; their Python stays meanwhile.
+- The oxc reference: its summary is a module the workflow runs after building the packages, not a command; `run.py`, `fetch-corpora.py` and `profile.py` go with the phase scripts.
 
 Done:
 
@@ -415,8 +423,10 @@ Done:
 - `run-phase-time.py` is a row selection of `paired-refs` (18819e6ec).
 - `run-profile.py` is two runner diagnostics: `--cpu-profile`, and `--trajectory`, each calibrated worker once more for `TRAJECTORY_BATCHES` batches with the memory, the native trees still live and the collections by kind read after each (4c71b6f5f). `trajectory.mjs` and `corpus-worker.mjs` are deleted.
 - `run-parse-profile.py`: `--cpu-profile` profiles the timed window alone through the inspector, as its probe did, and the launch loses `--cpu-prof` (803523d37). Its medians are the rows `parseMs renderMs`.
+- The oxc reference summary is `reference-summary.ts` on `paired-statistics.ts` (47ca69b54); `summarize.py` is deleted.
 
 The executor's rulings:
 
 - Ruling: the trajectory runs in the paired worker itself, not a batch of its own. Its readings then describe the workload the pairs time, released as the pairs release it; the old trajectory never released its roots, so in arena storage it measured its own leak. The timed pairs pay one optional call per batch. Cost if wrong: a trajectory of a batch the pairs don't time needs a workload of its own.
 - Ruling: a CPU profile covers the timed window, or an uncalibrated kind's one measurement, and not the samples after the window. Cost if wrong: a profile of the long list or the matched window needs a run of its own.
+- Ruling: the batch modules' move goes with the next pull request. Their callers besides the runner are `phase-profile.mjs` and `reference-worker.mjs`, which that pull request ports or deletes, so the move re-points each caller once, as the deferral from Task 10 intended. Cost if wrong: the move waits one pull request.
