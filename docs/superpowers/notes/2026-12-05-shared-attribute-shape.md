@@ -2,7 +2,7 @@
 
 **Status:** ruled 2026-12-07. The user chose option B, "B: a name wherever there is one", with python's decorator edit. The bindings spec's Decided section carries the ruling. The renames plan's C7 and Y7 and the Go/Java plan's J1 and § E10's features apply it. Three lines below were wrong when written:
 - §4.2's synonyms spell path segments and flags, not members. So `decorators` and `annotations` are not synonyms of `attributes`: each holder captures `@attributes`.
-- The facts that read a decorator's name don't keep their meaning on their own. Under the edit they need a field's absence tested at the decorator, which the pinned reader refuses today (the renames plan's C7).
+- The facts that read a decorator's name don't keep their meaning on their own. Under the edit they need a field's absence tested at the decorator, which the pinned reader refused. The user allowed it on 2026-12-07 ("Allow negated fields"; the rule-library plan's tooling item 23).
 - "`attributes`, `attribute` and `path`: every language" is the concept's holder set. The feature guard checks `attributes` path by path, so each path that holds it is cut by its own holder set (the Go/Java plan's § E10's features).
 
 The user, 2026-12-05: "Decorators are expressions? Attributes/annotations all should be one shared concept."
