@@ -86,7 +86,7 @@ Iterating on performance needs answers in minutes. They should come from builds 
 
 ### Versions and where their builds come from
 
-A **version** is a built tree plus a node storage (object unless named), as in `run.py`. A run names two or more versions, and the first is the base each ratio is taken against.
+A **version** is a built tree plus a node storage (object unless named), as in `run.py`. A run names two or more versions and the comparisons between them. A **comparison** is `<other>/<base>`: the other version's ratios are taken against that base. By default each version is compared with the first; `--versus` names the comparisons instead, and every version must be in one.
 
 - **A local tree** is a path. The runner reads it as it is, uncommitted changes included.
 - **The local master reference** is a standing worktree, `scratchpad/wt-bench-master`, detached at a master commit and built in release.
@@ -100,7 +100,7 @@ A **version** is a built tree plus a node storage (object unless named), as in `
 For every version, in order, refusing with the first reason:
 
 1. `staleBuilds(tree)`: no TypeScript project is older than its sources.
-2. `nativeBuildFreshness(tree, grammar, profile)` for each grammar measured, with the profile the run names, else the profile the base tree's addons were stamped with.
+2. `nativeBuildFreshness(tree, grammar, profile)` for each grammar measured, with the profile the run names, else the profile the first version's addons were stamped with.
 3. Every version's stamps agree on profile, toolchain, configuration and build path (`build-path.mjs check`).
 4. `capture()` fingerprints each tree, untracked non-ignored files included. The fingerprint goes in the receipt.
 
@@ -109,10 +109,10 @@ After the last sample, `capture()` runs again. A tree whose fingerprint moved du
 ### The protocol
 
 - **A row** is one workload measured one way (corpus parse, a split built-text row, construction, a held-tree mode, …). Rows are named and selected by name or by named sets. The default set holds the timed rows without forced GC.
-- **A pair** is one fresh process of the base version and one of the other version, for one row, run back to back. The order alternates by pair, and the row order rotates by pair. With more than two versions, each non-base version pairs with the base in turn, so every ratio comes from adjacent processes.
+- **A pair** is one fresh process of a comparison's base and one of its other version, for one row, run back to back. The order alternates by pair, and the row order rotates by pair. A run takes its comparisons in turn, and each runs its own pairs under the sampling policy, so every ratio comes from adjacent processes.
 - **The window:**
   - A worker warms up for a fixed time, then runs a fixed number of batches.
-  - The count is calibrated once per row, on the base version at the start of the run, so the window lasts about W seconds. Both versions then run that same count, so both do the same work and the identity hashes cover the same batches.
+  - The count is calibrated once per row on each comparison's base, at the start of the run, so the window lasts about W seconds. Both versions of a comparison then run that same count, so both do the same work and the identity hashes cover the same batches.
   - The calibrated count goes in the receipt.
 - **A pair's ratio** is the other version's median batch time over the base's.
 - **The sampling policy, fixed before any run:**
@@ -123,7 +123,7 @@ After the last sample, `capture()` runs again. A tree whose fingerprint moved du
   - **Inconclusive:** two more pairs, up to nine in all. Then the row is decided by the median pair ratio and its seeded bootstrap range against the band. A range that straddles a band edge is reported inconclusive at δ, never resolved by more runs.
   - δ for a row is the larger of the row's declared δ and the machine's current noise floor for that row (below).
 - **The A/A control:**
-  - A run starts and ends with one A/A pair (the base against itself) for one row of each worker kind: corpus, built, construction, held.
+  - Each comparison starts and ends with one A/A pair (its base against itself) for one row of each worker kind: corpus, built, construction, held.
   - Its ratios go in the run's receipts and in a noise-floor history kept per machine, under the tool's state directory locally and the run's artifact in CI.
   - The noise floor of a row kind is the 95th percentile of |log ratio| over that history's last N A/A pairs.
 - **Forced GC:** rows whose worker forces collection (the corpus worker's matched window, the retained-memory worker, the held-tree modes) form their own set. The default set leaves them out, and a run includes them by naming the set.
