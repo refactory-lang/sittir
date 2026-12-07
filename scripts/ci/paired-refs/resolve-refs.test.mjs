@@ -54,9 +54,16 @@ test("base's code differs from master's when master changes anything outside doc
 	assert.equal(refsAfter({ 'docs/a.md': 'b\n', 'docs-site/a.md': 'b\n' }).baseCodeEqualsMaster, false);
 });
 
-test("refuses a candidate whose name is another candidate's followed by a hyphen, since one tree's store scope would hold the other's", () => {
-	const { refs, stderr } = resolveIn({ 'docs/a.md': 'b\n' }, 'split=feature split-two=feature');
-	assert.equal(refs, undefined);
-	assert.match(stderr, /candidate split-two: its name continues split's/);
-	assert.ok(resolveIn({ 'docs/a.md': 'b\n' }, 'split=feature splits=feature').refs);
+test("refuses a candidate whose name is another tree's followed by a hyphen, feature, base and master among them, since that tree's store scope would hold its labels", () => {
+	for (const [candidates, refused, tree] of [
+		['split=feature split-two=feature', 'split-two', 'split'],
+		['feature-compiled=feature', 'feature-compiled', 'feature'],
+		['base-python=feature', 'base-python', 'base'],
+		['master-x=feature', 'master-x', 'master']
+	]) {
+		const { refs, stderr } = resolveIn({ 'docs/a.md': 'b\n' }, candidates);
+		assert.equal(refs, undefined, candidates);
+		assert.match(stderr, new RegExp(`candidate ${refused}: its name continues ${tree}'s`));
+	}
+	assert.ok(resolveIn({ 'docs/a.md': 'b\n' }, 'split=feature splits=feature features=feature').refs);
 });

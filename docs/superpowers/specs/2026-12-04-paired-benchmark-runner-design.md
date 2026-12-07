@@ -194,7 +194,7 @@ Raw samples and receipts are kept as files beside the summary.
 - **A candidate** whose native fingerprint equals feature's restores feature's addon, so only its compiled packages differ.
 - **Trust:**
   - only master pushes write master's bundles;
-  - any other run writes under `ref-<head>-<tree>-`: its head, and the tree whose job built the bundle. A tree restores from its own scope first, then feature's and the merge base's, never another candidate's, then master's. A scope is named by its tree, so no candidate's name is another's followed by a hyphen;
+  - any other run writes under `ref-<head>-<tree>-`: its head, and the tree whose job built the bundle. A tree restores from its own scope first, then feature's and the merge base's, never another candidate's, then master's. A scope is named by its tree, so no candidate's name is another tree's, feature's, base's and master's included, followed by a hyphen;
   - a bundle a pull request wrote serves only runs of that pull request;
   - a restored addon passes `nativeBuildFreshness` like any other;
   - no job that installs or runs a tree's code holds a token that can write. Each tree's job packs its bundles into an artifact the workflow names for that tree, and a store job that runs no tree's code takes each tree's bundles from the artifact its workflow names for it, never from what an artifact holds, and uploads them, refusing the whole lot if any bundle lies outside its tree's scope. A job that builds several trees, as the probe does, stores nothing when a candidate is among them. This protects against the measured candidates; a dispatched branch's own workflow file stays trusted by whoever dispatches it.

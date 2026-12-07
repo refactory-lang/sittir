@@ -8,7 +8,10 @@
 # (build-path.mjs resolve: BUILD_PATH's change to the build driver, or null for
 # each tree's own). A candidate is one more tree measured beside feature
 # against the same merge base; its name is lowercase and is none of base,
-# master or feature, nor ends in -arena, which names a tree read in arena storage.
+# master or feature, nor ends in -arena, which names a tree read in arena
+# storage, nor is another tree's name, base's, master's and feature's
+# included, followed by a hyphen, since the build store scopes a tree's
+# bundles by its name.
 set -euo pipefail
 out=$1
 mkdir -p "$out"
@@ -28,11 +31,11 @@ for spec in ${CANDIDATES:-}; do
 	fi
 	candidates=$(jq --arg name "$name" --arg commit "$(resolve "$ref")" --arg ref "$ref" '. + {($name): {commit: $commit, ref: $ref}}' <<<"$candidates")
 done
-names=$(jq -r 'keys_unsorted[]' <<<"$candidates")
-for name in $names; do
-	for other in $names; do
+trees="base master feature $(jq -r 'keys_unsorted[]' <<<"$candidates")"
+for name in $trees; do
+	for other in $trees; do
 		if [[ $other == "$name"-* ]]; then
-			echo "candidate $other: its name continues $name's, and the build store scopes a tree's bundles by its name, so $name's scope would hold $other's" >&2
+			echo "candidate $other: its name continues $name's, and the build store scopes a tree's bundles by its name, so $name's scope would hold $other's labels" >&2
 			exit 1
 		fi
 	done
