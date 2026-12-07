@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** 2026-12-07. Tasks 1–7 and 9 are done on `feat/paired-runner`: Tasks 1–6 in 3eb756f41, Task 7 in its A/A job, Task 9 in fd8c3a46e through 5b0774fcb. Task 7's first A/A run (47395794451) stopped at the gate: the restore stamped each file with its own extraction time, so `cli` and `codegen` looked older than `common`. ad776bfdf restores every file with one time, and the rerun (47404111786) passed in 29 minutes; its findings are under Task 7 Step 2. Master, with the view PR, is merged in (8782abc5b). Task 10: the runner's half is done (7f4eba6e7 through 6804f026f, the spec amended in 58424d55e), and the CI half switched the job to the runner (84ceb28f6, 7637dfe50); the batch modules' move to TypeScript remains. Task 11 has not started.
+**Status:** 2026-12-07. Tasks 1–7 and 9 are done on `feat/paired-runner`: Tasks 1–6 in 3eb756f41, Task 7 in its A/A job, Task 9 in fd8c3a46e through 5b0774fcb. Task 7's first A/A run (47395794451) stopped at the gate: the restore stamped each file with its own extraction time, so `cli` and `codegen` looked older than `common`. ad776bfdf restores every file with one time, and the rerun (47404111786) passed in 29 minutes; its findings are under Task 7 Step 2. Master, with the view PR, is merged in (8782abc5b). Task 10: the runner's half is done (7f4eba6e7 through 6804f026f, the spec amended in 58424d55e), and the CI half switched the job to the runner (84ceb28f6, 7637dfe50); it closes when its validating run passes. The batch modules' move to TypeScript moved to Task 11, which has not started.
 
 **Goal:** Build `sittir tool paired-refs`, one TypeScript runner that measures already-built trees in interleaved A/B process pairs under a fixed sampling policy, locally and in CI, and retire the Python harness.
 
@@ -375,8 +375,6 @@ Done as `sittir tool paired-reference [--commit] [--profile]`, its own command r
 - Bundle trust: only master pushes write master's bundles. A pull request's bundle is labelled with its head and restored only for that pull request.
 - `benchmark-paired-refs.yml` measures with `sittir tool paired-refs`. Its build step becomes a restore.
 - `run.py`, `summarize.py` and `summarize.test.mjs` are deleted.
-- The workers' batch modules (`corpus-batch.mjs`, `built-text.mjs`, the corpus JSONs) move into `packages/tools/src/profile/` as TypeScript, with glossary entries. `capture`, `verify`, `cpu` and `idlePercent` move beside them, and `scripts/ci` keeps nothing that a workflow no longer calls.
-
 **Ledger (Task 10).** The rulings brainstorm relayed (2026-12-07), all covered by the spec and this plan:
 
 - The workflow's `rounds` input is dropped: the sampling policy sets the pairs.
@@ -394,9 +392,11 @@ The executor's rulings:
 - Ruling: a worker's peak resident set is its own `maxRSS`, exact and free; the cap is a 100 ms poll, as `rss_cap.py`'s was. A diagnostic run under `perf` is not held to the cap, since the polled process is `perf`'s. Cost if wrong: a diagnostic run could pass the cap.
 - Ruling: result files take a directory per comparison. With three versions, the base's files of two comparisons had one name, and the second overwrote the first.
 - Ruling: `corpus-worker.mjs` stays while the profile probe runs it; the probes' fate is Task 11's first stop. The built, held and construction workers are deleted.
+- Deferred to Task 11 (brainstorm, 2026-12-07): the batch modules' move to TypeScript. The runner is not their only caller: `capture` and `verify` serve `benchmark-corpus.yml`, `benchmark-probe.yml` and `benchmark-oxc-reference.yml`, none of which builds the harness; `cpuModel` is imported by seven probe scripts, `corpus-worker.mjs` and `reference/reference-worker.mjs`; `corpus-batch.mjs` by `probes/phase-profile.mjs` and `reference/reference-worker.mjs`, and `construction-cases.mjs` by `phase-profile.mjs`. Moving them once the probes' and the reference's fate is ruled re-points or deletes each caller once. Meanwhile one copy of how a version is timed serves the runner and the probes alike.
 
 ### Task 11: The rest of Python, and one harness
 
+- The workers' batch modules (`corpus-batch.mjs`, `built-text.mjs`, the corpus JSONs) move into `packages/tools/src/profile/` as TypeScript, with glossary entries. `capture`, `verify`, `cpu` and `idlePercent` move beside them, and `scripts/ci` keeps nothing that a workflow no longer calls.
 - Each script in the spec's § Leaving Python table gets its stated fate. The three unread probe runners are read first, and their fate goes to brainstorm before porting.
 - The oxc reference summary uses `paired-statistics.ts`, and its Python is deleted.
 - `bench-storage`'s and `bench`'s workloads become rows of `paired-refs`. Their commands either remain as named row sets or are removed. That's an API question about the CLI surface, so it goes to the user.
