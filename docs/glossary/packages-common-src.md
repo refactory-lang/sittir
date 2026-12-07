@@ -1611,6 +1611,14 @@ Creates the portable runtime for a language.
 
 The text of a portable value, or undefined when the value has none.
 
+### `packages/common/src/portable/classify.ts::FlagHolder`
+
+A holder a set flag's plan steps into, as `flagHolders` reports it. `slot` is the accessor of the node's slot that holds it, `holder` is the held node, and `unclaimed` lists each of the holder's slots with the items in it whose text no set flag's `eq` test claims. For a Java class read with `abstract` set, the holder is the class's `modifiers` node, and its unclaimed items keep `public` beside the claimed `abstract`.
+
+### `packages/common/src/portable/classify.ts::flagHolders`
+
+The holders a node's set flags step into, each with the items no set flag's text claims (`FlagHolder`). A kind's flags whose plan is a `child` step are found once per kind and kept; a kind with none, or whose set flags take none of them, gets the shared empty list without its node being read. Every node held in a slot those steps enter is a holder, and one of its items is claimed when a set flag stepping into that slot tests `eq` on that item's text at the holder's slot: Java's `abstract` claims the `abstract` modifier and leaves `public`. The portable reader checks the unclaimed items before it reads the node apart (`portableReader`).
+
 ### `packages/common/src/portable/facts.ts::portableRowHasFacts`
 
 Whether a read lands at or under a path's row: at or under the path itself (`portablePathHasFacts`), or at or under one of the row's `targets`, what the aliases the language holds at or beneath the path reach. `readsAs` asks it of a row its kinds do not decide, and `emitPortableSurface` asks it when stamping `exact`, so the guard and the stamp read an alias one way.
@@ -1669,7 +1677,7 @@ The text of a value, or undefined.
 
 ### `packages/common/src/portable/read.ts::portableReader`
 
-Returns the portable reader that turns a node into a structure, given the read context. A list slot of a reading arm that holds nothing reads `[]`, except a slot some route of the arms stamps `emptyContainer`, which keeps an empty container apart from a missing one: it reads `[]` only through a stamped route whose container is present, and is left absent otherwise. `if (a) {}` reads no `alternative`, and `if (a) {} else {}` reads `alternative: []`. A member a reading arm's `spelled` test names reads as that test's text.
+Returns the portable reader that turns a node into a structure, given the read context. A list slot of a reading arm that holds nothing reads `[]`, except a slot some route of the arms stamps `emptyContainer`, which keeps an empty container apart from a missing one: it reads `[]` only through a stamped route whose container is present, and is left absent otherwise. `if (a) {}` reads no `alternative`, and `if (a) {} else {}` reads `alternative: []`. A member a reading arm's `spelled` test names reads as that test's text. Where a set flag's plan steps into a holder (`flagHolders`), each holder item no set flag's text claims must be read by a chosen route or matched by a preset of the reading arms or the set flags. An item with meaningful text that neither reads makes the read unread at the holder's slot, so the node is kept whole: `public abstract class A {}` is kept rather than read as `abstract` without `public`, while `abstract class A {}` still reads `$flags: ['abstract']`.
 
 ### `packages/common/src/portable/read.ts::Hop`
 

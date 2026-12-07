@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { portableRuntime } from '@sittir/common/engine';
+import { sharedEngine } from '@sittir/common/testing';
 import rust from '../src/index.ts';
 
 type Read = { readonly $path: string; readonly [slot: string]: unknown };
@@ -314,5 +315,22 @@ describe.each(['arena', 'object'] as const)('a receiver seat builds a parameter 
 		const fn = (runtime.read(runtime.engine.parse('fn f(x: u8) {}\n')) as { readonly statements: readonly Read[] }).statements[0]!;
 		const parameters = [...(fn.parameters as readonly Read[]), { $path: 'declaration.parameter', name: 'self', type: 'u8' }];
 		expect(() => runtime.build({ ...fn, parameters } as never)).toThrow(`portable build: declaration.parameter's name "self" builds only in its holder's receiver slot`);
+	});
+});
+
+describe.each(['object', 'arena'] as const)('a function modifier is read by a flag or a route beside the others, in %s storage', (nodeStorage) => {
+	const engine = sharedEngine(() => createEngine(rust, { api: 'strict', nodeStorage }));
+	const withoutSpace = (text: string): string => text.replace(/\s+/g, '');
+
+	it.each([
+		['async unsafe fn f() {}\n', ['async', 'unsafe']],
+		['const unsafe fn f() {}\n', ['const', 'unsafe']],
+		['unsafe extern "C" fn f() {}\n', ['unsafe']]
+	] as const)('%j reads its flags and builds back', async (source, flags) => {
+		const runtime = await portableRuntime(await engine);
+		const parsed = runtime.engine.parse(source);
+		const read = runtime.read(parsed.statements()[0]!) as Read & { readonly $flags?: readonly string[] };
+		expect([...(read.$flags ?? [])].sort()).toEqual([...flags].sort());
+		expect(withoutSpace(String(runtime.engine.render(runtime.build(runtime.read(parsed) as Read) as never)))).toBe(withoutSpace(source));
 	});
 });

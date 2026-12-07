@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import python from '@sittir/python';
 import type { PortableBuildTable, PortableSlotRoute } from '@sittir/types';
 import { createEngine } from '../src/create-engine.ts';
-import { classifierOf, flagHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
+import { classifierOf, flagHolders, flagHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
 import { portableReader } from '../src/portable/read.ts';
 import { sharedEngine } from '../src/testing.ts';
 
@@ -20,7 +20,8 @@ const readerOf = (built: PortableBuildTable) =>
 		textOf: (value) => portableTextOf(rows, value),
 		slotsOf: (node) => slotsOf(rows, node),
 		readSlots: (node, path, flags) => readSlots(rows, node, path, flags),
-		otherTested: (node, path) => otherTested(rows, node, path)
+		otherTested: (node, path) => otherTested(rows, node, path),
+		flagHolders: (node, flags) => flagHolders(rows, node, flags)
 	});
 
 const ITEM = 'element.resource';

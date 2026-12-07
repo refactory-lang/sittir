@@ -342,3 +342,32 @@ describe.each(Object.entries(engines))("a class's interfaces read on the class, 
 		expect(await readOf('record R(int x) implements A { }', 'RecordDeclaration')).toMatchObject({ $path: 'declaration.type.class', implements: ['A'] });
 	});
 });
+
+describe.each(Object.entries(engines))('a modifier beside a flag the read sets is read or keeps its holder whole, in %s storage', (_, engine) => {
+	const kinds = engine.kinds as unknown as Record<string, number>;
+	const rebuilt = async (value: unknown): Promise<string> => {
+		const runtime = await portableRuntime(engine);
+		return withoutSpace(String(engine.render(runtime.build(runtime.read(value as never) as never) as never)));
+	};
+
+	it.each(['public abstract class A {}', 'class C { @A public static void f() {} }', 'class C { final static void f() {} }', 'class C { transient static int x; }'])(
+		'%s builds back with every modifier',
+		async (source) => {
+			const parsed = engine.parse(source);
+			expect(parsed.$errors).toHaveLength(0);
+			expect(await rebuilt(parsed)).toBe(withoutSpace(source));
+		}
+	);
+
+	it.each([
+		['abstract class A {}', 'ClassDeclaration', 'abstract'],
+		['class C { static void f() {} }', 'MethodDeclaration', 'static'],
+		['class C { static int x; }', 'FieldDeclaration', 'static']
+	])('%s still reads its only modifier as the flag', async (source, kind, flag) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(source);
+		const node = [...parsed.$query().$descendants.ofType(kinds[kind] as never)][0];
+		expect(runtime.read(node as never)).toMatchObject({ $flags: [flag] });
+		expect(await rebuilt(parsed)).toBe(withoutSpace(source));
+	});
+});
