@@ -20,21 +20,32 @@ const CHUNK_SHIFT = 14;
 const CHUNK_WORDS = 1 << CHUNK_SHIFT;
 const LEAF = 1;
 const TEXT = 3;
-const CANDIDATES = ['A', 'B', 'C', 'D0', 'D1', 'D0s', 'D1s'] as const;
+const CANDIDATES = ['A', 'B', 'C', 'D0', 'D1', 'D0s', 'D1s', 'T1', 'T2', 'Ti'] as const;
+const KIND_MASK = 0x1ff;
+const LENGTH_SHIFT = 9;
 type Candidate = (typeof CANDIDATES)[number];
+
+const RECORDS = 0;
+const SLICES = 1;
 
 class Words {
 	readonly chunks: Uint32Array[] = [new Uint32Array(CHUNK_WORDS)];
 	readonly chunkSource: number[] = [0];
-	at = 1;
-	alloc(words: number, source: number): number {
-		if ((this.at & (CHUNK_WORDS - 1)) + words > CHUNK_WORDS || this.chunkSource[this.at >>> CHUNK_SHIFT] !== source) {
+	readonly chunkKind: number[] = [RECORDS];
+	readonly current = [0, -1];
+	readonly used = [1, CHUNK_WORDS];
+	alloc(words: number, source: number, region = RECORDS): number {
+		let chunk = this.current[region]!;
+		if (chunk < 0 || this.used[region]! + words > CHUNK_WORDS || this.chunkSource[chunk] !== source) {
 			this.chunks.push(new Uint32Array(CHUNK_WORDS));
 			this.chunkSource.push(source);
-			this.at = (this.chunks.length - 1) << CHUNK_SHIFT;
+			this.chunkKind.push(region);
+			chunk = this.chunks.length - 1;
+			this.current[region] = chunk;
+			this.used[region] = 0;
 		}
-		const address = this.at;
-		this.at += words;
+		const address = (chunk << CHUNK_SHIFT) + this.used[region]!;
+		this.used[region] = this.used[region]! + words;
 		return address;
 	}
 	set(address: number, value: number): void {
@@ -69,6 +80,13 @@ const build = (candidate: Candidate, cells: Cells): Layout => {
 	const cell = new Uint32Array(n);
 	let cellWords = 0;
 	let extraWords = 0;
+	const slice = (i: number): number => {
+		const at = words.alloc(2, cells.source[i]!, SLICES);
+		words.set(at, (cells.end[i]! - cells.start[i]!) << LENGTH_SHIFT);
+		words.set(at + 1, cells.start[i]!);
+		extraWords += 2;
+		return at;
+	};
 	const entry = (i: number): number => {
 		const at = words.alloc(2, cells.source[i]!);
 		words.set(at, (cells.kind[i]! << 16) | (cells.end[i]! - cells.start[i]!));
@@ -141,6 +159,22 @@ const build = (candidate: Candidate, cells: Cells): Layout => {
 				words.set(at + word, d << 2);
 			} else if (candidate === 'C') {
 				words.set(at + word, entry(i) << 2);
+			} else if (candidate === 'T1' || candidate === 'T2') {
+				const ref = slice(i);
+				if (cells.text[i] || (candidate === 'T2' && kinds.length === 1)) words.set(at + word, ref << 2);
+				else {
+					const leaf = words.alloc(2, source, SLICES);
+					words.set(leaf, cells.kind[i]!);
+					words.set(leaf + 1, ref);
+					extraWords += 2;
+					words.set(at + word, leaf << 2);
+				}
+			} else if (candidate === 'Ti') {
+				const e = words.alloc(2, source, SLICES);
+				words.set(e, ((cells.end[i]! - cells.start[i]!) << LENGTH_SHIFT) | (cells.text[i] ? 0 : cells.kind[i]!));
+				words.set(e + 1, cells.start[i]!);
+				extraWords += 2;
+				words.set(at + word, e << 2);
 			} else if (candidate === 'D0' || candidate === 'D0s') {
 				const single = cells.text[i] || kinds.length === 1;
 				if (single && length < 1 << 14 && offset < 1 << 16) words.set(at + word, (((length << 16) | offset) << 2) | LEAF);
@@ -156,6 +190,14 @@ const build = (candidate: Candidate, cells: Cells): Layout => {
 	}
 	const { chunks, chunkSource } = words;
 	const load = (address: number): number => chunks[address >>> CHUNK_SHIFT]![address & (CHUNK_WORDS - 1)]!;
+	const { chunkKind } = words;
+	const resolve = (ref: number, out: Uint32Array): number => {
+		const chunk = ref >>> CHUNK_SHIFT;
+		if (chunkKind[chunk] !== SLICES) throw new Error('a whole entry');
+		out[1] = load(ref + 1);
+		out[2] = out[1]! + (load(ref) >>> LENGTH_SHIFT);
+		return chunkSource[chunk]!;
+	};
 	const { slotKinds, slot, text } = cells;
 	const acquire: Record<Candidate, (i: number, out: Uint32Array) => number> = {
 		A: (i, out) => {
@@ -270,6 +312,39 @@ const build = (candidate: Candidate, cells: Cells): Layout => {
 			out[1] = load(e + 1);
 			out[2] = out[1]! + (head & 0xffff);
 			return chunkSource[e >>> CHUNK_SHIFT]!;
+		},
+		T1: (i, out) => {
+			const c = load(holder[i]! + cell[i]!);
+			if (text[i]) {
+				out[0] = 0;
+				return resolve(c >>> 2, out);
+			}
+			const e = c >>> 2;
+			if (chunkKind[e >>> CHUNK_SHIFT] === RECORDS) throw new Error('a record');
+			out[0] = load(e);
+			return resolve(load(e + 1), out);
+		},
+		T2: (i, out) => {
+			const c = load(holder[i]! + cell[i]!);
+			const kinds = slotKinds[slot[i]!]!;
+			if (text[i] || kinds.length === 1) {
+				out[0] = text[i] ? 0 : kinds[0]!;
+				return resolve(c >>> 2, out);
+			}
+			const e = c >>> 2;
+			if (chunkKind[e >>> CHUNK_SHIFT] === RECORDS) throw new Error('a record');
+			out[0] = load(e);
+			return resolve(load(e + 1), out);
+		},
+		Ti: (i, out) => {
+			const e = load(holder[i]! + cell[i]!) >>> 2;
+			const chunk = e >>> CHUNK_SHIFT;
+			if (chunkKind[chunk] !== SLICES) throw new Error('a whole entry');
+			const head = load(e);
+			out[0] = text[i] ? 0 : head & KIND_MASK;
+			out[1] = load(e + 1);
+			out[2] = out[1]! + (head >>> LENGTH_SHIFT);
+			return chunkSource[chunk]!;
 		}
 	};
 	return { words, holder, cell, cellWords, extraWords, acquire: acquire[candidate] };
@@ -324,7 +399,7 @@ if (rest[0] === '--one') {
 } else {
 	const rounds = Number(rest[0] ?? 5);
 	const self = fileURLToPath(import.meta.url);
-	const order: Candidate[] = ['A', 'B', 'C', 'D0', 'D1', 'D0s', 'D1s', 'A'];
+	const order: Candidate[] = [...((process.env.ORDER?.split(',') as Candidate[] | undefined) ?? ['A', 'B', 'C', 'D0', 'D1', 'D0s', 'D1s', 'T1', 'T2', 'Ti']), 'A'];
 	const results = new Map<string, { spans: number[]; texts: number[]; words: string }>();
 	for (let round = 0; round < rounds; round++) {
 		const sequence = round % 2 === 0 ? order : [...order].reverse();

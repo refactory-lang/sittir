@@ -76,6 +76,61 @@ On next.js one round disturbed the control's second run (64 ns at its worst), so
 - Words: B takes more than the control, since a 4-word descriptor replaces a 4-word row and adds the source. C takes 3.0 words a cell. Of the candidates that keep the kind out of the cell, D0s is the smallest at 2.5, and the slowest of B to D (a branch on the cell's form, and C's entry for 81 to 88% of leaves). D1s takes 1.0 word a cell, a kind in the cell.
 - A header word for the holder's start (D0, D1) buys 0.5 to 1.3 ns over reading it from the side record (D0s, D1s) and costs 0.84 to 0.88 words a cell, since most holders hold one or two cells.
 
+## E: one cell, whole-string and substring entries
+
+The candidate the user stated: whole strings and substrings differ in how their bytes are stored, not in how their kind is represented or how cells reference them.
+
+| | words |
+|---|---|
+| cell, parsed and built alike | `address:30 \| changed edges:2`, the built cell's form: what the address names (a record, a whole-string entry, a substring entry, a unit) comes from the chunk it is in |
+| whole-string entry | `length:(32 − kind bits) \| kind:kind bits`, then the text's UTF-8 bytes: today's built entry |
+| substring entry | the same head word, then the offset of its start in its source, 2 words; the source comes from the chunk's metadata |
+
+| value | its kind lives in |
+|---|---|
+| a composite node | its record's header |
+| a built leaf | its whole-string entry's head |
+| a parsed leaf | its substring entry's head |
+| a captured text | the reserved blank kind, in either head |
+| a fixed unit | the cell |
+
+The kind is the decided kind, per the alias rulings, as the census's rows hold it. A parsed leaf takes 1 + 2 = 3 words, against 5 today (6 aliased) and 7 before the one-word cell.
+
+`candidates.mts` lays it out as `Ti`: each read's substring entries in chunks of their own, each chunk recording its source and that it holds substring entries, and the lookup reading that chunk kind before the head. `arena.mts` costs it two ways, `Ti` with a read's entries in a 2^14-word chunk of their own and `Ti exact` with them in one allocation sized to them.
+
+### The head's split, per grammar
+
+| grammar | kind bits | length bits | longest length that fits |
+|---|---|---|---|
+| typescript, rust, python | 9 | 23 | 8 MiB − 1 |
+| regex, scm | 7 | 25 | 32 MiB − 1 |
+
+The longest leaf any corpus holds takes 16 bits (next.js) and the longest captured text 14 (matter.js), so every span measured fits with at least 7 bits to spare. A longer substring, or whole string (today's built entry refuses one past the length field), needs an extended form: the length field all ones and a third word holding the length. No corpus measured uses it.
+
+### Where the substring entries sit
+
+A read's substring entries need a chunk whose metadata gives one source. Today a source too long for a 16 KiB string chunk (`STRING_CHUNK_BYTES`) takes a chunk of its own, and small sources share one, so a shared string chunk's metadata names no one source.
+
+| placement | words | RSS per tree, KiB: matter.js / next.js / halved | heapUsed + arrayBuffers per tree, KiB | chunks or allocations, matter.js |
+|---|---|---|---|---|
+| C, for comparison | 3 a leaf | 24.8 / 23.8 / 22.0 | 72.2 / 68.8 / 68.2 | 2,709 |
+| a 2^14-word chunk of their own per read (`Ti`) | 3 a leaf | 41.1 / 39.6 / 34.6 | 135.5 / 132.1 / 117.3 | 5,086 |
+| one allocation per read sized to them (`Ti exact`), as a chunk holding the read's source and its entries could be | 3 a leaf | **25.7 / 24.7 / 22.1** | **73.0 / 69.7 / 68.5** | 5,058 |
+
+A chunk per read of today's size costs about 63 KiB allocated a read with cells and 13 to 16 KiB resident a tree more than C, since each touches a page of its own. Sized to the entries, the cost over C is at most about 1 KiB a tree. The number of a read's entries is known once it has parsed, before it writes, so a chunk holding its source and its entries could be sized then; small sources would no longer share a string chunk. These are JavaScript allocations, as above.
+
+### Against C
+
+| | C | E |
+|---|---|---|
+| words a parsed leaf / captured text | 3 / 3 | 3 / 3 |
+| kind and span, ÷ the control (matter.js / next.js) | 0.31 / 0.30 | 0.44 / 0.45 |
+| parsed and built cells | different forms (the parsed cell keeps its tag) | one form |
+| whole against substring, record against entry | the parsed cell's tag | the chunk's kind: one more load, 2.5 to 2.7 ns |
+| allocation, sized placement | – | C plus about 1 KiB a read |
+
+Two layouts that keep a leaf's kind out of its text's entry were measured too: `T1`, every leaf naming an entry of its kind and its TextRef, 4.76 to 4.87 words a cell and 0.60 to 0.62 of the control's time; `T2`, the kind only where the slot does not decide it, 4.52 to 4.55 words and 0.68 to 0.70. The kind in the entry's head costs no words.
+
 ## The whole arena with navigation removed
 
 `arena.mts` takes each read's words by what holds them (`SITTIR_CENSUS_READS`) and, for every candidate but the control, removes the navigation the brief's § 5 names, then adds the candidate's text words:

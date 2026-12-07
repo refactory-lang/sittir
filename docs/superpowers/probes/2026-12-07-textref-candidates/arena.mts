@@ -15,7 +15,14 @@
 // in every candidate, and B adds 4 words a cell, C 2, D0s 2 for a leaf its
 // slot does not decide or whose span does not fit, D1s 2 for a span or index
 // that does not fit; a captured text packs its span in D0s and D1s alike, 2
-// words where it does not fit a 14-bit length and a 16-bit offset. A read takes whole chunks of 2^14 words, as the arena's.
+// words where it does not fit a 14-bit length and a 16-bit offset. The
+// TextRef layouts keep a read's text entries in chunks of their own: T1 a
+// 2-word leaf entry (kind, TextRef) and a 2-word Slice per leaf, T2 the
+// leaf entry only where the slot admits more than one leaf kind, Ti a 2-word
+// entry of kind and Slice; a captured text is a 2-word Slice in all three.
+// "Ti exact" is Ti with a read's text entries in one allocation sized to
+// them, as a chunk sized to the read's source and its entries would hold
+// them, in place of a 2^14-word chunk. A read takes whole chunks of 2^14 words, as the arena's.
 // With --one, a process allocates each read's chunks as Uint32Arrays, writes
 // its words, holds them all, and prints the resident set size and heapUsed
 // plus arrayBuffers it added.
@@ -25,7 +32,8 @@ import { fileURLToPath } from 'node:url';
 import { load } from './cells.mts';
 
 const CHUNK_WORDS = 1 << 14;
-const CANDIDATES = ['A', 'B', 'C', 'D0s', 'D1s'] as const;
+const CANDIDATES = ['A', 'B', 'C', 'D0s', 'D1s', 'T1', 'T2', 'Ti', 'Ti exact'] as const;
+const EXACT: ReadonlySet<string> = new Set(['Ti exact']);
 type Candidate = (typeof CANDIDATES)[number];
 
 interface Read {
@@ -44,6 +52,7 @@ interface Read {
 
 interface PerRead {
 	leaves: number;
+	decided: number;
 	texts: number;
 	textOverflow: number;
 	undecided: number;
@@ -57,7 +66,7 @@ const reads: Read[] = readFileSync(readsPath!, 'utf8').trim().split('\n').map((l
 const cells = load(grammar!, tsv!, list!);
 const per = new Map<number, PerRead>();
 for (let i = 0; i < cells.kind.length; i++) {
-	const read = per.get(cells.source[i]!) ?? { leaves: 0, texts: 0, textOverflow: 0, undecided: 0, d1Overflow: 0 };
+	const read = per.get(cells.source[i]!) ?? { leaves: 0, decided: 0, texts: 0, textOverflow: 0, undecided: 0, d1Overflow: 0 };
 	per.set(cells.source[i]!, read);
 	const length = bits(cells.end[i]! - cells.start[i]!);
 	const offset = bits(cells.start[i]! - cells.holderStart[i]!);
@@ -68,6 +77,7 @@ for (let i = 0; i < cells.kind.length; i++) {
 	}
 	read.leaves++;
 	const kinds = cells.slotKinds[cells.slot[i]!]!;
+	if (kinds.length === 1) read.decided++;
 	if (kinds.length !== 1 || length > 14 || offset > 16) read.undecided++;
 	if (kinds.indexOf(cells.kind[i]!) >= 16 || length > 11 || offset > 15) read.d1Overflow++;
 }
@@ -87,30 +97,60 @@ const removed = (read: Read) => {
 	};
 };
 
-const wordsOf = (candidate: Candidate, read: Read): number => {
-	if (candidate === 'A') return read.chunk_words;
+const NONE: PerRead = { leaves: 0, decided: 0, texts: 0, textOverflow: 0, undecided: 0, d1Overflow: 0 };
+
+// A read's words in its record chunks and, for the TextRef layouts, in chunks
+// of its own holding its text entries (a slice region with the read's source).
+const regionsOf = (candidate: Candidate, read: Read): readonly [number, number] => {
+	if (candidate === 'A') return [read.chunk_words, 0];
 	const cut = Object.values(removed(read)).reduce((total, words) => total + words, 0);
-	const { leaves, texts, textOverflow, undecided, d1Overflow } = per.get(read.source) ?? { leaves: 0, texts: 0, textOverflow: 0, undecided: 0, d1Overflow: 0 };
-	const added = { B: 4 * (leaves + texts), C: 2 * (leaves + texts), D0s: 2 * (undecided + textOverflow), D1s: 2 * (d1Overflow + textOverflow) }[candidate];
-	return read.chunk_words - cut - texts + added;
+	const { leaves, decided, texts, textOverflow, undecided, d1Overflow } = per.get(read.source) ?? NONE;
+	const records = read.chunk_words - cut - texts;
+	switch (candidate) {
+		case 'B':
+			return [records + 4 * (leaves + texts), 0];
+		case 'C':
+			return [records + 2 * (leaves + texts), 0];
+		case 'D0s':
+			return [records + 2 * (undecided + textOverflow), 0];
+		case 'D1s':
+			return [records + 2 * (d1Overflow + textOverflow), 0];
+		case 'T1':
+			return [records, 4 * leaves + 2 * texts];
+		case 'T2':
+			return [records, 2 * decided + 4 * (leaves - decided) + 2 * texts];
+		case 'Ti':
+		case 'Ti exact':
+			return [records, 2 * (leaves + texts)];
+	}
 };
 
+const wordsOf = (candidate: Candidate, read: Read): number => regionsOf(candidate, read)[0] + regionsOf(candidate, read)[1];
+
 const chunksOf = (words: number) => Math.max(1, Math.ceil(words / CHUNK_WORDS));
+const readChunks = (candidate: Candidate, read: Read): readonly number[] => {
+	const [records, texts] = regionsOf(candidate, read);
+	return texts === 0 ? [records] : [records, texts];
+};
 
 if (rest[0] === '--one') {
 	const candidate = rest[1] as Candidate;
-	const sizes = reads.map((read) => wordsOf(candidate, read));
+	const regions = reads.map((read) => readChunks(candidate, read));
+	globalThis.gc?.();
 	globalThis.gc?.();
 	const before = process.memoryUsage();
 	const held: Uint32Array[][] = [];
-	for (const words of sizes) {
-		const chunks = Array.from({ length: chunksOf(words) }, () => new Uint32Array(CHUNK_WORDS));
-		for (let w = 0; w < words; w++) chunks[w >>> 14]![w & (CHUNK_WORDS - 1)] = w | 1;
-		held.push(chunks);
+	for (const [records, texts] of regions) {
+		for (const [words, exact] of [[records!, false], ...(texts === undefined ? [] : [[texts, EXACT.has(candidate)] as const])] as const) {
+			const chunks = exact ? [new Uint32Array(words)] : Array.from({ length: chunksOf(words) }, () => new Uint32Array(CHUNK_WORDS));
+			for (let w = 0; w < words; w++) chunks[exact ? 0 : w >>> 14]![exact ? w : w & (CHUNK_WORDS - 1)] = w | 1;
+			held.push(chunks);
+		}
 	}
 	globalThis.gc?.();
+	globalThis.gc?.();
 	const after = process.memoryUsage();
-	console.log(JSON.stringify({ candidate, trees: held.length, rss: after.rss - before.rss, heap: after.heapUsed + after.arrayBuffers - before.heapUsed - before.arrayBuffers }));
+	console.log(JSON.stringify({ candidate, trees: reads.length, held: held.reduce((sum, chunks) => sum + chunks.length, 0), rss: after.rss - before.rss, heap: after.heapUsed + after.arrayBuffers - before.heapUsed - before.arrayBuffers }));
 } else {
 	const n = (value: number) => Math.round(value).toLocaleString('en-US');
 	const pct = (part: number, whole: number) => `${((100 * part) / whole).toFixed(1)}%`;
@@ -122,14 +162,16 @@ if (rest[0] === '--one') {
 	for (const part of Object.keys(removed(reads[0]!)))
 		console.log(`| ${part} | ${n(total((read) => (removed(read) as Record<string, number>)[part]!))} | ${pct(total((read) => (removed(read) as Record<string, number>)[part]!), base)} |`);
 	const self = fileURLToPath(import.meta.url);
-	console.log('\n| candidate | written words | ÷ A | chunks | capacity words | RSS per tree, KiB (3 processes) | heapUsed + arrayBuffers per tree, KiB |');
+	console.log('\n| candidate | written words | ÷ A | chunks or allocations | capacity words | RSS per tree, KiB: median (3 processes) | heapUsed + arrayBuffers per tree, KiB: median (3 processes) |');
 	console.log('|---|---|---|---|---|---|---|');
-	for (const candidate of CANDIDATES) {
+	for (const candidate of (process.env.ORDER?.split(',') as Candidate[] | undefined) ?? CANDIDATES) {
 		const words = total((read) => wordsOf(candidate, read));
-		const chunks = total((read) => chunksOf(wordsOf(candidate, read)));
+		const chunks = total((read) => readChunks(candidate, read).reduce((sum, words, region) => sum + (region === 1 && EXACT.has(candidate) ? 1 : chunksOf(words)), 0));
+		const capacity = total((read) => readChunks(candidate, read).reduce((sum, words, region) => sum + (region === 1 && EXACT.has(candidate) ? words : chunksOf(words) * CHUNK_WORDS), 0));
 		const runs = [0, 1, 2].map(() => JSON.parse(execFileSync(process.execPath, ['--expose-gc', self, grammar!, readsPath!, tsv!, list!, '--one', candidate], { encoding: 'utf8', maxBuffer: 1 << 26 })));
 		const kib = (bytes: number) => (bytes / 1024 / reads.length).toFixed(1);
-		console.log(`| ${candidate} | ${n(words)} | ${(words / base).toFixed(3)} | ${n(chunks)} | ${n(chunks * CHUNK_WORDS)} | ${runs.map((run) => kib(run.rss)).join(', ')} | ${kib(runs[0].heap)} |`);
+		const median = (values: number[]) => [...values].sort((a, b) => a - b)[1]!;
+		console.log(`| ${candidate} | ${n(words)} | ${(words / base).toFixed(3)} | ${n(chunks)} | ${n(capacity)} | ${kib(median(runs.map((run) => run.rss)))} (${runs.map((run) => kib(run.rss)).join(', ')}) | ${kib(median(runs.map((run) => run.heap)))} (${runs.map((run) => kib(run.heap)).join(', ')}) |`);
 	}
 	console.log(`\nToday's chunks, as the census counted them: ${n(total((read) => read.capacity / CHUNK_WORDS))}.`);
 }
