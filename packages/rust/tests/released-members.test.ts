@@ -5,6 +5,7 @@ import { cellFormatOf } from '@sittir/common/engine';
 import { recordOf } from '@sittir/common/utils';
 import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';
+import { TSKindId } from '../src/kinds.ts';
 
 type Node = { [member: string]: any } & Disposable;
 type Call = { readonly member: string; readonly run: (node: Node) => unknown };
@@ -191,11 +192,14 @@ describe('every public member of a view, arena storage, once its record is relea
 	});
 
 	it('refuses the text of a parsed leaf read before its release', async () => {
-		using rs = (await createEngine(rust, { nodeStorage: 'arena' })) as unknown as Node;
+		using rs = await rust.createEngine({ nodeStorage: 'arena' });
 		const root = rs.parse(SOURCE);
-		const leaf = parsedShapes(root)['parsed leaf'];
+		const [statement] = root.statements();
+		if (typeof statement !== 'object' || statement.$type !== TSKindId.FunctionItem) throw new Error('the source reads as a function item');
+		const leaf = statement.name();
+		if (leaf.$type !== TSKindId.Identifier) throw new Error('the function is named by an identifier');
 		expect([leaf.$text(), leaf.$text()]).toEqual(['a', 'a']);
-		root[Symbol.dispose]();
+		rs.release(root);
 		await nextTurn();
 		expect(() => leaf.$text()).toThrow(RELEASED);
 	});

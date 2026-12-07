@@ -4,14 +4,12 @@
 // comment of at least 12 MB, in its own source string: three ASCII sources and
 // three with multibyte text, each leaf read once, twice or three times before
 // its root's release. A collection can only be forced under `--expose-gc`.
-import { createEngine } from '../../src/index.ts';
 import rust from '../../../rust/src/index.ts';
+import { TSKindId } from '../../../rust/src/kinds.ts';
 
 if (typeof globalThis.gc !== 'function') throw new Error('run with --expose-gc');
 const collect = globalThis.gc;
 
-type Leaf = { $text(): string };
-type Root = { statements(): readonly { name(): Leaf }[]; [Symbol.dispose](): void };
 const NAME = 'a_rather_long_identifier_name';
 const ascii = (n: number): string => `// ${String(n).repeat(16 * 2 ** 20)}\nfn ${NAME}() {}\n`;
 const multibyte = (n: number): string => `// ${String(n).repeat(8 * 2 ** 20)}${'é'.repeat(4 * 2 ** 20)}\nfn ${NAME}() {}\n`;
@@ -26,17 +24,20 @@ const used = async (): Promise<number> => {
 
 const kept: Record<string, number> = {};
 for (const nodeStorage of ['object', 'arena'] as const) {
-	using engine = await createEngine(rust, { nodeStorage });
-	const read = (source: string, name: string, reads: number): Leaf => {
-		const root = (engine as unknown as { parse(source: string): Root }).parse(source);
-		const leaf = root.statements()[0]!.name();
+	using engine = await rust.createEngine({ nodeStorage });
+	const read = (source: string, name: string, reads: number): object => {
+		const root = engine.parse(source);
+		const [statement] = root.statements();
+		if (typeof statement !== 'object' || statement.$type !== TSKindId.FunctionItem) throw new Error('the source reads as a function item');
+		const leaf = statement.name();
+		if (leaf.$type !== TSKindId.Identifier) throw new Error('the function is named by an identifier');
 		for (let n = 0; n < reads; n += 1) if (leaf.$text() !== name) throw new Error(`expected ${name}`);
-		root[Symbol.dispose]();
+		engine.release(root);
 		return leaf;
 	};
 	read('fn b() {}\n', 'b', 2);
 	const before = await used();
-	const leaves: Leaf[] = [];
+	const leaves: object[] = [];
 	for (const source of [ascii, multibyte]) for (const reads of [1, 2, 3]) leaves.push(read(source(leaves.length + 1), NAME, reads));
 	read('fn b() {}\n', 'b', 1);
 	kept[nodeStorage] = Math.round(((await used()) - before) * 10) / 10;
