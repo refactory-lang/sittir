@@ -15,7 +15,7 @@ Measured on master `ffe35c80b`, after the one-word parsed cell and the five-word
 - **A built cell** is `address:30 | changed edges:2`, and the chunk its address lies in gives its form (`Cell::decode_built`): chunk 0, a unit, its kind the address's word; a word chunk, a record, whose header gives its kind (a header with the link flag is a five-word link, which names a read's node by its holder, its site and its span); a string chunk, a leaf entry, a head word `length | kind` and then the text's UTF-8 bytes, interned per kind and text, the blank kind (`KindId::BLANK`, 0) for captured text.
 - **A parsed cell** is one word whose low two bits name its form (`parsed_tag`): 0, the built cell's word, for a child with a record or a unit; 1, a leaf, naming its row; 2, a unit that is or holds `MISSING`, naming its row; 3, captured text, `length << 2 | 3` and then its start, the one form that takes two words.
 - **A parsed leaf's row** is 4 words in its holder's navigation run, 5 when aliased: its facts word (kind, field, named, extra, missing, holds error, abuts next), start, end and inner. It holds the decided kind.
-- **Every parsed record has a side record**, about 12 words on average: its navigation run (41 to 43% of the side record's words), its `at` (kind and span), its node facts, its flags, its read's source and its parent. Side records are 70% of a well-formed read's words; records are 23 to 24%, and list runs 5%. 66 to 68% of the words in a read's chunks are never written.
+- **Every parsed record has a side record**, about 12 words on average: its navigation run (41 to 43% of the side record's words), its `at` (kind and span), its node facts, its flags, its read's source and its parent. Side records are 70% of a well-formed read's words; records are 23 to 24%, and list runs 5%. Reads share an engine's word chunks, so with every read of a corpus live in one engine 0.1% of the word chunks' words are unwritten.
 - **A read's source** is a string chunk entry. A source that fits takes room in a 16 KiB string chunk that other sources share, and a longer one takes a chunk of its own. JavaScript reads it through one `SourceText` per source entry.
 - **A parsed leaf's kind and span** take 3 chunk lookups and 9 to 12 word loads before its bytes (`decodeParsedCell` and `cellRow`, `packages/common/src/record-cell.ts`, and their native twin `SideFacts::cell_row`).
 - **A kept first `$text()`** of a parsed leaf is a slice of its read's source string, and a slice of 13 characters or more names that string: one 20-character identifier kept 1.8 MB of a 2 MB source after its tree's release (4.1 MB for a two-byte source).
@@ -159,5 +159,4 @@ The integrated implementation, on the paired runner (ARM64), against a prebuilt 
 ## Non-goals
 
 - General structural `$set`; this design keeps its intended semantics possible.
-- The word chunks' 64 KiB minimum per read.
 - Object storage.
