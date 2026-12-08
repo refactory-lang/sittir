@@ -322,3 +322,11 @@ machines.
  *  `crate`, …); a trailing `_` is the escape (`pub_`, `type_`, `crate_`).
  *  Every non-keyword id passes through unchanged. */
 ```
+
+### `packages/codegen/src/util/pattern-loop.ts::unboundedLoop`
+
+The one place a pattern repeats a body without bound, used by every composer of a token's pattern (`composeTokenText`, `ruleToRegexSource`, `nodelessExtrasSource`). It reads the body with its groups that do not matter taken off and rewrites the shapes that nest one unbounded repetition in another, each to a pattern that accepts the same texts and reads each in one way: a lone `X+` or `X*` repeated is `X+` when both are `+` and `X*` otherwise; a run `X+` followed by an optional separator `s?`, with `X` and `s` single characters no text reads as both, repeated with `+` is `X(?:s?X)*s?` (with `*`, that in an optional group), and the separator first, `(?:s?X+)+`, is `(?:s?X)+`; and alternation arms that are single characters, pairwise disjoint, some of them `X+`, lose their `+` (`(?:A+|B)+` is `(?:A|B)+`), as does an arm that does not accept the empty text and whose texts are all runs of the other arms' texts. The arm rules stop at disjoint single characters because the next pattern a loop feeds may take what it left: with overlapping arms the rewrite can change which text a later capture takes, though not which texts the whole accepts. Every rewrite is kept only when the automaton shows the rewritten loop and the written one accept the same texts, and a body with a numeric escape is never rewritten, since removing its group could fuse the escape with the digit after it, nor is a body with a capture group or a backreference, since the language check cannot see a capture and the rewrite would drop it. Any other body is wrapped as it was written, and the backtracking check decides whether it is safe.
+
+### `packages/codegen/src/util/pattern-pieces.ts::groupForm`
+
+A pattern with every group that has no top-level alternation and no quantifier after it taken off. `sameUpToGroups` compares two patterns by it, and `unboundedLoop` reads a body through it.

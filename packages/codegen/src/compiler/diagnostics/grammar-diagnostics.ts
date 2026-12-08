@@ -27,6 +27,7 @@ import type { CompilerDiagnostic, GrammarDiagnostic } from '../../types/diagnost
 import { diagnoseDistributedAliases, diagnoseInlineTokenAliases, diagnoseMixedDisplayUnions } from './alias-distributed.ts';
 import { emptyChoiceRecords } from './empty-choice.ts';
 import { flaggedPatternRecords } from './flagged-pattern.ts';
+import { patternBacktrackingRecords } from './pattern-backtracking.ts';
 import { isParserHiddenName, isTerminalRootRule, ruleListParts, symbolFactsOf } from '../../dsl/rule-patterns.ts';
 import { ALIAS, SYMBOL } from '../../types/rule-types.ts';
 import { eofPlacements } from '../../dsl/eof-placement.ts';
@@ -667,7 +668,8 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 			...hiddenTerminalNonliteralDiagnostics(rawGrammar),
 			...undeclaredSeparatorDiagnostics(rawGrammar.name, { nodeMap, kindEntries, options: rawGrammar.options }),
 			...indentDiagnostics(rawGrammar.name, { nodeMap, options: rawGrammar.options }),
-			...unresolvedEnumTextDiagnostics(rawGrammar.name, nodeMap)
+			...unresolvedEnumTextDiagnostics(rawGrammar.name, nodeMap),
+			...patternBacktrackingRecords(rawGrammar, nodeMap)
 		]), ...surfacedCompiler],
 		surfacedCompilerCount: surfacedCompiler.length
 	};

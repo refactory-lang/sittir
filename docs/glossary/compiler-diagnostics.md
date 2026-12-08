@@ -963,3 +963,11 @@ Whether a value is a `RuleNode`: an object that is not an array. A list of rules
 ### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::childPositionsOf`
 
 A node's children in walk order, each with its path: the `members` in order as `members.<index>`, then the `content` as `content`, each step joined to `path` by `/` (the root being the empty path). It is the one definition of what a walk of the evaluated rules descends through; `positionsWithin` follows it, and placement's walks read its children from it.
+
+### `packages/codegen/src/compiler/diagnostics/pattern-backtracking.ts::patternBacktrackingRecords`
+
+The records for the patterns the compiler holds: each kind's whole-text pattern, the extras run, and the word's pattern. A structured token's interior is built on the emitter side and checked by `interiorBacktrackingRecords` with the other surface records. Every emitted regex derives from these patterns (the leaf guards, the coercer and sniff tables, the interior tables), so a pattern that passes is safe at each site that writes it. The composers write a repetition of a repetition as one repetition (`unboundedLoop`), so a record means a pattern a grammar author wrote, or a body the composer has no rewrite for.
+
+### `packages/codegen/src/compiler/diagnostics/pattern-backtracking.ts::backtrackingRecord`
+
+The blocking record for one pattern at one site, or nothing. `pattern-backtracks-exponentially` when `backtracksExponentially` says so; `pattern-backtracking-unchecked` when the answer is not known and `usesUnboundedLoop` finds an unbounded repetition, since an alternation of overlapping arms under one repetition is already exponential and no check shows each text splits one way. A pattern with no unbounded repetition passes unchecked.
