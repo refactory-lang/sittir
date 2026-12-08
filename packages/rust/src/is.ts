@@ -305,7 +305,7 @@ export interface KindMembers {
 		| TSKindId.CharLiteralEscapedUnicodeFixed
 		| TSKindId.CharLiteralEscapedUnicodeBraced
 		| TSKindId.CharLiteralEscapedHex;
-	[TSKindId.PatternWithoutRange]:
+	[434]:
 		| TSKindId.ScopedIdentifier
 		| TSKindId.StringLiteral
 		| TSKindId.RawStringLiteral
@@ -1727,19 +1727,11 @@ const _supertype_patternNoTopAlt_ids = new Set<number>([
 	325, 326, 321, 322, 300, 259, 435, 421, 422, 420
 ]);
 const _supertype_charLiteralEscaped_ids = new Set<number>([147, 148, 149, 150]);
-const _supertype_patternWithoutRange_ids = new Set<number>([
+const _supertype_434_ids = new Set<number>([
 	263, 332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 315, 316, 318, 319, 324, 317,
 	325, 326, 321, 322, 300, 259, 435
 ]);
 const _supertype_layout_ids = new Set<number>([168, 169, 170, 171, 172, 173, 174, 175]);
-const _supertype_declarationStatementTraitItem_ids = new Set<number>([
-	480, 482, 205, 259, 417, 418, 419, 178, 190, 191, 385, 386, 396, 397, 423, 424, 425, 197, 198, 207, 378, 379, 214,
-	215, 223, 224, 204, 206
-]);
-const _supertype_declarationStatementImplItemBody_ids = new Set<number>([
-	480, 205, 259, 417, 418, 419, 178, 190, 191, 385, 386, 396, 397, 423, 424, 425, 197, 198, 207, 209, 378, 379, 214,
-	215, 223, 224, 204, 206
-]);
 
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.Statement, _supertype_statement_ids],
@@ -1771,7 +1763,7 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.EscapeSequence, _supertype_escapeSequence_ids],
 	[TSKindId.PatternNoTopAlt, _supertype_patternNoTopAlt_ids],
 	[TSKindId.CharLiteralEscaped, _supertype_charLiteralEscaped_ids],
-	[TSKindId.PatternWithoutRange, _supertype_patternWithoutRange_ids],
+	[434, _supertype_434_ids],
 	[TSKindId.FragmentSpecifier, new Set<number>([12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26])],
 	[TSKindId.BooleanLiteral, new Set<number>([118, 119])],
 	[TSKindId.PrimitiveType, new Set<number>([59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75])],

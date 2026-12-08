@@ -15343,7 +15343,7 @@ function viewClassDefinition$bases(this: RecordHandle) {
 	return viewSlot<T.ArgumentList | undefined>(this, 4, 1, 1, 4);
 }
 function viewClassDefinition$body(this: RecordHandle) {
-	return viewSlot<T.SuiteClassDefinition>(this, 5, 1, 1, 5);
+	return viewSlot<Exclude<T.Suite, T.SuiteBlock> | T.SuiteBlockClassDeclaration>(this, 5, 1, 1, 5);
 }
 function viewClassDefinition$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParams | undefined>(this, 3, 1, 1, 3);
@@ -21791,7 +21791,12 @@ function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.C
 }
 
 function viewBlockClassDeclaration$statements(this: RecordHandle) {
-	return viewSlots<T.StatementClassDefinition>(this, 2, 1, 1, 1, 2);
+	return viewSlots<
+		| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+		| T.ConstructorDeclaration
+		| T.DecoratedDefinitionClassDeclaration
+		| T.MethodDeclaration
+	>(this, 2, 1, 1, 1, 2);
 }
 function viewBlockClassDeclaration(data: RecordPosition, tree: TreeHandle): T.BlockClassDeclaration.Parsed {
 	const node = {
@@ -21823,7 +21828,12 @@ function viewSuiteBlockClassDeclaration$blockClassDeclaration(this: RecordHandle
 		viewSlot<T.BlockClassDeclaration>(this, 2, 1, 1, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.StatementClassDefinition>(this, 2, 1, 1, 1, 2);
+				return viewSlots<
+					| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+					| T.ConstructorDeclaration
+					| T.DecoratedDefinitionClassDeclaration
+					| T.MethodDeclaration
+				>(this, 2, 1, 1, 1, 2);
 			}
 		],
 		true

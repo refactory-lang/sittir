@@ -5,7 +5,7 @@ import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { AbstractAssembledCompound, AssembledEnum, isFixedTextLeaf, isPatternLeaf, storageNodeOf, type AssembledNode } from '../compiler/model/node-map.ts';
 import { isAuthoredSupertype, isDeclaredSupertype } from './shared.ts';
 import { membershipKindsOf } from './membership.ts';
-import { collectKindEntries, findKindEntry, kindDiscriminantExpr, type KindEnumEntry } from './kind-discriminant.ts';
+import { collectKindEntries, findKindEntry, isHiddenCopyEntry, kindDiscriminantExpr, type KindEnumEntry } from './kind-discriminant.ts';
 import { wrapperChainFor, wrapperChainsOf } from '../compiler/model/wrapper-chain.ts';
 import { flattenedVariantParents, formRoutesOf, seatedFormKinds, type FlattenedVariantRoute, type FormRoute } from '../compiler/model/ir-surface.ts';
 
@@ -108,10 +108,11 @@ export function emitIs(config: EmitIsConfig): string {
 		}
 		if (memberKinds.length === 0) continue;
 		const guarded = isAuthoredSupertype(st);
-		const guardKey = guarded ? claimGuardKey(st) : node.typeKey!;
-		const variants = (variantParents.find((parent) => parent.node === st)?.variants ?? []).filter((route) => !isBlankVariantName(route.name));
 		const own = findOwnKindEntry(kindEntries, kind);
-		supertypes.push({ kind, id: own?.id, member: own?.member, typeName, guardKey, memberKinds, memberIds, memberKindIds, variants, guarded });
+		const nameless = own !== undefined && isHiddenCopyEntry(own);
+		const guardKey = guarded ? claimGuardKey(st) : nameless ? String(own.id) : node.typeKey!;
+		const variants = (variantParents.find((parent) => parent.node === st)?.variants ?? []).filter((route) => !isBlankVariantName(route.name));
+		supertypes.push({ kind, id: own?.id, member: nameless ? undefined : own?.member, typeName, guardKey, memberKinds, memberIds, memberKindIds, variants, guarded });
 	}
 
 	const leafGuards: Array<{
@@ -212,7 +213,8 @@ export function emitIs(config: EmitIsConfig): string {
 		return { type, value: kindGuard(route.child.kind) };
 	};
 
-	const supertypeKey = (s: (typeof supertypes)[number]): string | undefined => (s.member !== undefined && s.memberIds.length > 0 ? `TSKindId.${s.member}` : undefined);
+	const supertypeKey = (s: (typeof supertypes)[number]): string | undefined =>
+		s.memberIds.length === 0 ? undefined : s.member !== undefined ? `TSKindId.${s.member}` : s.id === undefined ? undefined : String(s.id);
 	const enumKey = (leaf: (typeof leafGuards)[number]): string | undefined =>
 		leaf.shape === 'enum' && leaf.memberIds.length > 0 ? kindDiscriminantExpr(leaf.kind, nodeMap, kindEntries) : undefined;
 	const memberRows = [
@@ -280,7 +282,7 @@ export function emitIs(config: EmitIsConfig): string {
 	lines.push('');
 
 	for (const s of supertypes) {
-		if (s.memberIds.length > 0) {
+		if (s.memberIds.length > 0 && (supertypeKey(s) !== undefined || s.guarded || s.variants.length > 0)) {
 			const ids = s.memberIds.join(', ');
 			lines.push(`const _supertype_${s.guardKey}_ids = new Set<number>([${ids}]);`);
 		}

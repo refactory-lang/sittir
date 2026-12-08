@@ -1415,6 +1415,95 @@ export function isAuthoredSupertype(node: AssembledNode | undefined): boolean {
 	return isDeclaredSupertype(node) && node.splitFrom === undefined;
 }
 
+export function isSupertypeCopy(node: AssembledNode | undefined): boolean {
+	return isDeclaredSupertype(node) && node.splitFrom !== undefined;
+}
+
+export interface SupertypeCopyNarrowing {
+	readonly source: string;
+	readonly excluding: readonly string[];
+	readonly including: readonly string[];
+}
+
+const supertypeCopyNarrowings = new WeakMap<NodeMap, Map<string, SupertypeCopyNarrowing | undefined>>();
+
+function subtypeNodesOf(node: AssembledNode, nodeMap: NodeMap): AssembledNode[] {
+	const nodeStorage = storageNodeOf(node);
+	if (!(nodeStorage instanceof AssembledSupertype)) return [];
+	return nodeStorage.subtypeNames.flatMap((name) => {
+		const subtype = nodeMap.nodes.get(name) ?? nodeMap.nodes.get(`_${name}`);
+		return subtype === undefined ? [] : [subtype];
+	});
+}
+
+function leafKindsOf(node: AssembledNode, nodeMap: NodeMap, seen: Set<string> = new Set()): Set<string> {
+	if (seen.has(node.kind)) return new Set();
+	seen.add(node.kind);
+	if (!(storageNodeOf(node) instanceof AssembledSupertype)) return new Set([node.kind]);
+	return new Set(subtypeNodesOf(node, nodeMap).flatMap((subtype) => [...leafKindsOf(subtype, nodeMap, seen)]));
+}
+
+function namedCoverOf(kinds: ReadonlySet<string>, root: AssembledNode, nodeMap: NodeMap): string[] {
+	const cover = new Set<string>();
+	const visit = (node: AssembledNode): void => {
+		const leaves = [...leafKindsOf(node, nodeMap)];
+		const inside = leaves.filter((kind) => kinds.has(kind));
+		if (inside.length === 0) return;
+		const nameable = !isSupertypeCopy(node) && (!(storageNodeOf(node) instanceof AssembledSupertype) || isDeclaredSupertype(node));
+		if (nameable && inside.length === leaves.length) cover.add(node.kind);
+		else for (const subtype of subtypeNodesOf(node, nodeMap)) visit(subtype);
+	};
+	for (const subtype of subtypeNodesOf(root, nodeMap)) visit(subtype);
+	return [...cover].sort();
+}
+
+function narrowingOf(kind: string, nodeMap: NodeMap): SupertypeCopyNarrowing | undefined {
+	const copy = nodeMap.nodes.get(kind);
+	if (copy === undefined || !isSupertypeCopy(copy)) return undefined;
+	let source = nodeMap.nodes.get(copy.splitFrom!);
+	while (source !== undefined && isSupertypeCopy(source)) source = nodeMap.nodes.get(source.splitFrom!);
+	if (source === undefined) return undefined;
+	const own = leafKindsOf(copy, nodeMap);
+	const whole = leafKindsOf(source, nodeMap);
+	return {
+		source: source.kind,
+		excluding: namedCoverOf(new Set([...whole].filter((leaf) => !own.has(leaf))), source, nodeMap),
+		including: namedCoverOf(new Set([...own].filter((leaf) => !whole.has(leaf))), copy, nodeMap)
+	};
+}
+
+export function supertypeCopyNarrowing(kind: string, nodeMap: NodeMap): SupertypeCopyNarrowing | undefined {
+	const known = supertypeCopyNarrowings.get(nodeMap) ?? new Map<string, SupertypeCopyNarrowing | undefined>();
+	supertypeCopyNarrowings.set(nodeMap, known);
+	if (!known.has(kind)) known.set(kind, narrowingOf(kind, nodeMap));
+	return known.get(kind);
+}
+
+export function narrowedTypeText(kind: string, nodeMap: NodeMap, prefix: string): string | undefined {
+	const narrowing = supertypeCopyNarrowing(kind, nodeMap);
+	if (narrowing === undefined) return undefined;
+	const named = (member: string): string => `${prefix}${nodeMap.nodes.get(member)!.typeName}`;
+	const kept = narrowing.excluding.length === 0 ? named(narrowing.source) : `Exclude<${named(narrowing.source)}, ${narrowing.excluding.map(named).join(' | ')}>`;
+	const members = [kept, ...narrowing.including.map(named)];
+	return members.length === 1 ? kept : `(${members.join(' | ')})`;
+}
+
+export function subtypesThroughCopies(subtypeNames: readonly string[], nodeMap: NodeMap): string[] {
+	return [
+		...new Set(
+			subtypeNames.flatMap((name) => {
+				const node = nodeMap.nodes.get(name) ?? nodeMap.nodes.get(`_${name}`);
+				const nodeStorage = node === undefined ? undefined : storageNodeOf(node);
+				return isSupertypeCopy(node) && nodeStorage instanceof AssembledSupertype ? subtypesThroughCopies(nodeStorage.subtypeNames, nodeMap) : [name];
+			})
+		)
+	];
+}
+
+export function nodeTypeText(kind: string, typeName: string, nodeMap: NodeMap, prefix: string): string {
+	return narrowedTypeText(kind, nodeMap, prefix) ?? (isValidIdent(typeName) ? `${prefix}${typeName}` : JSON.stringify(kind));
+}
+
 export function pruneUnusedImports(lines: readonly string[], names: readonly string[]): string[] {
 	const body = lines.filter((l) => !l.startsWith('import ')).join('\n');
 	const unused = new Set(names.filter((name) => !new RegExp(`\\b${name}\\b`).test(body)));

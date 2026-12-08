@@ -507,6 +507,7 @@ export interface GeneratedKindEntry {
 	readonly supertype?: boolean;
 	readonly terminal?: boolean;
 	readonly visibleExternal?: boolean;
+	readonly copy?: boolean;
 	readonly lexicalRank?: number;
 }
 
@@ -521,6 +522,18 @@ export function stampVisibleExternals(
 		const row = stamped.get(name);
 		if (row?.parser === undefined || row.parser.visibleExternal === true) continue;
 		stamped.set(name, { ...row, parser: { ...row.parser, visibleExternal: true } });
+	}
+	return { ...tables, kindIds: stamped };
+}
+
+export function stampCopies(tables: GeneratedIdTables, grammar: { readonly splitFrom?: Readonly<Record<string, string>> }): GeneratedIdTables {
+	const copies = new Set(Object.keys(grammar.splitFrom ?? {}));
+	if (copies.size === 0) return tables;
+	const stamped = new Map(toEntries(tables.kindIds));
+	for (const [name, row] of stamped) {
+		if (row.parser === undefined) continue;
+		const named = row.parser.aux ? name.replace(/_repeat\d+$/, '') : name;
+		if (copies.has(named)) stamped.set(name, { ...row, parser: { ...row.parser, copy: true } });
 	}
 	return { ...tables, kindIds: stamped };
 }
@@ -571,6 +584,7 @@ export function collectGeneratedKindEntries(tables: Omit<GeneratedIdTables, 'par
 			supertype: entry.parser?.supertype || undefined,
 			terminal: entry.parser?.terminal || undefined,
 			visibleExternal: entry.parser?.visibleExternal || undefined,
+			copy: entry.parser?.copy || undefined,
 			lexicalRank: entry.parser?.lexicalRank
 		}));
 }

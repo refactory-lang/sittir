@@ -88,6 +88,7 @@ export interface KindParserMetadata {
 	readonly supertype?: true;
 	readonly terminal?: true;
 	readonly visibleExternal?: true;
+	readonly copy?: true;
 	readonly lexicalRank?: number;
 }
 

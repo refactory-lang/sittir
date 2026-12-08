@@ -1013,7 +1013,6 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	yield_from_clause: 'expression',
 	type_param_type_var_tuple: 'identifier',
 	type_param_param_spec: 'identifier',
-	block_class_declaration: '_statement_class_definition',
 	suite_block_class_declaration: 'block_class_declaration',
 	as_pattern_target: 'expression'
 };
@@ -3337,7 +3336,11 @@ export function resolveClassDefinition_bases(
 export function resolveClassDefinition_body(
 	value: T.ClassDefinition.LooseConfig['body']
 ): Admit<T.ClassDefinition['_body']> {
-	return _resolveOne<T.SuiteClassDefinition>(value, _K0, _super_suite_class_definition);
+	return _resolveOne<Exclude<T.Suite, T.SuiteBlock> | T.SuiteBlockClassDeclaration>(
+		value,
+		_K0,
+		_super_suite_class_definition
+	);
 }
 
 export function coerceToClassDefinition<const I extends T.ClassDefinition.Loose>(
@@ -9035,9 +9038,12 @@ export function coerceToBlockClassDeclaration(
 		return Array.isArray(v) ? v : [v];
 	})();
 	return F.buildBlockClassDeclaration(
-		...(_resolveMany<T.StatementClassDefinition>(_elems, _K0, _K56) as unknown as Parameters<
-			typeof F.buildBlockClassDeclaration
-		>)
+		...(_resolveMany<
+			| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+			| T.ConstructorDeclaration
+			| T.DecoratedDefinitionClassDeclaration
+			| T.MethodDeclaration
+		>(_elems, _K0, _K56) as unknown as Parameters<typeof F.buildBlockClassDeclaration>)
 	);
 }
 

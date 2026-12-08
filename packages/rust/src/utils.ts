@@ -2591,7 +2591,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'reference_pattern',
 		required: [['_pattern', 'pattern']],
 		single: [['_pattern', 'ReferencePattern.pattern']],
-		nodeOnly: [['_pattern', 'ReferencePattern.pattern', 'a built PatternWithoutRange', [434]]],
+		nodeOnly: [['_pattern', 'ReferencePattern.pattern', 'a built Exclude<Pattern, OrPattern | RangePattern>', [434]]],
 		booleans: [['_exclusive', 'ReferencePattern.exclusive']],
 		config: ['exclusive', 'pattern']
 	},
@@ -3731,7 +3731,7 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_declarations',
 				'TraitInterfaceDeclarationBody.declarations',
-				'a built DeclarationStatementTraitItem',
+				'a built (Exclude<DeclarationStatement, FunctionItem | FunctionSignatureItem> | MethodDeclaration | SignatureMethodDeclaration)',
 				[
 					178, 190, 191, 197, 198, 204, 205, 206, 207, 214, 215, 223, 224, 259, 378, 379, 385, 386, 396, 397, 417, 418,
 					419, 423, 424, 425, 480, 482
@@ -3746,7 +3746,7 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_declarations',
 				'ExtensionDeclarationBody.declarations',
-				'a built DeclarationStatementImplItemBody',
+				'a built (Exclude<DeclarationStatement, FunctionItem> | MethodDeclaration)',
 				[
 					178, 190, 191, 197, 198, 204, 205, 206, 207, 209, 214, 215, 223, 224, 259, 378, 379, 385, 386, 396, 397, 417,
 					418, 419, 423, 424, 425, 480

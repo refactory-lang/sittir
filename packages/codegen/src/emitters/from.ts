@@ -71,7 +71,8 @@ import {
 	leadingOptionsOf,
 	keywordAliasContent,
 	fixedTextEntryOf,
-	type LeadingOptions
+	type LeadingOptions,
+	isSupertypeCopy
 } from './shared.ts';
 import {
 	admitStatement,
@@ -1714,7 +1715,7 @@ function emitWrapWithChildrenTable(
 	// admit one without the other emits a reference to a missing table.
 	lines.push('const _wrapElementKinds: { readonly [kind: string]: string } = {');
 	for (const e of entries) {
-		if (e.elementKind === undefined) continue;
+		if (e.elementKind === undefined || isSupertypeCopy(nodeMap.nodes.get(e.elementKind))) continue;
 		lines.push(`  ${JSON.stringify(e.kind)}: ${JSON.stringify(e.elementKind)},`);
 	}
 	lines.push('};');

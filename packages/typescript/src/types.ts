@@ -696,19 +696,10 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[448, 'for_initializer_let_const_kind'],
 	[449, 'for_initializer_var_kind'],
 	[450, 'for_initializer_using_kind'],
-	[451, '_call_signature_get_accessor_signature'],
 	[452, '_formal_parameters_get_accessor_signature'],
 	[453, '_formal_parameters_set_accessor_signature'],
 	[454, '_formal_parameters_elements_set_accessor_signature'],
 	[455, 'setter_parameter'],
-	[456, '_parameter_name_set_accessor_signature'],
-	[457, '_pattern_0_set_accessor_signature'],
-	[458, '_case_clause_statement'],
-	[459, '_declaration_without_using'],
-	[460, '_single_statement'],
-	[461, '_if_consequence'],
-	[462, '_single_statement_declaration'],
-	[463, '_statement_without_declaration'],
 	[464, 'method_definition_plain'],
 	[465, 'method_definition_getter'],
 	[466, 'method_definition_setter'],
@@ -725,8 +716,6 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[477, '_for_header_arm3_for_declaration'],
 	[478, '_for_binding_name'],
 	[479, 'constructor_declaration'],
-	[480, '_call_signature_class_body_member_method'],
-	[481, '_method_definition_class_body_member_method'],
 	[482, '_parameter_name_receiver'],
 	[483, 'receiver_parameter_declaration'],
 	[484, '_parameter_name_formal_parameter'],
@@ -1216,19 +1205,10 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[448, 'for_initializer_let_const_kind'],
 	[449, 'for_initializer_var_kind'],
 	[450, 'for_initializer_using_kind'],
-	[451, '_call_signature_get_accessor_signature'],
 	[452, 'formal_parameters'],
 	[453, 'formal_parameters'],
 	[454, 'formal_parameters_elements'],
 	[455, 'setter_parameter'],
-	[456, '_parameter_name_set_accessor_signature'],
-	[457, '_pattern_0_set_accessor_signature'],
-	[458, '_case_clause_statement'],
-	[459, '_declaration_without_using'],
-	[460, '_single_statement'],
-	[461, '_if_consequence'],
-	[462, '_single_statement_declaration'],
-	[463, '_statement_without_declaration'],
 	[464, 'method_definition_plain'],
 	[465, 'method_definition_getter'],
 	[466, 'method_definition_setter'],
@@ -1245,8 +1225,6 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[477, '_for_header_arm3_for_declaration'],
 	[478, '_for_binding_name'],
 	[479, 'constructor_declaration'],
-	[480, '_call_signature_class_body_member_method'],
-	[481, '_method_definition_class_body_member_method'],
 	[482, '_parameter_name_receiver'],
 	[483, 'receiver_parameter_declaration'],
 	[484, '_parameter_name_formal_parameter'],
@@ -2192,8 +2170,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.ForInitializerVarKind;
 		case 'for_initializer_using_kind':
 			return TSKindId.ForInitializerUsingKind;
-		case '_call_signature_get_accessor_signature':
-			return TSKindId._CallSignatureGetAccessorSignature;
 		case '_formal_parameters_get_accessor_signature':
 			return TSKindId.FormalParametersGetAccessorSignature;
 		case '_formal_parameters_set_accessor_signature':
@@ -2202,22 +2178,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.FormalParametersElementsSetAccessorSignature;
 		case 'setter_parameter':
 			return TSKindId.SetterParameter;
-		case '_parameter_name_set_accessor_signature':
-			return TSKindId._ParameterNameSetAccessorSignature;
-		case '_pattern_0_set_accessor_signature':
-			return TSKindId._Pattern0SetAccessorSignature;
-		case '_case_clause_statement':
-			return TSKindId.CaseClauseStatement;
-		case '_declaration_without_using':
-			return TSKindId.DeclarationWithoutUsing;
-		case '_single_statement':
-			return TSKindId.SingleStatement;
-		case '_if_consequence':
-			return TSKindId.IfConsequence;
-		case '_single_statement_declaration':
-			return TSKindId.SingleStatementDeclaration;
-		case '_statement_without_declaration':
-			return TSKindId.StatementWithoutDeclaration;
 		case 'method_definition_plain':
 			return TSKindId.MethodDefinitionPlain;
 		case 'method_definition_getter':
@@ -2250,10 +2210,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.ForBindingName;
 		case 'constructor_declaration':
 			return TSKindId.ConstructorDeclaration;
-		case '_call_signature_class_body_member_method':
-			return TSKindId._CallSignatureClassBodyMemberMethod;
-		case '_method_definition_class_body_member_method':
-			return TSKindId.MethodDefinitionClassBodyMemberMethod;
 		case '_parameter_name_receiver':
 			return TSKindId._ParameterNameReceiver;
 		case 'receiver_parameter_declaration':
@@ -2912,115 +2868,6 @@ export enum ExportStatementDefaultKind {
 	ExportStatementDefaultDeclaration = 'export_statement_default_declaration'
 }
 
-export enum CaseClauseStatementKind {
-	DebuggerStatement = 'debugger_statement',
-	ExpressionStatement = 'expression_statement',
-	DeclarationWithoutUsing = '_declaration_without_using',
-	StatementBlock = 'statement_block',
-	IfStatement = 'if_statement',
-	SwitchStatement = 'switch_statement',
-	ForStatement = 'for_statement',
-	ForInStatement = 'for_in_statement',
-	WhileStatement = 'while_statement',
-	DoStatement = 'do_statement',
-	TryStatement = 'try_statement',
-	WithStatement = 'with_statement',
-	BreakStatement = 'break_statement',
-	ContinueStatement = 'continue_statement',
-	ReturnStatement = 'return_statement',
-	ThrowStatement = 'throw_statement',
-	EmptyStatement = 'empty_statement',
-	LabeledStatement = 'labeled_statement'
-}
-
-export enum DeclarationWithoutUsingKind {
-	FunctionDeclaration = 'function_declaration',
-	GeneratorFunctionDeclaration = 'generator_function_declaration',
-	ClassDeclaration = 'class_declaration',
-	LexicalDeclaration = 'lexical_declaration',
-	VariableDeclaration = 'variable_declaration',
-	FunctionSignature = 'function_signature',
-	AbstractClassDeclaration = 'abstract_class_declaration',
-	Module = 'module',
-	InternalModule = 'internal_module',
-	TypeAliasDeclaration = 'type_alias_declaration',
-	EnumDeclaration = 'enum_declaration',
-	InterfaceDeclaration = 'interface_declaration',
-	ImportAlias = 'import_alias',
-	AmbientDeclaration = 'ambient_declaration'
-}
-
-export enum SingleStatementKind {
-	DebuggerStatement = 'debugger_statement',
-	ExpressionStatement = 'expression_statement',
-	SingleStatementDeclaration = '_single_statement_declaration',
-	StatementBlock = 'statement_block',
-	IfStatement = 'if_statement',
-	SwitchStatement = 'switch_statement',
-	ForStatement = 'for_statement',
-	ForInStatement = 'for_in_statement',
-	WhileStatement = 'while_statement',
-	DoStatement = 'do_statement',
-	TryStatement = 'try_statement',
-	WithStatement = 'with_statement',
-	BreakStatement = 'break_statement',
-	ContinueStatement = 'continue_statement',
-	ReturnStatement = 'return_statement',
-	ThrowStatement = 'throw_statement',
-	EmptyStatement = 'empty_statement',
-	LabeledStatement = 'labeled_statement'
-}
-
-export enum IfConsequenceKind {
-	DebuggerStatement = 'debugger_statement',
-	ExpressionStatement = 'expression_statement',
-	SingleStatementDeclaration = '_single_statement_declaration',
-	StatementBlock = 'statement_block',
-	IfStatement = 'if_statement',
-	SwitchStatement = 'switch_statement',
-	ForStatement = 'for_statement',
-	ForInStatement = 'for_in_statement',
-	WhileStatement = 'while_statement',
-	DoStatement = 'do_statement',
-	TryStatement = 'try_statement',
-	WithStatement = 'with_statement',
-	BreakStatement = 'break_statement',
-	ContinueStatement = 'continue_statement',
-	ReturnStatement = 'return_statement',
-	ThrowStatement = 'throw_statement',
-	LabeledStatement = 'labeled_statement'
-}
-
-export enum SingleStatementDeclarationKind {
-	FunctionDeclaration = 'function_declaration',
-	GeneratorFunctionDeclaration = 'generator_function_declaration',
-	ClassDeclaration = 'class_declaration',
-	VariableDeclaration = 'variable_declaration',
-	FunctionSignature = 'function_signature',
-	AbstractClassDeclaration = 'abstract_class_declaration',
-	EnumDeclaration = 'enum_declaration'
-}
-
-export enum StatementWithoutDeclarationKind {
-	DebuggerStatement = 'debugger_statement',
-	ExpressionStatement = 'expression_statement',
-	StatementBlock = 'statement_block',
-	IfStatement = 'if_statement',
-	SwitchStatement = 'switch_statement',
-	ForStatement = 'for_statement',
-	ForInStatement = 'for_in_statement',
-	WhileStatement = 'while_statement',
-	DoStatement = 'do_statement',
-	TryStatement = 'try_statement',
-	WithStatement = 'with_statement',
-	BreakStatement = 'break_statement',
-	ContinueStatement = 'continue_statement',
-	ReturnStatement = 'return_statement',
-	ThrowStatement = 'throw_statement',
-	EmptyStatement = 'empty_statement',
-	LabeledStatement = 'labeled_statement'
-}
-
 export enum ForBindingNameKind {
 	Identifier = 'identifier',
 	ObjectPattern = 'object_pattern',
@@ -3036,13 +2883,6 @@ export enum LayoutKind {
 	DoubleBlankline = '_double_blankline',
 	Indent = '_indent',
 	Dedent = '_dedent'
-}
-
-export enum MethodDefinitionClassBodyMemberMethodKind {
-	MethodDefinitionPlain = 'method_definition_plain',
-	ConstructorDeclaration = 'constructor_declaration',
-	MethodDefinitionGetter = 'method_definition_getter',
-	MethodDefinitionSetter = 'method_definition_setter'
 }
 
 // Node types — concrete interfaces
@@ -3375,23 +3215,90 @@ export interface StatementBlock {
 
 export interface ElseClause {
 	readonly $type: TSKindId.ElseClause;
-	readonly _body: SingleStatement;
+	readonly _body: Exclude<
+		Statement,
+		| AmbientDeclaration
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
 	readonly __slotNames__?: {
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
-		readonly body: KindEnum<';', TSKindId.Semi> | SingleStatement;
+		readonly body:
+			| KindEnum<';', TSKindId.Semi>
+			| Exclude<
+					Statement,
+					| AmbientDeclaration
+					| ExportStatement
+					| ImportAlias
+					| ImportStatement
+					| InterfaceDeclaration
+					| InternalModule
+					| LexicalDeclaration
+					| Module
+					| TypeAliasDeclaration
+					| UsingDeclaration
+			  >;
 	};
 	readonly __slotHints__?: {
-		readonly body: SlotHint<NonNullable<T.SingleStatement>>;
+		readonly body: SlotHint<
+			NonNullable<
+				Exclude<
+					T.Statement,
+					| T.AmbientDeclaration
+					| T.ExportStatement
+					| T.ImportAlias
+					| T.ImportStatement
+					| T.InterfaceDeclaration
+					| T.InternalModule
+					| T.LexicalDeclaration
+					| T.Module
+					| T.TypeAliasDeclaration
+					| T.UsingDeclaration
+				>
+			>
+		>;
 	};
-	readonly body: () => SingleStatement;
+	readonly body: () => Exclude<
+		Statement,
+		| AmbientDeclaration
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
 }
 
 export interface IfStatement {
 	readonly $type: TSKindId.IfStatement;
 	readonly _condition: ParenthesizedExpression;
-	readonly _consequence: IfConsequence;
+	readonly _consequence: Exclude<
+		Statement,
+		| AmbientDeclaration
+		| EmptyStatement
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
 	readonly _alternative?: ElseClause;
 	readonly __slotNames__?: {
 		readonly _condition: 'condition';
@@ -3399,22 +3306,90 @@ export interface IfStatement {
 		readonly _alternative: 'alternative';
 	};
 	readonly __inputHints__?: {
-		readonly alternative?: SingleStatement | undefined;
+		readonly alternative?:
+			| Exclude<
+					Statement,
+					| AmbientDeclaration
+					| ExportStatement
+					| ImportAlias
+					| ImportStatement
+					| InterfaceDeclaration
+					| InternalModule
+					| LexicalDeclaration
+					| Module
+					| TypeAliasDeclaration
+					| UsingDeclaration
+			  >
+			| undefined;
 	};
 	readonly __wrapperHints__?: {
 		readonly alternative: ElseClause;
 	};
 	readonly __looseHints__?: {
-		readonly alternative?: readonly SingleStatement[];
+		readonly alternative?: readonly Exclude<
+			Statement,
+			| AmbientDeclaration
+			| ExportStatement
+			| ImportAlias
+			| ImportStatement
+			| InterfaceDeclaration
+			| InternalModule
+			| LexicalDeclaration
+			| Module
+			| TypeAliasDeclaration
+			| UsingDeclaration
+		>[];
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<T.ParenthesizedExpression>;
-		readonly consequence: SlotHint<T.IfConsequence>;
+		readonly consequence: SlotHint<
+			Exclude<
+				T.Statement,
+				| T.AmbientDeclaration
+				| T.EmptyStatement
+				| T.ExportStatement
+				| T.ImportAlias
+				| T.ImportStatement
+				| T.InterfaceDeclaration
+				| T.InternalModule
+				| T.LexicalDeclaration
+				| T.Module
+				| T.TypeAliasDeclaration
+				| T.UsingDeclaration
+			>
+		>;
 		readonly alternative: SlotHint<NonNullable<T.IfStatement.Config>['alternative'], true>;
 	};
 	readonly condition: () => ParenthesizedExpression;
-	readonly consequence: () => IfConsequence;
-	readonly alternative: () => SingleStatement | undefined;
+	readonly consequence: () => Exclude<
+		Statement,
+		| AmbientDeclaration
+		| EmptyStatement
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
+	readonly alternative: () =>
+		| Exclude<
+				Statement,
+				| AmbientDeclaration
+				| ExportStatement
+				| ImportAlias
+				| ImportStatement
+				| InterfaceDeclaration
+				| InternalModule
+				| LexicalDeclaration
+				| Module
+				| TypeAliasDeclaration
+				| UsingDeclaration
+		  >
+		| undefined;
 }
 
 export interface SwitchStatement {
@@ -3447,7 +3422,19 @@ export interface ForStatement {
 	readonly _initializer: ForInitializer | Expression | SequenceExpression | TSKindId.EmptyStatement;
 	readonly _condition: Expression | SequenceExpression | TSKindId.EmptyStatement;
 	readonly _increment?: Expression | SequenceExpression;
-	readonly _body: SingleStatement;
+	readonly _body: Exclude<
+		Statement,
+		| AmbientDeclaration
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
 	readonly __slotNames__?: {
 		readonly _initializer: 'initializer';
 		readonly _condition: 'condition';
@@ -3496,7 +3483,21 @@ export interface ForStatement {
 			  >
 			| Expression
 			| SequenceExpression;
-		readonly body: KindEnum<';', TSKindId.Semi> | SingleStatement;
+		readonly body:
+			| KindEnum<';', TSKindId.Semi>
+			| Exclude<
+					Statement,
+					| AmbientDeclaration
+					| ExportStatement
+					| ImportAlias
+					| ImportStatement
+					| InterfaceDeclaration
+					| InternalModule
+					| LexicalDeclaration
+					| Module
+					| TypeAliasDeclaration
+					| UsingDeclaration
+			  >;
 	};
 	readonly __slotHints__?: {
 		readonly initializer: SlotHint<NonNullable<T.ForStatement.Config>['initializer']>;
@@ -3507,7 +3508,19 @@ export interface ForStatement {
 	readonly initializer: () => ForInitializer | Expression | SequenceExpression | TSKindId.EmptyStatement;
 	readonly condition: () => Expression | SequenceExpression | TSKindId.EmptyStatement;
 	readonly increment: () => Expression | SequenceExpression | undefined;
-	readonly body: () => SingleStatement;
+	readonly body: () => Exclude<
+		Statement,
+		| AmbientDeclaration
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
 }
 
 export interface ForInStatement {
@@ -3516,7 +3529,19 @@ export interface ForInStatement {
 	readonly _target: LhsExpression | ParenthesizedExpression | ForDeclaration;
 	readonly _operator: TSKindId.InKeyword | TSKindId.OfKeyword;
 	readonly _iterable: Expression | SequenceExpression;
-	readonly _body: SingleStatement;
+	readonly _body: Exclude<
+		Statement,
+		| AmbientDeclaration
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
 	readonly __slotNames__?: {
 		readonly _async: 'async';
 		readonly _target: 'target';
@@ -3539,7 +3564,21 @@ export interface ForInStatement {
 			  >
 			| Expression
 			| SequenceExpression;
-		readonly body: KindEnum<';', TSKindId.Semi> | SingleStatement;
+		readonly body:
+			| KindEnum<';', TSKindId.Semi>
+			| Exclude<
+					Statement,
+					| AmbientDeclaration
+					| ExportStatement
+					| ImportAlias
+					| ImportStatement
+					| InterfaceDeclaration
+					| InternalModule
+					| LexicalDeclaration
+					| Module
+					| TypeAliasDeclaration
+					| UsingDeclaration
+			  >;
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.ForInStatement.Config>['async'], true>;
@@ -3552,31 +3591,93 @@ export interface ForInStatement {
 	readonly target: () => LhsExpression | ParenthesizedExpression | ForDeclaration;
 	readonly operator: () => TSKindId.InKeyword | TSKindId.OfKeyword;
 	readonly iterable: () => Expression | SequenceExpression;
-	readonly body: () => SingleStatement;
+	readonly body: () => Exclude<
+		Statement,
+		| AmbientDeclaration
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
 }
 
 export interface WhileStatement {
 	readonly $type: TSKindId.WhileStatement;
 	readonly _condition: ParenthesizedExpression;
-	readonly _body: SingleStatement;
+	readonly _body: Exclude<
+		Statement,
+		| AmbientDeclaration
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
 	readonly __slotNames__?: {
 		readonly _condition: 'condition';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
-		readonly body: KindEnum<';', TSKindId.Semi> | SingleStatement;
+		readonly body:
+			| KindEnum<';', TSKindId.Semi>
+			| Exclude<
+					Statement,
+					| AmbientDeclaration
+					| ExportStatement
+					| ImportAlias
+					| ImportStatement
+					| InterfaceDeclaration
+					| InternalModule
+					| LexicalDeclaration
+					| Module
+					| TypeAliasDeclaration
+					| UsingDeclaration
+			  >;
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<T.ParenthesizedExpression>;
 		readonly body: SlotHint<NonNullable<T.WhileStatement.Config>['body']>;
 	};
 	readonly condition: () => ParenthesizedExpression;
-	readonly body: () => SingleStatement;
+	readonly body: () => Exclude<
+		Statement,
+		| AmbientDeclaration
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
 }
 
 export interface DoStatement {
 	readonly $type: TSKindId.DoStatement;
-	readonly _body: SingleStatement;
+	readonly _body: Exclude<
+		Statement,
+		| AmbientDeclaration
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
 	readonly _condition: ParenthesizedExpression;
 	readonly _terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | 0;
 	readonly __slotNames__?: {
@@ -3585,7 +3686,21 @@ export interface DoStatement {
 		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
-		readonly body: KindEnum<';', TSKindId.Semi> | SingleStatement;
+		readonly body:
+			| KindEnum<';', TSKindId.Semi>
+			| Exclude<
+					Statement,
+					| AmbientDeclaration
+					| ExportStatement
+					| ImportAlias
+					| ImportStatement
+					| InterfaceDeclaration
+					| InternalModule
+					| LexicalDeclaration
+					| Module
+					| TypeAliasDeclaration
+					| UsingDeclaration
+			  >;
 		readonly terminator?: KindEnum<'\n' | ';', TSKindId.AutomaticSemicolon | TSKindId.Semi>;
 	};
 	readonly __slotHints__?: {
@@ -3593,7 +3708,19 @@ export interface DoStatement {
 		readonly condition: SlotHint<T.ParenthesizedExpression>;
 		readonly terminator: SlotHint<NonNullable<T.DoStatement.Options>['terminator'], true>;
 	};
-	readonly body: () => SingleStatement;
+	readonly body: () => Exclude<
+		Statement,
+		| AmbientDeclaration
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
 	readonly condition: () => ParenthesizedExpression;
 	readonly terminator: () => NonNullable<T.DoStatement.Options>['terminator'] | undefined;
 }
@@ -3631,20 +3758,58 @@ export interface TryStatement {
 export interface WithStatement {
 	readonly $type: TSKindId.WithStatement;
 	readonly _object: ParenthesizedExpression;
-	readonly _body: SingleStatement;
+	readonly _body: Exclude<
+		Statement,
+		| AmbientDeclaration
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
 	readonly __slotNames__?: {
 		readonly _object: 'object';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
-		readonly body: KindEnum<';', TSKindId.Semi> | SingleStatement;
+		readonly body:
+			| KindEnum<';', TSKindId.Semi>
+			| Exclude<
+					Statement,
+					| AmbientDeclaration
+					| ExportStatement
+					| ImportAlias
+					| ImportStatement
+					| InterfaceDeclaration
+					| InternalModule
+					| LexicalDeclaration
+					| Module
+					| TypeAliasDeclaration
+					| UsingDeclaration
+			  >;
 	};
 	readonly __slotHints__?: {
 		readonly object: SlotHint<T.ParenthesizedExpression>;
 		readonly body: SlotHint<NonNullable<T.WithStatement.Config>['body']>;
 	};
 	readonly object: () => ParenthesizedExpression;
-	readonly body: () => SingleStatement;
+	readonly body: () => Exclude<
+		Statement,
+		| AmbientDeclaration
+		| ExportStatement
+		| ImportAlias
+		| ImportStatement
+		| InterfaceDeclaration
+		| InternalModule
+		| LexicalDeclaration
+		| Module
+		| TypeAliasDeclaration
+		| UsingDeclaration
+	>;
 }
 
 export interface BreakStatement {
@@ -3765,20 +3930,20 @@ export interface ThrowStatement {
 export interface LabeledStatement {
 	readonly $type: TSKindId.LabeledStatement;
 	readonly _label: Identifier;
-	readonly _body: StatementWithoutDeclaration;
+	readonly _body: Exclude<Statement, Declaration | ExportStatement | ImportStatement>;
 	readonly __slotNames__?: {
 		readonly _label: 'label';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
-		readonly body: KindEnum<';', TSKindId.Semi> | StatementWithoutDeclaration;
+		readonly body: KindEnum<';', TSKindId.Semi> | Exclude<Statement, Declaration | ExportStatement | ImportStatement>;
 	};
 	readonly __slotHints__?: {
 		readonly label: SlotHint<T.Identifier>;
 		readonly body: SlotHint<NonNullable<T.LabeledStatement.Config>['body']>;
 	};
 	readonly label: () => Identifier;
-	readonly body: () => StatementWithoutDeclaration;
+	readonly body: () => Exclude<Statement, Declaration | ExportStatement | ImportStatement>;
 }
 
 export interface SwitchBody {
@@ -3796,7 +3961,7 @@ export interface SwitchBody {
 export interface SwitchCase {
 	readonly $type: TSKindId.SwitchCase;
 	readonly _labels: Expression | SequenceExpression;
-	readonly _statements: readonly CaseClauseStatement[];
+	readonly _statements: readonly Exclude<Statement, ExportStatement | ImportStatement | UsingDeclaration>[];
 	readonly __slotNames__?: {
 		readonly _labels: 'labels';
 		readonly _statements: 'statements';
@@ -3814,7 +3979,10 @@ export interface SwitchCase {
 			  >
 			| Expression
 			| SequenceExpression;
-		readonly statements?: readonly (KindEnum<';', TSKindId.Semi> | CaseClauseStatement)[];
+		readonly statements?: readonly (
+			| KindEnum<';', TSKindId.Semi>
+			| Exclude<Statement, ExportStatement | ImportStatement | UsingDeclaration>
+		)[];
 	};
 	readonly __slotHints__?: {
 		readonly labels: SlotHint<NonNullable<T.SwitchCase.Config>['labels']>;
@@ -3825,22 +3993,29 @@ export interface SwitchCase {
 		>;
 	};
 	readonly labels: () => Expression | SequenceExpression;
-	readonly statements: () => readonly CaseClauseStatement[];
+	readonly statements: () => readonly Exclude<Statement, ExportStatement | ImportStatement | UsingDeclaration>[];
 }
 
 export interface SwitchDefault {
 	readonly $type: TSKindId.SwitchDefault;
-	readonly _statements: readonly CaseClauseStatement[];
+	readonly _statements: readonly Exclude<Statement, ExportStatement | ImportStatement | UsingDeclaration>[];
 	readonly __slotNames__?: {
 		readonly _statements: 'statements';
 	};
 	readonly __inputHints__?: {
-		readonly statements?: readonly (KindEnum<';', TSKindId.Semi> | CaseClauseStatement)[];
+		readonly statements?: readonly (
+			| KindEnum<';', TSKindId.Semi>
+			| Exclude<Statement, ExportStatement | ImportStatement | UsingDeclaration>
+		)[];
 	};
 	readonly __slotHints__?: {
-		readonly statements: SlotHint<T.CaseClauseStatement[], false, true>;
+		readonly statements: SlotHint<
+			Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>[],
+			false,
+			true
+		>;
 	};
-	readonly statements: () => readonly CaseClauseStatement[];
+	readonly statements: () => readonly Exclude<Statement, ExportStatement | ImportStatement | UsingDeclaration>[];
 }
 
 export interface CatchClause {
@@ -9146,7 +9321,7 @@ export interface BinaryExpressionDefault {
 export interface ClassBodyMemberMethod {
 	readonly $type: TSKindId.ClassBodyMemberMethod;
 	readonly _decorator: readonly Decorator[];
-	readonly _method_definition: MethodDefinitionClassBodyMemberMethod;
+	readonly _method_definition: MethodDefinition | ConstructorDeclaration;
 	readonly _terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | 0;
 	readonly __slotNames__?: {
 		readonly _decorator: 'decorators';
@@ -9171,7 +9346,7 @@ export interface ClassBodyMemberMethod {
 			true,
 			true
 		>;
-		readonly methodDefinition: SlotHint<T.MethodDefinitionClassBodyMemberMethod>;
+		readonly methodDefinition: SlotHint<T.MethodDefinition | T.ConstructorDeclaration>;
 		readonly terminator: SlotHint<NonNullable<T.ClassBodyMemberMethod.Options>['terminator'], true>;
 	};
 	readonly decorators: () => readonly (
@@ -9180,7 +9355,7 @@ export interface ClassBodyMemberMethod {
 		| DecoratorCallExpression
 		| DecoratorParenthesizedExpression
 	)[];
-	readonly methodDefinition: () => MethodDefinitionClassBodyMemberMethod;
+	readonly methodDefinition: () => MethodDefinition | ConstructorDeclaration;
 	readonly terminator: () => NonNullable<T.ClassBodyMemberMethod.Options>['terminator'] | undefined;
 }
 
@@ -11526,116 +11701,7 @@ export type NumberBigint = NumberBigintHex | NumberBigintBinary | NumberBigintOc
 
 export type ExportStatementDefault = ExportStatementDefaultFrom | ExportStatementDefaultDeclaration;
 
-export type CaseClauseStatement =
-	| DebuggerStatement
-	| ExpressionStatement
-	| DeclarationWithoutUsing
-	| StatementBlock
-	| IfStatement
-	| SwitchStatement
-	| ForStatement
-	| ForInStatement
-	| WhileStatement
-	| DoStatement
-	| TryStatement
-	| WithStatement
-	| BreakStatement
-	| ContinueStatement
-	| ReturnStatement
-	| ThrowStatement
-	| EmptyStatement
-	| LabeledStatement;
-
-export type DeclarationWithoutUsing =
-	| FunctionDeclaration
-	| GeneratorFunctionDeclaration
-	| ClassDeclaration
-	| LexicalDeclaration
-	| VariableDeclaration
-	| FunctionSignature
-	| AbstractClassDeclaration
-	| Module
-	| InternalModule
-	| TypeAliasDeclaration
-	| EnumDeclaration
-	| InterfaceDeclaration
-	| ImportAlias
-	| AmbientDeclaration;
-
-export type SingleStatement =
-	| DebuggerStatement
-	| ExpressionStatement
-	| SingleStatementDeclaration
-	| StatementBlock
-	| IfStatement
-	| SwitchStatement
-	| ForStatement
-	| ForInStatement
-	| WhileStatement
-	| DoStatement
-	| TryStatement
-	| WithStatement
-	| BreakStatement
-	| ContinueStatement
-	| ReturnStatement
-	| ThrowStatement
-	| EmptyStatement
-	| LabeledStatement;
-
-export type IfConsequence =
-	| DebuggerStatement
-	| ExpressionStatement
-	| SingleStatementDeclaration
-	| StatementBlock
-	| IfStatement
-	| SwitchStatement
-	| ForStatement
-	| ForInStatement
-	| WhileStatement
-	| DoStatement
-	| TryStatement
-	| WithStatement
-	| BreakStatement
-	| ContinueStatement
-	| ReturnStatement
-	| ThrowStatement
-	| LabeledStatement;
-
-export type SingleStatementDeclaration =
-	| FunctionDeclaration
-	| GeneratorFunctionDeclaration
-	| ClassDeclaration
-	| VariableDeclaration
-	| FunctionSignature
-	| AbstractClassDeclaration
-	| EnumDeclaration;
-
-export type StatementWithoutDeclaration =
-	| DebuggerStatement
-	| ExpressionStatement
-	| StatementBlock
-	| IfStatement
-	| SwitchStatement
-	| ForStatement
-	| ForInStatement
-	| WhileStatement
-	| DoStatement
-	| TryStatement
-	| WithStatement
-	| BreakStatement
-	| ContinueStatement
-	| ReturnStatement
-	| ThrowStatement
-	| EmptyStatement
-	| LabeledStatement;
-
 export type Layout = Tight | Space | Tab | Newline | Blankline | DoubleBlankline | Indent | Dedent;
-
-export type MethodDefinitionClassBodyMemberMethod =
-	| MethodDefinitionPlain
-	| ConstructorDeclaration
-	| MethodDefinitionGetter
-	| MethodDefinitionSetter;
 
 export namespace ExportStatement {
 	export type Kind = 'export_statement';
@@ -11811,52 +11877,10 @@ export namespace ExportStatementDefault {
 	export type Parsed = SupertypeSurface<ExportStatementDefault, ParsedByKindId>;
 }
 
-export namespace CaseClauseStatement {
-	export type Kind = '_case_clause_statement';
-	export type Bound = SupertypeSurface<CaseClauseStatement, BoundByKindId>;
-	export type Parsed = SupertypeSurface<CaseClauseStatement, ParsedByKindId>;
-}
-
-export namespace DeclarationWithoutUsing {
-	export type Kind = '_declaration_without_using';
-	export type Bound = SupertypeSurface<DeclarationWithoutUsing, BoundByKindId>;
-	export type Parsed = SupertypeSurface<DeclarationWithoutUsing, ParsedByKindId>;
-}
-
-export namespace SingleStatement {
-	export type Kind = '_single_statement';
-	export type Bound = SupertypeSurface<SingleStatement, BoundByKindId>;
-	export type Parsed = SupertypeSurface<SingleStatement, ParsedByKindId>;
-}
-
-export namespace IfConsequence {
-	export type Kind = '_if_consequence';
-	export type Bound = SupertypeSurface<IfConsequence, BoundByKindId>;
-	export type Parsed = SupertypeSurface<IfConsequence, ParsedByKindId>;
-}
-
-export namespace SingleStatementDeclaration {
-	export type Kind = '_single_statement_declaration';
-	export type Bound = SupertypeSurface<SingleStatementDeclaration, BoundByKindId>;
-	export type Parsed = SupertypeSurface<SingleStatementDeclaration, ParsedByKindId>;
-}
-
-export namespace StatementWithoutDeclaration {
-	export type Kind = '_statement_without_declaration';
-	export type Bound = SupertypeSurface<StatementWithoutDeclaration, BoundByKindId>;
-	export type Parsed = SupertypeSurface<StatementWithoutDeclaration, ParsedByKindId>;
-}
-
 export namespace Layout {
 	export type Kind = '_layout';
 	export type Bound = SupertypeSurface<Layout, BoundByKindId>;
 	export type Parsed = SupertypeSurface<Layout, ParsedByKindId>;
-}
-
-export namespace MethodDefinitionClassBodyMemberMethod {
-	export type Kind = '_method_definition_class_body_member_method';
-	export type Bound = SupertypeSurface<MethodDefinitionClassBodyMemberMethod, BoundByKindId>;
-	export type Parsed = SupertypeSurface<MethodDefinitionClassBodyMemberMethod, ParsedByKindId>;
 }
 
 // Token type aliases (only tokens referenced in field/child unions)
@@ -20166,7 +20190,23 @@ export namespace ElseClause {
 	}
 	export type Loose = LooseFor<TSKindId.ElseClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ElseClause>;
-	export type BuildArgs = [value: Admit<T.SingleStatement>];
+	export type BuildArgs = [
+		value: Admit<
+			Exclude<
+				T.Statement,
+				| T.AmbientDeclaration
+				| T.ExportStatement
+				| T.ImportAlias
+				| T.ImportStatement
+				| T.InterfaceDeclaration
+				| T.InternalModule
+				| T.LexicalDeclaration
+				| T.Module
+				| T.TypeAliasDeclaration
+				| T.UsingDeclaration
+			>
+		>
+	];
 	export type LooseArgs = [value: T.ElseClause.Loose];
 	export type Kind = TSKindId.ElseClause;
 }
@@ -20597,15 +20637,31 @@ export namespace SwitchDefault {
 	}
 	export type Loose = LooseFor<TSKindId.SwitchDefault>;
 	export type LooseConfig = LooseConfigFor<TSKindId.SwitchDefault>;
-	export type BuildArgs = [...children: Admit<T.CaseClauseStatement[]>];
+	export type BuildArgs = [
+		...children: Admit<Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>[]>
+	];
 	export type LooseArgs =
 		| [
 				...children: (
 					| T.SwitchDefault.Loose
-					| LooseValue<T.CaseClauseStatement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| LooseValue<
+							Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+					  >
 				)[]
 		  ]
-		| [children: Readonly<LooseValue<T.CaseClauseStatement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
+		| [
+				children: Readonly<
+					LooseValue<
+						Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>[]
+				>
+		  ];
 	export type Kind = TSKindId.SwitchDefault;
 }
 export namespace CatchClause {

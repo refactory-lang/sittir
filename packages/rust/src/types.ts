@@ -752,7 +752,6 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[431, 'attributed_ordered_field'],
 	[432, 'type_argument'],
 	[433, 'match_block_arms'],
-	[434, '_pattern_without_range'],
 	[435, 'wildcard_pattern'],
 	[436, 'array_expression_semi'],
 	[437, 'array_expression_list'],
@@ -793,8 +792,6 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[472, '_tuple_expression_elements_repeat1'],
 	[473, 'delim_token_tree_paren_repeat1'],
 	[474, '_match_block_arms_repeat1'],
-	[475, '_declaration_list_trait_item_repeat1'],
-	[476, '_declaration_list_impl_item_body_repeat1'],
 	[477, 'closure_parameter'],
 	[478, 'crate_visibility_modifier'],
 	[480, 'method_declaration'],
@@ -1239,7 +1236,6 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[431, 'attributed_ordered_field'],
 	[432, 'type_argument'],
 	[433, 'match_block_arms'],
-	[434, '_pattern_without_range'],
 	[435, 'wildcard_pattern'],
 	[436, 'array_expression_semi'],
 	[437, 'array_expression_list'],
@@ -1280,8 +1276,6 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[472, '_tuple_expression_elements_repeat1'],
 	[473, 'delim_token_tree_paren_repeat1'],
 	[474, '_match_block_arms_repeat1'],
-	[475, '_declaration_list_trait_item_repeat1'],
-	[476, '_declaration_list_impl_item_body_repeat1'],
 	[477, 'closure_parameter'],
 	[478, 'crate_visibility_modifier'],
 	[480, 'method_declaration'],
@@ -2161,8 +2155,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TypeArgument;
 		case 'match_block_arms':
 			return TSKindId.MatchBlockArms;
-		case '_pattern_without_range':
-			return TSKindId.PatternWithoutRange;
 		case 'wildcard_pattern':
 			return TSKindId.WildcardPattern;
 		case 'array_expression_semi':
@@ -2243,10 +2235,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.DelimTokenTreeParenRepeat1;
 		case '_match_block_arms_repeat1':
 			return TSKindId._MatchBlockArmsRepeat1;
-		case '_declaration_list_trait_item_repeat1':
-			return TSKindId._DeclarationListTraitItemRepeat1;
-		case '_declaration_list_impl_item_body_repeat1':
-			return TSKindId._DeclarationListImplItemBodyRepeat1;
 		case 'closure_parameter':
 			return TSKindId.ClosureParameter;
 		case 'crate_visibility_modifier':
@@ -2881,18 +2869,6 @@ export enum CommentKind {
 }
 
 export enum PatternNoTopAltKind {
-	PatternWithoutRange = '_pattern_without_range',
-	RangePattern = 'range_pattern'
-}
-
-export enum CharLiteralEscapedKind {
-	CharLiteralEscapedSimple = 'char_literal_escaped_simple',
-	CharLiteralEscapedUnicodeFixed = 'char_literal_escaped_unicode_fixed',
-	CharLiteralEscapedUnicodeBraced = 'char_literal_escaped_unicode_braced',
-	CharLiteralEscapedHex = 'char_literal_escaped_hex'
-}
-
-export enum PatternWithoutRangeKind {
 	LiteralPattern = '_literal_pattern',
 	Identifier = 'identifier',
 	ScopedIdentifier = 'scoped_identifier',
@@ -2908,7 +2884,15 @@ export enum PatternWithoutRangeKind {
 	MutPattern = 'mut_pattern',
 	ConstBlock = 'const_block',
 	MacroInvocation = 'macro_invocation',
-	WildcardPattern = 'wildcard_pattern'
+	WildcardPattern = 'wildcard_pattern',
+	RangePattern = 'range_pattern'
+}
+
+export enum CharLiteralEscapedKind {
+	CharLiteralEscapedSimple = 'char_literal_escaped_simple',
+	CharLiteralEscapedUnicodeFixed = 'char_literal_escaped_unicode_fixed',
+	CharLiteralEscapedUnicodeBraced = 'char_literal_escaped_unicode_braced',
+	CharLiteralEscapedHex = 'char_literal_escaped_hex'
 }
 
 export enum LayoutKind {
@@ -2920,54 +2904,6 @@ export enum LayoutKind {
 	DoubleBlankline = '_double_blankline',
 	Indent = '_indent',
 	Dedent = '_dedent'
-}
-
-export enum DeclarationStatementTraitItemKind {
-	ConstItem = 'const_item',
-	MacroInvocation = 'macro_invocation',
-	MacroDefinition = 'macro_definition',
-	EmptyStatement = 'empty_statement',
-	AttributeItem = 'attribute_item',
-	InnerAttributeItem = 'inner_attribute_item',
-	ModItem = 'mod_item',
-	ForeignModItem = 'foreign_mod_item',
-	StructItem = 'struct_item',
-	UnionItem = 'union_item',
-	EnumItem = 'enum_item',
-	TypeItem = 'type_item',
-	MethodDeclaration = 'method_declaration',
-	SignatureMethodDeclaration = 'signature_method_declaration',
-	ImplItem = 'impl_item',
-	TraitItem = 'trait_item',
-	AssociatedType = 'associated_type',
-	LetDeclaration = 'let_declaration',
-	UseDeclaration = 'use_declaration',
-	ExternCrateDeclaration = 'extern_crate_declaration',
-	StaticItem = 'static_item'
-}
-
-export enum DeclarationStatementImplItemBodyKind {
-	ConstItem = 'const_item',
-	MacroInvocation = 'macro_invocation',
-	MacroDefinition = 'macro_definition',
-	EmptyStatement = 'empty_statement',
-	AttributeItem = 'attribute_item',
-	InnerAttributeItem = 'inner_attribute_item',
-	ModItem = 'mod_item',
-	ForeignModItem = 'foreign_mod_item',
-	StructItem = 'struct_item',
-	UnionItem = 'union_item',
-	EnumItem = 'enum_item',
-	TypeItem = 'type_item',
-	MethodDeclaration = 'method_declaration',
-	FunctionSignatureItem = 'function_signature_item',
-	ImplItem = 'impl_item',
-	TraitItem = 'trait_item',
-	AssociatedType = 'associated_type',
-	LetDeclaration = 'let_declaration',
-	UseDeclaration = 'use_declaration',
-	ExternCrateDeclaration = 'extern_crate_declaration',
-	StaticItem = 'static_item'
 }
 
 // Node types — concrete interfaces
@@ -4795,7 +4731,11 @@ export interface TraitItem {
 		readonly unsafe?: BaseBooleanKeyword<'unsafe'>;
 		readonly type_parameters?: readonly AttributedTypeParameter[] | undefined;
 		readonly bounds?: readonly (Type | Lifetime | HigherRankedTraitBound)[] | undefined;
-		readonly body: readonly DeclarationStatementTraitItem[];
+		readonly body: readonly (
+			| Exclude<DeclarationStatement, FunctionItem | FunctionSignatureItem>
+			| MethodDeclaration
+			| SignatureMethodDeclaration
+		)[];
 	};
 	readonly __wrapperHints__?: {
 		readonly visibility_modifier: VisibilityModifier;
@@ -4808,7 +4748,11 @@ export interface TraitItem {
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly bounds?: NonEmptyArray<Type | Lifetime | HigherRankedTraitBound>;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
-		readonly body: readonly DeclarationStatementTraitItem[];
+		readonly body: readonly (
+			| Exclude<DeclarationStatement, FunctionItem | FunctionSignatureItem>
+			| MethodDeclaration
+			| SignatureMethodDeclaration
+		)[];
 	};
 	readonly __slotHints__?: {
 		readonly visibilityModifier: SlotHint<NonNullable<T.TraitItem.Config>['visibilityModifier'], true>;
@@ -4833,7 +4777,11 @@ export interface TraitItem {
 	readonly typeParameters: () => readonly AttributedTypeParameter[] | undefined;
 	readonly bounds: () => readonly (Type | Lifetime | HigherRankedTraitBound)[] | undefined;
 	readonly whereClause: () => WhereClause | undefined;
-	readonly body: () => readonly DeclarationStatementTraitItem[];
+	readonly body: () => readonly (
+		| Exclude<DeclarationStatement, FunctionItem | FunctionSignatureItem>
+		| MethodDeclaration
+		| SignatureMethodDeclaration
+	)[];
 }
 
 export interface AssociatedType {
@@ -8067,7 +8015,7 @@ export interface CapturedPattern {
 export interface ReferencePattern {
 	readonly $type: TSKindId.ReferencePattern;
 	readonly _exclusive: boolean;
-	readonly _pattern: PatternWithoutRange;
+	readonly _pattern: Exclude<Pattern, OrPattern | RangePattern>;
 	readonly __slotNames__?: {
 		readonly _exclusive: 'exclusive';
 		readonly _pattern: 'pattern';
@@ -8079,7 +8027,7 @@ export interface ReferencePattern {
 					'true' | 'false' | '..' | '_',
 					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
 			  >
-			| PatternWithoutRange;
+			| Exclude<Pattern, OrPattern | RangePattern>;
 	};
 	readonly __looseHints__?: {
 		readonly exclusive?: 'mut' | 'mut';
@@ -8089,7 +8037,7 @@ export interface ReferencePattern {
 		readonly pattern: SlotHint<NonNullable<T.ReferencePattern.Config>['pattern']>;
 	};
 	readonly exclusive: () => boolean;
-	readonly pattern: () => PatternWithoutRange;
+	readonly pattern: () => Exclude<Pattern, OrPattern | RangePattern>;
 }
 
 export interface NegativeLiteral {
@@ -9321,7 +9269,7 @@ export interface ImplItemBody {
 					| TSKindId.CharKeyword
 			  >
 			| Type;
-		readonly body: readonly DeclarationStatementImplItemBody[];
+		readonly body: readonly (Exclude<DeclarationStatement, FunctionItem> | MethodDeclaration)[];
 	};
 	readonly __wrapperHints__?: {
 		readonly type_parameters: TypeParameters;
@@ -9331,7 +9279,7 @@ export interface ImplItemBody {
 		readonly unsafe?: 'unsafe' | 'unsafe';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
-		readonly body: readonly DeclarationStatementImplItemBody[];
+		readonly body: readonly (Exclude<DeclarationStatement, FunctionItem> | MethodDeclaration)[];
 	};
 	readonly __slotHints__?: {
 		readonly unsafe: SlotHint<NonNullable<T.ImplItemBody.Config>['unsafe'], true>;
@@ -9354,7 +9302,7 @@ export interface ImplItemBody {
 	readonly traitClause: () => ImplItemPositiveClause | ImplItemNegativeClause | undefined;
 	readonly type: () => Type;
 	readonly whereClause: () => WhereClause | undefined;
-	readonly body: () => readonly DeclarationStatementImplItemBody[];
+	readonly body: () => readonly (Exclude<DeclarationStatement, FunctionItem> | MethodDeclaration)[];
 }
 
 export interface ImplItemSemi {
@@ -11269,32 +11217,62 @@ export interface RawStringLiteralEnd {
 
 export interface TraitInterfaceDeclarationBody {
 	readonly $type: TSKindId.TraitInterfaceDeclarationBody;
-	readonly _declarations: readonly DeclarationStatementTraitItem[];
+	readonly _declarations: readonly (
+		| Exclude<DeclarationStatement, FunctionItem | FunctionSignatureItem>
+		| MethodDeclaration
+		| SignatureMethodDeclaration
+	)[];
 	readonly __slotNames__?: {
 		readonly _declarations: 'declarations';
 	};
 	readonly __inputHints__?: {
-		readonly declarations?: readonly (KindEnum<';', TSKindId.Semi> | DeclarationStatementTraitItem)[];
+		readonly declarations?: readonly (
+			| KindEnum<';', TSKindId.Semi>
+			| (
+					| Exclude<DeclarationStatement, FunctionItem | FunctionSignatureItem>
+					| MethodDeclaration
+					| SignatureMethodDeclaration
+			  )
+		)[];
 	};
 	readonly __slotHints__?: {
-		readonly declarations: SlotHint<T.DeclarationStatementTraitItem[], false, true>;
+		readonly declarations: SlotHint<
+			(
+				| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
+				| T.MethodDeclaration
+				| T.SignatureMethodDeclaration
+			)[],
+			false,
+			true
+		>;
 	};
-	readonly declarations: () => readonly DeclarationStatementTraitItem[];
+	readonly declarations: () => readonly (
+		| Exclude<DeclarationStatement, FunctionItem | FunctionSignatureItem>
+		| MethodDeclaration
+		| SignatureMethodDeclaration
+	)[];
 }
 
 export interface ExtensionDeclarationBody {
 	readonly $type: TSKindId.ExtensionDeclarationBody;
-	readonly _declarations: readonly DeclarationStatementImplItemBody[];
+	readonly _declarations: readonly (Exclude<DeclarationStatement, FunctionItem> | MethodDeclaration)[];
 	readonly __slotNames__?: {
 		readonly _declarations: 'declarations';
 	};
 	readonly __inputHints__?: {
-		readonly declarations?: readonly (KindEnum<';', TSKindId.Semi> | DeclarationStatementImplItemBody)[];
+		readonly declarations?: readonly (
+			| KindEnum<';', TSKindId.Semi>
+			| (Exclude<DeclarationStatement, FunctionItem> | MethodDeclaration)
+		)[];
 	};
 	readonly __slotHints__?: {
-		readonly declarations: SlotHint<T.DeclarationStatementImplItemBody[], false, true>;
+		readonly declarations: SlotHint<
+			(Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration)[],
+			false,
+			true
+		>;
 	};
-	readonly declarations: () => readonly DeclarationStatementImplItemBody[];
+	readonly declarations: () => readonly (Exclude<DeclarationStatement, FunctionItem> | MethodDeclaration)[];
 }
 
 export interface ReceiverParameterDeclaration {
@@ -12014,15 +11992,7 @@ export type EscapeSequence =
 
 export type Comment = LineComment | BlockComment;
 
-export type PatternNoTopAlt = PatternWithoutRange | RangePattern;
-
-export type CharLiteralEscaped =
-	| CharLiteralEscapedSimple
-	| CharLiteralEscapedUnicodeFixed
-	| CharLiteralEscapedUnicodeBraced
-	| CharLiteralEscapedHex;
-
-export type PatternWithoutRange =
+export type PatternNoTopAlt =
 	| LiteralPattern
 	| Identifier
 	| ScopedIdentifier
@@ -12038,55 +12008,16 @@ export type PatternWithoutRange =
 	| MutPattern
 	| ConstBlock
 	| MacroInvocation
-	| WildcardPattern;
+	| WildcardPattern
+	| RangePattern;
+
+export type CharLiteralEscaped =
+	| CharLiteralEscapedSimple
+	| CharLiteralEscapedUnicodeFixed
+	| CharLiteralEscapedUnicodeBraced
+	| CharLiteralEscapedHex;
 
 export type Layout = Tight | Space | Tab | Newline | Blankline | DoubleBlankline | Indent | Dedent;
-
-export type DeclarationStatementTraitItem =
-	| ConstItem
-	| MacroInvocation
-	| MacroDefinition
-	| EmptyStatement
-	| AttributeItem
-	| InnerAttributeItem
-	| ModItem
-	| ForeignModItem
-	| StructItem
-	| UnionItem
-	| EnumItem
-	| TypeItem
-	| MethodDeclaration
-	| SignatureMethodDeclaration
-	| ImplItem
-	| TraitItem
-	| AssociatedType
-	| LetDeclaration
-	| UseDeclaration
-	| ExternCrateDeclaration
-	| StaticItem;
-
-export type DeclarationStatementImplItemBody =
-	| ConstItem
-	| MacroInvocation
-	| MacroDefinition
-	| EmptyStatement
-	| AttributeItem
-	| InnerAttributeItem
-	| ModItem
-	| ForeignModItem
-	| StructItem
-	| UnionItem
-	| EnumItem
-	| TypeItem
-	| MethodDeclaration
-	| FunctionSignatureItem
-	| ImplItem
-	| TraitItem
-	| AssociatedType
-	| LetDeclaration
-	| UseDeclaration
-	| ExternCrateDeclaration
-	| StaticItem;
 
 export namespace Statement {
 	export type Kind = '_statement';
@@ -12274,28 +12205,10 @@ export namespace CharLiteralEscaped {
 	export type Parsed = SupertypeSurface<CharLiteralEscaped, ParsedByKindId>;
 }
 
-export namespace PatternWithoutRange {
-	export type Kind = '_pattern_without_range';
-	export type Bound = SupertypeSurface<PatternWithoutRange, BoundByKindId>;
-	export type Parsed = SupertypeSurface<PatternWithoutRange, ParsedByKindId>;
-}
-
 export namespace Layout {
 	export type Kind = '_layout';
 	export type Bound = SupertypeSurface<Layout, BoundByKindId>;
 	export type Parsed = SupertypeSurface<Layout, ParsedByKindId>;
-}
-
-export namespace DeclarationStatementTraitItem {
-	export type Kind = '_declaration_statement_trait_item';
-	export type Bound = SupertypeSurface<DeclarationStatementTraitItem, BoundByKindId>;
-	export type Parsed = SupertypeSurface<DeclarationStatementTraitItem, ParsedByKindId>;
-}
-
-export namespace DeclarationStatementImplItemBody {
-	export type Kind = '_declaration_statement_impl_item_body';
-	export type Bound = SupertypeSurface<DeclarationStatementImplItemBody, BoundByKindId>;
-	export type Parsed = SupertypeSurface<DeclarationStatementImplItemBody, ParsedByKindId>;
 }
 
 // Token type aliases (only tokens referenced in field/child unions)
@@ -27192,17 +27105,39 @@ export namespace TraitInterfaceDeclarationBody {
 	}
 	export type Loose = LooseFor<TSKindId.TraitInterfaceDeclarationBody>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TraitInterfaceDeclarationBody>;
-	export type BuildArgs = [...children: Admit<T.DeclarationStatementTraitItem[]>];
+	export type BuildArgs = [
+		...children: Admit<
+			(
+				| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
+				| T.MethodDeclaration
+				| T.SignatureMethodDeclaration
+			)[]
+		>
+	];
 	export type LooseArgs =
 		| [
 				...children: (
 					| T.TraitInterfaceDeclarationBody.Loose
-					| LooseValue<T.DeclarationStatementTraitItem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| LooseValue<
+							| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
+							| T.MethodDeclaration
+							| T.SignatureMethodDeclaration,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+					  >
 				)[]
 		  ]
 		| [
 				children: Readonly<
-					LooseValue<T.DeclarationStatementTraitItem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					LooseValue<
+						| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
+						| T.MethodDeclaration
+						| T.SignatureMethodDeclaration,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>[]
 				>
 		  ];
 	export type Kind = TSKindId.TraitInterfaceDeclarationBody;
@@ -27228,17 +27163,29 @@ export namespace ExtensionDeclarationBody {
 	}
 	export type Loose = LooseFor<TSKindId.ExtensionDeclarationBody>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ExtensionDeclarationBody>;
-	export type BuildArgs = [...children: Admit<T.DeclarationStatementImplItemBody[]>];
+	export type BuildArgs = [
+		...children: Admit<(Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration)[]>
+	];
 	export type LooseArgs =
 		| [
 				...children: (
 					| T.ExtensionDeclarationBody.Loose
-					| LooseValue<T.DeclarationStatementImplItemBody, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| LooseValue<
+							Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+					  >
 				)[]
 		  ]
 		| [
 				children: Readonly<
-					LooseValue<T.DeclarationStatementImplItemBody, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					LooseValue<
+						Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>[]
 				>
 		  ];
 	export type Kind = TSKindId.ExtensionDeclarationBody;

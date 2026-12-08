@@ -490,7 +490,6 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[315, 'type_param_type_var_tuple'],
 	[316, 'type_param_param_spec'],
 	[317, 'constructor_declaration'],
-	[318, '_statement_class_definition'],
 	[319, 'block_class_declaration'],
 	[320, 'suite_block_class_declaration'],
 	[321, 'decorated_definition_class_declaration'],
@@ -528,7 +527,6 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[353, '_print_arguments_repeat1'],
 	[354, 'comprehension_clauses_repeat1'],
 	[355, 'except_clause_exception_list_repeat1'],
-	[356, '_block_class_definition_repeat1'],
 	[357, 'as_pattern_target'],
 	[358, 'format_expression'],
 	[359, 'method_declaration'],
@@ -857,7 +855,6 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[315, 'type_param_type_var_tuple'],
 	[316, 'type_param_param_spec'],
 	[317, 'constructor_declaration'],
-	[318, '_statement_class_definition'],
 	[319, 'block_class_declaration'],
 	[320, 'suite_block_class_declaration'],
 	[321, 'decorated_definition_class_declaration'],
@@ -895,7 +892,6 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[353, '_print_arguments_repeat1'],
 	[354, 'comprehension_clauses_repeat1'],
 	[355, 'except_clause_exception_list_repeat1'],
-	[356, '_block_class_definition_repeat1'],
 	[357, 'as_pattern_target'],
 	[358, 'format_expression'],
 	[359, 'method_declaration'],
@@ -1542,8 +1538,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TypeParamParamSpec;
 		case 'constructor_declaration':
 			return TSKindId.ConstructorDeclaration;
-		case '_statement_class_definition':
-			return TSKindId.StatementClassDefinition;
 		case 'block_class_declaration':
 			return TSKindId.BlockClassDeclaration;
 		case 'suite_block_class_declaration':
@@ -1618,8 +1612,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.ComprehensionClausesRepeat1;
 		case 'except_clause_exception_list_repeat1':
 			return TSKindId.ExceptClauseExceptionListRepeat1;
-		case '_block_class_definition_repeat1':
-			return TSKindId._BlockClassDefinitionRepeat1;
 		case 'as_pattern_target':
 			return TSKindId.AsPatternTarget;
 		case 'format_expression':
@@ -2057,40 +2049,6 @@ export enum LayoutKind {
 	Newline = '_newline',
 	Blankline = '_blankline',
 	DoubleBlankline = '_double_blankline'
-}
-
-export enum CompoundStatementClassDefinitionKind {
-	IfStatement = 'if_statement',
-	ForStatement = 'for_statement',
-	WhileStatement = 'while_statement',
-	TryStatement = 'try_statement',
-	WithStatement = 'with_statement',
-	MethodDeclaration = 'method_declaration',
-	ConstructorDeclaration = 'constructor_declaration',
-	ClassDefinition = 'class_definition',
-	DecoratedDefinitionClassDeclaration = 'decorated_definition_class_declaration',
-	MatchStatement = 'match_statement'
-}
-
-export enum StatementClassDefinitionKind {
-	SimpleStatements = '_simple_statements',
-	CompoundStatementClassDefinition = '_compound_statement_class_definition',
-	IfStatement = 'if_statement',
-	ForStatement = 'for_statement',
-	WhileStatement = 'while_statement',
-	TryStatement = 'try_statement',
-	WithStatement = 'with_statement',
-	MethodDeclaration = 'method_declaration',
-	ConstructorDeclaration = 'constructor_declaration',
-	ClassDefinition = 'class_definition',
-	DecoratedDefinitionClassDeclaration = 'decorated_definition_class_declaration',
-	MatchStatement = 'match_statement'
-}
-
-export enum SuiteClassDefinitionKind {
-	SuiteInline = 'suite_inline',
-	SuiteBlockClassDeclaration = 'suite_block_class_declaration',
-	SuiteEmpty = 'suite_empty'
 }
 
 // Node types — concrete interfaces
@@ -2978,7 +2936,7 @@ export interface ClassDefinition {
 	readonly _name: Identifier;
 	readonly _type_parameters?: TypeParams;
 	readonly _bases?: ArgumentList;
-	readonly _body: SuiteClassDefinition;
+	readonly _body: Exclude<Suite, SuiteBlock> | SuiteBlockClassDeclaration;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
 		readonly _type_parameters: 'typeParameters';
@@ -2999,7 +2957,7 @@ export interface ClassDefinition {
 		readonly name: SlotHint<T.Identifier>;
 		readonly typeParameters: SlotHint<NonNullable<T.ClassDefinition.Config>['typeParameters'], true>;
 		readonly bases: SlotHint<T.ArgumentList, true>;
-		readonly body: SlotHint<T.SuiteClassDefinition>;
+		readonly body: SlotHint<Exclude<T.Suite, T.SuiteBlock> | T.SuiteBlockClassDeclaration>;
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParam, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 			readonly bases: ListSlotHint<
@@ -3011,7 +2969,7 @@ export interface ClassDefinition {
 	readonly name: () => Identifier;
 	readonly typeParameters: () => readonly TypeParam[] | undefined;
 	readonly bases: () => ArgumentList | undefined;
-	readonly body: () => SuiteClassDefinition;
+	readonly body: () => Exclude<Suite, SuiteBlock> | SuiteBlockClassDeclaration;
 }
 
 export interface TypeParameter {
@@ -6315,14 +6273,33 @@ export interface ConstructorDeclaration {
 
 export interface BlockClassDeclaration {
 	readonly $type: TSKindId.BlockClassDeclaration;
-	readonly _statements: readonly StatementClassDefinition[];
+	readonly _statements: readonly (
+		| Exclude<Statement, DecoratedDefinition | FunctionDefinition>
+		| ConstructorDeclaration
+		| DecoratedDefinitionClassDeclaration
+		| MethodDeclaration
+	)[];
 	readonly __slotNames__?: {
 		readonly _statements: 'statements';
 	};
 	readonly __slotHints__?: {
-		readonly statements: SlotHint<T.StatementClassDefinition[], false, true>;
+		readonly statements: SlotHint<
+			(
+				| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+				| T.ConstructorDeclaration
+				| T.DecoratedDefinitionClassDeclaration
+				| T.MethodDeclaration
+			)[],
+			false,
+			true
+		>;
 	};
-	readonly statements: () => readonly StatementClassDefinition[];
+	readonly statements: () => readonly (
+		| Exclude<Statement, DecoratedDefinition | FunctionDefinition>
+		| ConstructorDeclaration
+		| DecoratedDefinitionClassDeclaration
+		| MethodDeclaration
+	)[];
 }
 
 export interface SuiteBlockClassDeclaration {
@@ -6332,18 +6309,33 @@ export interface SuiteBlockClassDeclaration {
 		readonly _block_class_declaration: 'blockClassDeclaration';
 	};
 	readonly __inputHints__?: {
-		readonly block_class_declaration: readonly StatementClassDefinition[];
+		readonly block_class_declaration: readonly (
+			| Exclude<Statement, DecoratedDefinition | FunctionDefinition>
+			| ConstructorDeclaration
+			| DecoratedDefinitionClassDeclaration
+			| MethodDeclaration
+		)[];
 	};
 	readonly __wrapperHints__?: {
 		readonly block_class_declaration: BlockClassDeclaration;
 	};
 	readonly __looseHints__?: {
-		readonly block_class_declaration: readonly StatementClassDefinition[];
+		readonly block_class_declaration: readonly (
+			| Exclude<Statement, DecoratedDefinition | FunctionDefinition>
+			| ConstructorDeclaration
+			| DecoratedDefinitionClassDeclaration
+			| MethodDeclaration
+		)[];
 	};
 	readonly __slotHints__?: {
 		readonly blockClassDeclaration: SlotHint<NonNullable<T.BlockClassDeclaration>>;
 	};
-	readonly blockClassDeclaration: () => readonly StatementClassDefinition[];
+	readonly blockClassDeclaration: () => readonly (
+		| Exclude<Statement, DecoratedDefinition | FunctionDefinition>
+		| ConstructorDeclaration
+		| DecoratedDefinitionClassDeclaration
+		| MethodDeclaration
+	)[];
 }
 
 export interface DecoratedDefinitionClassDeclaration {
@@ -6668,34 +6660,6 @@ export type IntegerDecimal = IntegerDecimalLong | IntegerDecimalImaginary | Inte
 
 export type Layout = Tight | Space | Tab | Newline | Blankline | DoubleBlankline;
 
-export type CompoundStatementClassDefinition =
-	| IfStatement
-	| ForStatement
-	| WhileStatement
-	| TryStatement
-	| WithStatement
-	| MethodDeclaration
-	| ConstructorDeclaration
-	| ClassDefinition
-	| DecoratedDefinitionClassDeclaration
-	| MatchStatement;
-
-export type StatementClassDefinition =
-	| SimpleStatements
-	| CompoundStatementClassDefinition
-	| IfStatement
-	| ForStatement
-	| WhileStatement
-	| TryStatement
-	| WithStatement
-	| MethodDeclaration
-	| ConstructorDeclaration
-	| ClassDefinition
-	| DecoratedDefinitionClassDeclaration
-	| MatchStatement;
-
-export type SuiteClassDefinition = SuiteInline | SuiteBlockClassDeclaration | SuiteEmpty;
-
 export namespace Statement {
 	export type Kind = '_statement';
 	export type Bound = SupertypeSurface<Statement, BoundByKindId>;
@@ -6826,24 +6790,6 @@ export namespace Layout {
 	export type Kind = '_layout';
 	export type Bound = SupertypeSurface<Layout, BoundByKindId>;
 	export type Parsed = SupertypeSurface<Layout, ParsedByKindId>;
-}
-
-export namespace CompoundStatementClassDefinition {
-	export type Kind = '_compound_statement_class_definition';
-	export type Bound = SupertypeSurface<CompoundStatementClassDefinition, BoundByKindId>;
-	export type Parsed = SupertypeSurface<CompoundStatementClassDefinition, ParsedByKindId>;
-}
-
-export namespace StatementClassDefinition {
-	export type Kind = '_statement_class_definition';
-	export type Bound = SupertypeSurface<StatementClassDefinition, BoundByKindId>;
-	export type Parsed = SupertypeSurface<StatementClassDefinition, ParsedByKindId>;
-}
-
-export namespace SuiteClassDefinition {
-	export type Kind = '_suite_class_definition';
-	export type Bound = SupertypeSurface<SuiteClassDefinition, BoundByKindId>;
-	export type Parsed = SupertypeSurface<SuiteClassDefinition, ParsedByKindId>;
 }
 
 // Token type aliases (only tokens referenced in field/child unions)
@@ -18160,15 +18106,44 @@ export namespace BlockClassDeclaration {
 	}
 	export type Loose = LooseFor<TSKindId.BlockClassDeclaration>;
 	export type LooseConfig = LooseConfigFor<TSKindId.BlockClassDeclaration>;
-	export type BuildArgs = [...children: Admit<T.StatementClassDefinition[]>];
+	export type BuildArgs = [
+		...children: Admit<
+			(
+				| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+				| T.ConstructorDeclaration
+				| T.DecoratedDefinitionClassDeclaration
+				| T.MethodDeclaration
+			)[]
+		>
+	];
 	export type LooseArgs =
 		| [
 				...children: (
 					| T.BlockClassDeclaration.Loose
-					| LooseValue<T.StatementClassDefinition, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| LooseValue<
+							| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+							| T.ConstructorDeclaration
+							| T.DecoratedDefinitionClassDeclaration
+							| T.MethodDeclaration,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+					  >
 				)[]
 		  ]
-		| [children: Readonly<LooseValue<T.StatementClassDefinition, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
+		| [
+				children: Readonly<
+					LooseValue<
+						| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+						| T.ConstructorDeclaration
+						| T.DecoratedDefinitionClassDeclaration
+						| T.MethodDeclaration,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>[]
+				>
+		  ];
 	export type Kind = TSKindId.BlockClassDeclaration;
 }
 export namespace SuiteBlockClassDeclaration {

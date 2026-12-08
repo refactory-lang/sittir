@@ -19662,7 +19662,21 @@ function viewStatementBlock(data: RecordPosition, tree: TreeHandle): T.Statement
 }
 
 function viewElseClause$body(this: RecordHandle) {
-	return viewSlot<T.SingleStatement>(this, 2, 1, 3, 2);
+	return viewSlot<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>(this, 2, 1, 3, 2);
 }
 function viewElseClause(data: RecordPosition, tree: TreeHandle): T.ElseClause.Parsed {
 	const node = {
@@ -19693,14 +19707,43 @@ function viewIfStatement$condition(this: RecordHandle) {
 	return viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2);
 }
 function viewIfStatement$consequence(this: RecordHandle) {
-	return viewSlot<T.IfConsequence>(this, 3, 1, 1, 3);
+	return viewSlot<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.EmptyStatement
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>(this, 3, 1, 1, 3);
 }
 function viewIfStatement$alternative(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ElseClause | undefined>(this, 4, 1, 1, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.SingleStatement>(this, 2, 1, 3, 2);
+				return viewSlot<
+					Exclude<
+						T.Statement,
+						| T.AmbientDeclaration
+						| T.ExportStatement
+						| T.ImportAlias
+						| T.ImportStatement
+						| T.InterfaceDeclaration
+						| T.InternalModule
+						| T.LexicalDeclaration
+						| T.Module
+						| T.TypeAliasDeclaration
+						| T.UsingDeclaration
+					>
+				>(this, 2, 1, 3, 2);
 			}
 		],
 		false
@@ -19794,7 +19837,21 @@ function viewForStatement$increment(this: RecordHandle) {
 	return viewSlot<T.Expression | T.SequenceExpression | undefined>(this, 4, 1, 3, 4);
 }
 function viewForStatement$body(this: RecordHandle) {
-	return viewSlot<T.SingleStatement>(this, 5, 1, 3, 5);
+	return viewSlot<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>(this, 5, 1, 3, 5);
 }
 function viewForStatement(data: RecordPosition, tree: TreeHandle): T.ForStatement.Parsed {
 	const node = {
@@ -19843,7 +19900,21 @@ function viewForInStatement$iterable(this: RecordHandle) {
 	return viewSlot<T.Expression | T.SequenceExpression>(this, 5, 1, 3, 5);
 }
 function viewForInStatement$body(this: RecordHandle) {
-	return viewSlot<T.SingleStatement>(this, 6, 1, 3, 6);
+	return viewSlot<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>(this, 6, 1, 3, 6);
 }
 function viewForInStatement(data: RecordPosition, tree: TreeHandle): T.ForInStatement.Parsed {
 	const node = {
@@ -19885,7 +19956,21 @@ function viewWhileStatement$condition(this: RecordHandle) {
 	return viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2);
 }
 function viewWhileStatement$body(this: RecordHandle) {
-	return viewSlot<T.SingleStatement>(this, 3, 1, 3, 3);
+	return viewSlot<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>(this, 3, 1, 3, 3);
 }
 function viewWhileStatement(data: RecordPosition, tree: TreeHandle): T.WhileStatement.Parsed {
 	const node = {
@@ -19914,7 +19999,21 @@ function viewWhileStatement(data: RecordPosition, tree: TreeHandle): T.WhileStat
 }
 
 function viewDoStatement$body(this: RecordHandle) {
-	return viewSlot<T.SingleStatement>(this, 2, 1, 3, 2);
+	return viewSlot<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>(this, 2, 1, 3, 2);
 }
 function viewDoStatement$condition(this: RecordHandle) {
 	return viewSlot<T.ParenthesizedExpression>(this, 3, 1, 1, 3);
@@ -20000,7 +20099,21 @@ function viewWithStatement$object(this: RecordHandle) {
 	return viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2);
 }
 function viewWithStatement$body(this: RecordHandle) {
-	return viewSlot<T.SingleStatement>(this, 3, 1, 3, 3);
+	return viewSlot<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>(this, 3, 1, 3, 3);
 }
 function viewWithStatement(data: RecordPosition, tree: TreeHandle): T.WithStatement.Parsed {
 	const node = {
@@ -20188,7 +20301,7 @@ function viewLabeledStatement$label(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
 function viewLabeledStatement$body(this: RecordHandle) {
-	return viewSlot<T.StatementWithoutDeclaration>(this, 3, 1, 3, 3);
+	return viewSlot<Exclude<T.Statement, T.Declaration | T.ExportStatement | T.ImportStatement>>(this, 3, 1, 3, 3);
 }
 function viewLabeledStatement(data: RecordPosition, tree: TreeHandle): T.LabeledStatement.Parsed {
 	const node = {
@@ -20248,7 +20361,14 @@ function viewSwitchCase$labels(this: RecordHandle) {
 	return viewSlot<T.Expression | T.SequenceExpression>(this, 2, 1, 3, 2);
 }
 function viewSwitchCase$statements(this: RecordHandle) {
-	return viewSlots<T.CaseClauseStatement>(this, 3, 1, 1, 3, 3);
+	return viewSlots<Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>>(
+		this,
+		3,
+		1,
+		1,
+		3,
+		3
+	);
 }
 function viewSwitchCase(data: RecordPosition, tree: TreeHandle): T.SwitchCase.Parsed {
 	const node = {
@@ -20277,7 +20397,14 @@ function viewSwitchCase(data: RecordPosition, tree: TreeHandle): T.SwitchCase.Pa
 }
 
 function viewSwitchDefault$statements(this: RecordHandle) {
-	return viewSlots<T.CaseClauseStatement>(this, 2, 1, 1, 3, 2);
+	return viewSlots<Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>>(
+		this,
+		2,
+		1,
+		1,
+		3,
+		2
+	);
 }
 function viewSwitchDefault(data: RecordPosition, tree: TreeHandle): T.SwitchDefault.Parsed {
 	const node = {
@@ -26437,7 +26564,7 @@ function viewClassBodyMemberMethod$decorators(this: RecordHandle) {
 	);
 }
 function viewClassBodyMemberMethod$methodDefinition(this: RecordHandle) {
-	return viewSlot<T.MethodDefinitionClassBodyMemberMethod>(this, 3, 1, 1, 3);
+	return viewSlot<T.MethodDefinition | T.ConstructorDeclaration>(this, 3, 1, 1, 3);
 }
 function viewClassBodyMemberMethod$terminator(this: RecordHandle) {
 	return blankArmRead(childSlot(this, 4, 1, 18, 4));

@@ -3565,7 +3565,7 @@ function buildClassDefinition$with(node: Held, setter: string, args: readonly un
 				)
 			);
 		case 'body':
-			return applySetter(args, (value: Admit<T.SuiteClassDefinition>) =>
+			return applySetter(args, (value: Admit<Exclude<T.Suite, T.SuiteBlock> | T.SuiteBlockClassDeclaration>) =>
 				rebuilt(node, handle, () => buildClassDefinition({ ...config, body: value }))
 			);
 	}
@@ -16393,11 +16393,25 @@ export function objectConstructorDeclaration$with$body(this: WithMembers, ...arg
 	return callSetter(this, 'body', args);
 }
 
-export function buildBlockClassDeclaration<A extends Admit<T.StatementClassDefinition[]>>(
-	...children: A & RefuseUndeclared<A>
-): T.BlockClassDeclaration.Bound;
+export function buildBlockClassDeclaration<
+	A extends Admit<
+		(
+			| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+			| T.ConstructorDeclaration
+			| T.DecoratedDefinitionClassDeclaration
+			| T.MethodDeclaration
+		)[]
+	>
+>(...children: A & RefuseUndeclared<A>): T.BlockClassDeclaration.Bound;
 export function buildBlockClassDeclaration(
-	...children: Admit<T.StatementClassDefinition[]>
+	...children: Admit<
+		(
+			| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+			| T.ConstructorDeclaration
+			| T.DecoratedDefinitionClassDeclaration
+			| T.MethodDeclaration
+		)[]
+	>
 ): T.BlockClassDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.BlockClassDeclaration, children);
 	const _statements = children;
@@ -16429,8 +16443,16 @@ function buildBlockClassDeclaration$with(node: Held, setter: string, args: reado
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'statements':
-			return applySetter(args, (...vs: Admit<T.StatementClassDefinition>[]) =>
-				rebuilt(node, handle, () => buildBlockClassDeclaration(...restItems('statements', vs)))
+			return applySetter(
+				args,
+				(
+					...vs: Admit<
+						| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+						| T.ConstructorDeclaration
+						| T.DecoratedDefinitionClassDeclaration
+						| T.MethodDeclaration
+					>[]
+				) => rebuilt(node, handle, () => buildBlockClassDeclaration(...restItems('statements', vs)))
 			);
 	}
 	throw new Error(`block_class_declaration has no $with.${setter}`);
@@ -16445,9 +16467,16 @@ export function objectBlockClassDeclaration$with$statements(this: WithMembers, .
 export function buildSuiteBlockClassDeclaration<V extends Admit<T.BlockClassDeclaration>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildSuiteBlockClassDeclaration>;
-export function buildSuiteBlockClassDeclaration<A extends Admit<T.StatementClassDefinition[]>>(
-	...children: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildSuiteBlockClassDeclaration>;
+export function buildSuiteBlockClassDeclaration<
+	A extends Admit<
+		(
+			| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+			| T.ConstructorDeclaration
+			| T.DecoratedDefinitionClassDeclaration
+			| T.MethodDeclaration
+		)[]
+	>
+>(...children: A & RefuseUndeclared<A>): ReturnType<typeof _buildSuiteBlockClassDeclaration>;
 export function buildSuiteBlockClassDeclaration(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildSuiteBlockClassDeclaration(

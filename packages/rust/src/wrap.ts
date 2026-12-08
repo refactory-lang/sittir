@@ -20657,7 +20657,11 @@ function viewTraitItem$body(this: RecordHandle) {
 		viewSlot<T.TraitInterfaceDeclarationBody>(this, 8, 1, 1, 8),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.DeclarationStatementTraitItem>(this, 2, 1, 1, 3, 2);
+				return viewSlots<
+					| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
+					| T.MethodDeclaration
+					| T.SignatureMethodDeclaration
+				>(this, 2, 1, 1, 3, 2);
 			}
 		],
 		true
@@ -24314,7 +24318,7 @@ function viewReferencePattern$exclusive(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewReferencePattern$pattern(this: RecordHandle) {
-	return viewSlot<T.PatternWithoutRange>(this, 3, 1, 3, 3);
+	return viewSlot<Exclude<T.Pattern, T.OrPattern | T.RangePattern>>(this, 3, 1, 3, 3);
 }
 function viewReferencePattern(data: RecordPosition, tree: TreeHandle): T.ReferencePattern.Parsed {
 	const node = {
@@ -26814,7 +26818,7 @@ function viewImplItemBody$body(this: RecordHandle) {
 		viewSlot<T.ExtensionDeclarationBody>(this, 7, 1, 1, 7),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.DeclarationStatementImplItemBody>(this, 2, 1, 1, 3, 2);
+				return viewSlots<Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration>(this, 2, 1, 1, 3, 2);
 			}
 		],
 		true
@@ -29148,7 +29152,11 @@ function viewRawStringLiteralEnd(data: RecordPosition, tree: TreeHandle): T.RawS
 }
 
 function viewTraitInterfaceDeclarationBody$declarations(this: RecordHandle) {
-	return viewSlots<T.DeclarationStatementTraitItem>(this, 2, 1, 1, 3, 2);
+	return viewSlots<
+		| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
+		| T.MethodDeclaration
+		| T.SignatureMethodDeclaration
+	>(this, 2, 1, 1, 3, 2);
 }
 function viewTraitInterfaceDeclarationBody(
 	data: RecordPosition,
@@ -29179,7 +29187,7 @@ function viewTraitInterfaceDeclarationBody(
 }
 
 function viewExtensionDeclarationBody$declarations(this: RecordHandle) {
-	return viewSlots<T.DeclarationStatementImplItemBody>(this, 2, 1, 1, 3, 2);
+	return viewSlots<Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration>(this, 2, 1, 1, 3, 2);
 }
 function viewExtensionDeclarationBody(data: RecordPosition, tree: TreeHandle): T.ExtensionDeclarationBody.Parsed {
 	const node = {

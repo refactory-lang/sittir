@@ -1290,7 +1290,7 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'ClassDefinition.name', 'buildIdentifier(…)', [1]],
 			['_type_parameters', 'ClassDefinition.typeParameters', 'a built TypeParams', [278]],
 			['_bases', 'ClassDefinition.bases', 'a built ArgumentList', [182]],
-			['_body', 'ClassDefinition.body', 'a built SuiteClassDefinition']
+			['_body', 'ClassDefinition.body', 'a built (Exclude<Suite, SuiteBlock> | SuiteBlockClassDeclaration)']
 		],
 		hoisted: [['typeParameters', 'ClassDefinition.typeParameters', 'a built TypeParams', [276, 278, 279]]],
 		config: ['name', 'typeParameters', 'bases', 'body']
@@ -2589,7 +2589,14 @@ export const structure: StructureTable = Object.freeze({
 	},
 	319: {
 		kind: 'block_class_declaration',
-		nodeOnly: [['_statements', 'BlockClassDeclaration.statements', 'a built StatementClassDefinition', [318]]],
+		nodeOnly: [
+			[
+				'_statements',
+				'BlockClassDeclaration.statements',
+				'a built (Exclude<Statement, DecoratedDefinition | FunctionDefinition> | ConstructorDeclaration | DecoratedDefinitionClassDeclaration | MethodDeclaration)',
+				[318]
+			]
+		],
 		lists: [['statements', false, 0]]
 	},
 	320: {

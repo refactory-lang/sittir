@@ -1094,8 +1094,6 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	block_comment_doc_outer: '_block_comment_content',
 	block_comment_doc_inner: '_block_comment_content',
 	array_expression_list: 'array_expression_list_elements',
-	trait_interface_declaration_body: '_declaration_statement_trait_item',
-	extension_declaration_body: '_declaration_statement_impl_item_body',
 	parameters_elements_receiver_group: 'parameters_elements',
 	closure_parameter: '_pattern'
 };
@@ -7646,7 +7644,7 @@ export function resolveReferencePattern_pattern(
 	value: T.ReferencePattern.LooseConfig['pattern']
 ): Admit<T.ReferencePattern['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.PatternWithoutRange>(value, _K23, _K54)),
+		_resolveKindEnum(value, [], () => _resolveOne<Exclude<T.Pattern, T.OrPattern | T.RangePattern>>(value, _K23, _K54)),
 		[]
 	);
 }
@@ -12149,7 +12147,13 @@ export function coerceToTraitInterfaceDeclarationBody(
 	})();
 	return F.buildTraitInterfaceDeclarationBody(
 		...(listStorage(
-			_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.DeclarationStatementTraitItem>(_v, _K0, _K79)),
+			_resolveKindEnumItems(_elems, [], (_v) =>
+				_resolveMany<
+					| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
+					| T.MethodDeclaration
+					| T.SignatureMethodDeclaration
+				>(_v, _K0, _K79)
+			),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildTraitInterfaceDeclarationBody>)
 	);
@@ -12175,7 +12179,9 @@ export function coerceToExtensionDeclarationBody(
 	})();
 	return F.buildExtensionDeclarationBody(
 		...(listStorage(
-			_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.DeclarationStatementImplItemBody>(_v, _K0, _K80)),
+			_resolveKindEnumItems(_elems, [], (_v) =>
+				_resolveMany<Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration>(_v, _K0, _K80)
+			),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildExtensionDeclarationBody>)
 	);

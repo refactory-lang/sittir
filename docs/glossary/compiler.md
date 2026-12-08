@@ -4569,6 +4569,8 @@ separately from `hidden`; a consumer that needs a hidden nonterminal shown
 under an alias reads both. `collectGeneratedKindEntries` carries it onto
 `GeneratedKindEntry.aliasedNonTerminal`.
 
+`copy` is set on a kind the grammar declares as a copy in `splitFrom`, and on tree-sitter's repeat helper of such a copy (`dsl/symbol-table.ts::stampCopies`, applied by link). It is the grammar's fact, not the parser's: parser.c gives a copy a symbol of its own like any rule. `collectGeneratedKindEntries` carries it onto `GeneratedKindEntry.copy`.
+
 #### lexicalRank
 
 The symbol's position in the grammar's lexical precedence order (`collectLexicalRanks`). The generated catalog copies it onto `GeneratedKindEntry`, and the from emitter orders `_TEXT_KINDS_BY_RANK` by it.

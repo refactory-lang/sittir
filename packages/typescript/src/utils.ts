@@ -1191,7 +1191,14 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'else_clause',
 		required: [['_body', 'body']],
 		single: [['_body', 'ElseClause.body']],
-		nodeOnly: [['_body', 'ElseClause.body', 'a built SingleStatement', [460]]],
+		nodeOnly: [
+			[
+				'_body',
+				'ElseClause.body',
+				'a built Exclude<Statement, AmbientDeclaration | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
+				[460]
+			]
+		],
 		config: ['body']
 	},
 	212: {
@@ -1207,7 +1214,12 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_condition', 'IfStatement.condition', 'a built ParenthesizedExpression', [233]],
-			['_consequence', 'IfStatement.consequence', 'a built IfConsequence', [461]],
+			[
+				'_consequence',
+				'IfStatement.consequence',
+				'a built Exclude<Statement, AmbientDeclaration | EmptyStatement | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
+				[461]
+			],
 			['_alternative', 'IfStatement.alternative', 'a built ElseClause', [211]]
 		],
 		hoisted: [['alternative', 'IfStatement.alternative', 'a built ElseClause', [211, 460]]],
@@ -1252,7 +1264,12 @@ export const structure: StructureTable = Object.freeze({
 			],
 			['_condition', 'ForStatement.condition', 'a built Expression / SequenceExpression', [226, 234, 271]],
 			['_increment', 'ForStatement.increment', 'a built Expression / SequenceExpression', [234, 271]],
-			['_body', 'ForStatement.body', 'a built SingleStatement', [460]]
+			[
+				'_body',
+				'ForStatement.body',
+				'a built Exclude<Statement, AmbientDeclaration | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
+				[460]
+			]
 		],
 		config: ['initializer', 'condition', 'increment', 'body']
 	},
@@ -1277,7 +1294,12 @@ export const structure: StructureTable = Object.freeze({
 				[233, 260, 400]
 			],
 			['_iterable', 'ForInStatement.iterable', 'a built Expression / SequenceExpression', [234, 271]],
-			['_body', 'ForInStatement.body', 'a built SingleStatement', [460]]
+			[
+				'_body',
+				'ForInStatement.body',
+				'a built Exclude<Statement, AmbientDeclaration | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
+				[460]
+			]
 		],
 		booleans: [['_async', 'ForInStatement.async']],
 		kindIds: [['_operator', 'ForInStatement.operator', [72, 135]]],
@@ -1295,7 +1317,12 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_condition', 'WhileStatement.condition', 'a built ParenthesizedExpression', [233]],
-			['_body', 'WhileStatement.body', 'a built SingleStatement', [460]]
+			[
+				'_body',
+				'WhileStatement.body',
+				'a built Exclude<Statement, AmbientDeclaration | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
+				[460]
+			]
 		],
 		config: ['condition', 'body']
 	},
@@ -1310,7 +1337,12 @@ export const structure: StructureTable = Object.freeze({
 			['_condition', 'DoStatement.condition']
 		],
 		nodeOnly: [
-			['_body', 'DoStatement.body', 'a built SingleStatement', [460]],
+			[
+				'_body',
+				'DoStatement.body',
+				'a built Exclude<Statement, AmbientDeclaration | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
+				[460]
+			],
 			['_condition', 'DoStatement.condition', 'a built ParenthesizedExpression', [233]]
 		],
 		kindIds: [['_terminator', 'DoStatement.terminator', [0, 21, 174]]],
@@ -1345,7 +1377,12 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_object', 'WithStatement.object', 'a built ParenthesizedExpression', [233]],
-			['_body', 'WithStatement.body', 'a built SingleStatement', [460]]
+			[
+				'_body',
+				'WithStatement.body',
+				'a built Exclude<Statement, AmbientDeclaration | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
+				[460]
+			]
 		],
 		config: ['object', 'body']
 	},
@@ -1400,7 +1437,12 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_label', 'LabeledStatement.label', 'buildIdentifier(…)', [1]],
-			['_body', 'LabeledStatement.body', 'a built StatementWithoutDeclaration', [463]]
+			[
+				'_body',
+				'LabeledStatement.body',
+				'a built Exclude<Statement, Declaration | ExportStatement | ImportStatement>',
+				[463]
+			]
 		],
 		config: ['label', 'body']
 	},
@@ -1415,14 +1457,26 @@ export const structure: StructureTable = Object.freeze({
 		single: [['_labels', 'SwitchCase.labels']],
 		nodeOnly: [
 			['_labels', 'SwitchCase.labels', 'a built Expression / SequenceExpression', [234, 271]],
-			['_statements', 'SwitchCase.statements', 'a built CaseClauseStatement', [458]]
+			[
+				'_statements',
+				'SwitchCase.statements',
+				'a built Exclude<Statement, ExportStatement | ImportStatement | UsingDeclaration>',
+				[458]
+			]
 		],
 		config: ['labels', 'statements'],
 		lists: [['statements', false, 'key']]
 	},
 	230: {
 		kind: 'switch_default',
-		nodeOnly: [['_statements', 'SwitchDefault.statements', 'a built CaseClauseStatement', [458]]],
+		nodeOnly: [
+			[
+				'_statements',
+				'SwitchDefault.statements',
+				'a built Exclude<Statement, ExportStatement | ImportStatement | UsingDeclaration>',
+				[458]
+			]
+		],
 		lists: [['statements', false, 0]]
 	},
 	231: {
@@ -3252,7 +3306,7 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_method_definition',
 				'ClassBodyMemberMethod.methodDefinition',
-				'a built MethodDefinitionClassBodyMemberMethod',
+				'a built (MethodDefinition | ConstructorDeclaration)',
 				[481]
 			]
 		],

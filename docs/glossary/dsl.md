@@ -6932,7 +6932,8 @@ One catalog row. Beyond the id tables, it carries:
 - `aux`: parser.c declares the symbol as `aux_sym_…`, an auxiliary symbol the grammar never named (a repeat helper or, when `terminal`, an anonymous auxiliary token), read by `compiler/diagnostics/catalog-coverage.ts::auxTokenKinds`;
 - `supertype`: the symbol is a tree-sitter supertype (`collectSymbolFlags`), read by `surfaceHiddenOf` and `parserSupertypeOf`;
 - `terminal`: the symbol's id is below parser.c's `TOKEN_COUNT` (`collectTokenCount`), so the parser issues it as a token;
-- `visibleExternal`: the row is declared in the grammar's `visibleExternals` (`stampVisibleExternals`).
+- `visibleExternal`: the row is declared in the grammar's `visibleExternals` (`stampVisibleExternals`);
+- `copy`: the row names a copy in the grammar's `splitFrom`, or tree-sitter's repeat helper of one (`stampCopies`), read by `emitters/kind-discriminant.ts::isHiddenCopyEntry`.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::symbolNameIsNotable`
 
@@ -9403,3 +9404,7 @@ Whether a kind parses under its own name, with no alias entry for it.
 ### `packages/codegen/src/dsl/symbol-table.ts::predictedFolds`
 
 Predicts the parser's public symbol map (public id → its raw ids) from the grammar, mirroring how tree-sitter 0.27.1 builds it. Symbols that share a default alias are shown as an unaliased symbol with the alias's name and kind if one exists, else as the lowest in tree-sitter's symbol order: externals, then terminals, then non-terminals, each by index. A terminal with no default alias is shown as the first symbol with the same name and kind. The whole map is mirrored; only the union folds are stamped onto kind entries.
+
+### `packages/codegen/src/dsl/symbol-table.ts::stampCopies`
+
+Stamps `copy` on the kind rows the grammar's copies name: each copy in `splitFrom`, and each of tree-sitter's repeat helpers of a copy (an `aux` row named `<copy>_repeat<n>`). `compiler/link.ts::link` applies it after `stampVisibleExternals`. A row stamped `copy` that the parser also marks `hidden` names a copy no node carries (`emitters/kind-discriminant.ts::isHiddenCopyEntry`).

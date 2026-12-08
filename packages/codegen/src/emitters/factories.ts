@@ -70,7 +70,8 @@ import {
 	isNonEmpty,
 	slotKindNames,
 	slotLiteralValues,
-	isValidIdent,
+	narrowedTypeText,
+	nodeTypeText,
 	valueStorageOf,
 	resolveFieldStorageInfo,
 	isTextEnum,
@@ -474,7 +475,7 @@ export function strictNodeExpectation(f: AssembledNonterminal, nodeMap: NodeMap)
 	for (const value of f.values) {
 		const storage = valueStorageOf(value, nodeMap);
 		if (storage === undefined || storage.via === 'literal') return undefined;
-		if (storage.via === 'node') nodeTypes.add(storage.typeName);
+		if (storage.via === 'node') nodeTypes.add(narrowedTypeText(storage.kind, nodeMap, '') ?? storage.typeName);
 	}
 	return nodeTypes.size === 0 ? undefined : `a built ${[...nodeTypes].join(' / ')}`;
 }
@@ -705,8 +706,7 @@ export function childElementType(
 				const visible = nodeMap.nodes.get(storage.kind.slice(1));
 				if (visible) ref = visible;
 			}
-			const name = ref.typeName;
-			parts.add(isValidIdent(name) ? `T.${name}` : JSON.stringify(storage.kind));
+			parts.add(nodeTypeText(storage.kind, ref.typeName, nodeMap, 'T.'));
 		}
 	}
 	if (parts.size === 0) return 'never';
@@ -1374,9 +1374,7 @@ export function fieldElementType(
 		const storage = valueStorageOf(value, nodeMap);
 		if (storage === undefined) continue;
 		if (storage.via === 'node') {
-			parts.push(
-				storage.missing || isValidIdent(storage.typeName) ? `T.${storage.typeName}` : JSON.stringify(storage.kind)
-			);
+			parts.push(storage.missing ? `T.${storage.typeName}` : nodeTypeText(storage.kind, storage.typeName, nodeMap, 'T.'));
 			continue;
 		}
 		for (const text of textStoragesOf(storage)) {

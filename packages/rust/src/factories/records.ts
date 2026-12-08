@@ -28261,11 +28261,23 @@ export const buildIndent: TSKindId.Indent = TSKindId.Indent;
 export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export function buildTraitInterfaceDeclarationBody(): T.EmptyTraitInterfaceDeclarationBody;
-export function buildTraitInterfaceDeclarationBody<A extends Admit<T.DeclarationStatementTraitItem[]>>(
-	...children: A & RefuseUndeclared<A>
-): T.TraitInterfaceDeclarationBody.Bound;
+export function buildTraitInterfaceDeclarationBody<
+	A extends Admit<
+		(
+			| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
+			| T.MethodDeclaration
+			| T.SignatureMethodDeclaration
+		)[]
+	>
+>(...children: A & RefuseUndeclared<A>): T.TraitInterfaceDeclarationBody.Bound;
 export function buildTraitInterfaceDeclarationBody(
-	...children: Admit<T.DeclarationStatementTraitItem[]>
+	...children: Admit<
+		(
+			| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
+			| T.MethodDeclaration
+			| T.SignatureMethodDeclaration
+		)[]
+	>
 ): T.TraitInterfaceDeclarationBody.Bound {
 	currentHandle()?.admit?.(TSKindId.TraitInterfaceDeclarationBody, children);
 	const _declarations = children;
@@ -28283,7 +28295,13 @@ export function buildTraitInterfaceDeclarationBody(
 
 function buildTraitInterfaceDeclarationBody$patch(
 	source: object,
-	...children: Admit<T.DeclarationStatementTraitItem[]>
+	...children: Admit<
+		(
+			| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
+			| T.MethodDeclaration
+			| T.SignatureMethodDeclaration
+		)[]
+	>
 ): T.TraitInterfaceDeclarationBody.Bound {
 	currentHandle()?.admit?.(TSKindId.TraitInterfaceDeclarationBody, children);
 	const _declarations = children;
@@ -28302,19 +28320,27 @@ function withTraitInterfaceDeclarationBody(node: object, setter: string, args: r
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'declarations':
-			return applySetter(args, (...vs: Admit<T.DeclarationStatementTraitItem>[]) =>
-				rebuilt(node, handle, () => buildTraitInterfaceDeclarationBody$patch(node, ...restItems('declarations', vs)))
+			return applySetter(
+				args,
+				(
+					...vs: Admit<
+						| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
+						| T.MethodDeclaration
+						| T.SignatureMethodDeclaration
+					>[]
+				) =>
+					rebuilt(node, handle, () => buildTraitInterfaceDeclarationBody$patch(node, ...restItems('declarations', vs)))
 			);
 	}
 	throw new Error(`trait_interface_declaration_body has no $with.${setter}`);
 }
 
 export function buildExtensionDeclarationBody(): T.EmptyExtensionDeclarationBody;
-export function buildExtensionDeclarationBody<A extends Admit<T.DeclarationStatementImplItemBody[]>>(
-	...children: A & RefuseUndeclared<A>
-): T.ExtensionDeclarationBody.Bound;
+export function buildExtensionDeclarationBody<
+	A extends Admit<(Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration)[]>
+>(...children: A & RefuseUndeclared<A>): T.ExtensionDeclarationBody.Bound;
 export function buildExtensionDeclarationBody(
-	...children: Admit<T.DeclarationStatementImplItemBody[]>
+	...children: Admit<(Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration)[]>
 ): T.ExtensionDeclarationBody.Bound {
 	currentHandle()?.admit?.(TSKindId.ExtensionDeclarationBody, children);
 	const _declarations = children;
@@ -28332,7 +28358,7 @@ export function buildExtensionDeclarationBody(
 
 function buildExtensionDeclarationBody$patch(
 	source: object,
-	...children: Admit<T.DeclarationStatementImplItemBody[]>
+	...children: Admit<(Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration)[]>
 ): T.ExtensionDeclarationBody.Bound {
 	currentHandle()?.admit?.(TSKindId.ExtensionDeclarationBody, children);
 	const _declarations = children;
@@ -28351,8 +28377,10 @@ function withExtensionDeclarationBody(node: object, setter: string, args: readon
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'declarations':
-			return applySetter(args, (...vs: Admit<T.DeclarationStatementImplItemBody>[]) =>
-				rebuilt(node, handle, () => buildExtensionDeclarationBody$patch(node, ...restItems('declarations', vs)))
+			return applySetter(
+				args,
+				(...vs: Admit<Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration>[]) =>
+					rebuilt(node, handle, () => buildExtensionDeclarationBody$patch(node, ...restItems('declarations', vs)))
 			);
 	}
 	throw new Error(`extension_declaration_body has no $with.${setter}`);

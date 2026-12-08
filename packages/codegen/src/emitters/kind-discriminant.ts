@@ -40,6 +40,10 @@ export function collectKindEntries(nodeMap: NodeMap, generatedIdTables: Generate
 	return entries;
 }
 
+export function isHiddenCopyEntry(entry: GeneratedKindEntry): boolean {
+	return entry.copy === true && entry.hidden === true;
+}
+
 export function kindEnumEntryOf(entry: GeneratedKindEntry, kindEntries: readonly KindEnumEntry[]): KindEnumEntry {
 	const found = kindEntries.find((candidate) => candidate.id === entry.id && candidate.kind === entry.kind);
 	if (found === undefined) throw new Error(`TSKindId: the catalog row '${entry.kind}' (${entry.id}) has no member`);

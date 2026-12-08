@@ -158,7 +158,7 @@ export interface KindMembers {
 		| TSKindId.IntegerDecimalLong
 		| TSKindId.IntegerDecimalImaginary
 		| TSKindId.IntegerDecimalPlain;
-	[TSKindId.StatementClassDefinition]:
+	[318]:
 		| TSKindId.SimpleStatements
 		| TSKindId.MethodDeclaration
 		| TSKindId.IfStatement
@@ -1360,13 +1360,7 @@ const _supertype_integerBinary_ids = new Set<number>([94, 95]);
 const _supertype_integerLegacyOctal_ids = new Set<number>([96, 97]);
 const _supertype_integerDecimal_ids = new Set<number>([98, 99, 100]);
 const _supertype_layout_ids = new Set<number>([128, 129, 130, 121, 131, 132]);
-const _supertype_compoundStatementClassDefinition_ids = new Set<number>([
-	359, 156, 162, 163, 164, 167, 317, 179, 321, 159
-]);
-const _supertype_statementClassDefinition_ids = new Set<number>([
-	135, 359, 156, 162, 163, 164, 167, 317, 179, 321, 159
-]);
-const _supertype_suiteClassDefinition_ids = new Set<number>([185, 309, 320, 311]);
+const _supertype_318_ids = new Set<number>([135, 359, 156, 162, 163, 164, 167, 317, 179, 321, 159]);
 
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.Statement, _supertype_statement_ids],
@@ -1386,7 +1380,7 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.IntegerBinary, _supertype_integerBinary_ids],
 	[TSKindId.IntegerLegacyOctal, _supertype_integerLegacyOctal_ids],
 	[TSKindId.IntegerDecimal, _supertype_integerDecimal_ids],
-	[TSKindId.StatementClassDefinition, _supertype_statementClassDefinition_ids]
+	[318, _supertype_318_ids]
 ]);
 const _single = new Map<number, ReadonlySet<number>>();
 function _kinds(kind: number): ReadonlySet<number> {

@@ -292,7 +292,7 @@ export interface KindMembers {
 		| TSKindId.NumberBigintOctal
 		| TSKindId.NumberBigintDecimal;
 	[TSKindId.ExportStatementDefault]: TSKindId.ExportStatementDefaultFrom | TSKindId.ExportStatementDefaultDeclaration;
-	[TSKindId.CaseClauseStatement]:
+	[458]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.FunctionDeclaration
@@ -324,7 +324,7 @@ export interface KindMembers {
 		| TSKindId.ThrowStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
-	[TSKindId.DeclarationWithoutUsing]:
+	[459]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
@@ -339,7 +339,7 @@ export interface KindMembers {
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.ImportAlias
 		| TSKindId.AmbientDeclaration;
-	[TSKindId.SingleStatement]:
+	[460]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.FunctionDeclaration
@@ -364,7 +364,7 @@ export interface KindMembers {
 		| TSKindId.ThrowStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
-	[TSKindId.IfConsequence]:
+	[461]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.FunctionDeclaration
@@ -388,7 +388,7 @@ export interface KindMembers {
 		| TSKindId.ReturnStatement
 		| TSKindId.ThrowStatement
 		| TSKindId.LabeledStatement;
-	[TSKindId.SingleStatementDeclaration]:
+	[462]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
@@ -396,7 +396,7 @@ export interface KindMembers {
 		| TSKindId.FunctionSignature
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.EnumDeclaration;
-	[TSKindId.StatementWithoutDeclaration]:
+	[463]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.StatementBlock
@@ -414,7 +414,7 @@ export interface KindMembers {
 		| TSKindId.ThrowStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
-	[TSKindId.MethodDefinitionClassBodyMemberMethod]:
+	[481]:
 		| TSKindId.MethodDefinitionPlain
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.MethodDefinitionGetter
@@ -1788,25 +1788,23 @@ const _supertype_forInitializer_ids = new Set<number>([448, 449, 450]);
 const _supertype_forDeclaration_ids = new Set<number>([445, 446, 447]);
 const _supertype_numberBigint_ids = new Set<number>([147, 148, 149, 150]);
 const _supertype_exportStatementDefault_ids = new Set<number>([434, 435]);
-const _supertype_caseClauseStatement_ids = new Set<number>([
+const _supertype_458_ids = new Set<number>([
 	223, 205, 248, 250, 245, 207, 206, 302, 313, 314, 315, 324, 321, 319, 317, 312, 210, 212, 213, 214, 215, 217, 218,
 	219, 220, 221, 222, 224, 225, 226, 227
 ]);
-const _supertype_declarationWithoutUsing_ids = new Set<number>([
-	248, 250, 245, 207, 206, 302, 313, 314, 315, 324, 321, 319, 317, 312
-]);
-const _supertype_singleStatement_ids = new Set<number>([
+const _supertype_459_ids = new Set<number>([248, 250, 245, 207, 206, 302, 313, 314, 315, 324, 321, 319, 317, 312]);
+const _supertype_460_ids = new Set<number>([
 	223, 205, 248, 250, 245, 206, 302, 313, 321, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 224, 225, 226, 227
 ]);
-const _supertype_ifConsequence_ids = new Set<number>([
+const _supertype_461_ids = new Set<number>([
 	223, 205, 248, 250, 245, 206, 302, 313, 321, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 224, 225, 227
 ]);
-const _supertype_singleStatementDeclaration_ids = new Set<number>([248, 250, 245, 206, 302, 313, 321]);
-const _supertype_statementWithoutDeclaration_ids = new Set<number>([
+const _supertype_462_ids = new Set<number>([248, 250, 245, 206, 302, 313, 321]);
+const _supertype_463_ids = new Set<number>([
 	223, 205, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 224, 225, 226, 227
 ]);
 const _supertype_layout_ids = new Set<number>([181, 182, 183, 184, 185, 186, 187, 188]);
-const _supertype_methodDefinitionClassBodyMemberMethod_ids = new Set<number>([464, 479, 465, 466]);
+const _supertype_481_ids = new Set<number>([464, 479, 465, 466]);
 
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ExportStatement, _supertype_exportStatement_ids],
@@ -1837,13 +1835,13 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ForDeclaration, _supertype_forDeclaration_ids],
 	[TSKindId.NumberBigint, _supertype_numberBigint_ids],
 	[TSKindId.ExportStatementDefault, _supertype_exportStatementDefault_ids],
-	[TSKindId.CaseClauseStatement, _supertype_caseClauseStatement_ids],
-	[TSKindId.DeclarationWithoutUsing, _supertype_declarationWithoutUsing_ids],
-	[TSKindId.SingleStatement, _supertype_singleStatement_ids],
-	[TSKindId.IfConsequence, _supertype_ifConsequence_ids],
-	[TSKindId.SingleStatementDeclaration, _supertype_singleStatementDeclaration_ids],
-	[TSKindId.StatementWithoutDeclaration, _supertype_statementWithoutDeclaration_ids],
-	[TSKindId.MethodDefinitionClassBodyMemberMethod, _supertype_methodDefinitionClassBodyMemberMethod_ids],
+	[458, _supertype_458_ids],
+	[459, _supertype_459_ids],
+	[460, _supertype_460_ids],
+	[461, _supertype_461_ids],
+	[462, _supertype_462_ids],
+	[463, _supertype_463_ids],
+	[481, _supertype_481_ids],
 	[TSKindId.AccessibilityModifier, new Set<number>([33, 34, 35])],
 	[TSKindId.PredefinedType, new Set<number>([39, 40, 41, 42, 43, 124, 78, 125, 126, 45])]
 ]);

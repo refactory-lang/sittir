@@ -93,7 +93,7 @@ import {
 	unwrapPrec,
 	type RuleListEntry,
 } from '../dsl/rule-patterns.ts';
-import { assertPredictedKindEntries, catalogRenames, catalogSymbolSource, collectGeneratedKindEntries, predictedEntriesOf, stampVisibleExternals } from '../dsl/symbol-table.ts';
+import { assertPredictedKindEntries, catalogRenames, catalogSymbolSource, collectGeneratedKindEntries, predictedEntriesOf, stampCopies, stampVisibleExternals } from '../dsl/symbol-table.ts';
 import { parsePath, type PathSegment } from '../dsl/transform/transform-path.ts';
 import { DiagnosticSink } from '../types/diagnostics.ts';
 import { BaseCtx, type BaseCtxInit } from './ctx.ts';
@@ -156,7 +156,7 @@ export class LinkCtx extends BaseCtx<'evaluate'> {
 }
 
 export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
-	const generatedIdTables = stampVisibleExternals(ctx.generatedIdTables, evaluated);
+	const generatedIdTables = stampCopies(stampVisibleExternals(ctx.generatedIdTables, evaluated), evaluated);
 	const kindEntries = collectGeneratedKindEntries(generatedIdTables);
 	const catalogCtx: KindCatalogCtx = { kindEntries };
 	const spliced = spliceTextLeaves(collapseRenamedRules(evaluated, catalogCtx), catalogCtx);

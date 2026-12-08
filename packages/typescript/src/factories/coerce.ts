@@ -908,10 +908,8 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	named_imports: 'import_specifiers',
 	variable_declaration: 'variable_declarator',
 	statement_block: 'statement',
-	else_clause: '_single_statement',
 	break_statement: 'identifier',
 	continue_statement: 'identifier',
-	switch_default: '_case_clause_statement',
 	finally_clause: 'statement_block',
 	await_expression: 'expression',
 	spread_element: 'expression',
@@ -2921,7 +2919,23 @@ export function coerceToStatementBlock(...input: T.StatementBlock.LooseArgs): Re
 
 export function resolveElseClause_body(value: T.ElseClause.LooseConfig['body']): Admit<T.ElseClause['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.SingleStatement>(value, _K0, _K9)),
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<
+				Exclude<
+					T.Statement,
+					| T.AmbientDeclaration
+					| T.ExportStatement
+					| T.ImportAlias
+					| T.ImportStatement
+					| T.InterfaceDeclaration
+					| T.InternalModule
+					| T.LexicalDeclaration
+					| T.Module
+					| T.TypeAliasDeclaration
+					| T.UsingDeclaration
+				>
+			>(value, _K0, _K9)
+		),
 		[]
 	);
 }
@@ -2939,7 +2953,21 @@ export function coerceToElseClause(input: T.ElseClause.Loose): ReturnType<typeof
 				configFieldOr(input, 'body', () => input, TSKindId.ElseClause),
 				[],
 				() =>
-					_resolveOne<T.SingleStatement>(
+					_resolveOne<
+						Exclude<
+							T.Statement,
+							| T.AmbientDeclaration
+							| T.ExportStatement
+							| T.ImportAlias
+							| T.ImportStatement
+							| T.InterfaceDeclaration
+							| T.InternalModule
+							| T.LexicalDeclaration
+							| T.Module
+							| T.TypeAliasDeclaration
+							| T.UsingDeclaration
+						>
+					>(
 						configFieldOr(input, 'body', () => input, TSKindId.ElseClause),
 						_K0,
 						_K9
@@ -2959,7 +2987,22 @@ export function resolveIfStatement_condition(
 export function resolveIfStatement_consequence(
 	value: T.IfStatement.LooseConfig['consequence']
 ): Admit<T.IfStatement['_consequence']> {
-	return _resolveOne<T.IfConsequence>(value, _K2, _K9);
+	return _resolveOne<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.EmptyStatement
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>(value, _K2, _K9);
 }
 
 export function resolveIfStatement_alternative(
@@ -3045,7 +3088,23 @@ export function resolveForStatement_increment(
 
 export function resolveForStatement_body(value: T.ForStatement.LooseConfig['body']): Admit<T.ForStatement['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.SingleStatement>(value, _K0, _K9)),
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<
+				Exclude<
+					T.Statement,
+					| T.AmbientDeclaration
+					| T.ExportStatement
+					| T.ImportAlias
+					| T.ImportStatement
+					| T.InterfaceDeclaration
+					| T.InternalModule
+					| T.LexicalDeclaration
+					| T.Module
+					| T.TypeAliasDeclaration
+					| T.UsingDeclaration
+				>
+			>(value, _K0, _K9)
+		),
 		[]
 	);
 }
@@ -3099,7 +3158,23 @@ export function resolveForInStatement_body(
 	value: T.ForInStatement.LooseConfig['body']
 ): Admit<T.ForInStatement['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.SingleStatement>(value, _K0, _K9)),
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<
+				Exclude<
+					T.Statement,
+					| T.AmbientDeclaration
+					| T.ExportStatement
+					| T.ImportAlias
+					| T.ImportStatement
+					| T.InterfaceDeclaration
+					| T.InternalModule
+					| T.LexicalDeclaration
+					| T.Module
+					| T.TypeAliasDeclaration
+					| T.UsingDeclaration
+				>
+			>(value, _K0, _K9)
+		),
 		[]
 	);
 }
@@ -3130,7 +3205,23 @@ export function resolveWhileStatement_body(
 	value: T.WhileStatement.LooseConfig['body']
 ): Admit<T.WhileStatement['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.SingleStatement>(value, _K0, _K9)),
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<
+				Exclude<
+					T.Statement,
+					| T.AmbientDeclaration
+					| T.ExportStatement
+					| T.ImportAlias
+					| T.ImportStatement
+					| T.InterfaceDeclaration
+					| T.InternalModule
+					| T.LexicalDeclaration
+					| T.Module
+					| T.TypeAliasDeclaration
+					| T.UsingDeclaration
+				>
+			>(value, _K0, _K9)
+		),
 		[]
 	);
 }
@@ -3150,7 +3241,23 @@ export function coerceToWhileStatement(input: T.WhileStatement.Loose): ReturnTyp
 
 export function resolveDoStatement_body(value: T.DoStatement.LooseConfig['body']): Admit<T.DoStatement['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.SingleStatement>(value, _K0, _K9)),
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<
+				Exclude<
+					T.Statement,
+					| T.AmbientDeclaration
+					| T.ExportStatement
+					| T.ImportAlias
+					| T.ImportStatement
+					| T.InterfaceDeclaration
+					| T.InternalModule
+					| T.LexicalDeclaration
+					| T.Module
+					| T.TypeAliasDeclaration
+					| T.UsingDeclaration
+				>
+			>(value, _K0, _K9)
+		),
 		[]
 	);
 }
@@ -3238,7 +3345,23 @@ export function resolveWithStatement_object(
 
 export function resolveWithStatement_body(value: T.WithStatement.LooseConfig['body']): Admit<T.WithStatement['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.SingleStatement>(value, _K0, _K9)),
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<
+				Exclude<
+					T.Statement,
+					| T.AmbientDeclaration
+					| T.ExportStatement
+					| T.ImportAlias
+					| T.ImportStatement
+					| T.InterfaceDeclaration
+					| T.InternalModule
+					| T.LexicalDeclaration
+					| T.Module
+					| T.TypeAliasDeclaration
+					| T.UsingDeclaration
+				>
+			>(value, _K0, _K9)
+		),
 		[]
 	);
 }
@@ -3473,7 +3596,9 @@ export function resolveLabeledStatement_body(
 	value: T.LabeledStatement.LooseConfig['body']
 ): Admit<T.LabeledStatement['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.StatementWithoutDeclaration>(value, _K0, _K13)),
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<Exclude<T.Statement, T.Declaration | T.ExportStatement | T.ImportStatement>>(value, _K0, _K13)
+		),
 		[]
 	);
 }
@@ -3525,7 +3650,9 @@ export function resolveSwitchCase_statements(
 	value: T.SwitchCase.LooseConfig['statements']
 ): Admit<T.SwitchCase['_statements']> {
 	return listStorage(
-		_resolveKindEnumItems(value, [], (_v) => _resolveMany<T.CaseClauseStatement>(_v, _K0, _K15)),
+		_resolveKindEnumItems(value, [], (_v) =>
+			_resolveMany<Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>>(_v, _K0, _K15)
+		),
 		(item) => coerceMixedEnumStorage(item, [])
 	);
 }
@@ -3559,7 +3686,9 @@ export function coerceToSwitchDefault(...input: T.SwitchDefault.LooseArgs): Retu
 	})();
 	return F.buildSwitchDefault(
 		...(listStorage(
-			_resolveKindEnumItems(_elems, [], (_v) => _resolveMany<T.CaseClauseStatement>(_v, _K0, _K15)),
+			_resolveKindEnumItems(_elems, [], (_v) =>
+				_resolveMany<Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>>(_v, _K0, _K15)
+			),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildSwitchDefault>)
 	);
@@ -9659,7 +9788,7 @@ export function resolveClassBodyMemberMethod_decorators(
 export function resolveClassBodyMemberMethod_methodDefinition(
 	value: T.ClassBodyMemberMethod.LooseConfig['methodDefinition']
 ): Admit<T.ClassBodyMemberMethod['_method_definition']> {
-	return _resolveOne<T.MethodDefinitionClassBodyMemberMethod>(
+	return _resolveOne<T.MethodDefinition | T.ConstructorDeclaration>(
 		value,
 		_K2,
 		_super_method_definition_class_body_member_method

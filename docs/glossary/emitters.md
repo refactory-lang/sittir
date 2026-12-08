@@ -2088,6 +2088,8 @@ supplied by `emitSeparatedListFrom`.
 // options-leading overload, not the rest tuple).
 ```
 
+`_wrapElementKinds` names each wrapper kind's element kind, and is read only to ask whether that element kind is itself in `_wrapKindIds`. A supertype copy (`shared.ts::isSupertypeCopy`) never is, so a wrapper whose element kind is one gets no row and the copy's name stays out of the module.
+
 `_wrapOptionalSoleKinds` names the direct wrapper kinds whose sole slot is optional. `_wrapArray` given an empty array for one of them builds the wrapper with no children rather than an empty inner elements node, which is the same optional-slot rule applied through the wrapper (`arguments: []` on a call).
 
 #### spread and array kinds build through their coercer
@@ -5489,6 +5491,8 @@ nodes and names the variants; `slotElementKinds` reads the kinds alone.
  */
 ```
 
+A supertype copy (`shared.ts::isSupertypeCopy`) falls in no category, so no type is declared for it. An authored supertype's subtypes pass through `shared.ts::subtypesThroughCopies`, so one that lists a copy lists the copy's members in its place.
+
 #### body
 
 ```text
@@ -5531,7 +5535,7 @@ nodes and names the variants; `slotElementKinds` reads the kinds alone.
 
 ### `packages/codegen/src/emitters/types.ts::emitKindsModule`
 
-The grammar's `kinds.ts`: the runtime kind-id enum `TSKindId` alone, frozen, so a module that needs kind ids at run time (the guards, the descriptor) imports a few kilobytes rather than the types module. The `ERROR` kind's member (`TSKindId.Error`) is followed by a `satisfies typeof ERROR_KIND_ID` check, so a grammar whose `TSKindId` holds another value fails its own type-check; `kind_ids.rs`'s const assert is the Rust side of the same check. `types.ts` imports the enum from it and re-exports it, so `TSKindId` has one declaration, and every generated module that reads kind ids at run time imports this module.
+The grammar's `kinds.ts`: the runtime kind-id enum `TSKindId` alone, frozen, so a module that needs kind ids at run time (the guards, the descriptor) imports a few kilobytes rather than the types module. The `ERROR` kind's member (`TSKindId.Error`) is followed by a `satisfies typeof ERROR_KIND_ID` check, so a grammar whose `TSKindId` holds another value fails its own type-check; `kind_ids.rs`'s const assert is the Rust side of the same check. `types.ts` imports the enum from it and re-exports it, so `TSKindId` has one declaration, and every generated module that reads kind ids at run time imports this module. A row that names a copy no node carries (`kind-discriminant.ts::isHiddenCopyEntry`) gets no member; `emitKindIdEnumAndLookups` takes the same rows, so `KIND_NAMES`, `KIND_DISPLAY_NAMES` and `kindIdFromName` leave it out too.
 
 ### `packages/codegen/src/emitters/types.ts::emitKindIdEnumAndLookups`
 
@@ -13303,7 +13307,7 @@ The text leaves one slot admits: the slot's node-stored values whose kind is a p
 
 ### `packages/codegen/src/emitters/factories.ts::strictNodeExpectation`
 
-What a strict slot expects in place of a string, or `undefined` when a string is a legal strict value. A slot with text leaves (`textLeaves`) names their builders (`buildStringOpen(…)`); otherwise a slot with at least one node-stored value and no `literal`-stored value names the built types it stores (`a built Expression / ExpressionList`). A `literal` value's text is its stored form, and a slot with no node value stores kind ids or verbatim text, so neither takes the guard. The same predicate decides the `rejectBareText` import.
+What a strict slot expects in place of a string, or `undefined` when a string is a legal strict value. A slot with text leaves (`textLeaves`) names their builders (`buildStringOpen(…)`); otherwise a slot with at least one node-stored value and no `literal`-stored value names the built types it stores (`a built Expression / ExpressionList`), a supertype copy among them as its source narrowed (`shared.ts::narrowedTypeText`). A `literal` value's text is its stored form, and a slot with no node value stores kind ids or verbatim text, so neither takes the guard. The same predicate decides the `rejectBareText` import.
 
 ### `packages/codegen/src/emitters/factories.ts::bareTextExpectation`
 
@@ -14574,6 +14578,10 @@ One entry of the kind discriminant enum.
 
 The `TSKindId` row of a catalog row a node carries as its stamp (`AssembledNodeBase.kindEntry`): the row with the same id and catalog key, which adds the member name the enum spells it with. An emitter that holds a node reads its kind id this way rather than re-resolving the node's name (`findKindEntry`). A stamp with no member throws, since every catalog row is a member.
 
+### `packages/codegen/src/emitters/kind-discriminant.ts::isHiddenCopyEntry`
+
+Whether a kind row names a copy no node carries: a row stamped `copy` (`dsl/symbol-table.ts::stampCopies`) that the parser marks `hidden`. That is a supertype copy, a copy of a hidden rule that tree-sitter keeps transparent, or a repeat helper of either. The generated TypeScript gives such a row no name: `TSKindId`, `KIND_NAMES`, `KIND_DISPLAY_NAMES` and `kindIdFromName` leave it out, and a table keyed by kind id spells its id as a bare number. A copy shown under its source's name or another visible name is not hidden: nodes carry its id, and it keeps its row.
+
 ### `packages/codegen/src/emitters/kind-id-rust.ts::EmitKindIdRustConfig`
 
 The options the Rust kind-id emitter takes.
@@ -15477,6 +15485,46 @@ Joins a parameter, argument or row entry after an existing list. When the list i
 ### `packages/codegen/src/emitters/shared.ts::countLeastOf`
 
 A count slot's least count: 1 when its keyword repeats at least once (`keywordPresenceIsNonEmptyRepeat`), else 0. The factories' `countStorage` call and the native slot attribute's `least` (`slotAttr`) both take it from here, so a build and the native decode of a snapshot refuse the same counts.
+
+### `packages/codegen/src/emitters/shared.ts::isSupertypeCopy`
+
+Whether a node is a copy of a supertype: a declared supertype (`isDeclaredSupertype`) with a `splitFrom`. Among declared supertypes it is the complement of `isAuthoredSupertype`. Tree-sitter never shows a supertype as a node, so no generated name comes from such a copy: a slot that holds one is typed as its source narrowed (`narrowedTypeText`), and an authored supertype that lists one lists the copy's members in its place (`subtypesThroughCopies`).
+
+### `packages/codegen/src/emitters/shared.ts::SupertypeCopyNarrowing`
+
+How a supertype copy narrows the supertype it copies: the `source`, the first node up its `splitFrom` chain that is no supertype copy; the kinds of the source the copy leaves out (`excluding`); and the kinds the copy holds that the source does not (`including`, members the copy shows under another name). Each list names the fewest kinds that cover the difference (`namedCoverOf`), sorted.
+
+### `packages/codegen/src/emitters/shared.ts::subtypeNodesOf`
+
+A supertype node's subtypes as nodes, each name resolved as written or with a leading underscore, as the supertype unions resolve them. A node that is no supertype has none.
+
+### `packages/codegen/src/emitters/shared.ts::leafKindsOf`
+
+The kinds a node stands for at the bottom of its supertype tree: the node itself when it is no supertype, else the leaf kinds of each of its subtypes (`subtypeNodesOf`), visiting each node once.
+
+### `packages/codegen/src/emitters/shared.ts::namedCoverOf`
+
+The fewest kinds that cover a set of leaf kinds within a supertype's tree, sorted. A subtype whose leaf kinds all lie in the set is named whole when it can be named: a kind that is no supertype, or a declared supertype that is no supertype copy. Otherwise the walk descends into its subtypes.
+
+### `packages/codegen/src/emitters/shared.ts::narrowingOf`
+
+Derives a kind's `SupertypeCopyNarrowing`, none unless the kind is a supertype copy. `excluding` covers the source's leaf kinds the copy lacks, within the source's tree; `including` covers the copy's leaf kinds the source lacks, within the copy's tree.
+
+### `packages/codegen/src/emitters/shared.ts::supertypeCopyNarrowing`
+
+A kind's `SupertypeCopyNarrowing` (`narrowingOf`), derived once per node map and kept.
+
+### `packages/codegen/src/emitters/shared.ts::narrowedTypeText`
+
+A supertype copy's type as TypeScript prints it: `Exclude<Source, A | B>` over the kinds it leaves out, or the source alone when it leaves none, then `| C` for each kind it adds. It is parenthesised when it adds any, so an array suffix applies to the whole. Every name takes `prefix`, the one the module names types by: `''` in types.ts, `'T.'` elsewhere. A kind that is no supertype copy has none.
+
+### `packages/codegen/src/emitters/shared.ts::subtypesThroughCopies`
+
+A supertype's subtype names with each supertype copy replaced by the copy's own subtypes, recursively, in order and without repeats. The types emitter declares an authored supertype's union and scoped kind enum from it: a supertype copy has no type of its own, and its narrowed form would name the union being declared.
+
+### `packages/codegen/src/emitters/shared.ts::nodeTypeText`
+
+The type a node slot value prints as: a supertype copy narrowed (`narrowedTypeText`), else the kind's type name under `prefix`, or the kind's quoted name when the type name is no identifier. The slot printers of the types and factories emitters share it.
 
 ### `packages/codegen/src/typecheck.ts::TypeCheckDiagnostic`
 

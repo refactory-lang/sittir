@@ -1525,8 +1525,40 @@ export function objectStatementBlock$with$terminator(this: WithMembers, ...args:
 	return callSetter(this, 'terminator', args);
 }
 
-export function buildElseClause<V extends Admit<T.SingleStatement>>(value: V & RefuseUndeclared<V>): T.ElseClause.Bound;
-export function buildElseClause(value: Admit<T.SingleStatement>): T.ElseClause.Bound {
+export function buildElseClause<
+	V extends Admit<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>
+>(value: V & RefuseUndeclared<V>): T.ElseClause.Bound;
+export function buildElseClause(
+	value: Admit<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>
+): T.ElseClause.Bound {
 	const _body = kindIdStorage<NonNullable<T.ElseClause['_body']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'else_clause', { body: _body });
@@ -1556,8 +1588,27 @@ function buildElseClause$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'body':
-			return applySetter(args, (value: Admit<NonNullable<T.SingleStatement>>) =>
-				rebuilt(node, handle, () => buildElseClause(value))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						NonNullable<
+							Exclude<
+								T.Statement,
+								| T.AmbientDeclaration
+								| T.ExportStatement
+								| T.ImportAlias
+								| T.ImportStatement
+								| T.InterfaceDeclaration
+								| T.InternalModule
+								| T.LexicalDeclaration
+								| T.Module
+								| T.TypeAliasDeclaration
+								| T.UsingDeclaration
+							>
+						>
+					>
+				) => rebuilt(node, handle, () => buildElseClause(value))
 			);
 	}
 	throw new Error(`else_clause has no $with.${setter}`);
@@ -1632,8 +1683,26 @@ function buildIfStatement$with(node: Held, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildIfStatement({ ...config, condition: value }))
 			);
 		case 'consequence':
-			return applySetter(args, (value: Admit<T.IfConsequence>) =>
-				rebuilt(node, handle, () => buildIfStatement({ ...config, consequence: value }))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						Exclude<
+							T.Statement,
+							| T.AmbientDeclaration
+							| T.EmptyStatement
+							| T.ExportStatement
+							| T.ImportAlias
+							| T.ImportStatement
+							| T.InterfaceDeclaration
+							| T.InternalModule
+							| T.LexicalDeclaration
+							| T.Module
+							| T.TypeAliasDeclaration
+							| T.UsingDeclaration
+						>
+					>
+				) => rebuilt(node, handle, () => buildIfStatement({ ...config, consequence: value }))
 			);
 		case 'alternative':
 			return hoistedWith(
@@ -2893,10 +2962,12 @@ export function objectSwitchCase$with$statements(this: WithMembers, ...args: unk
 	return callSetter(this, 'statements', args);
 }
 
-export function buildSwitchDefault<A extends Admit<T.CaseClauseStatement[]>>(
-	...children: A & RefuseUndeclared<A>
-): T.SwitchDefault.Bound;
-export function buildSwitchDefault(...children: Admit<T.CaseClauseStatement[]>): T.SwitchDefault.Bound {
+export function buildSwitchDefault<
+	A extends Admit<Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>[]>
+>(...children: A & RefuseUndeclared<A>): T.SwitchDefault.Bound;
+export function buildSwitchDefault(
+	...children: Admit<Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>[]>
+): T.SwitchDefault.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchDefault, children);
 	const _statements = children;
 	const handle = currentHandle();
@@ -2927,8 +2998,10 @@ function buildSwitchDefault$with(node: Held, setter: string, args: readonly unkn
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'statements':
-			return applySetter(args, (...vs: Admit<T.CaseClauseStatement>[]) =>
-				rebuilt(node, handle, () => buildSwitchDefault(...restItems('statements', vs)))
+			return applySetter(
+				args,
+				(...vs: Admit<Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>>[]) =>
+					rebuilt(node, handle, () => buildSwitchDefault(...restItems('statements', vs)))
 			);
 	}
 	throw new Error(`switch_default has no $with.${setter}`);
@@ -17776,7 +17849,7 @@ function buildClassBodyMemberMethod$with(node: Held, setter: string, args: reado
 				TSKindId.Decorator
 			);
 		case 'methodDefinition':
-			return applySetter(args, (value: Admit<T.MethodDefinitionClassBodyMemberMethod>) =>
+			return applySetter(args, (value: Admit<T.MethodDefinition | T.ConstructorDeclaration>) =>
 				rebuilt(node, handle, () => buildClassBodyMemberMethod({ ...config, methodDefinition: value }, options))
 			);
 		case 'terminator':
