@@ -206,3 +206,24 @@ Today's chunks, as the census counted them: 2,574.
 | copy all | 28.3 (28.2–30.5) | 1.90 | 13.4 |
 | slice (again) | 14.6 (14.5–15.2) | 0.98 | – |
 
+
+## candidates.mts, K and K2 against A, C and Ti (ORDER=A,C,Ti,K2,K)
+
+## matter.js
+| candidate | words per cell | kind and span, ns (median, range) | ÷ A | with text, ns (median, range) | ÷ A |
+|---|---|---|---|---|---|
+| A | 4.64 (1.12 in cells, 3.52 beside) | 17.5 (17.3–17.7) | 1.00 | 24.1 (23.7–24.4) | 1.00 |
+| C | 3.00 (1.00 in cells, 2.00 beside) | 5.1 (4.9–5.2) | 0.29 | 16.5 (15.8–16.8) | 0.68 |
+| Ti | 3.00 (1.00 in cells, 2.00 beside) | 7.5 (7.3–7.6) | 0.43 | 17.5 (17.1–17.9) | 0.73 |
+| K2 | 2.77 (1.00 in cells, 1.77 beside) | 9.8 (9.6–9.9) | 0.56 | 19.3 (18.7–19.7) | 0.80 |
+| K | 2.00 (1.00 in cells, 1.00 beside) | 41.3 (40.7–42.3) | 2.37 | 48.1 (46.7–48.7) | 2.00 |
+| A (again) | 4.64 (1.12 in cells, 3.52 beside) | 17.4 (17.1–17.6) | 1.00 | 24.3 (23.7–25.0) | 1.01 |
+## next.js
+| candidate | words per cell | kind and span, ns (median, range) | ÷ A | with text, ns (median, range) | ÷ A |
+|---|---|---|---|---|---|
+| A | 4.80 (1.07 in cells, 3.74 beside) | 17.8 (17.4–17.8) | 1.00 | 26.1 (25.8–26.5) | 1.00 |
+| C | 3.00 (1.00 in cells, 2.00 beside) | 5.4 (5.3–5.4) | 0.30 | 19.3 (18.8–19.5) | 0.74 |
+| Ti | 3.00 (1.00 in cells, 2.00 beside) | 7.6 (7.5–8.0) | 0.43 | 19.5 (19.2–20.8) | 0.75 |
+| K2 | 2.76 (1.00 in cells, 1.76 beside) | 10.8 (10.5–11.0) | 0.60 | 22.0 (20.9–22.1) | 0.84 |
+| K | 2.00 (1.00 in cells, 1.00 beside) | 41.6 (41.2–43.6) | 2.34 | 47.9 (47.0–50.3) | 1.84 |
+| A (again) | 4.80 (1.07 in cells, 3.74 beside) | 18.1 (17.3–18.5) | 1.02 | 26.6 (25.7–27.2) | 1.02 |

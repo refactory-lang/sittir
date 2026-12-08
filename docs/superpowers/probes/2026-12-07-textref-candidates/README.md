@@ -167,6 +167,8 @@ On malformed source every candidate saves about a tenth: an error region keeps i
 
 ## Memory as allocated
 
+This section and E's placement below measure an engine per file, as the census does, and the figures below their premise fall: one engine keeps one word chunk open for every read, so reads share chunks ("With every read live", below). The written words above count the side record's `source` word as removed, which a shared chunk cannot give (see there).
+
 A read takes chunks of 2^14 words (64 KiB) of its own: `arena.mts` counts each candidate's chunks read by read, and, in a process per candidate, allocates them as `Uint32Array`s, writes each read's words, holds them all and reads what that added, three processes each. Today's chunks it counts agree with the census's (3,004 against 3,004 on matter.js, 6,601 against 6,600 on next.js, 2,566 against 2,574 halved).
 
 | candidate | matter.js: chunks | RSS per tree, KiB | heapUsed + arrayBuffers per tree, KiB | next.js: chunks | RSS | heapUsed + arrayBuffers | halved: chunks | RSS | heapUsed + arrayBuffers |
@@ -191,6 +193,32 @@ A leaf's first `$text()` returns a slice of its read's source string today, whic
 | next.js | 231,286 of 1,015,578 (22.8%) | 14.9 (14.5–17.4; again 14.6) | 23.0 (21.9–24.2) | 1.54 | 35.3 | 28.3 (28.2–30.5) | 1.90 |
 
 Copying on the first ask costs about 34 to 35 ns for each leaf it copies, 7.5 to 8.1 ns a leaf over all leaves; the second-ask copy the memo makes today costs the same per copy, later. A text reference whose bytes do not pin the source string, or a copy made only when a text outlives its tree, would avoid paying it on every first ask; neither is measured.
+
+## With every read live
+
+`chunks.mts` (`chunks.md`) streams each read's words through the shared open chunk the engine's writer keeps, in the corpus's order, with an allocation longer than a chunk in one of its own, and checks today's word chunks against the engine's (`../2026-12-07-textref-census/chunk-numbers.jsonl`): within 0.1% on every well-formed corpus, 9% under on matter.js halved, whose large error-region allocations leave tails it does not model. A shared chunk names no source, so the side record's `source` word stays in every placement but b″, whose chunks hold one read's words.
+
+| placement | chunk numbers, matter.js / next.js / cargo registry (today 1,583 / 3,278 / 48,333) | written words ÷ today, matter.js |
+|---|---|---|
+| C, 2-word entries in the shared word chunks | 1,233 / 2,550 / 35,168 | 0.657 |
+| E, b′: 2-word entries in sized chunks of each read's own | 3,589 / 7,972 / 51,975 | 0.657 |
+| E, entry chunks shared by reads | 1,234 / 2,550 / 35,169 | 0.657 |
+| E, b″: two-ended chunks of each read's own (allocated 2.66× / 2.85× / 0.92× today) | 3,272 / 7,188 / 45,117 | 0.601 |
+| K2, entry chunks shared by reads | 1,225 / 2,534 / 34,563 | 0.649 |
+| K, entry chunks shared by reads | 1,194 / 2,484 / 33,912 | 0.618 |
+
+## K and K2: a one-word TextRef
+
+`K` drops the kind: its entry is one word, `offset:22 | length:10` (an extended form past it), and its kind is the slot's where the slot admits one leaf kind, else the first of the slot's admitted kinds' whole-text patterns, most-held first, to match its text. `K2` keeps that TextRef and writes the kind's own word before it where the slot admits several leaf kinds; the slot decides which, and no text is matched. Both pass the check on every cell.
+
+| candidate | words per cell | kind and span ÷ A, matter.js / next.js | with text ÷ A |
+|---|---|---|---|
+| C | 3.00 | 0.29 / 0.30 | 0.68 / 0.74 |
+| Ti (E) | 3.00 | 0.43 / 0.43 | 0.73 / 0.75 |
+| K2 | 2.77 / 2.76 | 0.56 / 0.60 | 0.80 / 0.84 |
+| K | 2.00 | 2.37 / 2.34 | 2.00 / 1.84 |
+
+A/A 1.00 to 1.02 (`results.md`). Deciding the kind from text costs K about 34 ns a leaf over Ti.
 
 ## Not measured yet
 

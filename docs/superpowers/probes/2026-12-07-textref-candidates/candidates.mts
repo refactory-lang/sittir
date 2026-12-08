@@ -9,18 +9,31 @@
 // for text: A's rows (its side record's other words exist under every
 // candidate), B's descriptors, C's and the overflow's slice entries, and D0's
 // and D1's header word holding its holder's start; D0s and D1s read that
-// start from the holder's side record, which every candidate keeps. Each candidate runs in its own process, candidates
+// start from the holder's side record, which every candidate keeps. K is a
+// one-word entry with no kind, `offset:22 | length:10` in a read's own chunks,
+// whose kind is its slot's where the slot admits one leaf kind and else the
+// first of the slot's admitted kinds, in the order of how many of its leaves
+// each holds, whose whole-text pattern matches the text; a span that does not
+// fit, or a leaf whose text that decision gets wrong, takes the extended form:
+// the length field all ones, then its start, its length and its kind. K2
+// keeps K's one-word entry, the TextRef, where the slot decides the kind or
+// the cell is captured text, and else writes the kind's own word before it;
+// the slot decides which, and no text is matched. An extended TextRef is the
+// length field all ones, then its start and its length. Each candidate runs in its own process, candidates
 // alternating in order across rounds, with the control run twice (A/A).
 // Prints words per cell and nanoseconds per acquisition.
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { type Cells, load } from './cells.mts';
+import { modelOf } from '../2026-12-07-textref-census/slot-contract.mjs';
 
 const CHUNK_SHIFT = 14;
 const CHUNK_WORDS = 1 << CHUNK_SHIFT;
 const LEAF = 1;
 const TEXT = 3;
-const CANDIDATES = ['A', 'B', 'C', 'D0', 'D1', 'D0s', 'D1s', 'T1', 'T2', 'Ti'] as const;
+const CANDIDATES = ['A', 'B', 'C', 'D0', 'D1', 'D0s', 'D1s', 'T1', 'T2', 'Ti', 'K', 'K2'] as const;
+const K_LENGTH = 10;
+const K_EXTENDED = (1 << K_LENGTH) - 1;
 const KIND_MASK = 0x1ff;
 const LENGTH_SHIFT = 9;
 type Candidate = (typeof CANDIDATES)[number];
@@ -72,6 +85,35 @@ const holdersOf = (cells: Cells) => {
 	}
 	return [...of.values()];
 };
+
+const decidersOf = (grammar: string, cells: Cells): ((slot: number, text: string) => number) => {
+	const { nodes, names } = modelOf(grammar);
+	const storage = (name: string) => {
+		const node = nodes.get(name);
+		return node?.modelType === 'alias' ? nodes.get(node.aliasStorage) : node;
+	};
+	const regexOf = (id: number): RegExp | undefined => {
+		const match = storage(names.get(String(id)))?.leafPattern?.match(/^\/(.*)\/([a-z]*)$/s);
+		return match ? new RegExp(match[1], match[2]) : undefined;
+	};
+	const counts = cells.slotKinds.map(() => new Map<number, number>());
+	for (let i = 0; i < cells.kind.length; i++) if (!cells.text[i]) counts[cells.slot[i]!]!.set(cells.kind[i]!, (counts[cells.slot[i]!]!.get(cells.kind[i]!) ?? 0) + 1);
+	const ordered = cells.slotKinds.map((kinds, slot) =>
+		[...kinds]
+			.sort((a, b) => (counts[slot]!.get(b) ?? 0) - (counts[slot]!.get(a) ?? 0))
+			.flatMap((id) => {
+				const regex = regexOf(id);
+				return regex ? [[id, regex] as const] : [];
+			})
+	);
+	return (slot, text) => {
+		const list = ordered[slot]!;
+		for (let k = 0; k < list.length; k++) if (list[k]![1].test(text)) return list[k]![0];
+		return -1;
+	};
+};
+
+let decide: (slot: number, text: string) => number = () => -1;
 
 const build = (candidate: Candidate, cells: Cells): Layout => {
 	const words = new Words();
@@ -175,6 +217,34 @@ const build = (candidate: Candidate, cells: Cells): Layout => {
 				words.set(e + 1, cells.start[i]!);
 				extraWords += 2;
 				words.set(at + word, e << 2);
+			} else if (candidate === 'K') {
+				const decided = cells.text[i] ? 0 : kinds.length === 1 ? kinds[0]! : decide(cells.slot[i]!, cells.sources[source]!.slice(cells.start[i]!, cells.end[i]!));
+				const fits = cells.start[i]! < 1 << 22 && length < K_EXTENDED && decided === (cells.text[i] ? 0 : cells.kind[i]!);
+				const e = words.alloc(fits ? 1 : 4, source, SLICES);
+				if (fits) words.set(e, (cells.start[i]! << K_LENGTH) | length);
+				else {
+					words.set(e, K_EXTENDED);
+					words.set(e + 1, cells.start[i]!);
+					words.set(e + 2, length);
+					words.set(e + 3, cells.text[i] ? 0 : cells.kind[i]!);
+				}
+				extraWords += fits ? 1 : 4;
+				words.set(at + word, e << 2);
+			} else if (candidate === 'K2') {
+				const withKind = !cells.text[i] && kinds.length !== 1;
+				const fits = cells.start[i]! < 1 << 22 && length < K_EXTENDED;
+				const size = (withKind ? 1 : 0) + (fits ? 1 : 3);
+				const e = words.alloc(size, source, SLICES);
+				if (withKind) words.set(e, cells.kind[i]!);
+				const ref = e + (withKind ? 1 : 0);
+				if (fits) words.set(ref, (cells.start[i]! << K_LENGTH) | length);
+				else {
+					words.set(ref, K_EXTENDED);
+					words.set(ref + 1, cells.start[i]!);
+					words.set(ref + 2, length);
+				}
+				extraWords += size;
+				words.set(at + word, e << 2);
 			} else if (candidate === 'D0' || candidate === 'D0s') {
 				const single = cells.text[i] || kinds.length === 1;
 				if (single && length < 1 << 14 && offset < 1 << 16) words.set(at + word, (((length << 16) | offset) << 2) | LEAF);
@@ -198,7 +268,7 @@ const build = (candidate: Candidate, cells: Cells): Layout => {
 		out[2] = out[1]! + (load(ref) >>> LENGTH_SHIFT);
 		return chunkSource[chunk]!;
 	};
-	const { slotKinds, slot, text } = cells;
+	const { slotKinds, slot, text, sources } = cells;
 	const acquire: Record<Candidate, (i: number, out: Uint32Array) => number> = {
 		A: (i, out) => {
 			const h = holder[i]!;
@@ -345,6 +415,47 @@ const build = (candidate: Candidate, cells: Cells): Layout => {
 			out[1] = load(e + 1);
 			out[2] = out[1]! + (head >>> LENGTH_SHIFT);
 			return chunkSource[chunk]!;
+		},
+		K: (i, out) => {
+			const e = load(holder[i]! + cell[i]!) >>> 2;
+			const chunk = e >>> CHUNK_SHIFT;
+			if (chunkKind[chunk] !== SLICES) throw new Error('a whole entry');
+			const source = chunkSource[chunk]!;
+			const w = load(e);
+			if ((w & K_EXTENDED) === K_EXTENDED) {
+				out[1] = load(e + 1);
+				out[2] = out[1]! + load(e + 2);
+				out[0] = load(e + 3);
+				return source;
+			}
+			out[1] = w >>> K_LENGTH;
+			out[2] = out[1]! + (w & K_EXTENDED);
+			if (text[i]) out[0] = 0;
+			else {
+				const kinds = slotKinds[slot[i]!]!;
+				out[0] = kinds.length === 1 ? kinds[0]! : decide(slot[i]!, sources[source]!.slice(out[1]!, out[2]!));
+			}
+			return source;
+		},
+		K2: (i, out) => {
+			let e = load(holder[i]! + cell[i]!) >>> 2;
+			const chunk = e >>> CHUNK_SHIFT;
+			if (chunkKind[chunk] !== SLICES) throw new Error('a whole entry');
+			if (text[i]) out[0] = 0;
+			else {
+				const kinds = slotKinds[slot[i]!]!;
+				if (kinds.length === 1) out[0] = kinds[0]!;
+				else out[0] = load(e++);
+			}
+			const w = load(e);
+			if ((w & K_EXTENDED) === K_EXTENDED) {
+				out[1] = load(e + 1);
+				out[2] = out[1]! + load(e + 2);
+			} else {
+				out[1] = w >>> K_LENGTH;
+				out[2] = out[1]! + (w & K_EXTENDED);
+			}
+			return chunkSource[chunk]!;
 		}
 	};
 	return { words, holder, cell, cellWords, extraWords, acquire: acquire[candidate] };
@@ -379,6 +490,7 @@ const time = (layout: Layout, cells: Cells, withText: boolean): number => {
 
 const [grammar, tsv, list, ...rest] = process.argv.slice(2);
 const cells = load(grammar!, tsv!, list!);
+decide = decidersOf(grammar!, cells);
 if (rest[0] === '--one') {
 	const candidate = rest[1] as Candidate;
 	const rounds = Number(rest[2]);
@@ -399,7 +511,7 @@ if (rest[0] === '--one') {
 } else {
 	const rounds = Number(rest[0] ?? 5);
 	const self = fileURLToPath(import.meta.url);
-	const order: Candidate[] = [...((process.env.ORDER?.split(',') as Candidate[] | undefined) ?? ['A', 'B', 'C', 'D0', 'D1', 'D0s', 'D1s', 'T1', 'T2', 'Ti']), 'A'];
+	const order: Candidate[] = [...((process.env.ORDER?.split(',') as Candidate[] | undefined) ?? ['A', 'B', 'C', 'D0', 'D1', 'D0s', 'D1s', 'T1', 'T2', 'Ti', 'K', 'K2']), 'A'];
 	const results = new Map<string, { spans: number[]; texts: number[]; words: string }>();
 	for (let round = 0; round < rounds; round++) {
 		const sequence = round % 2 === 0 ? order : [...order].reverse();

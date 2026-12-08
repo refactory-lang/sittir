@@ -15,7 +15,10 @@
 //! probe's own `analyze.mjs`. `SITTIR_CENSUS_LEAVES=<file>` also writes each
 //! leaf and captured-text cell's facts, one line each, for the lookup probe
 //! of the text-reference candidates, and `SITTIR_CENSUS_READS=<file>` each
-//! read's words by what holds them.
+//! read's words by what holds them. `read_chunk_numbers`, run the same way
+//! with `--exact read_chunk_numbers`, reads every source into one engine and
+//! appends the chunks it then holds, by what they hold; `SITTIR_CENSUS_SOURCES`
+//! may there name several specs, comma-separated.
 #![cfg(feature = "arena")]
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -135,6 +138,11 @@ struct TextRefCensus {
     /// Records whose run holds a trivia or unnamed row: a run that stays when
     /// a leaf's row and the record entries leave it.
     runs_kept: u64,
+    /// Allocations longer than a chunk, each of which takes a chunk of its
+    /// own sized to it, leaving the chunk reads share open: their count and
+    /// their words.
+    own_chunks: u64,
+    own_chunk_words: u64,
     /// Reads whose side records name more than one source chunk.
     reads_with_several_sources: u64,
     /// The source chunk every side record names, for the read being walked.
@@ -157,7 +165,8 @@ struct TextRefCensus {
 /// A read's words by what holds them, the difference of the tally across
 /// the read's walk: its chunks' written words and capacity, its records,
 /// side records and list runs, each side-record field's words, the run's
-/// record entries and rows by role, and its extra and error records.
+/// record entries and rows by role, its extra and error records, and its
+/// leaf and captured-text cells.
 #[derive(Default, serde::Serialize)]
 struct ReadWords {
     source: usize,
@@ -174,6 +183,10 @@ struct ReadWords {
     runs_kept: u64,
     records_extra: u64,
     records_error: u64,
+    leaf_cells: u64,
+    text_cells: u64,
+    own_chunks: u64,
+    own_chunk_words: u64,
 }
 
 impl ReadWords {
@@ -197,6 +210,10 @@ impl ReadWords {
             runs_kept: tally.textref.runs_kept,
             records_extra: tally.records_extra,
             records_error: tally.records_error,
+            leaf_cells: tally.leaf_cells.values().map(|count| count.n).sum(),
+            text_cells: tally.textref.text_lengths.values().sum(),
+            own_chunks: tally.textref.own_chunks,
+            own_chunk_words: tally.textref.own_chunk_words,
         }
     }
 
@@ -220,7 +237,19 @@ impl ReadWords {
         self.runs_kept -= before.runs_kept;
         self.records_extra -= before.records_extra;
         self.records_error -= before.records_error;
+        self.leaf_cells -= before.leaf_cells;
+        self.text_cells -= before.text_cells;
+        self.own_chunks -= before.own_chunks;
+        self.own_chunk_words -= before.own_chunk_words;
         self
+    }
+}
+
+/// Notes an allocation of `words` words that takes a chunk of its own.
+fn note_allocation(tally: &mut Tally, words: u64) {
+    if words > u64::from(sittir_core::arena::CHUNK_WORDS) {
+        tally.textref.own_chunks += 1;
+        tally.textref.own_chunk_words += words;
     }
 }
 
@@ -414,6 +443,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
     let record_shape = if kind == KindId::ERROR { None } else { SHAPES.with(|shapes| (shapes.borrow().as_ref().expect("shapes"))(kind)) };
     let header_only = record_shape.is_none_or(|shape| shape.cells.is_empty());
     tally.records.add(u64::from(record_shape.map_or(2, |shape| shape.words.max(2))));
+    note_allocation(tally, u64::from(record_shape.map_or(2, |shape| shape.words.max(2))));
     *tally.textref.record_layouts.entry(record_shape.map_or("no shape", layout_agreement)).or_default() += 1;
     if header_only {
         tally.records_header_only += 1;
@@ -443,6 +473,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
         let len = u32::try_from(written.len()).expect("a side record within a chunk");
         assert_eq!(arena.words(side_at, len).expect("the side record's words"), written.as_slice(), "the side record at {side_at:?} reads back as its encoder writes it");
         tally.side_encoded_words += u64::from(len);
+        note_allocation(tally, u64::from(len));
         side_words(&side, header_only, extra, kind == KindId::ERROR, tally);
     }
     let word_of: Vec<usize> = std::iter::once(0).chain(side.run.iter().scan(0, |word, run_entry| {
@@ -470,6 +501,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                     let list = ListCell::of_word(CellWord(words[0]), arena).expect("a list cell");
                     if list.len > 0 {
                         tally.list_runs.add(1 + u64::from(list.len) * u64::from(item_width));
+                        note_allocation(tally, 1 + u64::from(list.len) * u64::from(item_width));
                     }
                     let mut items = Vec::new();
                     for item in list.items(arena, item_width).expect("list items") {
@@ -1003,6 +1035,68 @@ fn a_read_writes_the_sides_it_placed_on_a_record_once_leaving_no_word_unattribut
     let attributed = tally.records.words + tally.side_records.words + tally.side_rows.words + tally.side_row_runs.words + tally.list_runs.words + tally.link_records.words + tally.read_sides.words;
     assert_eq!(tally.side_rows.n, 2, "each statement's two comments are rows of one side record of rows");
     assert_eq!(attributed, tally.chunk_words, "every word the read wrote is a live entry's");
+}
+
+/// The chunks one engine holds once every source of a corpus is read into it
+/// and none is released, by what they hold.
+#[derive(Default, serde::Serialize)]
+struct ChunkNumbers {
+    grammar: String,
+    corpus: String,
+    reads: u64,
+    source_bytes: u64,
+    read_word_chunks: u64,
+    read_words_written: u64,
+    read_word_capacity: u64,
+    other_word_chunks: u64,
+    string_chunks: u64,
+    string_capacity: u64,
+}
+
+fn chunk_numbers<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, name: &str, corpus: &str, sources: &[(String, String)]) -> ChunkNumbers {
+    let mut engine = Engine::new(grammar, options()).expect("an engine");
+    let mut numbers = ChunkNumbers { grammar: name.to_string(), corpus: corpus.to_string(), ..ChunkNumbers::default() };
+    for (_, source) in sources {
+        engine.parse_records::<N>(source).expect("a read");
+        numbers.reads += 1;
+        numbers.source_bytes += source.len() as u64;
+    }
+    let built = engine.written().built();
+    let arena: &dyn ArenaRead = &*built;
+    for n in 1..MAX_CHUNKS {
+        if let Some(chunk) = arena.chunk(n) {
+            if arena.parsed_chunk(n) {
+                numbers.read_word_chunks += 1;
+                numbers.read_words_written += chunk.iter().rposition(|&word| word != 0).map_or(0, |last| last + 1) as u64;
+                numbers.read_word_capacity += chunk.len() as u64;
+            } else {
+                numbers.other_word_chunks += 1;
+            }
+        } else if let Some(bytes) = arena.string_chunk(n) {
+            numbers.string_chunks += 1;
+            numbers.string_capacity += bytes.len() as u64;
+        }
+    }
+    numbers
+}
+
+#[test]
+#[ignore = "a census over corpora named by the environment, run by hand"]
+fn read_chunk_numbers() {
+    let grammar = std::env::var("SITTIR_CENSUS_GRAMMAR").expect("SITTIR_CENSUS_GRAMMAR");
+    let corpus = std::env::var("SITTIR_CENSUS_CORPUS").expect("SITTIR_CENSUS_CORPUS");
+    let sources: Vec<(String, String)> = std::env::var("SITTIR_CENSUS_SOURCES").expect("SITTIR_CENSUS_SOURCES").split(',').flat_map(sources_of).collect();
+    let numbers = match grammar.as_str() {
+        "rust" => chunk_numbers::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &grammar, &corpus, &sources),
+        "typescript" => chunk_numbers::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &grammar, &corpus, &sources),
+        "python" => chunk_numbers::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, &grammar, &corpus, &sources),
+        "regex" => chunk_numbers::<_, sittir_regex::render::AnyNode>(sittir_regex::RegexGrammar, sittir_regex::render::options::defaults, &grammar, &corpus, &sources),
+        "scm" => chunk_numbers::<_, sittir_scm::render::AnyNode>(sittir_scm::ScmGrammar, sittir_scm::render::options::defaults, &grammar, &corpus, &sources),
+        other => panic!("no grammar {other}"),
+    };
+    let mut line = serde_json::to_string(&numbers).expect("json");
+    line.push('\n');
+    std::fs::OpenOptions::new().create(true).append(true).open(std::env::var("SITTIR_CENSUS_OUT").expect("SITTIR_CENSUS_OUT")).expect("out").write_all(line.as_bytes()).expect("write");
 }
 
 #[test]
