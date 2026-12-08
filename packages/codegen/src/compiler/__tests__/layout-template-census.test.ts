@@ -7,7 +7,6 @@ import { runTemplateEmitter } from '../../emitters/templates.ts';
 import { allGrammars } from '../../grammars.ts';
 import type { RenderRule } from '../../types/rule.ts';
 import { STRING, SYMBOL } from '../../types/rule-types.ts';
-import { layoutOf } from '../merge-shape.ts';
 import { AbstractAssembledCompound, isNodeRef, isUnresolvedRef, storageKindOfRef, type AssembledNode } from '../model/node-map.ts';
 import type { NodeMap } from '../types.ts';
 
@@ -135,7 +134,7 @@ async function censusOf(grammar: string): Promise<Census> {
 	const groups = new Map<string, Side[]>();
 	for (const node of nodeMap.nodes.values() as Iterable<AssembledNode>) {
 		if (!(node instanceof AbstractAssembledCompound) || !bodies.has(node.kind)) continue;
-		const key = JSON.stringify(layoutOf(node.renderRule));
+		const key = JSON.stringify(node.templateLayout);
 		groups.set(key, [...(groups.get(key) ?? []), { node, fixed: fixedFieldsOf(node, nodeMap) }]);
 	}
 	const census: Census = { causes: new Set(), third: [] };

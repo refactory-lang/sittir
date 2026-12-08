@@ -67,6 +67,7 @@ export interface NodeModelNode {
 	readonly trailingDelimiter?: ListDelimiter;
 	readonly singleElementNeedsTrailing?: true;
 	readonly separator?: string;
+	readonly templateLayout?: unknown;
 }
 
 export interface NodeModelAlias {
@@ -221,6 +222,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			textLeavesThrough: n.textLeavesThrough ?? [],
 			shownAs: n.shownAs ?? [],
 			spells: spells(n.kind),
+			...(n.templateLayout === undefined ? {} : { templateLayout: n.templateLayout }),
 			...(n.modelType === 'list' && n.trailingDelimiter !== undefined
 				? { list: { trailing: n.trailingDelimiter, ...(n.separator === undefined ? {} : { separator: n.separator }), ...(n.singleElementNeedsTrailing === true ? { singleElementNeedsTrailing: true as const } : {}) } }
 				: {})

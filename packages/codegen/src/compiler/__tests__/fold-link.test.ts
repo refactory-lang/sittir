@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { assembleUnsurfaced, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
+import { assemblePredicted, assembleUnsurfaced, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
+import { slotModelOf } from '../../bindings/input.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
+import { buildNodeModel } from '../../emitters/node-model.ts';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
 import type { RenderRule } from '../../types/rule.ts';
 import { STRING as STRING_TYPE } from '../../types/rule-types.ts';
@@ -82,6 +84,18 @@ describe('a merge folds its kinds into one display node', () => {
 const walker = new RuleWalker<RenderRule>();
 const tokenRule = (rule: RenderRule, text: string): RenderRule | undefined =>
 	rule.type === STRING_TYPE && rule.value === text ? rule : walker.childrenOf(rule).map((child) => tokenRule(child, text)).find((found) => found !== undefined);
+
+describe("a kind's template layout", () => {
+	it('is written into the node model as the class holds it, and the bindings derivation reads it from there', () => {
+		const { nodeMap, generatedIdTables } = assemblePredicted(grammarOf({ scoped: qualified('::', 'word'), scoped_type: qualified('::', 'type_word') }, true));
+		const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules: {}, supertypes: [] });
+		for (const kind of ['scoped', 'scoped_type', 'path']) {
+			const node = storageNodeOf(nodeMap.nodes.get(kind)!) as AbstractAssembledCompound;
+			expect(node.templateLayout).toEqual({ SEQ: [{ slot: 'qualifier', multiplicity: 'one' }, { STRING: '::' }, { slot: 'name', multiplicity: 'one' }] });
+			expect(model.get(kind)!.templateLayout).toEqual(node.templateLayout);
+		}
+	});
+});
 
 describe('a fold holds the options, not its kinds', () => {
 	const spelled = (name: string) => SEQ(FIELD('qualifier', SYM('word')), FIELD('sep', CHOICE(STRING('::'), STRING(':::'))), FIELD('name', SYM(name)));

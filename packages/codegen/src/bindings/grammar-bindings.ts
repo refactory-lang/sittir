@@ -1,4 +1,4 @@
-import { mergeDifference, type MergeShape } from '../compiler/merge-shape.ts';
+import { mergeDifference, withoutSlotNames, type MergeShape } from '../compiler/merge-shape.ts';
 import {
 	childFields,
 	fieldHoldsOnly,
@@ -308,12 +308,16 @@ function sameShapeAs(
 		!readAsKind.has(kind) &&
 		symbols.isTerminal(kind) === symbols.isTerminal(first) &&
 		supplied(kind) === supplied(first) &&
-		(!bySlotShape || !differsInSlotShape(first, kind, model));
+		(!bySlotShape || !differsInShape(first, kind, model));
 	return [first, ...rest.filter(same)];
 }
 
-function differsInSlotShape(first: string, kind: string, model: SlotModel): boolean {
-	const shapeOf = (name: string): MergeShape => ({ kind: name, slots: (model.get(name)?.slots ?? []).map(({ required, multiple }) => ({ name: '', required, multiple })) });
+function differsInShape(first: string, kind: string, model: SlotModel): boolean {
+	const shapeOf = (name: string): MergeShape => ({
+		kind: name,
+		slots: (model.get(name)?.slots ?? []).map(({ required, multiple }) => ({ name: '', required, multiple })),
+		template: withoutSlotNames(model.get(name)?.templateLayout)
+	});
 	return mergeDifference(shapeOf(first), shapeOf(kind)) !== undefined;
 }
 
@@ -495,7 +499,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 			continue;
 		}
 		if (merged.length === 1 && (mergedByNameOfPath.get(c.vocab) ?? []).length > 1) {
-			left('kinds of one path differ in slot shape, so each keeps its grammar name', row);
+			left('kinds of one path differ in shape, so each keeps its grammar name', row);
 			continue;
 		}
 		if (merged.length > 1) {

@@ -5600,6 +5600,10 @@ The kind under a fold that a slot value holds: the fold's kind whose kind id is 
 
 The storage kind id an alias-site reference records. At a fold's display it is the reference's own kind id, the kind under the fold the site holds (`foldedKindOf` reads it back). Everywhere else it is the alias's id (`aliasedToId`).
 
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::templateLayout`
+
+The structure of the compound's template: its render rule's fixed tokens and slot multiplicities (`layoutOf`). The fold check compares it between a fold's kinds, the node model writes it on each compound's record, and the bindings derivation reads it back from the previous generation's record to choose which kinds to merge, so all three read one derivation.
+
 ### `packages/codegen/src/compiler/model/render-rules.ts::hasArmEdgeSeams`
 
 Whether a render rule has a seam at the first or last edge of its arms.

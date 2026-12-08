@@ -45,6 +45,7 @@ import {
 	type ParseKindCollisionValue
 } from '../../types/parsekind-collisions.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
+import { layoutOf } from '../merge-shape.ts';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 import { wordCharAsciiTable } from '../../util/word-matcher.ts';
 
@@ -2104,6 +2105,10 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 
 	override get slots(): readonly AssembledNonterminal[] {
 		return this._slots;
+	}
+
+	get templateLayout(): unknown {
+		return layoutOf(this.renderRule);
 	}
 
 	get configSlots(): readonly AssembledNonterminal[] {

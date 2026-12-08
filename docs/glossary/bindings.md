@@ -584,9 +584,9 @@ The choices where a relaxed literal's display joins: for each rule, each choice 
 
 Whether a rule can produce a node shown as `display`: a symbol of that name, a named alias to it over content that admits the word, or a choice with an arm that does. It reads through precedence, through an optional in either form (`optionalContentOf`), since an optional produces what its content does, and through hidden rules, each entered once.
 
-### `packages/codegen/src/bindings/grammar-bindings.ts::differsInSlotShape`
+### `packages/codegen/src/bindings/grammar-bindings.ts::differsInShape`
 
-Whether two kinds' slot models differ in the shape `mergeDifference` checks — each slot's requiredness and multiplicity, in order, names ignored. `sameShapeAs` asks it when it groups kinds by slot shape, so the kinds it proposes to merge are ones the compile-time merge check accepts.
+Whether two kinds differ in the shape `mergeDifference` checks, read from the previous generation's model: each slot's requiredness and multiplicity, then the template layout the record holds (`templateLayout`), slot names erased in both (`withoutSlotNames`). `sameShapeAs` asks it when it groups kinds by shape, so the kinds it proposes to merge are ones the compile-time merge check accepts.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::mergesOf`
 
@@ -1245,7 +1245,7 @@ The part of a node-model record the bindings read: each node's kind, model type,
 
 ### `packages/codegen/src/bindings/input.ts::slotModelOf`
 
-The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`) and its property name as the record stamps it (`accessor`), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`), and each kind's `shownAs` from `shownNames`.
+The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`) and its property name as the record stamps it (`accessor`), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`), and each kind's `shownAs` from `shownNames`, and a compound's `templateLayout` as the record holds it.
 
 ### `packages/codegen/src/bindings/input.ts::renamedFromOf`
 

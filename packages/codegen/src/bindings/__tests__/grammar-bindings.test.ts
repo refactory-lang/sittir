@@ -349,8 +349,22 @@ describe('deriveGrammarBindings', () => {
 				const { bindings, report } = derive(sharing([]), routed([], []), model);
 				expect(bindings.merges).toEqual([]);
 				expect(bindings.renames).toEqual({});
-				expect(report.residue).toContainEqual({ cause: 'kinds of one path differ in slot shape, so each keeps its grammar name', row: 'call → expression.call' });
+				expect(report.residue).toContainEqual({ cause: 'kinds of one path differ in shape, so each keeps its grammar name', row: 'call → expression.call' });
 			}
+		});
+
+		it('keeps both kinds under their own grammar names when their template layouts differ, and folds them when the layouts differ only in slot names', () => {
+			const slot: ModelSlot = { name: 'x', propertyName: 'x', required: true, multiple: false, storage: 'verbatim', kinds: [], terminals: [] };
+			const layout = (separator: string, name: string) => ({ SEQ: [{ slot: 'qualifier', multiplicity: 'one' }, { STRING: separator }, { slot: name, multiplicity: 'one' }] });
+			const modelOf = (call: unknown, letItem: unknown): SlotModel =>
+				new Map([
+					['call', node('call', { slots: [slot], templateLayout: call })],
+					['let_item', node('let_item', { slots: [slot], templateLayout: letItem })]
+				]);
+			const apart = derive(sharing([]), routed([], []), modelOf(layout('::', 'name'), layout('.', 'name')));
+			expect(apart.bindings.merges).toEqual([]);
+			expect(apart.report.residue).toContainEqual({ cause: 'kinds of one path differ in shape, so each keeps its grammar name', row: 'call → expression.call' });
+			expect(derive(sharing([]), routed([], []), modelOf(layout('::', 'name'), layout('::', 'path'))).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
 		});
 
 		it('keeps the further kind apart when it supplies a slot the first does not, captured or not', () => {

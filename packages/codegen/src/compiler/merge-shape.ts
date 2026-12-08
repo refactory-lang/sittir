@@ -34,6 +34,12 @@ export function mergeDifference(first: MergeShape, other: MergeShape): string | 
 
 const layoutWalker = new RuleWalker<RenderRule>();
 
+export function withoutSlotNames(layout: unknown): unknown {
+	if (Array.isArray(layout)) return layout.map(withoutSlotNames);
+	if (layout === null || typeof layout !== 'object') return layout;
+	return Object.fromEntries(Object.entries(layout).map(([key, value]) => [key, key === 'slot' ? '' : withoutSlotNames(value)]));
+}
+
 export function layoutOf(rule: RenderRule): unknown {
 	if (rule.fieldName !== undefined) return { slot: rule.fieldName, multiplicity: rule.multiplicity ?? 'one' };
 	const children = layoutWalker.childrenOf(rule);

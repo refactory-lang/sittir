@@ -211,6 +211,7 @@ export interface ModelNode {
 	readonly shownAs: readonly string[];
 	readonly spells: readonly string[];
 	readonly list?: ModelList;
+	readonly templateLayout?: unknown;
 }
 
 export type ListDelimiter = 'mandatory' | 'optional' | 'none';

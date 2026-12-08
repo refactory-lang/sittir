@@ -21,6 +21,7 @@ import {
 	storageKindOfValue,
 	delimiterPreferenceOf,
 	type DelimiterFacetRole,
+	AbstractAssembledCompound,
 	AssembledList,
 	AssembledPunctuation
 } from '../compiler/model/node-map.ts';
@@ -104,6 +105,7 @@ interface SerializedNodeBase {
 	bareAccepts?: string[];
 	textLeavesThrough?: string[];
 	shownAs?: readonly string[];
+	templateLayout?: unknown;
 }
 
 interface SerializedCompoundNode extends SerializedNodeBase {
@@ -311,7 +313,8 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 		...(node.splitFrom !== undefined ? { splitFrom: node.splitFrom } : {}),
 		...(node.foldedKinds !== undefined ? { foldedKinds: node.foldedKinds.map((folded) => folded.kind) } : {}),
 		...(node.foldedInto !== undefined && node.kindId !== undefined ? { kindId: node.kindId } : {}),
-		...(node.variantOf !== undefined ? { variantOf: node.variantOf } : {})
+		...(node.variantOf !== undefined ? { variantOf: node.variantOf } : {}),
+		...(nodeStorage instanceof AbstractAssembledCompound ? { templateLayout: nodeStorage.templateLayout } : {})
 	};
 	switch (node.modelType) {
 		case 'branch':

@@ -6,7 +6,7 @@ import { findEntryForKindName, type GeneratedKindEntry } from '../dsl/symbol-tab
 import type { DisplayUnions } from './types.ts';
 import { foldOf, makeRuleMetadata } from '../dsl/rule-metadata.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
-import { layoutOf, mergeDifference, type MergeShape } from './merge-shape.ts';
+import { mergeDifference, type MergeShape } from './merge-shape.ts';
 import { AbstractAssembledCompound, AssembledList, aliasContentRefs, isAliasEnvelopeKind, isMultiple, isRequired, isUnresolvedRef, type AssembledNode, type AssembledNonterminal, type NodeOrTerminal, type StorageNode, type UnresolvedRef } from './model/node-map.ts';
 
 export interface AliasStorage {
@@ -109,7 +109,7 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 	const shapeOf = (node: StorageNode): MergeShape => ({
 		kind: node.kind,
 		slots: node.slots.map((slot) => ({ name: slot.name, required: isRequired(slot), multiple: isMultiple(slot) })),
-		...(node instanceof AbstractAssembledCompound ? { template: layoutOf(node.renderRule) } : {})
+		...(node instanceof AbstractAssembledCompound ? { template: node.templateLayout } : {})
 	});
 	for (const member of kinds) {
 		const difference = mergeDifference(shapeOf(first), shapeOf(member));
