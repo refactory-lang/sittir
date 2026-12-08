@@ -16,6 +16,9 @@ export interface RecordCodecConstants {
 	readonly CELL_FORM_TEXT: number;
 	readonly CELL_FORM_BLANK: number;
 	readonly CELL_BLANK_UNIT: number;
+	readonly TEXT_REF_LENGTH_BITS: number;
+	readonly TEXT_REF_WHOLE: number;
+	readonly TEXT_REF_EXTENDED: number;
 	readonly KIND_BITS: number;
 	readonly RECORD_FLAG_LINK: number;
 	readonly RECORD_FLAG_BITS: number;
@@ -151,12 +154,19 @@ export interface SideRunFormat {
 }
 
 /** The cell tags and address packing a record's words are read with. */
+export interface TextRefFormat {
+	readonly lengthBits: number;
+	readonly whole: number;
+	readonly extended: number;
+}
+
 export interface CellFormat {
 	/** The low two bits of a parsed cell, which name its form. */
 	readonly tag: { readonly built: number; readonly leaf: number; readonly missing: number; readonly text: number };
 	readonly forms: CellForms;
 	/** The chunk-0 offset a built blank arm's cell names: apart from word 0, an unset slot, and from every unit's kind. */
 	readonly blankUnit: number;
+	readonly textRef: TextRefFormat;
 	/** The bits a kind field takes, packed with its word's neighbours, in either arena. */
 	readonly kindBits: number;
 	/** The flag above a link record's kind field. */
@@ -242,6 +252,9 @@ const CODEC_KEYS = [
 	'CELL_FORM_TEXT',
 	'CELL_FORM_BLANK',
 	'CELL_BLANK_UNIT',
+	'TEXT_REF_LENGTH_BITS',
+	'TEXT_REF_WHOLE',
+	'TEXT_REF_EXTENDED',
 	'KIND_BITS',
 	'RECORD_FLAG_LINK',
 	'RECORD_FLAG_BITS',
@@ -336,6 +349,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		tag: { built: codec.CELL_TAG_BUILT, leaf: codec.CELL_TAG_LEAF, missing: codec.CELL_TAG_MISSING, text: codec.CELL_TAG_TEXT },
 		forms: { node: codec.CELL_FORM_NODE, unit: codec.CELL_FORM_UNIT, text: codec.CELL_FORM_TEXT, blank: codec.CELL_FORM_BLANK },
 		blankUnit: codec.CELL_BLANK_UNIT,
+		textRef: { lengthBits: codec.TEXT_REF_LENGTH_BITS, whole: codec.TEXT_REF_WHOLE, extended: codec.TEXT_REF_EXTENDED },
 		kindBits: codec.KIND_BITS,
 		linkFlag: codec.RECORD_FLAG_LINK,
 		flagBits: codec.RECORD_FLAG_BITS,

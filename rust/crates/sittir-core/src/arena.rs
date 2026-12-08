@@ -32,6 +32,7 @@ mod view;
 pub mod side;
 pub mod site;
 pub mod source;
+pub mod text_ref;
 mod small;
 mod write;
 

@@ -779,6 +779,17 @@ macro_rules! napi_engine {
             /// (`arena::cell::BLANK_UNIT`).
             #[::napi_derive::napi]
             pub const CELL_BLANK_UNIT: u32 = $crate::arena::cell::BLANK_UNIT;
+            /// The bits of a `TextRef` head's length field, below its kind
+            /// (`arena::text_ref::LENGTH_BITS`).
+            #[::napi_derive::napi]
+            pub const TEXT_REF_LENGTH_BITS: u32 = $crate::arena::text_ref::LENGTH_BITS;
+            /// A whole string's `TextRef` length field (`arena::text_ref::WHOLE`).
+            #[::napi_derive::napi]
+            pub const TEXT_REF_WHOLE: u32 = $crate::arena::text_ref::WHOLE as u32;
+            /// An extended slice's `TextRef` length field
+            /// (`arena::text_ref::EXTENDED`).
+            #[::napi_derive::napi]
+            pub const TEXT_REF_EXTENDED: u32 = $crate::arena::text_ref::EXTENDED as u32;
             /// The bits a record header's or a leaf entry's kind field takes
             /// in the built arena (`EngineGrammar::KIND_BITS`).
             #[::napi_derive::napi]

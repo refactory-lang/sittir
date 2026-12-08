@@ -1892,3 +1892,19 @@ A `$with` object as a shared setter function receives it: the node it belongs to
 ### `packages/common/src/handle.ts::callSetter`
 
 Runs one setter of a `$with` object: its receiving node (`receiverOf`, which refuses a setter called off its object), the setter's name and its arguments, passed to the node's dispatcher (`[WITH]`).
+
+### `packages/common/src/record-cell.ts::TextRefFormat`
+
+A TextRef head's split and its two reserved length values, as `cellFormatOf` reads them from the addon's `TEXT_REF_LENGTH_BITS`, `TEXT_REF_WHOLE` and `TEXT_REF_EXTENDED` (napi consts over `arena::text_ref`): the head is `kind | length`, the length field `lengthBits` wide; a whole string's length field is `whole`, and an extended slice's is `extended`.
+
+### `packages/common/src/text-ref.ts::TextRefFields`
+
+A TextRef as JavaScript reads it: its kind, its pool entry's address, the offset of its first byte in the entry (0 for a whole string), and its length, `undefined` for a whole string, whose length is the entry's.
+
+### `packages/common/src/text-ref.ts::textRefWords`
+
+The words a TextRef takes, from its head: 2 for a whole string, 4 for an extended slice, 3 for any other slice.
+
+### `packages/common/src/text-ref.ts::decodeTextRef`
+
+The TextRef at word `at` of `words`, by the head split and reserved lengths the addon exports (`TextRefFormat`). It reads what the Rust codec (`arena::text_ref::TextRef::write`) writes; the two read the same shared fixture, `text-ref-forms.json`.

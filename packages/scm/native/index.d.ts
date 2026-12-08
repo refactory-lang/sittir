@@ -744,6 +744,21 @@ export declare function storedLayout(treeId: TreeId): { slots: number }
  */
 export declare function text(treeId: number, span: { start: number; end: number }): string
 
+/**
+ * r" An extended slice's `TextRef` length field
+ * r" (`arena::text_ref::EXTENDED`).
+ */
+export declare const TEXT_REF_EXTENDED: number
+
+/**
+ * r" The bits of a `TextRef` head's length field, below its kind
+ * r" (`arena::text_ref::LENGTH_BITS`).
+ */
+export declare const TEXT_REF_LENGTH_BITS: number
+
+/** r" A whole string's `TextRef` length field (`arena::text_ref::WHOLE`). */
+export declare const TEXT_REF_WHOLE: number
+
 /** A tree id as JavaScript holds it: a whole number. */
 export type TreeId = number
 
