@@ -423,6 +423,14 @@ A construct the pinned builders can't express: a pinned builder refused what the
 
 The pinned builders as the emitter calls them: every builder, at any depth, rethrows its own refusal as a `PinnedGap` naming the construct (`b.arrowFunction.callSignature`) and the pinned sha. An `Unfit` passes through unchanged.
 
+### `packages/codegen/src/emitters/overlays/portable/emit/build.ts::regexOf`
+
+The pinned builders' node for a seat's pattern: a regex literal when its source is ASCII (`isAscii`), else a parenthesized `new RegExp` over its source and flags as `stringOf` strings, which matches alike and has the same `source`. The same choice `regexLiteral` makes for emitters that write text.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/build.ts::stringOf`
+
+The pinned builders' single-quoted string of `text`: a backslash, a quote, a newline, a carriage return and a tab as their escape sequences, and each UTF-16 code unit past ASCII as a `\u` escape sequence (`unicodeEscape`), so the rendered string is ASCII and reads back as `text`. Every string the portable build emitter writes goes through it.
+
 ### `packages/codegen/src/emitters/overlays/portable/covered.ts::FamilyCoverage`
 
 A kind that reads as a family path that builds none of the kind, with that path covered: every case its slots allow reads as one of the path's refinements, so no read of the kind returns the family path itself. It names the kind's test-less read entry of the path, the refinement paths among the kind's readable entries, how many cases were read, and each case that two entries neither of which refines the other both take.
