@@ -17,7 +17,7 @@
 - Forms: whole `[kind | WHOLE, entry]`; slice `[kind | length, entry, offset]`; extended `[kind | EXTENDED, entry, offset, length]`. Captured text has `KindId::BLANK` (0).
 - Every cell is one word, `address:30 | changed edges:2`.
 - A composite's span is a slice with the blank kind; the record header holds its kind.
-- First `$text()` copies a slice of 13 characters or more, provided the paired runner's first-text row stays at or below the object storage's.
+- First `$text()` copies a slice of 13 characters or more, whatever the first-text row reads; a row above the object storage's is a material regression fixed in the implementation.
 - Each change runs: CI's cargo test (`cargo test --workspace --no-default-features --features sittir-parity-tests/arena --no-fail-fast`) and clippy in CI's four configurations, the vitest suite, and the gate (`regen:all`, `validate:native`, `sittir validate history` +0 −0 per row against master). Binary goldens change only after logical parity holds, with the physical differences listed in the commit.
 - Generated outputs are never hand-edited. Hand-written source in `packages/{codegen,common,tools,types}/src` carries no explanatory comments; each new exported declaration gets its glossary entry in the same commit.
 - Arena storage is never slower than object storage, ARM64 the reference. A material regression is fixed in the implementation.
@@ -205,8 +205,8 @@ The switch and every consumer's migration are one gated task: no commit leaves a
 
 **Files:** Create `rust/crates/sittir-parity-tests/tests/placement_parity.rs`
 
-- [ ] **Step 1:** For every path that writes a link today (placing a read's node under a built holder, `$with`, copy, carry, rebuild), a test records the placed node's NodeId, `$equals` against the read's node, trivia, changed edges and render. Commit the expectations.
-- [ ] **Step 2:** For each path, list whether it observes identity or occurrence (it keeps its link) or only text, kind and span (it names the TextRef). Commit the list in the test file's fixture.
+- [ ] **Step 1:** For every path that writes a link today (placing a read's node under a built holder, `$with`, copy, carry, rebuild), a test records the placed node's NodeId, `$equals` against the read's node, trivia, changed edges and render. Commit the expectations; `$equals` is recorded, not held.
+- [ ] **Step 2:** For each path, list whether it observes identity or occurrence (it keeps its link) or only text, kind and span (it names the TextRef). `$equals` against the read's node counts as neither: a path that keeps its link only for `$equals` names the TextRef. Commit the list in the test file's fixture.
 
 ### Task 11: Links go where a TextRef is enough
 
@@ -214,8 +214,8 @@ The switch and every consumer's migration are one gated task: no commit leaves a
 
 **Files:** `arena/cell.rs` (`linked`, `LINK_WORDS`), `arena/built_write.rs`, `packages/common/src/record-cell.ts` (`decodeLinkedLeaf`), `packages/common/src/built-arena.ts` (`#copyCells`, `#placesOf`, `#widthOf`)
 
-- [ ] **Step 1:** Run Task 10's tests — Expected: PASS before the change.
-- [ ] **Step 2:** The text-only paths name the TextRef. A test: such a placement keeps no read holder alive.
+- [ ] **Step 1:** Run Task 10's tests — Expected: PASS before the change. After it, every expectation but a text-only path's `$equals` holds.
+- [ ] **Step 2:** The text-only paths name the TextRef. A test: such a placement keeps no read holder alive. List in the commit each path whose `$equals` against the read's node changed.
 - [ ] **Step 3:** Task 10's tests, CI's cargo test, the suite and the gate — Expected: PASS, history +0 −0. Commit.
 
 ### Task 12: Superseded paths go
@@ -243,5 +243,5 @@ The switch and every consumer's migration are one gated task: no commit leaves a
 
 - [ ] **Step 1:** On the paired runner, ARM64, against a prebuilt master reference, with alternating order and an A/A control: parse, deep read, view acquisition, first and repeated text, captured and linked text, render preparation, queries, structural edits, release and reclamation, and whole-arena memory. Report each row's absolute times, ratios and variability.
 - [ ] **Step 2:** Report what the spec's § Measured at Phase 6 lists besides: native chunk residency, the chunk table's kind beside its base, link records under edit workloads, malformed python and rust, and the cost of interning a read's source.
-- [ ] **Step 3:** Fix a material regression in the implementation and measure again. If the first-text row reads above the object storage's, the first ask keeps the slice. Arena storage is never slower than object storage.
+- [ ] **Step 3:** Fix a material regression in the implementation, the first-text row's included, and measure again. Arena storage is never slower than object storage.
 - [ ] **Step 4:** Report to brainstorm with the table; the PR is unarmed.
