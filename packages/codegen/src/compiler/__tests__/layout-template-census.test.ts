@@ -7,7 +7,7 @@ import { runTemplateEmitter } from '../../emitters/templates.ts';
 import { allGrammars } from '../../grammars.ts';
 import type { RenderRule } from '../../types/rule.ts';
 import { STRING, SYMBOL } from '../../types/rule-types.ts';
-import { AbstractAssembledCompound, isNodeRef, isUnresolvedRef, storageKindOfRef, type AssembledNode } from '../model/node-map.ts';
+import { AbstractAssembledCompound, isNodeRef, isUnresolvedRef, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
 import type { NodeMap } from '../types.ts';
 
 const FIXED_TOKEN = 'a fixed token written as its text';
@@ -132,8 +132,10 @@ async function censusOf(grammar: string): Promise<Census> {
 	const { nodeMap, kindEntries, renderRules, joins } = await emitReadyModel(grammar);
 	const { bodies } = runTemplateEmitter({ grammar, nodeMap, renderRules, kindEntries, joins });
 	const groups = new Map<string, Side[]>();
-	for (const node of nodeMap.nodes.values() as Iterable<AssembledNode>) {
-		if (!(node instanceof AbstractAssembledCompound) || !bodies.has(node.kind)) continue;
+	for (const kind of nodeMap.nodes.values()) {
+		if (kind.modelType === 'alias' || !bodies.has(kind.kind)) continue;
+		const node = storageNodeOf(kind);
+		if (!(node instanceof AbstractAssembledCompound)) continue;
 		const key = JSON.stringify(node.templateLayout);
 		groups.set(key, [...(groups.get(key) ?? []), { node, fixed: fixedFieldsOf(node, nodeMap) }]);
 	}

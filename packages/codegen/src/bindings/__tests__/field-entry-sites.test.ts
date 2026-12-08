@@ -11,8 +11,6 @@ const STRING = (value: string) => ({ type: 'STRING', value });
 const BLANK = { type: 'BLANK' };
 const OPTIONAL = (content: unknown) => CHOICE(content, BLANK);
 const FIELD = (name: string, content: unknown) => ({ type: 'FIELD', name, content });
-const ALIAS = (content: unknown, value: string, extra: Record<string, unknown> = {}) => ({ type: 'ALIAS', content, value, named: true, ...extra });
-const PREC = (content: unknown) => ({ type: 'PREC', value: 1, content });
 const TOKEN = (content: unknown) => ({ type: 'TOKEN', content });
 
 const wrapA = [{ owner: 'owner', field: 'x', target: { symbol: 'a' } }];
