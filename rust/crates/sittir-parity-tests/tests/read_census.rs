@@ -10,7 +10,15 @@
 //!
 //! Paths are absolute: the test runs in its crate's directory. Each run
 //! appends one JSON line; `analyze.mjs` in the probe's directory turns the
-//! lines into the report.
+//! lines into the report. The `textref` section is the text-reference census
+//! (`docs/superpowers/probes/2026-12-07-textref-census/`), read by that
+//! probe's own `analyze.mjs`. `SITTIR_CENSUS_LEAVES=<file>` also writes each
+//! leaf and captured-text cell's facts, one line each, for the lookup probe
+//! of the text-reference candidates, and `SITTIR_CENSUS_READS=<file>` each
+//! read's words by what holds them. `read_chunk_numbers`, run the same way
+//! with `--exact read_chunk_numbers`, reads every source into one engine and
+//! appends the chunks it then holds, by what they hold; `SITTIR_CENSUS_SOURCES`
+//! may there name several specs, comma-separated.
 #![cfg(feature = "arena")]
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -98,6 +106,197 @@ struct Tally {
     /// `label@start..end: text`.
     row_cell_examples: BTreeMap<String, String>,
     stage_one: StageOne,
+    textref: TextRefCensus,
+}
+
+/// What a text reference would name in place of a row, and what a row holds
+/// besides a leaf's kind and span.
+#[derive(Default, serde::Serialize)]
+struct TextRefCensus {
+    /// Leaf cells, and captured-text cells, by the byte length of their span,
+    /// bucketed by `length_bucket`.
+    leaf_lengths: BTreeMap<&'static str, u64>,
+    text_lengths: BTreeMap<&'static str, u64>,
+    /// The largest byte offset a leaf's or captured string's span ends at.
+    largest_end: u32,
+    /// Every row, by `role\tfact` for each fact it holds beyond its kind and
+    /// span, and `role\trows` for all of them.
+    row_facts: BTreeMap<String, u64>,
+    /// Leaf cells by `holder kind id\tslot key`, then by the id of the kind
+    /// each holds: ids, since several rules can show one name.
+    slot_leaf_kinds: BTreeMap<String, BTreeMap<String, u64>>,
+    /// Parsed records by how their kind's parsed layout compares with its
+    /// built one (`layout_agreement`), and the kinds with a shape so, once.
+    record_layouts: BTreeMap<&'static str, u64>,
+    kind_layouts: BTreeMap<&'static str, u64>,
+    /// Leaf cells, and captured-text cells, by `form\tlength bits\toffset
+    /// bits`: the bits a span's length takes, and the bits its start takes
+    /// counted from its holder's start.
+    span_bits: BTreeMap<String, u64>,
+    /// The words the reads' word chunks hold, written or not.
+    chunk_capacity_words: u64,
+    /// Records whose run holds a trivia or unnamed row: a run that stays when
+    /// a leaf's row and the record entries leave it.
+    runs_kept: u64,
+    /// Allocations longer than a chunk, each of which takes a chunk of its
+    /// own sized to it, leaving the chunk reads share open: their count and
+    /// their words.
+    own_chunks: u64,
+    own_chunk_words: u64,
+    /// Reads whose side records name more than one source chunk.
+    reads_with_several_sources: u64,
+    /// The source chunk every side record names, for the read being walked.
+    #[serde(skip)]
+    sources: HashSet<u32>,
+    /// Where `SITTIR_CENSUS_LEAVES` names a file, one line per leaf and
+    /// captured-text cell, in walk order: `form source holder holder-kind
+    /// holder-start slot-key kind start end`, a captured text's kind 0.
+    #[serde(skip)]
+    leaves: Option<std::io::BufWriter<std::fs::File>>,
+    /// The index of the source being walked, in the corpus's order.
+    #[serde(skip)]
+    source_index: usize,
+    /// Where `SITTIR_CENSUS_READS` names a file, one JSON line per read: its
+    /// words by what holds them (`ReadWords`).
+    #[serde(skip)]
+    reads: Option<std::io::BufWriter<std::fs::File>>,
+}
+
+/// A read's words by what holds them, the difference of the tally across
+/// the read's walk: its chunks' written words and capacity, its records,
+/// side records and list runs, each side-record field's words, the run's
+/// record entries and rows by role, its extra and error records, and its
+/// leaf and captured-text cells.
+#[derive(Default, serde::Serialize)]
+struct ReadWords {
+    source: usize,
+    chunk_words: u64,
+    capacity: u64,
+    records: u64,
+    side: u64,
+    list_runs: u64,
+    side_records: u64,
+    side_fields: BTreeMap<String, u64>,
+    node_records: u64,
+    run_records: u64,
+    rows: BTreeMap<String, u64>,
+    runs_kept: u64,
+    records_extra: u64,
+    records_error: u64,
+    leaf_cells: u64,
+    text_cells: u64,
+    own_chunks: u64,
+    own_chunk_words: u64,
+}
+
+impl ReadWords {
+    fn of(tally: &Tally) -> Self {
+        let mut rows = BTreeMap::new();
+        for (key, count) in &tally.rows {
+            *rows.entry(key.split('\t').next().unwrap_or_default().to_string()).or_default() += count.words;
+        }
+        Self {
+            source: tally.textref.source_index,
+            chunk_words: tally.chunk_words,
+            capacity: tally.textref.chunk_capacity_words,
+            records: tally.records.words,
+            side: tally.side_encoded_words,
+            list_runs: tally.list_runs.words,
+            side_records: tally.side_records.n,
+            side_fields: tally.side_fields.iter().map(|(field, count)| (field.clone(), count.words)).collect(),
+            node_records: tally.side_fields.get("node").map_or(0, |count| count.n),
+            run_records: tally.run_records.words,
+            rows,
+            runs_kept: tally.textref.runs_kept,
+            records_extra: tally.records_extra,
+            records_error: tally.records_error,
+            leaf_cells: tally.leaf_cells.values().map(|count| count.n).sum(),
+            text_cells: tally.textref.text_lengths.values().sum(),
+            own_chunks: tally.textref.own_chunks,
+            own_chunk_words: tally.textref.own_chunk_words,
+        }
+    }
+
+    fn since(mut self, before: &Self) -> Self {
+        let minus = |after: &mut BTreeMap<String, u64>, before: &BTreeMap<String, u64>| {
+            for (key, words) in after.iter_mut() {
+                *words -= before.get(key).copied().unwrap_or_default();
+            }
+            after.retain(|_, words| *words > 0);
+        };
+        self.chunk_words -= before.chunk_words;
+        self.capacity -= before.capacity;
+        self.records -= before.records;
+        self.side -= before.side;
+        self.list_runs -= before.list_runs;
+        self.side_records -= before.side_records;
+        minus(&mut self.side_fields, &before.side_fields);
+        self.node_records -= before.node_records;
+        self.run_records -= before.run_records;
+        minus(&mut self.rows, &before.rows);
+        self.runs_kept -= before.runs_kept;
+        self.records_extra -= before.records_extra;
+        self.records_error -= before.records_error;
+        self.leaf_cells -= before.leaf_cells;
+        self.text_cells -= before.text_cells;
+        self.own_chunks -= before.own_chunks;
+        self.own_chunk_words -= before.own_chunk_words;
+        self
+    }
+}
+
+/// Notes an allocation of `words` words that takes a chunk of its own.
+fn note_allocation(tally: &mut Tally, words: u64) {
+    if words > u64::from(sittir_core::arena::CHUNK_WORDS) {
+        tally.textref.own_chunks += 1;
+        tally.textref.own_chunk_words += words;
+    }
+}
+
+/// The bucket of a span `len` bytes long.
+/// Counts a cell's span by the bits its length takes and the bits its start
+/// takes counted from its holder's start.
+fn count_span_bits(tally: &mut Tally, form: &str, (start, end): (u32, u32), holder_start: u32) {
+    let offset = start.checked_sub(holder_start).expect("a cell's span starts within its holder's");
+    *tally.textref.span_bits.entry(format!("{form}\t{}\t{}", (end - start).bit_width(), offset.bit_width())).or_default() += 1;
+}
+
+/// Writes a leaf or captured-text cell's line to the leaf dump, when one is open.
+fn dump_cell(tally: &mut Tally, form: &str, (holder, holder_kind, holder_start): (Address, KindId, u32), key: &str, kind: KindId, (start, end): (u32, u32)) {
+    let source = tally.textref.source_index;
+    if let Some(leaves) = tally.textref.leaves.as_mut() {
+        writeln!(leaves, "{form}\t{source}\t{}\t{}\t{holder_start}\t{key}\t{}\t{start}\t{end}", holder.0, holder_kind.0, kind.0).expect("the leaf dump writes");
+    }
+}
+
+fn length_bucket(len: u32) -> &'static str {
+    match len {
+        0 => "0",
+        1 => "1",
+        2..=3 => "2-3",
+        4..=7 => "4-7",
+        8..=15 => "8-15",
+        16..=31 => "16-31",
+        32..=63 => "32-63",
+        64..=255 => "64-255",
+        256..=4095 => "256-4095",
+        _ => "4096+",
+    }
+}
+
+/// How a kind's parsed record layout compares with its built one: `agree`
+/// when every cell is one word at one place in both and the records are as
+/// wide, else the first difference.
+fn layout_agreement(shape: sittir_core::arena::RecordShape) -> &'static str {
+    if shape.cells.iter().any(|cell| cell.width > 1 || cell.run.is_some_and(|item| item > 1)) {
+        "two-word text cell"
+    } else if shape.words.max(2) != shape.built_words.max(2) {
+        "width"
+    } else if shape.cells.iter().any(|cell| cell.word != cell.built) {
+        "placement"
+    } else {
+        "agree"
+    }
 }
 
 /// The form of a cell that names a row.
@@ -155,7 +354,16 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
     SHAPES.with(|shapes| *shapes.borrow_mut() = Some(N::shape));
     let model = ListModel::of(name);
     let mut tally = Tally { grammar: name.to_string(), corpus: corpus.to_string(), ..Tally::default() };
-    for (label, source) in sources {
+    for kind in (1..1u32 << G::KIND_BITS).filter_map(|kind| u16::try_from(kind).ok()).map(KindId) {
+        if let Some(shape) = N::shape(kind) {
+            *tally.textref.kind_layouts.entry(layout_agreement(shape)).or_default() += 1;
+        }
+    }
+    tally.textref.leaves = std::env::var("SITTIR_CENSUS_LEAVES").ok().map(|path| std::io::BufWriter::new(std::fs::File::create(path).expect("the leaf dump opens")));
+    tally.textref.reads = std::env::var("SITTIR_CENSUS_READS").ok().map(|path| std::io::BufWriter::new(std::fs::File::create(path).expect("the read dump opens")));
+    for (index, (label, source)) in sources.iter().enumerate() {
+        tally.textref.source_index = index;
+        let before = ReadWords::of(&tally);
         let text = source.as_str();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let parsed = engine.parse_records::<N>(source).expect("a read");
@@ -176,24 +384,39 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
             if let Some(chunk) = arena.chunk(n) {
                 tally.read_chunks += 1;
                 tally.chunk_words += chunk.iter().rposition(|&word| word != 0).map_or(0, |last| last + 1) as u64;
+                tally.textref.chunk_capacity_words += chunk.len() as u64;
             }
         }
-        let Some(root) = parsed.root else { continue };
-        let source = sittir_core::arena::RunNodes::source_of(arena, root).expect("the root's source");
-        let read_side = SideRecord {
-            spans: sittir_core::arena::read_spans(arena, source).expect("the read's spans"),
-            starts: sittir_core::arena::read_entry_starts(arena, source).expect("the read's starts").map(<[u32]>::to_vec),
-            replaced: Some(CellWord(0)),
-            ..SideRecord::default()
-        };
-        tally.read_sides.add(encoded(&read_side).len() as u64);
-        let mut seen = HashSet::new();
-        let mut pending = vec![root];
-        while let Some(at) = pending.pop() {
-            if seen.insert(at) {
-                walk_record(arena, at, G::KIND_BITS, &grammar, &mut tally, &mut pending, (label, text));
+        if let Some(root) = parsed.root {
+            let source = sittir_core::arena::RunNodes::source_of(arena, root).expect("the root's source");
+            let read_side = SideRecord {
+                spans: sittir_core::arena::read_spans(arena, source).expect("the read's spans"),
+                starts: sittir_core::arena::read_entry_starts(arena, source).expect("the read's starts").map(<[u32]>::to_vec),
+                replaced: Some(CellWord(0)),
+                ..SideRecord::default()
+            };
+            tally.read_sides.add(encoded(&read_side).len() as u64);
+            let mut seen = HashSet::new();
+            let mut pending = vec![root];
+            tally.textref.sources.clear();
+            while let Some(at) = pending.pop() {
+                if seen.insert(at) {
+                    walk_record(arena, at, G::KIND_BITS, &grammar, &mut tally, &mut pending, (label, text));
+                }
+            }
+            if tally.textref.sources.len() > 1 {
+                tally.textref.reads_with_several_sources += 1;
             }
         }
+        if tally.textref.reads.is_some() {
+            let line = serde_json::to_string(&ReadWords::of(&tally).since(&before)).expect("a read's words serialize");
+            if let Some(reads) = tally.textref.reads.as_mut() {
+                writeln!(reads, "{line}").expect("the read dump writes");
+            }
+        }
+    }
+    for dump in [tally.textref.leaves.as_mut(), tally.textref.reads.as_mut()].into_iter().flatten() {
+        dump.flush().expect("a dump flushes");
     }
     tally
 }
@@ -221,6 +444,8 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
     let record_shape = if kind == KindId::ERROR { None } else { SHAPES.with(|shapes| (shapes.borrow().as_ref().expect("shapes"))(kind)) };
     let header_only = record_shape.is_none_or(|shape| shape.cells.is_empty());
     tally.records.add(u64::from(record_shape.map_or(2, |shape| shape.words.max(2))));
+    note_allocation(tally, u64::from(record_shape.map_or(2, |shape| shape.words.max(2))));
+    *tally.textref.record_layouts.entry(record_shape.map_or("no shape", layout_agreement)).or_default() += 1;
     if header_only {
         tally.records_header_only += 1;
     }
@@ -239,6 +464,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             tally.side_row_runs.add(1 + u64::from(ListCell::of_word(cell, arena).expect("a row").len));
         }
     }
+    tally.textref.sources.extend(side.source);
     let extra = side.node.is_some_and(|facts| facts.extra);
     if extra {
         tally.records_extra += 1;
@@ -248,6 +474,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
         let len = u32::try_from(written.len()).expect("a side record within a chunk");
         assert_eq!(arena.words(side_at, len).expect("the side record's words"), written.as_slice(), "the side record at {side_at:?} reads back as its encoder writes it");
         tally.side_encoded_words += u64::from(len);
+        note_allocation(tally, u64::from(len));
         side_words(&side, header_only, extra, kind == KindId::ERROR, tally);
     }
     let word_of: Vec<usize> = std::iter::once(0).chain(side.run.iter().scan(0, |word, run_entry| {
@@ -259,6 +486,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
     let mut own: Vec<(KindId, Naming)> = Vec::new();
     let record_entry: HashMap<Address, usize> = side.run.iter().enumerate().filter_map(|(entry, run_entry)| match *run_entry { RunEntry::Record { at, .. } => Some((at, entry)), RunEntry::Row { .. } => None }).collect();
     let mut lists: Vec<Vec<usize>> = Vec::new();
+    let holder_start = side.at.map_or(0, |row| row.span.start);
     if let Some(shape) = record_shape {
         let record = arena.words(at, shape.words.max(2)).expect("a record");
         let cell_words: u32 = shape.cells.iter().map(|cell| if cell.run.is_some() { 1 } else { cell.width }).sum();
@@ -267,17 +495,18 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             let words = &record[cell.word as usize..(cell.word + cell.width) as usize];
             match cell.run {
                 None => {
-                    count_cell(words, cell, at, arena, bits, grammar, tally, pending, "", &mut named, &mut own);
+                    count_cell(words, cell, (at, holder_start), arena, bits, grammar, tally, pending, "", &mut named, &mut own);
                 }
                 Some(item_width) => {
                     tally.list_cells.add(1);
                     let list = ListCell::of_word(CellWord(words[0]), arena).expect("a list cell");
                     if list.len > 0 {
                         tally.list_runs.add(1 + u64::from(list.len) * u64::from(item_width));
+                        note_allocation(tally, 1 + u64::from(list.len) * u64::from(item_width));
                     }
                     let mut items = Vec::new();
                     for item in list.items(arena, item_width).expect("list items") {
-                        match count_cell(item, cell, at, arena, bits, grammar, tally, pending, "item ", &mut named, &mut own) {
+                        match count_cell(item, cell, (at, holder_start), arena, bits, grammar, tally, pending, "item ", &mut named, &mut own) {
                             Some(Item::Row(word)) => items.extend(entry_at_word.get(&word).copied()),
                             Some(Item::Record(child)) => items.extend(record_entry.get(&child).copied()),
                             None => {}
@@ -327,6 +556,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             }
         }
     }
+    let mut keeps_run = false;
     for (entry, run_entry) in side.run.iter().enumerate() {
         while open.last().is_some_and(|(last, _, _)| *last < entry) {
             open.pop();
@@ -378,6 +608,23 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                 } else {
                     "unnamed"
                 };
+                keeps_run |= role != "slot";
+                let held = [
+                    ("rows", true),
+                    ("extra", facts.extra),
+                    ("missing", facts.missing),
+                    ("holds_error", facts.holds_error),
+                    ("aliased", facts.alias.is_some()),
+                    ("field", facts.field.is_some()),
+                    ("named", facts.named),
+                    ("abuts_next", facts.abuts_next),
+                    ("inner", inner > 0),
+                    ("zero_width", span.start == span.end),
+                    ("error_kind", facts.kind == KindId::ERROR),
+                ];
+                for (fact, _) in held.into_iter().filter(|&(_, set)| set) {
+                    *tally.textref.row_facts.entry(format!("{role}\t{fact}")).or_default() += 1;
+                }
                 let list_place = lists.iter().zip(&separators).find_map(|(items, kinds)| {
                     let (first, last) = (items[0], *items.last().expect("an item"));
                     if entry > first && entry < last && items.binary_search(&entry).is_err() {
@@ -420,6 +667,9 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             }
         }
     }
+    if keeps_run {
+        tally.textref.runs_kept += 1;
+    }
     for &entry in named.keys() {
         if entry >= side.run.len() {
             tally.cell_rows_not_a_row += 1;
@@ -433,7 +683,7 @@ enum Item {
 }
 
 #[allow(clippy::too_many_arguments, reason = "a cell fills the tally, the pending records and the named rows of its record")]
-fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellShape, holder: Address, arena: &dyn ArenaRead, bits: u32, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, place: &str, named: &mut HashMap<usize, (KindId, Naming, &'static str)>, own: &mut Vec<(KindId, Naming)>) -> Option<Item> {
+fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellShape, (holder, holder_start): (Address, u32), arena: &dyn ArenaRead, bits: u32, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, place: &str, named: &mut HashMap<usize, (KindId, Naming, &'static str)>, own: &mut Vec<(KindId, Naming)>) -> Option<Item> {
     let width = words.len() as u64;
     let cell = Cell::decode_parsed(words, shape, holder, arena, bits).expect("a parsed cell");
     let item = match cell {
@@ -443,8 +693,14 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
     };
     let form = match cell {
         Cell::Absent => "absent",
-        Cell::ParsedLeaf { kind, row, .. } => {
+        Cell::ParsedLeaf { kind, row, span } => {
             tally.leaf_cells.entry(kind_name(grammar, kind)).or_default().add(width);
+            *tally.textref.leaf_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
+            tally.textref.largest_end = tally.textref.largest_end.max(span.end);
+            count_span_bits(tally, "leaf", (span.start, span.end), holder_start);
+            let holder_kind = header_of(arena.word(holder).expect("a header"), sittir_core::record::PARSED_KIND_BITS).0;
+            dump_cell(tally, "leaf", (holder, holder_kind, holder_start), shape.key, kind, (span.start, span.end));
+            *tally.textref.slot_leaf_kinds.entry(format!("{}\t{}", holder_kind.0, shape.key)).or_default().entry(kind.0.to_string()).or_default() += 1;
             tally.largest_row = tally.largest_row.max(row.0);
             if row.0 >= 2 {
                 named.insert(row.0 as usize - 2, (kind, Naming::Leaf, shape.key));
@@ -455,6 +711,11 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
         }
         Cell::ParsedText { span } => {
             tally.longest_text = tally.longest_text.max(span.end - span.start);
+            *tally.textref.text_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
+            tally.textref.largest_end = tally.textref.largest_end.max(span.end);
+            count_span_bits(tally, "text", (span.start, span.end), holder_start);
+            let holder_kind = header_of(arena.word(holder).expect("a header"), sittir_core::record::PARSED_KIND_BITS).0;
+            dump_cell(tally, "text", (holder, holder_kind, holder_start), shape.key, KindId(0), (span.start, span.end));
             "text"
         }
         Cell::Child { at, .. } => {
@@ -775,6 +1036,68 @@ fn a_read_writes_the_sides_it_placed_on_a_record_once_leaving_no_word_unattribut
     let attributed = tally.records.words + tally.side_records.words + tally.side_rows.words + tally.side_row_runs.words + tally.list_runs.words + tally.link_records.words + tally.read_sides.words;
     assert_eq!(tally.side_rows.n, 2, "each statement's two comments are rows of one side record of rows");
     assert_eq!(attributed, tally.chunk_words, "every word the read wrote is a live entry's");
+}
+
+/// The chunks one engine holds once every source of a corpus is read into it
+/// and none is released, by what they hold.
+#[derive(Default, serde::Serialize)]
+struct ChunkNumbers {
+    grammar: String,
+    corpus: String,
+    reads: u64,
+    source_bytes: u64,
+    read_word_chunks: u64,
+    read_words_written: u64,
+    read_word_capacity: u64,
+    other_word_chunks: u64,
+    string_chunks: u64,
+    string_capacity: u64,
+}
+
+fn chunk_numbers<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, name: &str, corpus: &str, sources: &[(String, String)]) -> ChunkNumbers {
+    let mut engine = Engine::new(grammar, options()).expect("an engine");
+    let mut numbers = ChunkNumbers { grammar: name.to_string(), corpus: corpus.to_string(), ..ChunkNumbers::default() };
+    for (_, source) in sources {
+        engine.parse_records::<N>(source).expect("a read");
+        numbers.reads += 1;
+        numbers.source_bytes += source.len() as u64;
+    }
+    let built = engine.written().built();
+    let arena: &dyn ArenaRead = &*built;
+    for n in 1..MAX_CHUNKS {
+        if let Some(chunk) = arena.chunk(n) {
+            if arena.parsed_chunk(n) {
+                numbers.read_word_chunks += 1;
+                numbers.read_words_written += chunk.iter().rposition(|&word| word != 0).map_or(0, |last| last + 1) as u64;
+                numbers.read_word_capacity += chunk.len() as u64;
+            } else {
+                numbers.other_word_chunks += 1;
+            }
+        } else if let Some(bytes) = arena.string_chunk(n) {
+            numbers.string_chunks += 1;
+            numbers.string_capacity += bytes.len() as u64;
+        }
+    }
+    numbers
+}
+
+#[test]
+#[ignore = "a census over corpora named by the environment, run by hand"]
+fn read_chunk_numbers() {
+    let grammar = std::env::var("SITTIR_CENSUS_GRAMMAR").expect("SITTIR_CENSUS_GRAMMAR");
+    let corpus = std::env::var("SITTIR_CENSUS_CORPUS").expect("SITTIR_CENSUS_CORPUS");
+    let sources: Vec<(String, String)> = std::env::var("SITTIR_CENSUS_SOURCES").expect("SITTIR_CENSUS_SOURCES").split(',').flat_map(sources_of).collect();
+    let numbers = match grammar.as_str() {
+        "rust" => chunk_numbers::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &grammar, &corpus, &sources),
+        "typescript" => chunk_numbers::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &grammar, &corpus, &sources),
+        "python" => chunk_numbers::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, &grammar, &corpus, &sources),
+        "regex" => chunk_numbers::<_, sittir_regex::render::AnyNode>(sittir_regex::RegexGrammar, sittir_regex::render::options::defaults, &grammar, &corpus, &sources),
+        "scm" => chunk_numbers::<_, sittir_scm::render::AnyNode>(sittir_scm::ScmGrammar, sittir_scm::render::options::defaults, &grammar, &corpus, &sources),
+        other => panic!("no grammar {other}"),
+    };
+    let mut line = serde_json::to_string(&numbers).expect("json");
+    line.push('\n');
+    std::fs::OpenOptions::new().create(true).append(true).open(std::env::var("SITTIR_CENSUS_OUT").expect("SITTIR_CENSUS_OUT")).expect("out").write_all(line.as_bytes()).expect("write");
 }
 
 #[test]
