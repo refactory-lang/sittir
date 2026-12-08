@@ -23,7 +23,7 @@ export function readPin(root: string = REPO_ROOT): string {
 	return sha;
 }
 
-function mainCheckout(root: string): string {
+export function mainCheckout(root: string): string {
 	return dirname(execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: root, encoding: 'utf8' }).trim());
 }
 

@@ -97,9 +97,8 @@ jobs:
 
       - name: Benchmark reporting tests
         # The benchmark workflows run these with `node --test` before any
-        # build, and the paired-refs summary is Python, so they stay outside
-        # vitest.
-        run: node --test scripts/ci/arena-benchmark-*.test.mjs scripts/ci/paired-refs/summarize.test.mjs scripts/ci/paired-refs/run.test.mjs scripts/ci/paired-refs/built-text.test.mjs scripts/ci/paired-refs/rss-cap.test.mjs scripts/ci/paired-refs/resolve-refs.test.mjs
+        # build, so they stay outside vitest.
+        run: node --test scripts/ci/arena-benchmark-*.test.mjs scripts/ci/paired-refs/built-text.test.mjs scripts/ci/paired-refs/resolve-refs.test.mjs scripts/ci/paired-refs/build-store.test.mts scripts/ci/paired-refs/paired-args.test.mjs
 
       - name: Security Audit
         run: pnpm audit --audit-level moderate

@@ -1,0 +1,60 @@
+name: Store benchmark builds
+
+# The one benchmark job that holds the build store's write token. The jobs that
+# build a tree pack its bundles into an artifact with no token that can write,
+# named by the prefix and the tree; this job installs nothing and runs no
+# tree's code. It takes each tree's bundles from the artifact its caller names
+# for that tree, never from what an artifact holds, and uploads them
+# (build-store.mts upload), which refuses the whole lot if any bundle lies
+# outside its tree's label space: ref-<head>-<tree>-, or master's on a push to
+# master. The scripts it runs come from the dispatched ref, which whoever
+# dispatches the run trusts.
+
+on:
+  workflow_call:
+    inputs:
+      prefix:
+        description: The name every artifact of packed bundles starts with; a tree's artifact is the prefix followed by the tree's name
+        type: string
+        required: true
+      trees:
+        description: The trees whose bundles are stored, space-separated
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  store:
+    name: Upload the packed bundles
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/ci
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.12.0'
+      # A run whose trees were all restored packed nothing, so no artifact
+      # matches; that is not a failure. Each artifact lands in a directory of
+      # its own name.
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: ${{ inputs.prefix }}*
+          path: ${{ runner.temp }}/artifacts
+      - name: Upload each tree's bundles under that tree's label space
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREFIX: ${{ inputs.prefix }}
+          TREES: ${{ inputs.trees }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/outbox"
+          for tree in $TREES; do
+            if [[ -d $RUNNER_TEMP/artifacts/$PREFIX$tree ]]; then mv "$RUNNER_TEMP/artifacts/$PREFIX$tree" "$RUNNER_TEMP/outbox/$tree"; fi
+          done
+          node scripts/ci/paired-refs/build-store.mts upload "$RUNNER_TEMP/outbox" $TREES

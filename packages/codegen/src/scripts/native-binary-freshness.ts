@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, join, normalize, relative } from 'node:path';
+import { dirname, join, normalize, posix, relative, resolve, sep } from 'node:path';
 import { addonFileName, hostPlatform, platformSuffix } from '@sittir/common/native-binding';
 import { moduleClosure } from './module-closure.ts';
 import { sha256File } from '../util/content-hash.ts';
@@ -143,7 +143,7 @@ function cargoConfigFiles(repoRoot: string, grammar: string, env: NodeJS.Process
 export function nativeBuildConfig(repoRoot: string, grammar: string, env: NodeJS.ProcessEnv): Record<string, string> {
 	const config: Record<string, string> = {};
 	for (const name of Object.keys(env).filter((name) => BUILD_ENV.test(name)).sort()) config[name] = env[name] ?? '';
-	for (const file of cargoConfigFiles(repoRoot, grammar, env)) config[posixRelative(repoRoot, file)] = sha256File(file);
+	for (const file of cargoConfigFiles(repoRoot, grammar, env)) config[resolve(file).split(sep).join(posix.sep)] = sha256File(file);
 	return config;
 }
 

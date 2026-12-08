@@ -49,6 +49,7 @@ Iterating on performance needs answers in minutes. They should come from builds 
   - A landing gate is a CI ARM64 run of a pushed commit.
   - Every report names its CPU.
 - **Like for like.** Every version in a run is built with the same profile, RUSTFLAGS, toolchain and build path, or the runner refuses. One harness, the runner's own tree, measures every version. A tree's own copy of the harness never measures it.
+  - One exception: the `validation` kind times each version's own validators, because the validators ship with the version and their timing is what that kind asks about. Its ratios therefore move with a change to the validators as well as to the product. Its rows are labelled `version's own validator` in the summary and gate nothing, and the identity check on each bucket's result still holds.
 - **Benchmarks run built output.** Workers run with plain `node` on `dist`, never through tsx, which forces `keepNames` and adds a `defineProperty` per generated function.
 - **The output-identity gate stays.** A version whose renders or edits differ from the identity tree fails the run, and its timing tables are read only after each differing entry is explained.
 - **One fact, one derivation.** The runner reuses the checks and fingerprints below and does not copy them (§ What exists).
@@ -86,7 +87,7 @@ Iterating on performance needs answers in minutes. They should come from builds 
 
 ### Versions and where their builds come from
 
-A **version** is a built tree plus a node storage (object unless named), as in `run.py`. A run names two or more versions, and the first is the base each ratio is taken against.
+A **version** is a built tree plus a node storage (object unless named), as in `run.py`. A run names two or more versions and the comparisons between them. A **comparison** is `<other>/<base>`: the other version's ratios are taken against that base. By default each version is compared with the first; `--versus` names the comparisons instead, and every version must be in one.
 
 - **A local tree** is a path. The runner reads it as it is, uncommitted changes included.
 - **The local master reference** is a standing worktree, `scratchpad/wt-bench-master`, detached at a master commit and built in release.
@@ -100,7 +101,7 @@ A **version** is a built tree plus a node storage (object unless named), as in `
 For every version, in order, refusing with the first reason:
 
 1. `staleBuilds(tree)`: no TypeScript project is older than its sources.
-2. `nativeBuildFreshness(tree, grammar, profile)` for each grammar measured, with the profile the run names, else the profile the base tree's addons were stamped with.
+2. `nativeBuildFreshness(tree, grammar, profile)` for each grammar measured, with the profile the run names, else the profile the first version's addons were stamped with.
 3. Every version's stamps agree on profile, toolchain, configuration and build path (`build-path.mjs check`).
 4. `capture()` fingerprints each tree, untracked non-ignored files included. The fingerprint goes in the receipt.
 
@@ -109,10 +110,24 @@ After the last sample, `capture()` runs again. A tree whose fingerprint moved du
 ### The protocol
 
 - **A row** is one workload measured one way (corpus parse, a split built-text row, construction, a held-tree mode, …). Rows are named and selected by name or by named sets. The default set holds the timed rows without forced GC.
-- **A pair** is one fresh process of the base version and one of the other version, for one row, run back to back. The order alternates by pair, and the row order rotates by pair. With more than two versions, each non-base version pairs with the base in turn, so every ratio comes from adjacent processes.
+- **A worker kind** is the worker that measures a group of rows:
+
+  | kind | workload | rows |
+  |---|---|---|
+  | `corpus` | the corpus pipeline: parse, query, render, edits | `parseMs`, `queryMs`, `renderMs`, `editMs`, … |
+  | `built` | built-node text and its reads | `builtTextRereadMs`, `placedTextAgainMs`, … |
+  | `construction`, `list` | built Rust construction cases; the long list | `construction:<step>`; `editMs` |
+  | `render` | every parity render fixture's input, rendered by the version's engine | `fixtureRenderMs` |
+  | `hydration` | each corpus entry parsed straight into arena records by the version's addon, its root rendered | `recordParseMs`, `recordRenderMs`, `recordPipelineMs` |
+  | `memory`, `held-read`, `held-unread`, `held-dropped` | retained memory; trees held in each mode, from a GC-settled baseline | `heapUsedBytes`, `externalBytes`, `rssBytes`, heap and external apart so native memory reads apart from JS handles |
+  | `validation` | a pass of each validation bucket by the version's own validators (§ Constraints) | `validation:<phase>Ms` |
+  | `library` | the resident set after loading one grammar, then every grammar; uncalibrated, in bytes | `oneGrammarRssBytes`, `allGrammarsRssBytes` |
+
+  The `validation` and `library` kinds run only when named. The fingerprint table gives each grammar's host install, the bytes `npm pack` reports for what a consumer on this host installs, when the `library` kind runs. One library worker loads every grammar's addon into one process, which maps one engine, so before any worker the runner refuses a library run in which a tree's addons carry more than one engine stamp, naming each stamp and its grammars; and in CI a run of the `library` kind builds every addon of a tree in that tree's own job, restoring none.
+- **A pair** is one fresh process of a comparison's base and one of its other version, for one row, run back to back. The order alternates by pair, and the row order rotates by pair. A run takes its comparisons in turn, and each runs its own pairs under the sampling policy, so every ratio comes from adjacent processes.
 - **The window:**
   - A worker warms up for a fixed time, then runs a fixed number of batches.
-  - The count is calibrated once per row, on the base version at the start of the run, so the window lasts about W seconds. Both versions then run that same count, so both do the same work and the identity hashes cover the same batches.
+  - The count is calibrated once per row on each comparison's base, at the start of the run, so the window lasts about W seconds. Both versions of a comparison then run that same count, so both do the same work and the identity hashes cover the same batches.
   - The calibrated count goes in the receipt.
 - **A pair's ratio** is the other version's median batch time over the base's.
 - **The sampling policy, fixed before any run:**
@@ -122,11 +137,14 @@ After the last sample, `capture()` runs again. A tree whose fingerprint moved du
     - or all fall inside it, which is no difference larger than δ.
   - **Inconclusive:** two more pairs, up to nine in all. Then the row is decided by the median pair ratio and its seeded bootstrap range against the band. A range that straddles a band edge is reported inconclusive at δ, never resolved by more runs.
   - δ for a row is the larger of the row's declared δ and the machine's current noise floor for that row (below).
+  - A row is decided once. Its series stops at the check that decides it, so the ratios, median and range it reports are the pairs that decided it, while a row still undecided runs on; the receipts keep every pair.
 - **The A/A control:**
-  - A run starts and ends with one A/A pair (the base against itself) for one row of each worker kind: corpus, built, construction, held.
+  - Each comparison starts and ends with one A/A pair (its base against itself) for each worker kind the run plans, on that kind's first planned grammar.
   - Its ratios go in the run's receipts and in a noise-floor history kept per machine, under the tool's state directory locally and the run's artifact in CI.
   - The noise floor of a row kind is the 95th percentile of |log ratio| over that history's last N A/A pairs.
-- **Forced GC:** rows whose worker forces collection (the corpus worker's matched window, the retained-memory worker, the held-tree modes) form their own set. The default set leaves them out, and a run includes them by naming the set.
+  - A row's floor is its own grammar's where that grammar has one, otherwise the same row's floor on the grammar the run's A/A pairs measured. A row never goes without a floor: one with neither, as when the opening control is contaminated on a machine with no history, is inconclusive and asks for no more pairs.
+  - After the closing A/A pair, each decided row is checked again against its band widened by that pair's clean ratios. A row the wider band no longer decides the same way is inconclusive, and the summary names the decision the closing control took away.
+- **Forced GC:** rows whose worker forces collection (the corpus worker's matched window, the retained-memory worker, the held-tree modes, the validation buckets, the library's memory) form their own set. The default set leaves them out, and a run includes them by naming the set; the `validation` and `library` kinds still need naming.
 
 ### Contamination
 
@@ -135,7 +153,7 @@ These criteria are fixed in the tool, not chosen per run. A sample is **contamin
 - the machine is less than 75% idle (`waitForIdle`'s threshold);
 - a build or test process outside the hold is running (cargo, rustc, tsrs, vitest, another benchmark worker);
 - memory pressure is above normal (macOS `kern.memorystatus_vm_pressure_level`; Linux PSI `memory some avg10`);
-- the thermal state isn't nominal (macOS `pmset -g therm`; Linux thermal zones and frequency caps where readable).
+- the thermal state isn't nominal. On macOS that is `pmset -g therm`'s reading. On Linux it is any of: a `thermal_throttle` counter rose across the window, a thermal zone is at or above its passive trip point, or a policy's `scaling_max_freq` moved from its reading at the run's start; the current frequency never counts. Where none of these is readable the state is unknown, which the receipt prints and which doesn't flag.
 
 What happens to it:
 
@@ -156,7 +174,7 @@ What happens to it:
 - version, row, pair, order, calibrated count, start and end;
 - wall time per batch;
 - process CPU time (user and system, `process.resourceUsage()` around the window);
-- idle percentage, load, memory pressure, thermal state, peers held;
+- idle percentage, load, memory pressure, thermal state, peers held, and the time waited for idle before the pair;
 - fingerprint, CPU identity, node and V8 versions.
 
 **Per row:** the pair ratios, the decision under the policy, δ and the noise floor used.
@@ -171,13 +189,15 @@ Raw samples and receipts are kept as files beside the summary.
 
 - **The benchmark job restores and measures.** It never builds.
 - **Master's bundles** come from `benchmark-builds.yml`, as today.
-- **A pull request's ARM64 build** stores its compiled packages and addons under the store's labels.
+- **A pull request's ARM64 build** stores its compiled packages and addons under the store's labels, from its paired-refs run's tree jobs. `benchmark-builds.yml` on a pull request that changes the store's scripts builds the pull request's head commit, never the merge commit, in a job with no token that can write, and stores nothing.
   - Not checked: whether `ci.yml`'s release addons share the benchmark's build path. If they don't, `ci.yml`'s build takes the benchmark's flags, so one build serves CI and the benchmark.
 - **A candidate** whose native fingerprint equals feature's restores feature's addon, so only its compiled packages differ.
 - **Trust:**
   - only master pushes write master's bundles;
+  - any other run writes under `ref-<head>-<tree>-`: its head, and the tree whose job built the bundle. A tree restores from its own scope first, then feature's and the merge base's, never another candidate's, then master's. A scope is named by its tree, so no candidate's name is another tree's, feature's, base's and master's included, followed by a hyphen;
   - a bundle a pull request wrote serves only runs of that pull request;
-  - a restored addon passes `nativeBuildFreshness` like any other.
+  - a restored addon passes `nativeBuildFreshness` like any other;
+  - no job that installs or runs a tree's code holds a token that can write. Each tree's job packs its bundles into an artifact the workflow names for that tree, and a store job that runs no tree's code takes each tree's bundles from the artifact its workflow names for it, never from what an artifact holds, and uploads them, refusing the whole lot if any bundle lies outside its tree's scope. A job that builds several trees, as the probe does, stores nothing when a candidate is among them. This protects against the measured candidates; a dispatched branch's own workflow file stays trusted by whoever dispatches it.
 - **Protocol:** the same as locally: three pairs, the sampling policy, and an A/A pair at each end of the job. A CI host changes from job to job, so the in-job A/A floor says whether this host was quiet.
 - **Not checked:** whether a restored tree still needs `pnpm install`, or whether the compiled-packages bundle can carry what the workers load.
 
@@ -187,11 +207,29 @@ Raw samples and receipts are kept as files beside the summary.
 |---|---|
 | `paired-refs/run.py`, `paired-refs/summarize.py` | replaced by the runner and its summary |
 | `paired-refs/probes/run-phase-time.py` | a row selection of the runner (one phase, no profiler) |
-| `paired-refs/probes/run-profile.py`, `run-phase-profile.py`, `run-phase-flat.py`, `run-parse-profile.py` | diagnostic modes of the runner |
-| `paired-refs/probes/run-probe.py`, `run-waiting.py`, `phase_trees.py` | not read; each is ported or retired when its workflow input moves to the runner |
-| `paired-refs/reference/run.py`, `summarize.py`, `profile.py`, `fetch-corpora.py` | the oxc reference harness; ported last, on the shared statistics module |
+| `paired-refs/probes/run-profile.py` | two diagnostics of the runner, after the pairs: `--cpu-profile`, each worker once more with the CPU profiler on over its timed window, and `--trajectory`, each worker once more, reading the memory, the native trees still live and the collections by kind after each batch; `corpus-worker.mjs`, which only it ran, goes with it |
+| `paired-refs/probes/run-parse-profile.py` | the runner's `--cpu-profile`, which profiles each worker's timed window alone, as its probe did, with the rows `parseMs renderMs` for its times; `parse-profile.mjs` goes with it |
+| `paired-refs/probes/run-phase-profile.py`, `run-phase-flat.py` | diagnostic modes of the runner |
+| `paired-refs/probes/run-probe.py` | its worker, `native-calls.mjs`, is the runner's `--calls` diagnostic: native calls by phase and collections by kind, in three edit modes, after the pairs |
+| `paired-refs/probes/run-waiting.py` | retired from CI; its worker is kept as a record with the engine dylib migration's probes, since the live-tree table it measured against is gone |
+| `paired-refs/probes/phase_trees.py` | goes with the last of the phase scripts it serves; its lookup of a tree's unstripped addon moves into the runner's profiling diagnostics |
+| `paired-refs/reference/summarize.py` | `reference-summary.ts` in the tools package, on the shared statistics module, which the reference workflow runs once it has built the packages |
+| `paired-refs/reference/run.py`, `profile.py`, `fetch-corpora.py` | the oxc reference harness's runs, ported beside the phase scripts' diagnostic modes; `profile.py`'s folding of sampled stacks by phase is theirs |
 
-One statistics module serves the paired summary, the reference summary and `bench-storage`.
+One statistics module serves the paired summary and the reference summary.
+
+### Leaving `bench` and `bench-storage`
+
+| workload | home |
+|---|---|
+| `bench`, coordinate: every corpus root read and rendered as read | the `corpus` kind's `renderMs` |
+| `bench`, node: the parity render fixtures | the `render` kind, `fixtureRenderMs` |
+| `bench-storage`, native workflow: parse into records, render, pipeline | the `hydration` kind |
+| `bench-storage`, native workflow's retained memory | the `held-unread` kind in arena storage, which parses through `engine.parse` and so holds each tree's JS handle as a user does, where the native workflow called the addon's `parseRecords` bare |
+| `bench-storage --validation`: memory left after the validators finish | dropped: `--trajectory` on the `validation` kind reads memory after every batch, so a leak shows as growth, and every worker's peak RSS is in the summary |
+| `bench-storage --validation`: the three validation buckets by phase | the `validation` kind, `validation:<phase>Ms` |
+| `bench-storage --baseline`: the library's resident set and each grammar's host install | the `library` kind and the fingerprint table's host install column |
+| `benchmark-corpus.yml`, `benchmark-build.yml`, `benchmark-native.yml` | the paired-refs workflow, whose build jobs and build store replace the build and addon workflows |
 
 ## Order
 
