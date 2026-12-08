@@ -1175,7 +1175,7 @@ Bound as `ArenaRecords.parse`, which `Arena.parse` calls; the native hydration p
 
 ### `packages/common/src/engine.ts::NativeEngineLike::readWords`
 
-Bound as `ArenaRecords.read`. Both views, the words (or, for a chunk of a read's sources, the bytes) and the meta, are over native memory, so the arena holds one pair per chunk and never copies a read's words, sources or counts. Why one view stays good for the chunk's life, later writes included, is stated on the addon's `read_words`. The addon holds the meta's buffer weakly, as it holds a builder's chunk's, so freeing the chunk detaches it.
+Bound as `ArenaRecords.read`, and typed as the `ParsedChunk` it answers. Both views, the words (or, for a chunk of a read's sources, the bytes; for a TextRef chunk, its TextRefs' words) and the meta, are over native memory, so the arena holds one pair per chunk and never copies a read's words, sources or counts. Why one view stays good for the chunk's life, later writes included, is stated on the addon's `read_words`. The addon holds the meta's buffer weakly, as it holds a builder's chunk's, so freeing the chunk detaches it.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaRenderAt`
 
