@@ -49,9 +49,11 @@ async function run(file: string, config: string, testNamePattern?: string): Prom
 		});
 		try {
 			const files = vitest.state.getFiles();
-			const state = files.length > 0 && files.every((f) => f.result?.state === 'pass') ? 'passed' : 'failed';
 			const errors = files.flatMap((f) => (f.result?.errors ?? []).map((e) => e.message));
-			return { state, output: [...chunks, ...errors].join('') };
+			const output = [...chunks, ...errors].join('');
+			if (files.length === 0) throw new Error(`no test file was collected from ${file}\n${output}`);
+			const state = files.every((f) => f.result?.state === 'pass') ? 'passed' : 'failed';
+			return { state, output };
 		} finally {
 			await vitest.close();
 		}
@@ -73,6 +75,7 @@ describe('the engine guard runs in every package', () => {
 				for (const config of [join(ROOT, 'vitest.config.ts'), join(ROOT, 'packages', pkg, 'vitest.config.ts')]) {
 					const leaking = await run(leak, config);
 					expect(leaking.state, leaking.output).toBe('failed');
+					expect(leaking.output, leaking.output).toContain('engine(s) never disposed');
 					const disposing = await run(clean, config);
 					expect(disposing.state, disposing.output).toBe('passed');
 				}
