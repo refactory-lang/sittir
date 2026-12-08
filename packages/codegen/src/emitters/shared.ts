@@ -16,8 +16,7 @@ import {
 	isHiddenPresenceMarker,
 	isDelimiterToken,
 	spelledReadOf,
-	storageKindIdByNameOf,
-	kindIdText
+	storageKindIdByNameOf
 } from '../compiler/model/node-map.ts';
 import type {
 	AssembledNonterminal,
