@@ -4,7 +4,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import { compileAnchoredPattern, samplePattern } from '../types/runtime-shapes.ts';
 import { SEQ, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
 import { patternDfa, shortestAccepted } from '../compiler/model/pattern-automaton.ts';
-import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
+import { wrapperChainOfSlot } from './surface/wrapper-chain.ts';
 import { isDelimiterToken, isFixedTextLeaf, isPatternValue, storageNodeOf } from '../compiler/model/node-map.ts';
 import { isBuilderTextLeaf } from '../compiler/model/node-map.ts';
 import type { AssembledNode, AssembledNonterminal } from '../compiler/model/node-map.ts';
@@ -26,16 +26,11 @@ import {
 	type KindEnumEntry
 } from './kind-discriminant.ts';
 import {
-	isValidIdent,
 	resolveDirectFactorySlot,
 	testConstructsWithChildren,
 	isRequired,
 	isMultiple,
-	slotKindNames,
-	keywordPresenceKind,
 	kindEnumTextIdPairs,
-	resolveFieldStorageInfo,
-	isTextEnum,
 	soleSlotFacts,
 	type SoleSlotFacts,
 	escForSource
@@ -45,8 +40,12 @@ import { refersTo, writesText, type Body } from './render-body.ts';
 import { builtFromText } from './built-from-text.ts';
 import { exclusiveArmsOf, valueStorageExpr, kindEnumTextExpr } from './factories.ts';
 import { classifyFactoryEmission, leadingOptionsOf, registeredSlots } from './shared.ts';
-import { seatsConfigChild, subFactoriesOf, type SubFactory } from '../compiler/model/sub-factories.ts';
+import { seatsConfigChild, subFactoriesOf, type SubFactory } from './surface/sub-factories.ts';
 import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
+import { isValidIdent } from '../util/identifier-shape.ts';
+import { slotKindNames } from '../compiler/model/slot-kinds.ts';
+import { keywordPresenceKind, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
+import { exportedIrKeyOf, surfaceOf } from './surface/surface.ts';
 
 export interface EmitTestsConfig {
 	grammar: string;
@@ -136,7 +135,7 @@ export function emitTests(config: EmitTestsConfig): string {
 		if (node.surfaceHidden) continue;
 		if (!node.factoryName) continue;
 		if (!hasCatalogEntry(kindEntries, kind)) continue;
-		const key = node.irKey;
+		const key = exportedIrKeyOf(node, nodeMap);
 		if (!key) continue;
 		if (!isValidIdent(key)) continue;
 
@@ -525,7 +524,7 @@ function subFactoryCallArgs(
 
 function subFactoryBase(node: AssembledNode, key: string, polymorphWires: PolymorphWires): string | undefined {
 	if (polymorphWires.bundledKinds.has(node.kind)) return key;
-	const route = node.builderPath;
+	const route = surfaceOf(node).builderPath;
 	return route === undefined || route.length < 2 ? undefined : route.join('.');
 }
 
@@ -928,7 +927,7 @@ function childInput(
 	const inner: DummyOptions | undefined = options?.texts === undefined ? undefined : { texts: options.texts };
 	if (storage instanceof AssembledList) {
 		const item = dummyValueForField(buildSeparatedListContentSlot(storage), nodeMap, kindEntries, at.depth, at.visiting, inner);
-		const path = node.builderPath;
+		const path = surfaceOf(node).builderPath;
 		return path?.length === 1 ? `ir.${path[0]}(${item})` : `[${item}]`;
 	}
 	const populateOptional = depth === 0 && options?.populateOptional === true;

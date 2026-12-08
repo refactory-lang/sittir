@@ -426,6 +426,10 @@ One blocking `trivia-line-end-undetermined` error per trivia kind whose `lineTer
 
 One blocking `grammar-root-terminal` error when the grammar root is a terminal of the model (`isTerminalNode`): a choice of literals, a keyword or a single pattern. The root owns the edges around its items (its before and after sites, written at the two ends of a render), so it needs children for those edges to sit around; a terminal has only its text. The record names the root and its model type. The parser cannot flag this: tree-sitter always gives the start rule a non-terminal symbol, so the classification read is the model's. No grammar has a terminal root today.
 
+### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::AssembledDiagnosis`
+
+The front half's result kept with the grammar it diagnosed (`evaluated`, which still names the externals as the author wrote them) and the index in the grammar diagnostics where the surfaced compiler diagnostics begin (`surfacedCompilerAt`). A gate keeps it whether it passed or blocked, and a `GrammarDiagnosticError` carries it, so the surface side can add its records to a grammar the compiler already rejected.
+
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::collectGrammarDiagnosticsForGrammar`
 
 The front half of a compile over one evaluated stage: link, normalize and assemble, and the grammar diagnostics
@@ -439,7 +443,7 @@ else the predicted rows, which match the parser's on every field including the i
 `dsl/symbol-table.ts::renameAwareSymbolSource` since the rules may still carry pre-rename names, for both alias
 diagnostics. The caller guarantees the prediction built (the gate, or `diagnoseStage`); link asserts it
 (`link.ts::assertPredictedKinds`). Records owned by a kind the grammar's own override orphaned are dropped
-(`withoutOrphanedGroups`).
+(`withoutOrphanedGroups`). The records the surface side adds after the compile (`emitters/surface/diagnostics.ts::renderAsEntryRecords`) are not among them: the result's `surfacedCompilerCount` is how many of its last records are the surfaced compiler diagnostics, which `compileGrammar` turns into the position (`Compilation.surfacedCompilerAt`) those records take.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::SURFACED_COMPILER_CODES`
 
@@ -959,3 +963,11 @@ Whether a value is a `RuleNode`: an object that is not an array. A list of rules
 ### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::childPositionsOf`
 
 A node's children in walk order, each with its path: the `members` in order as `members.<index>`, then the `content` as `content`, each step joined to `path` by `/` (the root being the empty path). It is the one definition of what a walk of the evaluated rules descends through; `positionsWithin` follows it, and placement's walks read its children from it.
+
+### `packages/codegen/src/compiler/diagnostics/pattern-backtracking.ts::patternBacktrackingRecords`
+
+The records for the patterns the compiler holds: each kind's whole-text pattern, the extras run, and the word's pattern. A structured token's interior is built on the emitter side and checked by `interiorBacktrackingRecords` with the other surface records. Every emitted regex derives from these patterns (the leaf guards, the coercer and sniff tables, the interior tables), so a pattern that passes is safe at each site that writes it. The composers write a repetition of a repetition as one repetition (`unboundedLoop`), so a record means a pattern a grammar author wrote, or a body the composer has no rewrite for.
+
+### `packages/codegen/src/compiler/diagnostics/pattern-backtracking.ts::backtrackingRecord`
+
+The blocking record for one pattern at one site, or nothing. `pattern-backtracks-exponentially` when `backtracksExponentially` says so; `pattern-backtracking-unchecked` when the answer is not known and `usesUnboundedLoop` finds an unbounded repetition, since an alternation of overlapping arms under one repetition is already exponential and no check shows each text splits one way. A pattern with no unbounded repetition passes unchecked.

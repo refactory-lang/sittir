@@ -6,11 +6,9 @@ import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSuper
 import {
 	classifyFactoryShape,
 	classifyFromEmission,
-	compareOrdinal,
 	leadingOptionsOf,
 	ownTextLeaf,
 	resolveDirectFactorySlot,
-	resolveFieldStorageInfo,
 	functionTypeOf,
 	plainParams,
 	refusingParam,
@@ -44,10 +42,12 @@ import {
 	type FlattenSeat,
 	type FlattenedSeat,
 	type SubFactory
-} from '../../compiler/model/sub-factories.ts';
+} from '../surface/sub-factories.ts';
 import { localRef, memberAt, moduleRef, routesType, tableRef, withMembers, type BuilderSurface, type Member, type Ref } from './module.ts';
 import type { RefinedEntry } from './refines.ts';
-import { armRoutesOf, bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm, type AliasWire, type FlattenedVariantParent } from '../../compiler/model/ir-surface.ts';
+import { armRoutesOf, bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm, type AliasWire, type FlattenedVariantParent } from '../surface/ir-surface.ts';
+import { compareOrdinal } from '../../util/ordinal.ts';
+import { resolveFieldStorageInfo } from '../../compiler/model/field-storage.ts';
 
 interface FlavorRefs<R = Ref> {
 	readonly strict: R;

@@ -2,16 +2,16 @@ import { evaluatePackage, readsGrammarBindings, type PackageEvaluationOptions } 
 import { loadPackageIdTables } from './generated-metadata.ts';
 import { assertPackageBindingsFresh } from '../bindings/module.ts';
 import type { GrammarPackage } from '../grammars.ts';
-import { stampIrSurface } from './model/ir-surface.ts';
+import { stampReservedWordsets } from './model/reserved-wordsets.ts';
 import { hydrateSlotRefs, type AssembledNodeMap } from './assemble.ts';
 import { conflictRecords } from './diagnostics/conflicts.ts';
 import { dynamicPrecedenceRecords } from './diagnostics/dynamic-precedence.ts';
 import { placementRecords } from './diagnostics/placement.ts';
-import { blockedRecords, CompilePhaseFailed, expectationsInEitherSpelling, collectGrammarDiagnosticsForGrammar, evaluateRecords, GrammarDiagnosticError, SURFACED_COMPILER_CODES } from './diagnostics/grammar-diagnostics.ts';
+import { blockedRecords, CompilePhaseFailed, type AssembledDiagnosis, expectationsInEitherSpelling, collectGrammarDiagnosticsForGrammar, evaluateRecords, GrammarDiagnosticError, SURFACED_COMPILER_CODES } from './diagnostics/grammar-diagnostics.ts';
 import type { SlotGroupingDiagnostic } from './diagnostics/slot-grouping.ts';
 import { DiagnosticSink, EmitHaltedError, type GrammarDiagnostic } from '../types/diagnostics.ts';
 import type { RawGrammar, LinkedGrammar, NormalizedGrammar } from './types.ts';
-import { predictedIdTablesOf, type GeneratedIdTables } from '../dsl/symbol-table.ts';
+import { collectGeneratedKindEntries, orderKindEntries, predictedIdTablesOf, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { diagnoseEvaluationStages, type StageDiagnoses } from './stage.ts';
 import { authoredRuleNames, diagnoseRuleCauses } from './diagnostics/rule-causes.ts';
 import { diagnosePatchSites, labelPatchSites } from './diagnostics/patch-sites.ts';
@@ -29,6 +29,7 @@ export interface Compilation {
 	readonly diagnostics: DiagnosticSink;
 	readonly slotGroupingDiagnostics: readonly SlotGroupingDiagnostic[];
 	readonly grammarDiagnostics: readonly GrammarDiagnostic[];
+	readonly surfacedCompilerAt: number;
 	readonly stages?: StageDiagnoses;
 	readonly diagnosticRecords: readonly DiagnosticRecord[];
 }
@@ -51,17 +52,12 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 		generatedIdTables: cfg.generatedIdTables ?? (await evaluationIdTables(cfg.package, cfg.evaluation, evaluated)),
 		allowDiagnostics: cfg.allowDiagnostics
 	});
-	if (!diagnosis.passed) throw new GrammarDiagnosticError(diagnosis.blocked, diagnosis.grammarDiagnostics);
+	if (!diagnosis.passed) throw new GrammarDiagnosticError(diagnosis.blocked, diagnosis.grammarDiagnostics, diagnosis.assembled);
 	const { stages, grammarDiagnostics, diagnosticRecords } = diagnosis;
-	const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = diagnosis.collected;
+	const { surfacedCompilerAt } = diagnosis.assembled;
+	const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = diagnosis.assembled.collected;
 
-	hydrateSlotRefs(nodeMap, {
-		inline: new Set(raw.inline),
-		spliced: linked.splicedNames,
-		reportedAbsentNames: nodeMap.droppedKinds,
-		grammar
-	});
-	stampIrSurface(nodeMap, linked.generatedIdTables);
+	completeNodeMap(diagnosis.assembled.collected, grammar);
 	if (!bound) nodeMap.unbound = true;
 
 	return {
@@ -76,9 +72,20 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 		diagnostics: compilerDiagnostics,
 		slotGroupingDiagnostics,
 		grammarDiagnostics,
+		surfacedCompilerAt,
 		stages,
 		diagnosticRecords
 	};
+}
+
+export function completeNodeMap({ raw, linked, nodeMap }: ReturnType<typeof collectGrammarDiagnosticsForGrammar>, grammar: string): void {
+	hydrateSlotRefs(nodeMap, {
+		inline: new Set(raw.inline),
+		spliced: linked.splicedNames,
+		reportedAbsentNames: nodeMap.droppedKinds,
+		grammar
+	});
+	stampReservedWordsets(nodeMap, orderKindEntries([...collectGeneratedKindEntries(linked.generatedIdTables)]));
 }
 
 export async function evaluationIdTables(
@@ -103,10 +110,10 @@ interface GrammarDiagnosisFacts {
 }
 
 export type GrammarDiagnosis =
-	| (GrammarDiagnosisFacts & { readonly passed: false })
+	| (GrammarDiagnosisFacts & { readonly passed: false; readonly assembled?: AssembledDiagnosis })
 	| (GrammarDiagnosisFacts & {
 			readonly passed: true;
-			readonly collected: ReturnType<typeof collectGrammarDiagnosticsForGrammar>;
+			readonly assembled: AssembledDiagnosis;
 			readonly diagnosticRecords: readonly DiagnosticRecord[];
 		});
 
@@ -154,8 +161,10 @@ export function diagnoseGrammar(cfg: DiagnoseGrammarConfig): GrammarDiagnosis {
 		stages === undefined ? [] : diagnosePatchSites({ grammar, sites: labelPatchSites(evaluated.patchSites ?? [], diagnosticRecords) });
 	const grammarDiagnostics = [...evaluateDiagnostics, ...patchSiteDiagnostics, ...collected.diagnostics];
 	const blocked = blockedRecords(grammarDiagnostics, expectations, allowDiagnostics);
-	if (blocked.length > 0) return { passed: false, stages, grammarDiagnostics, blocked };
-	return { passed: true, stages, grammarDiagnostics, blocked, collected, diagnosticRecords };
+	const surfacedCompilerAt = grammarDiagnostics.length - collected.surfacedCompilerCount;
+	const assembled = { evaluated, collected, surfacedCompilerAt };
+	if (blocked.length > 0) return { passed: false, stages, grammarDiagnostics, blocked, assembled };
+	return { passed: true, stages, grammarDiagnostics, blocked, assembled, diagnosticRecords };
 }
 
 export function assertCompilation(compilation: Compilation): void {

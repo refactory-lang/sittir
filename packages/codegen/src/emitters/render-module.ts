@@ -73,23 +73,13 @@ import { ENVELOPE_PINS, assertEnvelopeExtrasPinned, type EnvelopeClaims, type En
 import { boxedPayloadsOf, nodeSizesOf, PAYLOAD_CEILING_BYTES } from './boxed-payloads.ts';
 import { getNodeProjection } from './node-projection-cache.ts';
 import { RECORD_HEADER_WORDS, STORED, recordArgs, recordLayoutOf, slotRecordForm, type RecordLayout, type RecordPlace } from './record-layout.ts';
-import {
-	RESERVED_SUPERTYPE_ENUM_NAMES,
-	RUST_KEYWORDS,
-	acceptedNodeKinds,
-	classifySlotForEmit,
-	findSupertypeKindByTypeName,
-	rustFieldIdent,
-	rustTypeIdent,
-	supertypeNodeKinds
-} from './node-common.ts';
+import { acceptedNodeKinds } from './node-common.ts';
 import {
 	slotLiteralValues,
 	isSlotBearingCompound,
 	classifyPrimitiveField,
 	fieldTypeComponents,
 	kindEnumAltIdPairs,
-	compareOrdinal,
 	isTextLeaf
 } from './shared.ts';
 import type { EmittedTemplates } from './templates.ts';
@@ -164,6 +154,9 @@ import type { KindEntryLike } from '../dsl/symbol-table.ts';
 import type { GrammarName } from '../grammars.ts';
 import type { HelperSlotRead } from '../compiler/diagnostics/grammar-diagnostics.ts';
 import { continuationTriviaKinds, triviaKinds, whitespaceTriviaKinds } from '../compiler/model/trivia.ts';
+import { RESERVED_SUPERTYPE_ENUM_NAMES, classifySlotForEmit, supertypeNodeKinds } from '../compiler/model/slot-kinds.ts';
+import { RUST_KEYWORDS, rustFieldIdent, rustTypeIdent } from '../util/rust-identifier.ts';
+import { compareOrdinal } from '../util/ordinal.ts';
 
 export interface RustRenderModuleEmit {
 	hashRs: { path: string; contents: string };
@@ -2779,7 +2772,6 @@ function renderNodeEntry(): string[] {
 	];
 }
 
-
 function renderTriviaNodeSupport(
 	nodeMap: NodeMap,
 	fixed: FixedLiterals,
@@ -3178,8 +3170,7 @@ function slotElementsReach(slot: AssembledNonterminal, nodeMap: NodeMap, reaches
 	const cls = classifySlotForEmit(kinds, nodeMap);
 	if (cls.tag === 'concrete') return reaches(cls.kind);
 	if (cls.tag === 'supertype') {
-		const kind = findSupertypeKindByTypeName(cls.supertypeName, nodeMap);
-		return kind !== undefined && reaches(kind);
+		return reaches(cls.supertypeKind);
 	}
 	return expandConcreteNodeKinds(kinds, nodeMap).some(({ kind }) => reaches(kind));
 }
@@ -3369,7 +3360,6 @@ function seatedListFields(plan: RenderPlan, node: AssembledNode, nodeMap: NodeMa
 	}
 	return fields;
 }
-
 
 interface SeatedSlot {
 	readonly ident: string;
@@ -3670,9 +3660,8 @@ function slotStoredOf(slot: AssembledNonterminal, shape: NodeSlotShape, nodeMap:
 		case 'kind':
 			return storedOfKinds([shape.kind], nodeMap);
 		case 'supertype': {
-			const kind = findSupertypeKindByTypeName(shape.supertypeName, nodeMap);
-			const node = kind === undefined ? undefined : nodeMap.nodes.get(kind);
-			if (node === undefined) throw new Error(`render-module: ${slot.name} is typed by the supertype ${shape.supertypeName}, which has no node`);
+			const node = nodeMap.nodes.get(shape.supertypeKind);
+			if (node === undefined) throw new Error(`render-module: ${slot.name} is typed by the supertype ${shape.supertypeKind}, which has no node`);
 			return storedOfNode(node, nodeMap);
 		}
 		case 'union': {
@@ -3710,7 +3699,6 @@ export function nodeRecordLayout(node: AssembledNode, nodeMap: NodeMap): RecordL
 	}
 	return layout;
 }
-
 
 function edgeTokenId(node: AssembledNode, text: string, tokens: readonly LayoutToken[]): number {
 	const ids = [...new Set(tokens.filter((token) => token.text === text).map((token) => token.id))];
@@ -4270,7 +4258,6 @@ function kindFieldKindOfLines(typeName: string): string[] {
 	];
 }
 
-
 export interface StructSlot {
 	readonly slot: AssembledNonterminal;
 	readonly owner: AssembledNode;
@@ -4421,7 +4408,7 @@ export type NodeSlotShape =
 	| { readonly tag: 'presence'; readonly text: string; readonly kind?: AssembledNode }
 	| { readonly tag: 'text' }
 	| { readonly tag: 'kind'; readonly kind: string; readonly typeName: string; readonly node: string }
-	| { readonly tag: 'supertype'; readonly supertypeName: string }
+	| { readonly tag: 'supertype'; readonly supertypeKind: string; readonly supertypeName: string }
 	| { readonly tag: 'union' }
 	| { readonly tag: 'any' };
 
@@ -4444,8 +4431,11 @@ export function nodeSlotShapeOf(slot: AssembledNonterminal, nodeMap: NodeMap): N
 				? { tag: 'any' }
 				: { tag: 'kind', kind: cls.kind, typeName: cls.typeName, node };
 		}
-		case 'supertype':
-			return { tag: 'supertype', supertypeName: cls.supertypeName };
+		case 'supertype': {
+			const supertype = nodeMap.nodes.get(cls.supertypeKind);
+			if (supertype === undefined) throw new Error(`render-module: supertype ${cls.supertypeKind} is not in the node map`);
+			return { tag: 'supertype', supertypeKind: cls.supertypeKind, supertypeName: supertype.typeName };
+		}
 		case 'heterogeneous':
 			return hasAnyConcreteChildKind(kinds, nodeMap) ||
 				fieldTypeComponents(slot, nodeMap).some((component) => component.kind === 'literal')
@@ -4486,8 +4476,7 @@ function rustNodeSlotType(
 		if (shape.tag === 'kind') {
 			reachableKinds = [shape.kind];
 		} else if (shape.tag === 'supertype') {
-			const supertypeKind = findSupertypeKindByTypeName(shape.supertypeName, nodeMap);
-			reachableKinds = supertypeKind !== undefined ? [supertypeKind] : kindsOf(slot);
+			reachableKinds = [shape.supertypeKind];
 		} else {
 			reachableKinds = kindsOf(slot);
 		}

@@ -8,7 +8,7 @@ import { ALIAS, CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; 
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
 import { type AssembledNode, AbstractAssembledCompound, AssembledLexedPattern, AssembledEnum, AssembledKeyword, AssembledPolymorph, concreteKindsOf, isFixedTextLeaf, isVisiblePunctuationLeaf, literalLeafText, startsImmediateWhenPresent, leftmostTerminalImmediate, storageNodeOf } from './node-map.ts';
-import { slotElementKinds } from '../../emitters/node-common.ts';
+
 import { supertypeMembersByDisplayName } from './supertype-members.ts';
 import { lineTerminatedKinds, triviaKinds } from './trivia.ts';
 import { addressSites, resolveLabels, type PreferenceOrigin } from './site-addresses.ts';
@@ -24,6 +24,7 @@ import {
 	type Layout
 } from '../../dsl/primitives/spacing.ts';
 import type { FlankSide, SeamAddress, SeparatorSide, SpacingAddress } from '../../types/spacing.ts';
+import { slotElementKinds } from './slot-kinds.ts';
 
 export interface SpacingPart {
 	readonly fieldName: string;

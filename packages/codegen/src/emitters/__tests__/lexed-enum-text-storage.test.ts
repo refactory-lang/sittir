@@ -5,8 +5,9 @@ import { AssembledBranch, AssembledKeyword, AssembledLexedPattern, storageNodeOf
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { computeFieldStorageInfo, isTextEnum, resolveFieldStorageInfo } from '../shared.ts';
+
 import { interiorEnumArms, interiorOf } from '../interior.ts';
+import { computeFieldStorageInfo, isTextEnum, resolveFieldStorageInfo } from '../../compiler/model/field-storage.ts';
 
 const suffixRule = {
 	type: OPTIONAL,

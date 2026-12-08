@@ -399,46 +399,6 @@ Derives `MapTails` once, from the exact sets (`tailsOf` over each slot's paths),
 
 Per path and slot, each admitted path that has a tail, with its tail. The map writes them as `tails`, which the input types read as another `$path` spelling of that path in that slot, and the build module writes each as another `case` label in the slot function. Nothing maps a tail at run time.
 
-### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableEmitCode`
-
-The portable module emitter's diagnostic codes: a path in a slot's type with no arm that fits the slot's seats in any arm of the slot's owner (`portable-emit-unplaced-path`); a path the slot's type admits that one arm's seats don't place, though another arm of the owner does (`portable-emit-unplaced-arm`); a path the emitter can't compile whole, which the module leaves out (`portable-emit-unfit-slot`); a construct the pinned builders can't express (`portable-emit-pinned-gap`); a generated module that fails its type-check (`portable-emit-type`); and a slot's tail that is the full name of another path (`portable-emit-tail-is-path`).
-
-### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableEmitDiagnostic`
-
-One portable emit diagnostic: its code, the path it is about, the slot when it is about one, and its message. Gen reports them as grammar warnings. They count only functions the module keeps.
-
-### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableEmitInput`
-
-What codegen hands the pinned child to emit a grammar's portable build module: the grammar, the map and node type names, the import specifiers, the build table, each path's slots as the slot functions type them (`PortableEmitSlot`), the paths the read views, the text paths, text inputs and text values, the paths the vocabulary declares text kinds, each path's flags as the grammar map types them (the flags its input can state), each path's facts as the grammar map types them (the facts its `$at` can name), the holder and key of each strict list argument that takes a hole, and each path's decided slots (`MapDecided`). It is generic over the table type and imports nothing: codegen instantiates it with `@sittir/types`' `PortableBuildTable`, and the emitter with the same declarations through the one workspace file its program admits.
-
-### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableEmitOutput`
-
-The emitted module's text and its diagnostics.
-
-### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableEmitSlot`
-
-One slot of one path as its generated slot function types the value: the paths it takes, the token texts it takes, the unclaimed kinds it holds, whether it takes bare text, the bare scalars it takes (the scalar inputs of its paths: the types of a number, and `true` or `false` where a path's literal arms read that value), and whether it is optional.
-
-### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableOwnTextClaim`
-
-A read claim that tests a node's own text, as `ownTextClaimsOf` finds it.
-
-### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableOwnTextClaim::kind`
-
-The claimed kind's name, as a refusal names it.
-
-### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableOwnTextClaim::fixed`
-
-The kind's fixed text in order, with a NUL at its text slot (`interiorTextForm`). Absent when the generated build can't check the claim.
-
-### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableOwnTextClaim::pattern`
-
-The claim's pattern over the node's whole text. Absent when the generated build can't check the claim.
-
-### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableEmitInput::ownTextClaims`
-
-The read claims that test a node's own text, by path and kind id (`ownTextClaimsOf`).
-
 ### `packages/codegen/src/emitters/overlays/portable/emit/build.ts::emitPortableBuildInProcess`
 
 Emits a grammar's portable build module in the current process: it loads the pinned build, opens a TypeScript engine on it, writes the module with `emitPortableModule` and renders it. The pinned child calls it for its `portableBuild` mode, through `EMITTER_ENTRY`; the engine is disposed when the call returns.

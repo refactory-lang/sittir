@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { bindingsPathIn } from '../../../../bindings/facts.ts';
 import { compileGrammar, type Compilation } from '../../../../compiler/compile.ts';
 import { loadPackageIdTables } from '../../../../compiler/generated-metadata.ts';
-import { generate } from '../../../../compiler/generate.ts';
+import { generate } from '../../../../generate.ts';
 import { grammarPackage } from '../../../../grammars.ts';
 import type { ExactSlots } from '../exact.ts';
 

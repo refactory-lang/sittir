@@ -19,6 +19,7 @@ import {
 } from '../types/runtime-shapes.ts';
 import { escapeRegexLiteral, matchesWordShape, ruleToRegexSource, wordCharClass } from '../util/word-matcher.ts';
 import { compileAnchoredPattern } from '../types/runtime-shapes.ts';
+import { unboundedLoop } from '../util/pattern-loop.ts';
 import {
 	ALIAS,
 	CHOICE,
@@ -919,7 +920,7 @@ export function nodelessExtrasSource(extras: readonly RuleListEntry[], rules: Re
 		return source === null ? [] : [source];
 	});
 	const sources = [...patterns, ...literals.map(escapeRegexLiteral), ...symbolSources];
-	return sources.length === 0 ? undefined : `(?:${sources.map((source) => `(?:${source})`).join('|')})+`;
+	return sources.length === 0 ? undefined : unboundedLoop(sources.map((source) => `(?:${source})`).join('|'), '+');
 }
 
 export function nodelessExtrasRun(extras: readonly RuleListEntry[], rules: Readonly<Record<string, AnyRule>>): RegExp | undefined {
@@ -1711,11 +1712,11 @@ export function composeTokenText(
 		}
 		case REPEAT: {
 			const inner = compose(rule.content);
-			return inner === undefined ? undefined : `(?:${inner})*`;
+			return inner === undefined ? undefined : unboundedLoop(inner, '*');
 		}
 		case REPEAT1: {
 			const inner = compose(rule.content);
-			return inner === undefined ? undefined : `(?:${inner})+`;
+			return inner === undefined ? undefined : unboundedLoop(inner, '+');
 		}
 		case TOKEN:
 		case FIELD:

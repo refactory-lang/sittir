@@ -15,10 +15,11 @@ import {
 } from '../../../../../packages/codegen/src/emitters/render-module.ts';
 import { slotStoredIds } from '../../../../../packages/codegen/src/emitters/factories.ts';
 import { collectKindEntries } from '../../../../../packages/codegen/src/emitters/kind-discriminant.ts';
-import { rustFieldIdent } from '../../../../../packages/codegen/src/emitters/node-common.ts';
+
 import { records } from '../../../../../packages/rust/src/records.ts';
 import { unitKindIds } from '../../../../../packages/codegen/src/emitters/wrap.ts';
 import type { RecordPlace } from '../../../../../packages/codegen/src/emitters/record-layout.ts';
+import { rustFieldIdent } from '../../../../../packages/codegen/src/util/rust-identifier.ts';
 
 const compiled = await compileGrammar({
   package: grammarPackage('rust'),

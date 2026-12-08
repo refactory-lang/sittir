@@ -1,4 +1,4 @@
-import { compileGrammar } from '../../compiler/compile.ts';
+import { compileSurfaced } from './compile-surfaced.ts';
 import { computeNodeSCC } from '../../compiler/scc.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/render-rules.ts';
@@ -8,7 +8,7 @@ import { stampStaticSpacing } from '../../emitters/templates.ts';
 import { grammarPackage } from '../../grammars.ts';
 
 export async function emitReadyModel(grammar: string) {
-	const { raw, nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage(grammar) });
+	const { raw, nodeMap, generatedIdTables } = await compileSurfaced({ package: grammarPackage(grammar) });
 	nodeMap.scc = computeNodeSCC(nodeMap);
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	const rulesConfig = { nodeMap, kindEntries, options: raw.options, whitespaceText: whitespaceTextOf(raw.renderAs, nodeMap) };

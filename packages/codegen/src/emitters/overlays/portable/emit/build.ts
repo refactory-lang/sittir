@@ -13,7 +13,7 @@ import type {
 	PortableSpelledFact
 } from '../../../../../../types/src/portable-build.ts';
 import type { PinnedBuilders } from './engine.ts';
-import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitOutput, PortableEmitSlot, PortableOwnTextClaim } from '../emit-input.ts';
+import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitOutput, PortableEmitSlot, PortableOwnTextClaim } from '../../../../bindings/portable-emit-input.ts';
 
 type B = PinnedBuilders;
 type Built<F> = F extends (...args: never[]) => infer R ? R : never;

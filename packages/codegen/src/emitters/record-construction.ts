@@ -2,9 +2,10 @@ import { storageNodeOf } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledList, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtWithLines, receivedMembers, triviaSides, type HeldRead, type SetterEntry, type TriviaPositions, type TriviaSide } from './node-members.ts';
-import { rustFieldIdent } from './node-common.ts';
+
 import { firstBuiltCell, type RecordLayout, type RecordPlace } from './record-layout.ts';
 import { VERBATIM_FIELD, nodeRecordLayout } from './render-module.ts';
+import { rustFieldIdent } from '../util/rust-identifier.ts';
 
 export const RECORD_CONSTRUCTION_IMPORTS = [
 	'engineArenaOf',

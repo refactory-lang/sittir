@@ -1,10 +1,12 @@
 import { GENERATED_HEADER } from '../util/generated-source.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
-import { keywordPresenceKind, keywordPresenceValues, keywordPresenceIsNonEmptyRepeat, compareOrdinal } from './shared.ts';
+
 import { collectInteriors } from './interior.ts';
 import { innerKinds } from '../compiler/model/trivia.ts';
 import { kindTypeName, pascalCase } from '../compiler/model/casing.ts';
+import { keywordPresenceKind, keywordPresenceValues, keywordPresenceIsNonEmptyRepeat } from '../compiler/model/field-storage.ts';
+import { compareOrdinal } from '../util/ordinal.ts';
 
 export interface EmitConstsConfig {
 	grammar: string;

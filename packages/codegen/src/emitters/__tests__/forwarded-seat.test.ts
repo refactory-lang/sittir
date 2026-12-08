@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
-import { compileGrammar } from '../../compiler/compile.ts';
+import { compileSurfaced } from '../../__tests__/helpers/compile-surfaced.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { buildNodeModel } from '../node-model.ts';
 import { valueNameOf } from '../node-model-read.ts';
 
 describe('a hoisted group whose builder forwards to another kind\'s builder', () => {
 	it('is seated on its parent as an arm mounted under the slot name, wherever the parent takes it', async () => {
-		const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage('regex') });
+		const { nodeMap, generatedIdTables } = await compileSurfaced({ package: grammarPackage('regex') });
 		const model = buildNodeModel(nodeMap, generatedIdTables);
 		const seatsOf = (group: string): unknown[] =>
 			model.nodes.flatMap((node) =>

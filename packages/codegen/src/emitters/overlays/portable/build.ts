@@ -60,7 +60,7 @@ import {
 	type AssembledNonterminal,
 	type NodeRef
 } from '../../../compiler/model/node-map.ts';
-import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
+import { wrapperChainFor } from '../../surface/wrapper-chain.ts';
 import { buildFactoryMap } from '../../factory-map.ts';
 import { includesNonEmpty, patternDfa, type PatternDfa } from '../../../compiler/model/pattern-automaton.ts';
 import { slotResolverKinds, transparentEnvelopeTextLeaves } from '../../from.ts';
@@ -69,6 +69,7 @@ import { leafReDeclaration } from '../../factories.ts';
 import { findKindEntry, fixedTextKinds, type KindEnumEntry } from '../../kind-discriminant.ts';
 import { membershipKindsOf } from '../../membership.ts';
 import { finalSeatOf, lexedContentSlot, registeredSlots } from '../../shared.ts';
+import { irSurfaceOf, surfaceOf } from '../../surface/surface.ts';
 
 const CARRIES_NODE_FLAGS: Readonly<Record<string, readonly string[]>> = { 'expression.interpolation': ['debug'] };
 
@@ -324,7 +325,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const shapeOf = (kind: string): PortableCallShape => shapes[nodeOf(kind)?.kind ?? kind] ?? 'constant';
 	const plainBuilderOf = (kind: string): string | undefined => {
 		const node = nodeOf(kind);
-		const path = node?.builderPath;
+		const path = node === undefined ? undefined : surfaceOf(node).builderPath;
 		if (node === undefined || path === undefined || fixedText.has(node.kind)) return undefined;
 		const shape = shapes[node.kind];
 		if (shape === undefined) throw new Error(`portable build: ${kind} has a builder path but no call shape`);
@@ -1546,7 +1547,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			const holderKind = holderSlots.find(({ holder }) => holder.kindId === holderId)?.holder.kind;
 			return holderSlots.flatMap(({ holder, slot, kinds }) => {
 				const at = `${holder.kindId} ${slot.propertyName}`;
-				return holderKind !== undefined && slot.splicedEnvelope === holderKind && kinds.has(arm.builds) && !sites.has(at) && seated.has(`${at} ${arm.arm.kind}`) ? [[holder.kindId!, slot.propertyName] as const] : [];
+				return holderKind !== undefined && irSurfaceOf(nodeMap).splicedEnvelopes.get(slot) === holderKind && kinds.has(arm.builds) && !sites.has(at) && seated.has(`${at} ${arm.arm.kind}`) ? [[holder.kindId!, slot.propertyName] as const] : [];
 			});
 		};
 		const admittedAt = (arm: Arm): readonly (readonly [number, string])[] =>

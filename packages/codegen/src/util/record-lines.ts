@@ -1,5 +1,5 @@
-import { compareOrdinal } from './shared.ts';
-import { asciiJson } from '../util/generated-source.ts';
+import { compareOrdinal } from './ordinal.ts';
+import { asciiJson } from './generated-source.ts';
 
 type Json = null | boolean | number | string | readonly Json[] | { readonly [key: string]: Json };
 

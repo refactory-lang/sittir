@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
-import { compileGrammar } from '../../compiler/compile.ts';
+import { compileSurfaced } from '../../__tests__/helpers/compile-surfaced.ts';
 import { loadGeneratedIdTables } from '../../compiler/generated-metadata.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { emitTypes } from '../types.ts';
@@ -10,7 +10,7 @@ describe('the $with setter of an elidable list slot', () => {
 
 	beforeAll(async () => {
 		const generatedIdTables = await loadGeneratedIdTables('typescript');
-		const { nodeMap } = await compileGrammar({ package: grammarPackage('typescript'), generatedIdTables });
+		const { nodeMap } = await compileSurfaced({ package: grammarPackage('typescript'), generatedIdTables });
 		types = emitTypes({ grammar: 'typescript', nodeMap, generatedIdTables });
 	}, FULL_PIPELINE_TIMEOUT);
 

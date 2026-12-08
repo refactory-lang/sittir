@@ -14,7 +14,7 @@
 
 import { beforeAll, describe, it, expect } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
-import { generate } from '../generate.ts';
+import { generate } from '../../generate.ts';
 import { tmpdir } from 'node:os';
 
 describe('leaf factory guards', () => {

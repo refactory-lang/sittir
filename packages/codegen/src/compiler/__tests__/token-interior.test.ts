@@ -167,13 +167,13 @@ describe('structureTokenInterior — named parts inside nested structure', () =>
 		const digits = { type: REPEAT1, content: pat('[0-9]+_?') } as LinkRule;
 		const members = membersOf(structured(token(seq(named('integer', digits), seq(named('marker', pat('[eE]')), named('exponent', digits))))));
 		expect(members.map((m) => (m as { name?: string }).name)).toEqual(['integer', 'marker', 'exponent']);
-		expect(members[0]).toMatchObject({ type: FIELD, content: { type: PATTERN, value: '(?:(?:[0-9]+_?))+' } });
+		expect(members[0]).toMatchObject({ type: FIELD, content: { type: PATTERN, value: '[0-9](?:_?[0-9])*_?' } });
 	});
 
 	it('reads a named zero-or-more pattern as an optional slot of the one-or-more pattern', () => {
 		const digits = { type: REPEAT, content: pat('[0-9]+_?') } as LinkRule;
 		const members = membersOf(structured(token(seq(str('.'), named('fraction', digits)))));
-		expect(members[1]).toMatchObject({ type: FIELD, name: 'fraction', content: { type: OPTIONAL, content: { type: PATTERN, value: '(?:(?:[0-9]+_?))+' } } });
+		expect(members[1]).toMatchObject({ type: FIELD, name: 'fraction', content: { type: OPTIONAL, content: { type: PATTERN, value: '[0-9](?:_?[0-9])*_?' } } });
 	});
 
 	it('records an unnamed pattern next to a named part inside an optional group as a blocking shape and leaves the token opaque', () => {

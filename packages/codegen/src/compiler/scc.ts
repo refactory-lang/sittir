@@ -7,7 +7,7 @@ import {
 	type AssembledNode,
 	type AssembledNonterminal
 } from './model/node-map.ts';
-import { classifySlot, buildSupertypeNodeSet } from '../emitters/node-common.ts';
+import { classifySlot, buildSupertypeNodeSet } from './model/slot-kinds.ts';
 
 export interface SCCAnalysis {
 	readonly sccId: ReadonlyMap<string, number>;
@@ -57,13 +57,6 @@ function buildSingularAdjacency(nodeMap: NodeMap): Map<string, Set<string>> {
 
 	const supertypeMap = buildSupertypeNodeSet(nodeMap);
 
-	const kindOfTypeName = new Map<string, string>();
-	for (const [kind, node] of nodeMap.nodes) {
-		if (storageNodeOf(node) instanceof AssembledSupertype) {
-			kindOfTypeName.set(node.typeName, kind);
-		}
-	}
-
 	for (const [kind, node] of nodeMap.nodes) {
 		if (!adjacency.has(kind)) adjacency.set(kind, new Set());
 
@@ -85,12 +78,7 @@ function buildSingularAdjacency(nodeMap: NodeMap): Map<string, Set<string>> {
 				continue;
 			}
 			if (cls.tag === 'supertype') {
-				const supertypeKind = kindOfTypeName.get(cls.supertypeName);
-				if (supertypeKind !== undefined) {
-					addEdge(kind, supertypeKind);
-				} else {
-					for (const k of slotKinds) addEdge(kind, k);
-				}
+				addEdge(kind, cls.supertypeKind);
 				continue;
 			}
 			for (const k of slotKinds) addEdge(kind, k);

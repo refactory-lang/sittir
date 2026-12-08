@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { diagnosePredicted } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { renderAsEntryRecords } from '../../emitters/surface/diagnostics.ts';
+import { deriveSurface } from '../../emitters/surface/surface.ts';
+import type { RawGrammar } from '../types.ts';
 
 const UPSTREAM = {
 	extras: '/\\s/',
@@ -8,9 +11,15 @@ const UPSTREAM = {
 	rules: 'source: ($) => repeat(choice($.word, $.group)), group: ($) => seq($.tok_open, $.word, $.tok_close)'
 };
 
+const surfaced = (raw: RawGrammar) => {
+	const collected = diagnosePredicted(raw);
+	deriveSurface({ nodeMap: collected.nodeMap, generatedIdTables: collected.linked.generatedIdTables });
+	return [...collected.diagnostics, ...renderAsEntryRecords(collected.nodeMap, collected.linked, raw)];
+};
+
 const codesOf = async (config: string) => {
 	const raw = await evaluateTempGrammar(UPSTREAM, config);
-	return diagnosePredicted(raw).diagnostics.filter((d) => d.code === 'render-as-entry-missing');
+	return surfaced(raw).filter((d) => d.code === 'render-as-entry-missing');
 };
 
 describe('a visible external scanner token with no renderAs shape', () => {
@@ -36,7 +45,7 @@ describe('an upstream-aliased external scanner token with no renderAs shape', ()
 	};
 	const diagnose = async (config: string) => {
 		const raw = await evaluateTempGrammar(ALIASED, config);
-		return diagnosePredicted(raw).diagnostics.filter((d) => d.code === 'render-as-entry-missing' || d.code === 'render-only-not-external');
+		return surfaced(raw).filter((d) => d.code === 'render-as-entry-missing' || d.code === 'render-only-not-external');
 	};
 
 	it('names the external rule, not the node it is aliased to', async () => {
