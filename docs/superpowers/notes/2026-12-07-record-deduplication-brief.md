@@ -379,6 +379,7 @@ The representation is settled. It is an approved architectural decision, not a c
 - There are no dedicated source chunks, no source-group directories and no text references relative to a holder.
 - Whole strings and substrings resolve by one mechanism, which isn't split into parsed and built: either storage can reference either form.
 - Reuse across sources transfers or shares the TextRef and retains its backing string. It copies no bytes and keeps no originating holder alive just to resolve text.
+- Retention is per chunk (the user's review, 2026-12-08: "Clarify chunk-level retention"). A live TextRef chunk keeps every string chunk its TextRefs name, a released read's source included. What it keeps is string chunks, never a holder.
 
 **Structure.**
 
