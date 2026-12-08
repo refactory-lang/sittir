@@ -21,7 +21,6 @@ import type { SeamAddress, SeparatorSide, SpacingAddress } from '../types/spacin
 import { pathOf } from '../compiler/model/site-addresses.ts';
 import { comparePreferencePaths, formatPreferencePath, type PreferenceSegment } from '../dsl/primitives/preference-path.ts';
 import { toScreamingSnakeCase } from '../compiler/model/casing.ts';
-import { rustStringLiteral } from './render-body.ts';
 import type { BoundaryArm, BoundaryMark, KindBoundary } from './boundary-arms.ts';
 import { childIndexOf, optionKey, type AddressLeafEntry, type AddressTables, type ChildIndex } from './options.ts';
 import { lineBreakTerminatedKinds, lineTerminatedKinds } from '../compiler/model/trivia.ts';
@@ -474,7 +473,7 @@ function resolveTests(plan: RenderOptionsPlan, addresses: AddressTables, siteInd
 			'',
 			'    #[test]',
 			'    fn an_unknown_key_beneath_a_branch_names_the_branch() {',
-			`        assert_eq!(resolve(${rustStringLiteral(jsonAt(keys, { no_such_address: 1 }))}), Err(${rustStringLiteral(`options: ${formatPreferencePath(branch.segments)}/no_such_address names no site`)}.to_string()));`,
+			`        assert_eq!(resolve(${q(jsonAt(keys, { no_such_address: 1 }))}), Err(${q(`options: ${formatPreferencePath(branch.segments)}/no_such_address names no site`)}.to_string()));`,
 			'    }'
 		);
 	}
@@ -486,7 +485,7 @@ function resolveTests(plan: RenderOptionsPlan, addresses: AddressTables, siteInd
 			'',
 			'    #[test]',
 			'    fn a_differing_admitted_value_changes_only_its_own_sites() {',
-			`        let table = resolve(${rustStringLiteral(jsonAt(differing.keys, value))}).unwrap();`,
+			`        let table = resolve(${q(jsonAt(differing.keys, value))}).unwrap();`,
 			'        let expected = defaults();',
 			`        let named = [${consts.join(', ')}];`,
 			'        for i in 0..table.spacing.len() {',
@@ -504,7 +503,7 @@ function resolveTests(plan: RenderOptionsPlan, addresses: AddressTables, siteInd
 			'',
 			'    #[test]',
 			'    fn a_value_the_site_does_not_admit_is_refused_with_its_path() {',
-			`        assert_eq!(resolve(${rustStringLiteral(jsonAt(refused.keys, UNCATALOGUED_KIND_ID))}), Err(${rustStringLiteral(`options: ${refused.refs[0]!.path} does not admit kind id ${UNCATALOGUED_KIND_ID} (allowed: [${site.allowedIds.join(', ')}])`)}.to_string()));`,
+			`        assert_eq!(resolve(${q(jsonAt(refused.keys, UNCATALOGUED_KIND_ID))}), Err(${q(`options: ${refused.refs[0]!.path} does not admit kind id ${UNCATALOGUED_KIND_ID} (allowed: [${site.allowedIds.join(', ')}])`)}.to_string()));`,
 			'    }'
 		);
 	}
@@ -514,7 +513,7 @@ function resolveTests(plan: RenderOptionsPlan, addresses: AddressTables, siteInd
 			'',
 			'    #[test]',
 			'    fn an_unbalanced_indent_is_refused() {',
-			`        assert_eq!(resolve(${rustStringLiteral(jsonAt(unbalanced.leaf.keys, plan.indentId))}), Err(${rustStringLiteral(`options: ${unbalanced.kind} opens an indent it never dedents`)}.to_string()));`,
+			`        assert_eq!(resolve(${q(jsonAt(unbalanced.leaf.keys, plan.indentId))}), Err(${q(`options: ${unbalanced.kind} opens an indent it never dedents`)}.to_string()));`,
 			'    }'
 		);
 	}
@@ -728,7 +727,7 @@ export function renderOptionsRs(
 ): string {
 	const L: string[] = [];
 	const siteIndex = siteIndexOf(plan);
-	L.push('// @generated — render options: site table and resolver. Do not hand-edit.', '');
+	L.push('// @generated - render options: site table and resolver. Do not hand-edit.', '');
 	const fieldQualified =
 		plan.seatWrappers.some((row) => row.field !== undefined) ||
 		boundaries.some((row) => [...row.before, ...row.after].some((arm) => arm.field !== undefined));
@@ -780,7 +779,7 @@ export function renderOptionsRs(
 	L.push("pub fn spacing_text(kind: KindId) -> &'static str {");
 	L.push('    match kind {');
 	for (const w of plan.whitespaceText) {
-		L.push(`        KindId(${w.id}) => ${rustStringLiteral(depthBreakOf(w.text))},`);
+		L.push(`        KindId(${w.id}) => ${q(depthBreakOf(w.text))},`);
 	}
 	L.push('        _ => "",');
 	L.push('    }');
@@ -821,8 +820,8 @@ export function renderOptionsRs(
 	L.push('        separator_sites: SEPARATOR_SITES,');
 	L.push('        token_seams: TOKEN_SEAMS,');
 	L.push('        sites: SITE_SPECS,');
-	L.push(`        newline: ${rustStringLiteral(plan.newline)}.to_string(),`);
-	if (plan.indent !== '') L.push(`        indent: ${rustStringLiteral(plan.indent)}.to_string(),`);
+	L.push(`        newline: ${q(plan.newline)}.to_string(),`);
+	if (plan.indent !== '') L.push(`        indent: ${q(plan.indent)}.to_string(),`);
 	else L.push('        ..ResolvedOptions::default()');
 	L.push('    }');
 	L.push('}', '');
@@ -839,8 +838,8 @@ export function renderOptionsRs(
 	L.push('        depth_sites: DEPTH_SITES,');
 	L.push('        indent: INDENT_KIND,');
 	L.push('        dedent: DEDENT_KIND,');
-	L.push(`        indent_chars: ${rustStringLiteral(plan.indentChars.join(''))},`);
-	L.push(`        newline_arms: &[${plan.newlineArms.map(rustStringLiteral).join(', ')}],`);
+	L.push(`        indent_chars: ${q(plan.indentChars.join(''))},`);
+	L.push(`        newline_arms: &[${plan.newlineArms.map(q).join(', ')}],`);
 	L.push('    };');
 	L.push('}', '');
 	L.push('pub type Options = ::sittir_core::options::Options<Sites>;', '');

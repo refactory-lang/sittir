@@ -52,6 +52,10 @@ The maintainer's rulings this spec carries, quoted. A proposal starts from them 
   - Rust's input isn't parsed, as syn keeps it. A rust attribute holds `tokens` (syn's `Meta::List.tokens`), or `value` (`#[a = "x"]`), or neither, and the flag `inner` (`#![…]`).
   - The same answer approved python's member-level decorator edit. `decorator`'s content becomes `choice(seq(field('path', $.dotted_name), optional(field('arguments', $.argument_list))), field('expression', $.expression))`, with the name form preferred by precedence.
   - See §4.3, §6 (Kinds, rule 2) and `docs/superpowers/notes/2026-12-05-shared-attribute-shape.md`.
+- **Accessors are kinds of their own, and a setter holds one `parameter`** (2026-12-08: "let it be a kind under an accessor subnamespace", then "declaration.member.accessor.* yes" and "self has to be implicit").
+  - A getter is `declaration.member.accessor.getter` and a setter `declaration.member.accessor.setter`, replacing `declaration.member.property.getter` and `.setter`. Accessor is the compilers' word: tsc's `GetAccessorDeclaration` and `SetAccessorDeclaration`, Roslyn's `AccessorDeclarationSyntax`. C#'s accessors take these paths when its vocabulary is written.
+  - A setter holds `parameter`, one node, not a list. A typescript setter takes exactly one parameter, and python's `self` is implicit, so `@x.setter def x(self, value)` reads `parameter: value`.
+  - The low-level setter slot is `parameter()` too (the node-surface hoist spec, §7).
 
 ## 1. Two APIs, and the map between them
 

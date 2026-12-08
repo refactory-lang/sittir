@@ -1,4 +1,5 @@
 import { compareOrdinal } from './ordinal.ts';
+import { asciiJson } from './generated-source.ts';
 
 type Json = null | boolean | number | string | readonly Json[] | { readonly [key: string]: Json };
 
@@ -7,16 +8,16 @@ export function printRecordLines(value: unknown): string {
 }
 
 function printBlock(value: Json, depth: number): string {
-	if (Array.isArray(value)) return printLines('[', ']', (value as readonly Json[]).map((item) => JSON.stringify(item)), depth);
-	if (!isObject(value)) return JSON.stringify(value);
+	if (Array.isArray(value)) return printLines('[', ']', (value as readonly Json[]).map((item) => asciiJson(item)), depth);
+	if (!isObject(value)) return asciiJson(value);
 	const entries = Object.entries(value);
 	if (depth === 0 || entries.some(([, item]) => Array.isArray(item))) {
-		return printLines('{', '}', entries.map(([key, item]) => `${JSON.stringify(key)}: ${printBlock(item, depth + 1)}`), depth);
+		return printLines('{', '}', entries.map(([key, item]) => `${asciiJson(key)}: ${printBlock(item, depth + 1)}`), depth);
 	}
 	return printLines(
 		'{',
 		'}',
-		entries.sort(([a], [b]) => compareOrdinal(a, b)).map(([key, item]) => `${JSON.stringify(key)}: ${JSON.stringify(item)}`),
+		entries.sort(([a], [b]) => compareOrdinal(a, b)).map(([key, item]) => `${asciiJson(key)}: ${asciiJson(item)}`),
 		depth
 	);
 }

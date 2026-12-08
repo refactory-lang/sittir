@@ -12,7 +12,7 @@
 
 **Status:**
 - Drafted 2026-12-07 by sittir-design, and amended the same day for the user's rulings on provenance, bindings, one bag and naming.
-- Phase 1 (Tasks 1–6) is done on its own PR against master, with no dependency on the rule-library branch. Task 4 was rewritten because naming stays on the model; Tasks 1–3, 5 and 6 stood. Phase 2 waits for the rule-library merge, and rebases over it.
+- Phase 1 (Tasks 1–6) is done on its own PR against master, with no dependency on the rule-library branch. Task 4 was rewritten because naming stays on the model; Tasks 1–3, 5 and 6 stood. Phase 2 is built on master now, as Phase 1 was (brainstorm, 2026-12-08: the rule-library branch is days from merging); whichever of the two lands second rebases over the other.
 - Phase 2 is Tasks 7–8.
 - Phase 3 is Task 9: a measurement whose result goes to the user. Its code tasks are written from that ruling.
 - Phase 4 is Tasks 10–11.
@@ -343,7 +343,7 @@ git commit -m "build(codegen): type-check runs the compiler project, so a compil
 
 ## Phase 2 — the rule bag
 
-Starts after the rule-library branch has merged. The branch adds `RuleBase.spelledFields`, `ChoiceRule.literalArmIsText` and the normalized `inAbsentBranch`. Task 7's first step classifies each one by spec §1's provenance rule. A DSL-provided fact among them joins Task 8's list.
+Built on master, not after the rule-library branch (brainstorm, 2026-12-08). The branch adds `RuleBase.spelledFields`, `ChoiceRule.literalArmIsText` and the normalized `inAbsentBranch`. They are classified by spec §1's provenance rule where the two meet: in this phase's PR if the branch has merged first, else in a follow-up commit right after the branch merges, by sittir-implement. A DSL-provided fact among them joins Task 8's list.
 
 ### Task 7: The gate covers every reader; `reservedWordsets` leaves the bag
 
