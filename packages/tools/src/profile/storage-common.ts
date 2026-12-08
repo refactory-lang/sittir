@@ -10,7 +10,7 @@ export function median(values: readonly number[]): number {
 }
 
 export async function collectGarbage(): Promise<void> {
-	if (typeof globalThis.gc !== 'function') throw new Error('bench-storage workers require --expose-gc');
+	if (typeof globalThis.gc !== 'function') throw new Error('a worker that forces collection needs --expose-gc');
 	for (let i = 0; i < 3; i++) {
 		globalThis.gc();
 		await setImmediate();

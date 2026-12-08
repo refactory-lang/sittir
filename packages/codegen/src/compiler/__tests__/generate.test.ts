@@ -18,7 +18,7 @@ vi.mock('../generated-metadata.ts', async () => {
 	};
 });
 
-import { generate } from '../generate.ts';
+import { generate } from '../../generate.ts';
 import { tmpdir } from 'node:os';
 
 type Generated = Awaited<ReturnType<typeof generate>>;

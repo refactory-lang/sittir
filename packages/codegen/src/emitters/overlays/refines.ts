@@ -1,6 +1,6 @@
 import type { NodeMap } from '../../compiler/types.ts';
 import { isAuthoredCompound, type AssembledNode } from '../../compiler/model/node-map.ts';
-import { bundleKeyedNodes } from '../../compiler/model/ir-surface.ts';
+import { bundleKeyedNodes } from '../surface/ir-surface.ts';
 import { collectRefineKindInfos, refineFormFactoryName } from '../refine-emit.ts';
 import { lowerCamelCase } from '../../compiler/model/casing.ts';
 import { moduleRef, type Member } from './module.ts';

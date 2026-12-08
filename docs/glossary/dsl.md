@@ -3760,7 +3760,7 @@ the unit tests over synthetic rules take the `\w` fallback.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::composeTokenText`
 
-The whole-text regex source of a token, composed from its interior rule: a string is escaped (regex syntax characters, and control characters as the letter escape where one exists (`\n \r \t \v \f`, and `\0` unless a digit follows) or `\xHH` otherwise), a pattern is kept verbatim, a sequence concatenates, a choice alternates (a blank arm makes the group optional), `optional`, `repeat` and `repeat1` become `?`, `*` and `+` groups, and `token`, `field` and `alias` are transparent. A symbol is followed through `lookup` (an alias of another lexical kind) with a cycle guard. Anything else, or a pattern that is empty (a token an external scanner produces), makes the whole composition `undefined`: no regex is derived rather than a partial one. The composer is the one rule for a token's interior; the emitter consumes its result through `AssembledPattern.textPattern` and never re-derives it.
+The whole-text regex source of a token, composed from its interior rule: a string is escaped (regex syntax characters, and control characters as the letter escape where one exists (`\n \r \t \v \f`, and `\0` unless a digit follows) or `\xHH` otherwise), a pattern is kept verbatim, a sequence concatenates, a choice alternates (a blank arm makes the group optional), `optional` becomes a `?` group, `repeat` and `repeat1` go through `unboundedLoop` (so a repetition of a repetition is one repetition, and a run with an optional separator reads each text one way), and `token`, `field` and `alias` are transparent. A symbol is followed through `lookup` (an alias of another lexical kind) with a cycle guard. Anything else, or a pattern that is empty (a token an external scanner produces), makes the whole composition `undefined`: no regex is derived rather than a partial one. The composer is the one rule for a token's interior; the emitter consumes its result through `AssembledPattern.textPattern` and never re-derives it.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::FixedLiteralCtx`
 
@@ -9335,3 +9335,7 @@ Whether a kind parses under its own name, with no alias entry for it.
 ### `packages/codegen/src/dsl/symbol-table.ts::predictedFolds`
 
 Predicts the parser's public symbol map (public id → its raw ids) from the grammar, mirroring how tree-sitter 0.27.1 builds it. Symbols that share a default alias are shown as an unaliased symbol with the alias's name and kind if one exists, else as the lowest in tree-sitter's symbol order: externals, then terminals, then non-terminals, each by index. A terminal with no default alias is shown as the first symbol with the same name and kind. The whole map is mirrored; only the union folds are stamped onto kind entries.
+
+### `packages/codegen/src/dsl/symbol-table.ts::orderKindEntries`
+
+Sorts kind entries in place by id, then by kind in ordinal order, the order every reader of the kind table sees.

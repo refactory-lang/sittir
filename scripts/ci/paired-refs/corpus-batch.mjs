@@ -7,7 +7,7 @@
 // sources (nonAsciiTextReadMs, nonAsciiTextRereadMs). The built side
 // (built-text.mjs) runs the validator's rebuild, tooling a product run never
 // loads, so its pass (builtBatch) runs in a worker of its own
-// (built-worker.mjs) and the corpus pass loads none of it.
+// (the paired runner's built kind) and the corpus pass loads none of it.
 // Every parse adopts its source's style (adoptStyle), as a version that infers
 // the style per tree does on its own, so the versions parse and edit alike; a
 // version whose parse takes no such option ignores it. Adopting sets the
@@ -36,12 +36,21 @@ export const renderPhase = (engine, roots) => roots.map((node) => {
   try { return rendered.toString(); } finally { rendered[Symbol.dispose]?.(); }
 });
 
-export const editPhase = (roots, labels) => roots.flatMap((node, entry) => Object.keys(node.$with ?? {}).sort().flatMap((key) => {
+// The members of `node` an edit sets, in key order: each [key, setter, read]
+// of a `$with` setter whose member the node also reads.
+export const editableMembers = (node) => Object.keys(node.$with ?? {}).sort().flatMap((key) => {
   const setter = node.$with[key];
-  if (typeof setter !== 'function' || typeof node[key] !== 'function') return [];
+  const read = node[key];
+  return typeof setter === 'function' && typeof read === 'function' ? [[key, setter, read]] : [];
+});
+
+// Sets a member of `node` to `value` through its `$with` setter, spreading a
+// list into a setter that takes its items.
+export const setMember = (node, setter, value) => (Array.isArray(value) && setter.length === 0 ? setter.call(node.$with, ...value) : setter.call(node.$with, value));
+
+export const editPhase = (roots, labels) => roots.flatMap((node, entry) => editableMembers(node).map(([key, setter, read]) => {
   labels?.push({ entry, key });
-  const value = node[key]();
-  return [Array.isArray(value) && setter.length === 0 ? setter.call(node.$with, ...value) : setter.call(node.$with, value)];
+  return setMember(node, setter, read.call(node));
 }));
 
 export function editRenders(engine, sources, changed, labels) {

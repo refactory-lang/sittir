@@ -7,7 +7,7 @@ import { CHOICE, FIELD, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../ty
 import { LAYOUT_SUPERTYPE } from '../../dsl/primitives/spacing.ts';
 import { TIGHT_MEMBER } from '../../dsl/whitespace.ts';
 import type { SupertypeRule } from '../../types/rule.ts';
-import { stampIrSurface } from '../../compiler/model/ir-surface.ts';
+import { deriveSurface } from '../../emitters/surface/surface.ts';
 import {
 	AssembledBranch,
 	AssembledEnum,
@@ -28,6 +28,7 @@ import type { GeneratedIdEntry, GeneratedIdTables, GeneratedKindEntry } from '..
 import { flatten } from '../../compiler/flatten.ts';
 import { queryRoutesOf } from '../../emitters/client-utils.ts';
 import { admittedLineEndings } from '../../compiler/model/line-endings.ts';
+import { opaqueFacts } from '../../compiler/opaque-facts.ts';
 
 export const FIXTURE_LINE_ENDINGS = admittedLineEndings({ name: 'fixture', rules: {} }, null);
 
@@ -42,7 +43,8 @@ export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
 		signatures: { signatures: new Map() },
 		externals: [],
 		word: undefined,
-		lineEndings: FIXTURE_LINE_ENDINGS
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		metadata: opaqueFacts({})
 	};
 	return nodeMap;
 }
@@ -76,7 +78,7 @@ export function displayFamilyNodeMap<T extends { readonly kind: string; readonly
 		? new Map([[display, memberKinds.map((storage) => ({ storage, literal: false }))]])
 		: undefined;
 	const nodeMap = { ...baseModel, displayUnions };
-	stampIrSurface(nodeMap, generatedIdTables);
+	deriveSurface({ nodeMap, generatedIdTables });
 	return { nodeMap, generatedIdTables };
 }
 
@@ -93,7 +95,7 @@ export function withIdTables(
 	generatedIdTables: GeneratedIdTables
 ): NodeMapWithIdTables {
 	const nodeMap = build(collectGeneratedKindEntries(generatedIdTables));
-	stampIrSurface(nodeMap, generatedIdTables);
+	deriveSurface({ nodeMap, generatedIdTables });
 	return { nodeMap, generatedIdTables };
 }
 
@@ -136,7 +138,7 @@ export function withGeneratedIdTables(
 ): NodeMapWithIdTables {
 	const generatedIdTables = generatedIdTablesOf(build([]), tokens);
 	const nodeMap = build(collectGeneratedKindEntries(generatedIdTables));
-	stampIrSurface(nodeMap, generatedIdTables);
+	deriveSurface({ nodeMap, generatedIdTables });
 	return { nodeMap, generatedIdTables };
 }
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
-import { seatedFormKinds } from '../ir-surface.ts';
+import { seatedFormKinds } from '../../../emitters/surface/ir-surface.ts';
+import { surfaceOf } from '../../../emitters/surface/surface.ts';
 import { buildNodeMap } from '../../../__tests__/helpers/synth-node-map.ts';
 
 const spliced = () =>
@@ -39,7 +40,7 @@ describe('a seated arm hoisted from a spliced hidden rule', () => {
 	it('has a builder path the surface check reaches', () => {
 		const { nodeMap } = spliced();
 		const arm = nodeMap.nodes.get('foreach_initializer_arm')!;
-		expect(arm.builderPath).toEqual(['foreach', 'arm']);
+		expect(surfaceOf(arm).builderPath).toEqual(['foreach', 'arm']);
 		expect(() => seatedFormKinds(nodeMap)).not.toThrow();
 	});
 });

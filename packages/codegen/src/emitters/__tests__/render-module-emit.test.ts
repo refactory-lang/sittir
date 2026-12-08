@@ -12,7 +12,7 @@
 
 import { beforeAll, describe, expect, it } from 'vitest';
 import { DEDENT_TEXT, INDENT_TEXT } from '../../dsl/primitives/spacing.ts';
-import { classifySlot, buildSupertypeNodeSet, type SlotClass } from '../node-common.ts';
+
 import { closeUsedSupertypes, emitRenderModule, grammarRenderInputs, holderArmSeams, payloadCeilingAssertions, RenderModuleEmitter, rustNodeStructName, nodeSlotShapeOf } from '../render-module.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { PAYLOAD_CEILING_BYTES } from '../boxed-payloads.ts';
@@ -25,7 +25,7 @@ import { runTemplateEmitter } from '../templates.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { generatedFieldIds, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { listViewOwners, wrappedItemLists } from '../factories.ts';
-import { isTextLeaf, slotKindNames } from '../shared.ts';
+import { isTextLeaf } from '../shared.ts';
 import {
 	AbstractAssembledCompound,
 	AssembledLexedPattern,
@@ -50,6 +50,8 @@ import {
 	nodeArgs,
 	type ReadFactsCtx
 } from '../node-projection.ts';
+import { classifySlot, buildSupertypeNodeSet, slotKindNames } from '../../compiler/model/slot-kinds.ts';
+import type { SlotClass } from '../../compiler/model/slot-kinds.ts';
 
 // ---------------------------------------------------------------------------
 // classifySlot — exported helper

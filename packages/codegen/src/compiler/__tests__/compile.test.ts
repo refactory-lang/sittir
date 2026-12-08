@@ -19,6 +19,7 @@ function makeCompilation(overrides: Partial<Compilation> = {}): Compilation {
 		diagnostics: new DiagnosticSink(),
 		slotGroupingDiagnostics: [],
 		grammarDiagnostics: [],
+		surfacedCompilerAt: 0,
 		diagnosticRecords: [],
 		...overrides
 	};

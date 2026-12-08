@@ -4,7 +4,7 @@ import { bindingPatternsInProcess, readBindingsInProcess, roundTripBindingsInPro
 import { exportedStringsInProcess } from './pinned-typescript.ts';
 import { vocabularyDeclaredInProcess, vocabularyFeatureIndexInProcess } from './pinned-vocabulary.ts';
 import type { PortableBuildTable } from '@sittir/types';
-import type { PortableEmitInput, PortableEmitOutput } from '../emitters/overlays/portable/emit-input.ts';
+import type { PortableEmitInput, PortableEmitOutput } from './portable-emit-input.ts';
 import { EMITTER_ENTRY, PINNED_READER_MARKER, type PinnedInput, type PinnedOutput, type PinnedReaderMode, type PinnedReaderReply, type PinnedReaderRequest } from './read.ts';
 
 interface PortableEmitter {

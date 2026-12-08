@@ -121,7 +121,8 @@ render by tree handle against the resident tree would skip that walk
 entirely; a cheaper option is an edit flag the wrap layer maintains so an
 untouched subtree is known without walking it.
 
-**Bench** (`BENCH_ITERATIONS=200 pnpm exec tsx packages/cli/src/cli.ts tool bench`,
+**Bench** (`BENCH_ITERATIONS=200 pnpm exec tsx packages/cli/src/cli.ts tool bench`
+(a tool since removed: its corpus-root and parity-fixture renders are now the paired runner's `renderMs` and `fixtureRenderMs` rows, `node packages/cli/dist/cli.js tool paired-refs before=<tree> after=<tree> --rows renderMs fixtureRenderMs`),
 three runs, renders/sec):
 
 | grammar | workload | nodes | run 1 | run 2 | run 3 |

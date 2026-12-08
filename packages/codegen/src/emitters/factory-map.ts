@@ -5,7 +5,7 @@ import { armIdOf } from './render-options-rs.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { numberSlotsOf } from './interior.ts';
 import { AssembledList, deriveSlotCardinality, resolveSlotAliasPairs, storageNodeOf } from '../compiler/model/node-map.ts';
-import { hoistedCardinality, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
+import { hoistedCardinality, wrapperChainOfSlot } from './surface/wrapper-chain.ts';
 import {
 	classifyFactoryShape,
 	collectAliasSourceKinds,

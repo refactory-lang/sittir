@@ -2,8 +2,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { CONFLICT_RESOLUTIONS_FILE, EMPTY_CONFLICT_RESOLUTIONS, type ConflictResolutionsFile, type ResolutionSection } from '../dsl/conflict-resolutions.ts';
 import { sittirDirOf, type GrammarPackage } from '../grammars.ts';
-import { printRecordLines } from '../emitters/record-lines.ts';
-import { compareOrdinal } from '../emitters/shared.ts';
+import { printRecordLines } from '../util/record-lines.ts';
+import { compareOrdinal } from '../util/ordinal.ts';
 
 export function conflictResolutionsPath(pkg: Pick<GrammarPackage, 'dir'>): string {
 	return join(sittirDirOf(pkg), CONFLICT_RESOLUTIONS_FILE);

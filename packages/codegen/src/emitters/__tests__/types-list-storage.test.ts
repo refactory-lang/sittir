@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
-import { compileGrammar } from '../../compiler/compile.ts';
+import { compileSurfaced } from '../../__tests__/helpers/compile-surfaced.ts';
 import { loadGeneratedIdTables } from '../../compiler/generated-metadata.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { emitTypes } from '../types.ts';
@@ -10,7 +10,7 @@ describe('list storage in the emitted types', () => {
 
 	beforeAll(async () => {
 		const generatedIdTables = await loadGeneratedIdTables('python');
-		const { nodeMap } = await compileGrammar({ package: grammarPackage('python'), generatedIdTables });
+		const { nodeMap } = await compileSurfaced({ package: grammarPackage('python'), generatedIdTables });
 		types = emitTypes({ grammar: 'python', nodeMap, generatedIdTables });
 	}, FULL_PIPELINE_TIMEOUT);
 

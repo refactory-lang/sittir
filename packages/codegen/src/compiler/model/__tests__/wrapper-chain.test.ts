@@ -3,7 +3,7 @@ import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '
 import type { RawGrammar } from '../../types.ts';
 import type { Rule } from '../../../types/rule.ts';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../../__tests__/helpers/linked.ts';
-import { wrapperChainsOf } from '../wrapper-chain.ts';
+import { wrapperChainsOf } from '../../../emitters/surface/wrapper-chain.ts';
 
 type Raw = Rule<'evaluate'>;
 

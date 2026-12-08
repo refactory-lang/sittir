@@ -16,7 +16,6 @@ import {
 	finalSeatOf,
 	slotListTypeOf,
 	isRequired,
-	resolveFieldStorageInfo,
 	classifyWrapEmission,
 	isSlotBearingCompound,
 	canonicalSeparatedListField,
@@ -31,12 +30,13 @@ import {
 	spelledReadImports
 } from './shared.ts';
 import { formDefinedProperties } from './refine-emit.ts';
-import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
+import { chainReadsAsList, wrapperChainFor } from './surface/wrapper-chain.ts';
 import { armCrossingClears, builtTypeSurfaceOf, chainItemsAt, anyShapes, coOptionalBranchOfNode, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, objectMembersOf, seatPlanOf, separatedListSurface, splicedEnvelopeAdmission, splicedEnvelopeType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
 import { collectKindEntries, errorKindEntry, findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { recordPlacesOf, recordVerbatimPlaceOf } from './record-construction.ts';
 import type { RecordPlace } from './record-layout.ts';
+import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 
 export function listKindIds(nodeMap: NodeMap): number[] {
 	return [...nodeMap.nodes.values()].flatMap((node) => (storageNodeOf(node) instanceof AssembledList && node.kindId !== undefined ? [node.kindId] : [])).sort((a, b) => a - b);

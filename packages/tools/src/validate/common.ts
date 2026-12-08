@@ -86,7 +86,8 @@ import type {
 } from '../codegen-surface.ts';
 
 const { languageAt, languageOf, treeParser }: Pick<CodegenSurface['engineLoader'], 'languageAt' | 'languageOf' | 'treeParser'> = await load('engineLoader');
-const { opaqueFacts, readFacts } = await load('opaqueFacts');
+const { opaqueFacts } = await load('opaqueFacts');
+const { readFacts } = await load('surface');
 const { assertNativeBinaryFresh, hostBinaryFreshnessFor } = await load('nativeBinaryFreshness');
 const { storageKeyOf } = await load('modelNodeMap');
 const { factorySlotMetaOf, slotKindsOf, valueNameOf } = await load('nodeModelRead');

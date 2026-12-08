@@ -7,19 +7,19 @@ export const runsBuilt = import.meta.url.endsWith('.js');
 
 const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
 
-function buildProjects(): string[] {
-	const packages = join(ROOT, 'packages');
+function buildProjects(root: string): string[] {
+	const packages = join(root, 'packages');
 	return readdirSync(packages)
 		.map((name) => join(packages, name, 'tsconfig.build.json'))
 		.filter((project) => existsSync(project));
 }
 
-export function staleBuilds(): string[] {
+export function staleBuilds(root: string = ROOT): string[] {
 	const report = execFileSync(
-		join(ROOT, 'node_modules', '.bin', 'tsrs'),
-		['--build', '--dry', '--verbose', ...buildProjects()],
+		join(root, 'node_modules', '.bin', 'tsrs'),
+		['--build', '--dry', '--verbose', ...buildProjects(root)],
 		{
-			cwd: ROOT,
+			cwd: root,
 			encoding: 'utf8'
 		}
 	);

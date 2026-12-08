@@ -3,7 +3,7 @@ import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../../types/rule
 import type { Rule } from '../../../types/rule.ts';
 import type { RawGrammar, RefineForm } from '../../types.ts';
 import { assemblePredicted } from '../../../__tests__/helpers/linked.ts';
-import { subFactoriesOf } from '../sub-factories.ts';
+import { subFactoriesOf } from '../../../emitters/surface/sub-factories.ts';
 
 const label = (variantOf: string, variant: string) => ({ annotations: { variant, variantOf } });
 
