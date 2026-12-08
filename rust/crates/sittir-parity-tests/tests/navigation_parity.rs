@@ -15,7 +15,10 @@
 //!
 //! Each node's field is its parent cell's slot's, and its named flag follows
 //! from the slot and its kind; a node for which they do not is listed in
-//! `navigation_parity.exceptions.txt`, a fact the cells cannot state.
+//! `navigation_parity.exceptions.txt`, a fact the cells cannot state. A slot
+//! whose row the run does not hold is listed as a lost lookup, never skipped,
+//! and each line names its source and its place in that source's walk, so a
+//! second occurrence of one mismatch is a line of its own.
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
@@ -242,10 +245,16 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
             for value in values {
                 let facts = match Cell::decode_parsed(value, *cell, holder, arena, bits).expect("a cell") {
                     Cell::Child { at, .. } => side_of(arena, at).node,
-                    Cell::ParsedLeaf { row, .. } | Cell::Unit { row: Some(row), .. } if row.0 >= 2 => rows.iter().find_map(|(word, entry)| match entry {
-                        RunEntry::Row { facts, .. } if *word == row.0 - 2 => Some(*facts),
-                        _ => None,
-                    }),
+                    Cell::ParsedLeaf { row, .. } | Cell::Unit { row: Some(row), .. } if row.0 >= 2 => {
+                        let looked = rows.iter().find_map(|(word, entry)| match entry {
+                            RunEntry::Row { facts, .. } if *word == row.0 - 2 => Some(*facts),
+                            _ => None,
+                        });
+                        if looked.is_none() {
+                            found.push(format!("{name}: a {}: its slot {} names row {} and the run holds no facts for it (a lost lookup)", kind_text::<G>(KindId(kind.0)), cell.key, row.0));
+                        }
+                        looked
+                    }
                     _ => None,
                 };
                 let Some(facts) = facts else { continue };
@@ -266,8 +275,6 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
             }
         }
     }
-    found.sort();
-    found.dedup();
     found
 }
 
@@ -313,8 +320,8 @@ fn recorded() -> (String, Vec<String>, BTreeMap<String, String>) {
         let mut rolled = [0_u64; READERS.len()];
         for source in sources_of(grammar.name) {
             let (answers, found) = (grammar.answer)(grammar.name, &grammar.language, &source);
-            exceptions.extend(found);
             let key = digest(&source);
+            exceptions.extend(found.into_iter().enumerate().map(|(occurrence, line)| format!("{} {key:016x} #{occurrence}: {line}", grammar.name)));
             texts.insert(format!("{}\t{key:016x}", grammar.name), format!("{source:?}"));
             let mut all = String::new();
             for (at, reader) in READERS.iter().enumerate() {
@@ -332,9 +339,33 @@ fn recorded() -> (String, Vec<String>, BTreeMap<String, String>) {
             let _ = writeln!(readers, "{}\t{reader}\t{:016x}", grammar.name, rolled[at]);
         }
     }
-    exceptions.sort();
-    exceptions.dedup();
     (format!("{readers}{sources}"), exceptions, texts)
+}
+
+/// A digest table by key. A line that is not grammar, reader or source, and a
+/// 16-digit digest, and a key held twice, are refused: either would let a
+/// wrong digest sit beside the right one.
+fn by_key(text: &str) -> Result<BTreeMap<String, String>, String> {
+    let mut table = BTreeMap::new();
+    for line in text.lines() {
+        let parts: Vec<&str> = line.split('\t').collect();
+        let [grammar, what, digest] = parts[..] else { return Err(format!("not three fields: {line:?}")) };
+        if digest.len() != 16 || !digest.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+            return Err(format!("not a 16-digit digest: {line:?}"));
+        }
+        if table.insert(format!("{grammar}\t{what}"), digest.to_owned()).is_some() {
+            return Err(format!("a key held twice: {grammar}\t{what}"));
+        }
+    }
+    Ok(table)
+}
+
+#[test]
+fn a_digest_table_refuses_a_duplicate_key_and_a_malformed_line() {
+    assert!(by_key("rust\tnodes\t0123456789abcdef\nrust\tedges\t0123456789abcdef\n").is_ok());
+    assert!(by_key("rust\tnodes\t0123456789abcdef\nrust\tnodes\tfedcba9876543210\n").is_err_and(|why| why.contains("held twice")));
+    assert!(by_key("rust\tnodes\t0123\n").is_err());
+    assert!(by_key("rust\t0123456789abcdef\n").is_err());
 }
 
 #[test]
@@ -351,16 +382,7 @@ fn the_readers_answer_on_every_fixture_as_recorded() {
         return;
     }
     let held = std::fs::read_to_string(expected_path("navigation_parity.tsv")).expect("the committed digests");
-    let by_key = |text: &str| -> BTreeMap<String, String> {
-        text.lines()
-            .map(|line| {
-                let mut parts: Vec<&str> = line.split('\t').collect();
-                let digest = parts.pop().unwrap_or_default().to_owned();
-                (parts.join("\t"), digest)
-            })
-            .collect()
-    };
-    let (held_by, now_by) = (by_key(&held), by_key(&lines));
+    let (held_by, now_by) = (by_key(&held).expect("the committed digests"), by_key(&lines).expect("the digests read now"));
     let mut differ = Vec::new();
     for (at, now) in &now_by {
         let about = texts.get(at).map_or_else(|| at.clone(), |source| format!("{at} {}", source.chars().take(70).collect::<String>()));

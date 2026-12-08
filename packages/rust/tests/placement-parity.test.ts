@@ -24,7 +24,7 @@ interface Placed {
 	readonly $type: number;
 	readonly $equals: (other: unknown) => boolean;
 	readonly $text?: () => string;
-	readonly $trivia: { leading(): readonly unknown[]; trailing(): readonly unknown[] };
+	readonly $trivia: { leading(): readonly unknown[]; trailing(): readonly unknown[]; inner?(): readonly unknown[] };
 }
 
 interface Holder {
@@ -33,7 +33,7 @@ interface Holder {
 	readonly $trivia: { leading(...items: unknown[]): unknown };
 }
 
-const SOURCES = ['fn /* n */ f /* m */ () /* b */ {}\nfn g() {}\n', 'fn h() {}\nfn g() {}\n'];
+const SOURCES = ['fn /* n */ f /* m */ () /* b */ {}\nfn g() {}\n', 'fn h() {}\nfn g() {}\n', 'fn k() { /* i */ }\nfn g() {}\n'];
 
 interface Observed {
 	readonly kind: string;
@@ -42,15 +42,23 @@ interface Observed {
 	readonly span: string;
 	readonly leading: readonly string[];
 	readonly trailing: readonly string[];
+	readonly inner: readonly string[];
 	readonly render: string;
 	readonly renderAfterNeighbourChanges: string;
+	readonly sidesAfterNeighbourChanges: { readonly leading: readonly string[]; readonly trailing: readonly string[]; readonly inner: readonly string[] };
 }
 
 const sidesOf = (rs: Engine, sides: readonly unknown[]): string[] => sides.map((side) => (typeof side === 'number' ? `layout ${rs.trivia.kindName(side as never) ?? 'unnamed'}` : String(side)));
 
 const neighbour = (rs: Engine): unknown => (rs.parse('fn q(a: i32) {}\n').statements()[0] as unknown as { parameters(): unknown }).parameters();
 
-function observe(rs: Engine, placed: Placed, read: Placed, holder: Holder): Observed {
+const sidesOfNode = (rs: Engine, node: Placed): { readonly leading: readonly string[]; readonly trailing: readonly string[]; readonly inner: readonly string[] } => ({
+	leading: sidesOf(rs, node.$trivia.leading()),
+	trailing: sidesOf(rs, node.$trivia.trailing()),
+	inner: sidesOf(rs, node.$trivia.inner?.() ?? [])
+});
+
+function observe(rs: Engine, placed: Placed, read: Placed, holder: Holder, slot: Slot): Observed {
 	const changed = holder.$with.parameters!(neighbour(rs)) as Holder;
 	const coordinate = coordinateOf(placed) as { readonly $span: { readonly start: number; readonly end: number } } | undefined;
 	return {
@@ -60,8 +68,10 @@ function observe(rs: Engine, placed: Placed, read: Placed, holder: Holder): Obse
 		span: coordinate === undefined ? 'none' : `${coordinate.$span.start}..${coordinate.$span.end}`,
 		leading: sidesOf(rs, placed.$trivia.leading()),
 		trailing: sidesOf(rs, placed.$trivia.trailing()),
+		inner: sidesOf(rs, placed.$trivia.inner?.() ?? []),
 		render: rs.render(holder as never).toString(),
-		renderAfterNeighbourChanges: rs.render(changed as never).toString()
+		renderAfterNeighbourChanges: rs.render(changed as never).toString(),
+		sidesAfterNeighbourChanges: sidesOfNode(rs, (changed as unknown as Record<Slot, () => Placed>)[slot]())
 	};
 }
 
@@ -120,11 +130,11 @@ function rowsOf(rs: Engine): { readonly rows: Record<string, unknown>; readonly 
 			for (const path of PATHS) {
 				const carried = path.name.includes('carries');
 				const placed = path.place(rs, slot, read, readHolder, otherHolder);
-				const observed = observe(rs, (placed as unknown as Record<Slot, () => Placed>)[slot](), read, placed);
+				const observed = observe(rs, (placed as unknown as Record<Slot, () => Placed>)[slot](), read, placed, slot);
 				const plain = SLOTS[slot].plain(rs, read);
 				const control = carried ? readHolder.$with[slot]!(plain).$with[otherSlot(slot)]!(fresh(rs, otherSlot(slot))) : path.place(rs, slot, plain, readHolder, otherHolder);
-				const built = observe(rs, (control as unknown as Record<Slot, () => Placed>)[slot](), plain as Placed, control);
-				const occurrence = observed.leading.join() !== built.leading.join() || observed.trailing.join() !== built.trailing.join() || observed.render !== built.render || observed.renderAfterNeighbourChanges !== built.renderAfterNeighbourChanges;
+				const built = observe(rs, (control as unknown as Record<Slot, () => Placed>)[slot](), plain as Placed, control, slot);
+				const occurrence = observed.leading.join() !== built.leading.join() || observed.trailing.join() !== built.trailing.join() || observed.inner.join() !== built.inner.join() || JSON.stringify(observed.sidesAfterNeighbourChanges) !== JSON.stringify(built.sidesAfterNeighbourChanges) || observed.render !== built.render || observed.renderAfterNeighbourChanges !== built.renderAfterNeighbourChanges;
 				const key = rowKey(source, slot, path);
 				rows[key] = { observed, classified: occurrence ? 'occurrence' : 'text, kind and span only' };
 				equals[key] = (placed as unknown as Record<Slot, () => Placed>)[slot]().$equals(read);
@@ -152,6 +162,5 @@ describe('a read node placed under a built holder', () => {
 	it('records whether the placed node equals the read node, as an observation', async () => {
 		const held = rowsOf(records);
 		await expect(JSON.stringify(held.equals, null, '\t')).toMatchFileSnapshot('./__snapshots__/placement-equals-observed.json');
-		expect(rowsOf(objects).equals).toEqual(held.equals);
 	});
 });

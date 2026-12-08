@@ -13,8 +13,19 @@
 				"trailing": [
 					"/* m */"
 				],
+				"inner": [],
 				"render": "fn /* n */ f /* m */() /* b */ {\n    w;\n}",
-				"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) /* b */ {\n    w;\n}"
+				"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) /* b */ {\n    w;\n}",
+				"sidesAfterNeighbourChanges": {
+					"leading": [
+						"layout _space",
+						"/* n */"
+					],
+					"trailing": [
+						"/* m */"
+					],
+					"inner": []
+				}
 			},
 			"classified": "occurrence"
 		},
@@ -31,8 +42,19 @@
 				"trailing": [
 					"/* m */"
 				],
+				"inner": [],
 				"render": "fn /* n */ f /* m */() /* b */ {\n    w;\n}",
-				"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) {\n    w;\n}"
+				"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) {\n    w;\n}",
+				"sidesAfterNeighbourChanges": {
+					"leading": [
+						"layout _space",
+						"/* n */"
+					],
+					"trailing": [
+						"/* m */"
+					],
+					"inner": []
+				}
 			},
 			"classified": "occurrence"
 		}
@@ -46,8 +68,14 @@
 				"span": "32..34",
 				"leading": [],
 				"trailing": [],
+				"inner": [],
 				"render": "fn w() /* b */ {}",
-				"renderAfterNeighbourChanges": "fn w(a: i32) /* b */ {}"
+				"renderAfterNeighbourChanges": "fn w(a: i32) /* b */ {}",
+				"sidesAfterNeighbourChanges": {
+					"leading": [],
+					"trailing": [],
+					"inner": []
+				}
 			},
 			"classified": "text, kind and span only"
 		},
@@ -59,8 +87,14 @@
 				"span": "32..34",
 				"leading": [],
 				"trailing": [],
+				"inner": [],
 				"render": "fn w() /* b */ {}",
-				"renderAfterNeighbourChanges": "fn w(a: i32) {}"
+				"renderAfterNeighbourChanges": "fn w(a: i32) {}",
+				"sidesAfterNeighbourChanges": {
+					"leading": [],
+					"trailing": [],
+					"inner": []
+				}
 			},
 			"classified": "text, kind and span only"
 		}

@@ -12,8 +12,19 @@
 			"trailing": [
 				"/* m */"
 			],
+			"inner": [],
 			"render": "fn /* n */ f /* m */() {}",
-			"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [
+					"layout _space",
+					"/* n */"
+				],
+				"trailing": [
+					"/* m */"
+				],
+				"inner": []
+			}
 		},
 		"classified": "occurrence"
 	},
@@ -30,8 +41,19 @@
 			"trailing": [
 				"/* m */"
 			],
+			"inner": [],
 			"render": "fn /* n */ f /* m */() {}",
-			"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [
+					"layout _space",
+					"/* n */"
+				],
+				"trailing": [
+					"/* m */"
+				],
+				"inner": []
+			}
 		},
 		"classified": "occurrence"
 	},
@@ -48,8 +70,19 @@
 			"trailing": [
 				"/* m */"
 			],
+			"inner": [],
 			"render": "fn /* n */ f /* m */() {}",
-			"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [
+					"layout _space",
+					"/* n */"
+				],
+				"trailing": [
+					"/* m */"
+				],
+				"inner": []
+			}
 		},
 		"classified": "occurrence"
 	},
@@ -66,8 +99,19 @@
 			"trailing": [
 				"/* m */"
 			],
+			"inner": [],
 			"render": "fn /* n */ f /* m */() /* b */ {\n    w;\n}",
-			"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) /* b */ {\n    w;\n}"
+			"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) /* b */ {\n    w;\n}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [
+					"layout _space",
+					"/* n */"
+				],
+				"trailing": [
+					"/* m */"
+				],
+				"inner": []
+			}
 		},
 		"classified": "occurrence"
 	},
@@ -84,8 +128,19 @@
 			"trailing": [
 				"/* m */"
 			],
+			"inner": [],
 			"render": "fn /* n */ f /* m */() {\n    w;\n}",
-			"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) {\n    w;\n}"
+			"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) {\n    w;\n}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [
+					"layout _space",
+					"/* n */"
+				],
+				"trailing": [
+					"/* m */"
+				],
+				"inner": []
+			}
 		},
 		"classified": "occurrence"
 	},
@@ -102,8 +157,19 @@
 			"trailing": [
 				"/* m */"
 			],
+			"inner": [],
 			"render": "/* c */ fn /* n */ f /* m */() {}",
-			"renderAfterNeighbourChanges": "/* c */ fn /* n */ f /* m */(a: i32) {}"
+			"renderAfterNeighbourChanges": "/* c */ fn /* n */ f /* m */(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [
+					"layout _space",
+					"/* n */"
+				],
+				"trailing": [
+					"/* m */"
+				],
+				"inner": []
+			}
 		},
 		"classified": "occurrence"
 	},
@@ -115,8 +181,14 @@
 			"span": "32..34",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn z() {}",
-			"renderAfterNeighbourChanges": "fn z(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn z(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -128,8 +200,14 @@
 			"span": "32..34",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn z() {}",
-			"renderAfterNeighbourChanges": "fn z(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn z(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -141,8 +219,14 @@
 			"span": "32..34",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn g() {}",
-			"renderAfterNeighbourChanges": "fn g(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn g(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -154,8 +238,14 @@
 			"span": "32..34",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn w() /* b */ {}",
-			"renderAfterNeighbourChanges": "fn w(a: i32) /* b */ {}"
+			"renderAfterNeighbourChanges": "fn w(a: i32) /* b */ {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -167,8 +257,14 @@
 			"span": "32..34",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn w() {}",
-			"renderAfterNeighbourChanges": "fn w(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn w(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -180,8 +276,14 @@
 			"span": "32..34",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "/* c */ fn z() {}",
-			"renderAfterNeighbourChanges": "/* c */ fn z(a: i32) {}"
+			"renderAfterNeighbourChanges": "/* c */ fn z(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -193,8 +295,14 @@
 			"span": "3..4",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn h() {}",
-			"renderAfterNeighbourChanges": "fn h(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn h(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -206,8 +314,14 @@
 			"span": "3..4",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn h() {}",
-			"renderAfterNeighbourChanges": "fn h(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn h(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -219,8 +333,14 @@
 			"span": "3..4",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn h() {}",
-			"renderAfterNeighbourChanges": "fn h(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn h(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -232,8 +352,14 @@
 			"span": "3..4",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn h() {\n    w;\n}",
-			"renderAfterNeighbourChanges": "fn h(a: i32) {\n    w;\n}"
+			"renderAfterNeighbourChanges": "fn h(a: i32) {\n    w;\n}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -245,8 +371,14 @@
 			"span": "3..4",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn h() {\n    w;\n}",
-			"renderAfterNeighbourChanges": "fn h(a: i32) {\n    w;\n}"
+			"renderAfterNeighbourChanges": "fn h(a: i32) {\n    w;\n}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -258,8 +390,14 @@
 			"span": "3..4",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "/* c */ fn h() {}",
-			"renderAfterNeighbourChanges": "/* c */ fn h(a: i32) {}"
+			"renderAfterNeighbourChanges": "/* c */ fn h(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -271,8 +409,14 @@
 			"span": "7..9",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn z() {}",
-			"renderAfterNeighbourChanges": "fn z(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn z(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -284,8 +428,14 @@
 			"span": "7..9",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn z() {}",
-			"renderAfterNeighbourChanges": "fn z(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn z(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -297,8 +447,14 @@
 			"span": "7..9",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn g() {}",
-			"renderAfterNeighbourChanges": "fn g(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn g(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -310,8 +466,14 @@
 			"span": "7..9",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn w() {}",
-			"renderAfterNeighbourChanges": "fn w(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn w(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -323,8 +485,14 @@
 			"span": "7..9",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "fn w() {}",
-			"renderAfterNeighbourChanges": "fn w(a: i32) {}"
+			"renderAfterNeighbourChanges": "fn w(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
 	},
@@ -336,9 +504,291 @@
 			"span": "7..9",
 			"leading": [],
 			"trailing": [],
+			"inner": [],
 			"render": "/* c */ fn z() {}",
-			"renderAfterNeighbourChanges": "/* c */ fn z(a: i32) {}"
+			"renderAfterNeighbourChanges": "/* c */ fn z(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
 		},
 		"classified": "text, kind and span only"
+	},
+	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf a builder is given the read node": {
+		"observed": {
+			"kind": "Identifier",
+			"kindIsRead": true,
+			"text": "k",
+			"span": "3..4",
+			"leading": [],
+			"trailing": [],
+			"inner": [],
+			"render": "fn k() {}",
+			"renderAfterNeighbourChanges": "fn k(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
+		},
+		"classified": "text, kind and span only"
+	},
+	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf $with sets the slot of a built holder to the read node": {
+		"observed": {
+			"kind": "Identifier",
+			"kindIsRead": true,
+			"text": "k",
+			"span": "3..4",
+			"leading": [],
+			"trailing": [],
+			"inner": [],
+			"render": "fn k() {}",
+			"renderAfterNeighbourChanges": "fn k(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
+		},
+		"classified": "text, kind and span only"
+	},
+	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf $with sets the slot of a read holder to the read node": {
+		"observed": {
+			"kind": "Identifier",
+			"kindIsRead": true,
+			"text": "k",
+			"span": "3..4",
+			"leading": [],
+			"trailing": [],
+			"inner": [],
+			"render": "fn k() {}",
+			"renderAfterNeighbourChanges": "fn k(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
+		},
+		"classified": "text, kind and span only"
+	},
+	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf $with of another slot carries the read holder`s node": {
+		"observed": {
+			"kind": "Identifier",
+			"kindIsRead": true,
+			"text": "k",
+			"span": "3..4",
+			"leading": [],
+			"trailing": [],
+			"inner": [],
+			"render": "fn k() {\n    w;\n}",
+			"renderAfterNeighbourChanges": "fn k(a: i32) {\n    w;\n}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
+		},
+		"classified": "text, kind and span only"
+	},
+	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf $with of another slot copies the built holder`s node": {
+		"observed": {
+			"kind": "Identifier",
+			"kindIsRead": true,
+			"text": "k",
+			"span": "3..4",
+			"leading": [],
+			"trailing": [],
+			"inner": [],
+			"render": "fn k() {\n    w;\n}",
+			"renderAfterNeighbourChanges": "fn k(a: i32) {\n    w;\n}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
+		},
+		"classified": "text, kind and span only"
+	},
+	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf a side written on the built holder rebuilds it": {
+		"observed": {
+			"kind": "Identifier",
+			"kindIsRead": true,
+			"text": "k",
+			"span": "3..4",
+			"leading": [],
+			"trailing": [],
+			"inner": [],
+			"render": "/* c */ fn k() {}",
+			"renderAfterNeighbourChanges": "/* c */ fn k(a: i32) {}",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": []
+			}
+		},
+		"classified": "text, kind and span only"
+	},
+	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a node with a record a builder is given the read node": {
+		"observed": {
+			"kind": "Block",
+			"kindIsRead": true,
+			"text": "{ /* i */ }",
+			"span": "7..18",
+			"leading": [],
+			"trailing": [],
+			"inner": [
+				"layout _space",
+				"/* i */",
+				"layout _space"
+			],
+			"render": "fn z() { /* i */ }",
+			"renderAfterNeighbourChanges": "fn z(a: i32) { /* i */ }",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": [
+					"layout _space",
+					"/* i */",
+					"layout _space"
+				]
+			}
+		},
+		"classified": "occurrence"
+	},
+	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a node with a record $with sets the slot of a built holder to the read node": {
+		"observed": {
+			"kind": "Block",
+			"kindIsRead": true,
+			"text": "{ /* i */ }",
+			"span": "7..18",
+			"leading": [],
+			"trailing": [],
+			"inner": [
+				"layout _space",
+				"/* i */",
+				"layout _space"
+			],
+			"render": "fn z() { /* i */ }",
+			"renderAfterNeighbourChanges": "fn z(a: i32) { /* i */ }",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": [
+					"layout _space",
+					"/* i */",
+					"layout _space"
+				]
+			}
+		},
+		"classified": "occurrence"
+	},
+	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a node with a record $with sets the slot of a read holder to the read node": {
+		"observed": {
+			"kind": "Block",
+			"kindIsRead": true,
+			"text": "{ /* i */ }",
+			"span": "7..18",
+			"leading": [],
+			"trailing": [],
+			"inner": [
+				"layout _space",
+				"/* i */",
+				"layout _space"
+			],
+			"render": "fn g() { /* i */ }",
+			"renderAfterNeighbourChanges": "fn g(a: i32) { /* i */ }",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": [
+					"layout _space",
+					"/* i */",
+					"layout _space"
+				]
+			}
+		},
+		"classified": "occurrence"
+	},
+	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a node with a record $with of another slot carries the read holder`s node": {
+		"observed": {
+			"kind": "Block",
+			"kindIsRead": true,
+			"text": "{ /* i */ }",
+			"span": "7..18",
+			"leading": [],
+			"trailing": [],
+			"inner": [
+				"layout _space",
+				"/* i */",
+				"layout _space"
+			],
+			"render": "fn w() { /* i */ }",
+			"renderAfterNeighbourChanges": "fn w(a: i32) { /* i */ }",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": [
+					"layout _space",
+					"/* i */",
+					"layout _space"
+				]
+			}
+		},
+		"classified": "occurrence"
+	},
+	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a node with a record $with of another slot copies the built holder`s node": {
+		"observed": {
+			"kind": "Block",
+			"kindIsRead": true,
+			"text": "{ /* i */ }",
+			"span": "7..18",
+			"leading": [],
+			"trailing": [],
+			"inner": [
+				"layout _space",
+				"/* i */",
+				"layout _space"
+			],
+			"render": "fn w() { /* i */ }",
+			"renderAfterNeighbourChanges": "fn w(a: i32) { /* i */ }",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": [
+					"layout _space",
+					"/* i */",
+					"layout _space"
+				]
+			}
+		},
+		"classified": "occurrence"
+	},
+	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a node with a record a side written on the built holder rebuilds it": {
+		"observed": {
+			"kind": "Block",
+			"kindIsRead": true,
+			"text": "{ /* i */ }",
+			"span": "7..18",
+			"leading": [],
+			"trailing": [],
+			"inner": [
+				"layout _space",
+				"/* i */",
+				"layout _space"
+			],
+			"render": "/* c */ fn z() { /* i */ }",
+			"renderAfterNeighbourChanges": "/* c */ fn z(a: i32) { /* i */ }",
+			"sidesAfterNeighbourChanges": {
+				"leading": [],
+				"trailing": [],
+				"inner": [
+					"layout _space",
+					"/* i */",
+					"layout _space"
+				]
+			}
+		},
+		"classified": "occurrence"
 	}
 }
