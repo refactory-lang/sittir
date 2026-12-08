@@ -7,16 +7,11 @@ import type { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { afterEach, expect, it } from 'vitest';
 import { THROTTLED_PRIORITY, claim, within as withinRoot, type ProcessRow, giveBack, holdPeers, parseProcessTable, peerWork, processTable, sessionOf, stillHeld, type Mark } from '../src/profile/hold-peers.ts';
+import { fixtureTable } from './support/hold-table.ts';
 
 const darwin = process.platform === 'darwin';
 const FAKE_SESSION = 'fake-session';
 
-function fixtureTable(root: number): () => ProcessRow[] {
-	return () => {
-		const rows = processTable();
-		return [...withinRoot(rows, root), ...rows.filter((row) => row.pid === process.pid)];
-	};
-}
 const cleanups: (() => void)[] = [];
 afterEach(() => {
 	for (const cleanup of cleanups.splice(0)) cleanup();
@@ -109,8 +104,10 @@ async function fakeSession(dir: string, work = ['sleep 60', 'sleep 60'], forkWin
 
 function holderProcess(root: number, state: string, env: NodeJS.ProcessEnv = process.env): Promise<ChildProcess> {
 	const module = fileURLToPath(new URL('../src/profile/hold-peers.ts', import.meta.url));
+	const tableModule = fileURLToPath(new URL('./support/hold-table.ts', import.meta.url));
 	const script = `import { holdPeers } from ${JSON.stringify(module)};
-await holdPeers({ sessionName: ${JSON.stringify(FAKE_SESSION)}, within: ${root}, state: ${JSON.stringify(state)}, intervalMs: 200 });
+import { fixtureTable } from ${JSON.stringify(tableModule)};
+await holdPeers({ sessionName: ${JSON.stringify(FAKE_SESSION)}, within: ${root}, table: fixtureTable(${root}), state: ${JSON.stringify(state)}, intervalMs: 200 });
 console.log('held');
 setInterval(() => {}, 1000);`;
 	const holder = spawn(process.execPath, ['--input-type=module', '-e', script], { stdio: ['ignore', 'pipe', 'inherit'], env });
