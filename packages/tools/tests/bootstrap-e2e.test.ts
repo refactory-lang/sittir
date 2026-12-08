@@ -28,11 +28,18 @@ const templateVars = (name: string): GrammarTemplateVars => ({
 	upstreamRange: '*'
 });
 
+const LINE_COMMENT_BODY = String.raw`(?:\\+(?:[^\\\n]|\r?\n)|[^\\\n])*(?:\\\\+)?`;
+
+const GRAMMAR_PATCHES: Readonly<Record<string, string>> = {
+	c: `\tedits: { comment: { '0/0/1': /${LINE_COMMENT_BODY}/ } },\n`
+};
+
 function entrySource(name: string, floors: Readonly<Record<string, readonly string[]>>): string {
 	const template = grammarPackageFiles(templateVars(name)).find((file) => file.path === 'grammar.sittir.ts')!.contents;
 	return template
 		.replace("'../codegen/src/dsl/index.ts'", JSON.stringify(resolve(__dirname, '../../codegen/src/dsl/index.ts')))
-		.replace('\tresolutions,\n', `\tresolutions,\n\texpectDiagnostics: ${JSON.stringify(floors)},\n`);
+		.replace('import { enrich, preference, wire }', 'import { enrich, preference, wire }')
+		.replace('\tresolutions,\n', () => `\tresolutions,\n\texpectDiagnostics: ${JSON.stringify(floors)},\n${GRAMMAR_PATCHES[name] ?? ''}`);
 }
 
 function writePackage(dir: string, name: string): GrammarPackage {
@@ -95,7 +102,7 @@ async function bootstrapEndToEnd(name: string): Promise<{ floors: Record<string,
 describe('bootstrapping an upstream grammar runs the whole pipeline once every blocking record is floored', () => {
 	it('tree-sitter-c emits with no throw after the gate', async () => {
 		const { floors, typesSource } = await bootstrapEndToEnd('c');
-		expect(floors['pattern-backtracks-exponentially'], "the upstream line comment's \\\\+ run followed by any character splits a run of backslashes many ways").toEqual(['comment_arm1']);
+		expect(floors['pattern-backtracks-exponentially']).toBeUndefined();
 		expect(typesSource).toContain('export');
 	}, 600_000);
 
