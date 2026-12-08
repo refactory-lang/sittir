@@ -170,42 +170,6 @@ Compare the tree-sitter parse trees of two files with the validator's AST compar
 pnpm exec tsx packages/cli/src/cli.ts tool ast-diff <a> <b> [options]
 ```
 
-### `tool bench`
-
-Native render benchmark over the corpus
-
-**Example**
-
-```sh
-pnpm exec tsx packages/cli/src/cli.ts tool bench [options]
-```
-
-### `tool bench-storage`
-
-Measure native workflows or paired backend validation buckets
-
-**Arguments**
-
-- `grammars…` (optional) — Defaults to all stable grammars
-
-**Options**
-
-- `--rounds <n>` — Fresh-process rounds per grammar (default: `5`)
-- `--warmup <n>` — Warmup batches per timed phase (default: `2`)
-- `--iterations <n>` — Measured corpus batches per phase and round (default: `3`)
-- `--limit <n>` — Use only the first n corpus entries (smoke runs)
-- `--validation` — Profile deep read, factory and IR render/parse validators under both paired backends
-- `--baseline <tree>` — With --validation, also measure another built checkout's own validation workers in the same rounds, the order turning each round, with the memory of loading one grammar and every grammar, and the bytes a host install of each grammar costs, for both
-- `--idle-gate <path>` — Run a shell idle gate before each worker, passing the worker's checkout
-- `--hold-peers` — While it runs, keep the work of other Claude sessions and the sccache server on the efficiency cores (macOS background class), giving it back at the end
-- `--output <path>` — Write the complete JSON report to this file
-
-**Example**
-
-```sh
-pnpm exec tsx packages/cli/src/cli.ts tool bench-storage [grammars] [options]
-```
-
 ### `tool bootstrap-grammar`
 
 Scaffold a new grammar package from an upstream tree-sitter grammar (its native crate is scaffolded by the first gen --all)
@@ -681,6 +645,54 @@ List hand-written rules and patch sites, with the diagnostic records they resolv
 
 ```sh
 pnpm exec tsx packages/cli/src/cli.ts tool override-census [options]
+```
+
+### `tool paired-refs`
+
+Time built trees in interleaved A/B process pairs under a fixed sampling policy, each version against the first unless --versus names the comparisons
+
+**Arguments**
+
+- `versions…` (required) — name=<tree>[@object|@arena], each a built tree, or `reference` for the master reference; the first is the base unless --versus names the comparisons
+
+**Options**
+
+- `--versus <comparisons...>` — Comparisons as <other>/<base>, every version in one (each version against the first unless named); each is calibrated on its base and runs its own pairs, with an A/A pair of its base at each end
+- `--grammars <grammars...>` — Defaults to all stable grammars
+- `--kinds <kinds...>` — Worker kinds: corpus, built, construction, list, render, hydration, memory, held-read, held-unread, held-dropped, validation, library (unless named, the timed ones without forced collection, and with --gc those with it; validation and library only when named; construction, list and memory measure rust alone)
+- `--rows <rows...>` — Only these rows, and only the workers that time them: corpus, built, render, hydration and library rows by name, construction and validation steps as construction:<step> and validation:<step>; the corpus worker skips the renders and edits none of them times, the construction worker the long list; takes no --kinds, and adds the forced-collection work when it names matchedPipelineMs
+- `--gc` — Add the forced-collection work: the corpus pipeline again after forced GC, retained memory and the held-tree kinds
+- `--identity <version>` — The version whose renders and edits every version must hold (the base unless named); where it differs from the base, the base may be held
+- `--aa <pairs>` — An A/A run of the first version alone, with this many pairs per kind and grammar
+- `--profile <profile>` — The cargo profile every tree's addons were built under (the base's stamp unless named)
+- `--hold-peers` — On macOS, keep other sessions' work on the efficiency cores for the whole run
+- `--cpus <list>` — On Linux, pin every worker to these CPUs with taskset (the isolated cores when the kernel has some and none is named)
+- `--diagnose` — After the timed pairs, run each worker once more for instructions retired and context switches (perf stat on Linux; context switches alone elsewhere)
+- `--cpu-profile <grammars...>` — After the timed pairs, run each worker kind on these grammars once more for every version with node's CPU profiler on over its timed window alone, the profiles under profiles/ in the output
+- `--trajectory <grammars...>` — After the timed pairs, run each worker kind on these grammars once more for every version, reading after each of its batches the memory, the native trees still live and the garbage collections by kind, the readings under trajectories/ in the output
+- `--calls <grammars...>` — After the timed pairs, run the corpus batch on these grammars once more for every version in each edit mode (joint, split, noedit), every native export wrapped and timed, and the garbage collections counted by kind
+- `--seed <n>` — The bootstrap seed (default: `1`)
+- `--output <dir>` — Where receipts, raw samples and the summary are written
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool paired-refs <versions> [options]
+```
+
+### `tool paired-reference`
+
+Create or update the master reference tree paired-refs measures as `reference`: a locked worktree, installed and built
+
+**Options**
+
+- `--commit <sha>` — The commit to build it at (origin/master, fetched, unless named)
+- `--profile <profile>` — The cargo profile its addons are built under (default: `release`)
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool paired-reference [options]
 ```
 
 ### `tool phantom-kinds`
