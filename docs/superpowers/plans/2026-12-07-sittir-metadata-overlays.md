@@ -13,7 +13,7 @@
 **Status:**
 - Drafted 2026-12-07 by sittir-design, and amended the same day for the user's rulings on provenance, bindings, one bag and naming.
 - Phase 1 (Tasks 1–6) is done on its own PR against master, with no dependency on the rule-library branch. Task 4 was rewritten because naming stays on the model; Tasks 1–3, 5 and 6 stood. Phase 2 is built on master now, as Phase 1 was (brainstorm, 2026-12-08: the rule-library branch is days from merging); whichever of the two lands second rebases over the other.
-- Phase 2 is Tasks 7–8, one PR on `feat/metadata-rule-bag`. Task 7 is done. Task 8 is carried whole in this PR, as the user chose on 2026-12-08: 8a (one bag, `annotations`) is done, and 8b's first part (`coOptional` and the render keys become fields) is done, both with byte-identical generated output. The opaque brand and the move of the variant facts to the surface are next.
+- Phase 2 is Tasks 7–8, one PR on `feat/metadata-rule-bag`. Task 7 is done. Task 8 is carried whole in this PR, as the user chose on 2026-12-08: 8a (one bag, `annotations`) is done, and 8b's first part (`coOptional` and the render keys become fields) is done, both with byte-identical generated output. 8b is done as well: the rule bag is an opaque brand the rule passes carry unread, and assembly reads it through the arm facts. The generated moves are the `definedBy: "enrich"` labels in `grammar.json` and nine polymorph parents in `node-model.json5`; `parser.c`, factories, types and the crates are byte-identical. Task 8 is ready for review.
 - Phase 3 is Task 9: a measurement whose result goes to the user. Its code tasks are written from that ruling.
 - Phase 4 is Tasks 10–11.
 - Phase 5, the bindings compiler, is Task 12.
