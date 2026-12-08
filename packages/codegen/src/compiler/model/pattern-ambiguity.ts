@@ -1,4 +1,15 @@
-import { patternNfa, type CharSet, type PatternNfa } from './pattern-automaton.ts';
+import { closingParen, pieceAt } from '../../util/pattern-pieces.ts';
+import { parsePattern, type CharSet, type PatternNode } from './pattern-automaton.ts';
+
+interface Move {
+	readonly to: number;
+	readonly back: boolean;
+}
+
+interface Machine {
+	readonly edges: { readonly set: CharSet; readonly to: number }[][];
+	readonly moves: Move[][];
+}
 
 interface Step {
 	readonly id: number;
@@ -7,19 +18,80 @@ interface Step {
 }
 
 const MAX_STEPS = 50_000;
+const MAX_COUNT = 64;
 
-function usefulStates(nfa: PatternNfa): ReadonlySet<number> {
-	const forward = new Set<number>([nfa.start]);
-	const stack = [nfa.start];
-	const back: number[][] = nfa.states.map(() => []);
-	nfa.states.forEach((state, from) => {
-		for (const to of state.epsilon) back[to]!.push(from);
-		for (const edge of state.edges) back[edge.to]!.push(from);
+function machineOf(root: PatternNode): { readonly machine: Machine; readonly start: number; readonly end: number } {
+	const machine: Machine = { edges: [], moves: [] };
+	const state = (): number => {
+		machine.edges.push([]);
+		machine.moves.push([]);
+		return machine.edges.length - 1;
+	};
+	const move = (from: number, to: number, back = false): void => {
+		machine.moves[from]!.push({ to, back });
+	};
+	const build = (node: PatternNode, from: number): number => {
+		switch (node.type) {
+			case 'set': {
+				const to = state();
+				machine.edges[from]!.push({ set: node.set, to });
+				return to;
+			}
+			case 'seq': {
+				let at = from;
+				for (const item of node.items) at = build(item, at);
+				if (node.items.length > 0) return at;
+				const to = state();
+				move(from, to);
+				return to;
+			}
+			case 'alt': {
+				const to = state();
+				for (const arm of node.arms) {
+					const entry = state();
+					move(from, entry);
+					move(build(arm, entry), to);
+				}
+				return to;
+			}
+			case 'repeat': {
+				let at = from;
+				for (let i = 0; i < node.min; i++) at = build(node.item, at);
+				if (node.max === undefined) {
+					const head = state();
+					move(at, head);
+					const entry = state();
+					move(head, entry);
+					move(build(node.item, entry), head, true);
+					const to = state();
+					move(head, to);
+					return to;
+				}
+				const to = state();
+				for (let i = node.min; i < node.max; i++) {
+					move(at, to);
+					at = build(node.item, at);
+				}
+				move(at, to);
+				return to;
+			}
+		}
+	};
+	const start = state();
+	return { machine, start, end: build(root, start) };
+}
+
+function usefulStates(machine: Machine, start: number, end: number): ReadonlySet<number> {
+	const forward = new Set<number>([start]);
+	const stack = [start];
+	const back: number[][] = machine.edges.map(() => []);
+	machine.edges.forEach((edges, from) => {
+		for (const edge of edges) back[edge.to]!.push(from);
+		for (const next of machine.moves[from]!) back[next.to]!.push(from);
 	});
 	while (stack.length > 0) {
 		const at = stack.pop()!;
-		const state = nfa.states[at]!;
-		for (const next of [...state.epsilon, ...state.edges.map((edge) => edge.to)]) {
+		for (const next of [...machine.moves[at]!.map((m) => m.to), ...machine.edges[at]!.map((edge) => edge.to)]) {
 			if (!forward.has(next)) {
 				forward.add(next);
 				stack.push(next);
@@ -27,7 +99,7 @@ function usefulStates(nfa: PatternNfa): ReadonlySet<number> {
 		}
 	}
 	const useful = new Set<number>();
-	const pending = [nfa.end];
+	const pending = [end];
 	while (pending.length > 0) {
 		const at = pending.pop()!;
 		if (useful.has(at) || !forward.has(at)) continue;
@@ -37,38 +109,28 @@ function usefulStates(nfa: PatternNfa): ReadonlySet<number> {
 	return useful;
 }
 
-function hasEpsilonCycle(nfa: PatternNfa, useful: ReadonlySet<number>): boolean {
-	const colour = new Map<number, 1 | 2>();
-	const visit = (at: number): boolean => {
-		colour.set(at, 1);
-		for (const next of nfa.states[at]!.epsilon) {
-			if (!useful.has(next)) continue;
-			const seen = colour.get(next);
-			if (seen === 1 || (seen === undefined && visit(next))) return true;
+function stepsFrom(machine: Machine, useful: ReadonlySet<number>): Step[][] | undefined {
+	let id = 0;
+	const reach = (at: number, path: ReadonlySet<number>): { readonly set: CharSet; readonly to: number }[] | undefined => {
+		const out = machine.edges[at]!.filter((edge) => useful.has(edge.to));
+		const onward = new Set([...path, at]);
+		for (const next of machine.moves[at]!) {
+			if (!useful.has(next.to) || (next.back && onward.has(next.to))) continue;
+			const more = reach(next.to, onward);
+			if (more === undefined) return undefined;
+			out.push(...more);
+			if (out.length > MAX_STEPS) return undefined;
 		}
-		colour.set(at, 2);
-		return false;
-	};
-	return [...useful].some((at) => colour.get(at) === undefined && visit(at));
-}
-
-function stepsFrom(nfa: PatternNfa, useful: ReadonlySet<number>): Step[][] | undefined {
-	const memo = new Map<number, readonly Omit<Step, 'id'>[]>();
-	const reach = (at: number): readonly Omit<Step, 'id'>[] => {
-		const known = memo.get(at);
-		if (known !== undefined) return known;
-		const state = nfa.states[at]!;
-		const own = state.edges.filter((edge) => useful.has(edge.to)).map((edge) => ({ set: edge.set, to: edge.to }));
-		const out = [...own, ...state.epsilon.filter((next) => useful.has(next)).flatMap(reach)];
-		memo.set(at, out);
 		return out;
 	};
-	let id = 0;
 	const out: Step[][] = [];
-	for (let at = 0; at < nfa.states.length; at++) {
-		const steps = useful.has(at) ? reach(at).map((step) => ({ ...step, id: id++ })) : [];
+	for (let at = 0; at < machine.edges.length; at++) {
+		const found = useful.has(at) ? reach(at, new Set()) : [];
+		if (found === undefined) return undefined;
+		const first = id;
+		id += found.length;
 		if (id > MAX_STEPS) return undefined;
-		out.push(steps);
+		out.push(found.map((step, i) => ({ ...step, id: first + i })));
 	}
 	return out;
 }
@@ -82,6 +144,7 @@ function productFrom(steps: readonly Step[][], start: number): Walk[] | undefine
 	const width = steps.length;
 	const index = new Map<number, number>();
 	const walks: Walk[] = [];
+	let pairs = 0;
 	const enter = (p: number, q: number): number => {
 		const key = p * width + q;
 		let at = index.get(key);
@@ -97,6 +160,8 @@ function productFrom(steps: readonly Step[][], start: number): Walk[] | undefine
 		if (walks.length > MAX_STEPS) return undefined;
 		const p = Math.floor(walks[i]!.node / width);
 		const q = walks[i]!.node % width;
+		pairs += steps[p]!.length * steps[q]!.length;
+		if (pairs > MAX_STEPS * 4) return undefined;
 		for (const left of steps[p]!) {
 			for (const right of steps[q]!) {
 				if (!left.set.meets(right.set)) continue;
@@ -150,16 +215,51 @@ function componentsOf(walks: readonly Walk[]): number[] {
 	return component;
 }
 
+function countsTooLarge(pattern: string): boolean {
+	return [...pattern.matchAll(/\{(\d+)(?:,(\d*))?\}/g)].some((match) => Number(match[1]) > MAX_COUNT || Number(match[2] ?? 0) > MAX_COUNT);
+}
+
+function isUnbounded(source: string, at: number): boolean {
+	const mark = source[at];
+	return mark === '*' || mark === '+' || (mark === '{' && /^\{\d+,\}/.test(source.slice(at)));
+}
+
+function loopsWithin(source: string, from: number, to: number): { readonly loops: boolean; readonly nested: boolean } {
+	let loops = false;
+	let nested = false;
+	for (let at = from; at < to; ) {
+		const piece = pieceAt(source, at);
+		let end = at + piece.text.length;
+		let inner = { loops: false, nested: false };
+		if (piece.kind === 'open') {
+			const close = closingParen(source, end);
+			if (close < 0) return { loops, nested };
+			inner = loopsWithin(source, end, close);
+			end = close + 1;
+		}
+		const looped = isUnbounded(source, end);
+		nested ||= inner.nested || (looped && inner.loops);
+		loops ||= looped || inner.loops;
+		at = end;
+	}
+	return { loops, nested };
+}
+
+export function nestsUnboundedLoop(pattern: string): boolean {
+	return loopsWithin(pattern, 0, pattern.length).nested;
+}
+
 export function backtracksExponentially(pattern: string): boolean | undefined {
-	const nfa = patternNfa(pattern);
-	if (nfa === undefined) return undefined;
-	const useful = usefulStates(nfa);
-	if (!useful.has(nfa.start)) return false;
-	if (hasEpsilonCycle(nfa, useful)) return true;
-	const steps = stepsFrom(nfa, useful);
-	if (steps === undefined) return true;
-	const walks = productFrom(steps, nfa.start);
-	if (walks === undefined) return true;
+	if (countsTooLarge(pattern)) return undefined;
+	const root = parsePattern(pattern);
+	if (root === undefined) return undefined;
+	const { machine, start, end } = machineOf(root);
+	const useful = usefulStates(machine, start, end);
+	if (!useful.has(start)) return false;
+	const steps = stepsFrom(machine, useful);
+	if (steps === undefined) return undefined;
+	const walks = productFrom(steps, start);
+	if (walks === undefined) return undefined;
 	const width = steps.length;
 	const component = componentsOf(walks);
 	const diagonal = new Set<number>();

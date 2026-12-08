@@ -69,7 +69,7 @@ export const TOKEN_INTERIORS = {
 		]
 	},
 	integer_binary_long: {
-		regex: '^(?<radix_prefix>0b|0B)(?<content>(?:(?:_?[0-1]+))+)(?<marker>L|l)$',
+		regex: '^(?<radix_prefix>0b|0B)(?<content>(?:_?[0-1])+)(?<marker>L|l)$',
 		slots: [
 			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
 			{ name: 'content', propertyName: 'content' },
@@ -77,7 +77,7 @@ export const TOKEN_INTERIORS = {
 		]
 	},
 	integer_binary_plain: {
-		regex: '^(?<radix_prefix>0b|0B)(?<content>(?:(?:_?[0-1]+))+)$',
+		regex: '^(?<radix_prefix>0b|0B)(?<content>(?:_?[0-1])+)$',
 		slots: [
 			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
 			{ name: 'content', propertyName: 'content' }
@@ -91,7 +91,7 @@ export const TOKEN_INTERIORS = {
 		]
 	},
 	integer_hex_long: {
-		regex: '^(?<radix_prefix>0x|0X)(?<content>(?:(?:_?[A-Fa-f0-9]+))+)(?<marker>L|l)$',
+		regex: '^(?<radix_prefix>0x|0X)(?<content>(?:_?[A-Fa-f0-9])+)(?<marker>L|l)$',
 		slots: [
 			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
 			{ name: 'content', propertyName: 'content' },
@@ -99,7 +99,7 @@ export const TOKEN_INTERIORS = {
 		]
 	},
 	integer_hex_plain: {
-		regex: '^(?<radix_prefix>0x|0X)(?<content>(?:(?:_?[A-Fa-f0-9]+))+)$',
+		regex: '^(?<radix_prefix>0x|0X)(?<content>(?:_?[A-Fa-f0-9])+)$',
 		slots: [
 			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
 			{ name: 'content', propertyName: 'content' }
@@ -117,7 +117,7 @@ export const TOKEN_INTERIORS = {
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	integer_octal_long: {
-		regex: '^(?<radix_prefix>0o|0O)(?<content>(?:(?:_?[0-7]+))+)(?<marker>L|l)$',
+		regex: '^(?<radix_prefix>0o|0O)(?<content>(?:_?[0-7])+)(?<marker>L|l)$',
 		slots: [
 			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
 			{ name: 'content', propertyName: 'content' },
@@ -125,7 +125,7 @@ export const TOKEN_INTERIORS = {
 		]
 	},
 	integer_octal_plain: {
-		regex: '^(?<radix_prefix>0o|0O)(?<content>(?:(?:_?[0-7]+))+)$',
+		regex: '^(?<radix_prefix>0o|0O)(?<content>(?:_?[0-7])+)$',
 		slots: [
 			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
 			{ name: 'content', propertyName: 'content' }

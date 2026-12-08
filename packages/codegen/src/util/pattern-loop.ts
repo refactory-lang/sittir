@@ -73,16 +73,22 @@ function withoutCovered(arms: readonly string[]): string[] {
 	for (let i = kept.length - 1; i >= 0 && kept.length > 1; i--) {
 		const inner = patternDfa(kept[i]!);
 		const outer = patternDfa(`(?:${kept.filter((_, at) => at !== i).join('|')})*`);
-		if (inner !== undefined && outer !== undefined && includesNonEmpty(inner, outer)) kept.splice(i, 1);
+		if (inner !== undefined && outer !== undefined && !inner.states[0]!.accepting && includesNonEmpty(inner, outer)) kept.splice(i, 1);
 	}
 	return kept;
 }
 
 function runWithSeparator(terms: readonly Term[], loop: '+' | '*'): string | undefined {
-	const [run, separator] = terms;
-	if (terms.length !== 2 || run!.quantifier !== '+' || separator!.quantifier !== '?') return undefined;
-	if (!run!.single || !separator!.single || !disjoint(run!.atom, separator!.atom)) return undefined;
-	const body = `${run!.atom}(?:${separator!.atom}?${run!.atom})*${separator!.atom}?`;
+	if (terms.length !== 2) return undefined;
+	const [first, second] = terms as [Term, Term];
+	const trailing = first.quantifier === '+' && second.quantifier === '?';
+	const leading = first.quantifier === '?' && second.quantifier === '+';
+	if (!trailing && !leading) return undefined;
+	const run = trailing ? first : second;
+	const separator = trailing ? second : first;
+	if (!run.single || !separator.single || !disjoint(run.atom, separator.atom)) return undefined;
+	if (leading) return `(?:${separator.atom}?${run.atom})${loop}`;
+	const body = `${run.atom}(?:${separator.atom}?${run.atom})*${separator.atom}?`;
 	return loop === '+' ? body : `(?:${body})?`;
 }
 
@@ -90,25 +96,39 @@ function mergedQuantifier(inner: Quantifier, loop: '+' | '*'): '+' | '*' {
 	return inner === '+' && loop === '+' ? '+' : '*';
 }
 
-function armsWithoutRuns(arms: readonly string[]): string | undefined {
-	const terms = arms.map(termsOf);
-	if (terms.some((arm) => arm?.length !== 1 || (arm[0]!.quantifier !== '' && arm[0]!.quantifier !== '+'))) return undefined;
-	if (!terms.some((arm) => arm![0]!.quantifier === '+')) return undefined;
-	return terms.map((arm) => arm![0]!.atom).join('|');
+function rewriteArms(arms: readonly string[], loop: '+' | '*'): string | undefined {
+	const kept = withoutCovered(arms);
+	const terms = kept.map(termsOf);
+	if (terms.some((arm) => arm?.length !== 1 || !arm[0]!.single || (arm[0]!.quantifier !== '' && arm[0]!.quantifier !== '+'))) return undefined;
+	if (kept.length === arms.length && !terms.some((arm) => arm![0]!.quantifier === '+')) return undefined;
+	const atoms = terms.map((arm) => arm![0]!.atom);
+	if (atoms.some((atom, i) => atoms.slice(i + 1).some((other) => !disjoint(atom, other)))) return undefined;
+	return atoms.length === 1 ? `${atoms[0]}${loop}` : `(?:${atoms.join('|')})${loop}`;
 }
 
-export function unboundedLoop(body: string, loop: '+' | '*'): string {
+function rewrittenLoop(body: string, loop: '+' | '*'): string | undefined {
+	if (/\\[0-9]/.test(body)) return undefined;
 	const core = peeled(body);
-	const arms = withoutCovered(armsOf(core));
-	if (arms.length === 1 && arms.length !== armsOf(core).length) return unboundedLoop(arms[0]!, loop);
-	if (arms.length > 1) {
-		const flat = armsWithoutRuns(arms);
-		return flat === undefined ? `(?:${body})${loop}` : `(?:${flat})${loop}`;
-	}
+	const arms = armsOf(core);
+	if (arms.length > 1) return rewriteArms(arms, loop);
 	const terms = termsOf(core);
-	if (terms === undefined) return `(?:${body})${loop}`;
+	if (terms === undefined) return undefined;
 	if (terms.length === 1 && (terms[0]!.quantifier === '+' || terms[0]!.quantifier === '*')) {
 		return `${terms[0]!.atom}${mergedQuantifier(terms[0]!.quantifier, loop)}`;
 	}
-	return runWithSeparator(terms, loop) ?? `(?:${body})${loop}`;
+	return runWithSeparator(terms, loop);
+}
+
+function sameLanguage(a: string, b: string): boolean {
+	const left = patternDfa(a);
+	const right = patternDfa(b);
+	return (
+		left !== undefined && right !== undefined && left.states[0]!.accepting === right.states[0]!.accepting && includesNonEmpty(left, right) && includesNonEmpty(right, left)
+	);
+}
+
+export function unboundedLoop(body: string, loop: '+' | '*'): string {
+	const written = `(?:${body})${loop}`;
+	const rewritten = rewrittenLoop(body, loop);
+	return rewritten !== undefined && sameLanguage(written, rewritten) ? rewritten : written;
 }

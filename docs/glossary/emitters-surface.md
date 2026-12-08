@@ -852,3 +852,7 @@ The same check over a diagnosis the front half assembled, whether or not the com
 ### `packages/codegen/src/emitters/surface/diagnostics.ts::surfaceCompilation`
 
 Derives the compilation's surface once, if it is not derived yet, and runs the surface-side checks on every call: the records are computed once per node map and kept, and the blocking decision is made again from the current expectations and allowed codes, so a retry over the same compilation blocks as the first call did. The records go into `grammarDiagnostics` at `surfacedCompilerAt`, where the compile-time check used to put them, and they block as any grammar diagnostic does: `blockedRecords` over the grammar's expectations and the allowed codes. Both the generation gate and `generate` call it, so a compilation that reaches generation unsurfaced is checked the same way.
+
+### `packages/codegen/src/emitters/surface/diagnostics.ts::interiorBacktrackingRecords`
+
+The records for the regex of each structured token's interior (`interiorOf`), checked without its anchors. It is built from the slots' patterns and the literals between them, so a pattern that is safe alone can still back-track against its neighbour; the surface side owns it because the interior is an emitter fact, and the compiler's check never sees it.

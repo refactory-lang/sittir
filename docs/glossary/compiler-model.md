@@ -4847,10 +4847,6 @@ A recursive-descent parser of tree-sitter's pattern dialect into a `Node`: alter
 
 The whole pattern as one `Node`; text left over after the top alternation is unsupported.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::NfaState`
-
-One Thompson-NFA state: its character edges and its empty (epsilon) edges.
-
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::NfaBuilder`
 
 Builds a Thompson NFA from a `Node`: each node is wired between a start and an end state. A bounded repeat is unrolled `max` times with an exit after each copy past `min`; an unbounded one loops on one state.
@@ -6128,14 +6124,18 @@ The keyword texts of an optional choice field: every value of the field must sto
 
 One state of the pattern's Thompson-style automaton before it is made deterministic: its edges, each a character set and a target, and its empty moves.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::PatternNfa`
-
-The automaton `patternDfa` determinizes, with its start and end state. It keeps one edge per way the pattern can step, so two alternatives that read the same character stay two edges; `backtracksExponentially` counts ways through it.
-
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::patternNfa`
-
-The automaton for a pattern, or `undefined` when it uses syntax the parser does not read. Not cached: it is read once per pattern by the backtracking check.
-
 ### `packages/codegen/src/compiler/model/pattern-ambiguity.ts::backtracksExponentially`
 
-Whether a backtracking matcher takes time exponential in the text for some pattern text: some state of the automaton can return to itself on one text by two different ways. It leaves the empty moves out by listing, for each state, every edge reachable through them once per way of reaching it, then searches the product of the automaton with itself for a loop through a pair of equal states that takes two different edges at some step. A loop of empty moves counts as ambiguous at once, since `(?:x*)*` can go round without reading. `undefined` when the pattern uses syntax the automaton does not read, and `true` when the listing grows past a fixed size. A loop that two ways of reading share only polynomially (`a*a*`) is not flagged.
+Whether a backtracking matcher takes time exponential in the text for some text: some state of a Thompson automaton built from the parsed pattern can return to itself on one text by two different ways. The automaton gives every repetition its own start and end for the body, so a repetition inside a repetition stays two loops (the automaton `patternDfa` determinizes shares them, and cannot answer this). Each state lists the edges reachable through its empty moves once per way of reaching them; a loop's back edge is taken at most once from a state, and never to a loop head the walk already passed, which is the rule that an iteration matching nothing does not count, so `(?:a?)*` is one way and `(?:a*)*` is two. The check then searches the product of the automaton with itself for a loop through a pair of equal states that takes two different edges at some step. A loop that two ways of reading share only polynomially (`a*a*`) is not flagged. `undefined` when the pattern uses syntax the parser does not read, has a count past 64, or the lists or the product grow past a fixed size: the answer is not known, and `nestsUnboundedLoop` says whether that matters.
+
+### `packages/codegen/src/compiler/model/pattern-automaton.ts::PatternNode`
+
+The parsed form of a pattern the automaton reads: a character set, a sequence, an alternation, or a repetition with its bounds. `patternDfa` builds its automaton from it, and `backtracksExponentially` builds its own.
+
+### `packages/codegen/src/compiler/model/pattern-automaton.ts::parsePattern`
+
+The parse of a pattern, or `undefined` when it uses syntax the parser does not read (an anchor, a lookaround, a backreference, a word boundary). Not cached.
+
+### `packages/codegen/src/compiler/model/pattern-ambiguity.ts::nestsUnboundedLoop`
+
+Whether a pattern repeats without bound a body that itself repeats without bound, read from the text alone, so it answers for a pattern the automaton cannot read.

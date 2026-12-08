@@ -14,6 +14,7 @@ import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { evaluatePackage } from '../../codegen/src/dsl/evaluate-package.ts';
 import { GrammarDiagnosticError } from '../../codegen/src/compiler/diagnostics/grammar-diagnostics.ts';
 import { generate } from '../../codegen/src/generate.ts';
+import { surfaceCompilation, surfaceDiagnosis } from '../../codegen/src/emitters/surface/diagnostics.ts';
 import type { GeneratedIdTables } from '../../codegen/src/dsl/symbol-table.ts';
 import type { GrammarDiagnostic } from '../../codegen/src/types/diagnostics.ts';
 import { grammarPackageFiles, type GrammarTemplateVars } from '../src/bootstrap/templates.ts';
@@ -57,10 +58,10 @@ function floorsOf(blocked: readonly GrammarDiagnostic[]): Record<string, string[
 
 async function blockedRecords(pkg: GrammarPackage, generatedIdTables: GeneratedIdTables | undefined): Promise<readonly GrammarDiagnostic[]> {
 	return compileGrammar({ package: pkg, generatedIdTables }).then(
-		() => [],
+		(compilation) => surfaceCompilation(compilation).blocked,
 		(error: unknown) => {
 			if (!(error instanceof GrammarDiagnosticError)) throw error;
-			return error.diagnostics;
+			return surfaceDiagnosis({ grammarDiagnostics: error.records, blocked: error.diagnostics, assembled: error.assembled }).blocked;
 		}
 	);
 }
@@ -93,7 +94,8 @@ async function bootstrapEndToEnd(name: string): Promise<{ floors: Record<string,
 
 describe('bootstrapping an upstream grammar runs the whole pipeline once every blocking record is floored', () => {
 	it('tree-sitter-c emits with no throw after the gate', async () => {
-		const { typesSource } = await bootstrapEndToEnd('c');
+		const { floors, typesSource } = await bootstrapEndToEnd('c');
+		expect(floors['pattern-backtracks-exponentially'], "the upstream line comment's \\\\+ run followed by any character splits a run of backslashes many ways").toEqual(['comment_arm1']);
 		expect(typesSource).toContain('export');
 	}, 600_000);
 

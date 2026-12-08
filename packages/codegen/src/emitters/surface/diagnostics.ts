@@ -1,10 +1,12 @@
 import { completeNodeMap, type Compilation } from '../../compiler/compile.ts';
+import { backtrackingRecord } from '../../compiler/diagnostics/pattern-backtracking.ts';
 import { blockedRecords, type AssembledDiagnosis, expectationsInEitherSpelling, withoutOrphanedGroups } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import type { LinkedGrammar, NodeMap, RawGrammar } from '../../compiler/types.ts';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
 import { externalsReadAs } from '../../dsl/wire/render-as-visibility.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import { textlessLeafKinds } from '../built-from-text.ts';
+import { collectInteriors } from '../interior.ts';
 import { collectKindEntries } from '../kind-discriminant.ts';
 import { deriveSurface, surfaceDerived } from './surface.ts';
 
@@ -38,6 +40,10 @@ export function renderAsEntryRecords(nodeMap: NodeMap, linked: LinkedGrammar, ra
 	);
 }
 
+export function interiorBacktrackingRecords(nodeMap: NodeMap, grammar: string): GrammarDiagnostic[] {
+	return [...collectInteriors(nodeMap)].flatMap(([kind, interior]) => backtrackingRecord(grammar, kind, `The interior of '${kind}'`, interior.regex.slice(1, -1)) ?? []);
+}
+
 export interface SurfacedDiagnostics {
 	readonly grammarDiagnostics: readonly GrammarDiagnostic[];
 	readonly blocked: readonly GrammarDiagnostic[];
@@ -54,7 +60,7 @@ function surfacedRecordsOf(nodeMap: NodeMap, linked: LinkedGrammar, evaluated: R
 	const known = RECORDS.get(nodeMap);
 	if (known !== undefined) return known;
 	if (!surfaceDerived(nodeMap)) deriveSurface({ nodeMap, generatedIdTables: linked.generatedIdTables });
-	const records = renderAsEntryRecords(nodeMap, linked, evaluated);
+	const records = [...renderAsEntryRecords(nodeMap, linked, evaluated), ...interiorBacktrackingRecords(nodeMap, evaluated.name)];
 	RECORDS.set(nodeMap, records);
 	return records;
 }

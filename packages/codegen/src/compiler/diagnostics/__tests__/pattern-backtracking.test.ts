@@ -12,6 +12,16 @@ describe('patternBacktrackingRecords', () => {
 		expect(record).toMatchObject({ code: 'pattern-backtracks-exponentially', canProceed: false, severity: 'error', grammar: 'g' });
 	});
 
+	it('blocks, as unchecked, a nested repetition in a pattern the automaton does not read', () => {
+		const [record] = patternBacktrackingRecords(extras('^(?:a+)+$'), NO_NODES);
+		expect(record).toMatchObject({ code: 'pattern-backtracking-unchecked', canProceed: false });
+	});
+
+	it('blocks the word when its pattern backtracks exponentially', () => {
+		const grammar = { name: 'g', rules: { id: { type: PATTERN, value: '(?:a+)+' } }, extras: [], word: 'id' } as never;
+		expect(patternBacktrackingRecords(grammar, NO_NODES)).toMatchObject([{ code: 'pattern-backtracks-exponentially', ownerKind: 'id' }]);
+	});
+
 	it('is silent for an extras run that splits each text one way', () => {
 		expect(patternBacktrackingRecords(extras('[0-9]+_?'), NO_NODES)).toEqual([]);
 	});

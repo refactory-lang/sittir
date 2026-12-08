@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { backtracksExponentially } from '../../compiler/model/pattern-ambiguity.ts';
+import { backtracksExponentially, nestsUnboundedLoop } from '../../compiler/model/pattern-ambiguity.ts';
 import { unboundedLoop } from '../pattern-loop.ts';
 
 function strings(alphabet: readonly string[], length: number): string[] {
@@ -16,11 +16,12 @@ const AGREEING: readonly { readonly body: string; readonly alphabet: readonly st
 	{ body: '(?:x+)', alphabet: ['x', 'y'], length: 9, becomes: 'x+' },
 	{ body: '(?:x*)', alphabet: ['x', 'y'], length: 9, becomes: 'x*' },
 	{ body: '(?:(?:[0-9]+)(?:_)?)', alphabet: ['0', '1', '_', 'x'], length: 8, becomes: '[0-9](?:_?[0-9])*_?' },
+	{ body: '(?:(?:_?[A-Fa-f0-9]+))', alphabet: ['_', 'a', 'F', 'x'], length: 8, becomes: '(?:_?[A-Fa-f0-9])+' },
 	{ body: '(?:[\\x09-\\x0D\\x20]+)', alphabet: ['\t', ' ', 'x'], length: 8, becomes: '[\\x09-\\x0D\\x20]+' },
 	{ body: '(?:a+|b)', alphabet: ['a', 'b', 'c'], length: 8, becomes: '(?:a|b)' },
 	{ body: '(?:a|b+)', alphabet: ['a', 'b', 'c'], length: 8, becomes: '(?:a|b)' },
-	{ body: '(?:(?:[\\s\\f\\uFEFF\\u2060\\u200B]|\\r?\\n))', alphabet: ['\n', '\r', ' ', 'x'], length: 8, becomes: '(?:[\\s\\f\\uFEFF\\u2060\\u200B])' },
-	{ body: '(?:a|a)', alphabet: ['a', 'b'], length: 9, becomes: '(?:a)' },
+	{ body: '(?:(?:[\\s\\f\\uFEFF\\u2060\\u200B]|\\r?\\n))', alphabet: ['\n', '\r', ' ', 'x'], length: 8, becomes: '[\\s\\f\\uFEFF\\u2060\\u200B]+' },
+	{ body: '(?:a|a)', alphabet: ['a', 'b'], length: 9, becomes: 'a+' },
 	{ body: '(?:ab)', alphabet: ['a', 'b'], length: 8, becomes: '(?:ab)' }
 ];
 
@@ -41,6 +42,19 @@ describe('unboundedLoop', () => {
 		expect(unboundedLoop('(?:a+a?)', '+')).toBe('(?:(?:a+a?))+');
 	});
 
+	it('leaves arms that overlap as written, so a capture after the loop takes the same text', () => {
+		const body = '(?:(?:ab)+|a+)';
+		expect(unboundedLoop(body, '+')).toBe(`(?:${body})+`);
+	});
+
+	it('keeps an arm that accepts the empty text', () => {
+		expect(unboundedLoop('a|a?', '+')).toBe('(?:a|a?)+');
+	});
+
+	it('does not fuse an escape with the digit after it', () => {
+		expect(unboundedLoop('(?:(?:\\0)1)', '+')).toBe('(?:(?:(?:\\0)1))+');
+	});
+
 	it('leaves alternation arms that are not runs as they were written', () => {
 		expect(unboundedLoop('a|b', '+')).toBe('(?:a|b)+');
 	});
@@ -57,18 +71,25 @@ describe('unboundedLoop', () => {
 
 describe('backtracksExponentially', () => {
 	it('flags a repetition nested in another when its body splits one text two ways', () => {
-		for (const pattern of ['(?:[0-9]+_?)+', '(?:x+)+', '(?:x*)*', '(?:a|a)*', '(?:a+a?)+', '(?:x+)+y']) {
+		for (const pattern of ['(?:[0-9]+_?)+', '(?:x+)+', '(?:x*)*', '(?:x*)+', '(?:a|a)*', '(?:a+a?)+', '(?:x+)+y']) {
 			expect(backtracksExponentially(pattern), pattern).toBe(true);
 		}
 	});
 
 	it('passes bodies whose texts split one way', () => {
-		for (const pattern of ['[0-9](?:_?[0-9])*_?', '[\\x09-\\x0D\\x20]+', '(?:[^*]|\\*+[^*\\/])*\\**', '(?:ab|a)*', 'a*a*', '(a|b)*c']) {
+		for (const pattern of ['[0-9](?:_?[0-9])*_?', '[\\x09-\\x0D\\x20]+', '(?:[^*]|\\*+[^*\\/])*\\**', '(?:ab|a)*', 'a*a*', '(a|b)*c', '(?:a?)*b', '(?:a{2})*']) {
 			expect(backtracksExponentially(pattern), pattern).toBe(false);
 		}
 	});
 
-	it('answers nothing for a pattern the automaton does not read', () => {
+	it('answers nothing for a pattern the automaton does not read or a count it will not expand', () => {
 		expect(backtracksExponentially('(?=a)b')).toBeUndefined();
+		expect(backtracksExponentially('^a$')).toBeUndefined();
+		expect(backtracksExponentially('(?:a{1000})*')).toBeUndefined();
+	});
+
+	it('names a nested loop in a pattern it cannot read', () => {
+		expect(nestsUnboundedLoop('^(?:a+)+$')).toBe(true);
+		expect(nestsUnboundedLoop('^a+b*$')).toBe(false);
 	});
 });

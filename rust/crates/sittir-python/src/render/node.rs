@@ -25326,7 +25326,7 @@ fn prepare_comprehension_clauses<N: ComprehensionClausesPrepare + ?Sized>(node: 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTEGER_HEX_LONG, interior = "^(?<radix_prefix>0x|0X)(?<content>(?:(?:_?[A-Fa-f0-9]+))+)(?<marker>L|l)$", words = 10, built_words = 6, fields = IntegerHexLongFields, prepare = IntegerHexLongPrepare, view = IntegerHexLongNodeRecord, prepare_fn = prepare_integer_hex_long)]
+#[node(kind = kind::INTEGER_HEX_LONG, interior = "^(?<radix_prefix>0x|0X)(?<content>(?:_?[A-Fa-f0-9])+)(?<marker>L|l)$", words = 10, built_words = 6, fields = IntegerHexLongFields, prepare = IntegerHexLongPrepare, view = IntegerHexLongNodeRecord, prepare_fn = prepare_integer_hex_long)]
 pub struct IntegerHexLongNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25406,7 +25406,7 @@ fn prepare_integer_hex_long<N: IntegerHexLongPrepare + ?Sized>(node: &mut N, ove
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTEGER_HEX_PLAIN, interior = "^(?<radix_prefix>0x|0X)(?<content>(?:(?:_?[A-Fa-f0-9]+))+)$", words = 8, built_words = 5, fields = IntegerHexPlainFields, prepare = IntegerHexPlainPrepare, view = IntegerHexPlainNodeRecord, prepare_fn = prepare_integer_hex_plain)]
+#[node(kind = kind::INTEGER_HEX_PLAIN, interior = "^(?<radix_prefix>0x|0X)(?<content>(?:_?[A-Fa-f0-9])+)$", words = 8, built_words = 5, fields = IntegerHexPlainFields, prepare = IntegerHexPlainPrepare, view = IntegerHexPlainNodeRecord, prepare_fn = prepare_integer_hex_plain)]
 pub struct IntegerHexPlainNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25483,7 +25483,7 @@ fn prepare_integer_hex_plain<N: IntegerHexPlainPrepare + ?Sized>(node: &mut N, o
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTEGER_OCTAL_LONG, interior = "^(?<radix_prefix>0o|0O)(?<content>(?:(?:_?[0-7]+))+)(?<marker>L|l)$", words = 10, built_words = 6, fields = IntegerOctalLongFields, prepare = IntegerOctalLongPrepare, view = IntegerOctalLongNodeRecord, prepare_fn = prepare_integer_octal_long)]
+#[node(kind = kind::INTEGER_OCTAL_LONG, interior = "^(?<radix_prefix>0o|0O)(?<content>(?:_?[0-7])+)(?<marker>L|l)$", words = 10, built_words = 6, fields = IntegerOctalLongFields, prepare = IntegerOctalLongPrepare, view = IntegerOctalLongNodeRecord, prepare_fn = prepare_integer_octal_long)]
 pub struct IntegerOctalLongNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25563,7 +25563,7 @@ fn prepare_integer_octal_long<N: IntegerOctalLongPrepare + ?Sized>(node: &mut N,
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTEGER_OCTAL_PLAIN, interior = "^(?<radix_prefix>0o|0O)(?<content>(?:(?:_?[0-7]+))+)$", words = 8, built_words = 5, fields = IntegerOctalPlainFields, prepare = IntegerOctalPlainPrepare, view = IntegerOctalPlainNodeRecord, prepare_fn = prepare_integer_octal_plain)]
+#[node(kind = kind::INTEGER_OCTAL_PLAIN, interior = "^(?<radix_prefix>0o|0O)(?<content>(?:_?[0-7])+)$", words = 8, built_words = 5, fields = IntegerOctalPlainFields, prepare = IntegerOctalPlainPrepare, view = IntegerOctalPlainNodeRecord, prepare_fn = prepare_integer_octal_plain)]
 pub struct IntegerOctalPlainNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25640,7 +25640,7 @@ fn prepare_integer_octal_plain<N: IntegerOctalPlainPrepare + ?Sized>(node: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTEGER_BINARY_LONG, interior = "^(?<radix_prefix>0b|0B)(?<content>(?:(?:_?[0-1]+))+)(?<marker>L|l)$", words = 10, built_words = 6, fields = IntegerBinaryLongFields, prepare = IntegerBinaryLongPrepare, view = IntegerBinaryLongNodeRecord, prepare_fn = prepare_integer_binary_long)]
+#[node(kind = kind::INTEGER_BINARY_LONG, interior = "^(?<radix_prefix>0b|0B)(?<content>(?:_?[0-1])+)(?<marker>L|l)$", words = 10, built_words = 6, fields = IntegerBinaryLongFields, prepare = IntegerBinaryLongPrepare, view = IntegerBinaryLongNodeRecord, prepare_fn = prepare_integer_binary_long)]
 pub struct IntegerBinaryLongNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25720,7 +25720,7 @@ fn prepare_integer_binary_long<N: IntegerBinaryLongPrepare + ?Sized>(node: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTEGER_BINARY_PLAIN, interior = "^(?<radix_prefix>0b|0B)(?<content>(?:(?:_?[0-1]+))+)$", words = 8, built_words = 5, fields = IntegerBinaryPlainFields, prepare = IntegerBinaryPlainPrepare, view = IntegerBinaryPlainNodeRecord, prepare_fn = prepare_integer_binary_plain)]
+#[node(kind = kind::INTEGER_BINARY_PLAIN, interior = "^(?<radix_prefix>0b|0B)(?<content>(?:_?[0-1])+)$", words = 8, built_words = 5, fields = IntegerBinaryPlainFields, prepare = IntegerBinaryPlainPrepare, view = IntegerBinaryPlainNodeRecord, prepare_fn = prepare_integer_binary_plain)]
 pub struct IntegerBinaryPlainNode {
     #[wire(key = "$_layout")]
     #[layout]

@@ -966,4 +966,8 @@ A node's children in walk order, each with its path: the `members` in order as `
 
 ### `packages/codegen/src/compiler/diagnostics/pattern-backtracking.ts::patternBacktrackingRecords`
 
-One blocking `pattern-backtracks-exponentially` record for each kind whose whole-text pattern, and for the extras run when its pattern, backtracks exponentially (`backtracksExponentially`). Every emitted regex derives from these patterns, so a pattern that passes here is safe at each site that writes it: the leaf guards, the coercer and sniff tables, and the interior tables. The composers write a repetition of a repetition as the one repetition (`unboundedLoop`), so the record fires only for a pattern a grammar author wrote, or a body the composer has no rewrite for.
+The records for the patterns the compiler holds: each kind's whole-text pattern, the extras run, and the word's pattern. A structured token's interior is built on the emitter side and checked by `interiorBacktrackingRecords` with the other surface records. Every emitted regex derives from these patterns (the leaf guards, the coercer and sniff tables, the interior tables), so a pattern that passes is safe at each site that writes it. The composers write a repetition of a repetition as one repetition (`unboundedLoop`), so a record means a pattern a grammar author wrote, or a body the composer has no rewrite for.
+
+### `packages/codegen/src/compiler/diagnostics/pattern-backtracking.ts::backtrackingRecord`
+
+The blocking record for one pattern at one site, or nothing. `pattern-backtracks-exponentially` when `backtracksExponentially` says so; `pattern-backtracking-unchecked` when the answer is not known and `nestsUnboundedLoop` finds a repetition inside a repetition, since then no check shows each text splits one way. A pattern with no nested repetition passes unchecked.
